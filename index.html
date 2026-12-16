@@ -838,7 +838,9 @@ window.addEventListener('load', ()=>{ if(document.querySelector('.view.on')) mat
 /* ---------- Kết nối máy chủ: đăng nhập, lưu điểm, AI ---------- */
 // Khi trang chạy trên GitHub Pages (chỉ có trang tĩnh), phần máy chủ (api/) nằm ở Vercel.
 // Nếu địa chỉ Vercel của bạn khác, sửa dòng dưới đây.
-const API = location.hostname.endsWith('github.io') ? 'https://crushtoan.vercel.app' : '';
+// Thử lần lượt các địa chỉ Vercel có thể có (tên dự án "crushtoan" hoặc "crushtoan.github.io").
+const API_LIST = location.hostname.endsWith('github.io') ? ['https://crushtoan-github-io.vercel.app','https://crushtoan.vercel.app'] : [''];
+let API = API_LIST[0];
 const AUTH_ERR = {
   'Invalid login credentials':'Email hoặc mật khẩu chưa đúng.',
   'User already registered':'Email này đã có tài khoản, bạn đăng nhập nhé.',
@@ -897,7 +899,9 @@ async function callAI(hist){
 }
 function setupAI(){ ai = (cfg.chat && (!sb || user)) ? callAI : null; }
 (async function initBackend(){
-  try{ const r = await fetch(API+'/api/config'); if(r.ok) cfg = await r.json(); }catch(e){}
+  for(const base of API_LIST){
+    try{ const r = await fetch(base+'/api/config'); if(r.ok){ const c = await r.json(); if(c && 'chat' in c){ cfg = c; API = base; break; } } }catch(e){}
+  }
   if(cfg.supabaseUrl && cfg.supabaseKey && window.supabase){
     sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
     sb.auth.onAuthStateChange((ev, s)=>{ setTimeout(()=>setUser(s), 0); });
