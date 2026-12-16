@@ -2,11 +2,12 @@ import { cors } from './_cors.js';
 // Chatbot "Crush": nhận hội thoại từ trình duyệt, gọi Google Gemini ở phía máy chủ.
 // Khoá GEMINI_API_KEY chỉ nằm trong biến môi trường của Vercel, không bao giờ gửi xuống trình duyệt.
 
-const MODELS = (process.env.GEMINI_MODEL || 'gemini-flash-latest,gemini-flash-lite-latest')
+const MODELS = (process.env.GEMINI_MODEL || 'gemini-flash-lite-latest,gemini-flash-latest')
   .split(',').map(s => s.trim()).filter(Boolean);
 const MAX_TURNS = 30;        // số lượt tối đa trong một cuộc trò chuyện
 const MAX_CHARS = 8000;      // độ dài tối đa của một lượt
-const PER_MIN = 8;           // số câu hỏi tối đa mỗi phút cho một người (giữ hạn mức miễn phí)
+const PER_MIN = 8;
+const TIMEOUT_MS = 20000;   // chờ mỗi mẫu AI tối đa 20 giây rồi thử mẫu khác           // số câu hỏi tối đa mỗi phút cho một người (giữ hạn mức miễn phí)
 
 const hits = new Map();      // đếm lượt theo người dùng (chỉ trong bộ nhớ của máy chủ đang chạy)
 function tooMany(id) {
@@ -51,20 +52,21 @@ export default async function handler(req, res) {
   }
   const contents = msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
 
-  let quota = false;
+  let quota = false; const errs = [];
   for (const model of MODELS) {
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-        body: JSON.stringify({ contents, generationConfig: { maxOutputTokens: 1200 } }),
+        body: JSON.stringify({ contents, generationConfig: { maxOutputTokens: 2048 } }),
+        signal: AbortSignal.timeout(TIMEOUT_MS),
       });
       if (r.status === 429) { quota = true; continue; }        // hết lượt miễn phí của mẫu này, thử mẫu kế tiếp
-      if (!r.ok) { console.error('Gemini', model, r.status, (await r.text()).slice(0, 300)); continue; }
+      if (!r.ok) { const t = (await r.text()).slice(0, 300); console.error('Gemini', model, r.status, t); errs.push(model + ' ' + r.status); continue; }
       const data = await r.json();
       const text = (data.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
       if (text) return res.status(200).json({ text });
-    } catch (e) { console.error('Gemini', model, e.message); }
+    } catch (e) { console.error('Gemini', model, e.message); errs.push(model + ' ' + e.name); }
   }
-  return res.status(quota ? 429 : 502).json({ error: quota ? 'quota' : 'upstream' });
+  return res.status(quota ? 429 : 502).json({ error: quota ? 'quota' : 'upstream', detail: errs });
 }
