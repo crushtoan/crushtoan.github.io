@@ -1,5 +1,5 @@
 import { cors } from './_cors.js';
-// Chatbot "Crush T": nhận hội thoại từ trình duyệt, gọi Google Gemini ở phía máy chủ.
+// Chatbot "Crush": nhận hội thoại từ trình duyệt, gọi Google Gemini ở phía máy chủ.
 // Khoá GEMINI_API_KEY chỉ nằm trong biến môi trường của Vercel, không bao giờ gửi xuống trình duyệt.
 
 const MODELS = (process.env.GEMINI_MODEL || 'gemini-flash-latest,gemini-flash-lite-latest')

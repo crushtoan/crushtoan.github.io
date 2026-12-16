@@ -8,7 +8,7 @@ Trong thư mục này có:
 
 | Tệp | Là gì |
 |---|---|
-| `index.html` | Toàn bộ giao diện web (đề thi, chấm điểm, Crush T, hồ sơ) |
+| `index.html` | Toàn bộ giao diện web (đề thi, chấm điểm, Crush, hồ sơ) |
 | `api/chat.js` | Máy chủ nhỏ gọi AI Gemini. Khoá AI nằm ở đây, trình duyệt không thấy được |
 | `api/config.js` | Báo cho trang web biết đã bật đăng nhập và AI chưa |
 | `api/_cors.js` | Cho phép trang ở crushtoan.github.io gọi máy chủ Vercel |
@@ -47,7 +47,7 @@ Nếu Claude đã có quyền vào kho thì Claude đẩy mã giúp, bạn bỏ 
 2. Bấm **Get API key** → **Create API key**. Chép chuỗi khoá (dạng `AIza…`).
 3. Giữ kín khoá này, đừng gửi cho ai và đừng dán vào mã.
 
-> Gói miễn phí có giới hạn số câu hỏi mỗi ngày. Khi hết lượt, Crush T tự chuyển sang lời giảng soạn sẵn, hôm sau lại hỏi được tiếp. Google có thể dùng nội dung hỏi ở gói miễn phí để cải thiện sản phẩm, nên nhắc học sinh không gõ thông tin cá nhân vào chat.
+> Gói miễn phí có giới hạn số câu hỏi mỗi ngày. Khi hết lượt, Crush tự chuyển sang lời giảng soạn sẵn, hôm sau lại hỏi được tiếp. Google có thể dùng nội dung hỏi ở gói miễn phí để cải thiện sản phẩm, nên nhắc học sinh không gõ thông tin cá nhân vào chat.
 
 ## Bước 4. Vercel (máy chủ cho chatbot)
 
@@ -72,7 +72,7 @@ Nếu Claude đã có quyền vào kho thì Claude đẩy mã giúp, bạn bỏ 
 
 1. Mở `https://crushtoan.github.io` trên điện thoại.
 2. Vào tab **Hồ sơ** → **Tạo tài khoản** → điền tên, email, mật khẩu.
-3. Làm một đề, nộp bài, bấm vào câu sai → Crush T phải ghi "dùng AI để trả lời".
+3. Làm một đề, nộp bài, bấm vào câu sai → Crush phải ghi "dùng AI để trả lời".
 4. Vào Supabase → **Table Editor → results**: thấy điểm vừa làm là thành công.
 
 ---

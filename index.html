@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thi Điểm Cao</title>
-<meta name="description" content="Thi Điểm Cao: thi thử Toán THPT theo cấu trúc BGD, chấm điểm ngay, có Crush T giảng từng bước.">
+<meta name="description" content="Thi Điểm Cao: thi thử Toán THPT theo cấu trúc BGD, chấm điểm ngay, có Crush giảng từng bước.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -187,7 +187,7 @@ body.exam-mode .app{padding-bottom:20px}
 <header class="top">
   <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2453d8"/><path d="M9 22a11 11 0 0 0 22 0" fill="#fff"/><circle cx="14.5" cy="16" r="2.6" fill="#fff"/><circle cx="25.5" cy="16" r="2.6" fill="#fff"/><path d="M15 25.5q5 4 10 0" stroke="#f2522e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Thi Điểm Cao</div>
   <button class="ib" id="btnBell" aria-label="Thông báo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
-  <button class="ib" id="btnChatTop" aria-label="Crush T"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
+  <button class="ib" id="btnChatTop" aria-label="Crush"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
 </header>
 
 <main>
@@ -195,7 +195,7 @@ body.exam-mode .app{padding-bottom:20px}
 <section class="view" id="v-exams" aria-label="Kỳ thi"></section>
 <section class="view" id="v-take" aria-label="Làm bài"></section>
 <section class="view" id="v-result" aria-label="Kết quả"></section>
-<section class="view" id="v-chat" aria-label="Crush T"></section>
+<section class="view" id="v-chat" aria-label="Crush"></section>
 <section class="view" id="v-me" aria-label="Hồ sơ"></section>
 </main>
 </div>
@@ -203,7 +203,7 @@ body.exam-mode .app{padding-bottom:20px}
 <nav class="tabs" aria-label="Điều hướng"><div>
   <button data-go="feed" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Bảng tin</button>
   <button data-go="exams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Kỳ thi</button>
-  <button data-go="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01" stroke-width="3" stroke-linecap="round"/></svg>Crush T</button>
+  <button data-go="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01" stroke-width="3" stroke-linecap="round"/></svg>Crush</button>
   <button data-go="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Hồ sơ</button>
 </div></nav>
 
@@ -446,9 +446,9 @@ const CATS = [
 ];
 let homeCat = null;
 const POSTS = [
- {id:'p1', n:'Thầy Hùng', c:'#2453d8', t:'2 giờ', x:'Mẹo phần Đúng/Sai: đọc kĩ từng ý a, b, c, d như 4 câu riêng. Đúng 1 ý được 0,1 điểm, đúng cả 4 ý được trọn 1 điểm, nên đừng bỏ trống ý nào nhé!', l:128, m:14},
+ {id:'p1', n:'Thầy Hoàng', c:'#2453d8', t:'2 giờ', x:'Mẹo phần Đúng/Sai: đọc kĩ từng ý a, b, c, d như 4 câu riêng. Đúng 1 ý được 0,1 điểm, đúng cả 4 ý được trọn 1 điểm, nên đừng bỏ trống ý nào nhé!', l:128, m:14},
  {id:'p2', n:'Lan Anh · 12A2', c:'#f2522e', t:'5 giờ', x:'Hôm nay mình làm đề THPT QG luyện số 1 được 8,25 điểm 🎉 Phần trả lời ngắn vẫn còn sai 1 câu tích phân, ai có mẹo không?', l:86, m:21},
- {id:'p3', n:'Crush T', c:'#141a27', t:'Hôm qua', x:'Câu hỏi nhanh: hàm số $y=x^3-3x$ có mấy điểm cực trị? Làm thử rồi hỏi tớ cách giải nếu cần nha.', l:203, m:47}
+ {id:'p3', n:'Crush', c:'#141a27', t:'Hôm qua', x:'Câu hỏi nhanh: hàm số $y=x^3-3x$ có mấy điểm cực trị? Làm thử rồi hỏi tớ cách giải nếu cần nha.', l:203, m:47}
 ];
 function renderFeed(){
   const v = $('#v-feed'); const st = streak();
@@ -459,8 +459,8 @@ function renderFeed(){
     <p style="max-width:70%">${today?'Giữ phong độ, mai làm tiếp để kéo dài chuỗi.':'Mỗi ngày một đề để giữ chuỗi ngày học.'}</p>
     <button class="btn" data-go="exams">Vào kỳ thi</button></div>
   <div class="stories">${EXAMS.map(e=>`<button class="story" style="background:${e.color}" data-exam="${e.id}"><b>${e.grade}</b>${e.title}<small>${e.min} phút</small></button>`).join('')}
-    <button class="story" style="background:#f2522e" data-go2="chat"><b>T</b>Hỏi Crush T<small>Giảng từng bước</small></button></div>
-  <div class="card"><div class="row">${BUDDY.replace('<svg','<svg style="width:34px;height:34px;flex:none"')}<div><div class="nm">Mẹo của Crush T</div><div class="meta">Hôm nay</div></div></div>
+    <button class="story" style="background:#f2522e" data-go2="chat"><b>C</b>Hỏi Crush<small>Giảng từng bước</small></button></div>
+  <div class="card"><div class="row">${BUDDY.replace('<svg','<svg style="width:34px;height:34px;flex:none"')}<div><div class="nm">Mẹo của Crush</div><div class="meta">Hôm nay</div></div></div>
     <div class="tip">Làm xong phần trắc nghiệm thì quay lại câu khó sau, đừng để một câu ăn hết thời gian của cả đề.</div></div>
   ${POSTS.map(p=>`<div class="card post"><div class="row"><div class="av sm" style="background:${p.c}">${initials(p.n.split(' · ')[0])}</div><div><div class="nm">${p.n}</div><div class="meta">${p.t}</div></div></div>
     <p>${p.x}</p>
@@ -614,23 +614,23 @@ function renderResult(){
   <div class="card">
     <h2>Theo chủ đề</h2>
     <div class="bars">${weak.map(([t,v])=>{ const p=Math.round(v.p/v.m*100); return `<div class="r"><span>${t}</span><span class="tr"><i style="width:${p}%;background:${p<50?'var(--bad)':p<80?'var(--acc)':'var(--ok)'}"></i></span><span>${p}%</span></div>`; }).join('')}</div>
-    ${weak.length && weak[0][1].p/weak[0][1].m<0.8?`<p class="small muted" style="margin:8px 0 0">Phần cần ôn thêm: <b style="color:var(--ink)">${weak[0][0]}</b>. Crush T sẽ nhắc bạn trong lần ôn tới.</p>`:''}
+    ${weak.length && weak[0][1].p/weak[0][1].m<0.8?`<p class="small muted" style="margin:8px 0 0">Phần cần ôn thêm: <b style="color:var(--ink)">${weak[0][0]}</b>. Crush sẽ nhắc bạn trong lần ôn tới.</p>`:''}
   </div>
   <div class="card">
     <h2>Xem lại từng câu</h2>
-    <p class="small muted" style="margin:0 0 4px">${wrong?`Có ${wrong} câu chưa đúng hết. Bấm vào câu sai để Crush T giải thích từng bước.`:'Bạn làm đúng hết! Bấm vào câu bất kì để xem lại lời giải.'}</p>
+    <p class="small muted" style="margin:0 0 4px">${wrong?`Có ${wrong} câu chưa đúng hết. Bấm vào câu sai để Crush giải thích từng bước.`:'Bạn làm đúng hết! Bấm vào câu bất kì để xem lại lời giải.'}</p>
     ${e.qs.map((q,k)=>{ const x=g[k]; const cls=x.ok?'ok':(q.t==='tf'&&x.nRight>=2?'half':'no');
       return `<button class="rq" data-ask="${k}"><span class="mk ${cls}">${k+1}</span><span>
         <span class="q">${q.q}</span>
         <span class="meta" style="display:block;margin-top:3px">${q.t==='tf'?`Đúng ${x.nRight}/4 ý · `:''}+${fmt(x.pts)} điểm${x.blank?' · bỏ trống':''}</span>
-        ${x.ok?'':`<span class="ask">${BUDDY.replace('<svg','<svg width="18" height="18"')}Hỏi Crush T</span>`}
+        ${x.ok?'':`<span class="ask">${BUDDY.replace('<svg','<svg width="18" height="18"')}Hỏi Crush</span>`}
       </span></button>`; }).join('')}
   </div>
   <div class="exfoot"><button class="btn plain" data-go2="exams">Đề khác</button><button class="btn" data-exam="${e.id}">Làm lại</button></div>`;
   math($('#v-result'));
 }
 
-/* ---------- Crush T ---------- */
+/* ---------- Crush ---------- */
 function fmtText(t){
   return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
 }
@@ -653,7 +653,7 @@ function openChat(k){
     say(open);
   } else {
     const w = weakTopics();
-    say(`Chào ${myName()==='bạn'?'cậu':myName()}! Tớ là Crush T đây.${w.length?` Mấy bài gần đây, phần **${w[0]}** còn hơi chông chênh, hôm nay tụi mình ôn phần đó nha?`:' Cậu làm một đề thi thử đi, xong rồi bấm vào câu sai là tớ giảng từng bước cho cậu ngay.'}`);
+    say(`Chào cậu! Tớ là Crush của cậu đây. Tớ có nhiệm vụ giúp cậu giỏi toán hơn từng ngày.${w.length?` Mấy bài gần đây, phần **${w[0]}** còn hơi chông chênh, hôm nay tụi mình ôn phần đó nha?`:' Cậu làm một đề thi thử đi, xong rồi bấm vào câu sai là tớ giảng từng bước cho cậu ngay.'}`);
   }
 }
 function say(t){ chat.msgs.push({r:'bot', t}); renderChat(); }
@@ -668,12 +668,12 @@ function renderChat(){
    ${c?`<div class="ctx"><div class="meta">${esc(c.e.title)} · Câu ${c.k+1} · ${esc(c.q.topic)}</div><div style="margin-top:4px">${c.q.q}</div>
      ${c.q.t==='mc'?`<div class="small muted" style="margin-top:6px">${c.q.o.map((o,i)=>`<b>${L[i]}.</b> ${o}`).join('&emsp;')}</div>`:''}
      ${c.q.t==='tf'?`<div class="small" style="margin-top:6px">${c.q.s.map((s,i)=>`<div>${'abcd'[i]}) ${s.x}</div>`).join('')}</div>`:''}</div>`:''}
-   <div class="mode">${ai?'Crush T dùng AI để trả lời, đôi khi có thể nhầm, cậu kiểm tra lại nhé.':(cfg.chat&&sb&&!user)?'Đang dùng lời giảng soạn sẵn. <button class="linkbtn" data-go="me">Đăng nhập</button> để hỏi tự do.':'Crush T đang dùng lời giảng soạn sẵn.'}</div>
+   <div class="mode">${ai?'Crush dùng AI để trả lời, đôi khi có thể nhầm, cậu kiểm tra lại nhé.':(cfg.chat&&sb&&!user)?'Đang dùng lời giảng soạn sẵn. <button class="linkbtn" data-go="me">Đăng nhập</button> để hỏi tự do.':'Crush đang dùng lời giảng soạn sẵn.'}</div>
    <div class="msgs" id="msgs">${chat.msgs.map(m=> m.r==='bot'
       ? `<div class="botrow">${BUDDY}<div class="m bot ${m.typing?'typing':''}">${fmtText(m.t)}</div></div>`
       : `<div class="m me">${fmtText(m.t)}</div>`).join('')}</div>
    <div class="qr">${quick().map(t=>`<button data-qr="${esc(t)}" ${chat.busy?'disabled':''}>${esc(t)}</button>`).join('')}</div>
-   <form class="composer" id="composer"><input id="chatIn" placeholder="${chat.simQ?'Gõ đáp số của cậu…':'Hỏi Crush T…'}" autocomplete="off" aria-label="Tin nhắn"><button aria-label="Gửi">${ICON.send}</button></form>
+   <form class="composer" id="composer"><input id="chatIn" placeholder="${chat.simQ?'Gõ đáp số của cậu…':'Hỏi Crush…'}" autocomplete="off" aria-label="Tin nhắn"><button aria-label="Gửi">${ICON.send}</button></form>
   </div>`;
   math($('#v-chat'));
   const last = document.querySelector('#msgs > :last-child'); if(last) last.scrollIntoView({block:'end'});
@@ -724,9 +724,9 @@ function solution(q){
 /* --- Hỏi Claude (khi trang được phép) --- */
 function aiBrief(){
   const c = chat.ctx, w = weakTopics();
-  let s = `Bạn là "Crush T" trong ứng dụng ôn thi Toán "Thi Điểm Cao" cho học sinh THPT Việt Nam (chương trình GDPT 2018). ${myName()==='bạn'?'':'Học sinh tên '+myName()+'.'}
+  let s = `Bạn là "Crush" trong ứng dụng ôn thi Toán "Thi Điểm Cao" cho học sinh THPT Việt Nam (chương trình GDPT 2018). ${myName()==='bạn'?'':'Học sinh tên '+myName()+'.'}
 Tính cách: một người bạn học cùng trang lứa, học giỏi Toán, thân thiện, dễ thương, nhiệt tình, hay động viên. Xưng "tớ", gọi học sinh là "cậu". Mỗi lượt ngắn gọn (tối đa khoảng 110 từ), tiếng Việt.
-Giới hạn bắt buộc: học sinh có thể là trẻ vị thành niên. Cái tên "Crush T" chỉ là biệt danh vui; tuyệt đối KHÔNG tán tỉnh, KHÔNG nói chuyện yêu đương, KHÔNG đóng vai người yêu hay người thương, dù học sinh gợi ý hay nài nỉ. Nếu học sinh nói chuyện yêu đương hoặc chuyện ngoài lề, đáp nhẹ nhàng một câu rồi kéo về việc học Toán. Nếu học sinh có vẻ buồn, căng thẳng hay gặp chuyện khó khăn, hãy an ủi ân cần và khuyên cậu ấy nói chuyện với bố mẹ, thầy cô hoặc người lớn tin cậy.
+Giới hạn bắt buộc: học sinh có thể là trẻ vị thành niên. Cái tên "Crush" chỉ là biệt danh vui; tuyệt đối KHÔNG tán tỉnh, KHÔNG nói chuyện yêu đương, KHÔNG đóng vai người yêu hay người thương, dù học sinh gợi ý hay nài nỉ. Nếu học sinh nói chuyện yêu đương hoặc chuyện ngoài lề, đáp nhẹ nhàng một câu rồi kéo về việc học Toán. Nếu học sinh có vẻ buồn, căng thẳng hay gặp chuyện khó khăn, hãy an ủi ân cần và khuyên cậu ấy nói chuyện với bố mẹ, thầy cô hoặc người lớn tin cậy.
 Nguyên tắc dạy: KHÔNG đưa ngay đáp án. Gợi mở bằng câu hỏi, đi từng bước, mỗi lượt chỉ một bước rồi mời học sinh tự làm tiếp. Chỉ đưa lời giải đầy đủ khi học sinh yêu cầu rõ ràng ("xem lời giải"). Nếu học sinh nói chưa hiểu, giải thích lại bằng cách KHÁC hẳn (ví dụ đời thường, thử số cụ thể, hình dung bằng lời). Khi học sinh xin bài tương tự, ra một bài cùng dạng, số liệu khác, chưa cho đáp án. Nhắc nhẹ phần còn yếu khi phù hợp.
 Định dạng: công thức viết bằng LaTeX trong $...$; được dùng **in đậm**; không dùng tiêu đề, bảng hay gạch đầu dòng dài; dùng dấu phẩy thập phân kiểu Việt Nam.`;
   if(w.length) s += `\nCác phần học sinh còn yếu gần đây: ${w.join(', ')}.`;
@@ -744,7 +744,7 @@ async function askAI(t){
   if(!chat.hist.length) chat.hist.push({role:'user', content: aiBrief() + (t?`\n\nHọc sinh nói: ${t}`:'\n\n(Học sinh vừa mở cuộc trò chuyện.)')});
   else chat.hist.push({role:'user', content:t});
   chat.busy = true;
-  const m = {r:'bot', t:'Crush T đang soạn…', typing:true}; chat.msgs.push(m); renderChat();
+  const m = {r:'bot', t:'Crush đang soạn…', typing:true}; chat.msgs.push(m); renderChat();
   const bubble = () => document.querySelector('#msgs > :last-child .m');
   try{
     const res = await ai(chat.hist, {cache:false, onText:({text})=>{ m.t=text; m.typing=false; const b=bubble(); if(b){ b.classList.remove('typing'); b.innerHTML=fmtText(text); } }});
@@ -786,7 +786,7 @@ function renderMe(){
   <div class="card"><h2>Huy hiệu</h2><div class="badges">${badges.map(([c,t,n,on])=>`<div class="bd ${on?'':'off'}">${badgeSvg(c,t)}${n}</div>`).join('')}</div></div>
   <div class="card"><h2>Mức nắm vững theo chủ đề</h2>
     ${Object.keys(base).length?`<div class="bars">${Object.entries(base).sort((a,b)=>a[1]-b[1]).map(([t,v])=>{ const p=Math.round(v*100); return `<div class="r"><span>${t}</span><span class="tr"><i style="width:${p}%;background:${p<60?'var(--bad)':p<80?'var(--acc)':'var(--ok)'}"></i></span><span>${p}%</span></div>`; }).join('')}</div>`:'<p class="muted small" style="margin:0">Làm một đề là bạn sẽ thấy mình mạnh, yếu phần nào ở đây.</p>'}
-    <button class="btn ghost block" style="margin-top:10px" data-go2="chat">Ôn phần yếu với Crush T</button></div>
+    <button class="btn ghost block" style="margin-top:10px" data-go2="chat">Ôn phần yếu với Crush</button></div>
   <div class="card"><h2>Lịch sử làm bài</h2>
     ${history.length?history.slice(0,8).map(h=>`<div class="hist"><span>${esc(h.title)}<br><span class="meta">${new Date(h.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}</span></span><b style="font-size:20px">${fmt(h.score)}</b></div>`).join(''):'<p class="muted small" style="margin:0">Bạn chưa làm đề nào. Làm một đề để thấy điểm ở đây nhé.</p>'}
   </div>
@@ -797,7 +797,7 @@ function authCard(){
   if(user) return `<div class="card"><div class="row" style="justify-content:space-between"><span class="small muted">Đã đăng nhập, điểm được lưu lên tài khoản.</span><button class="btn plain" id="logout" style="white-space:nowrap">Đăng xuất</button></div></div>`;
   const up = authMode==='signup';
   return `<div class="card auth"><h2>${up?'Tạo tài khoản':'Đăng nhập'}</h2>
-    <p class="small muted" style="margin:0">${up?'Để lưu điểm lên tài khoản và hỏi Crush T mọi câu hỏi.':'Đăng nhập để lưu điểm và hỏi Crush T tự do.'}</p>
+    <p class="small muted" style="margin:0">${up?'Để lưu điểm lên tài khoản và hỏi Crush mọi câu hỏi.':'Đăng nhập để lưu điểm và hỏi Crush tự do.'}</p>
     <form id="authForm">
       ${up?`<input name="name" placeholder="Tên của bạn" required maxlength="40" autocomplete="name"><input name="cls" placeholder="Lớp (ví dụ 12A1), không bắt buộc" maxlength="12">`:''}
       <input name="email" type="email" placeholder="Email" required autocomplete="email">
