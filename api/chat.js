@@ -7,7 +7,7 @@ const MODELS = (process.env.GEMINI_MODEL || 'gemini-flash-lite-latest,gemini-fla
 const MAX_TURNS = 30;        // số lượt tối đa trong một cuộc trò chuyện
 const MAX_CHARS = 8000;      // độ dài tối đa của một lượt
 const PER_MIN = 8;
-const TIMEOUT_MS = 20000;   // chờ mỗi mẫu AI tối đa 20 giây rồi thử mẫu khác           // số câu hỏi tối đa mỗi phút cho một người (giữ hạn mức miễn phí)
+const TIMEOUT_MS = 15000;   // chờ mỗi mẫu AI tối đa 15 giây rồi thử mẫu khác           // số câu hỏi tối đa mỗi phút cho một người (giữ hạn mức miễn phí)
 
 const hits = new Map();      // đếm lượt theo người dùng (chỉ trong bộ nhớ của máy chủ đang chạy)
 function tooMany(id) {
@@ -53,7 +53,10 @@ export default async function handler(req, res) {
   const contents = msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
 
   let quota = false; const errs = [];
-  for (const model of MODELS) {
+  const tries = [...MODELS, MODELS[0]];   // thử lại mẫu đầu một lần vì Gemini hay báo bận (503) trong chốc lát
+  for (let i = 0; i < tries.length; i++) {
+    const model = tries[i];
+    if (i === tries.length - 1) await new Promise(r => setTimeout(r, 1500));
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
         method: 'POST',
