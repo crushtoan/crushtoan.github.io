@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Crush Toán</title>
-<meta name="description" content="Crush Toán: thi thử Toán THPT theo cấu trúc BGD, chấm điểm ngay, có Crush T giảng từng bước.">
+<title>Thi Điểm Cao</title>
+<meta name="description" content="Thi Điểm Cao: thi thử Toán THPT theo cấu trúc BGD, chấm điểm ngay, có Crush T giảng từng bước.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -185,14 +185,14 @@ body.exam-mode .app{padding-bottom:20px}
 <body>
 <div class="app">
 <header class="top">
-  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2453d8"/><path d="M9 22a11 11 0 0 0 22 0" fill="#fff"/><circle cx="14.5" cy="16" r="2.6" fill="#fff"/><circle cx="25.5" cy="16" r="2.6" fill="#fff"/><path d="M15 25.5q5 4 10 0" stroke="#f2522e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Crush Toán</div>
+  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2453d8"/><path d="M9 22a11 11 0 0 0 22 0" fill="#fff"/><circle cx="14.5" cy="16" r="2.6" fill="#fff"/><circle cx="25.5" cy="16" r="2.6" fill="#fff"/><path d="M15 25.5q5 4 10 0" stroke="#f2522e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Thi Điểm Cao</div>
   <button class="ib" id="btnBell" aria-label="Thông báo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
   <button class="ib" id="btnChatTop" aria-label="Crush T"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
 </header>
 
 <main>
-<section class="view on" id="v-feed" aria-label="Chọn kỳ thi"></section>
-<section class="view" id="v-exams" aria-label="Thi thử"></section>
+<section class="view on" id="v-feed" aria-label="Bảng tin"></section>
+<section class="view" id="v-exams" aria-label="Kỳ thi"></section>
 <section class="view" id="v-take" aria-label="Làm bài"></section>
 <section class="view" id="v-result" aria-label="Kết quả"></section>
 <section class="view" id="v-chat" aria-label="Crush T"></section>
@@ -201,8 +201,8 @@ body.exam-mode .app{padding-bottom:20px}
 </div>
 
 <nav class="tabs" aria-label="Điều hướng"><div>
-  <button data-go="feed" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Kỳ thi</button>
-  <button data-go="exams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Thi thử</button>
+  <button data-go="feed" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Bảng tin</button>
+  <button data-go="exams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Kỳ thi</button>
   <button data-go="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01" stroke-width="3" stroke-linecap="round"/></svg>Crush T</button>
   <button data-go="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Hồ sơ</button>
 </div></nav>
@@ -445,16 +445,33 @@ const CATS = [
  ].map(it=>{ const e = EXAMS.find(x=>x.title===it.t); return e?{exam:e.id}:it; })}))}
 ];
 let homeCat = null;
+const POSTS = [
+ {id:'p1', n:'Thầy Hùng', c:'#2453d8', t:'2 giờ', x:'Mẹo phần Đúng/Sai: đọc kĩ từng ý a, b, c, d như 4 câu riêng. Đúng 1 ý được 0,1 điểm, đúng cả 4 ý được trọn 1 điểm, nên đừng bỏ trống ý nào nhé!', l:128, m:14},
+ {id:'p2', n:'Lan Anh · 12A2', c:'#f2522e', t:'5 giờ', x:'Hôm nay mình làm đề THPT QG luyện số 1 được 8,25 điểm 🎉 Phần trả lời ngắn vẫn còn sai 1 câu tích phân, ai có mẹo không?', l:86, m:21},
+ {id:'p3', n:'Crush T', c:'#141a27', t:'Hôm qua', x:'Câu hỏi nhanh: hàm số $y=x^3-3x$ có mấy điểm cực trị? Làm thử rồi hỏi tớ cách giải nếu cần nha.', l:203, m:47}
+];
 function renderFeed(){
-  const v = $('#v-feed');
-  const cat = homeCat && CATS.find(c=>c.k===homeCat);
-  if(!cat){
-    v.innerHTML = `<h1 class="home-h">📚 Chọn kỳ thi</h1>
-    <div class="cats">${CATS.map(c=>`<div class="card cat"><div class="ct"><span aria-hidden="true">${c.icon}</span>${c.t}</div><p>${c.s}</p><button class="btn" data-cat="${c.k}">Làm bài</button></div>`).join('')}</div>`;
-    return;
-  }
+  const v = $('#v-feed'); const st = streak();
+  const today = history.some(h=>new Date(h.at).toDateString()===new Date().toDateString());
+  v.innerHTML = `<div class="hero">${FLAME}
+    <span class="pill">🔥 Chuỗi ${st} ngày</span>
+    <h1 style="margin-top:10px;max-width:70%">${today?'Hôm nay cậu đã luyện đề rồi!':'Luyện 1 đề hôm nay nhé!'}</h1>
+    <p style="max-width:70%">${today?'Giữ phong độ, mai làm tiếp để kéo dài chuỗi.':'Mỗi ngày một đề để giữ chuỗi ngày học.'}</p>
+    <button class="btn" data-go="exams">Vào kỳ thi</button></div>
+  <div class="stories">${EXAMS.map(e=>`<button class="story" style="background:${e.color}" data-exam="${e.id}"><b>${e.grade}</b>${e.title}<small>${e.min} phút</small></button>`).join('')}
+    <button class="story" style="background:#f2522e" data-go2="chat"><b>T</b>Hỏi Crush T<small>Giảng từng bước</small></button></div>
+  <div class="card"><div class="row">${BUDDY.replace('<svg','<svg style="width:34px;height:34px;flex:none"')}<div><div class="nm">Mẹo của Crush T</div><div class="meta">Hôm nay</div></div></div>
+    <div class="tip">Làm xong phần trắc nghiệm thì quay lại câu khó sau, đừng để một câu ăn hết thời gian của cả đề.</div></div>
+  ${POSTS.map(p=>`<div class="card post"><div class="row"><div class="av sm" style="background:${p.c}">${initials(p.n.split(' · ')[0])}</div><div><div class="nm">${p.n}</div><div class="meta">${p.t}</div></div></div>
+    <p>${p.x}</p>
+    <div class="stat"><span>👍 ${p.l+(liked[p.id]?1:0)}</span><span>${p.m} bình luận</span></div>
+    <div class="acts"><button data-like="${p.id}" class="${liked[p.id]?'liked':''}">${ICON.like}Thích</button><button data-soon>${ICON.cmt}Bình luận</button><button data-soon>${ICON.share}Chia sẻ</button></div></div>`).join('')}
+  <p class="sample">Các bài đăng trên là bài mẫu để minh hoạ; tính năng đăng bài sắp có.</p>`;
+  math(v);
+}
+function renderCat(cat){
   const best = id => { const h=history.filter(x=>x.id===id); return h.length?Math.max(...h.map(x=>x.score)):null; };
-  v.innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-cat="" style="padding:0 12px">‹ Quay lại</button></div>
+  $('#v-exams').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-cat="" style="padding:0 12px">‹ Quay lại</button></div>
   <h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>
   ${cat.subs.map(s=>`<div class="card sub"><h2 style="margin-bottom:2px">${s.t}</h2><div class="meta">${s.s}</div>
     ${s.items.map(it=>{ const e = it.exam && EXAMS.find(x=>x.id===it.exam);
@@ -470,12 +487,16 @@ function structBar(e){
   <div class="legend">${c.mc?`<span><i style="background:${PCOL.mc}"></i>${c.mc} trắc nghiệm</span>`:''}${c.tf?`<span><i style="background:${PCOL.tf}"></i>${c.tf} đúng/sai</span>`:''}${c.sa?`<span><i style="background:${PCOL.sa}"></i>${c.sa} trả lời ngắn</span>`:''}</div>`;
 }
 function renderExams(){
+  const cat = homeCat && CATS.find(c=>c.k===homeCat);
+  if(cat){ renderCat(cat); return; }
   const best = id => { const h=history.filter(x=>x.id===id); return h.length?Math.max(...h.map(x=>x.score)):null; };
   const list = EXAMS.filter(e=>filter==='all'||e.kind===filter);
   const lock = LOCKED.filter(e=>filter==='all'||e.kind===filter);
   $('#v-exams').innerHTML = `
-  <h1 style="margin:6px 4px 4px">Thi thử</h1>
+  <h1 style="margin:6px 4px 4px">Kỳ thi</h1>
   <p class="muted" style="margin:0 4px 12px">Bám sát chương trình GDPT 2018. Chấm điểm ngay khi nộp bài.</p>
+  <div class="cats">${CATS.map(c=>`<div class="card cat"><div class="ct"><span aria-hidden="true">${c.icon}</span>${c.t}</div><p>${c.s}</p><button class="btn" data-cat="${c.k}">Làm bài</button></div>`).join('')}</div>
+  <h2 style="margin:8px 4px 10px">Tất cả đề</h2>
   <div class="chips" role="group" aria-label="Lọc đề">
     ${[['all','Tất cả'],['gk','Giữa kì'],['ck','Cuối kì'],['qg','THPT Quốc gia']].map(([k,t])=>`<button class="chip" data-filter="${k}" aria-pressed="${filter===k}">${t}</button>`).join('')}
   </div>
@@ -703,7 +724,7 @@ function solution(q){
 /* --- Hỏi Claude (khi trang được phép) --- */
 function aiBrief(){
   const c = chat.ctx, w = weakTopics();
-  let s = `Bạn là "Crush T" trong ứng dụng ôn thi Toán "Crush Toán" cho học sinh THPT Việt Nam (chương trình GDPT 2018). ${myName()==='bạn'?'':'Học sinh tên '+myName()+'.'}
+  let s = `Bạn là "Crush T" trong ứng dụng ôn thi Toán "Thi Điểm Cao" cho học sinh THPT Việt Nam (chương trình GDPT 2018). ${myName()==='bạn'?'':'Học sinh tên '+myName()+'.'}
 Tính cách: một người bạn học cùng trang lứa, học giỏi Toán, thân thiện, dễ thương, nhiệt tình, hay động viên. Xưng "tớ", gọi học sinh là "cậu". Mỗi lượt ngắn gọn (tối đa khoảng 110 từ), tiếng Việt.
 Giới hạn bắt buộc: học sinh có thể là trẻ vị thành niên. Cái tên "Crush T" chỉ là biệt danh vui; tuyệt đối KHÔNG tán tỉnh, KHÔNG nói chuyện yêu đương, KHÔNG đóng vai người yêu hay người thương, dù học sinh gợi ý hay nài nỉ. Nếu học sinh nói chuyện yêu đương hoặc chuyện ngoài lề, đáp nhẹ nhàng một câu rồi kéo về việc học Toán. Nếu học sinh có vẻ buồn, căng thẳng hay gặp chuyện khó khăn, hãy an ủi ân cần và khuyên cậu ấy nói chuyện với bố mẹ, thầy cô hoặc người lớn tin cậy.
 Nguyên tắc dạy: KHÔNG đưa ngay đáp án. Gợi mở bằng câu hỏi, đi từng bước, mỗi lượt chỉ một bước rồi mời học sinh tự làm tiếp. Chỉ đưa lời giải đầy đủ khi học sinh yêu cầu rõ ràng ("xem lời giải"). Nếu học sinh nói chưa hiểu, giải thích lại bằng cách KHÁC hẳn (ví dụ đời thường, thử số cụ thể, hình dung bằng lời). Khi học sinh xin bài tương tự, ra một bài cùng dạng, số liệu khác, chưa cho đáp án. Nhắc nhẹ phần còn yếu khi phù hợp.
@@ -792,10 +813,10 @@ function authCard(){
 document.addEventListener('click', ev => {
   const b = ev.target.closest('button'); if(!b) { if(ev.target.id==='modal') closeModal(); return; }
   const d = b.dataset;
-  if(d.go){ if(d.go==='feed') homeCat=null; go(d.go); return; }
+  if(d.go){ if(d.go==='exams') homeCat=null; go(d.go); return; }
   if(d.go2){ if(d.go2==='chat') chat=null; go(d.go2); return; }
   if(d.exam){ if(d.exam==='chat'){ chat=null; go('chat'); } else startExam(d.exam); return; }
-  if(d.cat!==undefined){ homeCat=d.cat||null; renderFeed(); window.scrollTo(0,0); return; }
+  if(d.cat!==undefined){ homeCat=d.cat||null; renderExams(); window.scrollTo(0,0); return; }
   if(d.filter){ filter=d.filter; renderExams(); return; }
   if(d.like){ liked[d.like]=!liked[d.like]; store.set('liked',liked); renderFeed(); return; }
   if(d.soon!==undefined){ toast('Tính năng này sắp có nhé.'); return; }

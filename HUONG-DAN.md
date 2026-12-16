@@ -1,4 +1,4 @@
-# Đưa "Crush Toán" lên mạng, miễn phí hoàn toàn
+# Đưa "Thi Điểm Cao" lên mạng, miễn phí hoàn toàn
 
 Bạn cần 4 tài khoản miễn phí: **GitHub** (cất mã và hiện trang web tại **crushtoan.github.io**), **Supabase** (đăng nhập + lưu điểm), **Google AI Studio** (chatbot AI), **Vercel** (chạy phần máy chủ của chatbot). Không cần thẻ ngân hàng.
 
