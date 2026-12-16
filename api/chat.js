@@ -2,13 +2,14 @@ import { cors } from './_cors.js';
 // Chatbot "Crush": nhận hội thoại từ trình duyệt, gọi Google Gemini ở phía máy chủ.
 // Khoá GEMINI_API_KEY chỉ nằm trong biến môi trường của Vercel, không bao giờ gửi xuống trình duyệt.
 
-// Mẫu mạnh (flash) trước, có suy nghĩ ngắn để giải Toán chính xác; bận hoặc chậm thì chuyển sang mẫu nhẹ (flash-lite).
-const MODELS = (process.env.GEMINI_MODEL || 'gemini-2.5-flash,gemini-flash-lite-latest')
+// Thử lần lượt (đo ngày 16/12/2026 trên gói miễn phí): Gemini 3 Flash nhanh và giỏi Toán nhất; các mẫu khác để dự phòng khi bận (503) hoặc hết lượt (429).
+const MODELS = (process.env.GEMINI_MODEL || 'gemini-3-flash-preview,gemini-3.8-flash,gemini-3.1-flash-lite,gemini-flash-lite-latest')
   .split(',').map(s => s.trim()).filter(Boolean);
 const MAX_TURNS = 30;        // số lượt tối đa trong một cuộc trò chuyện
 const MAX_CHARS = 8000;      // độ dài tối đa của một lượt
 const PER_MIN = 8;           // số câu hỏi tối đa mỗi phút cho một người (giữ hạn mức miễn phí)
-const TIMEOUT_MS = 25000;    // chờ mỗi mẫu AI tối đa 25 giây rồi thử mẫu khác
+const TIMEOUT_MS = 20000;    // chờ mỗi mẫu AI tối đa 20 giây rồi thử mẫu khác
+const TOTAL_MS = 50000;      // tổng thời gian chờ tối đa cho một câu trả lời
 const MAX_SYSTEM = 12000;    // độ dài tối đa của lời dặn hệ thống
 
 const hits = new Map();      // đếm lượt theo người dùng (chỉ trong bộ nhớ của máy chủ đang chạy)
@@ -70,10 +71,12 @@ export default async function handler(req, res) {
   }
 
   let quota = false; const errs = [];
-  const tries = [...MODELS, MODELS[MODELS.length - 1]];   // thử lại mẫu nhẹ một lần vì Gemini hay báo bận (503) trong chốc lát
+  const t0 = Date.now();
+  const tries = [...MODELS, MODELS[0]];   // thử lại mẫu đầu một lần vì Gemini hay báo bận (503) trong chốc lát
   for (let i = 0; i < tries.length; i++) {
     const model = tries[i];
-    if (i === tries.length - 1) await new Promise(r => setTimeout(r, 1500));
+    if (Date.now() - t0 > TOTAL_MS - TIMEOUT_MS) break;
+    if (i === tries.length - 1) await new Promise(r => setTimeout(r, 1000));
     try {
       let r = await ask(model, 'level');
       if (r.status === 400) r = await ask(model, 'budget');   // mẫu không hiểu kiểu cấu hình suy nghĩ này
@@ -82,7 +85,7 @@ export default async function handler(req, res) {
       if (!r.ok) { const t = (await r.text()).slice(0, 300); console.error('Gemini', model, r.status, t); errs.push(model + ' ' + r.status); continue; }
       const data = await r.json();
       const text = (data.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
-      if (text) return res.status(200).json({ text, model, skipped: errs });
+      if (text) return res.status(200).json({ text, model });
       errs.push(model + ' empty ' + (data.candidates?.[0]?.finishReason || ''));
     } catch (e) { console.error('Gemini', model, e.message); errs.push(model + ' ' + e.name); }
   }
