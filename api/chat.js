@@ -3,7 +3,7 @@ import { cors } from './_cors.js';
 // Khoá GEMINI_API_KEY chỉ nằm trong biến môi trường của Vercel, không bao giờ gửi xuống trình duyệt.
 
 // Mẫu mạnh (flash) trước, có suy nghĩ ngắn để giải Toán chính xác; bận hoặc chậm thì chuyển sang mẫu nhẹ (flash-lite).
-const MODELS = (process.env.GEMINI_MODEL || 'gemini-flash-latest,gemini-flash-lite-latest')
+const MODELS = (process.env.GEMINI_MODEL || 'gemini-2.5-flash,gemini-flash-lite-latest')
   .split(',').map(s => s.trim()).filter(Boolean);
 const MAX_TURNS = 30;        // số lượt tối đa trong một cuộc trò chuyện
 const MAX_CHARS = 8000;      // độ dài tối đa của một lượt
