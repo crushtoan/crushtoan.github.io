@@ -1,0 +1,93 @@
+# Đưa "Crush Toán" lên mạng, miễn phí hoàn toàn
+
+Bạn cần 4 tài khoản miễn phí: **GitHub** (cất mã và hiện trang web tại **crushtoan.github.io**), **Supabase** (đăng nhập + lưu điểm), **Google AI Studio** (chatbot AI), **Vercel** (chạy phần máy chủ của chatbot). Không cần thẻ ngân hàng.
+
+**Vì sao cần cả Vercel?** GitHub Pages chỉ hiện được trang tĩnh, không chạy được phần máy chủ giữ khoá AI (thư mục `api`). Nên trang web nằm ở `crushtoan.github.io`, còn chatbot gọi sang máy chủ nhỏ ở `crushtoan.vercel.app`. Cả hai lấy mã từ cùng một kho GitHub, sửa một chỗ là cả hai tự cập nhật.
+
+Trong thư mục này có:
+
+| Tệp | Là gì |
+|---|---|
+| `index.html` | Toàn bộ giao diện web (đề thi, chấm điểm, Crush T, hồ sơ) |
+| `api/chat.js` | Máy chủ nhỏ gọi AI Gemini. Khoá AI nằm ở đây, trình duyệt không thấy được |
+| `api/config.js` | Báo cho trang web biết đã bật đăng nhập và AI chưa |
+| `api/_cors.js` | Cho phép trang ở crushtoan.github.io gọi máy chủ Vercel |
+| `supabase-setup.sql` | Đoạn lệnh tạo bảng lưu điểm, dán vào Supabase một lần |
+| `package.json` | Tệp kĩ thuật, để nguyên |
+
+> Bạn không cần sửa chữ nào trong mã. Mọi khoá bí mật chỉ dán vào trang cài đặt của Vercel (bước 4).
+
+---
+
+## Bước 1. Đưa mã lên kho crushtoan.github.io
+
+Nếu Claude đã có quyền vào kho thì Claude đẩy mã giúp, bạn bỏ qua mục 1–2 dưới đây.
+
+1. Vào kho `github.com/crushtoan/crushtoan.github.io` → **Add file → Upload files**.
+2. Giải nén tệp zip, **kéo tất cả tệp và thư mục `api`** (không kéo thư mục cha) vào ô tải lên → **Commit changes**.
+3. Vào **Settings → Pages**: mục *Source* chọn **Deploy from a branch**, *Branch* chọn **main** và **/ (root)** → **Save**. Khoảng 1–2 phút sau mở `https://crushtoan.github.io` là thấy web (lúc này chưa có đăng nhập và AI, làm tiếp các bước dưới).
+
+> Kho `*.github.io` miễn phí phải để **Public**, ai cũng xem được mã. Không sao, vì trong mã không có khoá bí mật nào; khoá chỉ nằm trên Vercel.
+
+## Bước 2. Supabase (đăng nhập + lưu điểm)
+
+1. Vào **supabase.com** → **Start your project** → đăng nhập bằng GitHub cho nhanh.
+2. **New project**: đặt tên `crushtoan`, tự đặt một mật khẩu cơ sở dữ liệu (lưu lại), **Region: Southeast Asia (Singapore)** cho nhanh ở Việt Nam, gói **Free**. Bấm **Create** và đợi 1–2 phút.
+3. Menu trái → **SQL Editor** → mở tệp `supabase-setup.sql`, chép toàn bộ, dán vào, bấm **Run**. Thấy "Success" là xong.
+4. Menu trái → **Authentication** → **Sign In / Providers** (hoặc **Providers → Email**): **tắt "Confirm email"** rồi **Save**.
+   *Lí do: gói miễn phí chỉ gửi được vài email mỗi giờ, tắt đi thì học sinh đăng kí xong dùng được ngay.*
+5. Bấm nút **Connect** ở trên cùng (hoặc **Project Settings → API Keys**), chép lại 2 thứ:
+   - **Project URL**, dạng `https://abcxyz.supabase.co`
+   - **Publishable key** (bắt đầu bằng `sb_publishable_…`; nếu chỉ thấy **anon key** thì lấy cái đó)
+   - ⚠️ **KHÔNG** dùng `secret` hay `service_role` key.
+
+## Bước 3. Khoá AI Gemini (miễn phí)
+
+1. Vào **aistudio.google.com**, đăng nhập bằng tài khoản Google.
+2. Bấm **Get API key** → **Create API key**. Chép chuỗi khoá (dạng `AIza…`).
+3. Giữ kín khoá này, đừng gửi cho ai và đừng dán vào mã.
+
+> Gói miễn phí có giới hạn số câu hỏi mỗi ngày. Khi hết lượt, Crush T tự chuyển sang lời giảng soạn sẵn, hôm sau lại hỏi được tiếp. Google có thể dùng nội dung hỏi ở gói miễn phí để cải thiện sản phẩm, nên nhắc học sinh không gõ thông tin cá nhân vào chat.
+
+## Bước 4. Vercel (máy chủ cho chatbot)
+
+1. Vào **vercel.com** → **Sign Up** → chọn gói **Hobby** (miễn phí) → **Continue with GitHub**, đăng nhập bằng tài khoản GitHub có kho `crushtoan.github.io`.
+2. Bấm **Add New… → Project**, tìm kho `crushtoan.github.io` → **Import** (nếu không thấy, bấm "Adjust GitHub App Permissions" để cho Vercel xem kho).
+3. Ở ô **Project Name**, gõ đúng **`crushtoan`** (để có địa chỉ `crushtoan.vercel.app`).
+4. Mở mục **Environment Variables**, thêm 3 dòng (Key bên trái, Value bên phải):
+
+   | Key | Value |
+   |---|---|
+   | `GEMINI_API_KEY` | khoá `AIza…` ở bước 3 |
+   | `SUPABASE_URL` | Project URL ở bước 2 |
+   | `SUPABASE_ANON_KEY` | Publishable (hoặc anon) key ở bước 2 |
+
+5. Bấm **Deploy**. Xong, mở **Settings → Domains** của dự án xem địa chỉ có đúng là `crushtoan.vercel.app` không.
+   ⚠️ Nếu Vercel đặt tên khác (ví dụ `crushtoan-abc.vercel.app` vì tên bị trùng), báo Claude để sửa một dòng trong `index.html`.
+6. Quay lại Supabase → **Authentication → URL Configuration** → **Site URL** dán `https://crushtoan.github.io` → **Save**.
+
+> Web cũng chạy đầy đủ ở `crushtoan.vercel.app`, nhưng địa chỉ chính để gửi học sinh là `crushtoan.github.io`.
+
+## Bước 5. Thử ngay
+
+1. Mở `https://crushtoan.github.io` trên điện thoại.
+2. Vào tab **Hồ sơ** → **Tạo tài khoản** → điền tên, email, mật khẩu.
+3. Làm một đề, nộp bài, bấm vào câu sai → Crush T phải ghi "dùng AI để trả lời".
+4. Vào Supabase → **Table Editor → results**: thấy điểm vừa làm là thành công.
+
+---
+
+## Hay gặp
+
+- **Chat ghi "đang dùng lời giảng soạn sẵn" dù đã đăng nhập** → kiểm tra lại `GEMINI_API_KEY` trên Vercel. Sửa biến xong phải vào **Deployments → … → Redeploy** thì mới có hiệu lực.
+- **Không thấy ô đăng nhập ở tab Hồ sơ** → kiểm tra `SUPABASE_URL` và `SUPABASE_ANON_KEY`, rồi Redeploy.
+- **Đăng kí báo "Mở email để xác nhận"** → bạn chưa tắt "Confirm email" (bước 2.4).
+- **Supabase báo dự án bị tạm dừng (paused)** → gói miễn phí tự tạm dừng nếu 7 ngày không ai dùng. Vào Supabase bấm **Restore** là chạy lại, dữ liệu vẫn còn.
+- **Muốn đổi đề / thêm câu hỏi** → câu hỏi nằm trong `index.html`, phần `const EXAMS = [`. Sửa trên GitHub (bấm tệp → biểu tượng bút chì → Commit), Vercel tự cập nhật web sau khoảng 1 phút.
+
+## Giới hạn của các gói miễn phí (nên biết)
+
+- **Vercel Hobby**: miễn phí cho dự án cá nhân, phi thương mại. Nếu sau này thu tiền học sinh thì cần gói trả phí.
+- **Supabase Free**: đủ cho vài chục nghìn học sinh đăng nhập mỗi tháng; tạm dừng sau 7 ngày không hoạt động.
+- **Gemini Free**: giới hạn lượt hỏi mỗi phút và mỗi ngày (xem tại aistudio.google.com, mục Rate limit). Web tự giới hạn mỗi học sinh 8 câu/phút và chỉ người đã đăng nhập mới hỏi AI được, để người lạ không dùng hết lượt.
+- **Tên miền**: miễn phí là `crushtoan.github.io`. Muốn tên riêng như `crushtoan.vn` thì phải mua (khoảng vài trăm nghìn/năm) rồi gắn vào Vercel.

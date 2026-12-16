@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crush Toán</title>
+<meta name="description" content="Crush Toán: thi thử Toán THPT theo cấu trúc BGD, chấm điểm ngay, có Crush T giảng từng bước.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f1efea,#11141c);--card:light-dark(#fff,#1b1f2b);--ink:light-dark(#141a27,#eef0f6);--mut:light-dark(#5b6272,#a4abbc);
+--line:light-dark(#e4e0d8,#2a3043);--pri:light-dark(#2453d8,#7f9dff);--pri-ink:light-dark(#fff,#0d1430);--soft:light-dark(#e7ecff,#222d52);
+--acc:light-dark(#f2522e,#ff7a5c);--accsoft:light-dark(#ffe9e2,#3a2220);--ok:light-dark(#178a52,#4fd18e);--oksoft:light-dark(#e2f5ea,#16301f);
+--bad:light-dark(#d4313a,#ff6b72);--badsoft:light-dark(#fde6e7,#3a1d21);--sh:0 1px 2px rgb(0 0 0/.06),0 2px 10px rgb(0 0 0/.04)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.app{max-width:600px;margin:0 auto;min-height:100%;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+header.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-left,0px)) 10px max(16px,env(safe-area-inset-right,0px));padding-top:max(10px,env(safe-area-inset-top,0px))}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;color:var(--pri);letter-spacing:-.02em;flex:1}
+.logo svg{width:32px;height:32px;flex:none}
+.ib{width:40px;height:40px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}
+.ib svg{width:20px;height:20px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs div{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;font-size:12.5px;font-weight:600;color:var(--mut);min-height:58px;position:relative}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button[aria-current=page]{color:var(--pri)}
+nav.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--pri)}
+main{padding:12px 12px 0}
+section.view{display:none}section.view.on{display:block}
+.card{background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:14px 16px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:10px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;font-size:15px}
+.av.sm{width:34px;height:34px;font-size:13px}
+.nm{font-weight:700;line-height:1.25}.meta{font-size:13px;color:var(--mut)}
+h1{font-size:30px;line-height:1.08;margin:4px 0 6px;letter-spacing:-.02em}
+h2{font-size:19px;margin:0 0 8px;line-height:1.25}
+.muted{color:var(--mut)}.small{font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:10px;background:var(--pri);color:var(--pri-ink);font-weight:700}
+.btn.ghost{background:var(--soft);color:var(--pri)}
+.btn.plain{background:var(--bg);color:var(--ink)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.hero{background:var(--pri);color:#fff;border-radius:16px;padding:18px 18px 16px;margin-bottom:12px;position:relative;overflow:hidden}
+.hero h1{color:#fff}
+.hero p{margin:0 0 12px;opacity:.92}
+.hero .flame{position:absolute;right:-6px;top:-8px;width:130px;height:130px;opacity:.98}
+.hero .btn{background:#fff;color:#1d3fb0}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgb(255 255 255/.18);padding:4px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.prog{height:8px;border-radius:99px;background:rgb(255 255 255/.25);overflow:hidden;margin:6px 0 14px;max-width:70%}
+.prog i{display:block;height:100%;background:#fff;border-radius:99px}
+.stories{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;margin-bottom:2px}
+.story{flex:none;width:104px;height:150px;border-radius:14px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;font-weight:700;font-size:14px;line-height:1.2;text-align:left;scroll-snap-align:start;position:relative;overflow:hidden}
+.story small{display:block;font-weight:500;font-size:12.5px;opacity:.9;margin-top:2px}
+.story b{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;font-size:12px;background:rgb(0 0 0/.18)}
+.post p{margin:10px 0}
+.post .acts{display:flex;border-top:1px solid var(--line);margin:10px -6px -6px;padding-top:4px}
+.post .acts button{flex:1;min-height:42px;border-radius:8px;font-weight:600;font-size:14px;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:6px}
+.post .acts button.liked{color:var(--pri)}
+.post .acts svg{width:19px;height:19px}
+.stat{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:8px}
+.embed{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:8px}
+.embed .band2{padding:14px;color:#fff}
+.embed .band2 strong{display:block;font-size:19px;line-height:1.2}
+.embed .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;flex-wrap:wrap}
+.score-chip{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.tip{background:var(--accsoft);border-radius:12px;padding:12px 14px;margin-top:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14.5px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.exam{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+.exam .ic{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;line-height:1;text-align:center}
+.exam .ic small{display:block;font-size:11px;font-weight:600;margin-top:3px;opacity:.9}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.tag{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--mut)}
+.struct{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:10px 0 4px;gap:2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--mut)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
+/* exam screen */
+.ex-top{position:sticky;top:0;z-index:25;background:var(--card);border-bottom:1px solid var(--line);padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top,0px))}
+.ex-top .row{justify-content:space-between}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:18px;padding:6px 12px;border-radius:10px;background:var(--soft);color:var(--pri);display:flex;align-items:center;gap:6px}
+.timer.low{background:var(--badsoft);color:var(--bad)}
+.timer svg{width:18px;height:18px}
+.qnav{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px}
+.qnav button{flex:none;width:38px;height:38px;border-radius:10px;background:var(--bg);font-weight:700;font-size:14px;border:2px solid transparent}
+.qnav button.done{background:var(--soft);color:var(--pri)}
+.qnav button.cur{border-color:var(--pri)}
+.part{font-size:13px;font-weight:700;color:var(--acc);margin-bottom:4px}
+.qtext{font-size:17px;margin:0 0 14px;line-height:1.6}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);margin-bottom:9px;min-height:52px}
+.opt b{width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none;font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--pri);background:var(--soft)}
+.opt[aria-pressed=true] b{background:var(--pri);color:var(--pri-ink)}
+.tf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.tf .lab{font-weight:700;margin-right:4px}
+.tfb{display:flex;gap:6px}
+.tfb button{width:52px;height:42px;border-radius:10px;border:2px solid var(--line);font-weight:700;font-size:14px}
+.tfb button[aria-pressed=true].t{background:var(--ok);border-color:var(--ok);color:#fff}
+.tfb button[aria-pressed=true].f{background:var(--bad);border-color:var(--bad);color:#fff}
+input.sa{width:100%;font-size:20px;font-weight:700;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);text-align:center;letter-spacing:.04em}
+input.sa:focus{border-color:var(--pri);outline:none}
+.exfoot{display:flex;gap:10px;margin:14px 0}
+.exfoot .btn{flex:1}
+/* result */
+.res-hero{text-align:center;padding:22px 16px}
+.big{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--pri)}
+.bars .r{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.bars .tr{height:10px;border-radius:99px;background:var(--bg);overflow:hidden}
+.bars .tr i{display:block;height:100%;border-radius:99px;background:var(--pri)}
+.bars .r span:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.rq{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line);text-align:left;width:100%}
+.rq .mk{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff}
+.rq .mk.ok{background:var(--ok)}.rq .mk.no{background:var(--bad)}.rq .mk.half{background:var(--acc)}
+.rq .q{font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rq .ask{margin-top:6px;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--pri);background:var(--soft);border-radius:99px;padding:6px 12px}
+.badge-new{display:flex;align-items:center;gap:12px;background:var(--accsoft);border-radius:12px;padding:12px}
+/* chat */
+.chat-wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 140px)}
+.ctx{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;border-left:4px solid var(--acc)}
+.msgs{flex:1;display:flex;flex-direction:column;gap:8px;padding-bottom:8px}
+.m{max-width:86%;padding:10px 13px;border-radius:18px;line-height:1.55;font-size:15.5px;overflow-wrap:anywhere}
+.m.bot{background:var(--card);border-bottom-left-radius:6px;align-self:flex-start;box-shadow:var(--sh)}
+.m.me{background:var(--pri);color:var(--pri-ink);border-bottom-right-radius:6px;align-self:flex-end}
+.m .katex{font-size:1.05em}
+.m.typing{color:var(--mut);font-style:italic}
+.botrow{display:flex;gap:8px;align-items:flex-end}
+.botrow svg{width:30px;height:30px;flex:none}
+.qr{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
+.qr button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--pri);color:var(--pri);font-weight:600;font-size:14px;background:var(--card)}
+.composer{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;background:var(--bg);padding:8px 0 10px}
+.composer input{flex:1;min-height:46px;border-radius:99px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-size:16px}
+.composer button{width:46px;height:46px;border-radius:50%;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;flex:none}
+.composer svg{width:20px;height:20px}
+.mode{font-size:12.5px;color:var(--mut);text-align:center;margin:2px 0 8px}
+/* profile */
+.cover{height:110px;border-radius:16px 16px 0 0;background:var(--pri);position:relative;overflow:hidden}
+.prof{border-radius:0 0 16px 16px;padding-top:0}
+.prof .av{width:88px;height:88px;font-size:30px;border:4px solid var(--card);margin-top:-44px;position:relative;z-index:1}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpis div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.kpis b{display:block;font-size:22px;line-height:1.2}
+.kpis span{font-size:12.5px;color:var(--mut)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.bd{text-align:center;font-size:13px;font-weight:600;line-height:1.3}
+.bd svg{width:64px;height:64px;display:block;margin:0 auto 4px}
+.bd.off{opacity:.38}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:12.5px;color:var(--mut)}
+.week i{display:block;height:34px;border-radius:10px;background:var(--bg);margin-top:4px}
+.week i.on{background:var(--acc)}
+.hist{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:60;background:rgb(10 14 25/.55);display:none;align-items:flex-end;justify-content:center;padding:12px}
+.modal.on{display:flex}
+.sheet{background:var(--card);border-radius:18px;padding:20px;max-width:440px;width:100%;margin-bottom:env(safe-area-inset-bottom,0px)}
+.sheet .row{margin-top:14px}.sheet .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.sample{font-size:12.5px;color:var(--mut);text-align:center;margin:4px 0 16px}
+body.exam-mode header.top,body.exam-mode nav.tabs{display:none}
+body.exam-mode .app{padding-bottom:20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.auth input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:8px}
+.auth .err{color:var(--bad);font-size:14px;margin:8px 0 0}
+.linkbtn{color:var(--pri);font-weight:700;text-decoration:underline;padding:0}
+.home-h{text-align:center;font-size:26px;margin:10px 0 14px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{text-align:center;display:flex;flex-direction:column;align-items:center;margin:0;padding:18px 12px}
+.cat .ct{font-weight:800;font-size:19px;display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}
+.cat .ct span{font-size:30px;line-height:1}
+.cat p{margin:6px 0 14px;color:var(--mut);font-size:14px;flex:1}
+.sub .it{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.sub .it:first-of-type{margin-top:10px}
+.sub .it.off .nm{color:var(--mut)}
+.sub .it .btn{flex:none}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2453d8"/><path d="M9 22a11 11 0 0 0 22 0" fill="#fff"/><circle cx="14.5" cy="16" r="2.6" fill="#fff"/><circle cx="25.5" cy="16" r="2.6" fill="#fff"/><path d="M15 25.5q5 4 10 0" stroke="#f2522e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Crush Toán</div>
+  <button class="ib" id="btnBell" aria-label="Thông báo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+  <button class="ib" id="btnChatTop" aria-label="Crush T"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
+</header>
+
+<main>
+<section class="view on" id="v-feed" aria-label="Chọn kỳ thi"></section>
+<section class="view" id="v-exams" aria-label="Thi thử"></section>
+<section class="view" id="v-take" aria-label="Làm bài"></section>
+<section class="view" id="v-result" aria-label="Kết quả"></section>
+<section class="view" id="v-chat" aria-label="Crush T"></section>
+<section class="view" id="v-me" aria-label="Hồ sơ"></section>
+</main>
+</div>
+
+<nav class="tabs" aria-label="Điều hướng"><div>
+  <button data-go="feed" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Kỳ thi</button>
+  <button data-go="exams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Thi thử</button>
+  <button data-go="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01" stroke-width="3" stroke-linecap="round"/></svg>Crush T</button>
+  <button data-go="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Hồ sơ</button>
+</div></nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+{
+const R = String.raw;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const math = el => { try { if (window.renderMathInElement) renderMathInElement(el, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false}); } catch(e){} };
+const L = 'ABCD';
+const fmt = n => (Math.round(n*100)/100).toString().replace('.', ',');
+
+/* ---------- Ngân hàng câu hỏi mẫu ---------- */
+const EXAMS = [
+{ id:'g10', kind:'gk', grade:10, color:'#2453d8', title:'Giữa kì 1 – Toán 10', sub:'Mệnh đề, tập hợp, bất phương trình bậc nhất hai ẩn', min:20, qs:[
+ {t:'mc', topic:'Mệnh đề', q:'Câu nào sau đây là một mệnh đề?', o:['Hôm nay trời đẹp quá!','Số 7 là số nguyên tố.','Bạn học lớp mấy?',R`$x+2>5$`], a:1,
+  hint:'Mệnh đề phải là một câu khẳng định có tính đúng hoặc sai rõ ràng. Cậu thử hỏi từng câu: "Câu này đúng hay sai?" Câu nào trả lời được ngay, không phụ thuộc vào người nói hay giá trị của biến?',
+  steps:['Câu cảm thán ("đẹp quá!") và câu hỏi ("lớp mấy?") không phải mệnh đề vì chúng không khẳng định điều gì đúng hay sai.', R`$x+2>5$ chứa biến $x$: với $x=4$ thì đúng, với $x=1$ thì sai, nên đây là **mệnh đề chứa biến**, chưa phải mệnh đề.`, '"Số 7 là số nguyên tố" là câu khẳng định và luôn đúng, nên đây là mệnh đề. Đáp án **B**.'],
+  alt:R`Thử tưởng tượng cậu là trọng tài, chỉ được giơ thẻ ĐÚNG hoặc thẻ SAI. "Trời đẹp quá" thì mỗi người một ý, câu hỏi thì không giơ thẻ được, còn $x+2>5$ thì phải hỏi lại "x bằng mấy?". Chỉ có "Số 7 là số nguyên tố" là giơ thẻ ĐÚNG được ngay.`,
+  sim:{q:'Câu "12 chia hết cho 5" là mệnh đề đúng hay sai? (gõ: đúng hoặc sai)', a:['sai'], why:'Chuẩn rồi! Đó là mệnh đề, và nó sai vì 12 chia 5 dư 2.'}},
+ {t:'mc', topic:'Mệnh đề', q:R`Mệnh đề phủ định của mệnh đề "$\forall x\in\mathbb R,\ x^2\ge 0$" là`, o:[R`$\exists x\in\mathbb R,\ x^2<0$`,R`$\forall x\in\mathbb R,\ x^2<0$`,R`$\exists x\in\mathbb R,\ x^2\le 0$`,R`$\forall x\in\mathbb R,\ x^2>0$`], a:0,
+  hint:R`Khi phủ định mệnh đề có lượng từ, có hai thứ cần "lật": lượng từ và tính chất. Theo cậu, $\forall$ sẽ đổi thành gì, và dấu $\ge$ đổi thành dấu nào?`,
+  steps:[R`Phủ định của "mọi $x$ đều thỏa P" là "có ít nhất một $x$ không thỏa P", nên $\forall$ đổi thành $\exists$.`, R`Phủ định của $x^2\ge 0$ là $x^2<0$ (không phải $\le$, vì $x^2=0$ vẫn thỏa $x^2\ge 0$).`, R`Ghép lại: $\exists x\in\mathbb R,\ x^2<0$. Đáp án **A**.`],
+  alt:R`Ví dụ đời thường: phủ định của "Mọi bạn trong lớp đều đi học đúng giờ" là "Có ít nhất một bạn đi học muộn", chứ không phải "Mọi bạn đều đi muộn". Áp vào bài: "mọi $x$ có $x^2\ge0$" thành "có một $x$ mà $x^2<0$".`,
+  sim:{q:R`Phủ định của "$\exists x\in\mathbb N,\ x>5$" là "$\forall x\in\mathbb N,\ x\ ?\ 5$". Dấu ? là gì? (gõ một trong: <, <=, >, >=)`, a:['<=','≤','=<'], why:R`Đúng rồi: $\exists$ thành $\forall$, và $>$ thành $\le$.`}},
+ {t:'mc', topic:'Tập hợp', q:R`Cho $A=\{1;2;3;4\}$ và $B=\{3;4;5\}$. Tập $A\cap B$ là`, o:[R`$\{3;4\}$`,R`$\{1;2;3;4;5\}$`,R`$\{1;2\}$`,R`$\{5\}$`], a:0,
+  hint:'Giao là "phần chung". Cậu thử dò từng phần tử của A, phần tử nào cũng có mặt trong B?',
+  steps:['1 và 2 chỉ có trong A.', '3 và 4 có trong cả A và B.', R`Vậy $A\cap B=\{3;4\}$. Đáp án **A**. (Đáp án B là hợp $A\cup B$ đấy, dễ nhầm lắm!)`],
+  alt:'Hình dung A là nhóm bạn thích bóng đá, B là nhóm thích cầu lông. Giao là những bạn thích **cả hai**, nên phải có tên trong cả hai nhóm: chỉ có bạn số 3 và bạn số 4.',
+  sim:{q:R`Cho $A=\{2;4;6;8\}$, $B=\{1;2;3;4\}$. Tập $A\cap B$ có mấy phần tử?`, a:['2'], why:R`Chính xác, $A\cap B=\{2;4\}$.`}},
+ {t:'mc', topic:'Tập hợp', q:R`Cho $A=[-2;3)$ và $B=(1;5]$. Tập $A\setminus B$ là`, o:[R`$[-2;1]$`,R`$[-2;1)$`,R`$(3;5]$`,R`$(1;3)$`], a:0,
+  hint:R`$A\setminus B$ gồm những số thuộc A nhưng không thuộc B. Cậu thử vẽ hai khoảng trên trục số. Điểm 1 có thuộc B không? Vậy nó có bị "cắt đi" không?`,
+  steps:['Vẽ trục số: A chạy từ −2 (lấy) đến 3 (không lấy); B chạy từ 1 (không lấy) đến 5 (lấy).', R`Bỏ khỏi A phần nằm trong B, tức bỏ khoảng $(1;3)$.`, R`Vì $1\notin B$ nên 1 vẫn còn lại. Vậy $A\setminus B=[-2;1]$, đáp án **A**.`],
+  alt:R`Thử với vài số cụ thể: $x=0$ thuộc A, không thuộc B nên giữ. $x=1$ thuộc A, mà B mở ở đầu 1 nên 1 không thuộc B, vẫn giữ, vì vậy dùng ngoặc vuông ở 1. $x=2$ thuộc cả hai nên bỏ. Còn lại $[-2;1]$.`,
+  sim:{q:R`Cho $A=[0;4]$, $B=[2;6)$. Biết $A\setminus B=[0;m)$. Tìm $m$.`, a:['2'], why:R`Đúng! Vì $2\in B$ nên 2 bị bỏ, $A\setminus B=[0;2)$.`}},
+ {t:'mc', topic:'BPT bậc nhất hai ẩn', q:R`Cặp số nào sau đây là nghiệm của bất phương trình $2x-y>3$?`, o:[R`$(1;0)$`,R`$(2;1)$`,R`$(2;0)$`,R`$(0;-2)$`], a:2,
+  hint:R`Một cặp $(x;y)$ là nghiệm khi thay vào thì bất đẳng thức đúng. Cậu thử thay cặp cậu đã chọn vào $2x-y$ xem được bao nhiêu, có lớn hơn 3 thật không?`,
+  steps:[R`$(1;0)$: $2\cdot1-0=2$, không lớn hơn 3.`, R`$(2;1)$: $4-1=3$, mà "$3>3$" là sai (dấu lớn hơn nghiêm ngặt).`, R`$(2;0)$: $4-0=4>3$, đúng. $(0;-2)$: $0+2=2$, sai. Đáp án **C**.`],
+  alt:'Nghĩ như thử mật khẩu: thay từng cặp vào, cặp nào làm câu "2x − y > 3" đúng thì mở khóa. Lưu ý bẫy: bằng 3 thì chưa "lớn hơn" 3 nhé.',
+  sim:{q:R`Cặp $(3;m)$ là nghiệm của $x+y<5$. Giá trị nguyên lớn nhất của $m$ là bao nhiêu?`, a:['1'], why:R`Đúng: $3+m<5$ nên $m<2$, số nguyên lớn nhất là 1.`}},
+ {t:'tf', topic:'Tập hợp', q:R`Cho $A=\{x\in\mathbb Z\mid -2\le x<3\}$ và $B=\{x\in\mathbb N\mid x\le 4\}$. Xét tính đúng sai của các khẳng định sau.`,
+  s:[{x:'Tập A có 5 phần tử.', a:true, why:R`$A=\{-2;-1;0;1;2\}$ có 5 phần tử.`},
+     {x:R`$A\cap B=\{0;1;2\}$.`, a:true, why:R`$B=\{0;1;2;3;4\}$ (nhớ $0\in\mathbb N$), phần chung là $\{0;1;2\}$.`},
+     {x:R`$A\cup B$ có 8 phần tử.`, a:false, why:R`$A\cup B=\{-2;-1;0;1;2;3;4\}$ chỉ có 7 phần tử.`},
+     {x:R`$B\setminus A=\{3;4\}$.`, a:true, why:'Các phần tử của B không thuộc A là 3 và 4.'}],
+  hint:R`Bước đầu tiên luôn là liệt kê hết phần tử của A và B. Cậu thử viết A ra xem: $x$ nguyên, từ −2 đến dưới 3 thì gồm những số nào? Còn $\mathbb N$ có chứa số 0 không?`,
+  alt:R`Hãy viết A và B thành hai hàng số rồi khoanh những số giống nhau. Hợp là "gom hết, số trùng chỉ đếm một lần"; hiệu $B\setminus A$ là "số của B mà A không có".`},
+ {t:'sa', topic:'Tập hợp', q:'Lớp 10A có 40 học sinh, trong đó 25 bạn thích Toán, 20 bạn thích Văn và 8 bạn không thích môn nào trong hai môn này. Hỏi có bao nhiêu bạn thích cả Toán và Văn?', a:13,
+  hint:'Trước tiên, có bao nhiêu bạn thích ít nhất một môn? Sau đó so con số này với 25 + 20. Phần "dư ra" đến từ đâu?',
+  steps:['Số bạn thích ít nhất một môn: 40 − 8 = 32.', R`Công thức: $|T\cup V|=|T|+|V|-|T\cap V|$, nên $32=25+20-|T\cap V|$.`, R`Suy ra $|T\cap V|=45-32=13$. Đáp án: **13**.`],
+  alt:'Tưởng tượng điểm danh: hỏi "ai thích Toán" có 25 cánh tay, "ai thích Văn" có 20 cánh tay, tổng 45 lượt giơ tay. Nhưng chỉ có 32 bạn thích ít nhất một môn, nên có 45 − 32 = 13 bạn đã giơ tay hai lần. Đó là những bạn thích cả hai.',
+  sim:{q:'Một nhóm 30 bạn: 18 bạn chơi cờ vua, 15 bạn chơi cờ tướng, 5 bạn không chơi môn nào. Có bao nhiêu bạn chơi cả hai?', a:['8'], why:'Chính xác: 30 − 5 = 25; 18 + 15 − 25 = 8.'}},
+ {t:'sa', topic:'BPT bậc nhất hai ẩn', q:R`Tìm giá trị lớn nhất của $F=x+2y$ với $(x;y)$ thỏa mãn hệ $x\ge 0,\ y\ge 0,\ x+y\le 4,\ y\le 3$.`, a:7,
+  hint:R`Với bài tìm giá trị lớn nhất trên miền nghiệm, giá trị lớn nhất luôn đạt tại một **đỉnh** của miền. Cậu đã tìm đủ các đỉnh chưa? Thử tìm giao điểm của $x+y=4$ và $y=3$ xem.`,
+  steps:[R`Miền nghiệm là tứ giác có các đỉnh $O(0;0)$, $(4;0)$, $(1;3)$, $(0;3)$.`, R`Tính $F$: $F(0;0)=0$, $F(4;0)=4$, $F(1;3)=7$, $F(0;3)=6$.`, R`Giá trị lớn nhất là **7**, đạt tại $(1;3)$.`],
+  alt:'Hình dung F như "điểm thưởng": mỗi đơn vị y được 2 điểm, mỗi đơn vị x được 1 điểm. Cậu muốn y lớn nhất có thể (tối đa 3), rồi dùng phần còn lại cho x: x + 3 ≤ 4 nên x = 1. Tổng là 1 + 2·3 = 7.',
+  sim:{q:R`Tìm giá trị lớn nhất của $F=2x+y$ với $x\ge0,\ y\ge0,\ x+y\le 3$.`, a:['6'], why:R`Đúng: các đỉnh $(0;0),(3;0),(0;3)$ cho $F=0;\ 6;\ 3$, lớn nhất là 6.`}}
+]},
+{ id:'c11', kind:'ck', grade:11, color:'#f2522e', title:'Cuối kì 1 – Toán 11', sub:'Lượng giác, dãy số, cấp số, giới hạn, hàm số liên tục', min:25, qs:[
+ {t:'mc', topic:'Lượng giác', q:R`Đổi $60^\circ$ sang radian ta được`, o:[R`$\dfrac{\pi}{3}$`,R`$\dfrac{\pi}{6}$`,R`$\dfrac{2\pi}{3}$`,R`$\dfrac{\pi}{2}$`], a:0,
+  hint:R`Cậu còn nhớ mối liên hệ $180^\circ=\pi$ rad chứ? Vậy $60^\circ$ là mấy phần của $180^\circ$?`,
+  steps:[R`$180^\circ=\pi$ rad nên $1^\circ=\dfrac{\pi}{180}$ rad.`, R`$60^\circ=60\cdot\dfrac{\pi}{180}=\dfrac{\pi}{3}$. Đáp án **A**.`],
+  alt:R`Nghĩ theo chiếc bánh pizza: nửa vòng tròn là $180^\circ$, ứng với $\pi$. Góc $60^\circ$ là một phần ba của nửa vòng, nên ứng với $\dfrac{\pi}{3}$.`,
+  sim:{q:R`Biết $135^\circ=\dfrac{a\pi}{4}$ rad. Tìm $a$.`, a:['3'], why:R`Đúng: $135\cdot\dfrac{\pi}{180}=\dfrac{3\pi}{4}$.`}},
+ {t:'mc', topic:'Lượng giác', q:R`Nghiệm của phương trình $\sin x=\dfrac12$ là`, o:[R`$x=\dfrac{\pi}{6}+k2\pi$ hoặc $x=\dfrac{5\pi}{6}+k2\pi\ (k\in\mathbb Z)$`,R`$x=\pm\dfrac{\pi}{6}+k2\pi\ (k\in\mathbb Z)$`,R`$x=\dfrac{\pi}{6}+k\pi\ (k\in\mathbb Z)$`,R`$x=\pm\dfrac{\pi}{3}+k2\pi\ (k\in\mathbb Z)$`], a:0,
+  hint:R`Trên đường tròn lượng giác, sin là tung độ. Có bao nhiêu điểm trên đường tròn có tung độ bằng $\frac12$? Hai điểm đó đối xứng nhau qua trục nào?`,
+  steps:[R`$\sin x=\frac12=\sin\frac{\pi}{6}$.`, R`Công thức: $\sin x=\sin\alpha \iff x=\alpha+k2\pi$ hoặc $x=\pi-\alpha+k2\pi$.`, R`Nên $x=\frac{\pi}{6}+k2\pi$ hoặc $x=\frac{5\pi}{6}+k2\pi$. Đáp án **A**. Dạng $\pm\alpha$ là của phương trình cos đấy!`],
+  alt:R`Mẹo nhớ: "sin bù, cos đối". Với sin, nghiệm thứ hai là góc **bù** $\pi-\alpha$ (hai điểm đối xứng qua trục tung). Với cos, nghiệm thứ hai là góc **đối** $-\alpha$ (đối xứng qua trục hoành).`,
+  sim:{q:R`Phương trình $\cos x=\cos\frac{\pi}{5}$ có nghiệm $x=\pm\frac{\pi}{a}+k2\pi$. Tìm $a$.`, a:['5'], why:R`Đúng, "cos đối": $x=\pm\frac{\pi}{5}+k2\pi$.`}},
+ {t:'mc', topic:'Dãy số – cấp số', q:R`Cho cấp số cộng $(u_n)$ có $u_1=2$ và công sai $d=3$. Số hạng $u_{10}$ bằng`, o:['29','32','30','27'], a:0,
+  hint:R`Từ $u_1$ đến $u_{10}$ phải cộng thêm công sai bao nhiêu lần? Là 10 lần hay ít hơn?`,
+  steps:[R`Công thức: $u_n=u_1+(n-1)d$.`, R`$u_{10}=2+9\cdot3=29$. Đáp án **A**.`],
+  alt:'Giống leo cầu thang: đang đứng ở bậc 1, lên bậc 10 chỉ cần bước 9 lần, mỗi lần cao thêm 3. Nên 2 + 9 × 3 = 29. Nếu cậu ra 32 là đang bước 10 lần đấy.',
+  sim:{q:R`Cấp số cộng có $u_1=5$, $d=-2$. Tính $u_8$.`, a:['-9','−9'], why:R`Đúng: $5+7\cdot(-2)=-9$.`}},
+ {t:'mc', topic:'Giới hạn', q:R`Giá trị của $\lim\dfrac{2n+1}{n-3}$ bằng`, o:['2',R`$-\dfrac13$`,'1',R`$+\infty$`], a:0,
+  hint:R`Khi $n$ rất lớn, trong $2n+1$ và $n-3$ thì phần nào "quan trọng" nhất? Thử chia cả tử và mẫu cho $n$ xem.`,
+  steps:[R`Chia tử và mẫu cho $n$: $\dfrac{2+\frac1n}{1-\frac3n}$.`, R`Khi $n\to+\infty$: $\frac1n\to0$ và $\frac3n\to0$.`, R`Giới hạn bằng $\dfrac{2}{1}=2$. Đáp án **A**.`],
+  alt:R`Thử số thật: $n=1000$ cho $\frac{2001}{997}\approx2{,}007$; $n=1\,000\,000$ cho khoảng $2{,}000007$. Số càng lớn càng sát 2. Đáp án $-\frac13$ là khi thay $n=0$, không phải khi $n$ ra vô cùng.`,
+  sim:{q:R`Tính $\lim\dfrac{6n-1}{3n+2}$.`, a:['2'], why:R`Chuẩn: $\frac63=2$.`}},
+ {t:'mc', topic:'Dãy số – cấp số', q:R`Cho cấp số nhân $(u_n)$ có $u_1=3$ và công bội $q=2$. Tổng 5 số hạng đầu $S_5$ bằng`, o:['93','96','48','45'], a:0,
+  hint:'Cậu có nhớ công thức tổng n số hạng đầu của cấp số nhân không? Hoặc thử liệt kê 5 số hạng đầu rồi cộng lại cũng được.',
+  steps:['5 số hạng đầu: 3, 6, 12, 24, 48.', R`Hoặc dùng công thức $S_n=u_1\dfrac{q^n-1}{q-1}=3\cdot\dfrac{2^5-1}{2-1}=93$.`, R`Đáp án **A**. (48 là $u_5$, chưa phải tổng nhé.)`],
+  alt:'Tưởng tượng nuôi heo đất: ngày đầu bỏ vào 3 nghìn, mỗi ngày sau gấp đôi ngày trước. Sau 5 ngày heo có 3 + 6 + 12 + 24 + 48 = 93 nghìn.',
+  sim:{q:R`Cấp số nhân có $u_1=1$, $q=3$. Tính $S_4$.`, a:['40'], why:'Đúng: 1 + 3 + 9 + 27 = 40.'}},
+ {t:'tf', topic:'Giới hạn', q:R`Cho hàm số $f(x)=\begin{cases}\dfrac{x^2-4}{x-2} & \text{khi } x\ne 2\\ m & \text{khi } x=2\end{cases}$. Xét tính đúng sai của các khẳng định sau.`,
+  s:[{x:R`$\lim\limits_{x\to2}f(x)=4$.`, a:true, why:R`Với $x\ne2$: $f(x)=\frac{(x-2)(x+2)}{x-2}=x+2\to4$.`},
+     {x:R`Hàm số liên tục tại $x=2$ khi $m=4$.`, a:true, why:R`Liên tục tại 2 khi $f(2)=\lim\limits_{x\to2}f(x)$, tức $m=4$.`},
+     {x:R`Với $m=2$, hàm số liên tục trên $\mathbb R$.`, a:false, why:R`Với $m=2\ne4$ thì $f$ gián đoạn tại $x=2$.`},
+     {x:R`$\lim\limits_{x\to+\infty}\dfrac{f(x)}{x}=1$.`, a:true, why:R`Khi $x$ lớn, $\frac{f(x)}{x}=\frac{x+2}{x}=1+\frac2x\to1$.`}],
+  hint:R`Mấu chốt là rút gọn $\frac{x^2-4}{x-2}$. Cậu thử phân tích $x^2-4$ thành nhân tử xem, nó có chung thừa số nào với mẫu không?`,
+  alt:'Hình dung đồ thị y = x + 2 là một đường thẳng, nhưng bị "khoét một lỗ" tại x = 2 (vì mẫu bằng 0). Giá trị m chính là miếng "vá lỗ". Vá đúng chỗ (m = 4) thì đường liền mạch; vá lệch (m = 2) thì đồ thị bị đứt.'},
+ {t:'sa', topic:'Giới hạn', q:R`Tính $\lim\limits_{x\to1}\dfrac{x^2+2x-3}{x-1}$.`, a:4,
+  hint:R`Thay $x=1$ vào thì được dạng $\frac00$. Gặp dạng này, cậu thử phân tích tử số thành nhân tử, chắc chắn có thừa số $(x-1)$ đấy!`,
+  steps:[R`$x^2+2x-3=(x-1)(x+3)$.`, R`Rút gọn: $\dfrac{(x-1)(x+3)}{x-1}=x+3$ với $x\ne1$.`, R`$\lim\limits_{x\to1}(x+3)=4$. Đáp án: **4**.`],
+  alt:'Thử số gần 1: x = 1,01 thì tử ≈ 0,0401, mẫu = 0,01, tỉ số ≈ 4,01. Với x = 0,99 tỉ số ≈ 3,99. Từ hai phía đều tiến về 4.',
+  sim:{q:R`Tính $\lim\limits_{x\to3}\dfrac{x^2-9}{x-3}$.`, a:['6'], why:R`Đúng: rút gọn còn $x+3\to6$.`}},
+ {t:'sa', topic:'Dãy số – cấp số', q:'Thả một quả bóng từ độ cao 10 m. Mỗi lần chạm đất, bóng nảy lên bằng một nửa độ cao trước đó. Tổng quãng đường bóng đi được (tính bằng m) cho đến khi dừng hẳn là bao nhiêu?', a:30,
+  hint:'Bóng đi xuống rồi lại đi lên. Ngoài lần rơi đầu tiên 10 m, mỗi lần nảy bóng đi hai lần cùng một độ cao (lên và xuống). Các độ cao nảy 5; 2,5; 1,25;… tạo thành dãy gì?',
+  steps:[R`Các độ cao nảy $5;\ 2{,}5;\ 1{,}25;\dots$ là cấp số nhân lùi vô hạn với $u_1=5$, $q=\frac12$.`, R`Tổng các độ cao nảy: $S=\dfrac{5}{1-\frac12}=10$.`, R`Tổng quãng đường: $10+2\cdot10=30$ m. Đáp án: **30**.`],
+  alt:'Vẽ ra: rơi 10 m, lên 5 xuống 5, lên 2,5 xuống 2,5… Phần "lên" cộng lại 5 + 2,5 + 1,25 + … đúng bằng 10. Phần "xuống" sau lần đầu cũng là 10. Cộng lại 10 + 10 + 10 = 30.',
+  sim:{q:R`Tính tổng $1+\frac13+\frac19+\dots$ (viết dạng số thập phân).`, a:['1.5','1,5'], why:R`Đúng: $\dfrac{1}{1-\frac13}=\dfrac32=1{,}5$.`}}
+]},
+{ id:'tn25', kind:'qg', grade:12, color:'#141a27', title:'THPT QG 2025 – Đề luyện số 1', sub:'Đủ 3 phần theo cấu trúc mới: trắc nghiệm, đúng/sai, trả lời ngắn', min:30, qs:[
+ {t:'mc', topic:'Nguyên hàm – tích phân', q:R`Họ nguyên hàm của hàm số $f(x)=3x^2+2x$ là`, o:[R`$x^3+x^2+C$`,R`$6x+2+C$`,R`$x^3+2x^2+C$`,R`$3x^3+x^2+C$`], a:0,
+  hint:R`Nguyên hàm là phép "ngược" của đạo hàm. Cậu thử lấy đạo hàm của đáp án cậu chọn xem có ra lại $3x^2+2x$ không?`,
+  steps:[R`$\displaystyle\int x^n\,dx=\dfrac{x^{n+1}}{n+1}+C$.`, R`$\displaystyle\int 3x^2dx=x^3$ và $\displaystyle\int 2x\,dx=x^2$.`, R`$F(x)=x^3+x^2+C$. Đáp án **A**. Kiểm tra lại: $(x^3+x^2)'=3x^2+2x$, khớp.`],
+  alt:'Đáp án B là cậu đã lấy **đạo hàm** thay vì nguyên hàm, lỗi rất hay gặp. Nhớ: nguyên hàm thì số mũ **tăng** 1 rồi chia cho số mũ mới; đạo hàm thì số mũ giảm.',
+  sim:{q:R`$F(x)$ là một nguyên hàm của $f(x)=4x^3$ và $F(0)=1$. Tính $F(1)$.`, a:['2'], why:R`Đúng: $F(x)=x^4+1$ nên $F(1)=2$.`}},
+ {t:'mc', topic:'Khảo sát hàm số', q:R`Hàm số $y=x^3-3x+1$ đồng biến trên khoảng nào dưới đây?`, o:[R`$(-1;1)$`,R`$(1;+\infty)$`,R`$(-\infty;1)$`,R`$(0;2)$`], a:1,
+  hint:R`Hàm số đồng biến khi đạo hàm dương. Cậu tính $y'$ rồi xét dấu xem, $y'$ dương ở đâu?`,
+  steps:[R`$y'=3x^2-3=3(x-1)(x+1)$.`, R`$y'>0 \iff x<-1$ hoặc $x>1$; còn $y'<0$ trên $(-1;1)$.`, R`Hàm số đồng biến trên $(-\infty;-1)$ và $(1;+\infty)$. Đáp án **B**.`],
+  alt:R`Hình dung đồ thị bậc ba có hệ số dương: đi lên, tới đỉnh (cực đại tại $x=-1$), đi xuống, tới đáy (cực tiểu tại $x=1$), rồi đi lên mãi. Đoạn $(-1;1)$ là đang "xuống dốc" nên nghịch biến.`,
+  sim:{q:R`Hàm số $y=x^2-4x$ đồng biến trên $(a;+\infty)$. Tìm $a$.`, a:['2'], why:R`Đúng: $y'=2x-4>0\iff x>2$.`}},
+ {t:'mc', topic:'Hình học Oxyz', q:R`Trong không gian $Oxyz$, cho $A(1;2;-1)$ và $B(3;0;3)$. Tọa độ trung điểm $I$ của đoạn $AB$ là`, o:[R`$(2;1;1)$`,R`$(4;2;2)$`,R`$(1;-1;2)$`,R`$(2;-2;4)$`], a:0,
+  hint:'Tọa độ trung điểm là "trung bình cộng" của từng tọa độ. Cậu đang cộng rồi chia 2, hay đang lấy hiệu?',
+  steps:[R`$I=\left(\dfrac{x_A+x_B}{2};\dfrac{y_A+y_B}{2};\dfrac{z_A+z_B}{2}\right)$.`, R`$I=\left(\frac{1+3}{2};\frac{2+0}{2};\frac{-1+3}{2}\right)=(2;1;1)$. Đáp án **A**.`],
+  alt:R`Đáp án $(2;-2;4)$ là tọa độ vectơ $\overrightarrow{AB}$ (lấy B trừ A), còn $(4;2;2)$ là quên chia 2. Trung điểm thì cộng rồi chia đôi, giống tính điểm trung bình của hai bài kiểm tra.`,
+  sim:{q:R`Cho $A(0;4;2)$, $B(2;0;-2)$. Trung điểm của AB là $I(a;b;c)$. Tính $a+b+c$.`, a:['3'], why:R`Đúng: $I(1;2;0)$, tổng bằng 3.`}},
+ {t:'mc', topic:'Khảo sát hàm số', q:R`Tiệm cận ngang của đồ thị hàm số $y=\dfrac{2x+1}{x-1}$ là đường thẳng`, o:[R`$y=2$`,R`$x=1$`,R`$y=1$`,R`$y=-1$`], a:0,
+  hint:R`Tiệm cận ngang trả lời câu hỏi: khi $x\to\pm\infty$ thì $y$ tiến về đâu? Cậu thử chia cả tử và mẫu cho $x$.`,
+  steps:[R`$\lim\limits_{x\to\pm\infty}\dfrac{2x+1}{x-1}=\dfrac{2}{1}=2$.`, R`Vậy tiệm cận ngang là $y=2$. Đáp án **A**. ($x=1$ là tiệm cận **đứng**.)`],
+  alt:R`Mẹo với hàm $y=\frac{ax+b}{cx+d}$: tiệm cận ngang là $y=\frac ac$ (tỉ số hệ số của $x$), tiệm cận đứng là $x=-\frac dc$ (nghiệm của mẫu). Ngang thì viết "$y=$", đứng thì viết "$x=$".`,
+  sim:{q:R`Tiệm cận ngang của đồ thị $y=\dfrac{6x-1}{2x+5}$ là $y=a$. Tìm $a$.`, a:['3'], why:'Đúng: 6 : 2 = 3.'}},
+ {t:'mc', topic:'Xác suất', q:R`Cho hai biến cố $A$, $B$ với $P(A)=0{,}4$ và $P(B\mid A)=0{,}5$. Xác suất $P(A\cap B)$ bằng`, o:[R`$0{,}2$`,R`$0{,}9$`,R`$0{,}8$`,R`$0{,}1$`], a:0,
+  hint:R`Xác suất có điều kiện $P(B\mid A)$ được định nghĩa bằng công thức nào? Thử viết nó ra rồi "nhân chéo".`,
+  steps:[R`$P(B\mid A)=\dfrac{P(A\cap B)}{P(A)}$.`, R`Suy ra $P(A\cap B)=P(A)\cdot P(B\mid A)=0{,}4\cdot0{,}5=0{,}2$. Đáp án **A**.`],
+  alt:'Ví dụ: 40% học sinh của trường đi xe buýt (biến cố A). Trong số đi xe buýt, một nửa đi tuyến số 5. Vậy tỉ lệ học sinh vừa đi xe buýt vừa đi tuyến 5 là một nửa của 40%, tức 20%.',
+  sim:{q:R`$P(A)=0{,}5$ và $P(B\mid A)=0{,}6$. Tính $P(A\cap B)$.`, a:['0.3','0,3'], why:'Chính xác: 0,5 · 0,6 = 0,3.'}},
+ {t:'tf', topic:'Khảo sát hàm số', q:R`Cho hàm số $f(x)=x^3-3x^2+2$. Xét tính đúng sai của các khẳng định sau.`,
+  s:[{x:R`$f'(x)=3x^2-6x$.`, a:true, why:R`Lấy đạo hàm từng hạng tử: $(x^3)'=3x^2$, $(3x^2)'=6x$, $(2)'=0$.`},
+     {x:R`Hàm số đạt cực đại tại $x=2$.`, a:false, why:R`$f'$ đổi dấu từ $-$ sang $+$ qua $x=2$ nên đó là **cực tiểu**; cực đại tại $x=0$.`},
+     {x:R`Giá trị nhỏ nhất của $f(x)$ trên đoạn $[1;3]$ bằng $-2$.`, a:true, why:R`$f(1)=0$, $f(2)=-2$, $f(3)=2$, nhỏ nhất là $-2$.`},
+     {x:'Đồ thị hàm số cắt trục hoành tại đúng 2 điểm.', a:false, why:R`$f(0)=2>0$, $f(2)=-2<0$ và $f(1)=0$; phương trình $f(x)=0$ có 3 nghiệm phân biệt nên đồ thị cắt trục hoành tại 3 điểm.`}],
+  hint:R`Bắt đầu bằng đạo hàm và bảng biến thiên. $f'(x)=0$ tại những điểm nào? Qua mỗi điểm đó, $f'$ đổi dấu từ gì sang gì?`,
+  alt:'Nhớ hình dáng: bậc ba hệ số dương thì "lên – xuống – lên". Điểm đổi chiều đầu tiên (x = 0) là đỉnh, tức cực đại; điểm thứ hai (x = 2) là đáy, tức cực tiểu. Đỉnh nằm trên trục hoành (f(0) = 2), đáy nằm dưới (f(2) = −2), nên đồ thị cắt trục hoành 3 lần.'},
+ {t:'tf', topic:'Xác suất', q:'Một hộp có 5 viên bi đỏ và 3 viên bi xanh. Lấy ngẫu nhiên lần lượt 2 viên bi, không hoàn lại. Gọi A: "Lần thứ nhất lấy được bi đỏ", B: "Lần thứ hai lấy được bi đỏ".',
+  s:[{x:R`$P(A)=\dfrac58$.`, a:true, why:'Có 5 bi đỏ trên tổng số 8 bi.'},
+     {x:R`$P(B\mid A)=\dfrac47$.`, a:true, why:'Đã lấy 1 bi đỏ, còn 4 bi đỏ trên 7 bi.'},
+     {x:R`$P(A\cap B)=\dfrac{5}{14}$.`, a:true, why:R`$\frac58\cdot\frac47=\frac{20}{56}=\frac5{14}$.`},
+     {x:R`$P(B)=\dfrac12$.`, a:false, why:R`Công thức xác suất toàn phần: $P(B)=\frac58\cdot\frac47+\frac38\cdot\frac57=\frac{20+15}{56}=\frac58$.`}],
+  hint:'Với ý d), lần 2 ra bi đỏ có thể xảy ra theo hai "kịch bản": lần 1 đỏ hoặc lần 1 xanh. Cậu đã tính cả hai kịch bản chưa?',
+  alt:'Vẽ sơ đồ cây: nhánh đầu chia Đỏ (5/8) và Xanh (3/8); từ mỗi nhánh lại chia tiếp cho lần 2. P(B) là tổng các nhánh kết thúc bằng Đỏ. Điều thú vị là kết quả đúng bằng 5/8, như thể lần 2 cũng "công bằng" như lần 1.'},
+ {t:'sa', topic:'Nguyên hàm – tích phân', q:R`Tính tích phân $\displaystyle\int_0^2(2x+1)\,dx$.`, a:6,
+  hint:R`Tìm một nguyên hàm của $2x+1$ trước, rồi áp dụng công thức Newton – Leibniz: $F(2)-F(0)$.`,
+  steps:[R`Một nguyên hàm: $F(x)=x^2+x$.`, R`$\displaystyle\int_0^2(2x+1)\,dx=F(2)-F(0)=(4+2)-0=6$.`, 'Đáp án: **6**.'],
+  alt:R`Tích phân này chính là diện tích hình thang nằm dưới đường thẳng $y=2x+1$ từ $x=0$ đến $x=2$: hai đáy là $1$ và $5$, chiều cao $2$, diện tích $\frac{(1+5)\cdot2}{2}=6$.`,
+  sim:{q:R`Tính $\displaystyle\int_0^1 3x^2\,dx$.`, a:['1'], why:R`Đúng: $\left[x^3\right]_0^1=1$.`}},
+ {t:'sa', topic:'Khảo sát hàm số', q:'Từ một tấm bìa hình vuông cạnh 12 cm, người ta cắt bỏ ở bốn góc bốn hình vuông bằng nhau cạnh x cm rồi gấp lại thành một cái hộp không nắp. Thể tích lớn nhất của hộp là bao nhiêu cm³?', a:128,
+  hint:R`Hãy viết thể tích theo $x$ trước: đáy hộp là hình vuông cạnh bao nhiêu? Chiều cao hộp là bao nhiêu? Nhớ điều kiện $0<x<6$.`,
+  steps:[R`Đáy là hình vuông cạnh $12-2x$, chiều cao $x$, nên $V(x)=x(12-2x)^2$ với $0<x<6$.`, R`$V'(x)=(12-2x)(12-6x)$; $V'=0$ tại $x=2$ (loại $x=6$).`, R`$V'$ đổi dấu từ $+$ sang $-$ qua $x=2$ nên $V_{\max}=V(2)=2\cdot8^2=128$. Đáp án: **128**.`],
+  alt:'Thử vài giá trị: x = 1 cho 1·10² = 100; x = 2 cho 2·8² = 128; x = 3 cho 3·6² = 108. Cắt ít thì hộp nông, cắt nhiều thì đáy nhỏ; điểm cân bằng là x = 2.',
+  sim:{q:'Tấm bìa vuông cạnh 6 cm, cắt 4 góc là 4 hình vuông cạnh x rồi gấp thành hộp không nắp. Thể tích lớn nhất bằng bao nhiêu cm³?', a:['16'], why:R`Đúng: $V=x(6-2x)^2$, $V'=0$ tại $x=1$, $V(1)=16$.`}}
+]}
+];
+const LOCKED = [
+ {kind:'gk', grade:11, title:'Giữa kì 1 – Toán 11', sub:'Hàm số lượng giác, phương trình lượng giác', min:45},
+ {kind:'ck', grade:10, title:'Cuối kì 1 – Toán 10', sub:'Hệ thức lượng, vectơ, thống kê', min:60},
+ {kind:'gk', grade:12, title:'Giữa kì 1 – Toán 12', sub:'Ứng dụng đạo hàm, vectơ trong không gian', min:45},
+ {kind:'qg', grade:12, title:'THPT QG 2025 – Đề luyện số 2', sub:'Đề đầy đủ 22 câu, 90 phút', min:90}
+];
+const KIND = {gk:'Giữa kì', ck:'Cuối kì', qg:'THPT QG'};
+const PART = {mc:'Phần I · Trắc nghiệm nhiều lựa chọn', tf:'Phần II · Trắc nghiệm đúng sai', sa:'Phần III · Trả lời ngắn'};
+const PCOL = {mc:'var(--pri)', tf:'var(--acc)', sa:'var(--ok)'};
+EXAMS.forEach(e => e.qs.sort((a,b)=>'mc tf sa'.indexOf(a.t)-'mc tf sa'.indexOf(b.t)));
+
+/* ---------- Trạng thái ---------- */
+const store = { get(k,d){ try{ const v=localStorage.getItem('ocb_'+k); return v?JSON.parse(v):d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem('ocb_'+k, JSON.stringify(v)); }catch(e){} } };
+let history = store.get('hist', []);
+let liked = store.get('liked', {});
+let filter = 'all';
+let take = null;      // bài đang làm
+let lastRes = null;   // kết quả vừa nộp
+let tick = null;
+let chat = null;      // phiên trò chuyện
+let ai = null;        // hàm hỏi AI (Gemini qua máy chủ), nếu có
+let cfg = {};         // cấu hình công khai từ /api/config
+let sb = null;        // Supabase (đăng nhập + lưu điểm)
+let user = null;
+let authMode = 'login', authErr = '', authBusy = false;
+const myName = () => (user && user.user_metadata && user.user_metadata.name) || 'bạn';
+const initials = n => n==='bạn' ? '?' : n.trim().split(/\s+/).slice(-2).map(w=>w[0]).join('').toUpperCase();
+
+/* ---------- Điều hướng ---------- */
+function go(v){
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
+  document.querySelectorAll('nav.tabs button').forEach(b=>{ if(b.dataset.go===v) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  document.body.classList.toggle('exam-mode', v==='take');
+  if(v==='feed') renderFeed();
+  if(v==='exams') renderExams();
+  if(v==='me') renderMe();
+  if(v==='chat' && !chat) openChat(null);
+  window.scrollTo(0,0);
+}
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>el.classList.remove('on'),2200); }
+function modal(html){ $('#sheet').innerHTML=html; $('#modal').classList.add('on'); math($('#sheet')); }
+function closeModal(){ $('#modal').classList.remove('on'); }
+
+const ICON = {
+ like:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 10v11H3V10zM7 10l4-7c1.7 0 2.5 1 2.2 2.6L12.6 9H19a2 2 0 0 1 2 2.3l-1.3 7.5A2.5 2.5 0 0 1 17.2 21H7"/></svg>',
+ cmt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 4l7 7-7 7v-4c-6 0-9 2-11 6 0-7 3-11 11-12z"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20 21 12 3 4v6l12 2-12 2z"/></svg>'
+};
+const BUDDY = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f2522e"/><path d="M9 21a11 11 0 0 0 22 0" fill="#fff"/><circle cx="14.5" cy="15.5" r="2.6" fill="#fff"/><circle cx="25.5" cy="15.5" r="2.6" fill="#fff"/><path d="M15 25q5 4 10 0" stroke="#f2522e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+const FLAME = '<svg class="flame" viewBox="0 0 120 120" aria-hidden="true"><circle cx="70" cy="58" r="52" fill="#fff" opacity=".1"/><path d="M62 18c6 18 26 26 26 52a28 28 0 0 1-56 0c0-13 7-21 12-27 1 9 5 14 10 15-4-14 2-29 8-40z" fill="#f2522e"/><path d="M60 52c4 10 14 14 14 27a14 14 0 0 1-28 0c0-8 5-12 7-15 1 5 3 7 6 8-2-7 0-14 1-20z" fill="#ffd166"/><path d="M41 72a19 19 0 0 0 8 16" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/></svg>';
+
+/* ---------- Bảng tin ---------- */
+const streak = () => { const days = new Set(history.map(h=>new Date(h.at).toDateString())); const d = new Date(); let n = 0;
+  if(!days.has(d.toDateString())) d.setDate(d.getDate()-1);
+  while(days.has(d.toDateString())){ n++; d.setDate(d.getDate()-1); }
+  return n; };
+/* ---------- Chọn kỳ thi ---------- */
+const CATS = [
+ {k:'thpt', icon:'🎓', t:'THPT', s:'Luyện đề thi tốt nghiệp THPT', subs:[
+   {t:'Đề luyện theo cấu trúc BGD', s:'Đủ 3 phần: trắc nghiệm, đúng/sai, trả lời ngắn', items:[{exam:'tn25'},{t:'THPT QG 2025 – Đề luyện số 2', m:'22 câu · 90 phút'}]},
+   {t:'Đề thi chính thức các năm', s:'Đề tốt nghiệp THPT các năm trước', items:[{t:'Đề chính thức 2025', m:'90 phút'},{t:'Đề minh họa 2025', m:'90 phút'}]},
+   {t:'Luyện theo chuyên đề', s:'Ôn từng phần hay gặp trong đề thi', items:[{t:'Ứng dụng đạo hàm, khảo sát hàm số'},{t:'Nguyên hàm – tích phân'},{t:'Hình học Oxyz'},{t:'Xác suất – thống kê'}]}
+ ]},
+ {k:'dgnl', icon:'🧠', t:'ĐGNL', s:'Luyện đề Đánh giá năng lực', subs:[
+   {t:'HSA – ĐHQG Hà Nội', s:'Phần Toán học và xử lí số liệu', items:[{t:'Đề luyện HSA số 1'}]},
+   {t:'V-ACT – ĐHQG TP.HCM', s:'Phần Toán học', items:[{t:'Đề luyện V-ACT số 1'}]},
+   {t:'TSA – ĐH Bách khoa Hà Nội', s:'Đánh giá tư duy, phần Toán', items:[{t:'Đề luyện TSA số 1'}]}
+ ]},
+ {k:'ts10', icon:'💡', t:'Tuyển sinh 10', s:'Luyện đề tuyển sinh lớp 10', subs:[
+   {t:'Đề chung theo cấu trúc mới', s:'Dùng được cho hầu hết các tỉnh', items:[{t:'Đề luyện tuyển sinh 10 số 1'}]},
+   {t:'Hà Nội', s:'Theo cấu trúc đề của Sở GD&ĐT Hà Nội', items:[{t:'Đề luyện Hà Nội số 1'}]},
+   {t:'TP. Hồ Chí Minh', s:'Theo cấu trúc đề của Sở GD&ĐT TP.HCM', items:[{t:'Đề luyện TP.HCM số 1'}]},
+   {t:'Trường chuyên', s:'Toán chung và Toán chuyên', items:[{t:'Đề luyện vào lớp 10 chuyên số 1'}]}
+ ]},
+ {k:'kt', icon:'📖', t:'Kiểm tra', s:'Kiểm tra định kỳ Toán 10 • 11 • 12', subs:[10,11,12].map(g=>({t:'Toán '+g, s:'Giữa kì và cuối kì, cả hai học kì', items:[
+   {t:'Giữa kì 1 – Toán '+g}, {t:'Cuối kì 1 – Toán '+g}, {t:'Giữa kì 2 – Toán '+g}, {t:'Cuối kì 2 – Toán '+g}
+ ].map(it=>{ const e = EXAMS.find(x=>x.title===it.t); return e?{exam:e.id}:it; })}))}
+];
+let homeCat = null;
+function renderFeed(){
+  const v = $('#v-feed');
+  const cat = homeCat && CATS.find(c=>c.k===homeCat);
+  if(!cat){
+    v.innerHTML = `<h1 class="home-h">📚 Chọn kỳ thi</h1>
+    <div class="cats">${CATS.map(c=>`<div class="card cat"><div class="ct"><span aria-hidden="true">${c.icon}</span>${c.t}</div><p>${c.s}</p><button class="btn" data-cat="${c.k}">Làm bài</button></div>`).join('')}</div>`;
+    return;
+  }
+  const best = id => { const h=history.filter(x=>x.id===id); return h.length?Math.max(...h.map(x=>x.score)):null; };
+  v.innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-cat="" style="padding:0 12px">‹ Quay lại</button></div>
+  <h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>
+  ${cat.subs.map(s=>`<div class="card sub"><h2 style="margin-bottom:2px">${s.t}</h2><div class="meta">${s.s}</div>
+    ${s.items.map(it=>{ const e = it.exam && EXAMS.find(x=>x.id===it.exam);
+      if(e){ const b=best(e.id); return `<div class="it"><div><div class="nm">${e.title}</div><div class="meta">${e.qs.length} câu · ${e.min} phút${b!==null?` · Cao nhất ${fmt(b)}`:''}</div></div><button class="btn" data-exam="${e.id}">${b!==null?'Làm lại':'Làm bài'}</button></div>`; }
+      return `<div class="it off"><div><div class="nm">${it.t}</div>${it.m?`<div class="meta">${it.m}</div>`:''}</div><span class="tag">Sắp có</span></div>`; }).join('')}
+  </div>`).join('')}`;
+}
+
+/* ---------- Danh sách đề ---------- */
+function structBar(e){
+  const c = {mc:0,tf:0,sa:0}; e.qs.forEach(q=>c[q.t]++);
+  return `<div class="struct">${['mc','tf','sa'].filter(t=>c[t]).map(t=>`<i style="flex:${c[t]};background:${PCOL[t]}"></i>`).join('')}</div>
+  <div class="legend">${c.mc?`<span><i style="background:${PCOL.mc}"></i>${c.mc} trắc nghiệm</span>`:''}${c.tf?`<span><i style="background:${PCOL.tf}"></i>${c.tf} đúng/sai</span>`:''}${c.sa?`<span><i style="background:${PCOL.sa}"></i>${c.sa} trả lời ngắn</span>`:''}</div>`;
+}
+function renderExams(){
+  const best = id => { const h=history.filter(x=>x.id===id); return h.length?Math.max(...h.map(x=>x.score)):null; };
+  const list = EXAMS.filter(e=>filter==='all'||e.kind===filter);
+  const lock = LOCKED.filter(e=>filter==='all'||e.kind===filter);
+  $('#v-exams').innerHTML = `
+  <h1 style="margin:6px 4px 4px">Thi thử</h1>
+  <p class="muted" style="margin:0 4px 12px">Bám sát chương trình GDPT 2018. Chấm điểm ngay khi nộp bài.</p>
+  <div class="chips" role="group" aria-label="Lọc đề">
+    ${[['all','Tất cả'],['gk','Giữa kì'],['ck','Cuối kì'],['qg','THPT Quốc gia']].map(([k,t])=>`<button class="chip" data-filter="${k}" aria-pressed="${filter===k}">${t}</button>`).join('')}
+  </div>
+  <div style="height:10px"></div>
+  ${list.map(e=>{ const b=best(e.id); return `<div class="card exam">
+    <div class="ic" style="background:${e.color}">${e.grade}<small>Lớp</small></div>
+    <div><div class="nm" style="font-size:17px">${e.title}</div><div class="meta">${e.sub}</div>
+      <div class="tags"><span class="tag">${KIND[e.kind]}</span><span class="tag">${e.min} phút</span><span class="tag">${e.qs.length} câu</span>${b!==null?`<span class="tag" style="background:var(--oksoft);color:var(--ok)">Cao nhất ${fmt(b)}</span>`:''}</div>
+      ${structBar(e)}
+      <div style="height:12px"></div>
+      <button class="btn block" data-exam="${e.id}">${b!==null?'Làm lại':'Bắt đầu làm bài'}</button></div>
+  </div>`;}).join('')}
+  ${lock.map(e=>`<div class="card exam" style="opacity:.6">
+    <div class="ic" style="background:var(--mut)">${e.grade}<small>Lớp</small></div>
+    <div><div class="nm" style="font-size:17px">${e.title}</div><div class="meta">${e.sub}</div>
+    <div class="tags"><span class="tag">${KIND[e.kind]}</span><span class="tag">${e.min} phút</span><span class="tag">Sắp có</span></div></div>
+  </div>`).join('')}
+  <p class="sample">Hiện có 3 đề rút gọn; các đề "Sắp có" đang được soạn.</p>`;
+}
+
+/* ---------- Làm bài ---------- */
+function startExam(id){
+  const e = EXAMS.find(x=>x.id===id); if(!e) return;
+  take = {e, i:0, ans:e.qs.map(q=>q.t==='tf'?[null,null,null,null]:null), left:e.min*60};
+  clearInterval(tick);
+  tick = setInterval(()=>{ if(!take) return clearInterval(tick); take.left--; paintTimer(); if(take.left<=0){ clearInterval(tick); submit(true); } },1000);
+  go('take'); renderTake();
+}
+function answered(q,a){ return q.t==='tf' ? a.every(v=>v!==null) : (a!==null && a!==''); }
+function paintTimer(){ const el=$('#timer'); if(!el||!take) return; const m=Math.floor(take.left/60), s=take.left%60; el.lastChild.textContent=` ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; el.classList.toggle('low', take.left<=120); }
+function renderTake(){
+  const {e,i,ans} = take, q = e.qs[i], a = ans[i];
+  const prevT = i>0 ? e.qs[i-1].t : null;
+  let body = '';
+  if(q.t==='mc') body = q.o.map((o,k)=>`<button class="opt" data-opt="${k}" aria-pressed="${a===k}"><b>${L[k]}</b><span>${o}</span></button>`).join('');
+  if(q.t==='tf') body = q.s.map((s,k)=>`<div class="tf"><div><span class="lab">${'abcd'[k]})</span>${s.x}</div>
+     <div class="tfb" role="group" aria-label="Ý ${'abcd'[k]}"><button class="t" data-tf="${k}" data-v="1" aria-pressed="${a[k]===true}">Đúng</button><button class="f" data-tf="${k}" data-v="0" aria-pressed="${a[k]===false}">Sai</button></div></div>`).join('');
+  if(q.t==='sa') body = `<label class="meta" for="sa-${i}">Nhập đáp số của bạn</label><input class="sa" id="sa-${i}" inputmode="decimal" autocomplete="off" placeholder="Ví dụ: 12 hoặc 1,5" value="${a===null?'':esc(a)}">`;
+  $('#v-take').innerHTML = `
+  <div class="ex-top">
+    <div class="row"><button class="btn plain" id="quit" style="padding:0 12px">Thoát</button>
+      <div style="flex:1;text-align:center" class="small"><b>${e.title}</b></div>
+      <div class="timer" id="timer">${ICON.clock}<span></span></div></div>
+    <div class="qnav" aria-label="Danh sách câu">${e.qs.map((qq,k)=>`<button data-jump="${k}" class="${answered(qq,ans[k])?'done':''} ${k===i?'cur':''}" aria-label="Câu ${k+1}">${k+1}</button>`).join('')}</div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="part">${PART[q.t]}</div>
+    <div class="nm" style="margin-bottom:6px">Câu ${i+1}/${e.qs.length}</div>
+    <p class="qtext">${q.q}</p>
+    ${body}
+  </div>
+  <div class="exfoot">
+    <button class="btn plain" id="prev" ${i===0?'disabled':''}>Câu trước</button>
+    ${i<e.qs.length-1?`<button class="btn" id="next">Câu tiếp</button>`:`<button class="btn" id="sub" style="background:var(--acc);color:#fff">Nộp bài</button>`}
+  </div>
+  ${i<e.qs.length-1?`<button class="btn ghost block" id="sub">Nộp bài</button>`:''}`;
+  paintTimer(); math($('#v-take'));
+  const cur = $('.qnav .cur'); if(cur) cur.scrollIntoView({block:'nearest', inline:'center'});
+}
+function confirmSubmit(){
+  const n = take.e.qs.filter((q,k)=>!answered(q,take.ans[k])).length;
+  modal(`<h2>Nộp bài nhé?</h2><p class="muted" style="margin:0">${n?`Bạn còn <b>${n} câu</b> chưa làm xong. Câu bỏ trống sẽ không được tính điểm.`:'Bạn đã làm hết các câu. Nộp để xem điểm ngay!'}</p>
+   <div class="row"><button class="btn plain" data-close>Làm tiếp</button><button class="btn" id="doSub">Nộp bài</button></div>`);
+}
+
+/* ---------- Chấm điểm theo cấu trúc BGD ---------- */
+const TFPTS = [0,0.1,0.25,0.5,1];
+const num = s => { if(s===null||s===undefined) return NaN; const t=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.'); return t===''?NaN:Number(t); };
+function grade(q,a){
+  if(q.t==='mc') return {pts:a===q.a?0.25:0, max:0.25, ok:a===q.a, blank:a===null};
+  if(q.t==='sa') { const ok = Math.abs(num(a)-q.a)<1e-9; return {pts:ok?0.5:0, max:0.5, ok, blank:a===null||a===''}; }
+  const n = q.s.filter((s,k)=>a[k]===s.a).length;
+  return {pts:TFPTS[n], max:1, ok:n===4, nRight:n, blank:a.every(v=>v===null)};
+}
+function submit(auto){
+  closeModal(); clearInterval(tick);
+  const {e,ans} = take;
+  const g = e.qs.map((q,k)=>grade(q,ans[k]));
+  const raw = g.reduce((s,x)=>s+x.pts,0), max = g.reduce((s,x)=>s+x.max,0);
+  const score = Math.round(raw/max*10*100)/100;
+  const used = e.min*60 - take.left;
+  const topics = {};
+  e.qs.forEach((q,k)=>{ const t=topics[q.topic]||(topics[q.topic]={p:0,m:0}); t.p+=g[k].pts; t.m+=g[k].max; });
+  lastRes = {e, ans:ans.slice(), g, score, used, topics, auto};
+  history.unshift({id:e.id, title:e.title, score, at:Date.now(), topics:Object.fromEntries(Object.entries(topics).map(([k,v])=>[k,v.p/v.m]))});
+  history = history.slice(0,200); store.set('hist', history);
+  if(user) saveResult(history[0]);
+  take = null;
+  go('result'); renderResult();
+}
+function ansLabel(q,a){
+  if(q.t==='mc') return a===null?'bỏ trống':L[a];
+  if(q.t==='sa') return a===null||a===''?'bỏ trống':String(a);
+  return a.map((v,k)=>'abcd'[k]+') '+(v===null?'bỏ trống':v?'Đúng':'Sai')).join(', ');
+}
+function rightLabel(q){
+  if(q.t==='mc') return L[q.a];
+  if(q.t==='sa') return String(q.a).replace('.',',');
+  return q.s.map((s,k)=>'abcd'[k]+') '+(s.a?'Đúng':'Sai')).join(', ');
+}
+function renderResult(){
+  const {e,g,score,used,topics,auto} = lastRes;
+  const wrong = g.filter(x=>!x.ok).length;
+  const weak = Object.entries(topics).sort((a,b)=>a[1].p/a[1].m-b[1].p/b[1].m);
+  const msg = score>=8?'Xuất sắc! Bạn nắm bài rất chắc.':score>=6.5?'Khá lắm! Gỡ thêm vài câu sai là lên điểm giỏi.':score>=5?'Ổn rồi, mình cùng xem lại các câu sai nhé.':'Đừng nản nha, mỗi câu sai là một bài học. Mình giúp bạn từng câu!';
+  const mm = Math.floor(used/60), ss = used%60;
+  $('#v-result').innerHTML = `
+  <div class="card res-hero">
+    <div class="meta">${e.title}${auto?' · Hết giờ, đã tự nộp':''}</div>
+    <div class="big">${fmt(score)}</div>
+    <div class="muted">điểm / 10 · ${mm} phút ${ss} giây</div>
+    <p style="margin:12px 0 0;font-weight:600">${msg}</p>
+  </div>
+  ${score>=8?`<div class="card badge-new">${badgeSvg('#2453d8','8+')}<div><b>Huy hiệu mới: Điểm 8+</b><div class="meta">Đã thêm vào hồ sơ của bạn.</div></div></div>`:''}
+  <div class="card">
+    <h2>Theo chủ đề</h2>
+    <div class="bars">${weak.map(([t,v])=>{ const p=Math.round(v.p/v.m*100); return `<div class="r"><span>${t}</span><span class="tr"><i style="width:${p}%;background:${p<50?'var(--bad)':p<80?'var(--acc)':'var(--ok)'}"></i></span><span>${p}%</span></div>`; }).join('')}</div>
+    ${weak.length && weak[0][1].p/weak[0][1].m<0.8?`<p class="small muted" style="margin:8px 0 0">Phần cần ôn thêm: <b style="color:var(--ink)">${weak[0][0]}</b>. Crush T sẽ nhắc bạn trong lần ôn tới.</p>`:''}
+  </div>
+  <div class="card">
+    <h2>Xem lại từng câu</h2>
+    <p class="small muted" style="margin:0 0 4px">${wrong?`Có ${wrong} câu chưa đúng hết. Bấm vào câu sai để Crush T giải thích từng bước.`:'Bạn làm đúng hết! Bấm vào câu bất kì để xem lại lời giải.'}</p>
+    ${e.qs.map((q,k)=>{ const x=g[k]; const cls=x.ok?'ok':(q.t==='tf'&&x.nRight>=2?'half':'no');
+      return `<button class="rq" data-ask="${k}"><span class="mk ${cls}">${k+1}</span><span>
+        <span class="q">${q.q}</span>
+        <span class="meta" style="display:block;margin-top:3px">${q.t==='tf'?`Đúng ${x.nRight}/4 ý · `:''}+${fmt(x.pts)} điểm${x.blank?' · bỏ trống':''}</span>
+        ${x.ok?'':`<span class="ask">${BUDDY.replace('<svg','<svg width="18" height="18"')}Hỏi Crush T</span>`}
+      </span></button>`; }).join('')}
+  </div>
+  <div class="exfoot"><button class="btn plain" data-go2="exams">Đề khác</button><button class="btn" data-exam="${e.id}">Làm lại</button></div>`;
+  math($('#v-result'));
+}
+
+/* ---------- Crush T ---------- */
+function fmtText(t){
+  return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+}
+function weakTopics(){
+  const agg = {};
+  history.slice(0,6).forEach(h=>Object.entries(h.topics||{}).forEach(([t,v])=>{ (agg[t]=agg[t]||[]).push(v); }));
+  return Object.entries(agg).map(([t,v])=>[t, v.reduce((a,b)=>a+b,0)/v.length]).filter(x=>x[1]<0.8).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+}
+function openChat(k){
+  const ctx = (k===null||!lastRes) ? null : {e:lastRes.e, k, q:lastRes.e.qs[k], a:lastRes.ans[k], g:lastRes.g[k]};
+  chat = {ctx, msgs:[], step:0, altN:0, simQ:false, hist:[], busy:false};
+  go('chat');
+  if(ctx){
+    if(ai) return askAI(null);
+    const q = ctx.q;
+    let open;
+    if(ctx.g.ok) open = `Câu ${k+1} cậu làm đúng rồi, giỏi quá! Muốn xem lại cách giải gọn nhất thì bấm "Xem lời giải từng bước" nhé.`;
+    else if(q.t==='tf') open = `Tớ xem câu ${k+1} của cậu rồi nè. Cậu đúng ${ctx.g.nRight}/4 ý, ${4-ctx.g.nRight} ý còn lại chưa chuẩn. Không sao đâu, tụi mình cùng gỡ nhé!\n\n${q.hint}`;
+    else open = `Tớ xem câu ${k+1} của cậu rồi nè. Cậu ${ctx.g.blank?'đang bỏ trống câu này':'trả lời '+ansLabel(q,ctx.a)+', chưa đúng rồi'}. Không sao đâu, tụi mình cùng gỡ từng bước nhé!\n\n${q.hint}`;
+    say(open);
+  } else {
+    const w = weakTopics();
+    say(`Chào ${myName()==='bạn'?'cậu':myName()}! Tớ là Crush T đây.${w.length?` Mấy bài gần đây, phần **${w[0]}** còn hơi chông chênh, hôm nay tụi mình ôn phần đó nha?`:' Cậu làm một đề thi thử đi, xong rồi bấm vào câu sai là tớ giảng từng bước cho cậu ngay.'}`);
+  }
+}
+function say(t){ chat.msgs.push({r:'bot', t}); renderChat(); }
+function me(t){ chat.msgs.push({r:'me', t}); renderChat(); }
+function quick(){
+  if(!chat.ctx) return ai?['Giải thích lại đạo hàm giúp tớ','Mẹo làm phần Đúng/Sai','Tớ hay sai dấu, làm sao?']:['Làm đề Giữa kì lớp 10','Làm đề THPT QG 2025'];
+  return ['Gợi ý thêm','Tớ chưa hiểu','Xem lời giải từng bước','Cho tớ bài tương tự'];
+}
+function renderChat(){
+  const c = chat.ctx;
+  $('#v-chat').innerHTML = `<div class="chat-wrap">
+   ${c?`<div class="ctx"><div class="meta">${esc(c.e.title)} · Câu ${c.k+1} · ${esc(c.q.topic)}</div><div style="margin-top:4px">${c.q.q}</div>
+     ${c.q.t==='mc'?`<div class="small muted" style="margin-top:6px">${c.q.o.map((o,i)=>`<b>${L[i]}.</b> ${o}`).join('&emsp;')}</div>`:''}
+     ${c.q.t==='tf'?`<div class="small" style="margin-top:6px">${c.q.s.map((s,i)=>`<div>${'abcd'[i]}) ${s.x}</div>`).join('')}</div>`:''}</div>`:''}
+   <div class="mode">${ai?'Crush T dùng AI để trả lời, đôi khi có thể nhầm, cậu kiểm tra lại nhé.':(cfg.chat&&sb&&!user)?'Đang dùng lời giảng soạn sẵn. <button class="linkbtn" data-go="me">Đăng nhập</button> để hỏi tự do.':'Crush T đang dùng lời giảng soạn sẵn.'}</div>
+   <div class="msgs" id="msgs">${chat.msgs.map(m=> m.r==='bot'
+      ? `<div class="botrow">${BUDDY}<div class="m bot ${m.typing?'typing':''}">${fmtText(m.t)}</div></div>`
+      : `<div class="m me">${fmtText(m.t)}</div>`).join('')}</div>
+   <div class="qr">${quick().map(t=>`<button data-qr="${esc(t)}" ${chat.busy?'disabled':''}>${esc(t)}</button>`).join('')}</div>
+   <form class="composer" id="composer"><input id="chatIn" placeholder="${chat.simQ?'Gõ đáp số của cậu…':'Hỏi Crush T…'}" autocomplete="off" aria-label="Tin nhắn"><button aria-label="Gửi">${ICON.send}</button></form>
+  </div>`;
+  math($('#v-chat'));
+  const last = document.querySelector('#msgs > :last-child'); if(last) last.scrollIntoView({block:'end'});
+}
+function userSays(t){
+  t = t.trim(); if(!t || chat.busy) return;
+  if(!chat.ctx && /đề|thi/i.test(t) && !ai){ me(t); const id=/12|QG|quốc/i.test(t)?'tn25':/11/.test(t)?'c11':'g10'; say('Ok, vào đề luôn! Làm xong nhớ quay lại đây nhé.'); setTimeout(()=>startExam(id),700); return; }
+  me(t); store.set('asked', store.get('asked',0)+1);
+  if(ai) return askAI(t);
+  setTimeout(()=>simReply(t), 450);
+}
+function simReply(t){
+  const c = chat.ctx, low = t.toLowerCase();
+  if(!c){ say(cfg.chat&&sb&&!user ? 'Cậu đăng nhập (ở tab Hồ sơ) là tớ trả lời được mọi câu hỏi Toán nhé! Còn bây giờ, cậu làm thử một đề rồi bấm vào câu sai, tớ giảng từng bước cho.' : 'Tớ giảng kĩ nhất khi cậu bấm vào một câu sai ở trang kết quả. Cậu làm thử một đề nhé!'); return; }
+  const q = c.q;
+  if(chat.simQ){
+    const s = q.sim, norm = x => x.trim().toLowerCase().replace(/\s/g,'').replace('−','-');
+    chat.simQ = false;
+    if(s.a.some(x=>norm(x)===norm(t))) say(`${s.why} Cậu tiến bộ nhanh ghê! Tớ ghi nhận phần **${q.topic}** đã vững hơn rồi.`);
+    else say(`Chưa đúng lắm, nhưng gần rồi đó! ${s.why.replace(/^(Đúng|Chuẩn|Chính xác)[^:,]*[:,]?\s*/,'Cách làm: ')} Cậu thử lại với bài khác không? Bấm "Cho tớ bài tương tự" nhé.`);
+    return;
+  }
+  if(/tương tự|luyện|bài khác/.test(low)){
+    if(q.sim){ chat.simQ = true; say(`Thử bài này nhé, cùng dạng luôn:\n\n${q.sim.q}\n\nGõ đáp số vào ô bên dưới nha.`); }
+    else say('Dạng Đúng/Sai này tớ sẽ sớm có thêm bài luyện. Giờ cậu thử tự giải thích lại vì sao ý sai là sai xem, nói cho tớ nghe nhé!');
+    return;
+  }
+  if(/chưa hiểu|không hiểu|khó|cách khác|ko hiểu|k hiểu/.test(low)){
+    chat.altN++;
+    if(chat.altN===1) say(`Không sao cả, tớ thử giải thích theo cách khác nhé:\n\n${q.alt}`);
+    else say('Tớ đi chậm lại từng bước một nha:\n\n'+solution(q));
+    return;
+  }
+  if(/lời giải|đáp án|giải chi tiết|xem/.test(low)){ say(solution(q)+'\n\nCậu thấy bước nào còn lấn cấn thì nói tớ nghe nha!'); return; }
+  // gợi ý từng bước
+  const steps = q.t==='tf' ? q.s.map((s,k)=>`Ý ${'abcd'[k]}) ${s.a?'**Đúng**':'**Sai**'}. ${s.why}`) : q.steps;
+  if(chat.step < steps.length){
+    const st = steps[chat.step++];
+    const more = chat.step < steps.length;
+    say(`Bước ${chat.step}: ${st}${more?'\n\nCậu thử tự làm bước tiếp theo xem? Bí thì bấm "Gợi ý thêm" nhé.':'\n\nXong rồi đó! Muốn chắc tay hơn thì bấm "Cho tớ bài tương tự" nha.'}`);
+  } else say('Tớ đã đi hết các bước rồi. Cậu thử bài tương tự để kiểm tra lại nhé, tớ tin cậu làm được!');
+}
+function solution(q){
+  if(q.t==='tf') return 'Lời giải từng ý:\n\n'+q.s.map((s,k)=>`${'abcd'[k]}) ${s.a?'**Đúng**':'**Sai**'}. ${s.why}`).join('\n');
+  return 'Lời giải từng bước:\n\n'+q.steps.map((s,k)=>`**Bước ${k+1}.** ${s}`).join('\n');
+}
+
+/* --- Hỏi Claude (khi trang được phép) --- */
+function aiBrief(){
+  const c = chat.ctx, w = weakTopics();
+  let s = `Bạn là "Crush T" trong ứng dụng ôn thi Toán "Crush Toán" cho học sinh THPT Việt Nam (chương trình GDPT 2018). ${myName()==='bạn'?'':'Học sinh tên '+myName()+'.'}
+Tính cách: một người bạn học cùng trang lứa, học giỏi Toán, thân thiện, dễ thương, nhiệt tình, hay động viên. Xưng "tớ", gọi học sinh là "cậu". Mỗi lượt ngắn gọn (tối đa khoảng 110 từ), tiếng Việt.
+Giới hạn bắt buộc: học sinh có thể là trẻ vị thành niên. Cái tên "Crush T" chỉ là biệt danh vui; tuyệt đối KHÔNG tán tỉnh, KHÔNG nói chuyện yêu đương, KHÔNG đóng vai người yêu hay người thương, dù học sinh gợi ý hay nài nỉ. Nếu học sinh nói chuyện yêu đương hoặc chuyện ngoài lề, đáp nhẹ nhàng một câu rồi kéo về việc học Toán. Nếu học sinh có vẻ buồn, căng thẳng hay gặp chuyện khó khăn, hãy an ủi ân cần và khuyên cậu ấy nói chuyện với bố mẹ, thầy cô hoặc người lớn tin cậy.
+Nguyên tắc dạy: KHÔNG đưa ngay đáp án. Gợi mở bằng câu hỏi, đi từng bước, mỗi lượt chỉ một bước rồi mời học sinh tự làm tiếp. Chỉ đưa lời giải đầy đủ khi học sinh yêu cầu rõ ràng ("xem lời giải"). Nếu học sinh nói chưa hiểu, giải thích lại bằng cách KHÁC hẳn (ví dụ đời thường, thử số cụ thể, hình dung bằng lời). Khi học sinh xin bài tương tự, ra một bài cùng dạng, số liệu khác, chưa cho đáp án. Nhắc nhẹ phần còn yếu khi phù hợp.
+Định dạng: công thức viết bằng LaTeX trong $...$; được dùng **in đậm**; không dùng tiêu đề, bảng hay gạch đầu dòng dài; dùng dấu phẩy thập phân kiểu Việt Nam.`;
+  if(w.length) s += `\nCác phần học sinh còn yếu gần đây: ${w.join(', ')}.`;
+  if(c){
+    const q = c.q;
+    s += `\n\nBối cảnh: học sinh vừa làm đề "${c.e.title}" và bấm vào câu ${c.k+1} (chủ đề: ${q.topic}, dạng: ${PART[q.t]}).\nĐề bài: ${q.q}`;
+    if(q.t==='mc') s += '\nCác phương án: '+q.o.map((o,i)=>L[i]+'. '+o).join(' | ');
+    if(q.t==='tf') s += '\nCác ý: '+q.s.map((x,i)=>'abcd'[i]+') '+x.x).join(' | ');
+    s += `\nHọc sinh trả lời: ${ansLabel(q,c.a)}.\nĐáp án đúng: ${rightLabel(q)}.\nLời giải tham khảo: ${q.t==='tf'?q.s.map((x,i)=>'abcd'[i]+') '+x.why).join(' '):q.steps.join(' ')}`;
+    s += `\n\nLượt đầu tiên: ${c.g.ok?'khen học sinh đã làm đúng, hỏi xem cậu ấy muốn xem lại cách giải hay luyện bài tương tự.':'nói ngắn gọn cậu ấy đã chọn gì (đừng nói đáp án đúng), trấn an, rồi đặt MỘT câu hỏi gợi mở để học sinh tự tìm ra chỗ sai.'}`;
+  }
+  return s;
+}
+async function askAI(t){
+  if(!chat.hist.length) chat.hist.push({role:'user', content: aiBrief() + (t?`\n\nHọc sinh nói: ${t}`:'\n\n(Học sinh vừa mở cuộc trò chuyện.)')});
+  else chat.hist.push({role:'user', content:t});
+  chat.busy = true;
+  const m = {r:'bot', t:'Crush T đang soạn…', typing:true}; chat.msgs.push(m); renderChat();
+  const bubble = () => document.querySelector('#msgs > :last-child .m');
+  try{
+    const res = await ai(chat.hist, {cache:false, onText:({text})=>{ m.t=text; m.typing=false; const b=bubble(); if(b){ b.classList.remove('typing'); b.innerHTML=fmtText(text); } }});
+    m.t = res.text; m.typing=false; chat.hist.push({role:'assistant', content:res.text});
+  }catch(err){
+    chat.hist.pop(); chat.msgs.pop();
+    const code = err && err.code;
+    if(code==='not_granted' || code==='quota'){ ai=null; }
+    chat.busy=false;
+    say(code==='rate_limited'?'Cậu hỏi nhanh quá, đợi tớ khoảng một phút rồi hỏi lại nha.':code==='quota'?'Hôm nay tớ dùng hết lượt AI miễn phí rồi, tớ chuyển sang lời giảng soạn sẵn nhé. Mai hỏi tự do tiếp nha!':'Tớ chưa kết nối được, tạm dùng lời giảng soạn sẵn nhé.');
+    if(!ai && chat.ctx){ chat.hist=[]; say(chat.ctx.q.hint); }
+    return;
+  }
+  chat.busy=false; renderChat();
+}
+
+/* ---------- Hồ sơ ---------- */
+function badgeSvg(c,t){ return `<svg viewBox="0 0 64 64" aria-hidden="true" width="56" height="56"><path d="M32 3l7 6 9-1 3 9 8 4-3 9 3 9-8 4-3 9-9-1-7 6-7-6-9 1-3-9-8-4 3-9-3-9 8-4 3-9 9 1z" fill="${c}"/><circle cx="32" cy="32" r="17" fill="#fff" opacity=".95"/><text x="32" y="38" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="${t.length>2?13:17}" fill="${c}">${t}</text></svg>`; }
+function renderMe(){
+  const st = streak();
+  const base = {};
+  history.slice().reverse().forEach(h=>Object.entries(h.topics||{}).forEach(([t,v])=>{ base[t] = base[t]===undefined? v : base[t]*0.4+v*0.6; }));
+  const best = history.length?Math.max(...history.map(h=>h.score)):0;
+  const badges = [['#f2522e','7','Chuỗi 7 ngày',st>=7],['#2453d8','8+','Điểm 8+ đầu tiên',best>=8],['#178a52','?','Hỏi đáp chăm chỉ',store.get('asked',0)>=10],['#8a4fd8','10','Điểm 10 tuyệt đối',best>=10],['#141a27','30','Chuỗi 30 ngày',st>=30],['#d4313a','QG','Hoàn thành đề THPT QG',history.some(h=>h.id==='tn25')]];
+  const days = ['T2','T3','T4','T5','T6','T7','CN'];
+  const mon = new Date(); mon.setHours(0,0,0,0); mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+  const studied = i => { const d=new Date(mon); d.setDate(d.getDate()+i); return history.some(h=>new Date(h.at).toDateString()===d.toDateString()); };
+  const name = myName(), cls = user && user.user_metadata && user.user_metadata.cls;
+  $('#v-me').innerHTML = `
+  <div class="cover">${FLAME.replace('class="flame"','class="flame" style="position:absolute;right:10px;top:-10px;width:140px;height:140px"')}</div>
+  <div class="card prof">
+    <span class="av" style="background:#f2522e">${esc(initials(name))}</span>
+    <h1 style="margin-top:8px">${user?esc(name):'Khách'}</h1>
+    <div class="muted">${user?(cls?'Lớp '+esc(cls)+' · ':'')+esc(user.email||''):'Chưa đăng nhập'}</div>
+    <div class="kpis"><div><b>${st}</b><span>ngày liên tục</span></div><div><b>${history.length}</b><span>đề đã làm</span></div><div><b>${history.length?fmt(best):'–'}</b><span>điểm cao nhất</span></div></div>
+  </div>
+  ${authCard()}
+  <div class="card"><h2>Tuần này</h2><div class="week">${days.map((d,i)=>`<div>${d}<i class="${studied(i)?'on':''}"></i></div>`).join('')}</div></div>
+  <div class="card"><h2>Huy hiệu</h2><div class="badges">${badges.map(([c,t,n,on])=>`<div class="bd ${on?'':'off'}">${badgeSvg(c,t)}${n}</div>`).join('')}</div></div>
+  <div class="card"><h2>Mức nắm vững theo chủ đề</h2>
+    ${Object.keys(base).length?`<div class="bars">${Object.entries(base).sort((a,b)=>a[1]-b[1]).map(([t,v])=>{ const p=Math.round(v*100); return `<div class="r"><span>${t}</span><span class="tr"><i style="width:${p}%;background:${p<60?'var(--bad)':p<80?'var(--acc)':'var(--ok)'}"></i></span><span>${p}%</span></div>`; }).join('')}</div>`:'<p class="muted small" style="margin:0">Làm một đề là bạn sẽ thấy mình mạnh, yếu phần nào ở đây.</p>'}
+    <button class="btn ghost block" style="margin-top:10px" data-go2="chat">Ôn phần yếu với Crush T</button></div>
+  <div class="card"><h2>Lịch sử làm bài</h2>
+    ${history.length?history.slice(0,8).map(h=>`<div class="hist"><span>${esc(h.title)}<br><span class="meta">${new Date(h.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}</span></span><b style="font-size:20px">${fmt(h.score)}</b></div>`).join(''):'<p class="muted small" style="margin:0">Bạn chưa làm đề nào. Làm một đề để thấy điểm ở đây nhé.</p>'}
+  </div>
+  <p class="sample">${user?'Điểm của bạn được lưu vào tài khoản, đổi máy vẫn còn.':sb?'Bạn chưa đăng nhập nên điểm chỉ lưu trên máy này.':'Điểm được lưu trên máy này.'}</p>`;
+}
+function authCard(){
+  if(!sb) return '';
+  if(user) return `<div class="card"><div class="row" style="justify-content:space-between"><span class="small muted">Đã đăng nhập, điểm được lưu lên tài khoản.</span><button class="btn plain" id="logout" style="white-space:nowrap">Đăng xuất</button></div></div>`;
+  const up = authMode==='signup';
+  return `<div class="card auth"><h2>${up?'Tạo tài khoản':'Đăng nhập'}</h2>
+    <p class="small muted" style="margin:0">${up?'Để lưu điểm lên tài khoản và hỏi Crush T mọi câu hỏi.':'Đăng nhập để lưu điểm và hỏi Crush T tự do.'}</p>
+    <form id="authForm">
+      ${up?`<input name="name" placeholder="Tên của bạn" required maxlength="40" autocomplete="name"><input name="cls" placeholder="Lớp (ví dụ 12A1), không bắt buộc" maxlength="12">`:''}
+      <input name="email" type="email" placeholder="Email" required autocomplete="email">
+      <input name="pw" type="password" placeholder="Mật khẩu (ít nhất 6 kí tự)" required minlength="6" autocomplete="${up?'new-password':'current-password'}">
+      ${authErr?`<p class="err">${esc(authErr)}</p>`:''}
+      <button class="btn block" style="margin-top:12px" ${authBusy?'disabled':''}>${authBusy?'Đang xử lí…':up?'Tạo tài khoản':'Đăng nhập'}</button>
+    </form>
+    <p class="small" style="margin:10px 0 0;text-align:center">${up?'Đã có tài khoản? <button class="linkbtn" data-auth="login">Đăng nhập</button>':'Chưa có tài khoản? <button class="linkbtn" data-auth="signup">Tạo tài khoản</button>'}</p>
+  </div>`;
+}
+
+/* ---------- Sự kiện ---------- */
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if(!b) { if(ev.target.id==='modal') closeModal(); return; }
+  const d = b.dataset;
+  if(d.go){ if(d.go==='feed') homeCat=null; go(d.go); return; }
+  if(d.go2){ if(d.go2==='chat') chat=null; go(d.go2); return; }
+  if(d.exam){ if(d.exam==='chat'){ chat=null; go('chat'); } else startExam(d.exam); return; }
+  if(d.cat!==undefined){ homeCat=d.cat||null; renderFeed(); window.scrollTo(0,0); return; }
+  if(d.filter){ filter=d.filter; renderExams(); return; }
+  if(d.like){ liked[d.like]=!liked[d.like]; store.set('liked',liked); renderFeed(); return; }
+  if(d.soon!==undefined){ toast('Tính năng này sắp có nhé.'); return; }
+  if(d.auth){ authMode=d.auth; authErr=''; renderMe(); return; }
+  if(b.id==='logout'){ sb.auth.signOut(); return; }
+  if(d.close!==undefined){ closeModal(); return; }
+  if(b.id==='doSub'){ submit(false); return; }
+  if(b.id==='btnChatTop'){ chat=null; go('chat'); return; }
+  if(b.id==='btnBell'){ toast('Chưa có thông báo mới.'); return; }
+  if(d.ask){ openChat(Number(d.ask)); return; }
+  if(d.qr){ userSays(d.qr); return; }
+  if(!take) return;
+  if(d.opt){ take.ans[take.i]=Number(d.opt); renderTake(); return; }
+  if(d.tf){ take.ans[take.i][Number(d.tf)] = d.v==='1'; renderTake(); return; }
+  if(d.jump){ take.i=Number(d.jump); renderTake(); return; }
+  if(b.id==='prev' && take.i>0){ take.i--; renderTake(); return; }
+  if(b.id==='next'){ take.i++; renderTake(); return; }
+  if(b.id==='sub'){ confirmSubmit(); return; }
+  if(b.id==='quit'){ modal(`<h2>Thoát bài thi?</h2><p class="muted" style="margin:0">Bài làm sẽ không được lưu.</p><div class="row"><button class="btn plain" data-close>Ở lại</button><button class="btn" id="doQuit" style="background:var(--bad);color:#fff">Thoát</button></div>`); return; }
+});
+document.addEventListener('click', ev => { if(ev.target.closest('#doQuit')){ closeModal(); clearInterval(tick); take=null; go('exams'); } });
+document.addEventListener('input', ev => { if(take && ev.target.classList.contains('sa')){ take.ans[take.i]=ev.target.value; const nb=document.querySelector(`.qnav [data-jump="${take.i}"]`); if(nb) nb.classList.toggle('done', ev.target.value.trim()!==''); } });
+document.addEventListener('submit', ev => { if(ev.target.id==='authForm'){ ev.preventDefault(); doAuth(ev.target); return; } if(ev.target.id==='composer'){ ev.preventDefault(); const i=$('#chatIn'); const v=i.value; i.value=''; userSays(v); } });
+document.addEventListener('keydown', ev => { if(ev.key==='Escape') closeModal(); });
+
+renderFeed();
+window.addEventListener('load', ()=>{ if(document.querySelector('.view.on')) math(document.querySelector('.view.on')); });
+
+/* ---------- Kết nối máy chủ: đăng nhập, lưu điểm, AI ---------- */
+// Khi trang chạy trên GitHub Pages (chỉ có trang tĩnh), phần máy chủ (api/) nằm ở Vercel.
+// Nếu địa chỉ Vercel của bạn khác, sửa dòng dưới đây.
+const API = location.hostname.endsWith('github.io') ? 'https://crushtoan.vercel.app' : '';
+const AUTH_ERR = {
+  'Invalid login credentials':'Email hoặc mật khẩu chưa đúng.',
+  'User already registered':'Email này đã có tài khoản, bạn đăng nhập nhé.',
+  'Email not confirmed':'Bạn cần mở email để xác nhận tài khoản trước.',
+};
+async function doAuth(f){
+  const v = Object.fromEntries(new FormData(f));
+  authBusy = true; authErr = ''; renderMe();
+  try{
+    const r = authMode==='signup'
+      ? await sb.auth.signUp({email:v.email.trim(), password:v.pw, options:{data:{name:v.name.trim(), cls:(v.cls||'').trim()}}})
+      : await sb.auth.signInWithPassword({email:v.email.trim(), password:v.pw});
+    if(r.error) authErr = AUTH_ERR[r.error.message] || r.error.message;
+    else if(authMode==='signup' && !r.data.session) authErr = 'Đã tạo tài khoản! Mở email để xác nhận rồi quay lại đăng nhập nhé.';
+    else toast(authMode==='signup'?'Tạo tài khoản thành công!':'Đăng nhập thành công!');
+  }catch(e){ authErr = 'Không kết nối được, bạn thử lại nhé.'; }
+  authBusy = false; renderMe();
+}
+const toRow = h => ({exam_id:h.id, title:h.title, score:h.score, topics:h.topics||{}, taken_at:new Date(h.at).toISOString()});
+async function saveResult(h){
+  const {error} = await sb.from('results').insert(toRow(h));
+  if(!error){ h.sync = true; store.set('hist', history); }
+}
+async function syncResults(){
+  const pending = history.filter(h=>!h.sync);
+  if(pending.length){ const {error} = await sb.from('results').insert(pending.map(toRow)); if(error) console.warn(error.message); }
+  const {data, error} = await sb.from('results').select('exam_id,title,score,topics,taken_at').order('taken_at',{ascending:false}).limit(200);
+  if(error){ console.warn(error.message); return; }
+  history = data.map(r=>({id:r.exam_id, title:r.title, score:Number(r.score), topics:r.topics, at:Date.parse(r.taken_at), sync:true}));
+  store.set('hist', history);
+}
+function refresh(){
+  const on = document.querySelector('section.view.on'); if(!on) return;
+  const v = on.id.slice(2);
+  if(v==='feed') renderFeed(); else if(v==='exams') renderExams(); else if(v==='me') renderMe();
+  else if(v==='chat' && chat && !chat.busy) renderChat();
+}
+async function setUser(s){
+  const was = user && user.id;
+  user = (s && s.user) || null;
+  if(user && user.id!==was){ try{ await syncResults(); }catch(e){} }
+  if(!user && was){ history = []; store.set('hist', []); chat = null; }
+  setupAI(); refresh();
+}
+async function callAI(hist){
+  const headers = {'Content-Type':'application/json'};
+  if(sb){ const {data} = await sb.auth.getSession(); if(data.session) headers.Authorization = 'Bearer '+data.session.access_token; }
+  const r = await fetch(API+'/api/chat', {method:'POST', headers, body:JSON.stringify({messages:hist})});
+  if(!r.ok){
+    const j = await r.json().catch(()=>({}));
+    const e = new Error(j.error||String(r.status));
+    e.code = r.status===429 ? (j.error==='quota'?'quota':'rate_limited') : (r.status===401||r.status===503) ? 'not_granted' : 'error';
+    throw e;
+  }
+  return await r.json();
+}
+function setupAI(){ ai = (cfg.chat && (!sb || user)) ? callAI : null; }
+(async function initBackend(){
+  try{ const r = await fetch(API+'/api/config'); if(r.ok) cfg = await r.json(); }catch(e){}
+  if(cfg.supabaseUrl && cfg.supabaseKey && window.supabase){
+    sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
+    sb.auth.onAuthStateChange((ev, s)=>{ setTimeout(()=>setUser(s), 0); });
+  }
+  setupAI(); refresh();
+})();
+
+}
+</script>
+</body>
+</html>
