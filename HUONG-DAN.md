@@ -2,7 +2,7 @@
 
 Bạn cần 4 tài khoản miễn phí: **GitHub** (cất mã và hiện trang web tại **crushtoan.github.io**), **Supabase** (đăng nhập + lưu điểm), **Google AI Studio** (chatbot AI), **Vercel** (chạy phần máy chủ của chatbot). Không cần thẻ ngân hàng.
 
-**Vì sao cần cả Vercel?** GitHub Pages chỉ hiện được trang tĩnh, không chạy được phần máy chủ giữ khoá AI (thư mục `api`). Nên trang web nằm ở `crushtoan.github.io`, còn chatbot gọi sang máy chủ nhỏ ở `crushtoan.vercel.app`. Cả hai lấy mã từ cùng một kho GitHub, sửa một chỗ là cả hai tự cập nhật.
+**Vì sao cần cả Vercel?** GitHub Pages chỉ hiện được trang tĩnh, không chạy được phần máy chủ giữ khoá AI (thư mục `api`). Nên trang web nằm ở `crushtoan.github.io`, còn chatbot gọi sang máy chủ nhỏ ở `crushtoangithubio.vercel.app`. Cả hai lấy mã từ cùng một kho GitHub, sửa một chỗ là cả hai tự cập nhật.
 
 Trong thư mục này có:
 
@@ -53,7 +53,7 @@ Nếu Claude đã có quyền vào kho thì Claude đẩy mã giúp, bạn bỏ 
 
 1. Vào **vercel.com** → **Sign Up** → chọn gói **Hobby** (miễn phí) → **Continue with GitHub**, đăng nhập bằng tài khoản GitHub có kho `crushtoan.github.io`.
 2. Bấm **Add New… → Project**, tìm kho `crushtoan.github.io` → **Import** (nếu không thấy, bấm "Adjust GitHub App Permissions" để cho Vercel xem kho).
-3. Ở ô **Project Name**, gõ đúng **`crushtoan`** (để có địa chỉ `crushtoan.vercel.app`).
+3. Ở ô **Project Name**, gõ đúng **`crushtoan`** (để có địa chỉ `crushtoangithubio.vercel.app`).
 4. Mở mục **Environment Variables**, thêm 3 dòng (Key bên trái, Value bên phải):
 
    | Key | Value |
@@ -62,11 +62,11 @@ Nếu Claude đã có quyền vào kho thì Claude đẩy mã giúp, bạn bỏ 
    | `SUPABASE_URL` | Project URL ở bước 2 |
    | `SUPABASE_ANON_KEY` | Publishable (hoặc anon) key ở bước 2 |
 
-5. Bấm **Deploy**. Xong, mở **Settings → Domains** của dự án xem địa chỉ có đúng là `crushtoan.vercel.app` không.
+5. Bấm **Deploy**. Xong, mở **Settings → Domains** của dự án xem địa chỉ có đúng là `crushtoangithubio.vercel.app` không.
    ⚠️ Nếu Vercel đặt tên khác (ví dụ `crushtoan-abc.vercel.app` vì tên bị trùng), báo Claude để sửa một dòng trong `index.html`.
 6. Quay lại Supabase → **Authentication → URL Configuration** → **Site URL** dán `https://crushtoan.github.io` → **Save**.
 
-> Web cũng chạy đầy đủ ở `crushtoan.vercel.app`, nhưng địa chỉ chính để gửi học sinh là `crushtoan.github.io`.
+> Web cũng chạy đầy đủ ở `crushtoangithubio.vercel.app`, nhưng địa chỉ chính để gửi học sinh là `crushtoan.github.io`.
 
 ## Bước 5. Thử ngay
 
