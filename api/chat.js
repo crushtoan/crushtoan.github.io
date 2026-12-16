@@ -82,7 +82,7 @@ export default async function handler(req, res) {
       if (!r.ok) { const t = (await r.text()).slice(0, 300); console.error('Gemini', model, r.status, t); errs.push(model + ' ' + r.status); continue; }
       const data = await r.json();
       const text = (data.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
-      if (text) return res.status(200).json({ text, model });
+      if (text) return res.status(200).json({ text, model, skipped: errs });
       errs.push(model + ' empty ' + (data.candidates?.[0]?.finishReason || ''));
     } catch (e) { console.error('Gemini', model, e.message); errs.push(model + ' ' + e.name); }
   }
