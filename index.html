@@ -312,7 +312,7 @@ const EXAMS = [
   alt:'Vẽ ra: rơi 10 m, lên 5 xuống 5, lên 2,5 xuống 2,5… Phần "lên" cộng lại 5 + 2,5 + 1,25 + … đúng bằng 10. Phần "xuống" sau lần đầu cũng là 10. Cộng lại 10 + 10 + 10 = 30.',
   sim:{q:R`Tính tổng $1+\frac13+\frac19+\dots$ (viết dạng số thập phân).`, a:['1.5','1,5'], why:R`Đúng: $\dfrac{1}{1-\frac13}=\dfrac32=1{,}5$.`}}
 ]},
-{ id:'tn25', kind:'qg', grade:12, color:'#141a27', title:'THPT QG 2025 – Đề luyện số 1', sub:'Đủ 3 phần theo cấu trúc mới: trắc nghiệm, đúng/sai, trả lời ngắn', min:30, qs:[
+{ id:'tn25', kind:'qg', grade:12, color:'#141a27', title:'THPT QG – Đề luyện số 1', sub:'Đủ 3 phần theo cấu trúc mới: trắc nghiệm, đúng/sai, trả lời ngắn', min:30, qs:[
  {t:'mc', topic:'Nguyên hàm – tích phân', q:R`Họ nguyên hàm của hàm số $f(x)=3x^2+2x$ là`, o:[R`$x^3+x^2+C$`,R`$6x+2+C$`,R`$x^3+2x^2+C$`,R`$3x^3+x^2+C$`], a:0,
   hint:R`Nguyên hàm là phép "ngược" của đạo hàm. Cậu thử lấy đạo hàm của đáp án cậu chọn xem có ra lại $3x^2+2x$ không?`,
   steps:[R`$\displaystyle\int x^n\,dx=\dfrac{x^{n+1}}{n+1}+C$.`, R`$\displaystyle\int 3x^2dx=x^3$ và $\displaystyle\int 2x\,dx=x^2$.`, R`$F(x)=x^3+x^2+C$. Đáp án **A**. Kiểm tra lại: $(x^3+x^2)'=3x^2+2x$, khớp.`],
@@ -368,7 +368,7 @@ const LOCKED = [
  {kind:'gk', grade:11, title:'Giữa kì 1 – Toán 11', sub:'Hàm số lượng giác, phương trình lượng giác', min:45},
  {kind:'ck', grade:10, title:'Cuối kì 1 – Toán 10', sub:'Hệ thức lượng, vectơ, thống kê', min:60},
  {kind:'gk', grade:12, title:'Giữa kì 1 – Toán 12', sub:'Ứng dụng đạo hàm, vectơ trong không gian', min:45},
- {kind:'qg', grade:12, title:'THPT QG 2025 – Đề luyện số 2', sub:'Đề đầy đủ 22 câu, 90 phút', min:90}
+ {kind:'qg', grade:12, title:'THPT QG – Đề luyện số 2', sub:'Đề đầy đủ 22 câu, 90 phút', min:90}
 ];
 const KIND = {gk:'Giữa kì', ck:'Cuối kì', qg:'THPT QG'};
 const PART = {mc:'Phần I · Trắc nghiệm nhiều lựa chọn', tf:'Phần II · Trắc nghiệm đúng sai', sa:'Phần III · Trả lời ngắn'};
@@ -425,8 +425,8 @@ const streak = () => { const days = new Set(history.map(h=>new Date(h.at).toDate
 /* ---------- Chọn kỳ thi ---------- */
 const CATS = [
  {k:'thpt', icon:'🎓', t:'THPT', s:'Luyện đề thi tốt nghiệp THPT', subs:[
-   {t:'Đề luyện theo cấu trúc BGD', s:'Đủ 3 phần: trắc nghiệm, đúng/sai, trả lời ngắn', items:[{exam:'tn25'},{t:'THPT QG 2025 – Đề luyện số 2', m:'22 câu · 90 phút'}]},
-   {t:'Đề thi chính thức các năm', s:'Đề tốt nghiệp THPT các năm trước', items:[{t:'Đề chính thức 2025', m:'90 phút'},{t:'Đề minh họa 2025', m:'90 phút'}]},
+   {t:'Đề luyện theo cấu trúc BGD', s:'Đủ 3 phần: trắc nghiệm, đúng/sai, trả lời ngắn', items:[{exam:'tn25'},{t:'THPT QG – Đề luyện số 2', m:'22 câu · 90 phút'}]},
+   {t:'Đề thi chính thức các năm', s:'Đề tốt nghiệp THPT các năm trước', items:[{t:'Đề chính thức năm trước', m:'90 phút'},{t:'Đề minh họa của Bộ', m:'90 phút'}]},
    {t:'Luyện theo chuyên đề', s:'Ôn từng phần hay gặp trong đề thi', items:[{t:'Ứng dụng đạo hàm, khảo sát hàm số'},{t:'Nguyên hàm – tích phân'},{t:'Hình học Oxyz'},{t:'Xác suất – thống kê'}]}
  ]},
  {k:'dgnl', icon:'🧠', t:'ĐGNL', s:'Luyện đề Đánh giá năng lực', subs:[
@@ -490,31 +490,21 @@ function renderExams(){
   const cat = homeCat && CATS.find(c=>c.k===homeCat);
   if(cat){ renderCat(cat); return; }
   const best = id => { const h=history.filter(x=>x.id===id); return h.length?Math.max(...h.map(x=>x.score)):null; };
-  const list = EXAMS.filter(e=>filter==='all'||e.kind===filter);
-  const lock = LOCKED.filter(e=>filter==='all'||e.kind===filter);
+  const done = []; const seen = new Set();
+  history.forEach(h=>{ if(!seen.has(h.id)){ seen.add(h.id); done.push(h); } });
   $('#v-exams').innerHTML = `
   <h1 style="margin:6px 4px 4px">Kỳ thi</h1>
   <p class="muted" style="margin:0 4px 12px">Bám sát chương trình GDPT 2018. Chấm điểm ngay khi nộp bài.</p>
   <div class="cats">${CATS.map(c=>`<div class="card cat"><div class="ct"><span aria-hidden="true">${c.icon}</span>${c.t}</div><p>${c.s}</p><button class="btn" data-cat="${c.k}">Làm bài</button></div>`).join('')}</div>
-  <h2 style="margin:8px 4px 10px">Tất cả đề</h2>
-  <div class="chips" role="group" aria-label="Lọc đề">
-    ${[['all','Tất cả'],['gk','Giữa kì'],['ck','Cuối kì'],['qg','THPT Quốc gia']].map(([k,t])=>`<button class="chip" data-filter="${k}" aria-pressed="${filter===k}">${t}</button>`).join('')}
-  </div>
-  <div style="height:10px"></div>
-  ${list.map(e=>{ const b=best(e.id); return `<div class="card exam">
-    <div class="ic" style="background:${e.color}">${e.grade}<small>Lớp</small></div>
-    <div><div class="nm" style="font-size:17px">${e.title}</div><div class="meta">${e.sub}</div>
-      <div class="tags"><span class="tag">${KIND[e.kind]}</span><span class="tag">${e.min} phút</span><span class="tag">${e.qs.length} câu</span>${b!==null?`<span class="tag" style="background:var(--oksoft);color:var(--ok)">Cao nhất ${fmt(b)}</span>`:''}</div>
-      ${structBar(e)}
-      <div style="height:12px"></div>
-      <button class="btn block" data-exam="${e.id}">${b!==null?'Làm lại':'Bắt đầu làm bài'}</button></div>
-  </div>`;}).join('')}
-  ${lock.map(e=>`<div class="card exam" style="opacity:.6">
-    <div class="ic" style="background:var(--mut)">${e.grade}<small>Lớp</small></div>
-    <div><div class="nm" style="font-size:17px">${e.title}</div><div class="meta">${e.sub}</div>
-    <div class="tags"><span class="tag">${KIND[e.kind]}</span><span class="tag">${e.min} phút</span><span class="tag">Sắp có</span></div></div>
-  </div>`).join('')}
-  <p class="sample">Hiện có 3 đề rút gọn; các đề "Sắp có" đang được soạn.</p>`;
+  <h2 style="margin:8px 4px 10px">Đề thi em đã làm</h2>
+  ${done.length?done.map(h=>{ const e=EXAMS.find(x=>x.id===h.id); const n=history.filter(x=>x.id===h.id).length; return `<div class="card exam">
+    <div class="ic" style="background:${e?e.color:'var(--mut)'}">${e?e.grade:'?'}<small>Lớp</small></div>
+    <div><div class="nm" style="font-size:17px">${e?e.title:h.title}</div>
+      <div class="meta">Lần gần nhất ${new Date(h.at).toLocaleDateString('vi-VN')} · ${n} lần làm</div>
+      <div class="tags"><span class="tag">Gần nhất ${fmt(h.score)}</span><span class="tag" style="background:var(--oksoft);color:var(--ok)">Cao nhất ${fmt(best(h.id))}</span></div>
+      ${e?`<div style="height:10px"></div><button class="btn block" data-exam="${e.id}">Làm lại</button>`:''}</div>
+  </div>`;}).join('')
+  :`<div class="card" style="text-align:center"><p class="muted" style="margin:6px 0">Em chưa làm đề nào. Chọn một kỳ thi ở trên để bắt đầu nhé!</p></div>`}`;
 }
 
 /* ---------- Làm bài ---------- */
@@ -659,7 +649,7 @@ function openChat(k){
 function say(t){ chat.msgs.push({r:'bot', t}); renderChat(); }
 function me(t){ chat.msgs.push({r:'me', t}); renderChat(); }
 function quick(){
-  if(!chat.ctx) return ai?['Giải thích lại đạo hàm giúp tớ','Mẹo làm phần Đúng/Sai','Tớ hay sai dấu, làm sao?']:['Làm đề Giữa kì lớp 10','Làm đề THPT QG 2025'];
+  if(!chat.ctx) return ai?['Giải thích lại đạo hàm giúp tớ','Mẹo làm phần Đúng/Sai','Tớ hay sai dấu, làm sao?']:['Làm đề Giữa kì lớp 10','Làm đề THPT QG'];
   return ['Gợi ý thêm','Tớ chưa hiểu','Xem lời giải từng bước','Cho tớ bài tương tự'];
 }
 function renderChat(){
