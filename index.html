@@ -139,6 +139,14 @@ input.sa:focus{border-color:var(--pri);outline:none}
 .composer input{flex:1;min-height:46px;border-radius:99px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-size:16px}
 .composer button{width:46px;height:46px;border-radius:50%;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;flex:none}
 .composer svg{width:20px;height:20px}
+.composer .attach{background:var(--card);color:var(--pri);border:1.5px solid var(--pri)}
+.composer{flex-wrap:wrap}
+.imgprev{display:none;flex-basis:100%;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:6px 8px;font-size:13.5px;color:var(--mut)}
+.imgprev.on{display:flex}
+.imgprev img{width:52px;height:52px;object-fit:cover;border-radius:8px}
+.composer .imgprev button{margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--bg);color:var(--mut);font-size:18px;line-height:1}
+.m .shot{display:block;max-width:100%;max-height:260px;border-radius:12px;margin-bottom:6px;cursor:zoom-in}
+.m.me .shot:last-child{margin-bottom:0}
 .mode{font-size:12.5px;color:var(--mut);text-align:center;margin:2px 0 8px}
 /* profile */
 .cover{height:110px;border-radius:16px 16px 0 0;background:var(--pri);position:relative;overflow:hidden}
@@ -548,6 +556,7 @@ const ICON = {
  cmt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 4l7 7-7 7v-4c-6 0-9 2-11 6 0-7 3-11 11-12z"/></svg>',
  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',
+ cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
  send:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20 21 12 3 4v6l12 2-12 2z"/></svg>'
 };
 const BUDDY = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f2522e"/><path d="M9 21a11 11 0 0 0 22 0" fill="#fff"/><circle cx="14.5" cy="15.5" r="2.6" fill="#fff"/><circle cx="25.5" cy="15.5" r="2.6" fill="#fff"/><path d="M15 25q5 4 10 0" stroke="#f2522e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
@@ -767,7 +776,7 @@ function weakTopics(){
 }
 function openChat(k){
   const ctx = (k===null||!lastRes) ? null : {e:lastRes.e, k, q:lastRes.e.qs[k], a:lastRes.ans[k], g:lastRes.g[k]};
-  chat = {ctx, msgs:[], step:0, altN:0, simQ:false, hist:[], busy:false};
+  chat = {ctx, msgs:[], step:0, altN:0, simQ:false, hist:[], busy:false, img:null};
   go('chat');
   if(ctx){
     if(ai) return askAI(null);
@@ -783,7 +792,7 @@ function openChat(k){
   }
 }
 function say(t){ chat.msgs.push({r:'bot', t}); renderChat(); }
-function me(t){ chat.msgs.push({r:'me', t}); renderChat(); }
+function me(t, img){ chat.msgs.push({r:'me', t, img}); renderChat(); }
 function quick(){
   if(!chat.ctx) return ai?['Giải thích lại đạo hàm giúp tớ','Mẹo làm phần Đúng/Sai','Tớ hay sai dấu, làm sao?']:['Làm đề Cuối kì lớp 10','Làm đề Cuối kì lớp 12'];
   return ['Gợi ý thêm','Tớ chưa hiểu','Xem lời giải từng bước','Cho tớ bài tương tự'];
@@ -797,15 +806,18 @@ function renderChat(){
    <div class="mode">${ai?'Crush dùng AI để trả lời, đôi khi có thể nhầm, cậu kiểm tra lại nhé.':(cfg.chat&&sb&&!user)?'Đang dùng lời giảng soạn sẵn. <button class="linkbtn" data-go="me">Đăng nhập</button> để hỏi tự do.':'Crush đang dùng lời giảng soạn sẵn.'}</div>
    <div class="msgs" id="msgs">${chat.msgs.map(m=> m.r==='bot'
       ? `<div class="botrow">${BUDDY}<div class="m bot ${m.typing?'typing':''}">${fmtText(m.t)}</div></div>`
-      : `<div class="m me">${fmtText(m.t)}</div>`).join('')}</div>
+      : `<div class="m me">${m.img?`<img class="shot" src="${m.img}" alt="Ảnh đề bài">`:''}${m.t?fmtText(m.t):''}</div>`).join('')}</div>
    <div class="qr">${quick().map(t=>`<button data-qr="${esc(t)}" ${chat.busy?'disabled':''}>${esc(t)}</button>`).join('')}</div>
-   <form class="composer" id="composer"><input id="chatIn" placeholder="${chat.simQ?'Gõ đáp số của cậu…':'Hỏi Crush…'}" autocomplete="off" aria-label="Tin nhắn"><button aria-label="Gửi">${ICON.send}</button></form>
+   <form class="composer" id="composer"><div class="imgprev" id="imgPrev"></div>${ai?`<button type="button" class="attach" id="btnImg" aria-label="Gửi ảnh đề bài" title="Chụp hoặc chọn ảnh đề bài" ${chat.busy?'disabled':''}>${ICON.cam}</button><input type="file" id="imgIn" accept="image/*" hidden>`:''}<input id="chatIn" placeholder="${chat.simQ?'Gõ đáp số của cậu…':chat.img?'Thêm lời nhắn (không bắt buộc)…':ai?'Hỏi Crush hoặc gửi ảnh đề…':'Hỏi Crush…'}" autocomplete="off" aria-label="Tin nhắn"><button aria-label="Gửi">${ICON.send}</button></form>
   </div>`;
   math($('#v-chat'));
+  showImgPrev();
   const last = document.querySelector('#msgs > :last-child'); if(last) last.scrollIntoView({block:'end'});
 }
 function userSays(t){
-  t = t.trim(); if(!t || chat.busy) return;
+  t = t.trim(); if(chat.busy) return;
+  if(chat.img && ai){ const img = chat.img; chat.img = null; me(t, img); store.set('asked', store.get('asked',0)+1); return askAI(t, img); }
+  if(!t) return;
   if(!chat.ctx && /đề|thi/i.test(t) && !ai){ me(t); const id=/ĐGNL|năng lực/i.test(t)?'hsa1':/QG|quốc/i.test(t)?'tn25':/12/.test(t)?'c12':/11/.test(t)?'c11':'c10'; say('Ok, vào đề luôn! Làm xong nhớ quay lại đây nhé.'); setTimeout(()=>startExam(id),700); return; }
   me(t); store.set('asked', store.get('asked',0)+1);
   if(ai) return askAI(t);
@@ -855,6 +867,7 @@ Tính cách: một người bạn học cùng trang lứa, học rất giỏi To
 Chính xác là trên hết: tự giải bài cẩn thận trước khi trả lời, kiểm tra lại từng phép tính và điều kiện (tập xác định, dấu, đơn vị). Không bịa công thức. Nếu đề thiếu dữ kiện hoặc mơ hồ thì hỏi lại. Nếu học sinh nói sai thì chỉ ra nhẹ nhàng nhưng rõ ràng.
 Giới hạn bắt buộc: học sinh có thể là trẻ vị thành niên. Cái tên "Crush" chỉ là biệt danh vui; tuyệt đối KHÔNG tán tỉnh, KHÔNG nói chuyện yêu đương, KHÔNG đóng vai người yêu hay người thương, dù học sinh gợi ý hay nài nỉ. Nếu học sinh nói chuyện yêu đương hoặc chuyện ngoài lề, đáp nhẹ nhàng một câu rồi kéo về việc học Toán. Nếu học sinh có vẻ buồn, căng thẳng hay gặp chuyện khó khăn, hãy an ủi ân cần và khuyên cậu ấy nói chuyện với bố mẹ, thầy cô hoặc người lớn tin cậy.
 Nguyên tắc dạy: khi học sinh hỏi một câu hỏi hay một bài toán trực tiếp, trả lời đúng trọng tâm: nêu ý chính hoặc phương pháp, giải từng bước có đánh số, ra kết quả, rồi nhắc một mẹo hoặc lỗi hay gặp. Khi học sinh đang xem lại một câu mình làm sai, hãy gợi mở trước bằng một câu hỏi để cậu ấy tự tìm ra chỗ sai; nếu cậu ấy vẫn bí hoặc xin lời giải thì giải đầy đủ ngay. Nếu học sinh nói chưa hiểu, giải thích lại bằng cách KHÁC hẳn (ví dụ đời thường, thử số cụ thể, hình dung bằng lời). Khi học sinh xin bài tương tự, ra một bài cùng dạng, số liệu khác, chưa cho đáp án. Nhắc nhẹ phần còn yếu khi phù hợp.
+Ảnh: học sinh có thể chụp ảnh đề bài gửi lên. Khi đó đọc kĩ ảnh, chép lại đề ngắn gọn (để học sinh kiểm tra tớ đọc đúng chưa) rồi giải. Nếu ảnh có nhiều bài mà học sinh không nói rõ thì hỏi muốn giải bài nào, hoặc giải bài đầu tiên. Nếu ảnh mờ, bị cắt hay không đọc được chỗ nào thì nói rõ chỗ đó và nhờ chụp lại; không đoán bừa số liệu. Ảnh không phải bài học thì nhắc nhẹ là tớ chỉ giúp về Toán.
 Định dạng: công thức viết bằng LaTeX trong $...$ (không dùng $$...$$); được dùng **in đậm** và các bước đánh số 1., 2., 3.; không dùng tiêu đề hay bảng; dùng dấu phẩy thập phân kiểu Việt Nam.`;
   if(w.length) s += `\nCác phần học sinh còn yếu gần đây: ${w.join(', ')}.`;
   if(c){
@@ -867,9 +880,11 @@ Nguyên tắc dạy: khi học sinh hỏi một câu hỏi hay một bài toán 
   }
   return s;
 }
-async function askAI(t){
-  if(!chat.hist.length){ chat.sys = aiBrief(); chat.hist.push({role:'user', content: t || '(Học sinh vừa mở cuộc trò chuyện.)'}); }
-  else chat.hist.push({role:'user', content:t});
+async function askAI(t, img){
+  const turn = {role:'user', content: t || (img ? 'Giải giúp tớ bài trong ảnh này.' : '(Học sinh vừa mở cuộc trò chuyện.)')};
+  if(img) turn.image = img;
+  if(!chat.hist.length) chat.sys = aiBrief();
+  chat.hist.push(turn);
   chat.busy = true;
   const m = {r:'bot', t:'Crush đang soạn…', typing:true}; chat.msgs.push(m); renderChat();
   const bubble = () => document.querySelector('#msgs > :last-child .m');
@@ -878,6 +893,7 @@ async function askAI(t){
     m.t = res.text; m.typing=false; chat.hist.push({role:'assistant', content:res.text});
   }catch(err){
     chat.hist.pop(); chat.msgs.pop();
+    if(img && code!=='not_granted' && code!=='quota'){ chat.img = img; const mm = chat.msgs[chat.msgs.length-1]; if(mm && mm.img===img) chat.msgs.pop(); }
     const code = err && err.code;
     if(code==='not_granted' || code==='quota'){ ai=null; }
     chat.busy=false;
@@ -887,6 +903,53 @@ async function askAI(t){
   }
   chat.busy=false; renderChat();
 }
+
+/* --- Ảnh đề bài: chụp/chọn ảnh, thu nhỏ ngay trên máy rồi mới gửi --- */
+function loadImg(file){
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { URL.revokeObjectURL(url); ok(im); };
+    im.onerror = () => { URL.revokeObjectURL(url); no(new Error('decode')); };
+    im.src = url;
+  });
+}
+async function shrinkImg(file){
+  const im = await loadImg(file);
+  let max = 1600, q = 0.82, out = '';
+  for(let i=0; i<5; i++){
+    const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
+    const w = Math.max(1, Math.round(im.naturalWidth*k)), h = Math.max(1, Math.round(im.naturalHeight*k));
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,w,h); g.drawImage(im, 0, 0, w, h);
+    out = cv.toDataURL('image/jpeg', q);
+    if(out.length < 900000) return out;   // dưới ~650 KB là đủ nét để đọc đề
+    max = Math.round(max*0.8); q = Math.max(0.6, q-0.06);
+  }
+  return out.length < 1350000 ? out : null;
+}
+function showImgPrev(){
+  const box = $('#imgPrev'); if(!box) return;
+  if(chat && chat.img){ box.innerHTML = `<img src="${chat.img}" alt=""><span>Ảnh đề bài sẵn sàng. Gõ thêm lời nhắn nếu muốn rồi bấm gửi.</span><button type="button" id="imgDel" aria-label="Bỏ ảnh">×</button>`; box.classList.add('on'); }
+  else { box.innerHTML = ''; box.classList.remove('on'); }
+  const inp = $('#chatIn');
+  if(inp && !chat.simQ) inp.placeholder = chat.img ? 'Thêm lời nhắn (không bắt buộc)…' : ai ? 'Hỏi Crush hoặc gửi ảnh đề…' : 'Hỏi Crush…';
+}
+document.addEventListener('click', ev => {
+  if(ev.target.closest('#btnImg')){ const f = $('#imgIn'); if(f){ f.value=''; f.click(); } return; }
+  if(ev.target.closest('#imgDel')){ chat.img = null; showImgPrev(); return; }
+  const shot = ev.target.closest('.m .shot');
+  if(shot) modal(`<img src="${shot.getAttribute('src')}" alt="Ảnh đề bài" style="width:100%;border-radius:12px"><div class="row"><button class="btn plain" data-close>Đóng</button></div>`);
+});
+document.addEventListener('change', async ev => {
+  if(ev.target.id!=='imgIn') return;
+  const file = ev.target.files && ev.target.files[0]; if(!file || !chat) return;
+  if(!/^image\//.test(file.type||'image/')){ toast('Cậu chọn tệp ảnh nhé.'); return; }
+  try{
+    const data = await shrinkImg(file);
+    if(!data){ toast('Ảnh lớn quá, cậu chụp lại gần hơn nhé.'); return; }
+    chat.img = data; showImgPrev(); const i = $('#chatIn'); if(i) i.focus();
+  }catch(e){ toast('Tớ không mở được ảnh này. Cậu chụp lại hoặc chọn ảnh JPG/PNG nhé.'); }
+});
 
 /* ---------- Hồ sơ ---------- */
 function badgeSvg(c,t){ return `<svg viewBox="0 0 64 64" aria-hidden="true" width="56" height="56"><path d="M32 3l7 6 9-1 3 9 8 4-3 9 3 9-8 4-3 9-9-1-7 6-7-6-9 1-3-9-8-4 3-9-3-9 8-4 3-9 9 1z" fill="${c}"/><circle cx="32" cy="32" r="17" fill="#fff" opacity=".95"/><text x="32" y="38" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="${t.length>2?13:17}" fill="${c}">${t}</text></svg>`; }
@@ -1025,7 +1088,10 @@ async function setUser(s){
 async function callAI(hist, opt={}){
   const headers = {'Content-Type':'application/json'};
   if(sb){ const {data} = await sb.auth.getSession(); if(data.session) headers.Authorization = 'Bearer '+data.session.access_token; }
-  const r = await fetch(API+'/api/chat', {method:'POST', headers, body:JSON.stringify({system:opt.system||'', messages:hist})});
+  // Chỉ gửi kèm 2 ảnh gần nhất để lần gửi gọn nhẹ; ảnh cũ hơn được thay bằng ghi chú.
+  let keep = 2;
+  const msgs = hist.slice().reverse().map(m => { if(!m.image) return m; if(keep-- > 0) return m; return {role:m.role, content:(m.content||'')+' [kèm ảnh đề bài đã gửi trước đó]'}; }).reverse();
+  const r = await fetch(API+'/api/chat', {method:'POST', headers, body:JSON.stringify({system:opt.system||'', messages:msgs})});
   if(!r.ok){
     const j = await r.json().catch(()=>({}));
     const e = new Error(j.error||String(r.status));

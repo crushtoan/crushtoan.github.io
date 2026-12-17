@@ -11,6 +11,9 @@ const PER_MIN = 8;           // số câu hỏi tối đa mỗi phút cho một 
 const TIMEOUT_MS = 20000;    // chờ mỗi mẫu AI tối đa 20 giây rồi thử mẫu khác
 const TOTAL_MS = 50000;      // tổng thời gian chờ tối đa cho một câu trả lời
 const MAX_SYSTEM = 12000;    // độ dài tối đa của lời dặn hệ thống
+const MAX_IMAGES = 3;        // số ảnh tối đa gửi kèm trong một lần hỏi (trình duyệt chỉ gửi lại vài ảnh gần nhất)
+const MAX_IMAGE_B64 = 1_400_000; // mỗi ảnh tối đa ~1 MB (trình duyệt đã thu nhỏ trước; Vercel nhận tối đa 4,5 MB mỗi lần gửi)
+const IMG_RE = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/;
 
 const hits = new Map();      // đếm lượt theo người dùng (chỉ trong bộ nhớ của máy chủ đang chạy)
 function tooMany(id) {
@@ -50,11 +53,19 @@ export default async function handler(req, res) {
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = null; } }
   const msgs = body && Array.isArray(body.messages) ? body.messages : null;
   if (!msgs || !msgs.length || msgs.length > MAX_TURNS * 2 ||
-      msgs.some(m => !m || typeof m.content !== 'string' || m.content.length > MAX_CHARS || !['user', 'assistant'].includes(m.role))) {
+      msgs.some(m => !m || typeof m.content !== 'string' || m.content.length > MAX_CHARS || !['user', 'assistant'].includes(m.role) ||
+        (m.image != null && (m.role !== 'user' || typeof m.image !== 'string' || m.image.length > MAX_IMAGE_B64 || !IMG_RE.test(m.image)))) ||
+      msgs.filter(m => m.image).length > MAX_IMAGES) {
     return res.status(400).json({ error: 'bad_request' });
   }
   const system = body && typeof body.system === 'string' ? body.system.slice(0, MAX_SYSTEM) : '';
-  const contents = msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
+  // Ảnh học sinh chụp đề bài được gửi kèm cho Gemini dưới dạng inlineData (Gemini đọc được ảnh).
+  const contents = msgs.map(m => {
+    const parts = [];
+    if (m.image) { const [, mimeType, data] = m.image.match(IMG_RE); parts.push({ inlineData: { mimeType, data } }); }
+    parts.push({ text: m.content || 'Giải giúp tớ bài trong ảnh này.' });
+    return { role: m.role === 'assistant' ? 'model' : 'user', parts };
+  });
 
   async function ask(model, thinking) {
     const gen = { maxOutputTokens: 4096, temperature: 0.4 };
