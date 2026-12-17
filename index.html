@@ -1044,7 +1044,19 @@ function setupAI(){ ai = (cfg.chat && (!sb || user)) ? callAI : null; }
     sb.auth.onAuthStateChange((ev, s)=>{ setTimeout(()=>setUser(s), 0); });
   }
   setupAI(); refresh();
+  countVisit();
 })();
+// Đếm lượt truy cập (ẩn danh): mỗi lần mở trang +1 lượt xem; máy mới / lần đầu trong ngày được đếm là 1 người.
+function countVisit(){
+  if(!/github\.io$|vercel\.app$/.test(location.hostname)) return;
+  try{
+    const today = new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
+    const isNew = !localStorage.getItem('tdc_seen');
+    const firstToday = localStorage.getItem('tdc_day') !== today;
+    localStorage.setItem('tdc_seen','1'); localStorage.setItem('tdc_day', today);
+    fetch(API+'/api/stats',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({n:isNew?1:0,d:firstToday?1:0}),keepalive:true}).catch(()=>{});
+  }catch(e){}
+}
 
 }
 </script>
