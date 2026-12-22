@@ -41,7 +41,7 @@ Nếu Claude đã có quyền vào kho thì Claude đẩy mã giúp, bạn bỏ 
 3. Menu trái → **SQL Editor** → mở tệp `supabase-setup.sql`, chép toàn bộ, dán vào, bấm **Run**. Thấy "Success" là xong.
 4. Menu trái → **Authentication** → **Sign In / Providers → Email**: **tắt "Confirm email"** rồi **Save**.
    *Lí do: gói miễn phí không gửi thư cho học sinh được, tắt đi thì các em đăng kí xong dùng được ngay.*
-5. **Authentication → Rate Limits**: tăng số lượt **đăng kí và đăng nhập** từ 30 lên **150**. *Lí do: giới hạn này tính theo mạng, cả lớp chung một wifi đăng kí cùng lúc sẽ bị chặn.*
+5. **Authentication → Rate Limits**: tăng số lượt **đăng kí** (sign-ups) từ 30 lên **150** mỗi 5 phút. *Lí do: giới hạn này tính theo mạng, cả lớp chung một wifi đăng kí cùng lúc sẽ bị chặn.*
 6. Bấm nút **Connect** ở trên cùng (hoặc **Project Settings → API Keys**), chép lại 2 thứ:
    - **Project URL**, dạng `https://abcxyz.supabase.co`
    - **Publishable key** (bắt đầu bằng `sb_publishable_…`; nếu chỉ thấy **anon key** thì lấy cái đó)
