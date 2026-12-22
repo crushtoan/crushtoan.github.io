@@ -10,8 +10,10 @@ const MODELS = (process.env.CLOUDFLARE_MODEL || '@cf/google/gemma-4-26b-a4b-it,@
 const MAX_TURNS = 30;        // số lượt tối đa trong một cuộc trò chuyện
 const MAX_CHARS = 8000;      // độ dài tối đa của một lượt
 const PER_MIN = 8;           // số câu hỏi tối đa mỗi phút cho một người (giữ hạn mức miễn phí)
-const TIMEOUT_MS = 24000;    // chờ mỗi mẫu AI tối đa 24 giây rồi thử mẫu khác
-const TOTAL_MS = 50000;      // tổng thời gian chờ tối đa cho một câu trả lời
+const TIMEOUT_MS = 38000;    // chờ mỗi mẫu AI tối đa 38 giây rồi thử mẫu khác (đo 22/12/2026: lời giải thường mất 12-17 giây)
+const TOTAL_MS = 56000;      // tổng thời gian chờ tối đa cho một câu trả lời
+const MIN_TRY_MS = 8000;     // còn ít hơn chừng này thì không thử thêm mẫu nào nữa
+export const config = { maxDuration: 60 }; // giây, thời gian chạy tối đa trên Vercel
 const MAX_SYSTEM = 12000;    // độ dài tối đa của lời dặn hệ thống
 const MAX_IMAGES = 3;        // số ảnh tối đa gửi kèm trong một lần hỏi (trình duyệt chỉ gửi lại vài ảnh gần nhất)
 const MAX_IMAGE_B64 = 1_400_000; // mỗi ảnh tối đa ~1 MB (trình duyệt đã thu nhỏ trước; Vercel nhận tối đa 4,5 MB mỗi lần gửi)
@@ -68,7 +70,7 @@ export default async function handler(req, res) {
   });
   if (system) messages.unshift({ role: 'system', content: system });
 
-  function ask(model) {
+  function ask(model, ms) {
     const payload = { model, messages, max_completion_tokens: 4096, temperature: 0.4 };
     // Tắt phần "nghĩ thầm" của Gemma để trả lời nhanh và đỡ tốn lượt miễn phí; lời giải vẫn đi từng bước.
     if (model.includes('gemma-4')) payload.chat_template_kwargs = { enable_thinking: false };
@@ -76,7 +78,7 @@ export default async function handler(req, res) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(ms),
     });
   }
 
@@ -85,10 +87,11 @@ export default async function handler(req, res) {
   const tries = [...MODELS, MODELS[0]];   // cuối cùng thử lại mẫu đầu một lần, phòng khi nó chỉ bận trong chốc lát
   for (let i = 0; i < tries.length; i++) {
     const model = tries[i];
-    if (Date.now() - t0 > TOTAL_MS - TIMEOUT_MS) break;
     if (i === tries.length - 1) await new Promise(r => setTimeout(r, 1000));
+    const left = TOTAL_MS - (Date.now() - t0);
+    if (left < MIN_TRY_MS) break;
     try {
-      const r = await ask(model);
+      const r = await ask(model, Math.min(TIMEOUT_MS, left));
       if (!r.ok) {
         const t = (await r.text()).slice(0, 500);
         console.error('Workers AI', model, r.status, t);
