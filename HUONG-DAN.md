@@ -13,6 +13,7 @@ Trong thư mục này có:
 | `api/config.js` | Báo cho trang web biết đã bật đăng nhập và AI chưa |
 | `api/_cors.js` | Cho phép trang ở crushtoan.github.io gọi máy chủ Vercel |
 | `supabase-setup.sql` | Đoạn lệnh tạo bảng lưu điểm, dán vào Supabase một lần |
+| `manifest.webmanifest`, `sw.js`, `icons/`, `vendor/` | Giúp cài web như app và mở được khi mất mạng (biểu tượng, phông chữ, bộ hiện công thức). Để nguyên |
 | `package.json` | Tệp kĩ thuật, để nguyên |
 
 > Bạn không cần sửa chữ nào trong mã. Mọi khoá bí mật chỉ dán vào trang cài đặt của Vercel (bước 4).
@@ -76,6 +77,17 @@ Nếu Claude đã có quyền vào kho thì Claude đẩy mã giúp, bạn bỏ 
 4. Vào Supabase → **Table Editor → results**: thấy điểm vừa làm là thành công.
 
 ---
+
+## Cài như app trên điện thoại
+
+Học sinh mở `https://crushtoan.github.io`, bấm **Cài** ở thẻ "Cài app về máy" (Bảng tin hoặc Hồ sơ).
+
+- **Android (Chrome)**: hiện hộp cài đặt, bấm đồng ý là xong.
+- **iPhone (Safari)**: Apple không cho cài bằng một nút, nên trang hiện 3 bước: **Chia sẻ → Thêm vào MH chính → Thêm**.
+- **Mở từ Zalo, Facebook, Messenger**: phải mở lại bằng Chrome hoặc Safari rồi mới cài được, trang có hướng dẫn.
+- **Mất mạng** vẫn mở app, làm đề, chấm điểm và xem lời giải soạn sẵn được. Crush AI cần có mạng.
+- **Sửa đề trong `index.html`** thì app tự lấy bản mới ở lần mở sau khi có mạng, không ai phải cài lại.
+- **Trên iPhone**, app và Safari lưu dữ liệu riêng: điểm đã làm trong Safari không hiện trong app nếu chưa bật đăng nhập (Supabase).
 
 ## Hay gặp
 

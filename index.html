@@ -5,9 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thi Điểm Cao</title>
 <meta name="description" content="Thi Điểm Cao: thi thử Toán THPT theo cấu trúc BGD, chấm điểm ngay, có Crush giảng từng bước.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1f2b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Thi Điểm Cao">
+<link rel="stylesheet" href="/vendor/fonts/be-vietnam-pro.css">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f1efea,#11141c);--card:light-dark(#fff,#1b1f2b);--ink:light-dark(#141a27,#eef0f6);--mut:light-dark(#5b6272,#a4abbc);
@@ -188,6 +194,17 @@ body.exam-mode .app{padding-bottom:20px}
 .sub .it:first-of-type{margin-top:10px}
 .sub .it.off .nm{color:var(--mut)}
 .sub .it .btn{flex:none}
+/* cài app */
+.ins{display:flex;align-items:center;gap:12px}
+.ins img{width:52px;height:52px;flex:none}
+.ins .tx{flex:1}
+.ins .btn{flex:none;padding:0 16px}
+.ins .x{flex:none;width:44px;height:44px;margin:0 -12px 0 -8px;color:var(--mut);font-size:22px;line-height:1}
+.steps{list-style:none;counter-reset:s;margin:14px 0 0;padding:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:8px 0}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--pri);font-weight:800;font-size:14px;display:grid;place-items:center}
+.steps svg{width:20px;height:20px;vertical-align:-4px;color:var(--pri)}
+html:has(body.exam-mode){overscroll-behavior-y:contain}
 </style>
 </head>
 <body>
@@ -218,9 +235,9 @@ body.exam-mode .app{padding-bottom:20px}
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/vendor/katex/katex.min.js"></script>
+<script src="/vendor/katex/auto-render.min.js"></script>
+<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 {
 const R = String.raw;
@@ -545,10 +562,12 @@ function go(v){
   if(v==='exams') renderExams();
   if(v==='me') renderMe();
   if(v==='chat' && !chat) openChat(null);
+  if(v==='chat') reconnect();
+  if(v!=='feed') holdBack();
   window.scrollTo(0,0);
 }
 function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>el.classList.remove('on'),2200); }
-function modal(html){ $('#sheet').innerHTML=html; $('#modal').classList.add('on'); math($('#sheet')); }
+function modal(html){ $('#sheet').innerHTML=html; $('#modal').classList.add('on'); math($('#sheet')); holdBack(); }
 function closeModal(){ $('#modal').classList.remove('on'); }
 
 const ICON = {
@@ -603,6 +622,7 @@ function renderFeed(){
     <h1 style="margin-top:10px;max-width:70%">${today?'Hôm nay cậu đã luyện đề rồi!':'Luyện 1 đề hôm nay nhé!'}</h1>
     <p style="max-width:70%">${today?'Giữ phong độ, mai làm tiếp để kéo dài chuỗi.':'Mỗi ngày một đề để giữ chuỗi ngày học.'}</p>
     <button class="btn" data-go="exams">Vào kỳ thi</button></div>
+  <div data-ins="feed"></div>
   <div class="stories">${EXAMS.map(e=>`<button class="story" style="background:${e.color}" data-exam="${e.id}"><b>${e.grade}</b>${e.title}<small>${e.min} phút</small></button>`).join('')}
     <button class="story" style="background:#f2522e" data-go2="chat"><b>C</b>Hỏi Crush<small>Giảng từng bước</small></button></div>
   <div class="card"><div class="row">${BUDDY.replace('<svg','<svg style="width:34px;height:34px;flex:none"')}<div><div class="nm">Mẹo của Crush</div><div class="meta">Hôm nay</div></div></div>
@@ -612,7 +632,7 @@ function renderFeed(){
     <div class="stat"><span>👍 ${p.l+(liked[p.id]?1:0)}</span><span>${p.m} bình luận</span></div>
     <div class="acts"><button data-like="${p.id}" class="${liked[p.id]?'liked':''}">${ICON.like}Thích</button><button data-soon>${ICON.cmt}Bình luận</button><button data-soon>${ICON.share}Chia sẻ</button></div></div>`).join('')}
   <p class="sample">Các bài đăng trên là bài mẫu để minh hoạ; tính năng đăng bài sắp có.</p>`;
-  math(v);
+  math(v); paintInstall();
 }
 function renderCat(cat){
   const best = id => { const h=history.filter(x=>x.id===id); return h.length?Math.max(...h.map(x=>x.score)):null; };
@@ -972,6 +992,7 @@ function renderMe(){
     <div class="kpis"><div><b>${st}</b><span>ngày liên tục</span></div><div><b>${history.length}</b><span>đề đã làm</span></div><div><b>${history.length?fmt(best):'–'}</b><span>điểm cao nhất</span></div></div>
   </div>
   ${authCard()}
+  <div data-ins="me"></div>
   <div class="card"><h2>Tuần này</h2><div class="week">${days.map((d,i)=>`<div>${d}<i class="${studied(i)?'on':''}"></i></div>`).join('')}</div></div>
   <div class="card"><h2>Huy hiệu</h2><div class="badges">${badges.map(([c,t,n,on])=>`<div class="bd ${on?'':'off'}">${badgeSvg(c,t)}${n}</div>`).join('')}</div></div>
   <div class="card"><h2>Mức nắm vững theo chủ đề</h2>
@@ -981,6 +1002,7 @@ function renderMe(){
     ${history.length?history.slice(0,8).map(h=>`<div class="hist"><span>${esc(h.title)}<br><span class="meta">${new Date(h.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}</span></span><b style="font-size:20px">${fmt(h.score)}</b></div>`).join(''):'<p class="muted small" style="margin:0">Bạn chưa làm đề nào. Làm một đề để thấy điểm ở đây nhé.</p>'}
   </div>
   <p class="sample">${user?'Điểm của bạn được lưu vào tài khoản, đổi máy vẫn còn.':sb?'Bạn chưa đăng nhập nên điểm chỉ lưu trên máy này.':'Điểm được lưu trên máy này.'}</p>`;
+  paintInstall();
 }
 function authCard(){
   if(!sb) return '';
@@ -999,6 +1021,67 @@ function authCard(){
   </div>`;
 }
 
+/* ---------- Cài như app trên điện thoại ---------- */
+const UA = navigator.userAgent;
+const isApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(UA);
+const inChatApp = /FBAN|FBAV|FB_IAB|Instagram|Zalo|TikTok|musical_ly|BytedanceWebview/i.test(UA); // trình duyệt nhúng trong Zalo, Facebook… không cài app được
+let installEv = null, installed = false;
+window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); installEv = ev; paintInstall(); });
+window.addEventListener('appinstalled', () => { installEv = null; installed = true; paintInstall(); toast('Đã cài app. Tìm biểu tượng Thi Điểm Cao trên máy nhé!'); });
+function paintInstall(){
+  const can = !isApp && !installed && (installEv || isIOS || isAndroid);
+  document.querySelectorAll('[data-ins]').forEach(el => {
+    const feed = el.dataset.ins==='feed';
+    const show = can && !(feed && Date.now()-store.get('insHide',0) < 14*864e5);
+    el.innerHTML = show ? `<div class="card ins"><img src="/icons/icon-192.png" alt="" width="52" height="52">
+      <div class="tx"><div class="nm">Cài app về máy</div><div class="meta">Miễn phí, mở nhanh, mất mạng vẫn làm đề được</div></div>
+      <button class="btn" data-install>Cài</button>${feed?'<button class="x" data-inshide aria-label="Để sau">×</button>':''}</div>` : '';
+  });
+}
+async function installApp(){
+  if(installEv){ const e = installEv; installEv = null; e.prompt(); await e.userChoice; paintInstall(); return; }
+  const share = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="hình vuông có mũi tên lên"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
+  const web = isIOS ? 'Safari' : 'Chrome';
+  const steps = inChatApp ? [
+      'Bấm <b>Chép địa chỉ</b> ở dưới.',
+      `Mở <b>${web}</b>, dán địa chỉ vào ô trên cùng rồi mở trang.`,
+      'Bấm <b>Cài</b> một lần nữa, làm theo hướng dẫn hiện ra.']
+    : isIOS ? [
+      `Bấm nút <b>Chia sẻ</b> ${share} trên thanh của Safari. Không thấy thì bấm nút <b>•••</b> trước, rồi chọn <b>Chia sẻ</b>.`,
+      'Kéo xuống, chọn <b>Thêm vào MH chính</b>.',
+      'Nếu có mục <b>Mở dưới dạng ứng dụng web</b> thì bật lên, rồi bấm <b>Thêm</b>.']
+    : [
+      'Bấm nút <b>⋮</b> (hoặc <b>≡</b>) của trình duyệt.',
+      'Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.',
+      'Bấm <b>Cài đặt</b> để xác nhận.'];
+  const note = inChatApp ? `Trang đang mở bên trong một ứng dụng khác nên chưa cài được. Cậu mở bằng ${web} nhé.`
+    : isIOS ? (/CriOS|FxiOS|EdgiOS/.test(UA) ? 'Dễ nhất là mở trang này bằng Safari rồi làm 3 bước sau.' : 'Trên iPhone, cậu tự thêm app bằng 3 bước sau.')
+    : 'Làm 3 bước sau trong trình duyệt.';
+  modal(`<h2>Cài app Thi Điểm Cao</h2><p class="muted" style="margin:0">${note}</p><ol class="steps">${steps.map(s=>`<li><span>${s}</span></li>`).join('')}</ol>
+    <div class="row">${inChatApp?'<button class="btn plain" data-close>Đóng</button><button class="btn" data-copyurl>Chép địa chỉ</button>':'<button class="btn" data-close>Đã hiểu</button>'}</div>`);
+}
+async function copyUrl(){
+  const url = location.origin + '/';
+  try{ await navigator.clipboard.writeText(url); toast('Đã chép địa chỉ.'); }catch(e){ toast('Địa chỉ: '+url.replace(/^https:\/\/|\/$/g,'')); }
+}
+
+/* Nút Quay lại của điện thoại: khi chạy như app thì lùi từng màn hình thay vì thoát app và mất bài đang làm. */
+function holdBack(){ if(isApp && !(window.history.state && window.history.state.hold)) window.history.pushState({hold:1}, ''); }
+window.addEventListener('popstate', () => {
+  if(!isApp) return;
+  const v = document.querySelector('section.view.on').id.slice(2);
+  if($('#modal').classList.contains('on')){ closeModal(); if(v!=='feed') holdBack(); return; }
+  if(take){ askQuit(); return; }
+  if(v==='exams' && homeCat){ homeCat = null; renderExams(); window.scrollTo(0,0); holdBack(); return; }
+  if(v!=='feed') go('feed');
+});
+function askQuit(){ modal(`<h2>Thoát bài thi?</h2><p class="muted" style="margin:0">Bài làm sẽ không được lưu.</p><div class="row"><button class="btn plain" data-close>Ở lại</button><button class="btn" id="doQuit" style="background:var(--bad);color:#fff">Thoát</button></div>`); }
+
+if('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+window.addEventListener('offline', () => toast('Mất mạng rồi. Cậu vẫn làm đề và xem lời giải được.'));
+
 /* ---------- Sự kiện ---------- */
 document.addEventListener('click', ev => {
   const b = ev.target.closest('button'); if(!b) { if(ev.target.id==='modal') closeModal(); return; }
@@ -1012,6 +1095,9 @@ document.addEventListener('click', ev => {
   if(d.soon!==undefined){ toast('Tính năng này sắp có nhé.'); return; }
   if(d.auth){ authMode=d.auth; authErr=''; renderMe(); return; }
   if(b.id==='logout'){ sb.auth.signOut(); return; }
+  if(d.install!==undefined){ installApp(); return; }
+  if(d.inshide!==undefined){ store.set('insHide', Date.now()); paintInstall(); return; }
+  if(d.copyurl!==undefined){ copyUrl(); return; }
   if(d.close!==undefined){ closeModal(); return; }
   if(b.id==='doSub'){ submit(false); return; }
   if(b.id==='btnChatTop'){ chat=null; go('chat'); return; }
@@ -1025,7 +1111,7 @@ document.addEventListener('click', ev => {
   if(b.id==='prev' && take.i>0){ take.i--; renderTake(); return; }
   if(b.id==='next'){ take.i++; renderTake(); return; }
   if(b.id==='sub'){ confirmSubmit(); return; }
-  if(b.id==='quit'){ modal(`<h2>Thoát bài thi?</h2><p class="muted" style="margin:0">Bài làm sẽ không được lưu.</p><div class="row"><button class="btn plain" data-close>Ở lại</button><button class="btn" id="doQuit" style="background:var(--bad);color:#fff">Thoát</button></div>`); return; }
+  if(b.id==='quit'){ askQuit(); return; }
 });
 document.addEventListener('click', ev => { if(ev.target.closest('#doQuit')){ closeModal(); clearInterval(tick); take=null; go('exams'); } });
 document.addEventListener('input', ev => { if(take && ev.target.classList.contains('sa')){ take.ans[take.i]=ev.target.value; const nb=document.querySelector(`.qnav [data-jump="${take.i}"]`); if(nb) nb.classList.toggle('done', ev.target.value.trim()!==''); } });
@@ -1101,7 +1187,9 @@ async function callAI(hist, opt={}){
   return await r.json();
 }
 function setupAI(){ ai = (cfg.chat && (!sb || user)) ? callAI : null; }
-(async function initBackend(){
+let connecting = false;
+async function initBackend(){
+  connecting = true;
   for(const base of API_LIST){
     try{ const r = await fetch(base+'/api/config'); if(r.ok){ const c = await r.json(); if(c && 'chat' in c){ cfg = c; API = base; break; } } }catch(e){}
   }
@@ -1109,11 +1197,18 @@ function setupAI(){ ai = (cfg.chat && (!sb || user)) ? callAI : null; }
     sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
     sb.auth.onAuthStateChange((ev, s)=>{ setTimeout(()=>setUser(s), 0); });
   }
+  connecting = false;
   setupAI(); refresh();
-  countVisit();
-})();
+  if(navigator.onLine) countVisit();
+}
+initBackend();
+// Mở app lúc mất mạng: nối lại máy chủ khi có mạng hoặc khi vào tab Crush.
+function reconnect(){ if(!connecting && !('chat' in cfg)) initBackend(); }
+window.addEventListener('online', reconnect);
 // Đếm lượt truy cập (ẩn danh): mỗi lần mở trang +1 lượt xem; máy mới / lần đầu trong ngày được đếm là 1 người.
+let counted = false;
 function countVisit(){
+  if(counted) return; counted = true;
   if(!/github\.io$|vercel\.app$/.test(location.hostname)) return;
   try{
     const today = new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
