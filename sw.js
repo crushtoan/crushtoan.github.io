@@ -1,0 +1,96 @@
+// Giúp "Thi Điểm Cao" cài được như app và mở được khi mất mạng.
+// Sửa đề trong index.html thì KHÔNG cần đụng tệp này: có mạng là app luôn lấy bản mới nhất.
+// Chỉ tăng số VERSION khi thêm/bớt tệp trong danh sách ASSETS.
+const VERSION = 'v1';
+const CACHE = 'tdc-' + VERSION;
+const PAGE = '/';
+const ASSETS = [
+  '/vendor/fonts/be-vietnam-pro-latin-400-normal.woff2',
+  '/vendor/fonts/be-vietnam-pro-latin-500-normal.woff2',
+  '/vendor/fonts/be-vietnam-pro-latin-600-normal.woff2',
+  '/vendor/fonts/be-vietnam-pro-latin-700-normal.woff2',
+  '/vendor/fonts/be-vietnam-pro-latin-800-normal.woff2',
+  '/vendor/fonts/be-vietnam-pro-vietnamese-400-normal.woff2',
+  '/vendor/fonts/be-vietnam-pro-vietnamese-500-normal.woff2',
+  '/vendor/fonts/be-vietnam-pro-vietnamese-600-normal.woff2',
+  '/vendor/fonts/be-vietnam-pro-vietnamese-700-normal.woff2',
+  '/vendor/fonts/be-vietnam-pro-vietnamese-800-normal.woff2',
+  '/vendor/fonts/be-vietnam-pro.css',
+  '/vendor/katex/auto-render.min.js',
+  '/vendor/katex/fonts/KaTeX_AMS-Regular.woff2',
+  '/vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2',
+  '/vendor/katex/fonts/KaTeX_Caligraphic-Regular.woff2',
+  '/vendor/katex/fonts/KaTeX_Fraktur-Bold.woff2',
+  '/vendor/katex/fonts/KaTeX_Fraktur-Regular.woff2',
+  '/vendor/katex/fonts/KaTeX_Main-Bold.woff2',
+  '/vendor/katex/fonts/KaTeX_Main-BoldItalic.woff2',
+  '/vendor/katex/fonts/KaTeX_Main-Italic.woff2',
+  '/vendor/katex/fonts/KaTeX_Main-Regular.woff2',
+  '/vendor/katex/fonts/KaTeX_Math-BoldItalic.woff2',
+  '/vendor/katex/fonts/KaTeX_Math-Italic.woff2',
+  '/vendor/katex/fonts/KaTeX_SansSerif-Bold.woff2',
+  '/vendor/katex/fonts/KaTeX_SansSerif-Italic.woff2',
+  '/vendor/katex/fonts/KaTeX_SansSerif-Regular.woff2',
+  '/vendor/katex/fonts/KaTeX_Script-Regular.woff2',
+  '/vendor/katex/fonts/KaTeX_Size1-Regular.woff2',
+  '/vendor/katex/fonts/KaTeX_Size2-Regular.woff2',
+  '/vendor/katex/fonts/KaTeX_Size3-Regular.woff2',
+  '/vendor/katex/fonts/KaTeX_Size4-Regular.woff2',
+  '/vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2',
+  '/vendor/katex/katex.min.css',
+  '/vendor/katex/katex.min.js',
+  '/manifest.webmanifest',
+  '/icons/icon.svg',
+  '/icons/icon-192.png',
+  '/icons/apple-touch-icon.png',
+];
+const SUPABASE_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/';
+
+self.addEventListener('install', ev => {
+  ev.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    await c.addAll([PAGE, ...ASSETS].map(u => new Request(u, {cache: 'reload'})));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', ev => {
+  ev.waitUntil((async () => {
+    for (const k of await caches.keys()) if (k.startsWith('tdc-') && k !== CACHE) await caches.delete(k);
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', ev => {
+  const req = ev.request, url = new URL(req.url);
+  if (req.method !== 'GET') return;
+  const own = url.origin === location.origin;
+  if (own && req.mode === 'navigate' && (url.pathname === '/' || url.pathname === '/index.html')) return page(ev);
+  if ((own && ASSETS.includes(url.pathname)) || url.href.startsWith(SUPABASE_LIB)) return asset(ev);
+  // Còn lại (api/, chatbot, đăng nhập…) đi thẳng ra mạng, không lưu lại.
+});
+
+// Trang chính: ưu tiên bản mới trên mạng; mạng hỏng hoặc quá 4 giây thì dùng bản đã lưu.
+function page(ev) {
+  const net = fetch(ev.request).then(async r => {
+    if (r.ok) await (await caches.open(CACHE)).put(PAGE, r.clone());
+    return r;
+  });
+  ev.waitUntil(net.catch(() => {}));
+  ev.respondWith((async () => {
+    const saved = await caches.match(PAGE);
+    if (!saved) return net;
+    const slow = new Promise(ok => setTimeout(ok, 4000, saved));
+    return Promise.race([net.then(r => r.ok ? r : saved, () => saved), slow]);
+  })());
+}
+
+// Phông chữ, bộ gõ công thức, biểu tượng: dùng bản đã lưu cho nhanh, đồng thời cập nhật ngầm.
+function asset(ev) {
+  const net = fetch(ev.request).then(async r => {
+    if (r.ok) await (await caches.open(CACHE)).put(ev.request, r.clone());
+    return r;
+  });
+  ev.waitUntil(net.catch(() => {}));
+  ev.respondWith(caches.match(ev.request).then(saved => saved || net));
+}
