@@ -80,7 +80,7 @@ Nếu Claude đã có quyền vào kho thì Claude đẩy mã giúp, bạn bỏ 
 
 ## Cài như app trên điện thoại
 
-Học sinh mở `https://crushtoan.github.io`, bấm **Cài** ở thẻ "Cài app về máy" (Bảng tin hoặc Hồ sơ).
+Học sinh mở `https://crushtoan.github.io`, bấm **Cài** ở thẻ "Cài app vào điện thoại" (Bảng tin hoặc Hồ sơ).
 
 - **Android (Chrome)**: hiện hộp cài đặt, bấm đồng ý là xong.
 - **iPhone (Safari)**: Apple không cho cài bằng một nút, nên trang hiện 3 bước: **Chia sẻ → Thêm vào MH chính → Thêm**.
