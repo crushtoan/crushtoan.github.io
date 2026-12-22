@@ -13,8 +13,9 @@ Trong thư mục này có:
 | `api/_kien-thuc.js` | Tự nhận kì 1, kì 2 theo ngày và chọn thẻ phương pháp cho Crush |
 | `the-phuong-phap/` | Thẻ phương pháp: cách giải từng dạng theo khối, kì |
 | `api/config.js` | Báo cho trang web biết đã bật đăng nhập và AI chưa |
+| `api/_supabase.js` | Địa chỉ và khoá công khai của kho Supabase |
 | `api/_cors.js` | Cho phép trang ở crushtoan.github.io gọi máy chủ Vercel |
-| `supabase-setup.sql` | Đoạn lệnh tạo bảng lưu điểm, dán vào Supabase một lần |
+| `supabase-setup.sql` | Đoạn lệnh tạo bảng hồ sơ, bảng điểm và quyền xem, dán vào Supabase một lần |
 | `manifest.webmanifest`, `sw.js`, `icons/`, `vendor/` | Giúp cài web như app và mở được khi mất mạng (biểu tượng, phông chữ, bộ hiện công thức). Để nguyên |
 | `api/remind.js`, `api/remind-send.js`, `api/_push.js`, `vercel.json` | Thông báo nhắc ôn bài mỗi ngày |
 | `package.json`, `package-lock.json` | Tệp kĩ thuật, để nguyên |
@@ -38,12 +39,14 @@ Nếu Claude đã có quyền vào kho thì Claude đẩy mã giúp, bạn bỏ 
 1. Vào **supabase.com** → **Start your project** → đăng nhập bằng GitHub cho nhanh.
 2. **New project**: đặt tên `crushtoan`, tự đặt một mật khẩu cơ sở dữ liệu (lưu lại), **Region: Southeast Asia (Singapore)** cho nhanh ở Việt Nam, gói **Free**. Bấm **Create** và đợi 1–2 phút.
 3. Menu trái → **SQL Editor** → mở tệp `supabase-setup.sql`, chép toàn bộ, dán vào, bấm **Run**. Thấy "Success" là xong.
-4. Menu trái → **Authentication** → **Sign In / Providers** (hoặc **Providers → Email**): **tắt "Confirm email"** rồi **Save**.
-   *Lí do: gói miễn phí chỉ gửi được vài email mỗi giờ, tắt đi thì học sinh đăng kí xong dùng được ngay.*
-5. Bấm nút **Connect** ở trên cùng (hoặc **Project Settings → API Keys**), chép lại 2 thứ:
+4. Menu trái → **Authentication** → **Sign In / Providers → Email**: **tắt "Confirm email"** rồi **Save**.
+   *Lí do: gói miễn phí không gửi thư cho học sinh được, tắt đi thì các em đăng kí xong dùng được ngay.*
+5. **Authentication → Rate Limits**: tăng số lượt **đăng kí và đăng nhập** từ 30 lên **150**. *Lí do: giới hạn này tính theo mạng, cả lớp chung một wifi đăng kí cùng lúc sẽ bị chặn.*
+6. Bấm nút **Connect** ở trên cùng (hoặc **Project Settings → API Keys**), chép lại 2 thứ:
    - **Project URL**, dạng `https://abcxyz.supabase.co`
    - **Publishable key** (bắt đầu bằng `sb_publishable_…`; nếu chỉ thấy **anon key** thì lấy cái đó)
    - ⚠️ **KHÔNG** dùng `secret` hay `service_role` key.
+7. Gửi 2 thứ đó cho Claude để điền vào `api/_supabase.js` (hai giá trị này công khai được), hoặc tự đặt biến `SUPABASE_URL`, `SUPABASE_ANON_KEY` trên Vercel rồi Redeploy.
 
 ## Bước 3. Khoá AI Cloudflare (miễn phí)
 
@@ -61,29 +64,43 @@ Nếu Claude đã có quyền vào kho thì Claude đẩy mã giúp, bạn bỏ 
 1. Vào **vercel.com** → **Sign Up** → chọn gói **Hobby** (miễn phí) → **Continue with GitHub**, đăng nhập bằng tài khoản GitHub có kho `crushtoan.github.io`.
 2. Bấm **Add New… → Project**, tìm kho `crushtoan.github.io` → **Import** (nếu không thấy, bấm "Adjust GitHub App Permissions" để cho Vercel xem kho).
 3. Ở ô **Project Name**, gõ đúng **`crushtoan`** (để có địa chỉ `crushtoangithubio.vercel.app`).
-4. Mở mục **Environment Variables**, thêm 4 dòng (Key bên trái, Value bên phải):
+4. Mở mục **Environment Variables**, thêm các dòng sau (Key bên trái, Value bên phải):
 
    | Key | Value |
    |---|---|
    | `CLOUDFLARE_ACCOUNT_ID` | Account ID ở bước 3 |
    | `CLOUDFLARE_API_TOKEN` | API Token ở bước 3 |
-   | `SUPABASE_URL` | Project URL ở bước 2 |
-   | `SUPABASE_ANON_KEY` | Publishable (hoặc anon) key ở bước 2 |
 
 5. Bấm **Deploy**. Xong, mở **Settings → Domains** của dự án xem địa chỉ có đúng là `crushtoangithubio.vercel.app` không.
    ⚠️ Nếu Vercel đặt tên khác (ví dụ `crushtoan-abc.vercel.app` vì tên bị trùng), báo Claude để sửa một dòng trong `index.html`.
-6. Quay lại Supabase → **Authentication → URL Configuration** → **Site URL** dán `https://crushtoan.github.io` → **Save**.
 
 > Web cũng chạy đầy đủ ở `crushtoangithubio.vercel.app`, nhưng địa chỉ chính để gửi học sinh là `crushtoan.github.io`.
 
 ## Bước 5. Thử ngay
 
 1. Mở `https://crushtoan.github.io` trên điện thoại.
-2. Vào tab **Hồ sơ** → **Tạo tài khoản** → điền tên, email, mật khẩu.
+2. Vào tab **Hồ sơ** → **Tạo tài khoản** → điền họ tên, lớp, email, mật khẩu.
 3. Làm một đề, nộp bài, bấm vào câu sai → Crush phải ghi "dùng AI để trả lời".
 4. Vào Supabase → **Table Editor → results**: thấy điểm vừa làm là thành công.
 
 ---
+
+## Tài khoản học sinh và danh sách cho thầy cô
+
+Đăng nhập là **tuỳ chọn**: không có tài khoản vẫn làm đề và hỏi Crush được, chỉ là điểm nằm trên máy của em.
+
+**Làm tài khoản giáo viên** (một lần):
+1. Trên web, vào **Hồ sơ → Tạo tài khoản**, điền email của thầy cô.
+2. Supabase → **SQL Editor**, chạy: `select lam_giao_vien('email-cua-thay@gmail.com');`
+3. Mở lại web, vào **Hồ sơ → Danh sách học sinh**.
+
+Ở đó thầy cô xem được em nào vào học, vào lần cuối lúc nào, điểm từng đề, phần còn yếu; lọc theo lớp; tải về Excel; đặt lại mật khẩu cho em quên; xoá tài khoản khi em hoặc phụ huynh yêu cầu. Học sinh chỉ xem được của mình.
+
+- **Lưu những gì**: họ tên, lớp, trường (nếu ghi), email, lần vào gần nhất, điểm. Không lưu số điện thoại, địa chỉ. Khi đăng kí, em phải xác nhận mình và bố mẹ đồng ý.
+- **Em quên mật khẩu**: web chưa gửi thư lấy lại được, thầy cô bấm tên em → **Đặt lại mật khẩu** rồi gửi mật khẩu mới cho em.
+- **Bỏ quyền giáo viên**: Supabase → **Table Editor → teachers**, xoá dòng đó.
+- **Sao lưu**: gói miễn phí không tự sao lưu, nên thỉnh thoảng bấm "Tải danh sách về Excel".
+- Điểm do máy học sinh chấm rồi gửi lên. Em rành kĩ thuật có thể gửi điểm giả, nên đừng dùng để lấy điểm chính thức.
 
 ## Cài như app trên điện thoại
 
@@ -94,7 +111,7 @@ Học sinh mở `https://crushtoan.github.io`, bấm **Cài** ở thẻ "Cài ap
 - **Mở từ Zalo, Facebook, Messenger**: phải mở lại bằng Chrome hoặc Safari rồi mới cài được, trang có hướng dẫn.
 - **Mất mạng** vẫn mở app, làm đề, chấm điểm và xem lời giải soạn sẵn được. Crush AI cần có mạng.
 - **Sửa đề trong `index.html`** thì app tự lấy bản mới ở lần mở sau khi có mạng, không ai phải cài lại.
-- **Trên iPhone**, app và Safari lưu dữ liệu riêng: điểm đã làm trong Safari không hiện trong app nếu chưa bật đăng nhập (Supabase).
+- **Trên iPhone**, app và Safari lưu dữ liệu riêng: điểm đã làm trong Safari không hiện trong app nếu em chưa đăng nhập.
 
 ## Nhắc ôn bài mỗi ngày
 
@@ -136,9 +153,9 @@ Cách giải từng dạng nằm trong thư mục `the-phuong-phap/`, tệp `.md
 
 ## Hay gặp
 
-- **Chat ghi "đang dùng lời giảng soạn sẵn" dù đã đăng nhập** → kiểm tra lại `CLOUDFLARE_ACCOUNT_ID` và `CLOUDFLARE_API_TOKEN` trên Vercel. Sửa biến xong phải vào **Deployments → … → Redeploy** thì mới có hiệu lực.
-- **Không thấy ô đăng nhập ở tab Hồ sơ** → kiểm tra `SUPABASE_URL` và `SUPABASE_ANON_KEY`, rồi Redeploy.
-- **Đăng kí báo "Mở email để xác nhận"** → bạn chưa tắt "Confirm email" (bước 2.4).
+- **Chat ghi "đang dùng lời giảng soạn sẵn" ** → kiểm tra lại `CLOUDFLARE_ACCOUNT_ID` và `CLOUDFLARE_API_TOKEN` trên Vercel. Sửa biến xong phải vào **Deployments → … → Redeploy** thì mới có hiệu lực.
+- **Không thấy ô đăng nhập ở tab Hồ sơ** → kiểm tra 2 giá trị trong `api/_supabase.js` (hoặc biến `SUPABASE_URL`, `SUPABASE_ANON_KEY` trên Vercel).
+- **Đăng kí báo "Tài khoản chưa được kích hoạt"** → chưa tắt "Confirm email" (bước 2.4).
 - **Supabase báo dự án bị tạm dừng (paused)** → gói miễn phí tự tạm dừng nếu 7 ngày không ai dùng. Vào Supabase bấm **Restore** là chạy lại, dữ liệu vẫn còn.
 - **Muốn đổi đề / thêm câu hỏi** → câu hỏi nằm trong `index.html`, phần `const EXAMS = [`. Sửa trên GitHub (bấm tệp → biểu tượng bút chì → Commit), Vercel tự cập nhật web sau khoảng 1 phút.
 
@@ -146,7 +163,7 @@ Cách giải từng dạng nằm trong thư mục `the-phuong-phap/`, tệp `.md
 
 - **Vercel Hobby**: miễn phí cho dự án cá nhân, phi thương mại. Nếu sau này thu tiền học sinh thì cần gói trả phí.
 - **Supabase Free**: đủ cho vài chục nghìn học sinh đăng nhập mỗi tháng; tạm dừng sau 7 ngày không hoạt động.
-- **Cloudflare Workers AI Free**: 10.000 neuron mỗi ngày, dùng chung cho cả web (xem đã dùng bao nhiêu ở trang Workers AI). Web giới hạn mỗi người 8 câu/phút. Khi đã bật Supabase thì chỉ người đăng nhập mới hỏi AI được, để người lạ không dùng hết lượt.
+- **Cloudflare Workers AI Free**: 10.000 neuron mỗi ngày, dùng chung cho cả web (xem đã dùng bao nhiêu ở trang Workers AI). Web giới hạn mỗi người 8 câu/phút.
 - **Tên miền**: miễn phí là `crushtoan.github.io`. Muốn tên riêng như `crushtoan.vn` thì phải mua (khoảng vài trăm nghìn/năm) rồi gắn vào Vercel.
 
 ## Đấu Toán 60 giây và chia sẻ

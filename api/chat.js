@@ -1,5 +1,6 @@
 import { cors } from './_cors.js';
 import { loiDanKienThuc } from './_kien-thuc.js';
+import { supabase } from './_supabase.js';
 // Chatbot "Crush": nhận hội thoại từ trình duyệt, gọi Cloudflare Workers AI ở phía máy chủ.
 // Khoá CLOUDFLARE_API_TOKEN chỉ nằm trong biến môi trường của Vercel, không bao giờ gửi xuống trình duyệt.
 // Không dùng Gemini API: điều khoản của Gemini cấm ứng dụng mà người dưới 18 tuổi có thể dùng.
@@ -30,17 +31,15 @@ function tooMany(id) {
 }
 
 async function whoIs(req) {
-  // Nếu đã cấu hình Supabase thì chỉ người đã đăng nhập mới dùng được AI (tránh người lạ xài hết lượt miễn phí).
-  const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_ANON_KEY;
-  if (!url || !key) return { id: 'ip:' + (req.headers['x-forwarded-for'] || '').split(',')[0] };
+  // Đã đăng nhập thì đếm lượt theo tài khoản (cả lớp chung wifi không giành lượt của nhau); khách thì đếm theo địa chỉ mạng.
+  const guest = { id: 'ip:' + (req.headers['x-forwarded-for'] || '').split(',')[0] };
   const auth = req.headers.authorization || '';
-  if (!auth.startsWith('Bearer ')) return null;
+  if (!supabase.url || !supabase.key || !auth.startsWith('Bearer ')) return guest;
   try {
-    const r = await fetch(url.replace(/\/$/, '') + '/auth/v1/user', { headers: { apikey: key, Authorization: auth } });
-    if (!r.ok) return null;
-    const u = await r.json();
-    return u && u.id ? { id: u.id } : null;
-  } catch { return null; }
+    const r = await fetch(supabase.url + '/auth/v1/user', { headers: { apikey: supabase.key, Authorization: auth }, signal: AbortSignal.timeout(4000) });
+    const u = r.ok ? await r.json() : null;
+    return u && u.id ? { id: u.id } : guest;
+  } catch { return guest; }
 }
 
 export default async function handler(req, res) {
@@ -51,7 +50,6 @@ export default async function handler(req, res) {
   if (!account || !token) return res.status(503).json({ error: 'not_configured' });
 
   const user = await whoIs(req);
-  if (!user) return res.status(401).json({ error: 'login_required' });
   if (tooMany(user.id)) return res.status(429).json({ error: 'rate_limited' });
 
   let body = req.body;
