@@ -1,4 +1,5 @@
 import { cors } from './_cors.js';
+import { loiDanKienThuc } from './_kien-thuc.js';
 // Chatbot "Crush": nhận hội thoại từ trình duyệt, gọi Cloudflare Workers AI ở phía máy chủ.
 // Khoá CLOUDFLARE_API_TOKEN chỉ nằm trong biến môi trường của Vercel, không bao giờ gửi xuống trình duyệt.
 // Không dùng Gemini API: điều khoản của Gemini cấm ứng dụng mà người dưới 18 tuổi có thể dùng.
@@ -62,13 +63,14 @@ export default async function handler(req, res) {
       msgs.filter(m => m.image).length > MAX_IMAGES) {
     return res.status(400).json({ error: 'bad_request' });
   }
-  const system = body && typeof body.system === 'string' ? body.system.slice(0, MAX_SYSTEM) : '';
+  // Thêm mức kiến thức theo khối, kì (tính theo ngày hỏi) và thẻ phương pháp hợp với câu hỏi.
+  const system = [typeof body.system === 'string' ? body.system.slice(0, MAX_SYSTEM) : '', loiDanKienThuc(body.hoc, msgs)].filter(Boolean).join('\n\n');
   // Ảnh học sinh chụp đề bài được gửi kèm dưới dạng data URL.
   const messages = msgs.map(m => {
     const text = m.content || 'Giải giúp tớ bài trong ảnh này.';
     return { role: m.role, content: m.image ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: m.image } }] : text };
   });
-  if (system) messages.unshift({ role: 'system', content: system });
+  messages.unshift({ role: 'system', content: system });
 
   function ask(model, ms) {
     const payload = { model, messages, max_completion_tokens: 4096, temperature: 0.4 };
