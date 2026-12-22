@@ -1036,7 +1036,7 @@ function paintInstall(){
     const feed = el.dataset.ins==='feed';
     const show = can && !(feed && Date.now()-store.get('insHide',0) < 14*864e5);
     el.innerHTML = show ? `<div class="card ins"><img src="/icons/icon-192.png" alt="" width="52" height="52">
-      <div class="tx"><div class="nm">Cài app về máy</div><div class="meta">Miễn phí, mở nhanh, mất mạng vẫn làm đề được</div></div>
+      <div class="tx"><div class="nm">Cài app vào điện&nbsp;thoại</div><div class="meta">Miễn phí, mở nhanh, mất mạng vẫn làm đề được</div></div>
       <button class="btn" data-install>Cài</button>${feed?'<button class="x" data-inshide aria-label="Để sau">×</button>':''}</div>` : '';
   });
 }
