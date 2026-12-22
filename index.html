@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thi Điểm Cao</title>
 <meta name="description" content="Thi Điểm Cao: thi thử Toán THPT theo cấu trúc BGD, chấm điểm ngay, có Crush giảng từng bước.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thi Điểm Cao">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://crushtoan.github.io/">
+<meta property="og:title" content="Thi Điểm Cao: thi thử Toán THPT miễn phí">
+<meta property="og:description" content="Thi thử theo cấu trúc BGD, chấm điểm ngay, có Crush giảng từng bước.">
+<meta property="og:image" content="https://crushtoan.github.io/icons/og-trang-chu.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1f2b" media="(prefers-color-scheme: dark)">
@@ -205,6 +214,24 @@ body.exam-mode .app{padding-bottom:20px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:8px 0}
 .steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--pri);font-weight:800;font-size:14px;display:grid;place-items:center}
 .steps svg{width:20px;height:20px;vertical-align:-4px;color:var(--pri)}
+/* đấu toán, thẻ điểm */
+.duel-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.duel-card .bolt{width:52px;height:52px;border-radius:14px;background:var(--accsoft);display:grid;place-items:center;font-size:26px;flex:none}
+.duel-dots{display:flex;gap:6px;flex:1;justify-content:center}
+.duel-dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.duel-dots .cur{background:var(--pri)}.duel-dots .ok{background:var(--ok)}.duel-dots .no{background:var(--bad)}
+.duel-bar{height:6px;border-radius:99px;background:var(--bg);overflow:hidden;margin-top:10px}
+.duel-bar i{display:block;height:100%;background:var(--acc);transition:width .1s linear}
+.opt.right{border-color:var(--ok);background:var(--oksoft)}.opt.wrong{border-color:var(--bad);background:var(--badsoft)}
+.opt:disabled{color:inherit;cursor:default}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:baseline;padding:12px 14px;border-radius:12px;background:var(--bg);margin-top:8px;text-align:left}
+.vs span:first-child{font-weight:700;overflow-wrap:anywhere}.vs span:last-child{text-align:right;color:var(--mut);font-size:14px}
+.vs.win{background:var(--oksoft)}.vs.win b{color:var(--ok)}
+.nick{display:block;width:100%;min-height:48px;margin:6px 0 12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.btn svg{width:20px;height:20px}
+.card-img{display:block;margin:0 auto;max-width:100%;max-height:48vh;border-radius:14px}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px}.ck input{width:20px;height:20px;accent-color:var(--pri)}
+.sheet{max-height:100%;overflow-y:auto}
 html:has(body.exam-mode){overscroll-behavior-y:contain}
 </style>
 </head>
@@ -221,6 +248,7 @@ html:has(body.exam-mode){overscroll-behavior-y:contain}
 <section class="view" id="v-exams" aria-label="Kỳ thi"></section>
 <section class="view" id="v-take" aria-label="Làm bài"></section>
 <section class="view" id="v-result" aria-label="Kết quả"></section>
+<section class="view" id="v-duel" aria-label="Đấu Toán 60 giây"></section>
 <section class="view" id="v-chat" aria-label="Crush"></section>
 <section class="view" id="v-me" aria-label="Hồ sơ"></section>
 </main>
@@ -537,6 +565,84 @@ const PART = {mc:'Phần I · Trắc nghiệm nhiều lựa chọn', tf:'Phần 
 const PCOL = {mc:'var(--pri)', tf:'var(--acc)', sa:'var(--ok)'};
 EXAMS.forEach(e => e.qs.sort((a,b)=>'mc tf sa'.indexOf(a.t)-'mc tf sa'.indexOf(b.t)));
 
+/* ---------- Đấu Toán 60 giây: ngân hàng câu nhanh ----------
+   Mỗi mẫu dưới đây tự sinh số từ "hạt giống" (seed). Cùng seed thì ra cùng 5 câu,
+   nhờ vậy link thách đấu chỉ cần mang seed là hai bạn làm đúng một bộ câu.
+   Thêm, bớt hoặc sửa mẫu câu thì TĂNG DUEL_V, để link cũ không ra bộ câu khác. */
+const DUEL_V = 1, DUEL_N = 5, DUEL_MS = 60000;
+function rng(seed){
+  let s = seed>>>0;
+  const next = () => { s = (s+0x6D2B79F5)>>>0; let t = s; t = Math.imul(t^(t>>>15), t|1); t ^= t+Math.imul(t^(t>>>7), t|61); return ((t^(t>>>14))>>>0)/4294967296; };
+  const r = (a,b) => a+Math.floor(next()*(b-a+1));
+  const mix = arr => { const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j=r(0,i); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  return {r, mix, pick:arr => arr[r(0,arr.length-1)]};
+}
+const gcd = (a,b) => b ? gcd(b,a%b) : Math.abs(a);
+const frac = (a,b) => { const g = gcd(a,b)*(b<0?-1:1); a/=g; b/=g; return b===1 ? String(a) : `${a<0?'-':''}\\dfrac{${Math.abs(a)}}{${b}}`; };
+const piFrac = (a,b) => { const g = gcd(a,b); a/=g; b/=g; const top = (a===1?'':a)+'\\pi'; return b===1 ? top : `\\dfrac{${top}}{${b}}`; };
+const sgn = n => n<0 ? `- ${-n}` : `+ ${n}`;
+const lin = (a,b,v='x') => `${a===1?'':a===-1?'-':a}${v}${b?' '+sgn(b):''}`;
+const par = n => n<0 ? `(${n})` : String(n);
+const vec = a => `(${a.join(';')})`;
+// Câu có đáp số là số nguyên: w là các đáp án nhiễu, thiếu thì lấy thêm số lân cận.
+function numQ(q, a, w, why, pos){
+  const out = [];
+  for(const x of [...w, a+1, a-1, a+2, a-2, a+3, a+4]) if(x!==a && !(pos && x<=0) && !out.includes(x)) out.push(x);
+  return {q, a:String(a), w:out.slice(0,3).map(String), why};
+}
+const DUEL = {
+ 10: [
+  g=>{ const c=g.r(3,9), a=c+g.r(6,15), b=c+g.r(4,14); return numQ(`Tập $A$ có ${a} phần tử, $B$ có ${b} phần tử, $A\\cap B$ có ${c} phần tử. Số phần tử của $A\\cup B$ là`, a+b-c, [a+b,a+b-2*c,a+b+c], `$|A\\cup B|=${a}+${b}-${c}=${a+b-c}$.`, 1); },
+  g=>{ const n=g.r(3,6); return numQ(`Tập hợp có ${n} phần tử thì có bao nhiêu tập con?`, 2**n, [2*n,2**n-1,2**(n-1)], `Số tập con là $2^{${n}}=${2**n}$, tính cả tập rỗng và chính nó.`, 1); },
+  g=>{ const a=g.r(-5,-1), b=g.r(2,6), left=g.r(0,1); return numQ(`Tập $${left?`[${a};${b})`:`(${a};${b})`}$ chứa bao nhiêu số nguyên?`, left?b-a:b-a-1, [b-a+1,left?b-a-1:b-a,b-a-2], `Các số nguyên từ ${left?a:a+1} đến ${b-1}, có ${left?b-a:b-a-1} số.`, 1); },
+  g=>{ const T={'\\sin 120^\\circ':'\\dfrac{\\sqrt3}{2}','\\cos 120^\\circ':'-\\dfrac12','\\sin 150^\\circ':'\\dfrac12','\\cos 150^\\circ':'-\\dfrac{\\sqrt3}{2}','\\sin 30^\\circ':'\\dfrac12','\\cos 30^\\circ':'\\dfrac{\\sqrt3}{2}','\\cos 60^\\circ':'\\dfrac12','\\sin 60^\\circ':'\\dfrac{\\sqrt3}{2}'};
+    const k=g.pick(Object.keys(T)); return {q:`Giá trị của $${k}$ là`, a:T[k], w:['\\dfrac12','-\\dfrac12','\\dfrac{\\sqrt3}{2}','-\\dfrac{\\sqrt3}{2}'].filter(x=>x!==T[k]), why:`$${k}=${T[k]}$. Góc tù thì sin dương, côsin âm.`}; },
+  g=>{ const a=g.r(2,6), b=2*g.r(1,5), ang=g.pick([60,120]), v=a*b/2*(ang===60?1:-1); return numQ(`Cho $|\\vec a|=${a}$, $|\\vec b|=${b}$, góc giữa hai vectơ bằng $${ang}^\\circ$. Khi đó $\\vec a\\cdot\\vec b$ bằng`, v, [-v,a*b,-a*b], `$\\vec a\\cdot\\vec b=${a}\\cdot${b}\\cdot\\cos${ang}^\\circ=${v}$.`); },
+  g=>{ const [a,b,c]=g.pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17]]); return numQ(`Hình chữ nhật $ABCD$ có $AB=${a}$, $AD=${b}$. Độ dài $|\\overrightarrow{AB}+\\overrightarrow{AD}|$ bằng`, c, [a+b,b-a,c+2], `$\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}$, mà $AC=\\sqrt{${a}^2+${b}^2}=${c}$.`, 1); },
+  g=>{ const m=g.r(5,9), s=[m-g.r(3,4),m-g.r(1,2),m,m+g.r(1,2),m+g.r(3,5)], x=g.mix(s); return numQ(`Trung vị của mẫu số liệu ${x.join('; ')} là`, m, [x[2],s[1],s[3],s[4]], `Xếp tăng dần: ${s.join('; ')}. Số đứng giữa là ${m}.`, 1); },
+  g=>{ const m=g.r(5,8), d=g.r(1,2), e=g.r(3,4), x=g.mix([m-d,m+d,m-e,m+e]); return numQ(`Số trung bình của mẫu số liệu ${x.join('; ')} là`, m, [m+1,m-1,4*m], `Tổng bằng ${4*m}, chia cho 4 được ${m}.`, 1); },
+  g=>{ const a=2*g.r(2,6), b=2*g.r(2,5); return numQ(`Tam giác $ABC$ có $AB=${a}$, $AC=${b}$, $\\widehat A=30^\\circ$. Diện tích tam giác bằng`, a*b/4, [a*b/2,a*b,a*b/4+2], `$S=\\dfrac12\\cdot${a}\\cdot${b}\\cdot\\sin30^\\circ=${a*b/4}$.`, 1); },
+  g=>{ const [b,c,a]=g.pick([[3,8,7],[5,8,7],[7,15,13],[8,15,13]]); return numQ(`Tam giác $ABC$ có $AB=${c}$, $AC=${b}$, $\\widehat A=60^\\circ$. Độ dài $BC$ bằng`, a, [a+2,a-2,b+c], `$BC^2=${c}^2+${b}^2-2\\cdot${c}\\cdot${b}\\cdot\\cos60^\\circ=${a*a}$ nên $BC=${a}$.`, 1); },
+  g=>{ const lo=g.r(2,6), hi=lo+g.r(7,12), x=g.mix([lo,lo+2,lo+3,lo+5,hi]); return numQ(`Khoảng biến thiên của mẫu số liệu ${x.join('; ')} là`, hi-lo, [hi,Math.abs(x[4]-x[0]),hi-lo+2], `Lớn nhất trừ nhỏ nhất: $${hi}-${lo}=${hi-lo}$.`, 1); },
+  g=>{ const a=g.r(3,12); return numQ(`Tam giác $ABC$ có $BC=${a}$, $\\widehat A=30^\\circ$. Bán kính đường tròn ngoại tiếp bằng`, a, [2*a,4*a,a+2], `$2R=\\dfrac{BC}{\\sin A}=\\dfrac{${a}}{0,5}=${2*a}$ nên $R=${a}$.`, 1); },
+  g=>{ const [A,B,C]=g.mix(['A','B','C','M','N']), v=s=>`\\overrightarrow{${s}}`; return {q:`Tổng $${v(A+B)}+${v(B+C)}$ bằng`, a:v(A+C), w:[v(C+A),v(C+B),v(B+A)], why:`Quy tắc ba điểm: $${v(A+B)}+${v(B+C)}=${v(A+C)}$.`}; },
+ ],
+ 11: [
+  g=>{ const [d,a,b]=g.pick([[30,1,6],[45,1,4],[60,1,3],[120,2,3],[135,3,4],[150,5,6]]); const all=[[1,6],[1,4],[1,3],[2,3],[3,4],[5,6]].map(x=>piFrac(...x)); const s=piFrac(a,b); return {q:`Góc $${d}^\\circ$ đổi sang radian bằng`, a:s, w:g.mix(all.filter(x=>x!==s)).slice(0,3), why:`$${d}^\\circ=\\dfrac{${d}\\pi}{180}=${s}$.`}; },
+  g=>{ const u=g.r(-3,6), d=g.pick([-3,-2,2,3,4]), n=g.r(5,8), v=u+(n-1)*d; return numQ(`Cấp số cộng có $u_1=${u}$, công sai $d=${d}$. Số hạng $u_{${n}}$ bằng`, v, [v+d,v-d,-v], `$u_{${n}}=${u}+${n-1}\\cdot${par(d)}=${v}$.`); },
+  g=>{ const u=g.r(1,4), q=g.pick([-2,2,3]), v=u*q**3; return numQ(`Cấp số nhân có $u_1=${u}$, công bội $q=${q}$. Số hạng $u_4$ bằng`, v, [u*q**4,u*q*q,-v,u+3*q], `$u_4=u_1q^3=${u}\\cdot${par(q)}^3=${v}$.`); },
+  g=>{ const n=g.pick([10,20]), m=g.pick([1,2]), s=m*n*(n+1)/2; return numQ(m===1?`Tổng $1+2+3+\\dots+${n}$ bằng`:`Tổng $2+4+6+\\dots+${2*n}$ bằng`, s, [s-m*n,s+m*n,s+10], `Cấp số cộng ${n} số hạng: $\\dfrac{${n}(${m}+${m*n})}{2}=${s}$.`, 1); },
+  g=>{ const c=g.r(2,4), k=g.pick([-3,-2,2,3]), b=g.r(1,5), d=g.r(1,5); return numQ(`$\\lim\\dfrac{${lin(c*k,b,'n')}}{${lin(c,d,'n')}}$ bằng`, k, [c*k,-k,0], `Chia cả tử và mẫu cho $n$: giới hạn bằng $\\dfrac{${c*k}}{${c}}=${k}$.`); },
+  g=>{ const a=g.r(2,7); return numQ(`$\\displaystyle\\lim_{x\\to ${a}}\\dfrac{x^2-${a*a}}{x-${a}}$ bằng`, 2*a, [a,0,a*a], `Rút gọn còn $x+${a}$, thay $x=${a}$ được ${2*a}.`); },
+  g=>{ const k=g.r(2,5), f=g.pick(['\\sin','\\cos']); return {q:`Chu kì tuần hoàn của hàm số $y=${f} ${k}x$ là`, a:piFrac(2,k), w:[...new Set([piFrac(1,k),'2\\pi',piFrac(2*k,1),piFrac(4,k)])].filter(x=>x!==piFrac(2,k)).slice(0,3), why:`Chu kì của $${f} kx$ là $\\dfrac{2\\pi}{|k|}=${piFrac(2,k)}$.`}; },
+  g=>{ const a=g.r(2,6), b=g.r(-4,5)||1, mx=g.r(0,1), v=mx?a+b:b-a; return numQ(`Giá trị ${mx?'lớn':'nhỏ'} nhất của hàm số $y=${a}\\sin x ${sgn(b)}$ là`, v, [mx?b-a:a+b,mx?a:-a,b], `$-1\\le\\sin x\\le1$ nên $${b-a}\\le y\\le${a+b}$.`); },
+  g=>{ const [p,q]=g.pick([[1,3],[1,4],[2,3],[3,5],[4,5]]), t=2*p*p-q*q, b=q*q; return {q:`Cho $\\cos\\alpha=${frac(p,q)}$. Giá trị của $\\cos2\\alpha$ là`, a:frac(t,b), w:[...new Set([frac(-t,b),frac(2*p,q),frac(p*p,b),frac(2*p*p+q*q,b)])].filter(x=>x!==frac(t,b)).slice(0,3), why:`$\\cos2\\alpha=2\\cos^2\\alpha-1=${frac(2*p*p,b)}-1=${frac(t,b)}$.`}; },
+  g=>{ let [p,r,q]=g.pick([[3,4,5],[5,12,13],[8,15,17]]); if(g.r(0,1)) [p,r]=[r,p]; return {q:`Góc nhọn $\\alpha$ có $\\sin\\alpha=${frac(p,q)}$. Khi đó $\\cos\\alpha$ bằng`, a:frac(r,q), w:[frac(-r,q),frac(q-p,q),frac(p,r)], why:`$\\cos\\alpha=\\sqrt{1-\\sin^2\\alpha}=${frac(r,q)}$ (góc nhọn nên côsin dương).`}; },
+  g=>{ const d=g.pick([-3,-2,2,3,4,5]), u=g.r(1,9), k=g.r(3,5); return numQ(`Cấp số cộng có $u_2=${u}$, $u_{${2+k}}=${u+k*d}$. Công sai $d$ bằng`, d, [k*d,-d,d+1], `Từ $u_2$ đến $u_{${2+k}}$ là ${k} lần công sai: $d=\\dfrac{${u+k*d}-${u}}{${k}}=${d}$.`); },
+  g=>{ const b=g.pick([2,3]), k=g.r(1,5)*(b-1); return numQ(`Tổng cấp số nhân lùi vô hạn có $u_1=${k}$, $q=\\dfrac1${b}$ bằng`, k*b/(b-1), [k*b,k+b,2*k*b], `$S=\\dfrac{u_1}{1-q}=${k*b/(b-1)}$.`, 1); },
+  g=>{ const c=g.r(1,6), n=g.r(4,7); return numQ(`Dãy số $u_n=n^2-${c}$. Số hạng $u_{${n}}$ bằng`, n*n-c, [2*n-c,n*n+c,(n-1)**2-c], `$u_{${n}}=${n}^2-${c}=${n*n-c}$.`); },
+ ],
+ 12: [
+  g=>{ const a=g.r(1,4), cd=g.r(0,1); return numQ(`Hàm số $y=x^3-${3*a*a}x$ đạt cực ${cd?'đại':'tiểu'} tại`, cd?-a:a, [cd?a:-a,0,3*a], `$y'=3(x^2-${a*a})$ có nghiệm $x=\\pm${a}$. Hệ số của $x^3$ dương nên cực đại ở $x=${-a}$, cực tiểu ở $x=${a}$.`); },
+  g=>{ const a=g.r(2,5), c=g.pick([-4,-3,-2,2,3,4]), b=g.pick([1,-1]), x=s=>`x=${s}`; return {q:`Tiệm cận đứng của đồ thị $y=\\dfrac{${lin(a,b)}}{${lin(1,-c)}}$ là`, a:x(c), w:[x(-c),`y=${a}`,`y=${c}`===`y=${a}`?`y=${-a}`:`y=${c}`], why:`Mẫu bằng 0 khi $x=${c}$, tử khác 0.`}; },
+  g=>{ const c=g.r(1,3), k=g.pick([-3,-2,2,3]), b=g.pick([1,5,7]), d=g.pick([-2,1,4]), y=s=>`y=${s}`; return {q:`Tiệm cận ngang của đồ thị $y=\\dfrac{${lin(c*k,b)}}{${lin(c,d)}}$ là`, a:y(k), w:[y(-k),`x=${k}`,y(b)], why:`$\\displaystyle\\lim_{x\\to\\pm\\infty}y=${c===1?k:`\\dfrac{${c*k}}{${c}}=${k}`}$.`}; },
+  g=>{ const c=g.r(-3,6), mx=g.r(0,1); return numQ(`Giá trị ${mx?'lớn':'nhỏ'} nhất của $y=x^3-3x${c?' '+sgn(c):''}$ trên đoạn $[0;2]$ là`, mx?c+2:c-2, [c,mx?c-2:c+2,mx?c+4:c-4], `$y(0)=${c}$, $y(1)=${c-2}$, $y(2)=${c+2}$.`); },
+  g=>{ const a=[g.r(1,3),g.r(-3,3),g.r(-2,3)], b=[g.r(-3,3),g.r(1,4),g.r(-2,2)], p=a.map((x,i)=>x*b[i]), v=p[0]+p[1]+p[2]; return numQ(`Cho $\\vec a=${vec(a)}$, $\\vec b=${vec(b)}$. Tích vô hướng $\\vec a\\cdot\\vec b$ bằng`, v, [-v,p[0]+p[1]-p[2],p[0]-p[1]+p[2]], `$${p.map(par).join('+')}=${v}$.`); },
+  g=>{ const A=[g.r(-3,3),g.r(-3,3),g.r(-3,3)], d=[g.r(1,4),g.r(1,4)*g.pick([1,-1]),g.r(1,3)], B=A.map((x,i)=>x+d[i]); return {q:`Cho $A${vec(A)}$, $B${vec(B)}$. Toạ độ của $\\overrightarrow{AB}$ là`, a:vec(d), w:[vec(d.map(x=>-x)),vec([d[0],-d[1],d[2]]),vec([d[0],d[1],-d[2]])], why:`Lấy toạ độ $B$ trừ toạ độ $A$: $${vec(d)}$.`}; },
+  g=>{ const [s,n]=g.pick([[[1,2,2],3],[[2,3,6],7],[[1,4,8],9],[[2,4,4],6],[[4,4,7],9]]), a=g.mix(s).map(x=>x*g.pick([1,-1])); return numQ(`Độ dài của vectơ $\\vec u=${vec(a)}$ bằng`, n, [n*n,s[0]+s[1]+s[2],n+1], `$|\\vec u|=\\sqrt{${s.map(x=>x*x).join('+')}}=${n}$.`, 1); },
+  g=>{ const a=g.pick([-4,-3,-2,2,3,5]), x=g.r(1,3), v=3*x*x+a; return numQ(`Cho $f(x)=x^3 ${sgn(a)}x$. Giá trị $f'(${x})$ bằng`, v, [x**3+a*x,3*x*x,3*x+a], `$f'(x)=3x^2 ${sgn(a)}$ nên $f'(${x})=${v}$.`); },
+  g=>{ const a=g.r(1,4), k=(l,r)=>`(${l};${r})`; return {q:`Hàm số $y=x^3-${3*a*a}x$ nghịch biến trên khoảng`, a:k(-a,a), w:[k('-\\infty',-a),k(a,'+\\infty'),k(0,3*a)], why:`$y'=3x^2-${3*a*a}<0$ khi $${-a}<x<${a}$.`}; },
+  g=>{ const a=g.r(1,4), [f,n,why]=g.pick([[`x^4-${2*a}x^2`,3,`$y'=4x(x^2-${a})$ đổi dấu 3 lần.`],[`x^4+${2*a}x^2`,1,`$y'=4x(x^2+${a})$ chỉ đổi dấu tại $x=0$.`],[`x^3+${3*a}x`,0,`$y'=3x^2+${3*a}>0$ nên không có cực trị.`],[`x^3-${3*a}x`,2,`$y'=3(x^2-${a})$ đổi dấu 2 lần.`]]); return {q:`Số điểm cực trị của hàm số $y=${f}$ là`, a:String(n), w:['0','1','2','3'].filter(x=>x!==String(n)), why}; },
+  g=>{ const a=5*g.r(2,8), h=g.pick([5,10]), k=g.r(4,6); return numQ(`Mẫu số liệu ghép nhóm có ${k} nhóm dài ${h}, nhóm đầu là $[${a};${a+h})$ và nhóm cuối là $[${a+(k-1)*h};${a+k*h})$. Khoảng biến thiên bằng`, k*h, [(k-1)*h,(k+1)*h,h], `Đầu phải nhóm cuối trừ đầu trái nhóm đầu: $${a+k*h}-${a}=${k*h}$.`, 1); },
+  g=>{ const m=g.r(1,5); return numQ(`Giá trị nhỏ nhất của $y=x+\\dfrac{${m*m}}{x}$ trên $(0;+\\infty)$ là`, 2*m, [m,m*m+1,4*m], `$y'=0$ tại $x=${m}$, khi đó $y=${m}+${m}=${2*m}$.`, 1); },
+  g=>{ const a=g.pick([-2,-1,1,2,3]), b=g.pick([-3,-1,1,2,4]), d=g.r(1,3), c=g.r(1,5), y=(p,q)=>`y=${lin(p,q)}`; return {q:`Tiệm cận xiên của đồ thị $y=${lin(a,b)}+\\dfrac{${c}}{x-${d}}$ là`, a:y(a,b), w:[y(a,-b),y(-a,b),`x=${d}`], why:`Khi $x\\to\\pm\\infty$ thì $\\dfrac{${c}}{x-${d}}\\to0$, còn lại $${y(a,b)}$.`}; },
+ ]
+};
+function duelSet(grade, seed){
+  const g = rng(seed);
+  return g.mix(DUEL[grade]).slice(0,DUEL_N).map(f => { const c = f(g); const o = g.mix([c.a, ...c.w]); return {q:c.q, o, k:o.indexOf(c.a), why:c.why}; });
+}
+
 /* ---------- Trạng thái ---------- */
 const store = { get(k,d){ try{ const v=localStorage.getItem('ocb_'+k); return v?JSON.parse(v):d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem('ocb_'+k, JSON.stringify(v)); }catch(e){} } };
 let history = store.get('hist', []);
@@ -556,6 +662,7 @@ const initials = n => n==='bạn' ? '?' : n.trim().split(/\s+/).slice(-2).map(w=
 
 /* ---------- Điều hướng ---------- */
 function go(v){
+  if(v!=='duel') stopDuel();
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
   document.querySelectorAll('nav.tabs button').forEach(b=>{ if(b.dataset.go===v) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   document.body.classList.toggle('exam-mode', v==='take');
@@ -623,6 +730,7 @@ function renderFeed(){
     <h1 style="margin-top:10px;max-width:70%">${today?'Hôm nay cậu đã luyện đề rồi!':'Luyện 1 đề hôm nay nhé!'}</h1>
     <p style="max-width:70%">${today?'Giữ phong độ, mai làm tiếp để kéo dài chuỗi.':'Mỗi ngày một đề để giữ chuỗi ngày học.'}</p>
     <button class="btn" data-go="exams">Vào kỳ thi</button></div>
+  <button class="card duel-card" data-go2="duel"><span class="bolt" aria-hidden="true">⚡</span><span style="flex:1"><span class="nm" style="display:block">Đấu Toán 60 giây</span><span class="meta">5 câu nhanh, làm xong gửi link thách bạn</span></span><span class="btn ghost">Chơi</span></button>
   <div data-ins="feed"></div>
   <div class="stories">${EXAMS.map(e=>`<button class="story" style="background:${e.color}" data-exam="${e.id}"><b>${e.grade}</b>${e.title}<small>${e.min} phút</small></button>`).join('')}
     <button class="story" style="background:#f2522e" data-go2="chat"><b>C</b>Hỏi Crush<small>Giảng từng bước</small></button></div>
@@ -631,7 +739,7 @@ function renderFeed(){
   ${POSTS.map(p=>`<div class="card post"><div class="row"><div class="av sm" style="background:${p.c}">${initials(p.n.split(' · ')[0])}</div><div><div class="nm">${p.n}</div><div class="meta">${p.t}</div></div></div>
     <p>${p.x}</p>
     <div class="stat"><span>👍 ${p.l+(liked[p.id]?1:0)}</span><span>${p.m} bình luận</span></div>
-    <div class="acts"><button data-like="${p.id}" class="${liked[p.id]?'liked':''}">${ICON.like}Thích</button><button data-soon>${ICON.cmt}Bình luận</button><button data-soon>${ICON.share}Chia sẻ</button></div></div>`).join('')}
+    <div class="acts"><button data-like="${p.id}" class="${liked[p.id]?'liked':''}">${ICON.like}Thích</button><button data-soon>${ICON.cmt}Bình luận</button><button data-sharesite>${ICON.share}Chia sẻ</button></div></div>`).join('')}
   <p class="sample">Các bài đăng trên là bài mẫu để minh hoạ; tính năng đăng bài sắp có.</p>`;
   math(v); paintInstall();
 }
@@ -676,6 +784,7 @@ function renderExams(){
 /* ---------- Làm bài ---------- */
 function startExam(id){
   const e = EXAMS.find(x=>x.id===id); if(!e) return;
+  closeModal();
   take = {e, i:0, ans:e.qs.map(q=>q.t==='tf'?[null,null,null,null]:null), left:e.min*60};
   clearInterval(tick);
   tick = setInterval(()=>{ if(!take) return clearInterval(tick); take.left--; paintTimer(); if(take.left<=0){ clearInterval(tick); submit(true); } },1000);
@@ -736,7 +845,8 @@ function submit(auto){
   const used = e.min*60 - take.left;
   const topics = {};
   e.qs.forEach((q,k)=>{ const t=topics[q.topic]||(topics[q.topic]={p:0,m:0}); t.p+=g[k].pts; t.m+=g[k].max; });
-  lastRes = {e, ans:ans.slice(), g, score, used, topics, auto};
+  const before = history.find(h=>h.id===e.id);
+  lastRes = {e, ans:ans.slice(), g, score, used, topics, auto, prev:before?before.score:null};
   history.unshift({id:e.id, title:e.title, score, at:Date.now(), topics:Object.fromEntries(Object.entries(topics).map(([k,v])=>[k,v.p/v.m]))});
   history = history.slice(0,200); store.set('hist', history);
   if(user) saveResult(history[0]);
@@ -766,6 +876,7 @@ function renderResult(){
     <div class="big">${fmt(score)}</div>
     <div class="muted">điểm / 10 · ${mm} phút ${ss} giây</div>
     <p style="margin:12px 0 0;font-weight:600">${msg}</p>
+    <button class="btn" style="margin-top:14px" data-card="exam">${ICON.share}Chia sẻ kết quả</button>
   </div>
   ${score>=8?`<div class="card badge-new">${badgeSvg('#2453d8','8+')}<div><b>Huy hiệu mới: Điểm 8+</b><div class="meta">Đã thêm vào hồ sơ của bạn.</div></div></div>`:''}
   <div class="card">
@@ -785,6 +896,178 @@ function renderResult(){
   </div>
   <div class="exfoot"><button class="btn plain" data-go2="exams">Đề khác</button><button class="btn" data-exam="${e.id}">Làm lại</button></div>`;
   math($('#v-result'));
+}
+
+/* ---------- Đấu Toán 60 giây: chơi và thách bạn ---------- */
+let duel = null;               // ván đang chơi hoặc vừa xong
+let duelGrade = store.get('duelGrade', 12);
+const sec = t => fmt(t/10);    // thời gian lưu theo phần mười giây
+const beats = (a,b) => a.d!==b.d ? (a.d>b.d?1:-1) : a.t!==b.t ? (a.t<b.t?1:-1) : 0;  // đúng nhiều hơn thắng, bằng nhau thì ai nhanh hơn thắng
+const cleanNick = s => String(s||'').replace(/\s+/g,' ').trim().slice(0,16);
+const duelLink = p => { const n = cleanNick(store.get('nick','')); return `${location.origin}/dau/?`+new URLSearchParams({v:DUEL_V, k:p.grade, s:p.seed.toString(36), d:p.d, t:p.t, ...(n?{n}:{})}); };
+function readDuelLink(q){
+  if(!q.has('k') || !q.has('s')) return null;
+  const grade = Number(q.get('k')), seed = parseInt(q.get('s'),36), d = Number(q.get('d')), t = Number(q.get('t'));
+  const int = (x,hi) => Number.isInteger(x) && x>=0 && x<=hi;
+  if(q.get('v')!==String(DUEL_V) || !DUEL[grade] || !int(seed,4294967295) || !int(d,DUEL_N) || !int(t,DUEL_MS/100)) return 'old';
+  return {grade, seed, foe:{n:cleanNick(q.get('n'))||'Bạn cậu', d, t}};
+}
+function stopDuel(){ if(duel && duel.tick){ clearInterval(duel.tick); clearTimeout(duel.wait); duel = null; } }
+function openDuel(ch){
+  if(ch){
+    const mine = store.get('duelDone',{})[ch.grade+'.'+ch.seed];
+    if(mine){ duel = {...ch, ...mine, qs:duelSet(ch.grade,ch.seed), again:true}; go('duel'); renderDuelResult(); return; }
+    duelGrade = ch.grade;
+  }
+  duel = ch ? {...ch} : null;
+  go('duel'); renderDuelHome();
+}
+function renderDuelHome(){
+  const foe = duel && duel.foe, best = store.get('duelBest',{})[duelGrade];
+  $('#v-duel').innerHTML = `<div class="hero duel-hero">${FLAME}
+    <span class="pill">⚡ Đấu Toán 60 giây</span>
+    <h1 style="margin-top:10px;max-width:76%;overflow-wrap:anywhere">${foe?`${esc(foe.n)} thách cậu!`:'5 câu, 60 giây. Cậu nhanh cỡ nào?'}</h1>
+    <p style="max-width:76%">${foe?`Cần vượt: đúng <b>${foe.d}/${DUEL_N} câu</b> trong <b>${sec(foe.t)} giây</b>. Cậu làm đúng bộ câu đó, Toán ${duelGrade}.`:'Làm xong gửi link thách bạn cùng lớp làm đúng bộ câu của cậu.'}</p>
+    <button class="btn" data-duel="start">${foe?'Nhận lời thách':'Bắt đầu'}</button></div>
+  ${foe?'':`<div class="card"><h2>Chọn khối lớp</h2><div class="chips">${[10,11,12].map(g=>`<button class="chip" data-duelgrade="${g}" aria-pressed="${g===duelGrade}">Toán ${g}</button>`).join('')}</div>
+    <p class="small muted" style="margin:10px 0 0">${best?`Kỉ lục Toán ${duelGrade} của cậu: <b style="color:var(--ink)">${best.d}/${DUEL_N} câu, ${sec(best.t)} giây</b>.`:`Cậu chưa có kỉ lục Toán ${duelGrade}.`}</p></div>`}
+  <div class="card"><h2>Luật chơi</h2><p class="muted" style="margin:0">Ai đúng nhiều câu hơn thì thắng. Bằng số câu thì ai nhanh hơn thắng. Mỗi bộ câu chỉ làm được một lần.</p></div>`;
+}
+function startDuel(){
+  const ch = duel && duel.foe ? duel : {grade:duelGrade, seed:crypto.getRandomValues(new Uint32Array(1))[0]};
+  duel = {grade:ch.grade, seed:ch.seed, foe:ch.foe, qs:duelSet(ch.grade,ch.seed), i:0, ans:[], start:Date.now()};
+  duel.tick = setInterval(paintDuel, 100);
+  document.body.classList.add('exam-mode'); renderDuelPlay(); window.scrollTo(0,0);
+}
+function paintDuel(){
+  const left = DUEL_MS-(Date.now()-duel.start);
+  if(left<=0){ endDuel(DUEL_MS/100); return; }
+  const el = $('#duelTime'); if(!el) return;
+  el.lastChild.textContent = ' '+Math.ceil(left/1000); el.classList.toggle('low', left<=10000);
+  $('#duelBar').style.width = left/DUEL_MS*100+'%';
+}
+function renderDuelPlay(){
+  const q = duel.qs[duel.i];
+  $('#v-duel').innerHTML = `<div class="ex-top">
+    <div class="row"><button class="btn plain" data-duel="quit" style="padding:0 12px">Thoát</button>
+      <div class="duel-dots" aria-label="Câu ${duel.i+1} trên ${DUEL_N}">${duel.qs.map((x,k)=>`<i class="${k<duel.i?(duel.ans[k]===x.k?'ok':'no'):k===duel.i?'cur':''}"></i>`).join('')}</div>
+      <div class="timer" id="duelTime">${ICON.clock}<span></span></div></div>
+    <div class="duel-bar"><i id="duelBar"></i></div></div>
+  <div class="card" style="margin-top:12px"><div class="nm" style="margin-bottom:6px">Câu ${duel.i+1}/${DUEL_N}</div><p class="qtext">${q.q}</p>
+    ${q.o.map((o,k)=>`<button class="opt" data-duelopt="${k}"><b>${L[k]}</b><span>$${o}$</span></button>`).join('')}</div>`;
+  paintDuel(); math($('#v-duel'));
+}
+function answerDuel(k){
+  if(!duel || !duel.tick || duel.ans.length>duel.i) return;   // đang chờ sang câu mới
+  const el = Date.now()-duel.start; if(el>=DUEL_MS) return;
+  const q = duel.qs[duel.i]; duel.ans.push(k);
+  document.querySelectorAll('[data-duelopt]').forEach((b,j)=>{ b.disabled = true; if(j===q.k) b.classList.add('right'); else if(j===k) b.classList.add('wrong'); });
+  const last = duel.i===DUEL_N-1;
+  if(last) clearInterval(duel.tick);
+  duel.wait = setTimeout(()=>{ if(last) endDuel(Math.round(el/100)); else { duel.i++; renderDuelPlay(); } }, 450);
+}
+function endDuel(t){
+  clearInterval(duel.tick); clearTimeout(duel.wait); duel.tick = null;
+  duel.t = t; duel.d = duel.qs.filter((q,k)=>duel.ans[k]===q.k).length;
+  const mine = {d:duel.d, t, ans:duel.ans};
+  const done = Object.entries(store.get('duelDone',{})).slice(-59); done.push([duel.grade+'.'+duel.seed, mine]); store.set('duelDone', Object.fromEntries(done));
+  const best = store.get('duelBest',{}), old = best[duel.grade];
+  duel.rec = duel.d>0 && (!old || beats(mine,old)>0);
+  if(duel.rec){ best[duel.grade] = {d:duel.d, t}; store.set('duelBest', best); }
+  document.body.classList.remove('exam-mode');
+  window.history.replaceState(window.history.state, '', '/');   // xong ván thì bỏ lời thách khỏi địa chỉ
+  renderDuelResult(); window.scrollTo(0,0);
+}
+function renderDuelResult(){
+  const {d,t,foe,qs,ans,rec,again,grade} = duel, w = foe ? beats(duel,foe) : 0;
+  const head = foe ? (w>0?`Cậu thắng ${esc(foe.n)} rồi!`:w<0?`${esc(foe.n)} thắng ván này`:'Hoà nhau rồi!') : d===DUEL_N?'Đúng hết luôn!':d>=3?'Tay nhanh đấy!':'Khởi động thôi, ván sau sẽ khác!';
+  const line = (n,x,win) => `<div class="vs ${win?'win':''}"><span>${n}</span><b>${x.d}/${DUEL_N} câu</b><span>${sec(x.t)} giây</span></div>`;
+  $('#v-duel').innerHTML = `<div class="card res-hero"><div class="meta">Đấu Toán 60 giây · Toán ${grade}</div>
+    <h1 style="margin:8px 0 10px;overflow-wrap:anywhere">${head}</h1>
+    ${foe?line('Cậu',duel,w>0)+line(esc(foe.n),foe,w<0):`<div class="big">${d}/${DUEL_N}</div><div class="muted">câu đúng trong ${sec(t)} giây</div>`}
+    ${rec?`<p style="margin:12px 0 0;font-weight:600">Kỉ lục Toán ${grade} mới của cậu!</p>`:''}
+    ${again?'<p class="small muted" style="margin:12px 0 0">Cậu đã làm bộ câu này rồi nên tớ hiện lại kết quả cũ.</p>':''}</div>
+  <div class="card"><h2>${foe?'Báo lại cho bạn':'Thách bạn vượt điểm này'}</h2>
+    <label class="meta" for="nick">Tên hiện trong lời thách (không bắt buộc)</label>
+    <input class="nick" id="nick" maxlength="16" autocomplete="off" placeholder="Ví dụ: Minh 12A1" value="${esc(store.get('nick',''))}">
+    <button class="btn block" data-duel="send">${ICON.share}${foe?'Gửi kết quả':'Gửi lời thách'}</button>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" style="flex:1" data-duel="card">Thẻ điểm</button><button class="btn ghost" style="flex:1" data-duel="new">Ván mới</button></div></div>
+  <div class="card"><h2>Xem lại 5 câu</h2>${qs.map((q,k)=>{ const a=ans[k], ok=a===q.k; return `<div class="rq"><span class="mk ${ok?'ok':'no'}">${k+1}</span><div><div style="font-size:15px">${q.q}</div>
+    <div class="meta" style="margin-top:4px">${a===undefined?'Chưa kịp làm. ':ok?'':`Cậu chọn $${q.o[a]}$. `}Đáp án: <b style="color:var(--ink)">$${q.o[q.k]}$</b></div><div class="small" style="margin-top:4px">${q.why}</div></div></div>`; }).join('')}</div>`;
+  math($('#v-duel'));
+}
+function sendDuel(){
+  const {d,t,foe,grade} = duel, w = foe ? beats(duel,foe) : 0, r = `${d}/${DUEL_N} câu trong ${sec(t)} giây`;
+  shareLink(foe ? (w>0?`Tớ thắng rồi nha, đúng ${r}. Ai vượt được không?`:w<0?`Tớ được ${r}, cậu thắng ván này!`:`Hoà rồi, tớ cũng đúng ${r}!`)
+    : `Tớ thách cậu Đấu Toán ${grade}: tớ đúng ${r}. Vượt được không?`, duelLink(duel));
+}
+
+/* ---------- Chia sẻ: link và thẻ điểm ---------- */
+async function shareLink(text, url){
+  if(navigator.share){ try{ await navigator.share({title:'Thi Điểm Cao', text, url}); return; }catch(e){ if(e.name==='AbortError') return; } }
+  try{ await navigator.clipboard.writeText(`${text} ${url}`); toast('Đã chép. Cậu dán vào Zalo hoặc Messenger nhé.'); }
+  catch(e){ modal(`<h2>Chép rồi gửi cho bạn</h2><textarea class="nick" rows="4" readonly>${esc(text+' '+url)}</textarea><div class="row"><button class="btn" data-close>Đóng</button></div>`); $('#sheet textarea').select(); }
+}
+let card = null;   // thẻ điểm đang mở: {data, blob, src}
+// c: {tag, head, big, unit, foot}. Vẽ thẻ dọc 1080×1350.
+async function drawCard(c){
+  const F = w => s => `${w} ${s}px "Be Vietnam Pro",sans-serif`, heavy = F(800), semi = F(600);
+  try{ await Promise.all([heavy(80),semi(40)].map(f=>document.fonts.load(f,'Điểm ậế 09'))); }catch(e){}
+  const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
+  const x = cv.getContext('2d'), wrap = (t,max) => { const out=['']; t.split(' ').forEach(w=>{ const s=(out.at(-1)+' '+w).trim(); if(x.measureText(s).width>max && out.at(-1)) out.push(w); else out[out.length-1]=s; }); return out; };
+  const text = (t,y,font,color) => { x.font=font; x.fillStyle=color; x.fillText(t,540,y); };
+  x.fillStyle='#2453d8'; x.fillRect(0,0,1080,1350);
+  x.fillStyle='rgba(255,255,255,.07)'; [[980,120,300],[60,1240,260]].forEach(([a,b,r])=>{ x.beginPath(); x.arc(a,b,r,0,7); x.fill(); });
+  x.fillStyle='#fff'; x.beginPath(); x.roundRect(80,250,920,860,56); x.fill();
+  x.save(); x.translate(400,110); x.scale(7,7);   // Crush ngồi trên mép thẻ
+  x.fillStyle='#fff'; x.beginPath(); x.arc(20,20,20.6,0,7); x.fill();
+  x.fillStyle='#f2522e'; x.beginPath(); x.arc(20,20,19,0,7); x.fill();
+  x.fillStyle='#fff'; x.fill(new Path2D('M9 21a11 11 0 0 0 22 0')); [14.5,25.5].forEach(a=>{ x.beginPath(); x.arc(a,15.5,2.6,0,7); x.fill(); });
+  x.restore();
+  x.textAlign='center';
+  text(c.tag,470,semi(36),'#5b6272');
+  let size = 84; x.font = heavy(size); let ls = wrap(c.head,800);
+  while((ls.length>(c.big?2:4) || ls.some(l=>x.measureText(l).width>800)) && size>44){ size-=4; x.font=heavy(size); ls=wrap(c.head,800); }
+  const lh = size*1.2, h = ls.length*lh, y0 = (c.big?600:760)-h/2+size*.85;
+  ls.forEach((l,i)=>text(l,y0+i*lh,heavy(size),'#141a27'));
+  if(c.big) text(c.big,900,heavy(220),'#2453d8');
+  text(c.unit,c.big?985:1010,semi(40),'#5b6272');
+  text(c.foot,1190,heavy(46),'#fff'); text('crushtoan.github.io',1255,semi(38),'rgba(255,255,255,.85)');
+  return new Promise(ok=>cv.toBlob(ok,'image/png'));
+}
+function examCard(show){
+  const {e,score,prev,topics} = lastRes, top = Object.entries(topics).filter(([,v])=>v.p/v.m>=0.8).sort((a,b)=>b[1].p/b[1].m-a[1].p/a[1].m)[0];
+  return {tag:e.title, head:prev!==null&&score>prev?`Tiến bộ ${fmt(score-prev)} điểm`:score>=8?'Nắm bài rất chắc':top?`Vững phần ${top[0]}`:'Làm xong trọn một đề',
+    big:show?fmt(score):'', unit:show?'điểm / 10':'Crush khen cậu!', foot:'Cậu thử đề này không?'};
+}
+const duelCard = () => ({tag:`Đấu Toán 60 giây · Toán ${duel.grade}`, head:duel.foe&&beats(duel,duel.foe)>0?'Thắng rồi!':duel.d===DUEL_N?'Đúng hết luôn!':'Ai vượt được tớ?', big:`${duel.d}/${DUEL_N}`, unit:`câu đúng trong ${sec(duel.t)} giây`, foot:'Dám đấu không?'});
+async function openCard(kind, show){
+  const exam = kind==='exam';
+  const data = exam ? examCard(show) : duelCard();
+  const blob = await drawCard(data);
+  if(!blob){ toast('Máy này chưa tạo được thẻ điểm.'); return; }
+  if(card) URL.revokeObjectURL(card.src);
+  card = {blob, src:URL.createObjectURL(blob), kind, text:exam?`Tớ vừa làm ${lastRes.e.title} trên Thi Điểm Cao. Cậu thử không?`:'', url:exam?`${location.origin}/?de=${lastRes.e.id}`:''};
+  const file = new File([blob],'the-diem.png',{type:'image/png'});
+  card.file = !!(navigator.canShare && navigator.canShare({files:[file]})) && file;
+  modal(`<h2>Thẻ điểm của cậu</h2><img class="card-img" src="${card.src}" alt="${esc(`${data.tag}. ${data.head}. ${data.big} ${data.unit}`)}">
+    ${exam?`<label class="ck"><input type="checkbox" id="cardScore" ${show?'checked':''}> Hiện điểm trên thẻ</label>`:''}
+    ${inChatApp?'<p class="small muted" style="margin:8px 0 0">Nhấn giữ vào ảnh để lưu.</p>':''}
+    <div class="row">${exam?'<button class="btn ghost" data-card="link">Gửi link đề</button>':'<button class="btn ghost" data-duel="send">Gửi lời thách</button>'}${card.file?'<button class="btn" data-card="img">Gửi ảnh</button>':'<button class="btn" data-card="save">Lưu ảnh</button>'}</div>
+    <button class="btn plain block" style="margin-top:10px" data-close>Đóng</button>`);
+}
+async function cardAct(act){
+  if(act==='link'){ shareLink(card.text, card.url); return; }
+  if(act==='img'){ try{ await navigator.share({files:[card.file]}); return; }catch(e){ if(e.name==='AbortError') return; } }
+  const a = document.createElement('a'); a.href = card.src; a.download = 'the-diem.png'; a.click();
+}
+// Mở từ link bạn gửi: /?k=…&s=… là lời thách đấu, /?de=… là một đề.
+function openFromLink(){
+  const q = new URLSearchParams(location.search), ch = readDuelLink(q), e = EXAMS.find(x=>x.id===q.get('de'));
+  if(ch==='old'){ openDuel(null); toast('Lời thách này không còn dùng được. Cậu chơi ván mới nhé!'); }
+  else if(ch) openDuel(ch);
+  else if(q.has('dau')) openDuel(null);
+  else if(e) modal(`<h2>${e.title}</h2><p class="muted" style="margin:0">${e.sub}. ${e.qs.length} câu, ${e.min} phút, chấm điểm ngay.</p><div class="row"><button class="btn plain" data-close>Để sau</button><button class="btn" data-exam="${e.id}">Làm bài</button></div>`);
 }
 
 /* ---------- Crush ---------- */
@@ -1153,12 +1436,17 @@ document.addEventListener('click', ev => {
   const b = ev.target.closest('button'); if(!b) { if(ev.target.id==='modal') closeModal(); return; }
   const d = b.dataset;
   if(d.go){ if(d.go==='exams') homeCat=null; go(d.go); return; }
-  if(d.go2){ if(d.go2==='chat') chat=null; go(d.go2); return; }
+  if(d.go2){ if(d.go2==='duel'){ openDuel(null); return; } if(d.go2==='chat') chat=null; go(d.go2); return; }
   if(d.exam){ if(d.exam==='chat'){ chat=null; go('chat'); } else startExam(d.exam); return; }
   if(d.cat!==undefined){ homeCat=d.cat||null; renderExams(); window.scrollTo(0,0); return; }
   if(d.filter){ filter=d.filter; renderExams(); return; }
   if(d.like){ liked[d.like]=!liked[d.like]; store.set('liked',liked); renderFeed(); return; }
   if(d.soon!==undefined){ toast('Tính năng này sắp có nhé.'); return; }
+  if(d.sharesite!==undefined){ shareLink('Thi thử Toán THPT miễn phí, chấm điểm ngay, có Crush giảng từng bước:', location.origin+'/'); return; }
+  if(d.duelgrade){ duelGrade=Number(d.duelgrade); store.set('duelGrade',duelGrade); renderDuelHome(); return; }
+  if(d.duelopt){ answerDuel(Number(d.duelopt)); return; }
+  if(d.duel){ if(d.duel==='start') startDuel(); else if(d.duel==='send') sendDuel(); else if(d.duel==='card') openCard('duel'); else { stopDuel(); openDuel(null); } return; }
+  if(d.card){ if(d.card==='exam') openCard('exam', lastRes.score>=8); else cardAct(d.card); return; }
   if(d.auth){ authMode=d.auth; authErr=''; renderMe(); return; }
   if(b.id==='logout'){ sb.auth.signOut(); return; }
   if(d.install!==undefined){ installApp(); return; }
@@ -1183,9 +1471,11 @@ document.addEventListener('click', ev => {
 document.addEventListener('click', ev => { if(ev.target.closest('#doQuit')){ closeModal(); clearInterval(tick); take=null; go('exams'); } });
 document.addEventListener('input', ev => { if(take && ev.target.classList.contains('sa')){ take.ans[take.i]=ev.target.value; const nb=document.querySelector(`.qnav [data-jump="${take.i}"]`); if(nb) nb.classList.toggle('done', ev.target.value.trim()!==''); } });
 document.addEventListener('submit', ev => { if(ev.target.id==='authForm'){ ev.preventDefault(); doAuth(ev.target); return; } if(ev.target.id==='composer'){ ev.preventDefault(); const i=$('#chatIn'); const v=i.value; i.value=''; userSays(v); } });
+document.addEventListener('input', ev => { if(ev.target.id==='nick') store.set('nick', cleanNick(ev.target.value)); });
+document.addEventListener('change', ev => { if(ev.target.id==='cardScore') openCard('exam', ev.target.checked); });
 document.addEventListener('keydown', ev => { if(ev.key==='Escape') closeModal(); });
 
-renderFeed();
+renderFeed(); openFromLink();
 window.addEventListener('load', ()=>{ if(document.querySelector('.view.on')) math(document.querySelector('.view.on')); });
 
 /* ---------- Kết nối máy chủ: đăng nhập, lưu điểm, AI ---------- */

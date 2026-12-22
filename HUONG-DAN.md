@@ -119,3 +119,11 @@ Học sinh bấm **chuông** ở trên cùng (hoặc thẻ "Nhắc ôn bài mỗ
 - **Supabase Free**: đủ cho vài chục nghìn học sinh đăng nhập mỗi tháng; tạm dừng sau 7 ngày không hoạt động.
 - **Cloudflare Workers AI Free**: 10.000 neuron mỗi ngày, dùng chung cho cả web (xem đã dùng bao nhiêu ở trang Workers AI). Web giới hạn mỗi người 8 câu/phút. Khi đã bật Supabase thì chỉ người đăng nhập mới hỏi AI được, để người lạ không dùng hết lượt.
 - **Tên miền**: miễn phí là `crushtoan.github.io`. Muốn tên riêng như `crushtoan.vn` thì phải mua (khoảng vài trăm nghìn/năm) rồi gắn vào Vercel.
+
+## Đấu Toán 60 giây và chia sẻ
+
+- Câu hỏi nằm ở `const DUEL` trong `index.html`, mỗi khối 13 mẫu, mỗi mẫu tự đổi số. Thêm hoặc sửa mẫu thì tăng `DUEL_V` lên 1, để link thách cũ không ra bộ câu khác.
+- Link thách có dạng `/dau/?v=…&k=lớp&s=bộ câu&d=số câu đúng&t=thời gian&n=tên`. Trang `dau/index.html` chỉ để Zalo, Facebook hiện ảnh lời thách, rồi chuyển sang trang chính.
+- Kết quả nằm trong link và trên máy học sinh, không cần đăng nhập. Người biết sửa link có thể sửa điểm, nên đừng dùng để trao giải.
+- Ảnh xem trước khi gửi link: `icons/og-trang-chu.png` và `icons/og-dau-toan.png`, cỡ 1200×630.
+- `/?de=c12` mở thẳng một đề (đổi `c12` thành mã đề khác).
