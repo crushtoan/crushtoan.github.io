@@ -8,7 +8,7 @@ export default function handler(req, res) {
   res.status(200).json({
     supabaseUrl: process.env.SUPABASE_URL || null,
     supabaseKey: process.env.SUPABASE_ANON_KEY || null,
-    chat: Boolean(process.env.GEMINI_API_KEY),
+    chat: Boolean(process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_API_TOKEN),
     push: keys && keys.publicKey, // khoá công khai để bật nhắc ôn bài
   });
 }
