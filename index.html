@@ -1337,18 +1337,15 @@ function authCard(){
       <label>Tỉnh/Thành phố sinh sống${tinhSel(d.province)}</label>`:''}
       <label>Email<input name="email" type="email" value="${v('email')}" required maxlength="120" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false">${up?'<small>Dùng để đăng nhập, không cần mở thư xác nhận</small>':''}</label>
       <label class="pw">Mật khẩu<input name="pw" type="password" required minlength="6" maxlength="72" autocomplete="${up?'new-password':'current-password'}"><button type="button" data-acc="show">Hiện</button></label>
-      ${up?`<small>Ít nhất 6 kí tự</small><label class="ck"><input type="checkbox" name="ok" required><span>Tớ và bố mẹ (hoặc người giám hộ) đồng ý cho lưu các thông tin này. <button type="button" class="linkbtn" data-acc="info">Xem lưu những gì</button></span></label>`:''}
+      ${up?`<small>Ít nhất 6 kí tự</small><label class="ck"><input type="checkbox" name="ok" required><span>Tớ và bố mẹ (hoặc người giám hộ) đồng ý cho lưu các thông tin này. <button type="button" class="linkbtn" data-acc="info">Xem thêm</button></span></label>`:''}
       ${authErr?`<p class="err" role="alert">${esc(authErr)}</p>`:''}
       <button class="btn block" style="margin-top:14px" ${authBusy?'disabled':''}>${authBusy?'Đang xử lí…':up?'Tạo tài khoản':'Đăng nhập'}</button>
     </form>
     <p class="small" style="margin:12px 0 0;text-align:center">${up?'Đã có tài khoản? <button class="linkbtn" data-auth="login">Đăng nhập</button>':'Chưa có tài khoản? <button class="linkbtn" data-auth="signup">Tạo tài khoản</button><br><span class="muted">Quên mật khẩu thì nhắn thầy cô đặt lại giúp.</span>'}</p>
   </div>`;
 }
-const INFO = `<h2>Tài khoản lưu những gì?</h2>
-  <p style="margin:0 0 8px"><b>Được lưu:</b> họ tên, lớp, trường (nếu ghi), tỉnh hoặc thành phố, email, lần vào gần nhất, đề đã làm, điểm và phần còn yếu. Mật khẩu được mã hoá, không ai đọc được.</p>
-  <p style="margin:0 0 8px"><b>Để làm gì:</b> giữ điểm khi đổi máy và để thầy cô theo dõi việc học.</p>
-  <p style="margin:0 0 8px"><b>Ai xem được:</b> chính cậu và thầy cô phụ trách web. Bạn khác không xem được. Dữ liệu nằm trên máy chủ Supabase.</p>
-  <p style="margin:0"><b>Muốn xoá:</b> vào Hồ sơ, bấm "Sửa thông tin" rồi "Xoá tài khoản", hoặc nhờ thầy cô xoá. Điểm cũng bị xoá theo.</p>
+const INFO = `<h2>Thông tin của em</h2>
+  <p style="margin:0">Thông tin của em sẽ hoàn toàn được bảo mật và mật khẩu là do em tự đặt và chỉ mình em biết thôi nha.</p>
   <div class="row"><button class="btn" data-close>Đã hiểu</button></div>`;
 function editModal(err){
   const p = prof || {};
