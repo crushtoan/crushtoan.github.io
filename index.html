@@ -148,7 +148,7 @@ input.sa:focus{border-color:var(--pri);outline:none}
 .m .katex{font-size:1.05em}
 .m.typing{color:var(--mut);font-style:italic}
 .botrow{display:flex;gap:8px;align-items:flex-end}
-.botrow svg{width:30px;height:30px;flex:none}
+.botrow>svg{width:30px;height:30px;flex:none}
 .qr{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
 .qr button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--pri);color:var(--pri);font-weight:600;font-size:14px;background:var(--card)}
 .composer{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;background:var(--bg);padding:8px 0 10px}
@@ -164,6 +164,9 @@ input.sa:focus{border-color:var(--pri);outline:none}
 .m .shot{display:block;max-width:100%;max-height:260px;border-radius:12px;margin-bottom:6px;cursor:zoom-in}
 .m.me .shot:last-child{margin-bottom:0}
 .mode{font-size:12.5px;color:var(--mut);text-align:center;margin:2px 0 8px}
+.lop{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;font-size:14px;color:var(--mut)}
+.lop button{min-width:48px;min-height:40px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;color:var(--ink)}
+.lop button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 /* profile */
 .cover{height:110px;border-radius:16px 16px 0 0;background:var(--pri);position:relative;overflow:hidden}
 .prof{border-radius:0 0 16px 16px;padding-top:0}
@@ -278,7 +281,7 @@ const fmt = n => (Math.round(n*100)/100).toString().replace('.', ',');
 
 /* ---------- Ngân hàng câu hỏi mẫu ---------- */
 const EXAMS = [
-{ id:'c10', kind:'ck', grade:10, color:'#2453d8', title:'Cuối kì 1 – Toán 10', sub:'Mệnh đề, tập hợp, hệ thức lượng, vectơ, thống kê (bám ma trận PCT)', min:30, qs:[
+{ id:'c10', kind:'ck', grade:10, ki:1, color:'#2453d8', title:'Cuối kì 1 – Toán 10', sub:'Mệnh đề, tập hợp, hệ thức lượng, vectơ, thống kê (bám ma trận PCT)', min:30, qs:[
  {t:'mc', topic:'Mệnh đề', q:'Cho mệnh đề P: "Nếu tứ giác là hình chữ nhật thì nó có hai đường chéo bằng nhau". Mệnh đề đảo của P là', o:['Nếu tứ giác không là hình chữ nhật thì hai đường chéo của nó không bằng nhau.','Nếu tứ giác có hai đường chéo bằng nhau thì nó là hình chữ nhật.','Tứ giác là hình chữ nhật khi và chỉ khi hai đường chéo bằng nhau.','Nếu tứ giác có hai đường chéo không bằng nhau thì nó không là hình chữ nhật.'], a:1,
   hint:'Mệnh đề "Nếu P thì Q" có mệnh đề đảo là "Nếu Q thì P". Cậu thử xác định P và Q trong câu này rồi đổi chỗ chúng xem.',
   steps:['P: "tứ giác là hình chữ nhật", Q: "tứ giác có hai đường chéo bằng nhau".', 'Mệnh đề đảo là "Nếu Q thì P": Nếu tứ giác có hai đường chéo bằng nhau thì nó là hình chữ nhật. Đáp án **B**.', 'Lưu ý: mệnh đề đảo này **sai** (hình thang cân cũng có hai đường chéo bằng nhau). Đáp án D là mệnh đề **phản đảo**, luôn cùng tính đúng sai với P.'],
@@ -339,7 +342,7 @@ const EXAMS = [
   alt:'Khoảng tứ phân vị là độ rộng của "nửa giữa" mẫu số liệu: bỏ bớt một phần tư nhỏ nhất và một phần tư lớn nhất, xem phần còn lại trải rộng bao nhiêu.',
   sim:{q:R`Mẫu 1; 2; 4; 5; 6; 8; 9 có $Q_1$ bằng bao nhiêu?`, a:['2'], why:R`Đúng: nửa trái là 1; 2; 4 nên $Q_1=2$.`}}
 ]},
-{ id:'c12', kind:'ck', grade:12, color:'#8a4fd8', title:'Cuối kì 1 – Toán 12', sub:'Ứng dụng đạo hàm, vectơ và tọa độ trong không gian, thống kê ghép nhóm', min:35, qs:[
+{ id:'c12', kind:'ck', grade:12, ki:1, color:'#8a4fd8', title:'Cuối kì 1 – Toán 12', sub:'Ứng dụng đạo hàm, vectơ và tọa độ trong không gian, thống kê ghép nhóm', min:35, qs:[
  {t:'mc', topic:'Ứng dụng đạo hàm', q:R`Giá trị lớn nhất của hàm số $y=x^3-3x+1$ trên đoạn $[0;2]$ bằng`, o:['1','3','−1','5'], a:1,
   hint:'Tìm các điểm làm y′ = 0 nằm trong đoạn, rồi so sánh giá trị hàm số tại các điểm đó và tại hai đầu mút.',
   steps:[R`$y'=3x^2-3=0\iff x=\pm1$; trên $[0;2]$ chỉ nhận $x=1$.`, R`$y(0)=1$, $y(1)=-1$, $y(2)=3$.`, R`Giá trị lớn nhất là $3$. Đáp án **B**.`],
@@ -459,7 +462,7 @@ const EXAMS = [
   alt:'Chỗ nào bị "khoá" thì xếp trước, phần còn lại hoán vị tự do.',
   sim:{q:'Xếp 4 bạn thành hàng ngang sao cho Bình đứng cuối. Có bao nhiêu cách?', a:['6'], why:'Đúng: 3! = 6.'}}
 ]},
-{ id:'c11', kind:'ck', grade:11, color:'#f2522e', title:'Cuối kì 1 – Toán 11', sub:'Lượng giác, dãy số, cấp số, giới hạn, hàm số liên tục', min:25, qs:[
+{ id:'c11', kind:'ck', grade:11, ki:1, color:'#f2522e', title:'Cuối kì 1 – Toán 11', sub:'Lượng giác, dãy số, cấp số, giới hạn, hàm số liên tục', min:25, qs:[
  {t:'mc', topic:'Lượng giác', q:R`Đổi $60^\circ$ sang radian ta được`, o:[R`$\dfrac{\pi}{3}$`,R`$\dfrac{\pi}{6}$`,R`$\dfrac{2\pi}{3}$`,R`$\dfrac{\pi}{2}$`], a:0,
   hint:R`Cậu còn nhớ mối liên hệ $180^\circ=\pi$ rad chứ? Vậy $60^\circ$ là mấy phần của $180^\circ$?`,
   steps:[R`$180^\circ=\pi$ rad nên $1^\circ=\dfrac{\pi}{180}$ rad.`, R`$60^\circ=60\cdot\dfrac{\pi}{180}=\dfrac{\pi}{3}$. Đáp án **A**.`],
@@ -1071,6 +1074,16 @@ function openFromLink(){
 }
 
 /* ---------- Crush ---------- */
+// Khối lớp học sinh đã chọn. Nhớ kèm năm học để sang tháng 6 tự lên lớp (hè học trước lớp mới).
+// Học xong lớp 12 (ôn thi tốt nghiệp trong tháng 6, thi lại) thì vẫn là lớp 12, kiến thức cả năm.
+// Kì 1 hay kì 2 do máy chủ tự tính theo ngày hỏi (api/_kien-thuc.js).
+const namHoc = () => { const d = new Date(Date.now()+7*3600e3); return d.getUTCFullYear() - (d.getUTCMonth()<5 ? 1 : 0); };
+function lopCuaToi(){ const l = store.get('lop', null); return l && Math.min(12, l.k + namHoc() - l.n); }
+function hocGi(){
+  const c = chat.ctx, l = store.get('lop', null);
+  if(c) return {khoi:c.e.grade, ki:c.e.ki||2, de:c.q.q};
+  return l ? {khoi:lopCuaToi(), ...(l.k + namHoc() - l.n > 12 ? {ki:2} : {})} : {};
+}
 function fmtText(t){
   return esc(t).replace(/^#{1,6}\s+(.*)$/gm,'<b>$1</b>').replace(/^(\s*)[*-]\s+/gm,'$1• ').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
 }
@@ -1099,7 +1112,7 @@ function openChat(k){
 function say(t){ chat.msgs.push({r:'bot', t}); renderChat(); }
 function me(t, img){ chat.msgs.push({r:'me', t, img}); renderChat(); }
 function quick(){
-  if(!chat.ctx) return ai?['Giải thích lại đạo hàm giúp tớ','Mẹo làm phần Đúng/Sai','Tớ hay sai dấu, làm sao?']:['Làm đề Cuối kì lớp 10','Làm đề Cuối kì lớp 12'];
+  if(!chat.ctx) return ai?[`Giải thích lại ${({10:'vectơ',11:'cấp số cộng'})[lopCuaToi()]||'đạo hàm'} giúp tớ`,'Mẹo làm phần Đúng/Sai','Tớ hay sai dấu, làm sao?']:['Làm đề Cuối kì lớp 10','Làm đề Cuối kì lớp 12'];
   return ['Gợi ý thêm','Tớ chưa hiểu','Xem lời giải từng bước','Cho tớ bài tương tự'];
 }
 function renderChat(){
@@ -1109,6 +1122,7 @@ function renderChat(){
      ${c.q.t==='mc'?`<div class="small muted" style="margin-top:6px">${c.q.o.map((o,i)=>`<b>${L[i]}.</b> ${o}`).join('&emsp;')}</div>`:''}
      ${c.q.t==='tf'?`<div class="small" style="margin-top:6px">${c.q.s.map((s,i)=>`<div>${'abcd'[i]}) ${s.x}</div>`).join('')}</div>`:''}</div>`:''}
    <div class="mode">${ai?'Crush dùng AI để trả lời, đôi khi có thể nhầm, cậu kiểm tra lại nhé.':(cfg.chat&&sb&&!user)?'Đang dùng lời giảng soạn sẵn. <button class="linkbtn" data-go="me">Đăng nhập</button> để hỏi tự do.':'Crush đang dùng lời giảng soạn sẵn.'}</div>
+   ${ai&&!c?`<div class="lop" role="group" aria-label="Cậu học lớp mấy"><span>${lopCuaToi()?'Tớ học lớp':'Cậu học lớp mấy?'}</span>${[10,11,12].map(k=>`<button data-lop="${k}" aria-pressed="${k===lopCuaToi()}" ${chat.busy?'disabled':''}>${k}</button>`).join('')}</div>`:''}
    <div class="msgs" id="msgs">${chat.msgs.map(m=> m.r==='bot'
       ? `<div class="botrow">${BUDDY}<div class="m bot ${m.typing?'typing':''}">${fmtText(m.t)}</div></div>`
       : `<div class="m me">${m.img?`<img class="shot" src="${m.img}" alt="Ảnh đề bài">`:''}${m.t?fmtText(m.t):''}</div>`).join('')}</div>
@@ -1194,7 +1208,7 @@ async function askAI(t, img){
   const m = {r:'bot', t:'Crush đang soạn…', typing:true}; chat.msgs.push(m); renderChat();
   const bubble = () => document.querySelector('#msgs > :last-child .m');
   try{
-    const res = await ai(chat.hist, {system: chat.sys,cache:false, onText:({text})=>{ m.t=text; m.typing=false; const b=bubble(); if(b){ b.classList.remove('typing'); b.innerHTML=fmtText(text); } }});
+    const res = await ai(chat.hist, {system: chat.sys, hoc: hocGi(), cache:false, onText:({text})=>{ m.t=text; m.typing=false; const b=bubble(); if(b){ b.classList.remove('typing'); b.innerHTML=fmtText(text); } }});
     m.t = res.text; m.typing=false; chat.hist.push({role:'assistant', content:res.text});
   }catch(err){
     const code = err && err.code;
@@ -1443,6 +1457,7 @@ document.addEventListener('click', ev => {
   if(d.like){ liked[d.like]=!liked[d.like]; store.set('liked',liked); renderFeed(); return; }
   if(d.soon!==undefined){ toast('Tính năng này sắp có nhé.'); return; }
   if(d.sharesite!==undefined){ shareLink('Thi thử Toán THPT miễn phí, chấm điểm ngay, có Crush giảng từng bước:', location.origin+'/'); return; }
+  if(d.lop){ const i=$('#chatIn'), v=i?i.value:''; store.set('lop',{k:Number(d.lop), n:namHoc()}); renderChat(); if(v) $('#chatIn').value=v; return; }
   if(d.duelgrade){ duelGrade=Number(d.duelgrade); store.set('duelGrade',duelGrade); renderDuelHome(); return; }
   if(d.duelopt){ answerDuel(Number(d.duelopt)); return; }
   if(d.duel){ if(d.duel==='start') startDuel(); else if(d.duel==='send') sendDuel(); else if(d.duel==='card') openCard('duel'); else { stopDuel(); openDuel(null); } return; }
@@ -1534,7 +1549,7 @@ async function callAI(hist, opt={}){
   // Chỉ gửi kèm 2 ảnh gần nhất để lần gửi gọn nhẹ; ảnh cũ hơn được thay bằng ghi chú.
   let keep = 2;
   const msgs = hist.slice().reverse().map(m => { if(!m.image) return m; if(keep-- > 0) return m; return {role:m.role, content:(m.content||'')+' [kèm ảnh đề bài đã gửi trước đó]'}; }).reverse();
-  const r = await fetch(API+'/api/chat', {method:'POST', headers, body:JSON.stringify({system:opt.system||'', messages:msgs})});
+  const r = await fetch(API+'/api/chat', {method:'POST', headers, body:JSON.stringify({system:opt.system||'', hoc:opt.hoc, messages:msgs})});
   if(!r.ok){
     const j = await r.json().catch(()=>({}));
     const e = new Error(j.error||String(r.status));

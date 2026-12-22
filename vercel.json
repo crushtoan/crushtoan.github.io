@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
+    "api/chat.js": { "includeFiles": "the-phuong-phap/**" },
     "api/remind-send.js": {
       "experimentalTriggers": [{ "type": "queue/v2beta", "topic": "nhac-on-bai", "retryAfterSeconds": 300 }]
     }

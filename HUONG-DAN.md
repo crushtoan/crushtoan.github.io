@@ -10,6 +10,8 @@ Trong thư mục này có:
 |---|---|
 | `index.html` | Toàn bộ giao diện web (đề thi, chấm điểm, Crush, hồ sơ) |
 | `api/chat.js` | Máy chủ nhỏ gọi AI trên Cloudflare. Khoá AI nằm ở đây, trình duyệt không thấy được |
+| `api/_kien-thuc.js` | Tự nhận kì 1, kì 2 theo ngày và chọn thẻ phương pháp cho Crush |
+| `the-phuong-phap/` | Thẻ phương pháp: cách giải từng dạng theo khối, kì |
 | `api/config.js` | Báo cho trang web biết đã bật đăng nhập và AI chưa |
 | `api/_cors.js` | Cho phép trang ở crushtoan.github.io gọi máy chủ Vercel |
 | `supabase-setup.sql` | Đoạn lệnh tạo bảng lưu điểm, dán vào Supabase một lần |
@@ -104,6 +106,33 @@ Học sinh bấm **chuông** ở trên cùng (hoặc thẻ "Nhắc ôn bài mỗ
 - **Tối đa 150 máy** bật nhắc cùng lúc, vì gói miễn phí cho 5.000 lần chạy lịch mỗi tháng. Xem số máy đang bật: `https://crushtoangithubio.vercel.app/api/remind`.
 - Khoá gửi thông báo được tính từ `VAPID_SECRET`, hoặc từ `GEMINI_API_KEY` cũ nếu chưa đặt `VAPID_SECRET`. Vì vậy **đừng xoá `GEMINI_API_KEY`** trên Vercel dù Crush không còn dùng Gemini. Xoá hoặc đổi biến này thì mỗi máy phải mở app lại một lần mới nhận nhắc tiếp (app tự đăng kí lại).
 - Sửa câu nhắc: phần `TEXTS` trong `api/remind-send.js`.
+
+## Thẻ phương pháp cho Crush
+
+Crush tự nhận kì theo ngày học sinh hỏi (giờ Việt Nam), lặp lại mỗi năm học, rồi chỉ giải bằng kiến thức đã học:
+
+- **Từ 1/6 đến hết 20/1 năm sau**: kì 1 (hè nhiều em học trước kì 1 của lớp sắp lên). **Từ 21/1 đến hết 31/5**: kì 2, gồm cả kì 1 đã học. Muốn đổi mốc thì sửa `DAU_KI_1`, `HET_KI_1` trong `api/_kien-thuc.js`.
+- **Ôn thi tốt nghiệp trong tháng 6**: em nào đã chọn lớp 12 từ trước, hoặc nhắc tới thi tốt nghiệp, ĐGNL trong câu hỏi, thì Crush dùng kiến thức cả lớp 12.
+- Học sinh ghi rõ "kì 1", "kì 2" hoặc "lớp 11" trong câu hỏi thì Crush theo lời học sinh. Xem lại câu trong đề Cuối kì 1 thì Crush luôn dùng kiến thức kì 1.
+- **Khối lớp**: học sinh chọn một lần ở đầu khung chat, sang tháng 6 tự lên lớp.
+
+Cách giải từng dạng nằm trong thư mục `the-phuong-phap/`, tệp `.md` nào cũng được đọc. Mỗi thẻ viết như sau:
+
+```
+### Tên dạng
+- Khối, kì, chương: Toán 10, kì 1, chương 4
+- Nhận ra khi đề có: cụm từ 1; cụm từ 2; cụm từ 3
+- Kiến thức được dùng: ...
+- Cách giải: ...
+- Không dùng: ...
+- Bài mẫu: ...
+- Lỗi hay gặp: ...
+```
+
+- Các cụm ở **Nhận ra khi đề có** cách nhau bằng dấu chấm phẩy. Crush dựa vào đây để chọn thẻ, mỗi câu hỏi tối đa 2 thẻ.
+- Một dạng có cách giải khác nhau ở hai kì thì viết hai thẻ **cùng tên dạng**, khác dòng **Khối, kì, chương**.
+- Thẻ còn chữ "CẦN THẦY KIỂM TRA" hoặc thiếu mục chính thì Crush chưa dùng.
+- Mỗi thẻ tối đa khoảng 2.000 kí tự, phần dư bị cắt.
 
 ## Hay gặp
 
