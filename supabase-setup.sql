@@ -14,6 +14,9 @@ create table if not exists public.profiles (
   last_seen   timestamptz not null default now()
 );
 
+-- Tỉnh/Thành phố sinh sống (thêm sau, nên kho đã tạo từ trước cũng được bổ sung).
+alter table public.profiles add column if not exists province text not null default '' check (char_length(province) <= 40);
+
 create table if not exists public.teachers (
   user_id uuid primary key references auth.users(id) on delete cascade
 );
@@ -35,11 +38,12 @@ create or replace function public.tao_ho_so() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare m jsonb := coalesce(new.raw_user_meta_data, '{}'::jsonb);
 begin
-  insert into public.profiles (id, email, name, cls, school) values (
+  insert into public.profiles (id, email, name, cls, school, province) values (
     new.id, coalesce(new.email, ''),
     coalesce(nullif(left(btrim(m->>'name'), 40), ''), 'Học sinh'),
     upper(left(btrim(coalesce(m->>'cls', '')), 12)),
-    left(btrim(coalesce(m->>'school', '')), 60)
+    left(btrim(coalesce(m->>'school', '')), 60),
+    left(btrim(coalesce(m->>'province', '')), 40)
   ) on conflict (id) do nothing;
   return new;
 end $$;
@@ -97,7 +101,7 @@ create or replace view public.danh_sach_hoc_sinh with (security_invoker = true) 
   select p.id, p.email, p.name, p.cls, p.school, p.created_at, p.last_seen,
          count(r.id)::int as so_bai, max(r.score) as cao_nhat, round(avg(r.score), 2) as trung_binh,
          (array_agg(r.score order by r.taken_at desc) filter (where r.id is not null))[1] as gan_nhat,
-         max(r.taken_at) as lam_luc
+         max(r.taken_at) as lam_luc, p.province
   from public.profiles p left join public.results r on r.user_id = p.id
   where not exists (select 1 from public.teachers t where t.user_id = p.id)
   group by p.id;
@@ -109,7 +113,7 @@ alter table public.results  enable row level security;
 
 revoke all on public.profiles, public.teachers, public.results, public.danh_sach_hoc_sinh from anon, authenticated;
 grant select on public.profiles, public.teachers, public.results, public.danh_sach_hoc_sinh to authenticated;
-grant update (name, cls, school) on public.profiles to authenticated;
+grant update (name, cls, school, province) on public.profiles to authenticated;
 grant insert (exam_id, title, score, topics, taken_at) on public.results to authenticated;
 
 drop policy if exists "xem ho so" on public.profiles;

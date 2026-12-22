@@ -94,9 +94,9 @@ Nếu Claude đã có quyền vào kho thì Claude đẩy mã giúp, bạn bỏ 
 2. Supabase → **SQL Editor**, chạy: `select lam_giao_vien('email-cua-thay@gmail.com');`
 3. Mở lại web, vào **Hồ sơ → Danh sách học sinh**.
 
-Ở đó thầy cô xem được em nào vào học, vào lần cuối lúc nào, điểm từng đề, phần còn yếu; lọc theo lớp; tải về Excel; đặt lại mật khẩu cho em quên; xoá tài khoản khi em hoặc phụ huynh yêu cầu. Học sinh chỉ xem được của mình.
+Ở đó thầy cô xem được em nào vào học, vào lần cuối lúc nào, điểm từng đề, phần còn yếu; lọc theo lớp, theo tỉnh; tải về Excel; đặt lại mật khẩu cho em quên; xoá tài khoản khi em hoặc phụ huynh yêu cầu. Học sinh chỉ xem được của mình.
 
-- **Lưu những gì**: họ tên, lớp, trường (nếu ghi), email, lần vào gần nhất, điểm. Không lưu số điện thoại, địa chỉ. Khi đăng kí, em phải xác nhận mình và bố mẹ đồng ý.
+- **Lưu những gì**: họ tên, lớp, trường (nếu ghi), tỉnh hoặc thành phố, email, lần vào gần nhất, điểm. Không lưu số điện thoại, địa chỉ nhà. Khi đăng kí, em phải xác nhận mình và bố mẹ đồng ý.
 - **Em quên mật khẩu**: web chưa gửi thư lấy lại được, thầy cô bấm tên em → **Đặt lại mật khẩu** rồi gửi mật khẩu mới cho em.
 - **Bỏ quyền giáo viên**: Supabase → **Table Editor → teachers**, xoá dòng đó.
 - **Sao lưu**: gói miễn phí không tự sao lưu, nên thỉnh thoảng bấm "Tải danh sách về Excel".

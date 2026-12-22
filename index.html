@@ -196,6 +196,8 @@ body.exam-mode .app{padding-bottom:20px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .auth label,.field{display:block;font-size:14px;font-weight:600;margin-top:12px}
 .auth label input,.field input{display:block;width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-weight:400;margin-top:4px}
+.auth select,.field select,.sel{display:block;width:100%;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-weight:400;margin-top:4px}
+.sel{background:var(--card);margin:0 0 10px}
 .auth small,.field small{display:block;font-weight:400;color:var(--mut);margin-top:3px}
 .auth .pw{position:relative}.auth .pw input{padding-right:64px}.auth .pw button{position:absolute;right:4px;bottom:2px;min-height:44px;padding:0 12px;color:var(--pri);font-weight:700;font-size:14px}
 .auth label.ck{display:flex;font-weight:400;align-items:flex-start;margin-top:14px}.auth label.ck input{flex:none;width:22px;height:22px;min-height:0;margin:0}
@@ -670,7 +672,7 @@ let cfg = {};         // cấu hình công khai từ /api/config
 let sb = null;        // Supabase (đăng nhập + lưu điểm)
 let user = null;
 let authMode = 'login', authErr = '', authBusy = false;
-let prof = null;      // hồ sơ của người đang đăng nhập {name, cls, school, email}
+let prof = null;      // hồ sơ của người đang đăng nhập {name, cls, school, province, email}
 let isTeacher = false;
 const myName = () => (prof && prof.name) || (user && user.user_metadata && user.user_metadata.name) || 'bạn';
 const initials = n => n==='bạn' ? '?' : n.trim().split(/\s+/).slice(-2).map(w=>w[0]).join('').toUpperCase();
@@ -1301,7 +1303,7 @@ function renderMe(){
   <div class="card prof">
     <span class="av" style="background:#f2522e">${esc(initials(name))}</span>
     <h1 style="margin-top:8px">${user?esc(name):'Khách'}</h1>
-    <div class="muted">${user?esc([prof&&prof.cls&&'Lớp '+prof.cls, prof&&prof.school, prof&&prof.email].filter(Boolean).join(' · ')):'Chưa đăng nhập'}</div>
+    <div class="muted">${user?esc([prof&&prof.cls&&'Lớp '+prof.cls, prof&&prof.school, prof&&prof.province, prof&&prof.email].filter(Boolean).join(' · ')):'Chưa đăng nhập'}</div>
     <div class="kpis"><div><b>${st}</b><span>ngày liên tục</span></div><div><b>${history.length}</b><span>đề đã làm</span></div><div><b>${history.length?fmt(best):'–'}</b><span>điểm cao nhất</span></div></div>
   </div>
   ${authCard()}
@@ -1318,6 +1320,9 @@ function renderMe(){
   <p class="sample">${user?'Điểm được lưu vào tài khoản, đổi máy vẫn còn.':sb?'Cậu chưa đăng nhập nên điểm chỉ lưu trên máy này.':'Điểm được lưu trên máy này.'}</p>`;
   paintInstall(); paintRemind();
 }
+// 34 tỉnh, thành phố hiện hành (sau sắp xếp 1/7/2025). Đà Nẵng đứng đầu vì đa số học sinh của lớp ở đó.
+const TINH = 'Đà Nẵng,An Giang,Bắc Ninh,Cà Mau,Cao Bằng,Cần Thơ,Đắk Lắk,Điện Biên,Đồng Nai,Đồng Tháp,Gia Lai,Hà Nội,Hà Tĩnh,Hải Phòng,Huế,Hưng Yên,Khánh Hòa,Lai Châu,Lạng Sơn,Lào Cai,Lâm Đồng,Nghệ An,Ninh Bình,Phú Thọ,Quảng Ngãi,Quảng Ninh,Quảng Trị,Sơn La,Tây Ninh,Thái Nguyên,Thanh Hóa,TP. Hồ Chí Minh,Tuyên Quang,Vĩnh Long,Nơi khác'.split(',');
+const tinhSel = v => `<select name="province" required><option value="">Chọn tỉnh, thành phố</option>${TINH.map(t=>`<option ${t===v?'selected':''}>${t}</option>`).join('')}</select>`;
 function authCard(){
   if(!sb) return '';
   if(user) return `${isTeacher?`<div class="card"><h2>Dành cho thầy cô</h2><p class="muted small" style="margin:0 0 10px">Xem em nào vào học, làm đề nào, được bao nhiêu điểm.</p><button class="btn block" data-acc="class">Danh sách học sinh</button></div>`:''}
@@ -1328,7 +1333,8 @@ function authCard(){
     <form id="authForm">
       ${up?`<label>Họ và tên<input name="name" value="${v('name')}" required maxlength="40" autocomplete="name"></label>
       <div class="two"><label>Lớp<input name="cls" value="${v('cls')}" required maxlength="12" placeholder="12A1" autocapitalize="characters" autocomplete="off"></label>
-      <label>Trường<input name="school" value="${v('school')}" maxlength="60" placeholder="Không bắt buộc" autocomplete="off"></label></div>`:''}
+      <label>Trường<input name="school" value="${v('school')}" maxlength="60" placeholder="Không bắt buộc" autocomplete="off"></label></div>
+      <label>Tỉnh/Thành phố sinh sống${tinhSel(d.province)}</label>`:''}
       <label>Email<input name="email" type="email" value="${v('email')}" required maxlength="120" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false">${up?'<small>Dùng để đăng nhập, không cần mở thư xác nhận</small>':''}</label>
       <label class="pw">Mật khẩu<input name="pw" type="password" required minlength="6" maxlength="72" autocomplete="${up?'new-password':'current-password'}"><button type="button" data-acc="show">Hiện</button></label>
       ${up?`<small>Ít nhất 6 kí tự</small><label class="ck"><input type="checkbox" name="ok" required><span>Tớ và bố mẹ (hoặc người giám hộ) đồng ý cho lưu các thông tin này. <button type="button" class="linkbtn" data-acc="info">Xem lưu những gì</button></span></label>`:''}
@@ -1339,7 +1345,7 @@ function authCard(){
   </div>`;
 }
 const INFO = `<h2>Tài khoản lưu những gì?</h2>
-  <p style="margin:0 0 8px"><b>Được lưu:</b> họ tên, lớp, trường (nếu ghi), email, lần vào gần nhất, đề đã làm, điểm và phần còn yếu. Mật khẩu được mã hoá, không ai đọc được.</p>
+  <p style="margin:0 0 8px"><b>Được lưu:</b> họ tên, lớp, trường (nếu ghi), tỉnh hoặc thành phố, email, lần vào gần nhất, đề đã làm, điểm và phần còn yếu. Mật khẩu được mã hoá, không ai đọc được.</p>
   <p style="margin:0 0 8px"><b>Để làm gì:</b> giữ điểm khi đổi máy và để thầy cô theo dõi việc học.</p>
   <p style="margin:0 0 8px"><b>Ai xem được:</b> chính cậu và thầy cô phụ trách web. Bạn khác không xem được. Dữ liệu nằm trên máy chủ Supabase.</p>
   <p style="margin:0"><b>Muốn xoá:</b> vào Hồ sơ, bấm "Sửa thông tin" rồi "Xoá tài khoản", hoặc nhờ thầy cô xoá. Điểm cũng bị xoá theo.</p>
@@ -1349,6 +1355,7 @@ function editModal(err){
   modal(`<h2>Sửa thông tin</h2><form id="profForm">
     <label class="field">Họ và tên<input name="name" value="${esc(p.name||'')}" required maxlength="40"></label>
     <div class="two"><label class="field">Lớp<input name="cls" value="${esc(p.cls||'')}" maxlength="12"></label><label class="field">Trường<input name="school" value="${esc(p.school||'')}" maxlength="60"></label></div>
+    <label class="field">Tỉnh/Thành phố sinh sống${tinhSel(p.province)}</label>
     <label class="field">Mật khẩu mới<input name="pw" type="password" minlength="6" maxlength="72" autocomplete="new-password" placeholder="Để trống nếu không đổi"></label>
     ${err?`<p class="err" role="alert">${esc(err)}</p>`:''}
     <div class="row"><button type="button" class="btn plain" data-close>Huỷ</button><button class="btn">Lưu</button></div></form>
@@ -1382,7 +1389,7 @@ function accountClick(b){
 function showAuth(){ const el = $('#authBox'); if(el) el.scrollIntoView({block:'center'}); }
 
 /* ---------- Danh sách học sinh (chỉ giáo viên) ---------- */
-let klass = null, classPick = '', classErr = '';
+let klass = null, classPick = '', provPick = '', classErr = '';
 const when = t => t ? new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}) : '';
 async function loadClass(){
   renderClass();
@@ -1397,10 +1404,12 @@ async function loadClass(){
   }catch(e){ classErr = 'Chưa tải được danh sách. Kiểm tra mạng rồi mở lại nhé.'; }
   if($('#v-class').classList.contains('on')) renderClass();
 }
-const inClass = () => (klass||[]).filter(s=>!classPick || (s.cls||'Chưa ghi lớp')===classPick);
+const inClass = () => (klass||[]).filter(s=>!classPick || (s.cls||'Chưa ghi lớp')===classPick).filter(s=>!provPick || s.province===provPick);
 function renderClass(){
   if(!isTeacher){ $('#v-class').innerHTML = ''; return; }
   const names = [...new Set((klass||[]).map(s=>s.cls||'Chưa ghi lớp'))].sort((a,b)=>a.localeCompare(b,'vi',{numeric:true}));
+  const provs = [...new Set((klass||[]).map(s=>s.province).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
+  if(provPick && !provs.includes(provPick)) provPick = '';
   if(classPick && !names.includes(classPick)) classPick = '';
   const list = inClass(), week = list.filter(s=>Date.now()-Date.parse(s.last_seen)<7*864e5).length;
   $('#v-class').innerHTML = `<div class="row" style="margin:2px 0 10px"><button class="btn plain" data-go="me" style="padding:0 12px">‹ Quay lại</button></div>
@@ -1408,16 +1417,17 @@ function renderClass(){
   ${classErr?`<p class="err" role="alert" style="margin:0 4px 10px">${classErr}</p>`:''}
   ${!klass?(classErr?'':'<p class="muted" style="margin:0 4px">Đang tải…</p>'):`
   ${names.length>1?`<div class="chips">${['',...names].map(n=>`<button class="chip" data-cls="${esc(n)}" aria-pressed="${n===classPick}">${n?esc(n):'Tất cả'}</button>`).join('')}</div>`:''}
+  ${provs.length>1?`<select id="provPick" class="sel" aria-label="Lọc theo tỉnh, thành phố"><option value="">Mọi tỉnh, thành phố</option>${provs.map(t=>`<option ${t===provPick?'selected':''}>${esc(t)}</option>`).join('')}</select>`:''}
   <div class="card"><div class="kpis" style="margin-top:0"><div><b>${list.length}</b><span>học sinh</span></div><div><b>${week}</b><span>vào trong 7 ngày</span></div><div><b>${list.reduce((n,s)=>n+s.so_bai,0)}</b><span>bài đã nộp</span></div></div></div>
   <div class="card">${list.length?list.map(s=>`<button class="st" data-st="${esc(s.id)}"><span class="nm">${esc(s.name)}</span><b>${s.gan_nhat===null?'–':fmt(Number(s.gan_nhat))}</b>
-      <span class="meta">${esc([s.cls,s.school].filter(Boolean).join(' · ')||'Chưa ghi lớp')}<br>Vào ${when(s.last_seen)}</span><span class="meta r">${s.so_bai?'điểm gần nhất<br>'+s.so_bai+' bài':'chưa làm bài'}</span></button>`).join(''):'<p class="muted" style="margin:0">Chưa có học sinh nào tạo tài khoản.</p>'}</div>
+      <span class="meta">${esc([s.cls,s.school,s.province].filter(Boolean).join(' · ')||'Chưa ghi lớp')}<br>Vào ${when(s.last_seen)}</span><span class="meta r">${s.so_bai?'điểm gần nhất<br>'+s.so_bai+' bài':'chưa làm bài'}</span></button>`).join(''):`<p class="muted" style="margin:0">${klass.length?'Không có em nào khớp với lớp và tỉnh đang chọn.':'Chưa có học sinh nào tạo tài khoản.'}</p>`}</div>
   ${list.length?'<button class="btn ghost block" data-acc="excel">Tải danh sách về Excel</button>':''}
   <p class="sample">Chỉ có các em đã tạo tài khoản. Em làm bài không đăng nhập thì không hiện ở đây.</p>`}`;
 }
 async function openStudent(id){
   const s = klass && klass.find(x=>x.id===id); if(!s) return;
   const draw = body => modal(`<h2 style="margin-bottom:2px">${esc(s.name)}</h2>
-    <div class="meta">${esc([s.cls,s.school].filter(Boolean).join(' · '))}<br>Email: <b>${esc(s.email)}</b><br>Vào gần nhất: ${when(s.last_seen)}</div>${body}
+    <div class="meta">${esc([s.cls,s.school,s.province].filter(Boolean).join(' · '))}<br>Email: <b>${esc(s.email)}</b><br>Vào gần nhất: ${when(s.last_seen)}</div>${body}
     <div class="row"><button class="btn ghost" data-acc="reset" data-id="${esc(id)}">Đặt lại mật khẩu</button><button class="btn plain" data-close>Đóng</button></div>
     <p style="text-align:center;margin:12px 0 0"><button class="linkbtn" style="color:var(--bad)" data-acc="stdel" data-id="${esc(id)}">Xoá tài khoản này</button></p>`);
   const seq = openStudent.n = (openStudent.n||0)+1;
@@ -1456,7 +1466,7 @@ function xlsx(rows){
     '_rels/.rels':`${X}<Relationships xmlns="${O}package/2006/relationships"><Relationship Id="r1" Type="${O}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
     'xl/workbook.xml':`${X}<workbook xmlns="${O}spreadsheetml/2006/main" xmlns:r="${O}officeDocument/2006/relationships"><sheets><sheet name="Học sinh" sheetId="1" r:id="r1"/></sheets></workbook>`,
     'xl/_rels/workbook.xml.rels':`${X}<Relationships xmlns="${O}package/2006/relationships"><Relationship Id="r1" Type="${O}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`,
-    'xl/worksheets/sheet1.xml':`${X}<worksheet xmlns="${O}spreadsheetml/2006/main"><cols><col min="1" max="11" width="19" customWidth="1"/></cols><sheetData>${sheet}</sheetData></worksheet>`,
+    'xl/worksheets/sheet1.xml':`${X}<worksheet xmlns="${O}spreadsheetml/2006/main"><cols><col min="1" max="12" width="19" customWidth="1"/></cols><sheetData>${sheet}</sheetData></worksheet>`,
   };
   const crc = u => { let c = -1; for(const b of u){ c ^= b; for(let k=0;k<8;k++) c = c>>>1 ^ (c&1 ? 0xEDB88320 : 0); } return ~c>>>0; };
   const le = (...a) => { const o = []; a.forEach(([n,v])=>{ for(let i=0;i<n;i++) o.push(v>>>(8*i)&255); }); return new Uint8Array(o); };
@@ -1473,8 +1483,8 @@ function xlsx(rows){
 }
 function classExcel(){
   const num = v => v==null?null:Number(v), day = t => t?new Date(t).toLocaleString('vi-VN'):'';
-  const rows = [['Họ tên','Lớp','Trường','Email','Số bài','Điểm gần nhất','Cao nhất','Trung bình','Làm bài lúc','Vào gần nhất','Ngày tạo'],
-    ...inClass().map(s=>[s.name,s.cls,s.school,s.email,s.so_bai,num(s.gan_nhat),num(s.cao_nhat),num(s.trung_binh),day(s.lam_luc),day(s.last_seen),day(s.created_at)])];
+  const rows = [['Họ tên','Lớp','Trường','Tỉnh/Thành phố','Email','Số bài','Điểm gần nhất','Cao nhất','Trung bình','Làm bài lúc','Vào gần nhất','Ngày tạo'],
+    ...inClass().map(s=>[s.name,s.cls,s.school,s.province,s.email,s.so_bai,num(s.gan_nhat),num(s.cao_nhat),num(s.trung_binh),day(s.lam_luc),day(s.last_seen),day(s.created_at)])];
   const a = document.createElement('a'); a.href = URL.createObjectURL(xlsx(rows));
   a.download = `hoc-sinh${classPick?'-'+classPick.replace(/[^\p{L}\p{N}]+/gu,'-'):''}-${new Date().toISOString().slice(0,10)}.xlsx`; a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
@@ -1646,7 +1656,7 @@ document.addEventListener('click', ev => { if(ev.target.closest('#doQuit')){ clo
 document.addEventListener('input', ev => { if(take && ev.target.classList.contains('sa')){ take.ans[take.i]=ev.target.value; const nb=document.querySelector(`.qnav [data-jump="${take.i}"]`); if(nb) nb.classList.toggle('done', ev.target.value.trim()!==''); } });
 document.addEventListener('submit', ev => { if(ev.target.id==='authForm'){ ev.preventDefault(); doAuth(ev.target); return; } if(ev.target.id==='profForm'){ ev.preventDefault(); saveProfile(ev.target); return; } if(ev.target.id==='composer'){ ev.preventDefault(); const i=$('#chatIn'); const v=i.value; i.value=''; userSays(v); } });
 document.addEventListener('input', ev => { if(ev.target.id==='nick') store.set('nick', cleanNick(ev.target.value)); });
-document.addEventListener('change', ev => { if(ev.target.id==='cardScore') openCard('exam', ev.target.checked); });
+document.addEventListener('change', ev => { if(ev.target.id==='provPick'){ provPick = ev.target.value; renderClass(); } if(ev.target.id==='cardScore') openCard('exam', ev.target.checked); });
 document.addEventListener('keydown', ev => { if(ev.key==='Escape') closeModal(); });
 
 renderFeed(); openFromLink();
@@ -1675,12 +1685,12 @@ let authDraft = {};   // giữ lại chữ đã gõ khi báo lỗi (không giữ
 async function doAuth(f){
   if(authBusy) return;
   const v = Object.fromEntries(new FormData(f)), up = authMode==='signup', email = v.email.trim().toLowerCase();
-  authDraft = {name:v.name, cls:v.cls, school:v.school, email}; authErr = '';
+  authDraft = {name:v.name, cls:v.cls, school:v.school, province:v.province, email}; authErr = '';
   if(up && !v.name.trim()){ authErr = 'Cậu ghi họ tên nhé.'; renderMe(); showAuth(); return; }
   authBusy = true; renderMe(); showAuth();
   try{
     const r = up
-      ? await sb.auth.signUp({email, password:v.pw, options:{data:{name:v.name.trim(), cls:v.cls.trim().toUpperCase(), school:(v.school||'').trim()}}})
+      ? await sb.auth.signUp({email, password:v.pw, options:{data:{name:v.name.trim(), cls:v.cls.trim().toUpperCase(), school:(v.school||'').trim(), province:v.province}}})
       : await sb.auth.signInWithPassword({email, password:v.pw});
     if(r.error) authErr = authMsg(r.error);
     else if(!r.data.session) authErr = AUTH_ERR.email_not_confirmed;
@@ -1689,7 +1699,7 @@ async function doAuth(f){
   authBusy = false; refresh(); if(authErr) showAuth(); else window.scrollTo(0,0);
 }
 async function saveProfile(f){
-  const v = Object.fromEntries(new FormData(f)), row = {name:v.name.trim(), cls:v.cls.trim().toUpperCase(), school:v.school.trim()};
+  const v = Object.fromEntries(new FormData(f)), row = {name:v.name.trim(), cls:v.cls.trim().toUpperCase(), school:v.school.trim(), province:v.province};
   const btn = f.querySelector('.btn:not(.plain)'); btn.disabled = true;
   let error = null;
   try{
@@ -1734,7 +1744,7 @@ async function setUser(s){
   if(now && now.id!==was){
     prof = null; isTeacher = false; klass = null;
     try{
-      const [p, t] = await Promise.all([sb.from('profiles').select('email,name,cls,school').eq('id',now.id).maybeSingle(), sb.rpc('is_teacher'), sb.rpc('ghi_lan_vao')]);
+      const [p, t] = await Promise.all([sb.from('profiles').select('email,name,cls,school,province').eq('id',now.id).maybeSingle(), sb.rpc('is_teacher'), sb.rpc('ghi_lan_vao')]);
       if(!user || user.id!==now.id) return;
       prof = p.data; isTeacher = t.data===true;
       const k = prof && /^1[0-2]/.exec(prof.cls); // lớp 12A1 thì Crush tự biết là khối 12
