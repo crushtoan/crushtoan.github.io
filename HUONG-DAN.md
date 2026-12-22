@@ -1,6 +1,6 @@
 # Đưa "Thi Điểm Cao" lên mạng, miễn phí hoàn toàn
 
-Bạn cần 4 tài khoản miễn phí: **GitHub** (cất mã và hiện trang web tại **crushtoan.github.io**), **Supabase** (đăng nhập + lưu điểm), **Google AI Studio** (chatbot AI), **Vercel** (chạy phần máy chủ của chatbot). Không cần thẻ ngân hàng.
+Bạn cần 4 tài khoản miễn phí: **GitHub** (cất mã và hiện trang web tại **crushtoan.github.io**), **Supabase** (đăng nhập + lưu điểm), **Cloudflare** (chatbot AI), **Vercel** (chạy phần máy chủ của chatbot). Không cần thẻ ngân hàng.
 
 **Vì sao cần cả Vercel?** GitHub Pages chỉ hiện được trang tĩnh, không chạy được phần máy chủ giữ khoá AI (thư mục `api`). Nên trang web nằm ở `crushtoan.github.io`, còn chatbot gọi sang máy chủ nhỏ ở `crushtoangithubio.vercel.app`. Cả hai lấy mã từ cùng một kho GitHub, sửa một chỗ là cả hai tự cập nhật.
 
@@ -9,7 +9,7 @@ Trong thư mục này có:
 | Tệp | Là gì |
 |---|---|
 | `index.html` | Toàn bộ giao diện web (đề thi, chấm điểm, Crush, hồ sơ) |
-| `api/chat.js` | Máy chủ nhỏ gọi AI Gemini. Khoá AI nằm ở đây, trình duyệt không thấy được |
+| `api/chat.js` | Máy chủ nhỏ gọi AI trên Cloudflare. Khoá AI nằm ở đây, trình duyệt không thấy được |
 | `api/config.js` | Báo cho trang web biết đã bật đăng nhập và AI chưa |
 | `api/_cors.js` | Cho phép trang ở crushtoan.github.io gọi máy chủ Vercel |
 | `supabase-setup.sql` | Đoạn lệnh tạo bảng lưu điểm, dán vào Supabase một lần |
@@ -43,24 +43,28 @@ Nếu Claude đã có quyền vào kho thì Claude đẩy mã giúp, bạn bỏ 
    - **Publishable key** (bắt đầu bằng `sb_publishable_…`; nếu chỉ thấy **anon key** thì lấy cái đó)
    - ⚠️ **KHÔNG** dùng `secret` hay `service_role` key.
 
-## Bước 3. Khoá AI Gemini (miễn phí)
+## Bước 3. Khoá AI Cloudflare (miễn phí)
 
-1. Vào **aistudio.google.com**, đăng nhập bằng tài khoản Google.
-2. Bấm **Get API key** → **Create API key**. Chép chuỗi khoá (dạng `AIza…`).
-3. Giữ kín khoá này, đừng gửi cho ai và đừng dán vào mã.
+1. Vào **dash.cloudflare.com/sign-up**, tạo tài khoản. Giữ gói **Free**, không cần mua thêm gì.
+2. Ở thanh bên trái, mở trang **Workers AI** → bấm **Use REST API**.
+3. Bấm **Create a Workers AI API Token** → **Create API Token** → **Copy API Token**. Đây là khoá, giữ kín, đừng gửi cho ai và đừng dán vào mã.
+4. Cũng ở trang đó, chép **Account ID** (mục "Get Account ID").
 
-> Gói miễn phí có giới hạn số câu hỏi mỗi ngày. Khi hết lượt, Crush tự chuyển sang lời giảng soạn sẵn, hôm sau lại hỏi được tiếp. Google có thể dùng nội dung hỏi ở gói miễn phí để cải thiện sản phẩm, nên nhắc học sinh không gõ thông tin cá nhân vào chat.
+> Gói miễn phí cho 10.000 "neuron" mỗi ngày, ước tính khoảng 200 câu hỏi. Hết lượt thì AI dừng chứ không trừ tiền, Crush tự chuyển sang lời giảng soạn sẵn, 7 giờ sáng hôm sau lại hỏi được tiếp. Cloudflare cam kết không dùng nội dung hỏi để huấn luyện AI, nhưng vẫn nên nhắc học sinh không gõ thông tin cá nhân vào chat.
+>
+> Không dùng Gemini API: [điều khoản của Gemini](https://ai.google.dev/gemini-api/terms) cấm ứng dụng mà người dưới 18 tuổi có thể dùng.
 
 ## Bước 4. Vercel (máy chủ cho chatbot)
 
 1. Vào **vercel.com** → **Sign Up** → chọn gói **Hobby** (miễn phí) → **Continue with GitHub**, đăng nhập bằng tài khoản GitHub có kho `crushtoan.github.io`.
 2. Bấm **Add New… → Project**, tìm kho `crushtoan.github.io` → **Import** (nếu không thấy, bấm "Adjust GitHub App Permissions" để cho Vercel xem kho).
 3. Ở ô **Project Name**, gõ đúng **`crushtoan`** (để có địa chỉ `crushtoangithubio.vercel.app`).
-4. Mở mục **Environment Variables**, thêm 3 dòng (Key bên trái, Value bên phải):
+4. Mở mục **Environment Variables**, thêm 4 dòng (Key bên trái, Value bên phải):
 
    | Key | Value |
    |---|---|
-   | `GEMINI_API_KEY` | khoá `AIza…` ở bước 3 |
+   | `CLOUDFLARE_ACCOUNT_ID` | Account ID ở bước 3 |
+   | `CLOUDFLARE_API_TOKEN` | API Token ở bước 3 |
    | `SUPABASE_URL` | Project URL ở bước 2 |
    | `SUPABASE_ANON_KEY` | Publishable (hoặc anon) key ở bước 2 |
 
@@ -98,12 +102,12 @@ Học sinh bấm **chuông** ở trên cùng (hoặc thẻ "Nhắc ôn bài mỗ
 - Thông báo đến trong khoảng 15 phút sau giờ đã chọn. Hôm nào đã làm đề trên máy đó thì không nhắc.
 - Bạn không phải cài thêm gì: lịch nhắc nằm trong **Vercel Schedules** (bản thử nghiệm của Vercel, miễn phí).
 - **Tối đa 150 máy** bật nhắc cùng lúc, vì gói miễn phí cho 5.000 lần chạy lịch mỗi tháng. Xem số máy đang bật: `https://crushtoangithubio.vercel.app/api/remind`.
-- Đổi `GEMINI_API_KEY` thì mỗi máy phải mở app lại một lần mới nhận nhắc tiếp (app tự đăng kí lại).
+- Khoá gửi thông báo được tính từ `VAPID_SECRET`, hoặc từ `GEMINI_API_KEY` cũ nếu chưa đặt `VAPID_SECRET`. Vì vậy **đừng xoá `GEMINI_API_KEY`** trên Vercel dù Crush không còn dùng Gemini. Xoá hoặc đổi biến này thì mỗi máy phải mở app lại một lần mới nhận nhắc tiếp (app tự đăng kí lại).
 - Sửa câu nhắc: phần `TEXTS` trong `api/remind-send.js`.
 
 ## Hay gặp
 
-- **Chat ghi "đang dùng lời giảng soạn sẵn" dù đã đăng nhập** → kiểm tra lại `GEMINI_API_KEY` trên Vercel. Sửa biến xong phải vào **Deployments → … → Redeploy** thì mới có hiệu lực.
+- **Chat ghi "đang dùng lời giảng soạn sẵn" dù đã đăng nhập** → kiểm tra lại `CLOUDFLARE_ACCOUNT_ID` và `CLOUDFLARE_API_TOKEN` trên Vercel. Sửa biến xong phải vào **Deployments → … → Redeploy** thì mới có hiệu lực.
 - **Không thấy ô đăng nhập ở tab Hồ sơ** → kiểm tra `SUPABASE_URL` và `SUPABASE_ANON_KEY`, rồi Redeploy.
 - **Đăng kí báo "Mở email để xác nhận"** → bạn chưa tắt "Confirm email" (bước 2.4).
 - **Supabase báo dự án bị tạm dừng (paused)** → gói miễn phí tự tạm dừng nếu 7 ngày không ai dùng. Vào Supabase bấm **Restore** là chạy lại, dữ liệu vẫn còn.
@@ -113,7 +117,7 @@ Học sinh bấm **chuông** ở trên cùng (hoặc thẻ "Nhắc ôn bài mỗ
 
 - **Vercel Hobby**: miễn phí cho dự án cá nhân, phi thương mại. Nếu sau này thu tiền học sinh thì cần gói trả phí.
 - **Supabase Free**: đủ cho vài chục nghìn học sinh đăng nhập mỗi tháng; tạm dừng sau 7 ngày không hoạt động.
-- **Gemini Free**: giới hạn lượt hỏi mỗi phút và mỗi ngày (xem tại aistudio.google.com, mục Rate limit). Web tự giới hạn mỗi học sinh 8 câu/phút và chỉ người đã đăng nhập mới hỏi AI được, để người lạ không dùng hết lượt.
+- **Cloudflare Workers AI Free**: 10.000 neuron mỗi ngày, dùng chung cho cả web (xem đã dùng bao nhiêu ở trang Workers AI). Web giới hạn mỗi người 8 câu/phút. Khi đã bật Supabase thì chỉ người đăng nhập mới hỏi AI được, để người lạ không dùng hết lượt.
 - **Tên miền**: miễn phí là `crushtoan.github.io`. Muốn tên riêng như `crushtoan.vn` thì phải mua (khoảng vài trăm nghìn/năm) rồi gắn vào Vercel.
 
 ## Đấu Toán 60 giây và chia sẻ

@@ -1,15 +1,19 @@
 import { cors } from './_cors.js';
-// Chatbot "Crush": nhận hội thoại từ trình duyệt, gọi Google Gemini ở phía máy chủ.
-// Khoá GEMINI_API_KEY chỉ nằm trong biến môi trường của Vercel, không bao giờ gửi xuống trình duyệt.
+// Chatbot "Crush": nhận hội thoại từ trình duyệt, gọi Cloudflare Workers AI ở phía máy chủ.
+// Khoá CLOUDFLARE_API_TOKEN chỉ nằm trong biến môi trường của Vercel, không bao giờ gửi xuống trình duyệt.
+// Không dùng Gemini API: điều khoản của Gemini cấm ứng dụng mà người dưới 18 tuổi có thể dùng.
 
-// Thử lần lượt (đo ngày 16/12/2026 trên gói miễn phí): Gemini 3 Flash nhanh và giỏi Toán nhất; các mẫu khác để dự phòng khi bận (503) hoặc hết lượt (429).
-const MODELS = (process.env.GEMINI_MODEL || 'gemini-3-flash-preview,gemini-3.8-flash,gemini-3.1-flash-lite,gemini-flash-lite-latest')
+// Cả hai mẫu đọc được ảnh và nằm trong 10.000 "neuron" miễn phí mỗi ngày của Cloudflare.
+// Gemma 4 rẻ lượt nhất nên đứng đầu; Mistral Small tốn lượt hơn, chỉ để dự phòng khi Gemma bận hoặc chậm.
+const MODELS = (process.env.CLOUDFLARE_MODEL || '@cf/google/gemma-4-26b-a4b-it,@cf/mistralai/mistral-small-3.1-24b-instruct')
   .split(',').map(s => s.trim()).filter(Boolean);
 const MAX_TURNS = 30;        // số lượt tối đa trong một cuộc trò chuyện
 const MAX_CHARS = 8000;      // độ dài tối đa của một lượt
 const PER_MIN = 8;           // số câu hỏi tối đa mỗi phút cho một người (giữ hạn mức miễn phí)
-const TIMEOUT_MS = 20000;    // chờ mỗi mẫu AI tối đa 20 giây rồi thử mẫu khác
-const TOTAL_MS = 50000;      // tổng thời gian chờ tối đa cho một câu trả lời
+const TIMEOUT_MS = 38000;    // chờ mỗi mẫu AI tối đa 38 giây rồi thử mẫu khác (đo 22/12/2026: lời giải thường mất 12-17 giây)
+const TOTAL_MS = 56000;      // tổng thời gian chờ tối đa cho một câu trả lời
+const MIN_TRY_MS = 8000;     // còn ít hơn chừng này thì không thử thêm mẫu nào nữa
+export const config = { maxDuration: 60 }; // giây, thời gian chạy tối đa trên Vercel
 const MAX_SYSTEM = 12000;    // độ dài tối đa của lời dặn hệ thống
 const MAX_IMAGES = 3;        // số ảnh tối đa gửi kèm trong một lần hỏi (trình duyệt chỉ gửi lại vài ảnh gần nhất)
 const MAX_IMAGE_B64 = 1_400_000; // mỗi ảnh tối đa ~1 MB (trình duyệt đã thu nhỏ trước; Vercel nhận tối đa 4,5 MB mỗi lần gửi)
@@ -42,8 +46,8 @@ export default async function handler(req, res) {
   if (cors(req, res)) return;
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return res.status(503).json({ error: 'not_configured' });
+  const account = (process.env.CLOUDFLARE_ACCOUNT_ID || '').trim(), token = (process.env.CLOUDFLARE_API_TOKEN || '').trim();
+  if (!account || !token) return res.status(503).json({ error: 'not_configured' });
 
   const user = await whoIs(req);
   if (!user) return res.status(401).json({ error: 'login_required' });
@@ -59,46 +63,50 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'bad_request' });
   }
   const system = body && typeof body.system === 'string' ? body.system.slice(0, MAX_SYSTEM) : '';
-  // Ảnh học sinh chụp đề bài được gửi kèm cho Gemini dưới dạng inlineData (Gemini đọc được ảnh).
-  const contents = msgs.map(m => {
-    const parts = [];
-    if (m.image) { const [, mimeType, data] = m.image.match(IMG_RE); parts.push({ inlineData: { mimeType, data } }); }
-    parts.push({ text: m.content || 'Giải giúp tớ bài trong ảnh này.' });
-    return { role: m.role === 'assistant' ? 'model' : 'user', parts };
+  // Ảnh học sinh chụp đề bài được gửi kèm dưới dạng data URL.
+  const messages = msgs.map(m => {
+    const text = m.content || 'Giải giúp tớ bài trong ảnh này.';
+    return { role: m.role, content: m.image ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: m.image } }] : text };
   });
+  if (system) messages.unshift({ role: 'system', content: system });
 
-  async function ask(model, thinking) {
-    const gen = { maxOutputTokens: 4096, temperature: 0.4 };
-    if (thinking === 'level') gen.thinkingConfig = { thinkingLevel: 'low' };      // Gemini 3 trở lên
-    if (thinking === 'budget') gen.thinkingConfig = { thinkingBudget: 1024 };     // Gemini 2.5
-    const payload = { contents, generationConfig: gen };
-    if (system) payload.systemInstruction = { parts: [{ text: system }] };
-    return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+  function ask(model, ms) {
+    const payload = { model, messages, max_completion_tokens: 4096, temperature: 0.4 };
+    // Tắt phần "nghĩ thầm" của Gemma để trả lời nhanh và đỡ tốn lượt miễn phí; lời giải vẫn đi từng bước.
+    if (model.includes('gemma-4')) payload.chat_template_kwargs = { enable_thinking: false };
+    return fetch(`https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(account)}/ai/v1/chat/completions`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(ms),
     });
   }
 
-  let quota = false; const errs = [];
+  const errs = [];
   const t0 = Date.now();
-  const tries = [...MODELS, MODELS[0]];   // thử lại mẫu đầu một lần vì Gemini hay báo bận (503) trong chốc lát
+  const tries = [...MODELS, MODELS[0]];   // cuối cùng thử lại mẫu đầu một lần, phòng khi nó chỉ bận trong chốc lát
   for (let i = 0; i < tries.length; i++) {
     const model = tries[i];
-    if (Date.now() - t0 > TOTAL_MS - TIMEOUT_MS) break;
     if (i === tries.length - 1) await new Promise(r => setTimeout(r, 1000));
+    const left = TOTAL_MS - (Date.now() - t0);
+    if (left < MIN_TRY_MS) break;
     try {
-      let r = await ask(model, 'level');
-      if (r.status === 400) r = await ask(model, 'budget');   // mẫu không hiểu kiểu cấu hình suy nghĩ này
-      if (r.status === 400) r = await ask(model, null);
-      if (r.status === 429) { quota = true; errs.push(model + ' 429'); continue; }
-      if (!r.ok) { const t = (await r.text()).slice(0, 300); console.error('Gemini', model, r.status, t); errs.push(model + ' ' + r.status); continue; }
+      const r = await ask(model, Math.min(TIMEOUT_MS, left));
+      if (!r.ok) {
+        const t = (await r.text()).slice(0, 500);
+        console.error('Workers AI', model, r.status, t);
+        errs.push(model + ' ' + r.status);
+        // Mã 3036: hết lượt miễn phí trong ngày, tính chung mọi mẫu nên không thử tiếp. (429 mã 3040 chỉ là đang bận.)
+        if (r.status === 429 && /\b3036\b|daily free allocation/i.test(t)) return res.status(429).json({ error: 'quota', detail: errs });
+        if (r.status === 401) break;      // khoá sai: mẫu khác cũng sẽ bị từ chối
+        continue;
+      }
       const data = await r.json();
-      const text = (data.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
+      const choice = data.choices?.[0];
+      const text = (choice?.message?.content || '').trim();
       if (text) return res.status(200).json({ text, model });
-      errs.push(model + ' empty ' + (data.candidates?.[0]?.finishReason || ''));
-    } catch (e) { console.error('Gemini', model, e.message); errs.push(model + ' ' + e.name); }
+      errs.push(model + ' empty ' + (choice?.finish_reason || ''));
+    } catch (e) { console.error('Workers AI', model, e.message); errs.push(model + ' ' + e.name); }
   }
-  return res.status(quota ? 429 : 502).json({ error: quota ? 'quota' : 'upstream', detail: errs });
+  return res.status(502).json({ error: 'upstream', detail: errs });
 }
