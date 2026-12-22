@@ -194,7 +194,18 @@ input.sa:focus{border-color:var(--pri);outline:none}
 body.exam-mode header.top,body.exam-mode nav.tabs{display:none}
 body.exam-mode .app{padding-bottom:20px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.auth input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:8px}
+.auth label,.field{display:block;font-size:14px;font-weight:600;margin-top:12px}
+.auth label input,.field input{display:block;width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-weight:400;margin-top:4px}
+.auth select,.field select,.sel{display:block;width:100%;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-weight:400;margin-top:4px}
+.sel{background:var(--card);margin:0 0 10px}
+.auth small,.field small{display:block;font-weight:400;color:var(--mut);margin-top:3px}
+.auth .pw{position:relative}.auth .pw input{padding-right:64px}.auth .pw button{position:absolute;right:4px;bottom:2px;min-height:44px;padding:0 12px;color:var(--pri);font-weight:700;font-size:14px}
+.auth label.ck{display:flex;font-weight:400;align-items:flex-start;margin-top:14px}.auth label.ck input{flex:none;width:22px;height:22px;min-height:0;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line)}
+.st:first-child{border-top:0;padding-top:0}#v-class .chips{margin-bottom:8px}
+.st .nm,.st .meta{overflow-wrap:anywhere}.st b{font-size:20px;text-align:right}.st .r{text-align:right}
+.err{color:var(--bad);font-size:14px;margin:8px 0 0}
 .auth .err{color:var(--bad);font-size:14px;margin:8px 0 0}
 .linkbtn{color:var(--pri);font-weight:700;text-decoration:underline;padding:0}
 .home-h{text-align:center;font-size:26px;margin:10px 0 14px}
@@ -254,6 +265,7 @@ html:has(body.exam-mode){overscroll-behavior-y:contain}
 <section class="view" id="v-duel" aria-label="Đấu Toán 60 giây"></section>
 <section class="view" id="v-chat" aria-label="Crush"></section>
 <section class="view" id="v-me" aria-label="Hồ sơ"></section>
+<section class="view" id="v-class" aria-label="Danh sách học sinh"></section>
 </main>
 </div>
 
@@ -269,7 +281,7 @@ html:has(body.exam-mode){overscroll-behavior-y:contain}
 
 <script src="/vendor/katex/katex.min.js"></script>
 <script src="/vendor/katex/auto-render.min.js"></script>
-<script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/vendor/supabase/supabase.js"></script>
 <script>
 {
 const R = String.raw;
@@ -660,7 +672,9 @@ let cfg = {};         // cấu hình công khai từ /api/config
 let sb = null;        // Supabase (đăng nhập + lưu điểm)
 let user = null;
 let authMode = 'login', authErr = '', authBusy = false;
-const myName = () => (user && user.user_metadata && user.user_metadata.name) || 'bạn';
+let prof = null;      // hồ sơ của người đang đăng nhập {name, cls, school, province, email}
+let isTeacher = false;
+const myName = () => (prof && prof.name) || (user && user.user_metadata && user.user_metadata.name) || 'bạn';
 const initials = n => n==='bạn' ? '?' : n.trim().split(/\s+/).slice(-2).map(w=>w[0]).join('').toUpperCase();
 
 /* ---------- Điều hướng ---------- */
@@ -672,6 +686,7 @@ function go(v){
   if(v==='feed') renderFeed();
   if(v==='exams') renderExams();
   if(v==='me') renderMe();
+  if(v==='class') loadClass();
   if(v==='chat' && !chat) openChat(null);
   if(v==='chat') reconnect();
   if(v!=='feed') holdBack();
@@ -852,7 +867,7 @@ function submit(auto){
   lastRes = {e, ans:ans.slice(), g, score, used, topics, auto, prev:before?before.score:null};
   history.unshift({id:e.id, title:e.title, score, at:Date.now(), topics:Object.fromEntries(Object.entries(topics).map(([k,v])=>[k,v.p/v.m]))});
   history = history.slice(0,200); store.set('hist', history);
-  if(user) saveResult(history[0]);
+  if(user) pushResults();
   if(remind) remindSave(remind.time).catch(()=>{});
   take = null;
   go('result'); renderResult();
@@ -882,6 +897,7 @@ function renderResult(){
     <button class="btn" style="margin-top:14px" data-card="exam">${ICON.share}Chia sẻ kết quả</button>
   </div>
   ${score>=8?`<div class="card badge-new">${badgeSvg('#2453d8','8+')}<div><b>Huy hiệu mới: Điểm 8+</b><div class="meta">Đã thêm vào hồ sơ của bạn.</div></div></div>`:''}
+  ${sb&&!user?`<div class="card"><div class="nm">Lưu điểm này vào tài khoản?</div><p class="muted small" style="margin:2px 0 10px">Không bắt buộc. Có tài khoản thì đổi máy vẫn còn điểm.</p><button class="btn ghost block" data-acc="signup">Tạo tài khoản miễn phí</button></div>`:''}
   <div class="card">
     <h2>Theo chủ đề</h2>
     <div class="bars">${weak.map(([t,v])=>{ const p=Math.round(v.p/v.m*100); return `<div class="r"><span>${t}</span><span class="tr"><i style="width:${p}%;background:${p<50?'var(--bad)':p<80?'var(--acc)':'var(--ok)'}"></i></span><span>${p}%</span></div>`; }).join('')}</div>
@@ -1121,7 +1137,7 @@ function renderChat(){
    ${c?`<div class="ctx"><div class="meta">${esc(c.e.title)} · Câu ${c.k+1} · ${esc(c.q.topic)}</div><div style="margin-top:4px">${c.q.q}</div>
      ${c.q.t==='mc'?`<div class="small muted" style="margin-top:6px">${c.q.o.map((o,i)=>`<b>${L[i]}.</b> ${o}`).join('&emsp;')}</div>`:''}
      ${c.q.t==='tf'?`<div class="small" style="margin-top:6px">${c.q.s.map((s,i)=>`<div>${'abcd'[i]}) ${s.x}</div>`).join('')}</div>`:''}</div>`:''}
-   <div class="mode">${ai?'Crush dùng AI để trả lời, đôi khi có thể nhầm, cậu kiểm tra lại nhé.':(cfg.chat&&sb&&!user)?'Đang dùng lời giảng soạn sẵn. <button class="linkbtn" data-go="me">Đăng nhập</button> để hỏi tự do.':'Crush đang dùng lời giảng soạn sẵn.'}</div>
+   <div class="mode">${ai?'Crush dùng AI để trả lời, đôi khi có thể nhầm, cậu kiểm tra lại nhé.':'Crush đang dùng lời giảng soạn sẵn.'}</div>
    ${ai&&!c?`<div class="lop" role="group" aria-label="Cậu học lớp mấy"><span>${lopCuaToi()?'Tớ học lớp':'Cậu học lớp mấy?'}</span>${[10,11,12].map(k=>`<button data-lop="${k}" aria-pressed="${k===lopCuaToi()}" ${chat.busy?'disabled':''}>${k}</button>`).join('')}</div>`:''}
    <div class="msgs" id="msgs">${chat.msgs.map(m=> m.r==='bot'
       ? `<div class="botrow">${BUDDY}<div class="m bot ${m.typing?'typing':''}">${fmtText(m.t)}</div></div>`
@@ -1144,7 +1160,7 @@ function userSays(t){
 }
 function simReply(t){
   const c = chat.ctx, low = t.toLowerCase();
-  if(!c){ say(cfg.chat&&sb&&!user ? 'Cậu đăng nhập (ở tab Hồ sơ) là tớ trả lời được mọi câu hỏi Toán nhé! Còn bây giờ, cậu làm thử một đề rồi bấm vào câu sai, tớ giảng từng bước cho.' : 'Tớ giảng kĩ nhất khi cậu bấm vào một câu sai ở trang kết quả. Cậu làm thử một đề nhé!'); return; }
+  if(!c){ say('Tớ giảng kĩ nhất khi cậu bấm vào một câu sai ở trang kết quả. Cậu làm thử một đề nhé!'); return; }
   const q = c.q;
   if(chat.simQ){
     const s = q.sim, norm = x => x.trim().toLowerCase().replace(/\s/g,'').replace('−','-');
@@ -1181,7 +1197,7 @@ function solution(q){
 /* --- Hỏi Claude (khi trang được phép) --- */
 function aiBrief(){
   const c = chat.ctx, w = weakTopics();
-  let s = `Bạn là "Crush" trong ứng dụng ôn thi Toán "Thi Điểm Cao" cho học sinh THPT Việt Nam (chương trình GDPT 2018). ${myName()==='bạn'?'':'Học sinh tên '+myName()+'.'}
+  let s = `Bạn là "Crush" trong ứng dụng ôn thi Toán "Thi Điểm Cao" cho học sinh THPT Việt Nam (chương trình GDPT 2018).
 Tính cách: một người bạn học cùng trang lứa, học rất giỏi Toán, thân thiện, nhiệt tình, hay động viên. Xưng "tớ", gọi học sinh là "cậu". Trả lời bằng tiếng Việt, rõ ràng, đi thẳng vào vấn đề; độ dài vừa đủ (thường dưới 200 từ, lời giải nhiều bước thì được dài hơn).
 Chính xác là trên hết: tự giải bài cẩn thận trước khi trả lời, kiểm tra lại từng phép tính và điều kiện (tập xác định, dấu, đơn vị). Không bịa công thức. Nếu đề thiếu dữ kiện hoặc mơ hồ thì hỏi lại. Nếu học sinh nói sai thì chỉ ra nhẹ nhàng nhưng rõ ràng.
 Giới hạn bắt buộc: học sinh có thể là trẻ vị thành niên. Cái tên "Crush" chỉ là biệt danh vui; tuyệt đối KHÔNG tán tỉnh, KHÔNG nói chuyện yêu đương, KHÔNG đóng vai người yêu hay người thương, dù học sinh gợi ý hay nài nỉ. Nếu học sinh nói chuyện yêu đương hoặc chuyện ngoài lề, đáp nhẹ nhàng một câu rồi kéo về việc học Toán. Nếu học sinh có vẻ buồn, căng thẳng hay gặp chuyện khó khăn, hãy an ủi ân cần và khuyên cậu ấy nói chuyện với bố mẹ, thầy cô hoặc người lớn tin cậy.
@@ -1281,13 +1297,13 @@ function renderMe(){
   const days = ['T2','T3','T4','T5','T6','T7','CN'];
   const mon = new Date(); mon.setHours(0,0,0,0); mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
   const studied = i => { const d=new Date(mon); d.setDate(d.getDate()+i); return history.some(h=>new Date(h.at).toDateString()===d.toDateString()); };
-  const name = myName(), cls = user && user.user_metadata && user.user_metadata.cls;
+  const name = myName();
   $('#v-me').innerHTML = `
   <div class="cover">${FLAME.replace('class="flame"','class="flame" style="position:absolute;right:10px;top:-10px;width:140px;height:140px"')}</div>
   <div class="card prof">
     <span class="av" style="background:#f2522e">${esc(initials(name))}</span>
     <h1 style="margin-top:8px">${user?esc(name):'Khách'}</h1>
-    <div class="muted">${user?(cls?'Lớp '+esc(cls)+' · ':'')+esc(user.email||''):'Chưa đăng nhập'}</div>
+    <div class="muted">${user?esc([prof&&prof.cls&&'Lớp '+prof.cls, prof&&prof.school, prof&&prof.province, prof&&prof.email].filter(Boolean).join(' · ')):'Chưa đăng nhập'}</div>
     <div class="kpis"><div><b>${st}</b><span>ngày liên tục</span></div><div><b>${history.length}</b><span>đề đã làm</span></div><div><b>${history.length?fmt(best):'–'}</b><span>điểm cao nhất</span></div></div>
   </div>
   ${authCard()}
@@ -1296,29 +1312,182 @@ function renderMe(){
   <div class="card"><h2>Tuần này</h2><div class="week">${days.map((d,i)=>`<div>${d}<i class="${studied(i)?'on':''}"></i></div>`).join('')}</div></div>
   <div class="card"><h2>Huy hiệu</h2><div class="badges">${badges.map(([c,t,n,on])=>`<div class="bd ${on?'':'off'}">${badgeSvg(c,t)}${n}</div>`).join('')}</div></div>
   <div class="card"><h2>Mức nắm vững theo chủ đề</h2>
-    ${Object.keys(base).length?`<div class="bars">${Object.entries(base).sort((a,b)=>a[1]-b[1]).map(([t,v])=>{ const p=Math.round(v*100); return `<div class="r"><span>${t}</span><span class="tr"><i style="width:${p}%;background:${p<60?'var(--bad)':p<80?'var(--acc)':'var(--ok)'}"></i></span><span>${p}%</span></div>`; }).join('')}</div>`:'<p class="muted small" style="margin:0">Làm một đề là bạn sẽ thấy mình mạnh, yếu phần nào ở đây.</p>'}
+    ${Object.keys(base).length?`<div class="bars">${Object.entries(base).sort((a,b)=>a[1]-b[1]).map(([t,v])=>{ const p=Math.round(v*100); return `<div class="r"><span>${esc(t)}</span><span class="tr"><i style="width:${p}%;background:${p<60?'var(--bad)':p<80?'var(--acc)':'var(--ok)'}"></i></span><span>${p}%</span></div>`; }).join('')}</div>`:'<p class="muted small" style="margin:0">Làm một đề là bạn sẽ thấy mình mạnh, yếu phần nào ở đây.</p>'}
     <button class="btn ghost block" style="margin-top:10px" data-go2="chat">Ôn phần yếu với Crush</button></div>
   <div class="card"><h2>Lịch sử làm bài</h2>
     ${history.length?history.slice(0,8).map(h=>`<div class="hist"><span>${esc(h.title)}<br><span class="meta">${new Date(h.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}</span></span><b style="font-size:20px">${fmt(h.score)}</b></div>`).join(''):'<p class="muted small" style="margin:0">Bạn chưa làm đề nào. Làm một đề để thấy điểm ở đây nhé.</p>'}
   </div>
-  <p class="sample">${user?'Điểm của bạn được lưu vào tài khoản, đổi máy vẫn còn.':sb?'Bạn chưa đăng nhập nên điểm chỉ lưu trên máy này.':'Điểm được lưu trên máy này.'}</p>`;
+  <p class="sample">${user?'Điểm được lưu vào tài khoản, đổi máy vẫn còn.':sb?'Cậu chưa đăng nhập nên điểm chỉ lưu trên máy này.':'Điểm được lưu trên máy này.'}</p>`;
   paintInstall(); paintRemind();
 }
+// 34 tỉnh, thành phố hiện hành (sau sắp xếp 1/7/2025). Đà Nẵng đứng đầu vì đa số học sinh của lớp ở đó.
+const TINH = 'Đà Nẵng,An Giang,Bắc Ninh,Cà Mau,Cao Bằng,Cần Thơ,Đắk Lắk,Điện Biên,Đồng Nai,Đồng Tháp,Gia Lai,Hà Nội,Hà Tĩnh,Hải Phòng,Huế,Hưng Yên,Khánh Hòa,Lai Châu,Lạng Sơn,Lào Cai,Lâm Đồng,Nghệ An,Ninh Bình,Phú Thọ,Quảng Ngãi,Quảng Ninh,Quảng Trị,Sơn La,Tây Ninh,Thái Nguyên,Thanh Hóa,TP. Hồ Chí Minh,Tuyên Quang,Vĩnh Long,Nơi khác'.split(',');
+const tinhSel = v => `<select name="province" required><option value="">Chọn tỉnh, thành phố</option>${TINH.map(t=>`<option ${t===v?'selected':''}>${t}</option>`).join('')}</select>`;
 function authCard(){
   if(!sb) return '';
-  if(user) return `<div class="card"><div class="row" style="justify-content:space-between"><span class="small muted">Đã đăng nhập, điểm được lưu lên tài khoản.</span><button class="btn plain" id="logout" style="white-space:nowrap">Đăng xuất</button></div></div>`;
-  const up = authMode==='signup';
-  return `<div class="card auth"><h2>${up?'Tạo tài khoản':'Đăng nhập'}</h2>
-    <p class="small muted" style="margin:0">${up?'Để lưu điểm lên tài khoản và hỏi Crush mọi câu hỏi.':'Đăng nhập để lưu điểm và hỏi Crush tự do.'}</p>
+  if(user) return `${isTeacher?`<div class="card"><h2>Dành cho thầy cô</h2><p class="muted small" style="margin:0 0 10px">Xem em nào vào học, làm đề nào, được bao nhiêu điểm.</p><button class="btn block" data-acc="class">Danh sách học sinh</button></div>`:''}
+  <div class="card"><div class="row" style="gap:8px"><button class="btn ghost" style="flex:1" data-acc="edit">Sửa thông tin</button><button class="btn plain" style="flex:1" data-acc="logout">Đăng xuất</button></div></div>`;
+  const up = authMode==='signup', d = authDraft, v = k => esc(d[k]||'');
+  return `<div class="card auth" id="authBox"><h2>${up?'Tạo tài khoản':'Đăng nhập'}</h2>
+    <p class="small muted" style="margin:0">Lưu điểm vào tài khoản, đổi máy vẫn còn. Miễn phí.</p>
     <form id="authForm">
-      ${up?`<input name="name" placeholder="Tên của bạn" required maxlength="40" autocomplete="name"><input name="cls" placeholder="Lớp (ví dụ 12A1), không bắt buộc" maxlength="12">`:''}
-      <input name="email" type="email" placeholder="Email" required autocomplete="email">
-      <input name="pw" type="password" placeholder="Mật khẩu (ít nhất 6 kí tự)" required minlength="6" autocomplete="${up?'new-password':'current-password'}">
-      ${authErr?`<p class="err">${esc(authErr)}</p>`:''}
-      <button class="btn block" style="margin-top:12px" ${authBusy?'disabled':''}>${authBusy?'Đang xử lí…':up?'Tạo tài khoản':'Đăng nhập'}</button>
+      ${up?`<label>Họ và tên<input name="name" value="${v('name')}" required maxlength="40" autocomplete="name"></label>
+      <div class="two"><label>Lớp<input name="cls" value="${v('cls')}" required maxlength="12" placeholder="12A1" autocapitalize="characters" autocomplete="off"></label>
+      <label>Trường<input name="school" value="${v('school')}" maxlength="60" placeholder="Không bắt buộc" autocomplete="off"></label></div>
+      <label>Tỉnh/Thành phố sinh sống${tinhSel(d.province)}</label>`:''}
+      <label>Email<input name="email" type="email" value="${v('email')}" required maxlength="120" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false">${up?'<small>Dùng để đăng nhập, không cần mở thư xác nhận</small>':''}</label>
+      <label class="pw">Mật khẩu<input name="pw" type="password" required minlength="6" maxlength="72" autocomplete="${up?'new-password':'current-password'}"><button type="button" data-acc="show">Hiện</button></label>
+      ${up?`<small>Ít nhất 6 kí tự</small><label class="ck"><input type="checkbox" name="ok" required><span>Tớ và bố mẹ (hoặc người giám hộ) đồng ý cho lưu các thông tin này. <button type="button" class="linkbtn" data-acc="info">Xem lưu những gì</button></span></label>`:''}
+      ${authErr?`<p class="err" role="alert">${esc(authErr)}</p>`:''}
+      <button class="btn block" style="margin-top:14px" ${authBusy?'disabled':''}>${authBusy?'Đang xử lí…':up?'Tạo tài khoản':'Đăng nhập'}</button>
     </form>
-    <p class="small" style="margin:10px 0 0;text-align:center">${up?'Đã có tài khoản? <button class="linkbtn" data-auth="login">Đăng nhập</button>':'Chưa có tài khoản? <button class="linkbtn" data-auth="signup">Tạo tài khoản</button>'}</p>
+    <p class="small" style="margin:12px 0 0;text-align:center">${up?'Đã có tài khoản? <button class="linkbtn" data-auth="login">Đăng nhập</button>':'Chưa có tài khoản? <button class="linkbtn" data-auth="signup">Tạo tài khoản</button><br><span class="muted">Quên mật khẩu thì nhắn thầy cô đặt lại giúp.</span>'}</p>
   </div>`;
+}
+const INFO = `<h2>Tài khoản lưu những gì?</h2>
+  <p style="margin:0 0 8px"><b>Được lưu:</b> họ tên, lớp, trường (nếu ghi), tỉnh hoặc thành phố, email, lần vào gần nhất, đề đã làm, điểm và phần còn yếu. Mật khẩu được mã hoá, không ai đọc được.</p>
+  <p style="margin:0 0 8px"><b>Để làm gì:</b> giữ điểm khi đổi máy và để thầy cô theo dõi việc học.</p>
+  <p style="margin:0 0 8px"><b>Ai xem được:</b> chính cậu và thầy cô phụ trách web. Bạn khác không xem được. Dữ liệu nằm trên máy chủ Supabase.</p>
+  <p style="margin:0"><b>Muốn xoá:</b> vào Hồ sơ, bấm "Sửa thông tin" rồi "Xoá tài khoản", hoặc nhờ thầy cô xoá. Điểm cũng bị xoá theo.</p>
+  <div class="row"><button class="btn" data-close>Đã hiểu</button></div>`;
+function editModal(err){
+  const p = prof || {};
+  modal(`<h2>Sửa thông tin</h2><form id="profForm">
+    <label class="field">Họ và tên<input name="name" value="${esc(p.name||'')}" required maxlength="40"></label>
+    <div class="two"><label class="field">Lớp<input name="cls" value="${esc(p.cls||'')}" maxlength="12"></label><label class="field">Trường<input name="school" value="${esc(p.school||'')}" maxlength="60"></label></div>
+    <label class="field">Tỉnh/Thành phố sinh sống${tinhSel(p.province)}</label>
+    <label class="field">Mật khẩu mới<input name="pw" type="password" minlength="6" maxlength="72" autocomplete="new-password" placeholder="Để trống nếu không đổi"></label>
+    ${err?`<p class="err" role="alert">${esc(err)}</p>`:''}
+    <div class="row"><button type="button" class="btn plain" data-close>Huỷ</button><button class="btn">Lưu</button></div></form>
+    <p style="text-align:center;margin:14px 0 0"><button class="linkbtn" style="color:var(--bad)" data-acc="del">Xoá tài khoản</button></p>`);
+}
+// Các nút của phần tài khoản và danh sách học sinh. Trả về true nếu đã xử lí.
+function accountClick(b){
+  const d = b.dataset;
+  if(d.st){ openStudent(d.st); return true; }
+  if(d.cls!==undefined){ classPick = d.cls; renderClass(); return true; }
+  if(!d.acc) return false;
+  const st = klass && klass.find(x=>x.id===d.id);
+  switch(d.acc){
+    case 'show': { const i = b.parentNode.querySelector('input'); i.type = i.type==='password'?'text':'password'; b.textContent = i.type==='password'?'Hiện':'Ẩn'; break; }
+    case 'info': modal(INFO); break;
+    case 'signup': authMode='signup'; authErr=''; closeModal(); go('me'); showAuth(); break;
+    case 'edit': editModal(); break;
+    case 'logout': logout(); break;
+    case 'logout!': closeModal(); sb.auth.signOut({scope:'local'}); break;
+    case 'class': go('class'); break;
+    case 'excel': classExcel(); break;
+    case 'del': modal(`<h2>Xoá tài khoản?</h2><p class="muted" style="margin:0">Thông tin và toàn bộ điểm của cậu bị xoá hẳn, không lấy lại được.</p><div class="row"><button class="btn plain" data-close>Giữ lại</button><button class="btn" style="background:var(--bad);color:#fff" data-acc="del!">Xoá hẳn</button></div>`); break;
+    case 'del!': deleteAccount(user.id); break;
+    case 'stdel': if(st) modal(`<h2>Xoá tài khoản của ${esc(st.name)}?</h2><p class="muted" style="margin:0">Thông tin và ${st.so_bai} bài làm bị xoá hẳn, không lấy lại được.</p><div class="row"><button class="btn plain" data-st="${esc(st.id)}">Giữ lại</button><button class="btn" style="background:var(--bad);color:#fff" data-acc="stdel!" data-id="${esc(st.id)}">Xoá hẳn</button></div>`); break;
+    case 'stdel!': deleteAccount(d.id); break;
+    case 'reset': if(st) modal(`<h2>Đặt lại mật khẩu?</h2><p class="muted" style="margin:0">Mật khẩu cũ của ${esc(st.name)} hết dùng được. Web tạo một mật khẩu mới để thầy cô gửi cho em.</p><div class="row"><button class="btn plain" data-st="${esc(st.id)}">Quay lại</button><button class="btn" data-acc="reset!" data-id="${esc(st.id)}">Đặt lại</button></div>`); break;
+    case 'reset!': resetPassword(st, b); break;
+  }
+  return true;
+}
+function showAuth(){ const el = $('#authBox'); if(el) el.scrollIntoView({block:'center'}); }
+
+/* ---------- Danh sách học sinh (chỉ giáo viên) ---------- */
+let klass = null, classPick = '', provPick = '', classErr = '';
+const when = t => t ? new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}) : '';
+async function loadClass(){
+  renderClass();
+  try{
+    const all = [];
+    for(let i=0;;i+=1000){
+      const {data, error} = await sb.from('danh_sach_hoc_sinh').select('*').order('last_seen',{ascending:false}).order('id').range(i,i+999);
+      if(error) throw error;
+      all.push(...data); if(data.length<1000) break;
+    }
+    klass = all; classErr = '';
+  }catch(e){ classErr = 'Chưa tải được danh sách. Kiểm tra mạng rồi mở lại nhé.'; }
+  if($('#v-class').classList.contains('on')) renderClass();
+}
+const inClass = () => (klass||[]).filter(s=>!classPick || (s.cls||'Chưa ghi lớp')===classPick).filter(s=>!provPick || s.province===provPick);
+function renderClass(){
+  if(!isTeacher){ $('#v-class').innerHTML = ''; return; }
+  const names = [...new Set((klass||[]).map(s=>s.cls||'Chưa ghi lớp'))].sort((a,b)=>a.localeCompare(b,'vi',{numeric:true}));
+  const provs = [...new Set((klass||[]).map(s=>s.province).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'vi'));
+  if(provPick && !provs.includes(provPick)) provPick = '';
+  if(classPick && !names.includes(classPick)) classPick = '';
+  const list = inClass(), week = list.filter(s=>Date.now()-Date.parse(s.last_seen)<7*864e5).length;
+  $('#v-class').innerHTML = `<div class="row" style="margin:2px 0 10px"><button class="btn plain" data-go="me" style="padding:0 12px">‹ Quay lại</button></div>
+  <h1 style="margin:0 4px 10px">Danh sách học sinh</h1>
+  ${classErr?`<p class="err" role="alert" style="margin:0 4px 10px">${classErr}</p>`:''}
+  ${!klass?(classErr?'':'<p class="muted" style="margin:0 4px">Đang tải…</p>'):`
+  ${names.length>1?`<div class="chips">${['',...names].map(n=>`<button class="chip" data-cls="${esc(n)}" aria-pressed="${n===classPick}">${n?esc(n):'Tất cả'}</button>`).join('')}</div>`:''}
+  ${provs.length>1?`<select id="provPick" class="sel" aria-label="Lọc theo tỉnh, thành phố"><option value="">Mọi tỉnh, thành phố</option>${provs.map(t=>`<option ${t===provPick?'selected':''}>${esc(t)}</option>`).join('')}</select>`:''}
+  <div class="card"><div class="kpis" style="margin-top:0"><div><b>${list.length}</b><span>học sinh</span></div><div><b>${week}</b><span>vào trong 7 ngày</span></div><div><b>${list.reduce((n,s)=>n+s.so_bai,0)}</b><span>bài đã nộp</span></div></div></div>
+  <div class="card">${list.length?list.map(s=>`<button class="st" data-st="${esc(s.id)}"><span class="nm">${esc(s.name)}</span><b>${s.gan_nhat===null?'–':fmt(Number(s.gan_nhat))}</b>
+      <span class="meta">${esc([s.cls,s.school,s.province].filter(Boolean).join(' · ')||'Chưa ghi lớp')}<br>Vào ${when(s.last_seen)}</span><span class="meta r">${s.so_bai?'điểm gần nhất<br>'+s.so_bai+' bài':'chưa làm bài'}</span></button>`).join(''):`<p class="muted" style="margin:0">${klass.length?'Không có em nào khớp với lớp và tỉnh đang chọn.':'Chưa có học sinh nào tạo tài khoản.'}</p>`}</div>
+  ${list.length?'<button class="btn ghost block" data-acc="excel">Tải danh sách về Excel</button>':''}
+  <p class="sample">Chỉ có các em đã tạo tài khoản. Em làm bài không đăng nhập thì không hiện ở đây.</p>`}`;
+}
+async function openStudent(id){
+  const s = klass && klass.find(x=>x.id===id); if(!s) return;
+  const draw = body => modal(`<h2 style="margin-bottom:2px">${esc(s.name)}</h2>
+    <div class="meta">${esc([s.cls,s.school,s.province].filter(Boolean).join(' · '))}<br>Email: <b>${esc(s.email)}</b><br>Vào gần nhất: ${when(s.last_seen)}</div>${body}
+    <div class="row"><button class="btn ghost" data-acc="reset" data-id="${esc(id)}">Đặt lại mật khẩu</button><button class="btn plain" data-close>Đóng</button></div>
+    <p style="text-align:center;margin:12px 0 0"><button class="linkbtn" style="color:var(--bad)" data-acc="stdel" data-id="${esc(id)}">Xoá tài khoản này</button></p>`);
+  const seq = openStudent.n = (openStudent.n||0)+1;
+  draw('<p class="muted" id="stLoad">Đang tải điểm…</p>');
+  let rows = null;
+  try{ const r = await sb.from('results').select('title,score,topics,taken_at').eq('user_id',id).order('taken_at',{ascending:false}).limit(100); if(!r.error) rows = r.data; }catch(e){}
+  if(seq!==openStudent.n || !$('#stLoad') || !$('#modal').classList.contains('on')) return;
+  if(!rows) return draw('<p class="err">Chưa tải được điểm, thử mở lại nhé.</p>');
+  const agg = {};
+  rows.slice(0,6).forEach(r=>Object.entries(r.topics||{}).forEach(([t,v])=>{ if(typeof v==='number') (agg[t]=agg[t]||[]).push(v); }));
+  const weak = Object.entries(agg).map(([t,v])=>[t, v.reduce((a,b)=>a+b,0)/v.length]).filter(x=>x[1]<0.8).sort((a,b)=>a[1]-b[1]).slice(0,4);
+  draw(`${weak.length?`<p style="margin:12px 0 0"><b>Còn yếu:</b> ${weak.map(([t,v])=>`${esc(t)} (${Math.round(v*100)}%)`).join(', ')}</p>`:''}
+    <div style="margin-top:12px">${rows.length?rows.map(r=>`<div class="hist"><span>${esc(r.title)}<br><span class="meta">${when(r.taken_at)}</span></span><b style="font-size:20px">${fmt(Number(r.score))}</b></div>`).join(''):'<p class="muted">Em chưa làm đề nào.</p>'}</div>`);
+}
+async function resetPassword(st, b){
+  if(!st) return; b.disabled = true;
+  const abc = 'abcdefghijkmnpqrstuvwxyz23456789', pw = [...crypto.getRandomValues(new Uint8Array(8))].map(x=>abc[x%32]).join('');
+  let error; try{ ({error} = await sb.rpc('dat_lai_mat_khau',{hoc_sinh:st.id, mat_khau:pw})); }catch(e){ error = e; }
+  if(error){ toast('Chưa đặt lại được, thử lại nhé.'); b.disabled = false; return; }
+  modal(`<h2>Mật khẩu mới của ${esc(st.name)}</h2><p style="margin:0">Email: <b>${esc(st.email)}</b><br>Mật khẩu: <b style="font-size:22px;user-select:all">${pw}</b></p><p class="muted small" style="margin:10px 0 0">Mật khẩu chỉ hiện một lần. Nhắc em đổi lại trong Hồ sơ, mục "Sửa thông tin".</p><div class="row"><button class="btn" data-close>Xong</button></div>`);
+}
+async function deleteAccount(id){
+  const mine = id===user.id;
+  let error; try{ ({error} = await sb.rpc('xoa_tai_khoan',{ai:id})); }catch(e){ error = e; }
+  if(error){ toast('Chưa xoá được, thử lại nhé.'); return; }
+  closeModal(); toast('Đã xoá tài khoản.');
+  if(mine) sb.auth.signOut({scope:'local'}); else loadClass();
+}
+// Tạo tệp Excel thật (.xlsx) ngay trên máy: chữ có dấu không lỗi phông, điểm là số ở mọi cài đặt vùng.
+function xlsx(rows){
+  const x = v => esc(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'');
+  const sheet = rows.map(r=>'<row>'+r.map(v=>v==null||v===''?'<c/>':typeof v==='number'?`<c><v>${v}</v></c>`:`<c t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`).join('')+'</row>').join('');
+  const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', O = 'http://schemas.openxmlformats.org/', M = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const files = {
+    '[Content_Types].xml':`${X}<Types xmlns="${O}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/xl/workbook.xml" ContentType="${M}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${M}worksheet+xml"/></Types>`,
+    '_rels/.rels':`${X}<Relationships xmlns="${O}package/2006/relationships"><Relationship Id="r1" Type="${O}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+    'xl/workbook.xml':`${X}<workbook xmlns="${O}spreadsheetml/2006/main" xmlns:r="${O}officeDocument/2006/relationships"><sheets><sheet name="Học sinh" sheetId="1" r:id="r1"/></sheets></workbook>`,
+    'xl/_rels/workbook.xml.rels':`${X}<Relationships xmlns="${O}package/2006/relationships"><Relationship Id="r1" Type="${O}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`,
+    'xl/worksheets/sheet1.xml':`${X}<worksheet xmlns="${O}spreadsheetml/2006/main"><cols><col min="1" max="12" width="19" customWidth="1"/></cols><sheetData>${sheet}</sheetData></worksheet>`,
+  };
+  const crc = u => { let c = -1; for(const b of u){ c ^= b; for(let k=0;k<8;k++) c = c>>>1 ^ (c&1 ? 0xEDB88320 : 0); } return ~c>>>0; };
+  const le = (...a) => { const o = []; a.forEach(([n,v])=>{ for(let i=0;i<n;i++) o.push(v>>>(8*i)&255); }); return new Uint8Array(o); };
+  const out = [], dir = []; let at = 0, dl = 0;
+  for(const [name, text] of Object.entries(files)){
+    const n = new TextEncoder().encode(name), d = new TextEncoder().encode(text);
+    const h = [[2,20],[2,0x800],[2,0],[2,0],[2,33],[4,crc(d)],[4,d.length],[4,d.length],[2,n.length],[2,0]];
+    out.push(le([4,0x04034b50],...h), n, d);
+    dir.push(le([4,0x02014b50],[2,20],...h,[2,0],[2,0],[2,0],[4,0],[4,at]), n);
+    at += 30+n.length+d.length; dl += 46+n.length;
+  }
+  const k = Object.keys(files).length;
+  return new Blob([...out, ...dir, le([4,0x06054b50],[2,0],[2,0],[2,k],[2,k],[4,dl],[4,at],[2,0])],{type:M+'sheet'});
+}
+function classExcel(){
+  const num = v => v==null?null:Number(v), day = t => t?new Date(t).toLocaleString('vi-VN'):'';
+  const rows = [['Họ tên','Lớp','Trường','Tỉnh/Thành phố','Email','Số bài','Điểm gần nhất','Cao nhất','Trung bình','Làm bài lúc','Vào gần nhất','Ngày tạo'],
+    ...inClass().map(s=>[s.name,s.cls,s.school,s.province,s.email,s.so_bai,num(s.gan_nhat),num(s.cao_nhat),num(s.trung_binh),day(s.lam_luc),day(s.last_seen),day(s.created_at)])];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(xlsx(rows));
+  a.download = `hoc-sinh${classPick?'-'+classPick.replace(/[^\p{L}\p{N}]+/gu,'-'):''}-${new Date().toISOString().slice(0,10)}.xlsx`; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
 }
 
 /* ---------- Cài như app trên điện thoại ---------- */
@@ -1463,7 +1632,7 @@ document.addEventListener('click', ev => {
   if(d.duel){ if(d.duel==='start') startDuel(); else if(d.duel==='send') sendDuel(); else if(d.duel==='card') openCard('duel'); else { stopDuel(); openDuel(null); } return; }
   if(d.card){ if(d.card==='exam') openCard('exam', lastRes.score>=8); else cardAct(d.card); return; }
   if(d.auth){ authMode=d.auth; authErr=''; renderMe(); return; }
-  if(b.id==='logout'){ sb.auth.signOut(); return; }
+  if(accountClick(b)) return;
   if(d.install!==undefined){ installApp(); return; }
   if(d.inshide!==undefined){ store.set('insHide', Date.now()); paintInstall(); return; }
   if(d.remind){ if(d.remind==='open') remindModal(); else if(d.remind==='on') remindOn(b); else remindOff(); return; }
@@ -1485,9 +1654,9 @@ document.addEventListener('click', ev => {
 });
 document.addEventListener('click', ev => { if(ev.target.closest('#doQuit')){ closeModal(); clearInterval(tick); take=null; go('exams'); } });
 document.addEventListener('input', ev => { if(take && ev.target.classList.contains('sa')){ take.ans[take.i]=ev.target.value; const nb=document.querySelector(`.qnav [data-jump="${take.i}"]`); if(nb) nb.classList.toggle('done', ev.target.value.trim()!==''); } });
-document.addEventListener('submit', ev => { if(ev.target.id==='authForm'){ ev.preventDefault(); doAuth(ev.target); return; } if(ev.target.id==='composer'){ ev.preventDefault(); const i=$('#chatIn'); const v=i.value; i.value=''; userSays(v); } });
+document.addEventListener('submit', ev => { if(ev.target.id==='authForm'){ ev.preventDefault(); doAuth(ev.target); return; } if(ev.target.id==='profForm'){ ev.preventDefault(); saveProfile(ev.target); return; } if(ev.target.id==='composer'){ ev.preventDefault(); const i=$('#chatIn'); const v=i.value; i.value=''; userSays(v); } });
 document.addEventListener('input', ev => { if(ev.target.id==='nick') store.set('nick', cleanNick(ev.target.value)); });
-document.addEventListener('change', ev => { if(ev.target.id==='cardScore') openCard('exam', ev.target.checked); });
+document.addEventListener('change', ev => { if(ev.target.id==='provPick'){ provPick = ev.target.value; renderClass(); } if(ev.target.id==='cardScore') openCard('exam', ev.target.checked); });
 document.addEventListener('keydown', ev => { if(ev.key==='Escape') closeModal(); });
 
 renderFeed(); openFromLink();
@@ -1499,36 +1668,69 @@ window.addEventListener('load', ()=>{ if(document.querySelector('.view.on')) mat
 // Thử lần lượt các địa chỉ Vercel có thể có (tên dự án "crushtoan" hoặc "crushtoan.github.io").
 const API_LIST = location.hostname.endsWith('github.io') ? ['https://crushtoangithubio.vercel.app','https://crushtoan.vercel.app'] : [''];
 let API = API_LIST[0];
+// Gói miễn phí của Supabase không gửi thư cho học sinh, nên không xác nhận email; quên mật khẩu thì thầy cô đặt lại trong Danh sách học sinh.
 const AUTH_ERR = {
-  'Invalid login credentials':'Email hoặc mật khẩu chưa đúng.',
-  'User already registered':'Email này đã có tài khoản, bạn đăng nhập nhé.',
-  'Email not confirmed':'Bạn cần mở email để xác nhận tài khoản trước.',
+  invalid_credentials:'Email hoặc mật khẩu chưa đúng.',
+  user_already_exists:'Email này đã có tài khoản, cậu bấm Đăng nhập nhé.',
+  email_exists:'Email này đã có tài khoản, cậu bấm Đăng nhập nhé.',
+  email_address_invalid:'Email chưa đúng, cậu kiểm tra lại nhé.',
+  validation_failed:'Email chưa đúng, cậu kiểm tra lại nhé.',
+  weak_password:'Mật khẩu dễ đoán quá, cậu chọn mật khẩu khác nhé.',
+  same_password:'Mật khẩu mới trùng mật khẩu cũ.',
+  over_request_rate_limit:'Nhiều bạn cùng đăng nhập quá, cậu đợi vài phút rồi thử lại nhé.',
+  email_not_confirmed:'Tài khoản chưa được kích hoạt, cậu báo thầy cô nhé.',
 };
+const authMsg = e => AUTH_ERR[e.code] || (e.status===429 ? AUTH_ERR.over_request_rate_limit : 'Chưa kết nối được, cậu thử lại nhé.');
+let authDraft = {};   // giữ lại chữ đã gõ khi báo lỗi (không giữ mật khẩu)
 async function doAuth(f){
-  const v = Object.fromEntries(new FormData(f));
-  authBusy = true; authErr = ''; renderMe();
+  if(authBusy) return;
+  const v = Object.fromEntries(new FormData(f)), up = authMode==='signup', email = v.email.trim().toLowerCase();
+  authDraft = {name:v.name, cls:v.cls, school:v.school, province:v.province, email}; authErr = '';
+  if(up && !v.name.trim()){ authErr = 'Cậu ghi họ tên nhé.'; renderMe(); showAuth(); return; }
+  authBusy = true; renderMe(); showAuth();
   try{
-    const r = authMode==='signup'
-      ? await sb.auth.signUp({email:v.email.trim(), password:v.pw, options:{data:{name:v.name.trim(), cls:(v.cls||'').trim()}}})
-      : await sb.auth.signInWithPassword({email:v.email.trim(), password:v.pw});
-    if(r.error) authErr = AUTH_ERR[r.error.message] || r.error.message;
-    else if(authMode==='signup' && !r.data.session) authErr = 'Đã tạo tài khoản! Mở email để xác nhận rồi quay lại đăng nhập nhé.';
-    else toast(authMode==='signup'?'Tạo tài khoản thành công!':'Đăng nhập thành công!');
-  }catch(e){ authErr = 'Không kết nối được, bạn thử lại nhé.'; }
-  authBusy = false; renderMe();
+    const r = up
+      ? await sb.auth.signUp({email, password:v.pw, options:{data:{name:v.name.trim(), cls:v.cls.trim().toUpperCase(), school:(v.school||'').trim(), province:v.province}}})
+      : await sb.auth.signInWithPassword({email, password:v.pw});
+    if(r.error) authErr = authMsg(r.error);
+    else if(!r.data.session) authErr = AUTH_ERR.email_not_confirmed;
+    else { authDraft = {}; toast(up?'Tạo tài khoản xong! Nhớ email và mật khẩu nhé.':'Đăng nhập thành công!'); }
+  }catch(e){ authErr = authMsg(e); }
+  authBusy = false; refresh(); if(authErr) showAuth(); else window.scrollTo(0,0);
+}
+async function saveProfile(f){
+  const v = Object.fromEntries(new FormData(f)), row = {name:v.name.trim(), cls:v.cls.trim().toUpperCase(), school:v.school.trim(), province:v.province};
+  const btn = f.querySelector('.btn:not(.plain)'); btn.disabled = true;
+  let error = null;
+  try{
+    if(!row.name) error = {msg:'Cậu ghi họ tên nhé.'};
+    if(!error) ({error} = await sb.from('profiles').update(row).eq('id',user.id));
+    if(!error){ prof = {...prof, ...row}; if(v.pw) ({error} = await sb.auth.updateUser({password:v.pw})); }
+  }catch(e){ error = e; }
+  if(error){ const m = error.msg || authMsg(error); const old = prof; prof = {...prof, ...row}; editModal(m); prof = old; return; }
+  closeModal(); toast('Đã lưu.'); refresh();
 }
 const toRow = h => ({exam_id:h.id, title:h.title, score:h.score, topics:h.topics||{}, taken_at:new Date(h.at).toISOString()});
-async function saveResult(h){
-  const {error} = await sb.from('results').insert(toRow(h));
-  if(!error){ h.sync = true; store.set('hist', history); }
+// Gửi các bài chưa lên tài khoản. Gửi trùng thì máy chủ bỏ qua, nên mất mạng giữa chừng vẫn gửi lại được.
+async function pushResults(){
+  const wait = history.filter(h=>!h.sync); if(!wait.length) return true;
+  try{
+    const {error} = await sb.from('results').upsert(wait.map(toRow), {onConflict:'user_id,exam_id,taken_at', ignoreDuplicates:true});
+    if(error) throw error;
+    wait.forEach(h=>{ h.sync = true; }); store.set('hist', history); return true;
+  }catch(e){ console.warn(e.message); return false; }
 }
 async function syncResults(){
-  const pending = history.filter(h=>!h.sync);
-  if(pending.length){ const {error} = await sb.from('results').insert(pending.map(toRow)); if(error) console.warn(error.message); }
-  const {data, error} = await sb.from('results').select('exam_id,title,score,topics,taken_at').order('taken_at',{ascending:false}).limit(200);
+  if(!await pushResults()) return;   // chưa gửi được thì giữ nguyên điểm trên máy
+  const {data, error} = await sb.from('results').select('exam_id,title,score,topics,taken_at').eq('user_id',user.id).order('taken_at',{ascending:false}).limit(200);
   if(error){ console.warn(error.message); return; }
-  history = data.map(r=>({id:r.exam_id, title:r.title, score:Number(r.score), topics:r.topics, at:Date.parse(r.taken_at), sync:true}));
+  const extra = history.filter(h=>!h.sync);   // bài vừa nộp trong lúc đang tải
+  history = [...extra, ...data.map(r=>({id:r.exam_id, title:r.title, score:Number(r.score), topics:r.topics, at:Date.parse(r.taken_at), sync:true}))];
   store.set('hist', history);
+}
+async function logout(){
+  if(await pushResults()) return sb.auth.signOut({scope:'local'});
+  modal(`<h2>Còn bài chưa lưu</h2><p class="muted" style="margin:0">Điểm bài gần đây chưa lên được tài khoản vì mạng yếu. Đăng xuất bây giờ là mất điểm đó.</p><div class="row"><button class="btn" data-close>Để sau</button><button class="btn plain" data-acc="logout!">Vẫn đăng xuất</button></div>`);
 }
 function refresh(){
   const on = document.querySelector('section.view.on'); if(!on) return;
@@ -1537,11 +1739,21 @@ function refresh(){
   else if(v==='chat' && chat && !chat.busy) renderChat();
 }
 async function setUser(s){
-  const was = user && user.id;
-  user = (s && s.user) || null;
-  if(user && user.id!==was){ try{ await syncResults(); }catch(e){} }
-  if(!user && was){ history = []; store.set('hist', []); chat = null; }
-  setupAI(); refresh();
+  const was = user && user.id, now = (s && s.user) || null;
+  user = now;
+  if(now && now.id!==was){
+    prof = null; isTeacher = false; klass = null;
+    try{
+      const [p, t] = await Promise.all([sb.from('profiles').select('email,name,cls,school,province').eq('id',now.id).maybeSingle(), sb.rpc('is_teacher'), sb.rpc('ghi_lan_vao')]);
+      if(!user || user.id!==now.id) return;
+      prof = p.data; isTeacher = t.data===true;
+      const k = prof && /^1[0-2]/.exec(prof.cls); // lớp 12A1 thì Crush tự biết là khối 12
+      if(k && !store.get('lop',null)) store.set('lop',{k:Number(k[0]), n:namHoc()});
+      await syncResults();
+    }catch(e){}
+  }
+  if(!now && was){ history = []; store.set('hist', []); store.set('lop', null); chat = null; prof = null; isTeacher = false; klass = null; if($('#v-class').classList.contains('on')) go('me'); }
+  if((now && now.id)!==was) refresh();   // chỉ vẽ lại khi đổi người, để không xoá chữ đang gõ
 }
 async function callAI(hist, opt={}){
   const headers = {'Content-Type':'application/json'};
@@ -1558,14 +1770,14 @@ async function callAI(hist, opt={}){
   }
   return await r.json();
 }
-function setupAI(){ ai = (cfg.chat && (!sb || user)) ? callAI : null; }
+function setupAI(){ ai = cfg.chat ? callAI : null; }
 let connecting = false;
 async function initBackend(){
   connecting = true;
   for(const base of API_LIST){
     try{ const r = await fetch(base+'/api/config'); if(r.ok){ const c = await r.json(); if(c && 'chat' in c){ cfg = c; API = base; break; } } }catch(e){}
   }
-  if(cfg.supabaseUrl && cfg.supabaseKey && window.supabase){
+  if(!sb && cfg.supabaseUrl && cfg.supabaseKey && window.supabase){
     sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
     sb.auth.onAuthStateChange((ev, s)=>{ setTimeout(()=>setUser(s), 0); });
   }
@@ -1576,7 +1788,7 @@ async function initBackend(){
 initBackend();
 // Mở app lúc mất mạng: nối lại máy chủ khi có mạng hoặc khi vào tab Crush.
 function reconnect(){ if(!connecting && !('chat' in cfg)) initBackend(); }
-window.addEventListener('online', reconnect);
+window.addEventListener('online', ()=>{ reconnect(); if(user) pushResults(); });
 // Đếm lượt truy cập (ẩn danh): mỗi lần mở trang +1 lượt xem; máy mới / lần đầu trong ngày được đếm là 1 người.
 let counted = false;
 function countVisit(){

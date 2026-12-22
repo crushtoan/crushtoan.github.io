@@ -1,7 +1,7 @@
 // Giúp "Thi Điểm Cao" cài được như app và mở được khi mất mạng.
 // Sửa đề trong index.html thì KHÔNG cần đụng tệp này: có mạng là app luôn lấy bản mới nhất.
 // Chỉ tăng số VERSION khi thêm/bớt tệp trong danh sách ASSETS.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'tdc-' + VERSION;
 const PAGE = '/';
 const ASSETS = [
@@ -39,12 +39,12 @@ const ASSETS = [
   '/vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2',
   '/vendor/katex/katex.min.css',
   '/vendor/katex/katex.min.js',
+  '/vendor/supabase/supabase.js',
   '/manifest.webmanifest',
   '/icons/icon.svg',
   '/icons/icon-192.png',
   '/icons/apple-touch-icon.png',
 ];
-const SUPABASE_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/';
 
 self.addEventListener('install', ev => {
   ev.waitUntil((async () => {
@@ -66,7 +66,7 @@ self.addEventListener('fetch', ev => {
   if (req.method !== 'GET') return;
   const own = url.origin === location.origin;
   if (own && req.mode === 'navigate' && (url.pathname === '/' || url.pathname === '/index.html')) return page(ev);
-  if ((own && ASSETS.includes(url.pathname)) || url.href.startsWith(SUPABASE_LIB)) return asset(ev);
+  if (own && ASSETS.includes(url.pathname)) return asset(ev);
   // Còn lại (api/, chatbot, đăng nhập…) đi thẳng ra mạng, không lưu lại.
 });
 
