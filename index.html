@@ -546,7 +546,7 @@ let take = null;      // bài đang làm
 let lastRes = null;   // kết quả vừa nộp
 let tick = null;
 let chat = null;      // phiên trò chuyện
-let ai = null;        // hàm hỏi AI (Gemini qua máy chủ), nếu có
+let ai = null;        // hàm hỏi AI (qua máy chủ), nếu có
 let cfg = {};         // cấu hình công khai từ /api/config
 let sb = null;        // Supabase (đăng nhập + lưu điểm)
 let user = null;
@@ -914,9 +914,9 @@ async function askAI(t, img){
     const res = await ai(chat.hist, {system: chat.sys,cache:false, onText:({text})=>{ m.t=text; m.typing=false; const b=bubble(); if(b){ b.classList.remove('typing'); b.innerHTML=fmtText(text); } }});
     m.t = res.text; m.typing=false; chat.hist.push({role:'assistant', content:res.text});
   }catch(err){
+    const code = err && err.code;
     chat.hist.pop(); chat.msgs.pop();
     if(img && code!=='not_granted' && code!=='quota'){ chat.img = img; const mm = chat.msgs[chat.msgs.length-1]; if(mm && mm.img===img) chat.msgs.pop(); }
-    const code = err && err.code;
     if(code==='not_granted' || code==='quota'){ ai=null; }
     chat.busy=false;
     say(code==='rate_limited'?'Cậu hỏi nhanh quá, đợi tớ khoảng một phút rồi hỏi lại nha.':code==='quota'?'Hôm nay tớ dùng hết lượt AI miễn phí rồi, tớ chuyển sang lời giảng soạn sẵn nhé. Mai hỏi tự do tiếp nha!':'Tớ chưa kết nối được, tạm dùng lời giảng soạn sẵn nhé.');
