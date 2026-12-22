@@ -94,3 +94,19 @@ function asset(ev) {
   ev.waitUntil(net.catch(() => {}));
   ev.respondWith(caches.match(ev.request).then(saved => saved || net));
 }
+
+// Nhắc ôn bài: máy chủ (api/remind-send.js) gửi tới, hiện thành thông báo trên điện thoại.
+self.addEventListener('push', ev => {
+  let m = {};
+  try { m = ev.data.json(); } catch (e) {}
+  ev.waitUntil(self.registration.showNotification(m.title || 'Đến giờ ôn bài rồi!', {
+    body: m.body || 'Vào làm một đề với tớ nhé.', icon: '/icons/icon-192.png', badge: '/icons/badge.png', tag: 'nhac-on-bai', lang: 'vi',
+  }));
+});
+self.addEventListener('notificationclick', ev => {
+  ev.notification.close();
+  ev.waitUntil((async () => {
+    const [w] = await self.clients.matchAll({type: 'window', includeUncontrolled: true});
+    return w ? w.focus() : self.clients.openWindow(PAGE);
+  })());
+});

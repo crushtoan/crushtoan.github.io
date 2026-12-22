@@ -1,4 +1,5 @@
 import { cors } from './_cors.js';
+import { keys } from './_push.js';
 // Trả cho trình duyệt các thông tin CÔNG KHAI (không có khoá bí mật).
 // Khoá "anon/publishable" của Supabase được thiết kế để công khai; dữ liệu được bảo vệ bằng RLS (xem supabase-setup.sql).
 export default function handler(req, res) {
@@ -8,5 +9,6 @@ export default function handler(req, res) {
     supabaseUrl: process.env.SUPABASE_URL || null,
     supabaseKey: process.env.SUPABASE_ANON_KEY || null,
     chat: Boolean(process.env.GEMINI_API_KEY),
+    push: keys && keys.publicKey, // khoá công khai để bật nhắc ôn bài
   });
 }

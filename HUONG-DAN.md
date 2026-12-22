@@ -14,7 +14,8 @@ Trong thư mục này có:
 | `api/_cors.js` | Cho phép trang ở crushtoan.github.io gọi máy chủ Vercel |
 | `supabase-setup.sql` | Đoạn lệnh tạo bảng lưu điểm, dán vào Supabase một lần |
 | `manifest.webmanifest`, `sw.js`, `icons/`, `vendor/` | Giúp cài web như app và mở được khi mất mạng (biểu tượng, phông chữ, bộ hiện công thức). Để nguyên |
-| `package.json` | Tệp kĩ thuật, để nguyên |
+| `api/remind.js`, `api/remind-send.js`, `api/_push.js`, `vercel.json` | Thông báo nhắc ôn bài mỗi ngày |
+| `package.json`, `package-lock.json` | Tệp kĩ thuật, để nguyên |
 
 > Bạn không cần sửa chữ nào trong mã. Mọi khoá bí mật chỉ dán vào trang cài đặt của Vercel (bước 4).
 
@@ -88,6 +89,17 @@ Học sinh mở `https://crushtoan.github.io`, bấm **Cài** ở thẻ "Cài ap
 - **Mất mạng** vẫn mở app, làm đề, chấm điểm và xem lời giải soạn sẵn được. Crush AI cần có mạng.
 - **Sửa đề trong `index.html`** thì app tự lấy bản mới ở lần mở sau khi có mạng, không ai phải cài lại.
 - **Trên iPhone**, app và Safari lưu dữ liệu riêng: điểm đã làm trong Safari không hiện trong app nếu chưa bật đăng nhập (Supabase).
+
+## Nhắc ôn bài mỗi ngày
+
+Học sinh bấm **chuông** ở trên cùng (hoặc thẻ "Nhắc ôn bài mỗi ngày" trong Hồ sơ), chọn giờ, bấm **Bật nhắc**, đồng ý cho gửi thông báo. Máy hiện ngay một thông báo "Đã bật nhắc ôn bài" là được.
+
+- **Android**: dùng được ngay trong Chrome, không bắt buộc cài app. **iPhone**: cần iOS 16.4 trở lên và phải mở từ app đã thêm vào màn hình chính.
+- Thông báo đến trong khoảng 15 phút sau giờ đã chọn. Hôm nào đã làm đề trên máy đó thì không nhắc.
+- Bạn không phải cài thêm gì: lịch nhắc nằm trong **Vercel Schedules** (bản thử nghiệm của Vercel, miễn phí).
+- **Tối đa 150 máy** bật nhắc cùng lúc, vì gói miễn phí cho 5.000 lần chạy lịch mỗi tháng. Xem số máy đang bật: `https://crushtoangithubio.vercel.app/api/remind`.
+- Đổi `GEMINI_API_KEY` thì mỗi máy phải mở app lại một lần mới nhận nhắc tiếp (app tự đăng kí lại).
+- Sửa câu nhắc: phần `TEXTS` trong `api/remind-send.js`.
 
 ## Hay gặp
 
