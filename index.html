@@ -24,6 +24,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+input.time{display:block;width:100%;min-height:52px;margin-top:6px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:20px;font-weight:700}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
@@ -211,7 +212,7 @@ html:has(body.exam-mode){overscroll-behavior-y:contain}
 <div class="app">
 <header class="top">
   <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2453d8"/><path d="M9 22a11 11 0 0 0 22 0" fill="#fff"/><circle cx="14.5" cy="16" r="2.6" fill="#fff"/><circle cx="25.5" cy="16" r="2.6" fill="#fff"/><path d="M15 25.5q5 4 10 0" stroke="#f2522e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Thi Điểm Cao</div>
-  <button class="ib" id="btnBell" aria-label="Thông báo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+  <button class="ib" id="btnBell" aria-label="Nhắc ôn bài"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
   <button class="ib" id="btnChatTop" aria-label="Crush"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
 </header>
 
@@ -739,6 +740,7 @@ function submit(auto){
   history.unshift({id:e.id, title:e.title, score, at:Date.now(), topics:Object.fromEntries(Object.entries(topics).map(([k,v])=>[k,v.p/v.m]))});
   history = history.slice(0,200); store.set('hist', history);
   if(user) saveResult(history[0]);
+  if(remind) remindSave(remind.time).catch(()=>{});
   take = null;
   go('result'); renderResult();
 }
@@ -993,6 +995,7 @@ function renderMe(){
   </div>
   ${authCard()}
   <div data-ins="me"></div>
+  <div id="remindCard"></div>
   <div class="card"><h2>Tuần này</h2><div class="week">${days.map((d,i)=>`<div>${d}<i class="${studied(i)?'on':''}"></i></div>`).join('')}</div></div>
   <div class="card"><h2>Huy hiệu</h2><div class="badges">${badges.map(([c,t,n,on])=>`<div class="bd ${on?'':'off'}">${badgeSvg(c,t)}${n}</div>`).join('')}</div></div>
   <div class="card"><h2>Mức nắm vững theo chủ đề</h2>
@@ -1002,7 +1005,7 @@ function renderMe(){
     ${history.length?history.slice(0,8).map(h=>`<div class="hist"><span>${esc(h.title)}<br><span class="meta">${new Date(h.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}</span></span><b style="font-size:20px">${fmt(h.score)}</b></div>`).join(''):'<p class="muted small" style="margin:0">Bạn chưa làm đề nào. Làm một đề để thấy điểm ở đây nhé.</p>'}
   </div>
   <p class="sample">${user?'Điểm của bạn được lưu vào tài khoản, đổi máy vẫn còn.':sb?'Bạn chưa đăng nhập nên điểm chỉ lưu trên máy này.':'Điểm được lưu trên máy này.'}</p>`;
-  paintInstall();
+  paintInstall(); paintRemind();
 }
 function authCard(){
   if(!sb) return '';
@@ -1067,6 +1070,69 @@ async function copyUrl(){
   try{ await navigator.clipboard.writeText(url); toast('Đã chép địa chỉ.'); }catch(e){ toast('Địa chỉ: '+url.replace(/^https:\/\/|\/$/g,'')); }
 }
 
+/* ---------- Nhắc ôn bài mỗi ngày (thông báo) ---------- */
+let remind = store.get('remind', null); // {time, ep, key} khi máy này đang bật nhắc
+const canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const remindLive = () => remind && canPush && Notification.permission==='granted';
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function paintRemind(){
+  const el = $('#remindCard'); if(!el) return;
+  const on = remindLive();
+  el.innerHTML = `<div class="card row"><div style="flex:1"><div class="nm">Nhắc ôn bài mỗi ngày</div><div class="meta">${on?`Đang bật, khoảng ${esc(remind.time)}`:'Đến giờ là điện thoại báo, hôm nào làm đề rồi thì thôi'}</div></div><button class="btn ${on?'plain':''}" data-remind="open" style="white-space:nowrap">${on?'Đổi giờ':'Bật'}</button></div>`;
+}
+function remindModal(){
+  const say = (t, btn='') => modal(`<h2>Nhắc ôn bài mỗi ngày</h2><p class="muted" style="margin:0">${t}</p><div class="row"><button class="btn plain" data-close>Đóng</button>${btn}</div>`);
+  const setup = '<button class="btn" data-install>Xem cách cài</button>';
+  if(inChatApp) return say(`Trang đang mở bên trong một ứng dụng khác nên chưa bật nhắc được. Cậu mở bằng ${isIOS?'Safari':'Chrome'} nhé.`, setup);
+  if(isIOS && !isApp) return say('Trên iPhone, cậu cài app vào màn hình chính trước (cần iOS 16.4 trở lên), rồi mở app đó và bật nhắc ở đây.', setup);
+  if(!canPush) return say('Trình duyệt này chưa hỗ trợ thông báo. Cậu thử mở bằng Chrome hoặc cập nhật điện thoại nhé.');
+  if(Notification.permission==='denied') return say(`Cậu đang chặn thông báo của Thi Điểm Cao. Vào Cài đặt của điện thoại, mục Thông báo, tìm ${isApp?'Thi Điểm Cao':'trình duyệt đang dùng'} rồi cho phép, sau đó quay lại đây.`);
+  const on = remindLive();
+  modal(`<h2>Nhắc ôn bài mỗi ngày</h2><p class="muted" style="margin:0">Chọn giờ cậu thường rảnh. Thông báo có thể đến trễ khoảng 15 phút. Hôm nào đã làm đề rồi thì tớ không nhắc nữa.</p>
+    <label class="meta" for="remindTime">Giờ nhắc (giờ Việt Nam)<input class="time" type="time" id="remindTime" value="${esc(remind?remind.time:'19:30')}" required></label>
+    <div class="row">${on?'<button class="btn plain" data-remind="off">Tắt nhắc</button>':'<button class="btn plain" data-close>Để sau</button>'}<button class="btn" data-remind="on">${on?'Lưu giờ':'Bật nhắc'}</button></div>`);
+}
+// Đăng kí máy này với máy chủ (hoặc đổi giờ, hoặc báo hôm nay đã làm đề).
+async function remindSave(time){
+  if(!cfg.push) throw new Error('offline');
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if(sub && b64u(sub.options.applicationServerKey)!==cfg.push){ await sub.unsubscribe(); sub = null; }
+  if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:cfg.push});
+  const vnDay = t => new Date(t+7*3600e3).toISOString().slice(0,10);
+  const done = history.some(h => vnDay(h.at)===vnDay(Date.now()));
+  const r = await fetch(API+'/api/remind', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({sub, time, done})});
+  if(!r.ok) throw new Error((await r.json().catch(()=>({}))).error || 'error');
+  remind = {time, ep:sub.endpoint, key:cfg.push}; store.set('remind', remind);
+}
+async function remindOn(b){
+  const time = $('#remindTime').value;
+  if(!time){ toast('Cậu chọn giờ nhắc trước nhé.'); return; }
+  b.disabled = true; b.textContent = 'Đang bật…';
+  try{
+    if(await Notification.requestPermission()!=='granted'){ closeModal(); toast('Cậu chưa cho phép thông báo nên tớ chưa nhắc được.'); return; }
+    await remindSave(time);
+    closeModal(); toast(`Xong! Tớ sẽ nhắc cậu khoảng ${time} mỗi ngày.`);
+  }catch(e){
+    closeModal(); toast(e.message==='full' ? 'Đã đủ số bạn bật nhắc. Cậu nhắn thầy giúp tớ nhé.' : 'Chưa bật được. Cậu kiểm tra mạng rồi thử lại nhé.');
+  }
+  paintRemind();
+}
+async function remindOff(){
+  const ep = remind.ep; remind = null; store.set('remind', null);
+  closeModal(); paintRemind(); toast('Đã tắt nhắc ôn bài.');
+  fetch(API+'/api/remind', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({off:ep})}).catch(()=>{});
+  try{ const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription(); if(sub) await sub.unsubscribe(); }catch(e){}
+}
+// Mỗi lần mở app: nếu trình duyệt đã đổi địa chỉ nhận thông báo hoặc máy chủ đổi khoá thì đăng kí lại.
+async function remindSync(){
+  if(!remindLive() || !cfg.push) return;
+  try{
+    const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
+    if(!sub || sub.endpoint!==remind.ep || remind.key!==cfg.push) await remindSave(remind.time);
+  }catch(e){}
+}
+
 /* Nút Quay lại của điện thoại: khi chạy như app thì lùi từng màn hình thay vì thoát app và mất bài đang làm. */
 function holdBack(){ if(isApp && !(window.history.state && window.history.state.hold)) window.history.pushState({hold:1}, ''); }
 window.addEventListener('popstate', () => {
@@ -1097,11 +1163,12 @@ document.addEventListener('click', ev => {
   if(b.id==='logout'){ sb.auth.signOut(); return; }
   if(d.install!==undefined){ installApp(); return; }
   if(d.inshide!==undefined){ store.set('insHide', Date.now()); paintInstall(); return; }
+  if(d.remind){ if(d.remind==='open') remindModal(); else if(d.remind==='on') remindOn(b); else remindOff(); return; }
   if(d.copyurl!==undefined){ copyUrl(); return; }
   if(d.close!==undefined){ closeModal(); return; }
   if(b.id==='doSub'){ submit(false); return; }
   if(b.id==='btnChatTop'){ chat=null; go('chat'); return; }
-  if(b.id==='btnBell'){ toast('Chưa có thông báo mới.'); return; }
+  if(b.id==='btnBell'){ remindModal(); return; }
   if(d.ask){ openChat(Number(d.ask)); return; }
   if(d.qr){ userSays(d.qr); return; }
   if(!take) return;
@@ -1198,7 +1265,7 @@ async function initBackend(){
     sb.auth.onAuthStateChange((ev, s)=>{ setTimeout(()=>setUser(s), 0); });
   }
   connecting = false;
-  setupAI(); refresh();
+  setupAI(); refresh(); remindSync();
   if(navigator.onLine) countVisit();
 }
 initBackend();
