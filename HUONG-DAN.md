@@ -107,7 +107,7 @@ Có khoá này thì gặp bài phải tính toán, Crush hỏi các mẫu AI l�
 
 ## Tài khoản học sinh và danh sách cho thầy cô
 
-Đăng nhập là **tuỳ chọn**: không có tài khoản vẫn làm đề và hỏi Crush được, chỉ là điểm nằm trên máy của em.
+Đăng nhập là **tuỳ chọn**: không có tài khoản vẫn làm đề và hỏi Crush được. Điểm của các em này gửi về cho thầy cô kèm một mã máy ngẫu nhiên, không có tên.
 
 **Làm tài khoản giáo viên** (một lần):
 1. Trên web, vào **Hồ sơ → Tạo tài khoản**, điền email của thầy cô.
@@ -115,6 +115,10 @@ Có khoá này thì gặp bài phải tính toán, Crush hỏi các mẫu AI l�
 3. Mở lại web, vào **Hồ sơ → Danh sách học sinh**.
 
 Ở đó thầy cô xem được em nào vào học, vào lần cuối lúc nào, điểm từng đề, phần còn yếu; lọc theo lớp, theo tỉnh; tải về Excel; đặt lại mật khẩu cho em quên; xoá tài khoản khi em hoặc phụ huynh yêu cầu. Học sinh chỉ xem được của mình.
+
+**Khách không đăng nhập** nằm ở cuối trang, mỗi máy là một khách (ví dụ "Khách 7F3A"). Một em dùng hai máy thì thành hai khách. Khi em tạo tài khoản, bài trên máy đó chuyển sang tên em và mục khách tự mất. Mỗi máy gửi tối đa 60 bài/ngày, cả web tối đa 3.000 bài/ngày.
+
+Kho đã tạo từ trước phải chạy thêm phần cuối của `supabase-setup.sql` (từ dòng "Điểm tự luận tự chấm và điểm của khách không đăng nhập") thì mới có hai loại điểm này. Chưa chạy thì web vẫn dùng bình thường.
 
 - **Lưu những gì**: họ tên, lớp, trường (nếu ghi), tỉnh hoặc thành phố, email, lần vào gần nhất, điểm. Không lưu số điện thoại, địa chỉ nhà. Khi đăng kí, em phải xác nhận mình và bố mẹ đồng ý.
 - **Em quên mật khẩu**: web chưa gửi thư lấy lại được, thầy cô bấm tên em → **Đặt lại mật khẩu** rồi gửi mật khẩu mới cho em.
