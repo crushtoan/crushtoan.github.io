@@ -1,21 +1,31 @@
 import { cors } from './_cors.js';
 import { loiDanKienThuc } from './_kien-thuc.js';
-import { MAX_IMAGES, anhDung, coAI, hoiAI, tooMany, whoIs } from './_ai.js';
-// Chatbot "Crush": nhận hội thoại từ trình duyệt, gọi Cloudflare Workers AI ở phía máy chủ.
-// Khoá CLOUDFLARE_API_TOKEN chỉ nằm trong biến môi trường của Vercel, không bao giờ gửi xuống trình duyệt.
+import { MAX_IMAGES, anhDung, coChat, hoiAI, tooMany, whoIs } from './_ai.js';
+// Chatbot "Crush": nhận hội thoại từ trình duyệt, gọi AI miễn phí (Cloudflare, và Groq nếu có khoá) ở phía máy chủ.
+// Các khoá chỉ nằm trong biến môi trường của Vercel, không bao giờ gửi xuống trình duyệt.
 // Không dùng Gemini API: điều khoản của Gemini cấm ứng dụng mà người dưới 18 tuổi có thể dùng.
 
 const MAX_TURNS = 30;        // số lượt tối đa trong một cuộc trò chuyện
 const MAX_CHARS = 8000;      // độ dài tối đa của một lượt
 const PER_MIN = 8;           // số câu hỏi tối đa mỗi phút cho một người (giữ hạn mức miễn phí)
-export const config = { maxDuration: 60 }; // giây, thời gian chạy tối đa trên Vercel
+export const config = { maxDuration: 150 }; // giây, thời gian chạy tối đa trên Vercel
 const MAX_SYSTEM = 12000;    // độ dài tối đa của lời dặn hệ thống
+const GUI_LAI = 8;           // chỉ gửi cho AI chừng này lượt gần nhất, để cuộc trò chuyện dài không tốn lượt miễn phí
+
+// Tin nhắn cần tính toán thì cho AI suy nghĩ kĩ; cảm ơn, xin gợi ý, hỏi mẹo thì trả lời nhanh.
+const RE_TINH = /\d|[=<>√∫^+]|(?<!\p{L})(?:giải|tính|tìm|chứng minh|cmr|bao nhiêu|khảo sát|rút gọn|xác định|so sánh|biện luận|tương tự|đáp số|kết quả|kiểm tra)(?!\p{L})/iu;
+export const canNghi = m => Boolean(m && (m.image || RE_TINH.test(m.content)));
+export function ganDay(msgs) {
+  let ds = msgs.slice(-GUI_LAI);
+  while (ds.length > 1 && ds[0].role !== 'user') ds = ds.slice(1);
+  return ds;
+}
 
 export default async function handler(req, res) {
   if (cors(req, res)) return;
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
-  if (!coAI()) return res.status(503).json({ error: 'not_configured' });
+  if (!coChat()) return res.status(503).json({ error: 'not_configured' });
 
   const user = await whoIs(req);
   if (tooMany(user.id, PER_MIN)) return res.status(429).json({ error: 'rate_limited' });
@@ -32,13 +42,13 @@ export default async function handler(req, res) {
   // Thêm mức kiến thức theo khối, kì (tính theo ngày hỏi) và thẻ phương pháp hợp với câu hỏi.
   const system = [typeof body.system === 'string' ? body.system.slice(0, MAX_SYSTEM) : '', loiDanKienThuc(body.hoc, msgs)].filter(Boolean).join('\n\n');
   // Ảnh học sinh chụp đề bài được gửi kèm dưới dạng data URL.
-  const messages = msgs.map(m => {
+  const messages = ganDay(msgs).map(m => {
     const text = m.content || 'Giải giúp tớ bài trong ảnh này.';
     return { role: m.role, content: m.image ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: m.image } }] : text };
   });
   messages.unshift({ role: 'system', content: system });
 
-  const r = await hoiAI(messages);
+  const r = await hoiAI(messages, { chat: true, nghi: canNghi(msgs[msgs.length - 1]) });
   if (r.error) return res.status(r.status).json({ error: r.error, detail: r.detail });
   return res.status(200).json({ text: r.text, model: r.model });
 }

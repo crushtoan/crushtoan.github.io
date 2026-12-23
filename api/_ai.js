@@ -37,10 +37,27 @@ export async function whoIs(req) {
   } catch { return guest; }
 }
 
-function ask(model, messages, opt, ms) {
-  const payload = { model, messages, max_completion_tokens: 4096, temperature: opt.temperature ?? 0.4 };
-  // Tắt phần "nghĩ thầm" của Gemma để trả lời nhanh và đỡ tốn lượt miễn phí; lời giải vẫn đi từng bước.
-  if (model.includes('gemma-4')) payload.chat_template_kwargs = { enable_thinking: false };
+// Nguồn miễn phí thứ hai (không bắt buộc): Groq, bật khi có biến GROQ_API_KEY. Mỗi mẫu có hạn mức ngày riêng nên dùng lần lượt.
+// Chỉ dùng cho chat, không dùng để chấm bài. Groq không huấn luyện bằng nội dung hỏi.
+const GROQ_CHU = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
+const GROQ_ANH = ['qwen/qwen3.8-27b'];   // trong các mẫu trên chỉ mẫu này đọc được ảnh
+const GROQ_TOKEN_PHUT = 7500;            // gói miễn phí cho 8.000 token mỗi phút, tính cả câu hỏi lẫn phần trả lời
+const GROQ_MS = 30000;
+const groqKey = () => (process.env.GROQ_API_KEY || '').trim();
+export const coChat = () => coAI() || Boolean(groqKey());
+
+const NGHI_MS = 75000;       // chờ Gemma suy nghĩ tối đa chừng này, quá thì hỏi lại ở chế độ trả lời nhanh
+const TOTAL_NGHI_MS = 135000;
+
+const coAnh = messages => messages.some(m => Array.isArray(m.content) && m.content.some(p => p.type === 'image_url'));
+// Ước lượng số token của câu hỏi: khoảng 2,5 kí tự tiếng Việt một token, mỗi ảnh 2.048 token.
+const uocToken = messages => messages.reduce((n, m) => n + (typeof m.content === 'string' ? m.content.length / 2.5
+  : m.content.reduce((k, p) => k + (p.type === 'text' ? p.text.length / 2.5 : 2048), 0)), 0);
+
+function askCF(b, messages, opt, ms) {
+  const payload = { model: b.model, messages, max_completion_tokens: b.nghi ? 8192 : 4096, temperature: opt.temperature ?? 0.4 };
+  // Gemma "nghĩ thầm" thì giải đúng hơn nhưng chậm và tốn lượt hơn, nên chỉ bật khi thật sự phải tính toán.
+  if (b.model.includes('gemma-4')) payload.chat_template_kwargs = { enable_thinking: Boolean(b.nghi) };
   return fetch(`https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(account())}/ai/v1/chat/completions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token() },
@@ -49,36 +66,76 @@ function ask(model, messages, opt, ms) {
   });
 }
 
-// Trả về { text, model } khi được, { status, error, detail } khi không. opt.doc: hàm đọc câu trả lời, trả null nếu câu trả lời không dùng được (sẽ thử mẫu khác).
+function askGroq(b, messages, opt, ms) {
+  const payload = { model: b.model, messages, max_completion_tokens: b.cho, temperature: opt.temperature ?? 0.4, reasoning_effort: 'medium' };
+  if (b.model.startsWith('openai/')) payload.include_reasoning = false; else payload.reasoning_format = 'hidden';
+  return fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + groqKey() },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(ms),
+  });
+}
+
+// Thứ tự thử các mẫu AI.
+function cacBuoc(messages, opt) {
+  const cf = coAI() ? [...MODELS, MODELS[0]].map((model, i, ds) => ({ model, ms: TIMEOUT_MS, doi: i === ds.length - 1 })) : [];
+  if (!opt.chat) return cf;
+  let groq = [];
+  if (groqKey()) {
+    const cho = Math.min(4500, Math.floor(GROQ_TOKEN_PHUT - uocToken(messages)));
+    if (cho >= 1500) groq = (coAnh(messages) ? GROQ_ANH : GROQ_CHU).map(model => ({ groq: true, model, ms: GROQ_MS, cho }));
+  }
+  if (!opt.nghi) return [...cf, ...groq];   // trò chuyện, gợi ý: Gemma trả lời nhanh là đủ, để dành Groq cho bài toán
+  const nghi = cf.length && MODELS[0].includes('gemma-4') ? [{ model: MODELS[0], ms: NGHI_MS, nghi: true }] : [];
+  return [...groq, ...nghi, ...cf];
+}
+
+// Bỏ phần nghĩ thầm nếu nó lọt vào câu trả lời.
+export const boNghi = s => s.replace(/<think>[\s\S]*?<\/think>/g, '').replace(/<\|channel>[\s\S]*?<channel\|>/g, '').trim();
+const nghiDoDang = s => /<think>|<\|channel>/.test(s);
+
+// Trả về { text, model } khi được, { status, error, detail } khi không.
+// opt.chat: câu hỏi của Crush, được dùng cả Groq; opt.nghi: bài cần tính toán, cho AI suy nghĩ kĩ trước.
+// opt.doc: hàm đọc câu trả lời, trả null nếu câu trả lời không dùng được (sẽ thử mẫu khác).
 export async function hoiAI(messages, opt = {}) {
   const errs = [];
   let khongDung = 0;         // số câu trả lời không đúng khuôn; hai lần thì dừng để đỡ tốn lượt
-  const t0 = Date.now();
-  const tries = [...MODELS, MODELS[0]];   // cuối cùng thử lại mẫu đầu một lần, phòng khi nó chỉ bận trong chốc lát
-  for (let i = 0; i < tries.length; i++) {
-    const model = tries[i];
-    if (i === tries.length - 1) await new Promise(r => setTimeout(r, 1000));
-    const left = TOTAL_MS - (Date.now() - t0);
+  let hetCF = false, saiCF = false, saiGroq = false, groqBan = false;
+  const t0 = Date.now(), tong = opt.nghi ? TOTAL_NGHI_MS : TOTAL_MS;
+  for (const b of cacBuoc(messages, opt)) {
+    if (b.groq ? saiGroq : hetCF || saiCF) continue;
+    if (b.doi) await new Promise(r => setTimeout(r, 1000));   // thử lại mẫu đầu một lần, phòng khi nó chỉ bận trong chốc lát
+    const left = tong - (Date.now() - t0);
     if (left < MIN_TRY_MS) break;
+    const ten = b.model + (b.nghi ? ' (nghĩ)' : '');
     try {
-      const r = await ask(model, messages, opt, Math.min(TIMEOUT_MS, left));
+      const r = await (b.groq ? askGroq : askCF)(b, messages, opt, Math.min(b.ms, left));
       if (!r.ok) {
         const t = (await r.text()).slice(0, 500);
-        console.error('Workers AI', model, r.status, t);
-        errs.push(model + ' ' + r.status);
-        // Mã 3036: hết lượt miễn phí trong ngày, tính chung mọi mẫu nên không thử tiếp. (429 mã 3040 chỉ là đang bận.)
-        if (r.status === 429 && /\b3036\b|daily free allocation/i.test(t)) return { status: 429, error: 'quota', detail: errs };
-        if (r.status === 401) break;      // khoá sai: mẫu khác cũng sẽ bị từ chối
+        console.error('AI', ten, r.status, t);
+        errs.push(ten + ' ' + r.status);
+        if (b.groq) {
+          if (r.status === 401) saiGroq = true;
+          if (r.status === 429 && !/per day|\b(?:TPD|RPD)\b/i.test(t)) groqBan = true;   // chỉ quá nhanh trong phút này, chưa hết lượt ngày
+          continue;
+        }
+        // Mã 3036: hết lượt miễn phí trong ngày của Cloudflare, tính chung mọi mẫu của họ. (429 mã 3040 chỉ là đang bận.)
+        if (r.status === 429 && /\b3036\b|daily free allocation/i.test(t)) hetCF = true;
+        if (r.status === 401) saiCF = true;   // khoá sai: mẫu khác cũng sẽ bị từ chối
         continue;
       }
       const data = await r.json();
-      const choice = data.choices?.[0];
-      const text = (choice?.message?.content || '').trim();
+      const choice = data.choices?.[0], suyNghi = b.nghi || b.groq;
+      const text = boNghi(choice?.message?.content || '');
+      // Suy nghĩ quá dài nên lời giải bị cắt giữa chừng: bỏ, hỏi mẫu khác.
+      if (suyNghi && text && (choice?.finish_reason === 'length' || nghiDoDang(text))) { errs.push(ten + ' cut'); continue; }
       const doc = text && (opt.doc ? opt.doc(text) : true);
-      if (doc) return { text, model, doc };
+      if (doc) return { text, model: b.model, doc };
       if (text && ++khongDung === 2) return { status: 422, error: 'unreadable', detail: errs };
-      errs.push(model + (text ? ' unreadable ' : ' empty ') + (choice?.finish_reason || ''));
-    } catch (e) { console.error('Workers AI', model, e.message); errs.push(model + ' ' + e.name); }
+      errs.push(ten + (text ? ' unreadable ' : ' empty ') + (choice?.finish_reason || ''));
+    } catch (e) { console.error('AI', ten, e.message); errs.push(ten + ' ' + e.name); }
   }
+  if (hetCF) return groqBan ? { status: 429, error: 'rate_limited', detail: errs } : { status: 429, error: 'quota', detail: errs };
   return { status: 502, error: 'upstream', detail: errs };
 }

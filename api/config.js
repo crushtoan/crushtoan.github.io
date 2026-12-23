@@ -1,4 +1,5 @@
 import { cors } from './_cors.js';
+import { coChat } from './_ai.js';
 import { keys } from './_push.js';
 import { supabase } from './_supabase.js';
 // Trả cho trình duyệt các thông tin CÔNG KHAI (không có khoá bí mật).
@@ -9,7 +10,7 @@ export default function handler(req, res) {
   res.status(200).json({
     supabaseUrl: supabase.url || null,
     supabaseKey: supabase.key || null,
-    chat: Boolean(process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_API_TOKEN),
+    chat: coChat(),
     push: keys && keys.publicKey, // khoá công khai để bật nhắc ôn bài
   });
 }

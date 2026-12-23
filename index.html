@@ -1516,19 +1516,20 @@ function openChat(k){
   chat = {ctx, msgs:[], step:0, altN:0, simQ:false, hist:[], busy:false, img:null};
   go('chat');
   if(ctx){
-    if(ai) return askAI(null);
     const q = ctx.q;
     let open;
     if(ctx.g.ok) open = `Câu ${k+1} cậu làm đúng rồi, giỏi quá! Muốn xem lại cách giải gọn nhất thì bấm "Xem lời giải từng bước" nhé.`;
     else if(q.t==='tf') open = `Tớ xem câu ${k+1} của cậu rồi nè. Cậu đúng ${ctx.g.nRight}/${q.s.length} ý, ${q.s.length-ctx.g.nRight} ý còn lại chưa chuẩn. Không sao đâu, tụi mình cùng gỡ nhé!\n\n${q.hint}`;
     else open = `Tớ xem câu ${k+1} của cậu rồi nè. Cậu ${ctx.g.blank?'đang bỏ trống câu này':'trả lời '+ansLabel(q,ctx.a)+', chưa đúng rồi'}. Không sao đâu, tụi mình cùng gỡ từng bước nhé!\n\n${q.hint}`;
-    say(open);
+    if(ai){ chat.sys = aiBrief(); saySan('(Học sinh vừa mở cuộc trò chuyện.)', open); } else say(open);
   } else {
     const w = weakTopics();
     say(`Chào cậu! Tớ là Crush của cậu đây. Tớ có nhiệm vụ giúp cậu giỏi toán hơn từng ngày.${w.length?` Mấy bài gần đây, phần **${w[0]}** còn hơi chông chênh, hôm nay tụi mình ôn phần đó nha?`:' Cậu làm một đề thi thử đi, xong rồi bấm vào câu sai là tớ giảng từng bước cho cậu ngay.'}`);
   }
 }
 function say(t){ chat.msgs.push({r:'bot', t}); renderChat(); }
+// Trả lời bằng lời giảng soạn sẵn của đề (đúng chắc chắn, không tốn lượt AI), vẫn ghi vào hội thoại để AI biết mà giảng tiếp.
+function saySan(hoi, dap){ chat.hist.push({role:'user', content:hoi}, {role:'assistant', content:dap}); say(dap); }
 function me(t, img){ chat.msgs.push({r:'me', t, img}); renderChat(); }
 function quick(){
   if(!chat.ctx) return ai?[`Giải thích lại ${({10:'vectơ',11:'cấp số cộng'})[lopCuaToi()]||'đạo hàm'} giúp tớ`,'Mẹo làm phần Đúng/Sai','Tớ hay sai dấu, làm sao?']:['Làm đề Cuối kì lớp 10','Làm đề Cuối kì lớp 12'];
@@ -1559,6 +1560,12 @@ function userSays(t){
   if(!t) return;
   if(!chat.ctx && /đề|thi/i.test(t) && !ai){ me(t); const id=/ĐGNL|năng lực/i.test(t)?'hsa-de1':/QG|quốc/i.test(t)?'tn25':/12/.test(t)?'c12':/11/.test(t)?'c11':'c10'; say('Ok, vào đề luôn! Làm xong nhớ quay lại đây nhé.'); setTimeout(()=>startExam(id),700); return; }
   me(t); store.set('asked', store.get('asked',0)+1);
+  if(ai && chat.ctx){
+    const q = chat.ctx.q;
+    if(t==='Xem lời giải từng bước' && !chat.daGiai){ chat.daGiai = true; return saySan(t, solution(q)+'\n\nCậu thấy bước nào còn lấn cấn thì nói tớ nghe nha!'); }
+    // Chỉ dùng cách giảng thứ hai khi cậu ấy chưa hỏi AI câu nào, vì sau đó "chưa hiểu" là nói về câu AI vừa trả lời.
+    if(t==='Tớ chưa hiểu' && q.alt && !chat.altN && !chat.daHoiAI){ chat.altN++; return saySan(t, `Không sao cả, tớ thử giải thích theo cách khác nhé:\n\n${q.alt}`); }
+  }
   if(ai) return askAI(t);
   setTimeout(()=>simReply(t), 450);
 }
@@ -1621,22 +1628,27 @@ Nguyên tắc dạy: khi học sinh hỏi một câu hỏi hay một bài toán 
     if(q.t==='mc'||q.t==='ms') s += '\nCác phương án: '+q.o.map((o,i)=>L[i]+'. '+o).join(' | ');
     if(q.t==='tf') s += '\nCác ý: '+q.s.map((x,i)=>'abcd'[i]+') '+x.x).join(' | ');
     s += `\nHọc sinh trả lời: ${ansLabel(q,c.a)}.\nĐáp án đúng: ${rightLabel(q)}.\nLời giải tham khảo: ${q.t==='tf'?q.s.map((x,i)=>'abcd'[i]+') '+x.why).join(' '):q.t==='ms'?msWhy(q).join(' '):q.steps.join(' ')}`;
-    s += `\n\nLượt đầu tiên: ${c.g.ok?'khen học sinh đã làm đúng, hỏi xem cậu ấy muốn xem lại cách giải hay luyện bài tương tự.':'nói ngắn gọn cậu ấy đã chọn gì (đừng nói đáp án đúng), trấn an, rồi đặt MỘT câu hỏi gợi mở để học sinh tự tìm ra chỗ sai.'}`;
+    s += `\n\nHọc sinh đã xem một câu gợi ý mở đầu. Bám theo đáp án và lời giải tham khảo ở trên, đừng tự đổi đáp án.`;
   }
   return s;
 }
 async function askAI(t, img){
   const turn = {role:'user', content: t || (img ? 'Giải giúp tớ bài trong ảnh này.' : '(Học sinh vừa mở cuộc trò chuyện.)')};
   if(img) turn.image = img;
-  if(!chat.hist.length) chat.sys = aiBrief();
+  if(!chat.sys) chat.sys = aiBrief();
+  chat.daHoiAI = true;
   chat.hist.push(turn);
   chat.busy = true;
   const m = {r:'bot', t:'Crush đang soạn…', typing:true}; chat.msgs.push(m); renderChat();
   const bubble = () => document.querySelector('#msgs > :last-child .m');
+  // Bài khó AI phải nháp lâu: báo cho học sinh biết là vẫn đang làm.
+  const cho = [[8000,'Crush đang nháp và tính thử…'],[30000,'Bài này hơi khó, Crush đang kiểm tra lại từng bước…']].map(([ms,chu]) => setTimeout(()=>{ if(!m.typing) return; m.t = chu; const b = bubble(); if(b && b.classList.contains('typing')) b.textContent = chu; }, ms));
   try{
     const res = await ai(chat.hist, {system: chat.sys, hoc: hocGi(), cache:false, onText:({text})=>{ m.t=text; m.typing=false; const b=bubble(); if(b){ b.classList.remove('typing'); b.innerHTML=fmtText(text); } }});
+    cho.forEach(clearTimeout);
     m.t = res.text; m.typing=false; chat.hist.push({role:'assistant', content:res.text});
   }catch(err){
+    cho.forEach(clearTimeout);
     const code = err && err.code;
     chat.hist.pop(); chat.msgs.pop();
     if(img && code!=='not_granted' && code!=='quota'){ chat.img = img; const mm = chat.msgs[chat.msgs.length-1]; if(mm && mm.img===img) chat.msgs.pop(); }
