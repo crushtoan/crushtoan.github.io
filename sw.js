@@ -1,7 +1,7 @@
 // Giúp "Thi Điểm Cao" cài được như app và mở được khi mất mạng.
 // Sửa đề trong index.html thì KHÔNG cần đụng tệp này: có mạng là app luôn lấy bản mới nhất.
 // Chỉ tăng số VERSION khi thêm/bớt tệp trong danh sách ASSETS.
-const VERSION = 'v11';
+const VERSION = 'v12';
 const CACHE = 'tdc-' + VERSION;
 const PAGE = '/';
 const ASSETS = [
@@ -16,6 +16,9 @@ const ASSETS = [
   '/vendor/fonts/be-vietnam-pro-vietnamese-700-normal.woff2',
   '/vendor/fonts/be-vietnam-pro-vietnamese-800-normal.woff2',
   '/vendor/fonts/be-vietnam-pro.css',
+  '/vendor/fonts/dancing-script-latin-700-normal.woff2',
+  '/vendor/fonts/dancing-script-vietnamese-700-normal.woff2',
+  '/vendor/fonts/dancing-script.css',
   '/vendor/katex/auto-render.min.js',
   '/vendor/katex/fonts/KaTeX_AMS-Regular.woff2',
   '/vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2',
