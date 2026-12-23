@@ -13,6 +13,10 @@ Trong thư mục này có:
 | `de/vact-1.json` … `de/vact-6.json` | 6 đề luyện V-ACT (phần Toán học), chỉ tải khi học sinh bấm Làm bài |
 | `de/hsa-1.json` … `de/hsa-5.json` | 5 đề luyện HSA (Toán học và xử lí số liệu), chỉ tải khi học sinh bấm Làm bài |
 | `de/ct10-…json`, `de/ct11-…json`, `de/ct12-…json` | 26 đề cuối kì 1 chính thức của các trường (Kiểm tra → Toán 10, 11, 12 → Cuối kì 1 → Các đề thi chính thức) |
+| `de/ts10-….json`, `de/hinh/` | 2 đề vào 10 Đà Nẵng (chỉ phần đề) và hình vẽ |
+| `api/_cham/ts10-….json` | Lời giải và thang điểm của đề vào 10, dùng để AI chấm. Học sinh chỉ thấy sau khi nộp bài |
+| `api/cham.js` | Máy chủ nhận ảnh bài làm, nhờ AI chấm từng bước |
+| `api/_ai.js` | Phần gọi AI dùng chung cho Crush và chấm bài |
 | `api/chat.js` | Máy chủ nhỏ gọi AI trên Cloudflare. Khoá AI nằm ở đây, trình duyệt không thấy được |
 | `api/_kien-thuc.js` | Tự nhận kì 1, kì 2 theo ngày và chọn thẻ phương pháp cho Crush |
 | `the-phuong-phap/` | Thẻ phương pháp: cách giải từng dạng theo khối, kì |
@@ -131,6 +135,16 @@ Học sinh bấm **chuông** ở trên cùng (hoặc thẻ "Nhắc ôn bài mỗ
 - **Tối đa 150 máy** bật nhắc cùng lúc, vì gói miễn phí cho 5.000 lần chạy lịch mỗi tháng. Xem số máy đang bật: `https://crushtoangithubio.vercel.app/api/remind`.
 - Khoá gửi thông báo được tính từ `VAPID_SECRET`, hoặc từ `GEMINI_API_KEY` cũ nếu chưa đặt `VAPID_SECRET`. Vì vậy **đừng xoá `GEMINI_API_KEY`** trên Vercel dù Crush không còn dùng Gemini. Xoá hoặc đổi biến này thì mỗi máy phải mở app lại một lần mới nhận nhắc tiếp (app tự đăng kí lại).
 - Sửa câu nhắc: phần `TEXTS` trong `api/remind-send.js`.
+
+## Đề vào 10, AI chấm ảnh bài làm
+
+Nằm ở **Kỳ thi → Tuyển sinh 10 → Đà Nẵng**. Học sinh xem cả đề, làm ra giấy trong 120 phút, chụp ảnh từng câu (tối đa 3 ảnh mỗi câu) rồi nộp. AI chấm từng bước theo thang điểm, máy chủ tự cộng điểm.
+
+- **AI có thể đọc nhầm hoặc chấm lệch.** Trang kết quả có mục "AI đọc được gì trong ảnh" để em so lại, và nút chụp lại để chấm lại từng câu. Đừng dùng để lấy điểm chính thức.
+- **Dấu ⇔, ⇒**: chỉ nhắc, không trừ điểm. Lời dặn cho AI nằm trong hàm `loiDan` của `api/cham.js`.
+- **Sửa thang điểm**: `api/_cham/ts10-….json`, mỗi bước có `y` (ý), `d` (điểm), `nd` (nội dung). Tổng `d` của một câu phải bằng `diem` của câu đó trong `de/ts10-….json`. Sửa tệp trong `de/` thì tăng `VERSION` trong `sw.js`.
+- **Lượt AI**: chung 10.000 neuron mỗi ngày với Crush. Ước tính (chưa đo) một đề tốn khoảng 250–300 neuron, tức chừng 30 đề mỗi ngày nếu không ai hỏi Crush. Hết lượt thì ảnh vẫn giữ trên máy em, sau 7 giờ sáng hôm sau bấm Chấm tiếp.
+- Ảnh chỉ gửi tới AI để chấm, web không lưu. Kho mã công khai nên người rành kĩ thuật vẫn tìm được tệp lời giải.
 
 ## Thẻ phương pháp cho Crush
 
