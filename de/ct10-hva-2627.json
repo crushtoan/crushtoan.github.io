@@ -1,0 +1,607 @@
+{
+ "id": "ct10-hva-2627",
+ "kind": "ck",
+ "grade": 10,
+ "ki": 1,
+ "color": "#a21caf",
+ "title": "CK1 Toán 10 – THPT Hòa Vang 2026–2027",
+ "sub": "Đề chính thức, mã 357 · THPT Hòa Vang, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Hòa Vang, Đà Nẵng",
+ "namHoc": "2026–2027",
+ "maDe": "357",
+ "dapAn": {
+  "nguon": "tu-giai",
+  "ghiChu": "Đáp án và lời giải tự giải, không phải đáp án công bố của trường."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ct10-hva-2627-tn1",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B9",
+   "tenDang": "Tích của vectơ với một số trên một đường thẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho ba điểm $A,$ $B,$ $C$ được xác định như hình vẽ dưới đây, biết $BC=2AC.$ Phát biểu nào sau đây đúng?",
+   "fig": "<svg viewBox=\"0 0 300 56\" width=\"300\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"30\" y1=\"38\" x2=\"270\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"30\" cy=\"38\" r=\"3.4\" fill=\"currentColor\"/><circle cx=\"110\" cy=\"38\" r=\"3.4\" fill=\"currentColor\"/><circle cx=\"190\" cy=\"38\" r=\"3.4\" fill=\"currentColor\"/><circle cx=\"270\" cy=\"38\" r=\"3.4\" fill=\"currentColor\"/><text x=\"30\" y=\"29.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><text x=\"110\" y=\"29.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><text x=\"270\" y=\"29.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text></svg>",
+   "figAlt": "Đoạn thẳng AB được chia thành ba phần bằng nhau bởi hai điểm. Từ trái sang phải: điểm A, điểm C, một điểm không ghi tên, điểm B.",
+   "o": [
+    "$\\overrightarrow{CB}=-3\\overrightarrow{CA}.$",
+    "$\\overrightarrow{AB}=3\\overrightarrow{AC}.$",
+    "$\\overrightarrow{AB}=-3\\overrightarrow{AC}.$",
+    "$\\overrightarrow{CB}=2\\overrightarrow{CA}.$"
+   ],
+   "a": 1,
+   "hint": "Hai vectơ cùng hướng thì hệ số dương, ngược hướng thì hệ số âm. Độ dài $AB$ gấp mấy lần độ dài $AC?$",
+   "steps": [
+    "$C$ nằm giữa $A,$ $B$ và $BC=2AC$ nên $AB=AC+BC=3AC.$",
+    "$\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ cùng hướng nên $\\overrightarrow{AB}=3\\overrightarrow{AC}.$ Chọn **B**."
+   ],
+   "alt": "$\\overrightarrow{CB}$ và $\\overrightarrow{CA}$ ngược hướng, $CB=2CA$ nên $\\overrightarrow{CB}=-2\\overrightarrow{CA}.$ Phương án A đúng dấu nhưng sai hệ số, phương án D đúng hệ số nhưng sai dấu."
+  },
+  {
+   "id": "ct10-hva-2627-tn2",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B3",
+   "tenDang": "Nghiệm của bất phương trình bậc nhất hai ẩn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cặp số $(x;y)$ nào sau đây <b>không phải</b> là nghiệm của bất phương trình ${4x-3y\\le7}?$",
+   "o": [
+    "$(1;-2).$",
+    "$(1;0).$",
+    "$(-1;2).$",
+    "$(3;2).$"
+   ],
+   "a": 0,
+   "hint": "Thay từng cặp số vào vế trái rồi so với $7.$ Cẩn thận dấu khi nhân $-3$ với một số âm.",
+   "steps": [
+    "Ở A: $4\\cdot1-3\\cdot(-2)=10\\gt7$ nên $(1;-2)$ không phải là nghiệm.",
+    "Vế trái ở B, C, D lần lượt bằng $4;$ $-10;$ $6,$ đều không vượt quá $7$ nên ba cặp số này là nghiệm. Chọn **A**."
+   ],
+   "alt": "Lỗi hay gặp: tính $4\\cdot1-3\\cdot(-2)$ thành $4-6=-2$ rồi bỏ qua phương án A."
+  },
+  {
+   "id": "ct10-hva-2627-tn3",
+   "t": "mc",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Số tập con của một tập hợp",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tập hợp $A={\\{x\\in\\mathbb{R}\\mid x^2+1=0\\}}.$ Số tập hợp con của tập hợp $A$ là",
+   "o": [
+    "$3.$",
+    "$0.$",
+    "$1.$",
+    "$2.$"
+   ],
+   "a": 2,
+   "hint": "Phương trình $x^2+1=0$ có nghiệm thực không? Từ đó $A$ có bao nhiêu phần tử?",
+   "steps": [
+    "$x^2+1\\ge1\\gt0$ với mọi $x\\in\\mathbb{R}$ nên $A=\\varnothing.$",
+    "Tập rỗng chỉ có một tập con là chính nó. Vậy số tập con của $A$ là $1.$ Chọn **C**."
+   ],
+   "alt": "Tập hợp có $n$ phần tử thì có $2^n$ tập con. Ở đây $n=0$ nên có $2^0=1$ tập con, không phải $0.$"
+  },
+  {
+   "id": "ct10-hva-2627-tn4",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "10B13",
+   "tenDang": "Cỡ mẫu và mốt của mẫu số liệu",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Điểm kiểm tra thường xuyên môn Toán của một nhóm học sinh được ghi lại như sau: $6;$ $7;$ $8;$ $7;$ $9;$ $7;$ $10;$ $8.$ Cỡ mẫu $n$ và mốt $M_o$ của mẫu số liệu trên lần lượt là",
+   "o": [
+    "$n=7$ và $M_o=7.$",
+    "$n=8$ và $M_o=8.$",
+    "$n=8$ và $M_o=10.$",
+    "$n=8$ và $M_o=7.$"
+   ],
+   "a": 3,
+   "hint": "Cỡ mẫu là số giá trị của mẫu, giá trị lặp lại vẫn đếm đủ. Mốt là giá trị xuất hiện nhiều lần nhất.",
+   "steps": [
+    "Mẫu có $8$ giá trị nên $n=8.$",
+    "Giá trị $7$ xuất hiện $3$ lần, nhiều nhất, nên $M_o=7.$ Chọn **D**."
+   ],
+   "alt": "Giá trị $8$ chỉ xuất hiện $2$ lần nên không phải là mốt. Chọn $M_o=10$ là nhầm mốt với giá trị lớn nhất."
+  },
+  {
+   "id": "ct10-hva-2627-tn5",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B9",
+   "tenDang": "Hệ thức vectơ của trung điểm đoạn thẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho đoạn thẳng $AB$ có $M$ là trung điểm và $I$ là một điểm bất kì. Khẳng định nào sau đây là <b>đúng</b>?",
+   "o": [
+    "$\\overrightarrow{IA}+\\overrightarrow{IB}=2\\overrightarrow{IM}.$",
+    "$\\overrightarrow{IA}-\\overrightarrow{IB}=2\\overrightarrow{IM}.$",
+    "$\\overrightarrow{IA}+\\overrightarrow{IB}=\\overrightarrow{IM}.$",
+    "$\\overrightarrow{MA}+\\overrightarrow{MB}=\\overrightarrow{AB}.$"
+   ],
+   "a": 0,
+   "hint": "$M$ là trung điểm của $AB$ thì $\\overrightarrow{MA}+\\overrightarrow{MB}=\\vec0.$ Hãy chèn điểm $M$ vào $\\overrightarrow{IA}$ và $\\overrightarrow{IB}.$",
+   "steps": [
+    "$\\overrightarrow{IA}+\\overrightarrow{IB}=\\big(\\overrightarrow{IM}+\\overrightarrow{MA}\\big)+\\big(\\overrightarrow{IM}+\\overrightarrow{MB}\\big)$ $=2\\overrightarrow{IM}+\\big(\\overrightarrow{MA}+\\overrightarrow{MB}\\big).$",
+    "$M$ là trung điểm của $AB$ nên $\\overrightarrow{MA}+\\overrightarrow{MB}=\\vec0.$ Vậy $\\overrightarrow{IA}+\\overrightarrow{IB}=2\\overrightarrow{IM}.$ Chọn **A**."
+   ],
+   "alt": "Loại nhanh: B sai vì $\\overrightarrow{IA}-\\overrightarrow{IB}=\\overrightarrow{BA},$ D sai vì $\\overrightarrow{MA}+\\overrightarrow{MB}=\\vec0.$ Cho $I$ trùng $A$ thì $\\overrightarrow{IA}+\\overrightarrow{IB}=\\overrightarrow{AB}=2\\overrightarrow{AM},$ loại nốt C."
+  },
+  {
+   "id": "ct10-hva-2627-tn6",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B9",
+   "tenDang": "Hướng và độ dài của vectơ ka",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho số thực $k\\lt0$ và vectơ $\\vec a\\ne\\vec0.$ Khẳng định nào sau đây là <b>đúng</b> về vectơ $k\\vec a?$",
+   "o": [
+    "Vectơ $k\\vec a$ cùng hướng với $\\vec a$ và có độ dài bằng $|k|\\cdot|\\vec a|.$",
+    "Vectơ $k\\vec a$ cùng hướng với $\\vec a$ và có độ dài bằng $-k\\cdot|\\vec a|.$",
+    "Vectơ $k\\vec a$ ngược hướng với $\\vec a$ và có độ dài bằng $|k|\\cdot|\\vec a|.$",
+    "Vectơ $k\\vec a$ ngược hướng với $\\vec a$ và có độ dài bằng $k\\cdot|\\vec a|.$"
+   ],
+   "a": 2,
+   "hint": "$k\\lt0$ thì $k\\vec a$ cùng hướng hay ngược hướng với $\\vec a?$ Độ dài của một vectơ có thể là số âm không?",
+   "steps": [
+    "$k\\lt0$ nên $k\\vec a$ ngược hướng với $\\vec a.$",
+    "Độ dài của $k\\vec a$ bằng $|k|\\cdot|\\vec a|$ với mọi số thực $k.$ Chọn **C**."
+   ],
+   "alt": "Phương án D sai vì $k\\lt0$ thì $k\\cdot|\\vec a|\\lt0,$ mà độ dài không thể âm. Phương án A, B ghi đúng độ dài (khi $k\\lt0$ thì $|k|=-k)$ nhưng sai hướng."
+  },
+  {
+   "id": "ct10-hva-2627-tn7",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B10",
+   "tenDang": "Độ dài của vectơ trong mặt phẳng toạ độ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng toạ độ $Oxy,$ cho hai điểm $A(2;-1)$ và $B(-1;3).$ Độ dài của vectơ $\\overrightarrow{AB}$ là",
+   "o": [
+    "$|\\overrightarrow{AB}|=\\sqrt{13}.$",
+    "$|\\overrightarrow{AB}|=5.$",
+    "$|\\overrightarrow{AB}|=13.$",
+    "$|\\overrightarrow{AB}|=\\sqrt5.$"
+   ],
+   "a": 1,
+   "hint": "Lấy toạ độ điểm cuối trừ toạ độ điểm đầu để có $\\overrightarrow{AB},$ rồi tính độ dài.",
+   "steps": [
+    "$\\overrightarrow{AB}=\\left(-1-2;\\ 3-(-1)\\right)=(-3;4).$",
+    "$|\\overrightarrow{AB}|=\\sqrt{(-3)^2+4^2}=5.$ Chọn **B**."
+   ],
+   "alt": "Phương án A do quên đổi dấu ở tung độ: lấy $3-1=2$ nên ra $\\sqrt{(-3)^2+2^2}=\\sqrt{13}.$"
+  },
+  {
+   "id": "ct10-hva-2627-tn8",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Giá trị lượng giác của hai góc bù nhau",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các đẳng thức sau, đẳng thức nào đúng?",
+   "o": [
+    "$\\sin(180^\\circ-\\alpha)=-\\sin\\alpha.$",
+    "$\\sin(180^\\circ-\\alpha)=-\\cos\\alpha.$",
+    "$\\sin(180^\\circ-\\alpha)=\\cos\\alpha.$",
+    "$\\sin(180^\\circ-\\alpha)=\\sin\\alpha.$"
+   ],
+   "a": 3,
+   "hint": "$\\alpha$ và $180^\\circ-\\alpha$ là hai góc bù nhau. Trong bốn giá trị lượng giác, giá trị nào của hai góc bù nhau bằng nhau?",
+   "steps": [
+    "Hai góc bù nhau có sin bằng nhau nên $\\sin(180^\\circ-\\alpha)=\\sin\\alpha.$ Chọn **D**."
+   ],
+   "alt": "Thử với $\\alpha=30^\\circ{:}$ $\\sin150^\\circ=\\dfrac12=\\sin30^\\circ.$ Đừng nhầm với hai góc phụ nhau: $\\sin(90^\\circ-\\alpha)=\\cos\\alpha.$"
+  },
+  {
+   "id": "ct10-hva-2627-tn9",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Tính đúng sai của mệnh đề chứa kí hiệu ∀, ∃",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Mệnh đề nào sau là mệnh đề <b>sai</b>?",
+   "o": [
+    "$\\forall x\\in\\mathbb{R}:\\ x^2\\gt0.$",
+    "$\\forall n\\in\\mathbb{N}:\\ n\\le2n.$",
+    "$\\exists x\\in\\mathbb{R}:\\ x\\gt x^2.$",
+    "$\\exists n\\in\\mathbb{N}:\\ n^2=n.$"
+   ],
+   "a": 0,
+   "hint": "Mệnh đề chứa $\\forall$ sẽ sai nếu chỉ ra được một giá trị không thoả mãn.",
+   "steps": [
+    "Với $x=0$ thì $x^2=0,$ không lớn hơn $0.$ Vậy mệnh đề ở A sai.",
+    "B đúng vì $2n-n=n\\ge0$ với mọi $n\\in\\mathbb{N}.$ C đúng, chẳng hạn $x=0{,}5$ thì $x^2=0{,}25\\lt0{,}5.$ D đúng, chẳng hạn $n=1$ thì $1^2=1.$ Chọn **A**."
+   ],
+   "alt": "Mệnh đề đúng phải là $\\text{“}\\forall x\\in\\mathbb{R}:\\ x^2\\ge0\\text{”}.$ Gặp $x^2\\gt0$ thì luôn thử $x=0$ trước."
+  },
+  {
+   "id": "ct10-hva-2627-tn10",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "10B12",
+   "tenDang": "Quy tròn số gần đúng theo độ chính xác",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho số gần đúng $a=3548271$ với độ chính xác $d=400.$ Số quy tròn của số $a$ là",
+   "o": [
+    "$3550000.$",
+    "$3549000.$",
+    "$3548000.$",
+    "$3548300.$"
+   ],
+   "a": 2,
+   "hint": "Quy tròn đến hàng thấp nhất mà $d$ nhỏ hơn một đơn vị của hàng đó.",
+   "steps": [
+    "$100\\lt d=400\\lt1000$ nên ta quy tròn $a$ đến hàng nghìn.",
+    "Chữ số hàng trăm của $a$ là $2\\lt5$ nên số quy tròn là $3548000.$ Chọn **C**."
+   ],
+   "alt": "Phương án D quy tròn đến hàng trăm, đúng hàng của chữ số $4$ trong $d.$ Đây là lỗi hay gặp nhất: phải lùi lên một hàng."
+  },
+  {
+   "id": "ct10-hva-2627-tn11",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "10B13",
+   "tenDang": "Trung vị của mẫu số liệu",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Thời gian (đơn vị: phút) để $6$ học sinh hoàn thành một bài thực hành đã được sắp xếp theo thứ tự không giảm như sau: $12;$ $15;$ $18;$ $20;$ $24;$ $29.$ Trung vị của mẫu số liệu trên là",
+   "o": [
+    "$19{,}5.$",
+    "$19.$",
+    "$18.$",
+    "$20.$"
+   ],
+   "a": 1,
+   "hint": "Mẫu có $6$ giá trị (số chẵn) thì trung vị là trung bình cộng của hai giá trị đứng giữa.",
+   "steps": [
+    "Hai giá trị đứng giữa là giá trị thứ $3$ và thứ $4,$ tức là $18$ và $20.$",
+    "$M_e=\\dfrac{18+20}2=19$ (phút). Chọn **B**."
+   ],
+   "alt": "Chọn $18$ hoặc $20$ là mới lấy một trong hai giá trị đứng giữa. Trung vị cũng khác số trung bình: ở mẫu này $\\overline x=\\dfrac{118}6\\approx19{,}7.$"
+  },
+  {
+   "id": "ct10-hva-2627-tn12",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Diện tích tam giác biết hai cạnh và góc xen giữa",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ có ${AB=2},$ ${AC=4}$ và $\\widehat{BAC}=30^\\circ.$ Diện tích của tam giác $ABC$ là",
+   "o": [
+    "$4\\sqrt3.$",
+    "$4.$",
+    "$2\\sqrt3.$",
+    "$2.$"
+   ],
+   "a": 3,
+   "hint": "Biết hai cạnh và góc xen giữa thì $S=\\dfrac12\\cdot AB\\cdot AC\\cdot\\sin A.$",
+   "steps": [
+    "$S=\\dfrac12\\cdot AB\\cdot AC\\cdot\\sin\\widehat{BAC}$ $=\\dfrac12\\cdot2\\cdot4\\cdot\\sin30^\\circ$ $=\\dfrac12\\cdot2\\cdot4\\cdot\\dfrac12=2.$ Chọn **D**."
+   ],
+   "alt": "Phương án B do quên hệ số $\\dfrac12$ ở đầu công thức. Phương án C do dùng nhầm $\\cos30^\\circ=\\dfrac{\\sqrt3}2$ thay cho $\\sin30^\\circ.$"
+  },
+  {
+   "id": "ct10-hva-2627-ds1",
+   "t": "tf",
+   "topic": "Vectơ",
+   "dang": "10B9",
+   "tenDang": "Phân tích vectơ theo hai vectơ, độ dài tổng hai vectơ",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ vuông tại $A$ có ${AB=6},$ ${AC=8}.$ Gọi $M$ là trung điểm của cạnh $BC,$ $G$ là trọng tâm tam giác $ABC$ và $N$ là điểm thuộc cạnh $AC$ sao cho $\\overrightarrow{AN}=\\dfrac14\\overrightarrow{AC}.$",
+   "s": [
+    {
+     "x": "Hai vectơ $\\overrightarrow{AG}$ và $\\overrightarrow{GM}$ ngược hướng.",
+     "a": false,
+     "why": "$G$ nằm giữa $A$ và $M,$ $AG=2GM$ nên $\\overrightarrow{AG}=2\\overrightarrow{GM}.$ Hai vectơ này cùng hướng."
+    },
+    {
+     "x": "$\\overrightarrow{AB}+\\overrightarrow{AC}=2\\overrightarrow{AM}.$",
+     "a": true,
+     "why": "$M$ là trung điểm của $BC$ nên $\\overrightarrow{AB}+\\overrightarrow{AC}=2\\overrightarrow{AM}.$"
+    },
+    {
+     "x": "Biểu thị vectơ $\\overrightarrow{GN}$ theo hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ ta được $\\overrightarrow{GN}=-\\dfrac13\\overrightarrow{AB}-\\dfrac1{12}\\overrightarrow{AC}.$",
+     "a": true,
+     "why": "$\\overrightarrow{AG}=\\dfrac23\\overrightarrow{AM}=\\dfrac13\\overrightarrow{AB}+\\dfrac13\\overrightarrow{AC}.$ Do đó $\\overrightarrow{GN}=\\overrightarrow{AN}-\\overrightarrow{AG}$ $=\\dfrac14\\overrightarrow{AC}-\\dfrac13\\overrightarrow{AB}-\\dfrac13\\overrightarrow{AC}$ $=-\\dfrac13\\overrightarrow{AB}-\\dfrac1{12}\\overrightarrow{AC}.$"
+    },
+    {
+     "x": "Độ dài của vectơ $\\overrightarrow{AB}+\\overrightarrow{AC}$ bằng $10.$",
+     "a": true,
+     "why": "$|\\overrightarrow{AB}+\\overrightarrow{AC}|=2AM.$ Trong tam giác vuông, trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền nên $2AM=BC=\\sqrt{6^2+8^2}=10.$"
+    }
+   ],
+   "hint": "Ý c): $\\overrightarrow{GN}=\\overrightarrow{AN}-\\overrightarrow{AG}$ và $\\overrightarrow{AG}=\\dfrac13\\big(\\overrightarrow{AB}+\\overrightarrow{AC}\\big).$ Ý d): dùng kết quả ý b).",
+   "alt": "Kiểm tra ý c) bằng toạ độ: đặt $A(0;0),$ $B(6;0),$ $C(0;8)$ thì $G\\left(2;\\dfrac83\\right)\\!,$ $N(0;2).$ Khi đó $\\overrightarrow{GN}=\\left(-2;-\\dfrac23\\right)\\!,$ đúng bằng $-\\dfrac13\\overrightarrow{AB}-\\dfrac1{12}\\overrightarrow{AC}.$"
+  },
+  {
+   "id": "ct10-hva-2627-ds2",
+   "t": "tf",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Định lí sin, định lí côsin và độ dài đường trung tuyến",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ có ${BC=26},$ ${AB=10\\sqrt2}$ và $\\widehat A=135^\\circ.$ Xét tính đúng sai của các khẳng định sau:",
+   "s": [
+    {
+     "x": "Bán kính đường tròn ngoại tiếp tam giác $ABC$ bằng $13\\sqrt2.$",
+     "a": true,
+     "why": "Theo định lí sin: $2R=\\dfrac{BC}{\\sin A}=\\dfrac{26}{\\sin135^\\circ}=26\\sqrt2$ nên $R=13\\sqrt2.$"
+    },
+    {
+     "x": "$\\cos C\\gt0.$",
+     "a": true,
+     "why": "Góc $A$ tù nên góc $C$ nhọn. Do đó $\\cos C\\gt0.$"
+    },
+    {
+     "x": "$BC^2=AB^2+AC^2+2\\cdot AB\\cdot AC\\cdot\\cos A.$",
+     "a": false,
+     "why": "Định lí côsin là $BC^2=AB^2+AC^2-2\\cdot AB\\cdot AC\\cdot\\cos A.$ Vì $\\cos135^\\circ\\ne0$ nên đổi dấu trừ thành dấu cộng thì đẳng thức sai."
+    },
+    {
+     "x": "Gọi $M$ là trung điểm của cạnh $BC.$ Khi đó độ dài đoạn thẳng $AM$ nhỏ hơn $5.$",
+     "a": false,
+     "why": "Theo định lí côsin: $26^2=200+AC^2+20\\cdot AC$ $\\Leftrightarrow AC^2+20\\cdot AC-476=0,$ suy ra $AC=14.$ Khi đó $AM^2=\\dfrac{AB^2+AC^2}2-\\dfrac{BC^2}4$ $=\\dfrac{200+196}2-169=29$ nên $AM=\\sqrt{29}\\approx5{,}39\\gt5.$"
+    }
+   ],
+   "hint": "Ý d): tìm $AC$ từ định lí côsin (được một phương trình bậc hai), rồi dùng công thức độ dài đường trung tuyến.",
+   "alt": "Cách khác cho ý d): $2\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{AC}$ nên $4AM^2=AB^2+AC^2+2\\cdot AB\\cdot AC\\cdot\\cos A$ $=200+196-280=116,$ suy ra $AM^2=29.$"
+  },
+  {
+   "id": "ct10-hva-2627-tln1",
+   "t": "sa",
+   "topic": "Thống kê",
+   "dang": "10B13",
+   "tenDang": "Số trung bình của mẫu số liệu cho bằng bảng tần số",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Bảng sau cho biết thời gian chạy cự li 100 m của các bạn trong lớp 10A (đơn vị: giây). Hãy tính thời gian chạy trung bình cự li 100 m của các bạn trong lớp (kết quả làm tròn đến hàng phần mười).",
+   "fig": "<table class=\"qtb\"><tr><th>Thời gian</th><th>Số bạn</th></tr><tr><th>12</th><td>7</td></tr><tr><th>13</th><td>8</td></tr><tr><th>14</th><td>12</td></tr><tr><th>15</th><td>6</td></tr><tr><th>16</th><td>7</td></tr><tr><th>17</th><td>5</td></tr></table>",
+   "figAlt": "Bảng số liệu. Thời gian: 12; 13; 14; 15; 16; 17. Số bạn: 7; 8; 12; 6; 7; 5.",
+   "a": 14.3,
+   "hint": "Mỗi giá trị thời gian phải nhân với số bạn tương ứng. Cỡ mẫu là tổng số bạn, không phải số cột.",
+   "steps": [
+    "Số bạn trong lớp: $7+8+12+6+7+5=45.$",
+    "Tổng thời gian: $12\\cdot7+13\\cdot8+14\\cdot12+15\\cdot6+16\\cdot7+17\\cdot5=643$ (giây).",
+    "Thời gian chạy trung bình: $\\overline x=\\dfrac{643}{45}\\approx14{,}3$ (giây)."
+   ],
+   "alt": "Cộng sáu giá trị thời gian rồi chia cho $6$ được $14{,}5$ là sai, vì đã bỏ qua số bạn ở mỗi cột."
+  },
+  {
+   "id": "ct10-hva-2627-tln2",
+   "t": "sa",
+   "topic": "Vectơ",
+   "dang": "10B10",
+   "tenDang": "Điểm cách đều ba điểm trong mặt phẳng toạ độ",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Trên bản đồ số gắn hệ trục toạ độ $Oxy$ (đơn vị trên mỗi trục là 1 km), ba trạm cảnh báo cháy rừng tự động được đặt tại các vị trí $A(0;5),$ $B(8;1)$ và $C(-1;-2).$ Ban quản lí rừng dự định xây dựng một trạm chỉ huy trung tâm tại vị trí cách đều cả ba trạm cảnh báo $A,$ $B,$ $C.$ Hỏi bán kính phủ sóng tối thiểu (tính theo kilômét) của trạm chỉ huy để phát tín hiệu tới cả ba trạm cảnh báo là bao nhiêu?",
+   "a": 5,
+   "hint": "Trạm chỉ huy $I(x;y)$ cách đều ba trạm nên $IA^2=IB^2$ và $IA^2=IC^2.$ Khai triển thì $x^2,$ $y^2$ triệt tiêu hết.",
+   "steps": [
+    "Gọi $I(x;y)$ là vị trí của trạm chỉ huy, $IA=IB=IC.$",
+    "$IA^2=IB^2{:}$ $x^2+(y-5)^2=(x-8)^2+(y-1)^2$ $\\Leftrightarrow2x-y=5.$",
+    "$IA^2=IC^2{:}$ $x^2+(y-5)^2=(x+1)^2+(y+2)^2$ $\\Leftrightarrow x+7y=10.$",
+    "Giải hệ hai phương trình được $x=3,$ $y=1,$ tức là $I(3;1).$",
+    "Bán kính phủ sóng tối thiểu là $IA=\\sqrt{(-3)^2+4^2}=5$ (km)."
+   ],
+   "alt": "Thử lại: $IB=\\sqrt{5^2+0^2}=5$ và $IC=\\sqrt{(-4)^2+(-3)^2}=5.$ Điểm $I$ chính là tâm đường tròn ngoại tiếp tam giác $ABC.$"
+  },
+  {
+   "id": "ct10-hva-2627-tln3",
+   "t": "sa",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Phần bù của một tập hợp",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hai tập hợp $A=\\{1;3;5;7\\}$ và $E={\\{n\\in\\mathbb{N}\\mid n\\le8\\}}.$ Số phần tử của tập hợp $C_EA$ là bao nhiêu?",
+   "a": 5,
+   "hint": "$C_EA$ gồm các phần tử thuộc $E$ mà không thuộc $A.$ Nhớ rằng $0\\in\\mathbb{N}.$",
+   "steps": [
+    "$E=\\{0;1;2;3;4;5;6;7;8\\}$ có $9$ phần tử và $A\\subset E.$",
+    "$C_EA=E\\setminus A=\\{0;2;4;6;8\\},$ có $5$ phần tử."
+   ],
+   "alt": "Quên số $0$ sẽ chỉ đếm được $4$ phần tử. Đếm nhanh: vì $A\\subset E$ nên số phần tử là $9-4=5.$"
+  },
+  {
+   "id": "ct10-hva-2627-tln4",
+   "t": "sa",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Tối ưu chi phí bằng hệ bất phương trình",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một cơ sở dinh dưỡng thể thao phối trộn hai loại gói hạt hữu cơ loại $A$ và loại $B$ để tạo ra một khẩu phần năng lượng cho vận động viên:<br> • Mỗi gói loại $A$ cung cấp 6 g đạm, 3 g chất xơ và có giá $15$ nghìn đồng.<br> • Mỗi gói loại $B$ cung cấp 3 g đạm, 3 g chất xơ và có giá $12$ nghìn đồng.<br> Khẩu phần cần cung cấp tối thiểu 24 g đạm, tối thiểu 18 g chất xơ và tổng số gói hai loại dùng để phối trộn không vượt quá $10$ gói. Hỏi chi phí thấp nhất (tính theo nghìn đồng) để pha chế một khẩu phần thoả mãn yêu cầu trên là bao nhiêu?",
+   "a": 78,
+   "hint": "Gọi $x,$ $y$ là số gói loại $A,$ loại $B.$ Lập hệ bất phương trình rồi tính $F=15x+12y$ tại các đỉnh của miền nghiệm.",
+   "steps": [
+    "Gọi $x,$ $y$ lần lượt là số gói loại $A,$ loại $B$ $(x,y\\in\\mathbb{N}).$ Lượng đạm: $6x+3y\\ge24$ $\\Leftrightarrow2x+y\\ge8.$ Lượng chất xơ: $3x+3y\\ge18$ $\\Leftrightarrow x+y\\ge6.$ Tổng số gói: $x+y\\le10.$",
+    "Chi phí là $F=15x+12y$ (nghìn đồng). Miền nghiệm là miền ngũ giác có năm đỉnh $(2;4),$ $(6;0),$ $(10;0),$ $(0;10),$ $(0;8).$",
+    "$F(2;4)=78;$ $F(6;0)=90;$ $F(10;0)=150;$ $F(0;10)=120;$ $F(0;8)=96.$",
+    "Chi phí thấp nhất là $78$ nghìn đồng, khi dùng $2$ gói loại $A$ và $4$ gói loại $B.$"
+   ],
+   "alt": "Cách nhanh, không cần vẽ miền nghiệm: $15x+12y=3(2x+y)+9(x+y)$ $\\ge3\\cdot8+9\\cdot6=78.$ Dấu bằng xảy ra khi $2x+y=8$ và $x+y=6,$ tức là $x=2,$ $y=4.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ct10-hva-2627-tl1",
+   "t": "tl",
+   "topic": "Vectơ",
+   "dang": "10B9",
+   "tenDang": "Chứng minh đẳng thức vectơ, tính tích vô hướng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Làm hai ý sau (hai ý độc lập với nhau).",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Cho tứ giác $ABCD$ có $I,$ $J$ lần lượt là trung điểm của các cạnh $AB$ và $CD.$ Chứng minh $\\overrightarrow{AC}+\\overrightarrow{BD}=2\\overrightarrow{IJ}.$",
+     "diem": null,
+     "dapAn": "Chèn hai điểm $I,$ $J$ vào $\\overrightarrow{AC}$ và $\\overrightarrow{BD}$ rồi cộng lại.",
+     "steps": [
+      "Theo quy tắc ba điểm: $\\overrightarrow{AC}=\\overrightarrow{AI}+\\overrightarrow{IJ}+\\overrightarrow{JC}$ và $\\overrightarrow{BD}=\\overrightarrow{BI}+\\overrightarrow{IJ}+\\overrightarrow{JD}.$",
+      "Cộng theo vế: $\\overrightarrow{AC}+\\overrightarrow{BD}=2\\overrightarrow{IJ}+\\big(\\overrightarrow{AI}+\\overrightarrow{BI}\\big)+\\big(\\overrightarrow{JC}+\\overrightarrow{JD}\\big).$",
+      "$I$ là trung điểm của $AB$ nên $\\overrightarrow{AI}+\\overrightarrow{BI}=\\vec0.$ $J$ là trung điểm của $CD$ nên $\\overrightarrow{JC}+\\overrightarrow{JD}=\\vec0.$ Vậy $\\overrightarrow{AC}+\\overrightarrow{BD}=2\\overrightarrow{IJ}.$"
+     ],
+     "cham": [
+      0.25,
+      0,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Cho tam giác đều $ABC$ có cạnh bằng $6.$ Tính tích vô hướng $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}.$",
+     "diem": null,
+     "dapAn": "$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=-18.$",
+     "steps": [
+      "Góc giữa hai vectơ: $\\big(\\overrightarrow{AB},\\overrightarrow{BC}\\big)=180^\\circ-\\widehat{ABC}=120^\\circ.$",
+      "$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=AB\\cdot BC\\cdot\\cos120^\\circ$ $=6\\cdot6\\cdot\\left(-\\dfrac12\\right)=-18.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": -18,
+     "donVi": null
+    }
+   ],
+   "hint": "Ý a): dùng quy tắc ba điểm để đưa $\\overrightarrow{IJ}$ vào. Ý b): hai vectơ $\\overrightarrow{AB},$ $\\overrightarrow{BC}$ không chung điểm đầu nên góc giữa chúng không phải là góc $B$ của tam giác.",
+   "alt": "Cách khác cho ý b): $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=-\\overrightarrow{BA}\\cdot\\overrightarrow{BC}$ $=-6\\cdot6\\cdot\\cos60^\\circ=-18.$ Lấy luôn góc $60^\\circ$ cho $\\overrightarrow{AB},$ $\\overrightarrow{BC}$ sẽ ra $18,$ sai dấu."
+  },
+  {
+   "id": "ct10-hva-2627-tl2",
+   "t": "tl",
+   "topic": "Vectơ",
+   "dang": "10B11",
+   "tenDang": "Toạ độ hoá bài toán hai đường ống vuông góc",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Một khu nhà kính nông nghiệp công nghệ cao có mặt nền dạng tam giác đều $ABC$ cạnh 30 m. Trên cạnh $BC,$ kĩ sư lắp đặt một trạm van nước tại điểm $M$ cách đỉnh $C$ một đoạn 10 m (hình dưới).",
+   "fig": "<svg viewBox=\"0 0 344 292\" width=\"344\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M164.5 28.4 L40 244 L289 244Z\" fill=\"currentColor\" fill-opacity=\"0.07\" stroke=\"currentColor\" stroke-width=\"1.9\"/><line x1=\"164.5\" y1=\"28.4\" x2=\"206\" y2=\"244\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.4\"/><line x1=\"40\" y1=\"244\" x2=\"264.1\" y2=\"200.9\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.4\"/><path d=\"M198 202.4 L208.8 200.3 L210.9 211.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"225.1\" y=\"196.2\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">90°</text><text x=\"198.2\" y=\"136.2\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" transform=\"rotate(79.1 198.2 136.2)\" fill=\"currentColor\">tuyến ống AM</text><text x=\"133.1\" y=\"214.9\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" transform=\"rotate(-10.9 133.1 214.9)\" fill=\"currentColor\">tuyến ống BN</text><path d=\"M25.3 235.5 L26.7 227.1 L31.9 230.1Z\" fill=\"currentColor\"/><path d=\"M149.8 19.9 L148.4 28.3 L143.2 25.3Z\" fill=\"currentColor\"/><line x1=\"145.8\" y1=\"26.8\" x2=\"29.3\" y2=\"228.6\" stroke=\"currentColor\" stroke-width=\"1.1\"/><line x1=\"161.5\" y1=\"26.4\" x2=\"149.8\" y2=\"19.9\" stroke=\"currentColor\" stroke-width=\"0.9\"/><line x1=\"37\" y1=\"242\" x2=\"25.3\" y2=\"235.5\" stroke=\"currentColor\" stroke-width=\"0.9\"/><text x=\"78.5\" y=\"123.7\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" transform=\"rotate(-60 78.5 123.7)\" fill=\"currentColor\">30 m</text><path d=\"M299.4 238 L293.5 233.3 L298.3 230.5Z\" fill=\"currentColor\"/><path d=\"M274.5 194.9 L280.4 199.5 L275.6 202.3Z\" fill=\"currentColor\"/><line x1=\"278\" y1=\"200.9\" x2=\"295.9\" y2=\"231.9\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"296.9\" y=\"216.4\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" font-weight=\"700\" fill=\"var(--acc,#f2522e)\">?</text><path d=\"M289 260 L281 263 L281 257Z\" fill=\"currentColor\"/><path d=\"M206 260 L214 257 L214 263Z\" fill=\"currentColor\"/><line x1=\"214\" y1=\"260\" x2=\"281\" y2=\"260\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"230.9\" y=\"253.3\" width=\"33.1\" height=\"14.6\" fill=\"var(--card,#fff)\"/><text x=\"247.5\" y=\"264\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">10 m</text><path d=\"M289 281 L281 284 L281 278Z\" fill=\"currentColor\"/><path d=\"M40 281 L48 278 L48 284Z\" fill=\"currentColor\"/><line x1=\"48\" y1=\"281\" x2=\"281\" y2=\"281\" stroke=\"currentColor\" stroke-width=\"1.1\"/><rect x=\"146.8\" y=\"274\" width=\"35.4\" height=\"15.7\" fill=\"var(--card,#fff)\"/><text x=\"164.5\" y=\"285.5\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">30 m</text><line x1=\"40\" y1=\"248\" x2=\"40\" y2=\"287\" stroke=\"currentColor\" stroke-width=\"0.9\"/><line x1=\"289\" y1=\"248\" x2=\"289\" y2=\"287\" stroke=\"currentColor\" stroke-width=\"0.9\"/><line x1=\"206\" y1=\"248\" x2=\"206\" y2=\"266\" stroke=\"currentColor\" stroke-width=\"0.9\"/><circle cx=\"164.5\" cy=\"28.4\" r=\"2.8\" fill=\"currentColor\"/><circle cx=\"40\" cy=\"244\" r=\"2.8\" fill=\"currentColor\"/><circle cx=\"289\" cy=\"244\" r=\"2.8\" fill=\"currentColor\"/><circle cx=\"206\" cy=\"244\" r=\"4\" fill=\"var(--acc,#f2522e)\"/><circle cx=\"264.1\" cy=\"200.9\" r=\"4\" fill=\"var(--acc,#f2522e)\"/><text x=\"164.5\" y=\"20.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><text x=\"27\" y=\"254.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><text x=\"303\" y=\"254.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><text x=\"197\" y=\"264.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><text x=\"186\" y=\"264\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">trạm van nước</text><text x=\"275.1\" y=\"194.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">N</text><text x=\"284.1\" y=\"167.9\" text-anchor=\"start\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">đầu nối</text><text x=\"284.1\" y=\"181.9\" text-anchor=\"start\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">kĩ thuật</text></svg>",
+   "figAlt": "Mặt nền nhà kính là tam giác đều ABC cạnh 30 m, A ở trên, cạnh BC nằm ngang. Trạm van nước M nằm trên cạnh BC, cách C 10 m. Đầu nối kĩ thuật N nằm trên cạnh AC, khoảng cách từ N đến C chưa biết. Hai tuyến ống AM và BN cắt nhau và tạo thành góc 90 độ.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Chọn hệ trục toạ độ $Oxy$ có gốc $O$ là trung điểm của cạnh $BC,$ tia $OC$ trùng với tia $Ox$ và tia $OA$ trùng với tia $Oy.$ Hãy tìm toạ độ các điểm $A,$ $B,$ $C,$ $M.$",
+     "diem": null,
+     "dapAn": "$A\\left(0;15\\sqrt3\\right)\\!,$ $B(-15;0),$ $C(15;0),$ $M(5;0).$",
+     "steps": [
+      "$O$ là trung điểm của $BC$ và $BC=30$ nên $OB=OC=15.$ Vậy $B(-15;0),$ $C(15;0).$",
+      "$OA$ là đường cao của tam giác đều cạnh $30$ nên $OA=\\dfrac{30\\sqrt3}2=15\\sqrt3.$ Vậy $A\\left(0;15\\sqrt3\\right)\\!.$",
+      "$M$ thuộc cạnh $BC$ và $MC=10$ nên $M$ nằm giữa $O,$ $C$ và $OM=15-10=5.$ Vậy $M(5;0).$"
+     ],
+     "cham": [
+      0,
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Đội thi công cần lắp một đầu nối kĩ thuật $N$ trên cạnh $AC$ sao cho hai tuyến ống dẫn nước thẳng $AM$ và $BN$ vuông góc với nhau (để lắp khớp nối chữ thập $90^\\circ$ tiêu chuẩn). Hỏi đầu nối kĩ thuật $N$ phải đặt cách đỉnh $C$ bao nhiêu mét?",
+     "diem": null,
+     "dapAn": "$CN=6\\ \\mathrm{m}.$",
+     "steps": [
+      "$N$ thuộc cạnh $AC$ nên $\\overrightarrow{CN}=t\\overrightarrow{CA}$ ${(0\\le t\\le1)}.$ Vì $\\overrightarrow{CA}=\\left(-15;15\\sqrt3\\right)$ nên $N\\left(15-15t;\\ 15t\\sqrt3\\right)\\!.$",
+      "$\\overrightarrow{AM}=\\left(5;-15\\sqrt3\\right)\\!,$ $\\overrightarrow{BN}=\\left(30-15t;\\ 15t\\sqrt3\\right)\\!.$",
+      "$AM\\perp BN$ $\\Leftrightarrow\\overrightarrow{AM}\\cdot\\overrightarrow{BN}=0$ $\\Leftrightarrow5(30-15t)-675t=0$ $\\Leftrightarrow150-750t=0$ $\\Leftrightarrow{t=0{,}2}.$",
+      "Vậy $CN=0{,}2\\cdot CA=0{,}2\\cdot30=6$ (m)."
+     ],
+     "cham": [
+      0.25,
+      0,
+      0,
+      0.25
+     ],
+     "dapSo": 6,
+     "donVi": "m"
+    }
+   ],
+   "hint": "Ý b): đặt $\\overrightarrow{CN}=t\\overrightarrow{CA}$ để viết toạ độ điểm $N$ theo một ẩn $t,$ rồi dùng điều kiện $\\overrightarrow{AM}\\cdot\\overrightarrow{BN}=0.$",
+   "alt": "Cách khác, không dùng toạ độ: $\\overrightarrow{AM}=\\dfrac13\\overrightarrow{CB}-\\overrightarrow{CA},$ $\\overrightarrow{BN}=t\\overrightarrow{CA}-\\overrightarrow{CB},$ với $\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=30\\cdot30\\cdot\\cos60^\\circ=450.$ Từ $\\overrightarrow{AM}\\cdot\\overrightarrow{BN}=0$ cũng được $150-750t=0.$"
+  },
+  {
+   "id": "ct10-hva-2627-tl3",
+   "t": "tl",
+   "topic": "Thống kê",
+   "dang": "10B13",
+   "tenDang": "Mốt và tứ phân vị của mẫu số liệu",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Sản lượng điện năng (đơn vị: kWh) phát ra mỗi ngày từ hệ thống điện mặt trời áp mái của một hộ gia đình trong $12$ ngày nắng được thống kê ở bảng sau:",
+   "fig": "<table class=\"qtb\"><tr><th>Ngày</th><th>Sản lượng (kWh)</th></tr><tr><th>1</th><td>24</td></tr><tr><th>2</th><td>22</td></tr><tr><th>3</th><td>28</td></tr><tr><th>4</th><td>20</td></tr><tr><th>5</th><td>26</td></tr><tr><th>6</th><td>22</td></tr><tr><th>7</th><td>31</td></tr><tr><th>8</th><td>18</td></tr><tr><th>9</th><td>25</td></tr><tr><th>10</th><td>22</td></tr><tr><th>11</th><td>29</td></tr><tr><th>12</th><td>21</td></tr></table>",
+   "figAlt": "Bảng số liệu. Ngày: 1; 2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12. Sản lượng (kWh): 24; 22; 28; 20; 26; 22; 31; 18; 25; 22; 29; 21.",
+   "y": [
+    {
+     "nhan": null,
+     "x": "Hãy tìm mốt và các tứ phân vị $Q_2,$ $Q_3$ của mẫu số liệu trên.",
+     "diem": 1.0,
+     "dapAn": "$M_o=22;$ $Q_2=23;$ $Q_3=27$ (kWh).",
+     "steps": [
+      "Sắp xếp lại mẫu số liệu: $18;$ $20;$ $21;$ $22;$ $22;$ $22;$ $24;$ $25;$ $26;$ $28;$ $29;$ $31.$",
+      "Giá trị $22$ xuất hiện nhiều nhất ($3$ lần) nên mốt là $M_o=22$ (kWh).",
+      "Mẫu có $12$ giá trị nên $Q_2$ là trung bình cộng của giá trị thứ $6$ và thứ $7{:}$ $Q_2=\\dfrac{22+24}2=23$ (kWh).",
+      "$Q_3$ là trung vị của sáu giá trị cuối $24;$ $25;$ $26;$ $28;$ $29;$ $31,$ bằng $\\dfrac{26+28}2=27$ (kWh)."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Sắp xếp mẫu số liệu theo thứ tự không giảm trước. $Q_2$ là trung vị của cả mẫu, $Q_3$ là trung vị của nửa bên phải.",
+   "alt": "Quên sắp xếp mà lấy luôn hai số ở giữa bảng (ngày 6 và ngày 7) thì được $26{,}5,$ sai. Hỏi thêm: $Q_1=\\dfrac{21+22}2=21{,}5$ nên khoảng tứ phân vị là $\\Delta_Q=27-21{,}5=5{,}5$ (kWh)."
+  }
+ ],
+ "luuY": "Đọc từ ảnh chụp đề có nét bút của học sinh. Tiêu đề đề in năm học 2025–2026, nhưng đề khác hẳn đề Hòa Vang 2025–2026 (mã 123) và thầy Hoàng cho biết đề mới thi, nên xếp vào năm học 2026–2027. Phần tự luận đề chỉ ghi điểm của cả câu ($1{,}0),$ điểm từng ý là chia tạm."
+}
