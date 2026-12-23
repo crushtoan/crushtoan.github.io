@@ -260,6 +260,90 @@ body.exam-mode .app{padding-bottom:20px}
 .ck{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px}.ck input{width:20px;height:20px;accent-color:var(--pri)}
 .sheet{max-height:100%;overflow-y:auto}
 html:has(body.exam-mode){overscroll-behavior-y:contain}
+/* Màn hình lớn (máy tính, máy tính bảng xoay ngang). Dưới 1000px là bản điện thoại, không đổi gì.
+   Các khung .pc-* chỉ có tác dụng trong mục này; trên điện thoại chúng coi như không tồn tại. */
+.pc-box{display:contents}.pc-only{display:none}
+@media (min-width:1000px){
+:root{--w:1120px;--top:64px}
+.app{max-width:none;padding-bottom:40px}
+main{max-width:calc(var(--w) + 48px);margin:0 auto;padding:24px 24px 0}
+header.top{height:var(--top);padding:0 max(24px,calc((100% - var(--w))/2))}
+nav.tabs{top:0;bottom:auto;left:50%;right:auto;transform:translateX(-50%);height:calc(var(--top) - 1px);padding:0;border:0;background:none}
+nav.tabs div{max-width:none;height:100%;grid-template-columns:repeat(4,124px)}
+nav.tabs button{flex-direction:row;justify-content:center;gap:8px;padding:0;font-size:15px}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button[aria-current=page]::before{top:auto;bottom:0;left:12px;right:12px;border-radius:3px 3px 0 0}
+.card,.fold{margin-bottom:0}
+.card{padding:18px 20px}
+.modal{align-items:center}.sheet{max-width:480px;padding:24px}
+.toast{bottom:32px}
+.chips{flex-wrap:wrap;overflow:visible}
+.exfoot .btn.plain,.view>.row>.btn.plain{background:var(--card);box-shadow:var(--sh)}
+.sample{margin-top:20px}
+/* bảng tin */
+#v-feed.on{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+#v-feed .hero{margin:0;padding:32px;align-self:stretch;grid-row:1/3;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+#v-feed .hero h1{font-size:36px}
+#v-feed .hero .flame{width:190px;height:190px;right:10px;top:0}
+.pc-side{display:grid;gap:20px}
+.pc-posts{display:grid;gap:20px;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pc-posts .post{display:flex;flex-direction:column}.pc-posts .post>p{flex:1}.post .acts button{white-space:nowrap;font-size:13.5px}
+.pc-side [data-ins]:empty{display:none}
+.stories{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));overflow:visible;padding:0;margin:0}
+.story{width:auto;height:136px}
+.pc-tip{grid-column:2;grid-row:2}
+#v-feed>.sample{grid-column:1/-1;margin:0}
+/* kỳ thi */
+.cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.cat{padding:26px 16px 22px}
+.pc-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.pc-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+/* làm bài: đề bên trái, đồng hồ và danh sách câu bên phải */
+body.exam-mode main{padding-top:20px}
+#v-take.on{display:grid;grid-template-columns:minmax(0,1fr) 316px;grid-template-rows:auto 1fr;gap:0 24px;align-items:start}
+#v-take .ex-top{grid-column:2;grid-row:1/3;top:20px;max-height:calc(100dvh - 40px);overflow-y:auto;border:0;border-radius:14px;box-shadow:var(--sh);padding:18px}
+#v-take .ex-top .row{flex-wrap:wrap}
+#v-take .ex-top .row>.small{order:3;flex:1 0 100%!important;text-align:left!important;font-size:15px}
+#v-take .timer{font-size:22px}
+.qnav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;padding:14px 0 0}
+.qnav button{width:auto;height:40px}
+#v-take>.card{grid-column:1;grid-row:1;margin-top:0!important;padding:26px 30px}
+#v-take>.exfoot{grid-column:1;grid-row:2;justify-content:space-between;margin:16px 0}
+#v-take>.exfoot .btn{flex:0 0 180px}
+#v-take>#sub{display:none}
+.ex-top .pc-only{display:flex;margin-top:18px}
+.qtext{font-size:18px}
+/* kết quả */
+#v-result.on{display:grid;grid-template-columns:380px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 20px;align-items:start}
+.pc-res{display:grid;gap:16px;grid-column:1;grid-row:1}
+#v-result>.card{grid-column:2;grid-row:1/3}
+#v-result>.exfoot{grid-column:1;grid-row:2;margin:16px 0}
+.rq .q{font-size:15.5px}
+/* đấu toán, danh sách học sinh */
+#v-duel,#v-class{max-width:720px;margin:0 auto}#v-class{max-width:900px}
+#v-duel .card,#v-class .card,#v-class .chips{margin-bottom:16px}
+#v-duel .ex-top{border-radius:14px;border:0;box-shadow:var(--sh)}
+/* Crush: hỏi về một câu trong đề thì câu đó nằm bên trái, trò chuyện bên phải */
+.chat-wrap{max-width:820px;margin:0 auto;min-height:calc(100dvh - var(--top) - 24px)}
+#v-chat{margin-bottom:-40px}
+.composer{bottom:0;padding:8px 0 18px}
+#msgs>*{scroll-margin-bottom:150px}
+.qr{flex-wrap:wrap}
+.chat-wrap:has(.ctx){max-width:none;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px}
+.ctx{align-self:start;position:sticky;top:calc(var(--top) + 24px);max-height:calc(100dvh - var(--top) - 48px);overflow-y:auto;padding:18px 20px;margin:0;font-size:15.5px}
+.chat-wrap:has(.ctx) .pc-chat{display:flex;flex-direction:column}
+/* hồ sơ */
+#v-me .prof{margin-bottom:20px}
+.pc-me{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.pc-col{display:grid;gap:20px}
+.pc-col>:empty{display:none}
+}
+@media (min-width:1000px) and (hover:hover){
+.btn:not(:disabled):hover,.story:hover{filter:brightness(1.07)}
+.btn.plain:hover,.ib:hover,.chip[aria-pressed=false]:hover,.post .acts button:hover{background:var(--soft)}
+.opt:not(:disabled):hover,.fold:hover,.duel-card:hover,.qnav button:hover{box-shadow:0 0 0 2px var(--pri)}
+nav.tabs button:hover{color:var(--pri)}.rq[data-ask]:hover .q,.st:hover .nm{color:var(--pri)}
+}
 </style>
 </head>
 <body>
@@ -776,16 +860,16 @@ function renderFeed(){
     <h1 style="margin-top:10px;max-width:70%">${today?'Hôm nay cậu đã luyện đề rồi!':'Luyện 1 đề hôm nay nhé!'}</h1>
     <p style="max-width:70%">${today?'Giữ phong độ, mai làm tiếp để kéo dài chuỗi.':'Mỗi ngày một đề để giữ chuỗi ngày học.'}</p>
     <button class="btn" data-go="exams">Vào kỳ thi</button></div>
-  <button class="card duel-card" data-go2="duel"><span class="bolt" aria-hidden="true">⚡</span><span style="flex:1"><span class="nm" style="display:block">Đấu Toán 60 giây</span><span class="meta">5 câu nhanh, làm xong gửi link thách bạn</span></span><span class="btn ghost">Chơi</span></button>
-  <div data-ins="feed"></div>
+  <div class="pc-box pc-side"><button class="card duel-card" data-go2="duel"><span class="bolt" aria-hidden="true">⚡</span><span style="flex:1"><span class="nm" style="display:block">Đấu Toán 60 giây</span><span class="meta">5 câu nhanh, làm xong gửi link thách bạn</span></span><span class="btn ghost">Chơi</span></button>
+  <div data-ins="feed"></div></div>
   <div class="stories">${EXAMS.map(e=>`<button class="story" style="background:${e.color}" data-exam="${e.id}"><b>${e.grade}</b>${e.title}<small>${e.min} phút</small></button>`).join('')}
     <button class="story" style="background:#f2522e" data-go2="chat"><b>C</b>Hỏi Crush<small>Giảng từng bước</small></button></div>
-  <div class="card"><div class="row">${BUDDY.replace('<svg','<svg style="width:34px;height:34px;flex:none"')}<div><div class="nm">Mẹo của Crush</div><div class="meta">Hôm nay</div></div></div>
+  <div class="card pc-tip"><div class="row">${BUDDY.replace('<svg','<svg style="width:34px;height:34px;flex:none"')}<div><div class="nm">Mẹo của Crush</div><div class="meta">Hôm nay</div></div></div>
     <div class="tip">Làm xong phần trắc nghiệm thì quay lại câu khó sau, đừng để một câu ăn hết thời gian của cả đề.</div></div>
-  ${POSTS.map(p=>`<div class="card post"><div class="row"><div class="av sm" style="background:${p.c}">${initials(p.n.split(' · ')[0])}</div><div><div class="nm">${p.n}</div><div class="meta">${p.t}</div></div></div>
+  <div class="pc-box pc-posts">${POSTS.map(p=>`<div class="card post"><div class="row"><div class="av sm" style="background:${p.c}">${initials(p.n.split(' · ')[0])}</div><div><div class="nm">${p.n}</div><div class="meta">${p.t}</div></div></div>
     <p>${p.x}</p>
     <div class="stat"><span>👍 ${p.l+(liked[p.id]?1:0)}</span><span>${p.m} bình luận</span></div>
-    <div class="acts"><button data-like="${p.id}" class="${liked[p.id]?'liked':''}">${ICON.like}Thích</button><button data-soon>${ICON.cmt}Bình luận</button><button data-sharesite>${ICON.share}Chia sẻ</button></div></div>`).join('')}
+    <div class="acts"><button data-like="${p.id}" class="${liked[p.id]?'liked':''}">${ICON.like}Thích</button><button data-soon>${ICON.cmt}Bình luận</button><button data-sharesite>${ICON.share}Chia sẻ</button></div></div>`).join('')}</div>
   <p class="sample">Các bài đăng trên là bài mẫu để minh hoạ; tính năng đăng bài sắp có.</p>`;
   math(v); paintInstall();
 }
@@ -797,19 +881,19 @@ function renderKT(cat){
   const tong = (g,ds) => ds.reduce((n,x)=>n+deKy(g,x).length,0);
   $('#v-exams').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-cat="${catCha(homeCat)||''}" style="padding:0 12px">‹ Quay lại</button></div>` + (g
     ? `<h1 style="margin:0 4px 2px">📂 Toán ${g}</h1><p class="muted" style="margin:0 4px 12px">Kiểm tra › Toán ${g}</p>
-      ${[1,2].map(ki=>`<h2 style="margin:16px 4px 8px">Học kì ${ki}</h2>${KY.filter(x=>x.ki===ki).map(x=>dong(`kt/${g}/${x.k}`, x.t, x.kind==='ck'?'Bộ đề phủ dạng thi • Các đề thi chính thức':'', deKy(g,x).length)).join('')}`).join('')}`
+      ${[1,2].map(ki=>`<h2 style="margin:16px 4px 8px">Học kì ${ki}</h2><div class="pc-box pc-grid2">${KY.filter(x=>x.ki===ki).map(x=>dong(`kt/${g}/${x.k}`, x.t, x.kind==='ck'?'Bộ đề phủ dạng thi • Các đề thi chính thức':'', deKy(g,x).length)).join('')}</div>`).join('')}`
     : `<h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>
-      ${[10,11,12].map(g=>dong(`kt/${g}`, 'Toán '+g, 'Học kì 1 • Học kì 2', tong(g,KY))).join('')}`);
+      <div class="pc-box pc-grid3">${[10,11,12].map(g=>dong(`kt/${g}`, 'Toán '+g, 'Học kì 1 • Học kì 2', tong(g,KY))).join('')}</div>`);
 }
 function renderCat(cat, k){
   const best = id => { const h=history.filter(x=>x.id===id); return h.length?Math.max(...h.map(x=>x.score)):null; };
   $('#v-exams').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-cat="${catCha(k)||''}" style="padding:0 12px">‹ Quay lại</button></div>
   <h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>
-  ${cat.subs.map(s=>`<div class="card sub"><h2 style="margin-bottom:2px">${s.t}</h2><div class="meta">${s.s}</div>
+  <div class="pc-box pc-grid2">${cat.subs.map(s=>`<div class="card sub"><h2 style="margin-bottom:2px">${s.t}</h2><div class="meta">${s.s}</div>
     ${s.items.map(it=>{ const e = it.exam && EXAMS.find(x=>x.id===it.exam);
       if(e){ const b=best(e.id); return `<div class="it"><div><div class="nm">${e.title}</div><div class="meta">${soCau(e)} câu · ${e.min} phút${b!==null?` · Cao nhất ${fmt(b)}`:''}</div></div><button class="btn" data-exam="${e.id}">${b!==null?'Làm lại':'Làm bài'}</button></div>`; }
       return `<div class="it off"><div><div class="nm">${it.t}</div>${it.m?`<div class="meta">${it.m}</div>`:''}</div><span class="tag">Sắp có</span></div>`; }).join('')}
-  </div>`).join('')}`;
+  </div>`).join('')}</div>`;
 }
 
 /* ---------- Danh sách đề ---------- */
@@ -829,14 +913,14 @@ function renderExams(){
   <p class="muted" style="margin:0 4px 12px">Bám sát chương trình GDPT 2018. Chấm điểm ngay khi nộp bài.</p>
   <div class="cats">${CATS.map(c=>`<div class="card cat"><div class="ct"><span aria-hidden="true">${c.icon}</span>${c.t}</div><p>${c.s}</p><button class="btn" data-cat="${c.k}">Làm bài</button></div>`).join('')}</div>
   <h2 style="margin:8px 4px 10px">Đề thi em đã làm</h2>
-  ${done.length?done.map(h=>{ const e=EXAMS.find(x=>x.id===h.id); const n=history.filter(x=>x.id===h.id).length; return `<div class="card exam">
+  <div class="pc-box pc-grid2">${done.length?done.map(h=>{ const e=EXAMS.find(x=>x.id===h.id); const n=history.filter(x=>x.id===h.id).length; return `<div class="card exam">
     <div class="ic" style="background:${e?e.color:'var(--mut)'}">${e?e.grade:'?'}<small>Lớp</small></div>
     <div><div class="nm" style="font-size:17px">${e?e.title:h.title}</div>
       <div class="meta">Lần gần nhất ${new Date(h.at).toLocaleDateString('vi-VN')} · ${n} lần làm</div>
       <div class="tags"><span class="tag">Gần nhất ${fmt(h.score)}</span><span class="tag" style="background:var(--oksoft);color:var(--ok)">Cao nhất ${fmt(best(h.id))}</span></div>
       ${e?`<div style="height:10px"></div><button class="btn block" data-exam="${e.id}">Làm lại</button>`:''}</div>
   </div>`;}).join('')
-  :`<div class="card" style="text-align:center"><p class="muted" style="margin:6px 0">Em chưa làm đề nào. Chọn một kỳ thi ở trên để bắt đầu nhé!</p></div>`}`;
+  :`<div class="card" style="text-align:center"><p class="muted" style="margin:6px 0">Em chưa làm đề nào. Chọn một kỳ thi ở trên để bắt đầu nhé!</p></div>`}</div>`;
 }
 
 /* ---------- Làm bài ---------- */
@@ -883,6 +967,7 @@ function renderTake(){
       <div style="flex:1;text-align:center" class="small"><b>${e.title}</b></div>
       <div class="timer" id="timer">${ICON.clock}<span></span></div></div>
     <div class="qnav" aria-label="Danh sách câu">${e.qs.map((qq,k)=>`<button data-jump="${k}" class="${answered(qq,ans[k])?'done':''} ${k===i?'cur':''}" aria-label="Câu ${k+1}">${k+1}</button>`).join('')}</div>
+    <button class="btn ghost block pc-only" data-nop>Nộp bài</button>
   </div>
   <div class="card" style="margin-top:12px">
     <div class="part">${partOf(e,q)}</div>
@@ -961,7 +1046,7 @@ function renderResult(){
   const msg = score>=8?'Xuất sắc! Bạn nắm bài rất chắc.':score>=6.5?'Khá lắm! Gỡ thêm vài câu sai là lên điểm giỏi.':score>=5?'Ổn rồi, mình cùng xem lại các câu sai nhé.':'Đừng nản nha, mỗi câu sai là một bài học. Mình giúp bạn từng câu!';
   const mm = Math.floor(used/60), ss = used%60;
   $('#v-result').innerHTML = `
-  <div class="card res-hero">
+  <div class="pc-box pc-res"><div class="card res-hero">
     <div class="meta">${e.title}${auto?' · Hết giờ, đã tự nộp':''}</div>
     <div class="big">${fmt(score)}</div>
     <div class="muted">điểm / 10${tronCau(e)?` · đúng ${g.filter(x=>x.ok).length}/${g.length} câu`:''} · ${mm} phút ${ss} giây</div>
@@ -974,7 +1059,7 @@ function renderResult(){
     <h2>Theo chủ đề</h2>
     <div class="bars">${weak.map(([t,v])=>{ const p=Math.round(v.p/v.m*100); return `<div class="r"><span>${t}</span><span class="tr"><i style="width:${p}%;background:${p<50?'var(--bad)':p<80?'var(--acc)':'var(--ok)'}"></i></span><span>${p}%</span></div>`; }).join('')}</div>
     ${weak.length && weak[0][1].p/weak[0][1].m<0.8?`<p class="small muted" style="margin:8px 0 0">Phần cần ôn thêm: <b style="color:var(--ink)">${weak[0][0]}</b>. Crush sẽ nhắc bạn trong lần ôn tới.</p>`:''}
-  </div>
+  </div></div>
   <div class="card">
     <h2>Xem lại từng câu</h2>
     <p class="small muted" style="margin:0 0 4px">${wrong?`Có ${wrong} câu chưa đúng hết. Bấm vào câu sai để Crush giải thích từng bước.`:'Bạn làm đúng hết! Bấm vào câu bất kì để xem lại lời giải.'}</p>
@@ -1210,14 +1295,14 @@ function renderChat(){
      ${c.q.t==='dd'?`<div class="small" style="margin-top:6px">${ddFill(c.q,k=>`<b>(${k+1}) ……</b>`)}</div><div class="small muted" style="margin-top:6px">${c.q.tok.join('&emsp;')}</div>`:''}
      ${c.q.t==='mc'||c.q.t==='ms'?`<div class="small muted" style="margin-top:6px">${c.q.o.map((o,i)=>`<b>${L[i]}.</b> ${o}`).join('&emsp;')}</div>`:''}
      ${c.q.t==='tf'?`<div class="small" style="margin-top:6px">${c.q.s.map((s,i)=>`<div>${'abcd'[i]}) ${s.x}</div>`).join('')}</div>`:''}</div>`:''}
-   <div class="mode">${ai?'Crush dùng AI để trả lời, đôi khi có thể nhầm, cậu kiểm tra lại nhé.':'Crush đang dùng lời giảng soạn sẵn.'}</div>
+   <div class="pc-box pc-chat"><div class="mode">${ai?'Crush dùng AI để trả lời, đôi khi có thể nhầm, cậu kiểm tra lại nhé.':'Crush đang dùng lời giảng soạn sẵn.'}</div>
    ${ai&&!c?`<div class="lop" role="group" aria-label="Cậu học lớp mấy"><span>${lopCuaToi()?'Tớ học lớp':'Cậu học lớp mấy?'}</span>${[10,11,12].map(k=>`<button data-lop="${k}" aria-pressed="${k===lopCuaToi()}" ${chat.busy?'disabled':''}>${k}</button>`).join('')}</div>`:''}
    <div class="msgs" id="msgs">${chat.msgs.map(m=> m.r==='bot'
       ? `<div class="botrow">${BUDDY}<div class="m bot ${m.typing?'typing':''}">${fmtText(m.t)}</div></div>`
       : `<div class="m me">${m.img?`<img class="shot" src="${m.img}" alt="Ảnh đề bài">`:''}${m.t?fmtText(m.t):''}</div>`).join('')}</div>
    <div class="qr">${quick().map(t=>`<button data-qr="${esc(t)}" ${chat.busy?'disabled':''}>${esc(t)}</button>`).join('')}</div>
    <form class="composer" id="composer"><div class="imgprev" id="imgPrev"></div>${ai?`<button type="button" class="attach" id="btnImg" aria-label="Gửi ảnh đề bài" title="Chụp hoặc chọn ảnh đề bài" ${chat.busy?'disabled':''}>${ICON.cam}</button><input type="file" id="imgIn" accept="image/*" hidden>`:''}<input id="chatIn" placeholder="${chat.simQ?'Gõ đáp số của cậu…':chat.img?'Thêm lời nhắn (không bắt buộc)…':ai?'Hỏi Crush hoặc gửi ảnh đề…':'Hỏi Crush…'}" autocomplete="off" aria-label="Tin nhắn"><button aria-label="Gửi">${ICON.send}</button></form>
-  </div>`;
+  </div></div>`;
   math($('#v-chat'));
   showImgPrev();
   const last = document.querySelector('#msgs > :last-child'); if(last) last.scrollIntoView({block:'end'});
@@ -1385,17 +1470,17 @@ function renderMe(){
     <div class="muted">${user?esc([prof&&prof.cls&&'Lớp '+prof.cls, prof&&prof.school, prof&&prof.province, prof&&prof.email].filter(Boolean).join(' · ')):'Chưa đăng nhập'}</div>
     <div class="kpis"><div><b>${st}</b><span>ngày liên tục</span></div><div><b>${history.length}</b><span>đề đã làm</span></div><div><b>${history.length?fmt(best):'–'}</b><span>điểm cao nhất</span></div></div>
   </div>
-  ${authCard()}
+  <div class="pc-box pc-me"><div class="pc-box pc-col">${authCard()}
   <div data-ins="me"></div>
   <div id="remindCard"></div>
   <div class="card"><h2>Tuần này</h2><div class="week">${days.map((d,i)=>`<div>${d}<i class="${studied(i)?'on':''}"></i></div>`).join('')}</div></div>
   <div class="card"><h2>Huy hiệu</h2><div class="badges">${badges.map(([c,t,n,on])=>`<div class="bd ${on?'':'off'}">${badgeSvg(c,t)}${n}</div>`).join('')}</div></div>
-  <div class="card"><h2>Mức nắm vững theo chủ đề</h2>
+  </div><div class="pc-box pc-col"><div class="card"><h2>Mức nắm vững theo chủ đề</h2>
     ${Object.keys(base).length?`<div class="bars">${Object.entries(base).sort((a,b)=>a[1]-b[1]).map(([t,v])=>{ const p=Math.round(v*100); return `<div class="r"><span>${esc(t)}</span><span class="tr"><i style="width:${p}%;background:${p<60?'var(--bad)':p<80?'var(--acc)':'var(--ok)'}"></i></span><span>${p}%</span></div>`; }).join('')}</div>`:'<p class="muted small" style="margin:0">Làm một đề là bạn sẽ thấy mình mạnh, yếu phần nào ở đây.</p>'}
     <button class="btn ghost block" style="margin-top:10px" data-go2="chat">Ôn phần yếu với Crush</button></div>
   <div class="card"><h2>Lịch sử làm bài</h2>
     ${history.length?history.slice(0,8).map(h=>`<div class="hist"><span>${esc(h.title)}<br><span class="meta">${new Date(h.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}</span></span><b style="font-size:20px">${fmt(h.score)}</b></div>`).join(''):'<p class="muted small" style="margin:0">Bạn chưa làm đề nào. Làm một đề để thấy điểm ở đây nhé.</p>'}
-  </div>
+  </div></div></div>
   <p class="sample">${user?'Điểm được lưu vào tài khoản, đổi máy vẫn còn.':sb?'Cậu chưa đăng nhập nên điểm chỉ lưu trên máy này.':'Điểm được lưu trên máy này.'}</p>`;
   paintInstall(); paintRemind();
 }
@@ -1572,6 +1657,7 @@ const UA = navigator.userAgent;
 const isApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
 const isAndroid = /Android/.test(UA);
+const isPC = !isIOS && !isAndroid;
 const inChatApp = /FBAN|FBAV|FB_IAB|Instagram|Zalo|TikTok|musical_ly|BytedanceWebview/i.test(UA); // trình duyệt nhúng trong Zalo, Facebook… không cài app được
 let installEv = null, installed = false;
 window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); installEv = ev; paintInstall(); });
@@ -1582,7 +1668,7 @@ function paintInstall(){
     const feed = el.dataset.ins==='feed';
     const show = can && !(feed && Date.now()-store.get('insHide',0) < 14*864e5);
     el.innerHTML = show ? `<div class="card ins"><img src="/icons/icon-192.png" alt="" width="52" height="52">
-      <div class="tx"><div class="nm">Cài app vào điện&nbsp;thoại</div><div class="meta">Miễn phí, mở nhanh, mất mạng vẫn làm đề được</div></div>
+      <div class="tx"><div class="nm">Cài app vào ${isPC?'máy&nbsp;tính':'điện&nbsp;thoại'}</div><div class="meta">Miễn phí, mở nhanh, mất mạng vẫn làm đề được</div></div>
       <button class="btn" data-install>Cài</button>${feed?'<button class="x" data-inshide aria-label="Để sau">×</button>':''}</div>` : '';
   });
 }
@@ -1621,15 +1707,15 @@ const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\
 function paintRemind(){
   const el = $('#remindCard'); if(!el) return;
   const on = remindLive();
-  el.innerHTML = `<div class="card row"><div style="flex:1"><div class="nm">Nhắc ôn bài mỗi ngày</div><div class="meta">${on?`Đang bật, khoảng ${esc(remind.time)}`:'Đến giờ là điện thoại báo, hôm nào làm đề rồi thì thôi'}</div></div><button class="btn ${on?'plain':''}" data-remind="open" style="white-space:nowrap">${on?'Đổi giờ':'Bật'}</button></div>`;
+  el.innerHTML = `<div class="card row"><div style="flex:1"><div class="nm">Nhắc ôn bài mỗi ngày</div><div class="meta">${on?`Đang bật, khoảng ${esc(remind.time)}`:'Đến giờ là '+(isPC?'máy':'điện thoại')+' báo, hôm nào làm đề rồi thì thôi'}</div></div><button class="btn ${on?'plain':''}" data-remind="open" style="white-space:nowrap">${on?'Đổi giờ':'Bật'}</button></div>`;
 }
 function remindModal(){
   const say = (t, btn='') => modal(`<h2>Nhắc ôn bài mỗi ngày</h2><p class="muted" style="margin:0">${t}</p><div class="row"><button class="btn plain" data-close>Đóng</button>${btn}</div>`);
   const setup = '<button class="btn" data-install>Xem cách cài</button>';
   if(inChatApp) return say(`Trang đang mở bên trong một ứng dụng khác nên chưa bật nhắc được. Cậu mở bằng ${isIOS?'Safari':'Chrome'} nhé.`, setup);
   if(isIOS && !isApp) return say('Trên iPhone, cậu cài app vào màn hình chính trước (cần iOS 16.4 trở lên), rồi mở app đó và bật nhắc ở đây.', setup);
-  if(!canPush) return say('Trình duyệt này chưa hỗ trợ thông báo. Cậu thử mở bằng Chrome hoặc cập nhật điện thoại nhé.');
-  if(Notification.permission==='denied') return say(`Cậu đang chặn thông báo của Thi Điểm Cao. Vào Cài đặt của điện thoại, mục Thông báo, tìm ${isApp?'Thi Điểm Cao':'trình duyệt đang dùng'} rồi cho phép, sau đó quay lại đây.`);
+  if(!canPush) return say(`Trình duyệt này chưa hỗ trợ thông báo. Cậu thử mở bằng Chrome hoặc cập nhật ${isPC?'trình duyệt':'điện thoại'} nhé.`);
+  if(Notification.permission==='denied') return say(`Cậu đang chặn thông báo của Thi Điểm Cao. ${isPC?'Vào Cài đặt của trình duyệt':'Vào Cài đặt của điện thoại'}, mục Thông báo, tìm ${isPC?'crushtoan.github.io':isApp?'Thi Điểm Cao':'trình duyệt đang dùng'} rồi cho phép, sau đó quay lại đây.`);
   const on = remindLive();
   modal(`<h2>Nhắc ôn bài mỗi ngày</h2><p class="muted" style="margin:0">Chọn giờ cậu thường rảnh. Thông báo có thể đến trễ khoảng 15 phút. Hôm nào đã làm đề rồi thì tớ không nhắc nữa.</p>
     <label class="meta" for="remindTime">Giờ nhắc (giờ Việt Nam)<input class="time" type="time" id="remindTime" value="${esc(remind?remind.time:'19:30')}" required></label>
@@ -1730,7 +1816,7 @@ document.addEventListener('click', ev => {
   if(d.jump){ take.i=Number(d.jump); renderTake(); return; }
   if(b.id==='prev' && take.i>0){ take.i--; renderTake(); return; }
   if(b.id==='next'){ take.i++; renderTake(); return; }
-  if(b.id==='sub'){ confirmSubmit(); return; }
+  if(b.id==='sub' || d.nop!==undefined){ confirmSubmit(); return; }
   if(b.id==='quit'){ askQuit(); return; }
 });
 // Kéo thả bằng chuột; trên điện thoại thì bấm vào thẻ

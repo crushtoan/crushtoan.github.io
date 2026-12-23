@@ -104,6 +104,10 @@ Nếu Claude đã có quyền vào kho thì Claude đẩy mã giúp, bạn bỏ 
 - **Sao lưu**: gói miễn phí không tự sao lưu, nên thỉnh thoảng bấm "Tải danh sách về Excel".
 - Điểm do máy học sinh chấm rồi gửi lên. Em rành kĩ thuật có thể gửi điểm giả, nên đừng dùng để lấy điểm chính thức.
 
+## Bản điện thoại và bản máy tính
+
+Cùng một địa chỉ, web tự chọn theo bề rộng cửa sổ: từ 1000px trở lên là bản máy tính, hẹp hơn là bản điện thoại. Toàn bộ kiểu dáng của bản máy tính nằm trong mục "Màn hình lớn" ở cuối phần `<style>` của `index.html`. Sửa ở đó thì bản điện thoại không bị ảnh hưởng. Thêm đề mới không cần làm gì riêng cho máy tính.
+
 ## Cài như app trên điện thoại
 
 Học sinh mở `https://crushtoan.github.io`, bấm **Cài** ở thẻ "Cài app vào điện thoại" (Bảng tin hoặc Hồ sơ).
