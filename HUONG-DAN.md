@@ -167,7 +167,7 @@ Cách giải từng dạng nằm trong thư mục `the-phuong-phap/`, tệp `.md
 - **Supabase báo dự án bị tạm dừng (paused)** → gói miễn phí tự tạm dừng nếu 7 ngày không ai dùng. Vào Supabase bấm **Restore** là chạy lại, dữ liệu vẫn còn.
 - **Muốn đổi đề / thêm câu hỏi** → câu hỏi nằm trong `index.html`, phần `const EXAMS = [`. Sửa trên GitHub (bấm tệp → biểu tượng bút chì → Commit), Vercel tự cập nhật web sau khoảng 1 phút.
 - **Muốn thêm đề vào thư mục Kiểm tra** → đề tự vào đúng thư mục theo các ô ghi ở đầu đề: `kind:'gk'` (giữa kì) hoặc `kind:'ck'` (cuối kì), `grade:10` (lớp), `ki:1` (học kì). Đề cuối kì nằm ở "Bộ đề phủ dạng thi"; muốn nằm ở "Các đề thi chính thức" thì ghi thêm `bo:'ct'`.
-- **Muốn sửa đề chính thức cuối kì 1** → mỗi đề là một tệp `de/ct….json`; `a` là đáp án đúng (câu trắc nghiệm tính từ 0: 0 là A, 1 là B…). Phần `tuLuan` là câu tự luận, web không chấm, chỉ hiện sau khi nộp bài. Sửa xong cũng phải tăng `VERSION` trong `sw.js`.
+- **Muốn sửa đề chính thức cuối kì 1** → mỗi đề là một tệp `de/ct….json`; `a` là đáp án đúng (câu trắc nghiệm tính từ 0: 0 là A, 1 là B…). Phần `tuLuan` là câu tự luận, học sinh tự chấm sau khi nộp bài. Mỗi ý có `steps` (các bước giải) và `cham` (điểm của từng bước, viết theo đúng thứ tự). Ví dụ `"cham": [0.25, 0, 0.25]` là hai ô tích 0,25 điểm: ô đầu là bước 1, ô sau gộp bước 2 và 3. Số cuối phải lớn hơn 0. Sửa xong cũng phải tăng `VERSION` trong `sw.js`.
 - **Muốn sửa đề TSA, V-ACT, HSA** → câu hỏi nằm trong `de/tsa-1.json` … `de/tsa-5.json`, `de/vact-1.json` … `de/vact-6.json` và `de/hsa-1.json` … `de/hsa-5.json`. Sửa xong phải tăng số `VERSION` trong `sw.js` lên 1, để máy đã lưu bản cũ nhận đề mới.
 
 ## Giới hạn của các gói miễn phí (nên biết)

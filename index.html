@@ -137,6 +137,8 @@ input.sa:focus{border-color:var(--pri);outline:none}
 .exfoot .btn{flex:1}
 /* result */
 #tuluan{scroll-margin-top:76px}.tl{border-top:1px solid var(--line);padding:12px 0}.tl summary{cursor:pointer;font-weight:700;color:var(--pri);padding:10px 0}.tly{border-left:4px solid var(--pri);padding:2px 0 2px 12px;margin:0 0 10px;overflow-x:auto}.tly p{margin:6px 0}.tlnhac{margin:14px 0 0}
+.tlo{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer}.tlo+.tlo{border-top:1px dashed var(--line)}.tlo input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ok)}.tlb{flex:1;min-width:0;overflow-x:auto}.tlb>span{display:block}.tlb>span+span{margin-top:6px}.tld{flex:none;width:38px;text-align:center;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}.tld b{display:block}.tlo:has(:checked) .tld{color:var(--ok)}
+.tltong{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;padding:12px 14px;border-radius:12px;background:var(--soft);font-weight:600}.tltong b{font-size:26px;color:var(--pri);white-space:nowrap}
 .res-hero{text-align:center;padding:22px 16px}
 .big{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--pri)}
 .bars .r{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
@@ -627,7 +629,7 @@ const LOCKED = [
 ['#1d4ed8','#0f766e','#b45309','#7c3aed','#be123c','#0369a1'].forEach((color,k)=>EXAMS.push({id:`vact${k+1}`, kind:'vact', grade:12, ki:2, color, title:`V-ACT – Đề luyện số ${k+1}`, sub:'Phần Toán học', min:40, n:30, file:`/de/vact-${k+1}.json`, qs:[]}));
 /* Đề HSA: 35 câu trắc nghiệm, 15 câu điền đáp án là số nguyên hoặc phân số tối giản (q.ps là phân số viết dạng 'a/b'); câu 45–50 là hai chùm ba câu. */
 ['#178a52','#1d4ed8','#b45309','#7c3aed','#be123c'].forEach((color,k)=>EXAMS.push({id:`hsa-de${k+1}`, kind:'hsa', grade:12, ki:2, color, title:`HSA – Đề luyện số ${k+1}`, sub:'Toán học và xử lí số liệu', min:75, n:50, file:`/de/hsa-${k+1}.json`, qs:[]}));
-/* 10 đề cuối kì 1 chính thức. Đề gốc còn phần tự luận (tuLuan trong tệp đề): web không chấm, chỉ hiện đề và lời giải sau khi nộp bài. */
+/* 10 đề cuối kì 1 chính thức. Đề gốc còn phần tự luận (tuLuan trong tệp đề): máy không chấm, sau khi nộp bài học sinh xem lời giải rồi tự chấm. */
 for(const [id, grade, color, title, sub] of [
  ['ct10-lqd-2627', 10, '#1d4ed8', 'CK1 Toán 10 – Chuyên Lê Quý Đôn 2026–2027', 'Đề chính thức, mã 102 · THPT chuyên Lê Quý Đôn, Đà Nẵng'],
  ['ct10-lqd-2526', 10, '#0369a1', 'CK1 Toán 10 – Chuyên Lê Quý Đôn 2025–2026', 'Đề chính thức, mã 103 · THPT chuyên Lê Quý Đôn, Đà Nẵng'],
@@ -639,7 +641,7 @@ for(const [id, grade, color, title, sub] of [
  ['ct12-tp-2627', 12, '#b45309', 'CK1 Toán 12 – THPT Trần Phú 2026–2027', 'Đề chính thức, mã 223 · THPT Trần Phú, Đà Nẵng'],
  ['ct12-tp-2526', 12, '#0f766e', 'CK1 Toán 12 – THPT Trần Phú 2025–2026', 'Đề chính thức · THPT Trần Phú, Đà Nẵng'],
  ['ct12-tp-2425', 12, '#be123c', 'CK1 Toán 12 – THPT Trần Phú 2024–2025', 'Đề chính thức, mã 101 · THPT Trần Phú, Đà Nẵng'],
-]) EXAMS.push({id, kind:'ck', grade, ki:1, color, title, sub, min:90, n:18, bo:'ct', file:`/de/${id}.json`, qs:[]});
+]) EXAMS.push({id, kind:'ck', grade, ki:1, color, title, sub, min:90, n:18, bo:'ct', diemTL:id==='ct10-pct-2526'?2.5:3, file:`/de/${id}.json`, qs:[]});
 const soCau = e => e.qs.length || e.n;
 const KIND = {gk:'Giữa kì', ck:'Cuối kì', qg:'THPT QG', tsa:'TSA', vact:'V-ACT', hsa:'HSA'};
 const tronCau = e => ['tsa','vact','hsa'].includes(e.kind);   // mỗi câu 1 điểm, không chia Phần I, II, III
@@ -881,39 +883,92 @@ function renderExams(){
     <div class="ic" style="background:${e?e.color:'var(--mut)'}">${e?`${e.grade}<small>Lớp</small>`:'✓'}</div>
     <div><div class="nm" style="font-size:17px">${e?e.title:h.title}</div>
       <div class="meta">Lần gần nhất ${new Date(h.at).toLocaleDateString('vi-VN')} · ${n} lần làm</div>
-      <div class="tags"><span class="tag">Gần nhất ${fmt(h.score)}</span><span class="tag" style="background:var(--oksoft);color:var(--ok)">Cao nhất ${fmt(best(h.id))}</span></div>
+      <div class="tags"><span class="tag">Gần nhất ${fmt(h.score)}</span><span class="tag" style="background:var(--oksoft);color:var(--ok)">Cao nhất ${fmt(best(h.id))}</span>${tagTL(h,e)?`<span class="tag">${tagTL(h,e)}</span>`:''}</div>
+      ${e&&e.diemTL?`<div style="height:10px"></div><button class="btn ghost block" data-opentl="${e.id}">Tự chấm phần tự luận</button>`:''}
       ${e?`<div style="height:10px"></div><button class="btn block" data-exam="${e.id}">Làm lại</button>`:''}</div>
   </div>`;}).join('')
   :`<div class="card" style="text-align:center"><p class="muted" style="margin:6px 0">Em chưa làm đề nào. Chọn một kỳ thi ở trên để bắt đầu nhé!</p></div>`}</div>`;
 }
 
 /* ---------- Làm bài ---------- */
+async function loadExam(e){
+  if(!e.file || e.qs.length) return true;
+  toast('Đang tải đề…');
+  try{ const r = await fetch(e.file); if(!r.ok) throw 0; const d = await r.json(); Object.assign(e, {qs:d.qs, tuLuan:d.tuLuan, diem:d.diem, dapAn:d.dapAn}); $('#toast').classList.remove('on'); return true; }
+  catch(x){ toast('Chưa tải được đề, cậu kiểm tra mạng rồi thử lại nhé.'); return false; }
+}
 async function startExam(id){
   const e = EXAMS.find(x=>x.id===id); if(!e) return;
   closeModal();
-  if(e.file && !e.qs.length){
-    toast('Đang tải đề…');
-    try{ const r = await fetch(e.file); if(!r.ok) throw 0; const d = await r.json(); Object.assign(e, {qs:d.qs, tuLuan:d.tuLuan, diem:d.diem, dapAn:d.dapAn}); $('#toast').classList.remove('on'); }
-    catch(x){ toast('Chưa tải được đề, cậu kiểm tra mạng rồi thử lại nhé.'); return; }
-  }
+  if(!await loadExam(e)) return;
   take = {e, i:0, ans:e.qs.map(q=>q.t==='tf'?q.s.map(()=>null):q.t==='dd'?q.a.map(()=>null):q.t==='ms'?[]:null), left:e.min*60};
   clearInterval(tick);
   tick = setInterval(()=>{ if(!take) return clearInterval(tick); take.left--; paintTimer(); if(take.left<=0){ clearInterval(tick); submit(true); } },1000);
   go('take'); renderTake();
 }
-/* Phần tự luận của đề chính thức: web không chấm, học sinh làm ra giấy rồi tự đối chiếu. */
+/* Phần tự luận của đề chính thức: học sinh làm ra giấy, mở lời giải rồi tự tích các bước làm đúng.
+   y.cham trong tệp đề có một số cho mỗi bước của y.steps: số lớn hơn 0 là điểm của ô tích, số 0 là bước gộp chung với bước sau.
+   Điểm tự chấm để riêng, không cộng vào điểm máy chấm và không gửi lên tài khoản. */
 const coTL = e => !!(e.tuLuan && e.tuLuan.length);
 const diemTL = e => String(e.diem.tl).replace('.',',');
-const tlNhac = e => `Đề gốc còn ${e.tuLuan.length} câu tự luận (${diemTL(e)} điểm). Web chưa chấm phần này`;
+const coCham = e => coTL(e) && e.tuLuan.every(q=>q.y.every(y=>y.cham));   // máy còn giữ tệp đề cũ thì chưa có thang điểm
+const tlNhac = e => `Đề gốc còn ${e.tuLuan.length} câu tự luận (${diemTL(e)} điểm). Em làm ra giấy rồi tự chấm phần này`;
 const dam = s => String(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-const tlHtml = e => coTL(e) ? `<div class="card" id="tuluan">
+const diemCau = q => q.y.reduce((t,y)=>t+y.cham.reduce((a,b)=>a+b,0),0);
+// Các ô tích của một ý: mỗi ô gồm điểm và những bước đi kèm
+const oCham = y => { const o = []; let b = []; y.steps.forEach((t,k)=>{ b.push(t); if(y.cham[k]>0){ o.push({d:y.cham[k], b}); b = []; } }); return o; };
+let tuCham = store.get('tl', {});   // {'mã đề|lúc nộp': {o:['câu.ý.ô'], d:điểm}}
+let tlKey = null;                   // bài đang mở phần tự luận
+const keyTL = h => h.id+'|'+h.at;
+function luuTL(key, o, d){
+  tuCham[key] = {o, d};
+  const con = new Set(history.map(keyTL)); con.add(key);
+  Object.keys(tuCham).forEach(k=>{ if(!con.has(k)) delete tuCham[k]; });
+  store.set('tl', tuCham);
+}
+const tlHtml = e => { if(!coTL(e)) return '';
+  const ch = coCham(e), da = new Set(ch && tuCham[tlKey] ? tuCham[tlKey].o : []);
+  const giai = (q,k,y,m) => ch
+    ? oCham(y).map((o,n)=>{ const id=`${k}.${m}.${n}`; return `<label class="tlo"><span class="tld"><input type="checkbox" data-tl="${id}" data-d="${o.d}" ${da.has(id)?'checked':''}><b>${fmt(o.d)}đ</b></span><span class="tlb">${o.b.map(t=>`<span>${dam(t)}</span>`).join('')}</span></label>`; }).join('')
+    : y.steps.map(t=>`<p>${dam(t)}</p>`).join('');
+  return `<div class="card" id="tuluan">
     <h2>Phần tự luận (${diemTL(e)} điểm)</h2>
-    <p class="small muted" style="margin:0 0 4px">Điểm ở trên chỉ tính phần trắc nghiệm và trả lời ngắn, đã quy về thang 10. Em làm phần này ra giấy rồi mở lời giải để tự đối chiếu.</p>
-    ${e.tuLuan.map((q,k)=>`<div class="tl"><div class="nm">Câu ${k+1}${q.diem?` <span class="meta">(${String(q.diem).replace('.',',')} điểm)</span>`:''}</div>
+    <p class="small muted" style="margin:0 0 4px">Em làm phần này ra giấy trước, rồi mở lời giải${ch?' và tích những bước em làm đúng. Làm cách khác mà đúng thì vẫn tích bước tương ứng':' để tự đối chiếu'}. Điểm phần này để riêng, không cộng vào điểm máy chấm.</p>
+    ${ch?`<p class="small muted" style="margin:0 0 8px">${e.tuLuan.every(q=>q.diem)?'Điểm từng câu theo đề':'Đề không ghi điểm từng câu nên web tự chia'}, điểm từng bước do web chia, không phải thang chấm của trường.</p>`:''}
+    ${e.tuLuan.map((q,k)=>`<div class="tl"><div class="nm">Câu ${k+1}${ch||q.diem?` <span class="meta">(${fmt(ch?diemCau(q):q.diem)} điểm)</span>`:''}</div>
       <p class="qtext">${q.q}</p>${figHtml(q)}
       ${q.y.filter(y=>y.x).map(y=>`<p class="qtext">${y.nhan?`<b>${y.nhan})</b> `:''}${y.x}</p>`).join('')}
-      <details><summary>Xem lời giải</summary>${q.y.map(y=>`<div class="tly">${y.nhan?`<b>${y.nhan})</b>`:''}${y.steps.map(t=>`<p>${dam(t)}</p>`).join('')}<p><b>Đáp án:</b> ${dam(y.dapAn)}</p></div>`).join('')}</details></div>`).join('')}
-  </div>` : '';
+      <details><summary>${ch?`Mở lời giải và tự chấm <span class="tag" style="display:inline-block" data-tlc="${k}"></span>`:'Xem lời giải'}</summary>${q.y.map((y,m)=>`<div class="tly">${y.nhan?`<b>${y.nhan})</b>`:''}${giai(q,k,y,m)}<p><b>Đáp án:</b> ${dam(y.dapAn)}</p></div>`).join('')}
+      ${ch?`<button class="btn ghost block" data-tlall="${k}"></button>`:''}</details></div>`).join('')}
+    ${ch?'<div class="tltong" role="status"><span>Điểm tự luận em tự chấm</span><b id="tlTong"></b></div><p class="meta" style="margin:8px 0 0">Điểm tự chấm chỉ lưu trên máy này. Muốn chấm tiếp sau, em vào Kỳ thi, mục Đề thi em đã làm.</p>':''}
+  </div>`; };
+// Cộng lại điểm từ các ô đang tích và ghi lên trang
+function tinhTL(e){
+  if(!coCham(e)) return;
+  let tong = 0;
+  e.tuLuan.forEach((q,k)=>{
+    const o = [...document.querySelectorAll(`#tuluan [data-tl^="${k}."]`)], d = o.filter(x=>x.checked).reduce((t,x)=>t+Number(x.dataset.d),0);
+    tong += d; $(`[data-tlc="${k}"]`).textContent = `${fmt(d)}/${fmt(diemCau(q))}đ`;
+    $(`[data-tlall="${k}"]`).textContent = o.every(x=>x.checked) ? 'Bỏ tích cả câu' : 'Em làm đúng cả câu này';
+  });
+  $('#tlTong').textContent = `${fmt(tong)}/${diemTL(e)}`;
+  return tong;
+}
+function chamTL(){
+  const e = tlKey && EXAMS.find(x=>x.id===tlKey.split('|')[0]); if(!e) return;
+  luuTL(tlKey, [...document.querySelectorAll('#tuluan [data-tl]:checked')].map(x=>x.dataset.tl), tinhTL(e));
+}
+const tagTL = (h,e) => tuCham[keyTL(h)] && e && e.diemTL ? `Tự luận ${fmt(tuCham[keyTL(h)].d)}/${fmt(e.diemTL)} (tự chấm)` : '';
+// Mở lại phần tự luận của một bài đã nộp để chấm tiếp
+async function openTL(id){
+  const e = EXAMS.find(x=>x.id===id), h = history.find(x=>x.id===id); if(!e || !h || !await loadExam(e)) return;
+  tlKey = keyTL(h);
+  go('result');
+  $('#v-result').innerHTML = `<div class="pc-box pc-res"><div class="card"><h2>${e.title}</h2>
+  <p class="muted small" style="margin:0">Bài nộp ngày ${new Date(h.at).toLocaleDateString('vi-VN')}, máy chấm ${fmt(h.score)} điểm.</p></div></div>
+  <div class="pc-box pc-rv">${tlHtml(e)}</div><div class="exfoot"><button class="btn plain" data-go="exams">Về Kỳ thi</button></div>`;
+  tinhTL(e); math($('#v-result'));
+}
 function answered(q,a){ return q.t==='tf'||q.t==='dd' ? a.every(v=>v!==null) : q.t==='ms' ? a.length>0 : (a!==null && a!==''); }
 const figHtml = q => q.fig ? `<div class="qfig" role="group" aria-label="${esc(q.figAlt||'Hình vẽ')}">${q.fig}</div>` : '';
 const nhomTxt = q => { const [d,c] = q.nhom; return c-d===1 ? `câu ${d} và ${c}` : `câu ${d} đến ${c}`; };
@@ -998,6 +1053,7 @@ function submit(auto){
   lastRes = {e, ans:ans.slice(), g, score, used, topics, auto, prev:before?before.score:null};
   history.unshift({id:e.id, title:e.title, score, at:Date.now(), topics:Object.fromEntries(Object.entries(topics).map(([k,v])=>[k,v.p/v.m]))});
   history = history.slice(0,200); store.set('hist', history);
+  tlKey = keyTL(history[0]);
   if(user) pushResults();
   if(remind) remindSave(remind.time).catch(()=>{});
   take = null;
@@ -1051,6 +1107,7 @@ function renderResult(){
   </div>
   ${tlHtml(e)}</div>
   <div class="exfoot"><button class="btn plain" data-go2="exams">Đề khác</button><button class="btn" data-exam="${e.id}">Làm lại</button></div>`;
+  if(coTL(e)) tinhTL(e);
   math($('#v-result'));
 }
 
@@ -1459,7 +1516,7 @@ function renderMe(){
     ${Object.keys(base).length?`<div class="bars">${Object.entries(base).sort((a,b)=>a[1]-b[1]).map(([t,v])=>{ const p=Math.round(v*100); return `<div class="r"><span>${esc(t)}</span><span class="tr"><i style="width:${p}%;background:${p<60?'var(--bad)':p<80?'var(--acc)':'var(--ok)'}"></i></span><span>${p}%</span></div>`; }).join('')}</div>`:'<p class="muted small" style="margin:0">Làm một đề là bạn sẽ thấy mình mạnh, yếu phần nào ở đây.</p>'}
     <button class="btn ghost block" style="margin-top:10px" data-go2="chat">Ôn phần yếu với Crush</button></div>
   <div class="card"><h2>Lịch sử làm bài</h2>
-    ${history.length?history.slice(0,8).map(h=>`<div class="hist"><span>${esc(h.title)}<br><span class="meta">${new Date(h.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}</span></span><b style="font-size:20px">${fmt(h.score)}</b></div>`).join(''):'<p class="muted small" style="margin:0">Bạn chưa làm đề nào. Làm một đề để thấy điểm ở đây nhé.</p>'}
+    ${history.length?history.slice(0,8).map(h=>`<div class="hist"><span>${esc(h.title)}<br><span class="meta">${new Date(h.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}${(t=>t?`<br>${t}`:'')(tagTL(h,EXAMS.find(x=>x.id===h.id)))}</span></span><b style="font-size:20px">${fmt(h.score)}</b></div>`).join(''):'<p class="muted small" style="margin:0">Bạn chưa làm đề nào. Làm một đề để thấy điểm ở đây nhé.</p>'}
   </div></div></div>
   <p class="sample">${user?'Điểm được lưu vào tài khoản, đổi máy vẫn còn.':sb?'Cậu chưa đăng nhập nên điểm chỉ lưu trên máy này.':'Điểm được lưu trên máy này.'}</p>`;
   paintInstall(); paintRemind();
@@ -1763,6 +1820,8 @@ document.addEventListener('click', ev => {
   const d = b.dataset;
   if(d.go){ if(d.go==='exams') homeCat=null; go(d.go); return; }
   if(d.go2){ if(d.go2==='duel'){ openDuel(null); return; } if(d.go2==='chat') chat=null; go(d.go2); return; }
+  if(d.opentl){ openTL(d.opentl); return; }
+  if(d.tlall){ const o=[...document.querySelectorAll(`#tuluan [data-tl^="${d.tlall}."]`)], on=!o.every(x=>x.checked); o.forEach(x=>{ x.checked=on; }); chamTL(); return; }
   if(d.exam){ if(d.exam==='chat'){ chat=null; go('chat'); } else startExam(d.exam); return; }
   if(d.cat!==undefined){ homeCat=d.cat||null; renderExams(); window.scrollTo(0,0); return; }
   if(d.filter){ filter=d.filter; renderExams(); return; }
@@ -1800,6 +1859,7 @@ document.addEventListener('click', ev => {
   if(b.id==='sub' || d.nop!==undefined){ confirmSubmit(); return; }
   if(b.id==='quit'){ askQuit(); return; }
 });
+document.addEventListener('change', ev => { if(ev.target.dataset && ev.target.dataset.tl) chamTL(); });
 // Kéo thả bằng chuột; trên điện thoại thì bấm vào thẻ
 document.addEventListener('dragstart', ev => { const t=ev.target.closest&&ev.target.closest('.tok'); if(t) ev.dataTransfer.setData('text/plain', 'tok'+t.dataset.tok); });
 document.addEventListener('dragover', ev => { const t=ev.target.closest&&ev.target.closest('.blank'); if(t) ev.preventDefault(); });
@@ -1904,7 +1964,7 @@ async function setUser(s){
       await syncResults();
     }catch(e){}
   }
-  if(!now && was){ history = []; store.set('hist', []); store.set('lop', null); chat = null; prof = null; isTeacher = false; klass = null; if($('#v-class').classList.contains('on')) go('me'); }
+  if(!now && was){ history = []; store.set('hist', []); tuCham = {}; store.set('tl', {}); store.set('lop', null); chat = null; prof = null; isTeacher = false; klass = null; if($('#v-class').classList.contains('on')) go('me'); }
   if((now && now.id)!==was) refresh();   // chỉ vẽ lại khi đổi người, để không xoá chữ đang gõ
 }
 async function callAI(hist, opt={}){
