@@ -908,7 +908,7 @@ async function startExam(id){
 }
 /* Phần tự luận của đề chính thức: học sinh làm ra giấy, mở lời giải rồi tự tích các bước làm đúng.
    y.cham trong tệp đề có một số cho mỗi bước của y.steps: số lớn hơn 0 là điểm của ô tích, số 0 là bước gộp chung với bước sau.
-   Điểm tự chấm để riêng, không cộng vào điểm máy chấm và không gửi lên tài khoản. */
+   Điểm tự chấm để riêng, không cộng vào điểm máy chấm. */
 const coTL = e => !!(e.tuLuan && e.tuLuan.length);
 const diemTL = e => String(e.diem.tl).replace('.',',');
 const coCham = e => coTL(e) && e.tuLuan.every(q=>q.y.every(y=>y.cham));   // máy còn giữ tệp đề cũ thì chưa có thang điểm
@@ -917,7 +917,7 @@ const dam = s => String(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const diemCau = q => q.y.reduce((t,y)=>t+y.cham.reduce((a,b)=>a+b,0),0);
 // Các ô tích của một ý: mỗi ô gồm điểm và những bước đi kèm
 const oCham = y => { const o = []; let b = []; y.steps.forEach((t,k)=>{ b.push(t); if(y.cham[k]>0){ o.push({d:y.cham[k], b}); b = []; } }); return o; };
-let tuCham = store.get('tl', {});   // {'mã đề|lúc nộp': {o:['câu.ý.ô'], d:điểm}}
+let tuCham = store.get('tl', {});   // {'mã đề|lúc nộp': {o:['câu.ý.ô'], d:điểm, s:1 nếu đã gửi lên kho}}
 let tlKey = null;                   // bài đang mở phần tự luận
 const keyTL = h => h.id+'|'+h.at;
 function luuTL(key, o, d){
@@ -940,7 +940,7 @@ const tlHtml = e => { if(!coTL(e)) return '';
       ${q.y.filter(y=>y.x).map(y=>`<p class="qtext">${y.nhan?`<b>${y.nhan})</b> `:''}${y.x}</p>`).join('')}
       <details><summary>${ch?`Mở lời giải và tự chấm <span class="tag" style="display:inline-block" data-tlc="${k}"></span>`:'Xem lời giải'}</summary>${q.y.map((y,m)=>`<div class="tly">${y.nhan?`<b>${y.nhan})</b>`:''}${giai(q,k,y,m)}<p><b>Đáp án:</b> ${dam(y.dapAn)}</p></div>`).join('')}
       ${ch?`<button class="btn ghost block" data-tlall="${k}"></button>`:''}</details></div>`).join('')}
-    ${ch?'<div class="tltong" role="status"><span>Điểm tự luận em tự chấm</span><b id="tlTong"></b></div><p class="meta" style="margin:8px 0 0">Điểm tự chấm chỉ lưu trên máy này. Muốn chấm tiếp sau, em vào Kỳ thi, mục Đề thi em đã làm.</p>':''}
+    ${ch?`<div class="tltong" role="status"><span>Điểm tự luận em tự chấm</span><b id="tlTong"></b></div><p class="meta" style="margin:8px 0 0">${user?'Điểm tự chấm lưu vào tài khoản của em, thầy Hoàng xem được.':sb?'Điểm tự chấm lưu trên máy này và gửi cho thầy Hoàng, không kèm tên.':'Điểm tự chấm lưu trên máy này.'} Muốn chấm tiếp sau, em vào Kỳ thi, mục Đề thi em đã làm.</p>`:''}
   </div>`; };
 // Cộng lại điểm từ các ô đang tích và ghi lên trang
 function tinhTL(e){
@@ -957,6 +957,7 @@ function tinhTL(e){
 function chamTL(){
   const e = tlKey && EXAMS.find(x=>x.id===tlKey.split('|')[0]); if(!e) return;
   luuTL(tlKey, [...document.querySelectorAll('#tuluan [data-tl]:checked')].map(x=>x.dataset.tl), tinhTL(e));
+  clearTimeout(chamTL.h); chamTL.h = setTimeout(guiDiem, 1500);
 }
 const tagTL = (h,e) => tuCham[keyTL(h)] && e && e.diemTL ? `Tự luận ${fmt(tuCham[keyTL(h)].d)}/${fmt(e.diemTL)} (tự chấm)` : '';
 // Mở lại phần tự luận của một bài đã nộp để chấm tiếp
@@ -1006,6 +1007,7 @@ function renderTake(){
     <div class="nm" style="margin-bottom:6px">Câu ${i+1}/${e.qs.length}</div>
     ${chungHtml(q)}<p class="qtext">${q.q}</p>
     ${figHtml(q)}${body}
+    ${i===0&&laKhach()?`<p class="meta tlnhac">Cậu chưa đăng nhập: điểm bài này được gửi cho thầy Hoàng, không kèm tên.</p>`:''}
     ${coTL(e)&&(i===0||i===e.qs.length-1)?`<p class="meta tlnhac">${tlNhac(e)}, đề và lời giải sẽ hiện sau khi nộp bài.</p>`:''}
   </div>
   <div class="exfoot">
@@ -1051,10 +1053,10 @@ function submit(auto){
   e.qs.forEach((q,k)=>{ const t=topics[q.topic]||(topics[q.topic]={p:0,m:0}); t.p+=g[k].pts; t.m+=g[k].max; });
   const before = history.find(h=>h.id===e.id);
   lastRes = {e, ans:ans.slice(), g, score, used, topics, auto, prev:before?before.score:null};
-  history.unshift({id:e.id, title:e.title, score, at:Date.now(), topics:Object.fromEntries(Object.entries(topics).map(([k,v])=>[k,v.p/v.m]))});
+  history.unshift({id:e.id, title:e.title, score, at:Date.now(), ...(user?{}:{k:1}), topics:Object.fromEntries(Object.entries(topics).map(([k,v])=>[k,v.p/v.m]))});
   history = history.slice(0,200); store.set('hist', history);
   tlKey = keyTL(history[0]);
-  if(user) pushResults();
+  guiDiem();
   if(remind) remindSave(remind.time).catch(()=>{});
   take = null;
   go('result'); renderResult();
@@ -1089,7 +1091,7 @@ function renderResult(){
     <button class="btn" style="margin-top:14px" data-card="exam">${ICON.share}Chia sẻ kết quả</button>
   </div>
   ${score>=8?`<div class="card badge-new">${badgeSvg('#2453d8','8+')}<div><b>Huy hiệu mới: Điểm 8+</b><div class="meta">Đã thêm vào hồ sơ của bạn.</div></div></div>`:''}
-  ${sb&&!user?`<div class="card"><div class="nm">Lưu điểm này vào tài khoản?</div><p class="muted small" style="margin:2px 0 10px">Không bắt buộc. Có tài khoản thì đổi máy vẫn còn điểm.</p><button class="btn ghost block" data-acc="signup">Tạo tài khoản miễn phí</button></div>`:''}
+  ${sb&&!user?`<div class="card"><div class="nm">Lưu điểm này vào tài khoản?</div><p class="muted small" style="margin:2px 0 10px">Không bắt buộc. Điểm bài này gửi cho thầy Hoàng nhưng không kèm tên. Có tài khoản thì thầy biết là cậu, và đổi máy vẫn còn điểm.</p><button class="btn ghost block" data-acc="signup">Tạo tài khoản miễn phí</button></div>`:''}
   <div class="card">
     <h2>Theo chủ đề</h2>
     <div class="bars">${weak.map(([t,v])=>{ const p=Math.round(v.p/v.m*100); return `<div class="r"><span>${t}</span><span class="tr"><i style="width:${p}%;background:${p<50?'var(--bad)':p<80?'var(--acc)':'var(--ok)'}"></i></span><span>${p}%</span></div>`; }).join('')}</div>
@@ -1518,7 +1520,7 @@ function renderMe(){
   <div class="card"><h2>Lịch sử làm bài</h2>
     ${history.length?history.slice(0,8).map(h=>`<div class="hist"><span>${esc(h.title)}<br><span class="meta">${new Date(h.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}${(t=>t?`<br>${t}`:'')(tagTL(h,EXAMS.find(x=>x.id===h.id)))}</span></span><b style="font-size:20px">${fmt(h.score)}</b></div>`).join(''):'<p class="muted small" style="margin:0">Bạn chưa làm đề nào. Làm một đề để thấy điểm ở đây nhé.</p>'}
   </div></div></div>
-  <p class="sample">${user?'Điểm được lưu vào tài khoản, đổi máy vẫn còn.':sb?'Cậu chưa đăng nhập nên điểm chỉ lưu trên máy này.':'Điểm được lưu trên máy này.'}</p>`;
+  <p class="sample">${user?'Điểm được lưu vào tài khoản, đổi máy vẫn còn.':sb?'Cậu chưa đăng nhập: điểm lưu trên máy này và gửi cho thầy Hoàng, không kèm tên.':'Điểm được lưu trên máy này.'}</p>`;
   paintInstall(); paintRemind();
 }
 // 34 tỉnh, thành phố hiện hành (sau sắp xếp 1/7/2025). Đà Nẵng đứng đầu vì đa số học sinh của lớp ở đó.
@@ -1564,6 +1566,7 @@ function editModal(err){
 function accountClick(b){
   const d = b.dataset;
   if(d.st){ openStudent(d.st); return true; }
+  if(d.khach){ openKhach(d.khach); return true; }
   if(d.cls!==undefined){ classPick = d.cls; renderClass(); return true; }
   if(!d.acc) return false;
   const st = klass && klass.find(x=>x.id===d.id);
@@ -1576,6 +1579,9 @@ function accountClick(b){
     case 'logout!': closeModal(); sb.auth.signOut({scope:'local'}); break;
     case 'class': go('class'); break;
     case 'excel': classExcel(); break;
+    case 'khthem': khachN += 100; renderClass(); break;
+    case 'khxoa': modal(`<h2>Xoá điểm của ${tenKhach(d.id)}?</h2><p class="muted" style="margin:0">Các bài của khách này bị xoá hẳn khỏi danh sách, không lấy lại được.</p><div class="row"><button class="btn plain" data-khach="${esc(d.id)}">Giữ lại</button><button class="btn" style="background:var(--bad);color:#fff" data-acc="khxoa!" data-id="${esc(d.id)}">Xoá hẳn</button></div>`); break;
+    case 'khxoa!': xoaKhach(d.id); break;
     case 'del': modal(`<h2>Xoá tài khoản?</h2><p class="muted" style="margin:0">Thông tin và toàn bộ điểm của cậu bị xoá hẳn, không lấy lại được.</p><div class="row"><button class="btn plain" data-close>Giữ lại</button><button class="btn" style="background:var(--bad);color:#fff" data-acc="del!">Xoá hẳn</button></div>`); break;
     case 'del!': deleteAccount(user.id); break;
     case 'stdel': if(st) modal(`<h2>Xoá tài khoản của ${esc(st.name)}?</h2><p class="muted" style="margin:0">Thông tin và ${st.so_bai} bài làm bị xoá hẳn, không lấy lại được.</p><div class="row"><button class="btn plain" data-st="${esc(st.id)}">Giữ lại</button><button class="btn" style="background:var(--bad);color:#fff" data-acc="stdel!" data-id="${esc(st.id)}">Xoá hẳn</button></div>`); break;
@@ -1588,6 +1594,7 @@ function accountClick(b){
 function showAuth(){ const el = $('#authBox'); if(el) el.scrollIntoView({block:'center'}); }
 
 /* ---------- Danh sách học sinh (chỉ giáo viên) ---------- */
+let khach = null;     // điểm của các em không đăng nhập, gom theo mã máy; null là chưa tải được hoặc kho chưa có
 let klass = null, classPick = '', provPick = '', classErr = '';
 const when = t => t ? new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}) : '';
 async function loadClass(){
@@ -1600,6 +1607,13 @@ async function loadClass(){
       all.push(...data); if(data.length<1000) break;
     }
     klass = all; classErr = '';
+    const kh = [];
+    for(let i=0;i<5000;i+=1000){
+      const {data, error} = await sb.from('guest_results').select('may,exam_id,score,tl,tl_max,taken_at').order('taken_at',{ascending:false}).order('may').order('exam_id').range(i,i+999);
+      if(error){ if(!thieuCot(error)) throw error; khach = null; kh.push(null); break; }
+      kh.push(...data); if(data.length<1000) break;
+    }
+    if(!kh.includes(null)){ const m = new Map(); kh.forEach(x=>{ if(!m.has(x.may)) m.set(x.may, []); m.get(x.may).push(x); }); khach = [...m].map(([id,bai])=>({id, bai})); }
   }catch(e){ classErr = 'Chưa tải được danh sách. Kiểm tra mạng rồi mở lại nhé.'; }
   if($('#v-class').classList.contains('on')) renderClass();
 }
@@ -1621,7 +1635,30 @@ function renderClass(){
   <div class="card">${list.length?list.map(s=>`<button class="st" data-st="${esc(s.id)}"><span class="nm">${esc(s.name)}</span><b>${s.gan_nhat===null?'–':fmt(Number(s.gan_nhat))}</b>
       <span class="meta">${esc([s.cls,s.school,s.province].filter(Boolean).join(' · ')||'Chưa ghi lớp')}<br>Vào ${when(s.last_seen)}</span><span class="meta r">${s.so_bai?'điểm gần nhất<br>'+s.so_bai+' bài':'chưa làm bài'}</span></button>`).join(''):`<p class="muted" style="margin:0">${klass.length?'Không có em nào khớp với lớp và tỉnh đang chọn.':'Chưa có học sinh nào tạo tài khoản.'}</p>`}</div>
   ${list.length?'<button class="btn ghost block" data-acc="excel">Tải danh sách về Excel</button>':''}
-  <p class="sample">Chỉ có các em đã tạo tài khoản. Em làm bài không đăng nhập thì không hiện ở đây.</p>`}`;
+  ${khachHtml()}`}`;
+}
+const tenKhach = id => 'Khách '+id.slice(0,4).toUpperCase();
+const tlCua = r => r.tl!=null ? `<br>Tự luận ${fmt(Number(r.tl))}${r.tl_max?'/'+fmt(Number(r.tl_max)):''} (em tự chấm)` : '';
+const dongBai = (ten, r) => `<div class="hist"><span>${esc(ten)}<br><span class="meta">${when(r.taken_at)}${tlCua(r)}</span></span><b style="font-size:20px">${fmt(Number(r.score))}</b></div>`;
+function khachHtml(){
+  if(!khach) return '<p class="sample">Điểm của em không đăng nhập chưa hiện ở đây vì Supabase chưa chạy đoạn SQL mới.</p>';
+  return `<h2 style="margin:18px 4px 10px">Khách không đăng nhập</h2>
+  <div class="card">${khach.length?`<p class="muted small" style="margin:0 0 6px">${khach.length} máy, ${khach.reduce((n,k)=>n+k.bai.length,0)} bài đã nộp. Mỗi máy là một khách: một em dùng hai máy thì thành hai khách.</p>
+    ${khach.slice(0,khachN).map(k=>`<button class="st" data-khach="${esc(k.id)}"><span class="nm">${tenKhach(k.id)}</span><b>${fmt(Number(k.bai[0].score))}</b><span class="meta">Làm bài ${when(k.bai[0].taken_at)}</span><span class="meta r">điểm gần nhất<br>${k.bai.length} bài</span></button>`).join('')}
+    ${khach.length>khachN?`<button class="btn ghost block" data-acc="khthem" style="margin-top:10px">Xem thêm ${khach.length-khachN} khách</button>`:''}`:'<p class="muted" style="margin:0">Chưa có bài nào làm mà không đăng nhập.</p>'}</div>`;
+}
+let khachN = 30;
+function openKhach(id){
+  const k = khach && khach.find(x=>x.id===id); if(!k) return;
+  modal(`<h2 style="margin-bottom:2px">${tenKhach(id)}</h2><div class="meta">Không đăng nhập nên không biết tên.</div>
+    <div style="margin-top:12px">${k.bai.map(r=>dongBai((EXAMS.find(e=>e.id===r.exam_id)||{title:r.exam_id}).title, r)).join('')}</div>
+    <div class="row"><button class="btn plain" data-close>Đóng</button></div>
+    <p style="text-align:center;margin:12px 0 0"><button class="linkbtn" style="color:var(--bad)" data-acc="khxoa" data-id="${esc(id)}">Xoá điểm của khách này</button></p>`);
+}
+async function xoaKhach(id){
+  let error; try{ ({error} = await sb.rpc('xoa_diem_khach',{ma:id})); }catch(e){ error = e; }
+  if(error){ toast('Chưa xoá được, thử lại nhé.'); return; }
+  closeModal(); toast('Đã xoá.'); loadClass();
 }
 async function openStudent(id){
   const s = klass && klass.find(x=>x.id===id); if(!s) return;
@@ -1632,14 +1669,14 @@ async function openStudent(id){
   const seq = openStudent.n = (openStudent.n||0)+1;
   draw('<p class="muted" id="stLoad">Đang tải điểm…</p>');
   let rows = null;
-  try{ const r = await sb.from('results').select('title,score,topics,taken_at').eq('user_id',id).order('taken_at',{ascending:false}).limit(100); if(!r.error) rows = r.data; }catch(e){}
+  try{ const r = await docDiem('title,score,topics,taken_at', id, 100); if(!r.error) rows = r.data; }catch(e){}
   if(seq!==openStudent.n || !$('#stLoad') || !$('#modal').classList.contains('on')) return;
   if(!rows) return draw('<p class="err">Chưa tải được điểm, thử mở lại nhé.</p>');
   const agg = {};
   rows.slice(0,6).forEach(r=>Object.entries(r.topics||{}).forEach(([t,v])=>{ if(typeof v==='number') (agg[t]=agg[t]||[]).push(v); }));
   const weak = Object.entries(agg).map(([t,v])=>[t, v.reduce((a,b)=>a+b,0)/v.length]).filter(x=>x[1]<0.8).sort((a,b)=>a[1]-b[1]).slice(0,4);
   draw(`${weak.length?`<p style="margin:12px 0 0"><b>Còn yếu:</b> ${weak.map(([t,v])=>`${esc(t)} (${Math.round(v*100)}%)`).join(', ')}</p>`:''}
-    <div style="margin-top:12px">${rows.length?rows.map(r=>`<div class="hist"><span>${esc(r.title)}<br><span class="meta">${when(r.taken_at)}</span></span><b style="font-size:20px">${fmt(Number(r.score))}</b></div>`).join(''):'<p class="muted">Em chưa làm đề nào.</p>'}</div>`);
+    <div style="margin-top:12px">${rows.length?rows.map(r=>dongBai(r.title, r)).join(''):'<p class="muted">Em chưa làm đề nào.</p>'}</div>`);
 }
 async function resetPassword(st, b){
   if(!st) return; b.disabled = true;
@@ -1932,15 +1969,60 @@ async function pushResults(){
     wait.forEach(h=>{ h.sync = true; }); store.set('hist', history); return true;
   }catch(e){ console.warn(e.message); return false; }
 }
+const thieuCot = e => ['42703','PGRST204','PGRST202','PGRST205','42P01'].includes(e && e.code);   // kho chưa chạy đoạn SQL mới
+// Đọc điểm kèm phần tự chấm; kho chưa có cột tự chấm thì đọc như cũ
+async function docDiem(cot, id, n){
+  const q = c => sb.from('results').select(c).eq('user_id',id).order('taken_at',{ascending:false}).limit(n);
+  const x = await q(cot+',tl,tl_max,tl_o');
+  return thieuCot(x.error) ? q(cot) : x;
+}
 async function syncResults(){
-  if(!await pushResults()) return;   // chưa gửi được thì giữ nguyên điểm trên máy
-  const {data, error} = await sb.from('results').select('exam_id,title,score,topics,taken_at').eq('user_id',user.id).order('taken_at',{ascending:false}).limit(200);
-  if(error){ console.warn(error.message); return; }
+  if(!await pushResults()) return false;   // chưa gửi được thì giữ nguyên điểm trên máy
+  const {data, error} = await docDiem('exam_id,title,score,topics,taken_at', user.id, 200);
+  if(error){ console.warn(error.message); return false; }
   const extra = history.filter(h=>!h.sync);   // bài vừa nộp trong lúc đang tải
   history = [...extra, ...data.map(r=>({id:r.exam_id, title:r.title, score:Number(r.score), topics:r.topics, at:Date.parse(r.taken_at), sync:true}))];
   store.set('hist', history);
+  data.forEach(r=>{   // phần tự chấm: bản trên máy chưa gửi thì giữ, còn lại lấy từ tài khoản
+    const k = keyTL({id:r.exam_id, at:Date.parse(r.taken_at)});
+    if(r.tl!=null && (!tuCham[k] || tuCham[k].s)) tuCham[k] = {o:Array.isArray(r.tl_o)?r.tl_o:[], d:Number(r.tl), s:1};
+  });
+  store.set('tl', tuCham);
+  return true;
+}
+const chuaGuiTL = h => tuCham[keyTL(h)] && !tuCham[keyTL(h)].s;
+const maxTL = h => (EXAMS.find(e=>e.id===h.id)||{}).diemTL || null;
+// Điểm tự chấm của em đã đăng nhập: ghi thêm vào bài đã lưu
+async function pushTL(){
+  for(const h of history.filter(h=>h.sync && chuaGuiTL(h))){
+    const t = tuCham[keyTL(h)];
+    const {data, error} = await sb.from('results').update({tl:t.d, tl_max:maxTL(h), tl_o:t.o}).eq('user_id',user.id).eq('exam_id',h.id).eq('taken_at',new Date(h.at).toISOString()).select('id');
+    if(error){ console.warn(error.message); return; }
+    if(data.length) t.s = 1;
+  }
+  store.set('tl', tuCham);
+}
+/* Khách (không đăng nhập): gửi điểm kèm một mã máy ngẫu nhiên, không có tên. h.k là bài làm lúc chưa đăng nhập, h.g là đã gửi. */
+let authReady = false;
+const laKhach = () => !!sb && authReady && !user;
+function maMay(){ let m = store.get('may', null); if(!m){ m = [...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join(''); store.set('may', m); } return m; }
+async function pushKhach(){
+  const wait = history.filter(h=>h.k && (!h.g || chuaGuiTL(h)));
+  for(let i=0;i<wait.length;i+=20){
+    const lo = wait.slice(i,i+20), tl = lo.map(h=>tuCham[keyTL(h)]);
+    const {error} = await sb.rpc('ghi_diem_khach', {ma:maMay(), bai:lo.map((h,n)=>({e:h.id, d:h.score, t:new Date(h.at).toISOString(), ...(tl[n]?{tl:tl[n].d, m:maxTL(h)}:{})}))});
+    if(error && !/^2[23]/.test(error.code||'')){ console.warn(error.message); return; }   // mã 22, 23 là dữ liệu hỏng, gửi lại cũng vô ích
+    lo.forEach((h,n)=>{ h.g = 1; if(tl[n]) tl[n].s = 1; });
+    store.set('hist', history); store.set('tl', tuCham);
+  }
+}
+// Mọi lần gửi điểm xếp hàng qua đây, để hai lần gửi không chồng lên nhau
+let hangGui = Promise.resolve();
+function guiDiem(){
+  return hangGui = hangGui.then(async()=>{ if(user){ if(await pushResults()) await pushTL(); } else if(laKhach()) await pushKhach(); }).catch(e=>console.warn(e.message));
 }
 async function logout(){
+  clearTimeout(chamTL.h); await guiDiem();
   if(await pushResults()) return sb.auth.signOut({scope:'local'});
   modal(`<h2>Còn bài chưa lưu</h2><p class="muted" style="margin:0">Điểm bài gần đây chưa lên được tài khoản vì mạng yếu. Đăng xuất bây giờ là mất điểm đó.</p><div class="row"><button class="btn" data-close>Để sau</button><button class="btn plain" data-acc="logout!">Vẫn đăng xuất</button></div>`);
 }
@@ -1952,7 +2034,7 @@ function refresh(){
 }
 async function setUser(s){
   const was = user && user.id, now = (s && s.user) || null;
-  user = now;
+  user = now; authReady = true;
   if(now && now.id!==was){
     prof = null; isTeacher = false; klass = null;
     try{
@@ -1961,10 +2043,17 @@ async function setUser(s){
       prof = p.data; isTeacher = t.data===true;
       const k = prof && /^1[0-2]/.exec(prof.cls); // lớp 12A1 thì Crush tự biết là khối 12
       if(k && !store.get('lop',null)) store.set('lop',{k:Number(k[0]), n:namHoc()});
-      await syncResults();
+      // Bài làm lúc chưa đăng nhập được chuyển vào tài khoản, rồi xoá bản khách để thầy không thấy hai lần
+      const khach = history.filter(h=>h.k); khach.forEach(h=>{ if(tuCham[keyTL(h)]) delete tuCham[keyTL(h)].s; });
+      await hangGui;
+      if(await syncResults()){
+        await pushTL();
+        if(store.get('may',null)){ const {error} = await sb.rpc('xoa_diem_khach',{ma:maMay()}); if(!error) store.set('may', null); }
+      }
     }catch(e){}
   }
-  if(!now && was){ history = []; store.set('hist', []); tuCham = {}; store.set('tl', {}); store.set('lop', null); chat = null; prof = null; isTeacher = false; klass = null; if($('#v-class').classList.contains('on')) go('me'); }
+  if(!now && !was) guiDiem();
+  if(!now && was){ history = []; store.set('hist', []); tuCham = {}; store.set('tl', {}); store.set('lop', null); chat = null; prof = null; isTeacher = false; klass = null; khach = null; if($('#v-class').classList.contains('on')) go('me'); }
   if((now && now.id)!==was) refresh();   // chỉ vẽ lại khi đổi người, để không xoá chữ đang gõ
 }
 async function callAI(hist, opt={}){
@@ -2000,7 +2089,8 @@ async function initBackend(){
 initBackend();
 // Mở app lúc mất mạng: nối lại máy chủ khi có mạng hoặc khi vào tab Crush.
 function reconnect(){ if(!connecting && !('chat' in cfg)) initBackend(); }
-window.addEventListener('online', ()=>{ reconnect(); if(user) pushResults(); });
+window.addEventListener('online', ()=>{ reconnect(); if(sb) guiDiem(); });
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden && sb && chamTL.h){ clearTimeout(chamTL.h); chamTL.h = 0; guiDiem(); } });
 // Đếm lượt truy cập (ẩn danh): mỗi lần mở trang +1 lượt xem; máy mới / lần đầu trong ngày được đếm là 1 người.
 let counted = false;
 function countVisit(){

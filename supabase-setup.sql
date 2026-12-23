@@ -138,3 +138,62 @@ create policy "ghi diem cua minh" on public.results for insert to authenticated
 revoke execute on function public.tao_ho_so(), public.is_teacher(), public.ghi_lan_vao(), public.dat_lai_mat_khau(uuid, text),
   public.xoa_tai_khoan(uuid), public.lam_giao_vien(text) from public, anon, authenticated;
 grant execute on function public.is_teacher(), public.ghi_lan_vao(), public.dat_lai_mat_khau(uuid, text), public.xoa_tai_khoan(uuid) to authenticated;
+
+/* ---------- Điểm tự luận tự chấm và điểm của khách không đăng nhập ----------
+   Kho đã tạo từ trước chỉ cần chạy từ đây đến hết tệp. Chạy lại nhiều lần không mất dữ liệu. */
+alter table public.results add column if not exists tl     numeric(4,2) check (tl >= 0 and tl <= 10);
+alter table public.results add column if not exists tl_max numeric(4,2) check (tl_max > 0 and tl_max <= 10);
+alter table public.results add column if not exists tl_o   jsonb check (pg_column_size(tl_o) <= 1000);
+
+-- Học sinh chỉ sửa được điểm tự chấm của mình; điểm máy chấm không ai sửa được qua web.
+grant update (tl, tl_max, tl_o) on public.results to authenticated;
+drop policy if exists "sua diem tu cham" on public.results;
+create policy "sua diem tu cham" on public.results for update to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+
+-- Khách: chỉ có mã máy ngẫu nhiên, không có tên hay thông tin nào khác.
+create table if not exists public.guest_results (
+  may        uuid not null,
+  exam_id    text not null check (exam_id ~ '^[a-z0-9-]{1,40}$'),
+  score      numeric(4,2) not null check (score >= 0 and score <= 10),
+  tl         numeric(4,2) check (tl >= 0 and tl <= 10),
+  tl_max     numeric(4,2) check (tl_max > 0 and tl_max <= 10),
+  taken_at   timestamptz not null check (taken_at > '2026-01-01'),
+  created_at timestamptz not null default now(),
+  primary key (may, exam_id, taken_at)
+);
+create index if not exists guest_results_taken_idx on public.guest_results (taken_at desc);
+create index if not exists guest_results_created_idx on public.guest_results (created_at);
+
+alter table public.guest_results enable row level security;
+revoke all on public.guest_results from anon, authenticated;
+grant select on public.guest_results to authenticated;
+drop policy if exists "giao vien xem diem khach" on public.guest_results;
+create policy "giao vien xem diem khach" on public.guest_results for select to authenticated
+  using ((select public.is_teacher()));
+
+-- Khách chỉ gửi điểm qua hàm này, không đọc được gì. Mỗi máy tối đa 60 bài/ngày, cả web tối đa 3000 bài/ngày.
+create or replace function public.ghi_diem_khach(ma uuid, bai jsonb) returns void
+language plpgsql security definer set search_path = '' as $$
+declare moi int;
+begin
+  if ma is null or bai is null or jsonb_typeof(bai) <> 'array' or jsonb_array_length(bai) > 20 then raise exception 'du_lieu_sai' using errcode = '22023'; end if;
+  insert into public.guest_results as g (may, exam_id, score, tl, tl_max, taken_at)
+    select distinct on (b->>'e', (b->>'t')::timestamptz)
+      ma, b->>'e', (b->>'d')::numeric, (b->>'tl')::numeric, (b->>'m')::numeric, (b->>'t')::timestamptz
+    from jsonb_array_elements(bai) b where (b->>'t')::timestamptz < now() + interval '1 day'
+  on conflict (may, exam_id, taken_at) do update set tl = excluded.tl, tl_max = excluded.tl_max where excluded.tl is not null;
+  select count(*) into moi from public.guest_results where may = ma and created_at > now() - interval '1 day';
+  if moi > 60 or (select count(*) from public.guest_results where created_at > now() - interval '1 day') > 3000 then
+    raise exception 'qua_nhieu';
+  end if;
+end $$;
+
+-- Xoá điểm khách của một máy: khi em tạo tài khoản (điểm đã chuyển sang tài khoản) hoặc khi thầy xoá.
+create or replace function public.xoa_diem_khach(ma uuid) returns void
+language sql security definer set search_path = '' as $$
+  delete from public.guest_results where may = ma
+$$;
+revoke execute on function public.ghi_diem_khach(uuid, jsonb), public.xoa_diem_khach(uuid) from public, anon, authenticated;
+grant execute on function public.ghi_diem_khach(uuid, jsonb), public.xoa_diem_khach(uuid) to anon, authenticated;
+notify pgrst, 'reload schema';
