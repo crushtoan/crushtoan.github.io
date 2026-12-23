@@ -72,10 +72,10 @@ h2{font-size:19px;margin:0 0 8px;line-height:1.25}
 .pill{display:inline-flex;align-items:center;gap:6px;background:rgb(255 255 255/.18);padding:4px 10px;border-radius:99px;font-size:13px;font-weight:600}
 .prog{height:8px;border-radius:99px;background:rgb(255 255 255/.25);overflow:hidden;margin:6px 0 14px;max-width:70%}
 .prog i{display:block;height:100%;background:#fff;border-radius:99px}
-.stories{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;margin-bottom:2px}
-.story{flex:none;width:104px;height:150px;border-radius:14px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;font-weight:700;font-size:14px;line-height:1.2;text-align:left;scroll-snap-align:start;position:relative;overflow:hidden}
-.story small{display:block;font-weight:500;font-size:12.5px;opacity:.9;margin-top:2px}
-.story b{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;font-size:12px;background:rgb(0 0 0/.18)}
+.loi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.loi .card{margin:0;text-align:left;display:flex;flex-direction:column;align-items:flex-start;padding:14px}
+.loi .bt{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--pri);display:grid;place-items:center;margin-bottom:10px}
+.loi .bt svg{width:24px;height:24px}.loi .nm{font-size:17px}
 .post p{margin:10px 0}
 .post .acts{display:flex;border-top:1px solid var(--line);margin:10px -6px -6px;padding-top:4px}
 .post .acts button{flex:1;min-height:42px;border-radius:8px;font-weight:600;font-size:14px;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:6px}
@@ -255,8 +255,6 @@ body.exam-mode .app{padding-bottom:20px}
 .steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--pri);font-weight:800;font-size:14px;display:grid;place-items:center}
 .steps svg{width:20px;height:20px;vertical-align:-4px;color:var(--pri)}
 /* đấu toán, thẻ điểm */
-.duel-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
-.duel-card .bolt{width:52px;height:52px;border-radius:14px;background:var(--accsoft);display:grid;place-items:center;font-size:26px;flex:none}
 .duel-dots{display:flex;gap:6px;flex:1;justify-content:center}
 .duel-dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
 .duel-dots .cur{background:var(--pri)}.duel-dots .ok{background:var(--ok)}.duel-dots .no{background:var(--bad)}
@@ -295,16 +293,16 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:0;left:12px;right:12p
 .sample{margin-top:20px}
 /* bảng tin */
 #v-feed.on{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
-#v-feed .hero{margin:0;padding:32px;align-self:stretch;grid-row:1/3;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+#v-feed .hero{margin:0;padding:32px;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 #v-feed .hero h1{font-size:36px}
 #v-feed .hero .flame{width:190px;height:190px;right:10px;top:0}
-.pc-side{display:grid;gap:20px}
+.pc-side{display:grid;gap:20px;grid-column:2;grid-row:1;align-self:stretch;grid-template-rows:auto 1fr}
+.pc-side:has([data-ins]:empty){grid-template-rows:1fr}
 .pc-posts{display:grid;gap:20px;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
 .pc-posts .post{display:flex;flex-direction:column}.pc-posts .post>p{flex:1}.post .acts button{white-space:nowrap;font-size:13.5px}
 .pc-side [data-ins]:empty{display:none}
-.stories{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));overflow:visible;padding:0;margin:0}
-.story{width:auto;height:136px}
-.pc-tip{grid-column:2;grid-row:2}
+.loi{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0}
+.loi .card{padding:20px}
 #v-feed>.sample{grid-column:1/-1;margin:0}
 /* kỳ thi */
 .cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:28px}
@@ -354,9 +352,9 @@ body.exam-mode main{padding-top:20px}
 .pc-col>:empty{display:none}
 }
 @media (min-width:1000px) and (hover:hover){
-.btn:not(:disabled):hover,.story:hover{filter:brightness(1.07)}
+.btn:not(:disabled):hover{filter:brightness(1.07)}
 .btn.plain:hover,.ib:hover,.chip[aria-pressed=false]:hover,.post .acts button:hover{background:var(--soft)}
-.opt:not(:disabled):hover,.fold:hover,.duel-card:hover,.qnav button:hover{box-shadow:0 0 0 2px var(--pri)}
+.opt:not(:disabled):hover,.fold:hover,.loi .card:hover,.qnav button:hover{box-shadow:0 0 0 2px var(--pri)}
 nav.tabs button:hover{color:var(--pri)}.rq[data-ask]:hover .q,.st:hover .nm{color:var(--pri)}
 }
 </style>
@@ -849,6 +847,14 @@ const POSTS = [
  {id:'p2', n:'Lan Anh · 12/5', c:'#f2522e', t:'5 giờ', x:'Hôm nay mình làm đề THPT QG luyện số 1 được 8,25 điểm 🎉 Phần trả lời ngắn vẫn còn sai 1 câu tích phân, ai có mẹo không?', l:86, m:21},
  {id:'p3', n:'Crush', c:'#141a27', t:'Hôm qua', x:'Câu hỏi nhanh: hàm số $y=x^3-3x$ có mấy điểm cực trị? Làm thử rồi hỏi tớ cách giải nếu cần nha.', l:203, m:47}
 ];
+/* Trang đầu chỉ có các lối vào, không bày từng đề ra đây; đề nằm trong mục Kỳ thi. */
+const navIcon = k => $(`nav.tabs [data-go="${k}"] svg`).outerHTML;
+const LOI = [
+ {go:'data-go="exams"', icon:()=>navIcon('exams'), t:'Kỳ thi', s:'Chọn đề và làm bài'},
+ {go:'data-go2="chat"', icon:()=>navIcon('chat'), t:'Hỏi Crush', s:'Giảng từng bước'},
+ {go:'data-go2="duel"', icon:()=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>', t:'Đấu Toán', s:'5 câu trong 60 giây'},
+ {go:'data-go="me"', icon:()=>navIcon('me'), t:'Hồ sơ', s:'Điểm và tiến bộ'}
+];
 function renderFeed(){
   const v = $('#v-feed'); const st = streak();
   const today = history.some(h=>new Date(h.at).toDateString()===new Date().toDateString());
@@ -857,12 +863,10 @@ function renderFeed(){
     <h1 style="margin-top:10px;max-width:70%">${today?'Hôm nay cậu đã luyện đề rồi!':'Luyện 1 đề hôm nay nhé!'}</h1>
     <p style="max-width:70%">${today?'Giữ phong độ, mai làm tiếp để kéo dài chuỗi.':'Mỗi ngày một đề để giữ chuỗi ngày học.'}</p>
     <button class="btn" data-go="exams">Vào kỳ thi</button></div>
-  <div class="pc-box pc-side"><button class="card duel-card" data-go2="duel"><span class="bolt" aria-hidden="true">⚡</span><span style="flex:1"><span class="nm" style="display:block">Đấu Toán 60 giây</span><span class="meta">5 câu nhanh, làm xong gửi link thách bạn</span></span><span class="btn ghost">Chơi</span></button>
-  <div data-ins="feed"></div></div>
-  <div class="stories">${EXAMS.map(e=>`<button class="story" style="background:${e.color}" data-exam="${e.id}"><b>${e.grade}</b>${e.title}<small>${e.min} phút</small></button>`).join('')}
-    <button class="story" style="background:#f2522e" data-go2="chat"><b>C</b>Hỏi Crush<small>Giảng từng bước</small></button></div>
+  <div class="loi">${LOI.map(l=>`<button class="card" ${l.go}><span class="bt" aria-hidden="true">${l.icon()}</span><span class="nm">${l.t}</span><span class="meta">${l.s}</span></button>`).join('')}</div>
+  <div class="pc-box pc-side"><div data-ins="feed"></div>
   <div class="card pc-tip"><div class="row">${BUDDY.replace('<svg','<svg style="width:34px;height:34px;flex:none"')}<div><div class="nm">Mẹo của Crush</div><div class="meta">Hôm nay</div></div></div>
-    <div class="tip">Làm xong phần trắc nghiệm thì quay lại câu khó sau, đừng để một câu ăn hết thời gian của cả đề.</div></div>
+    <div class="tip">Làm xong phần trắc nghiệm thì quay lại câu khó sau, đừng để một câu ăn hết thời gian của cả đề.</div></div></div>
   <div class="pc-box pc-posts">${POSTS.map(p=>`<div class="card post"><div class="row"><div class="av sm" style="background:${p.c}">${initials(p.n.split(' · ')[0])}</div><div><div class="nm">${p.n}</div><div class="meta">${p.t}</div></div></div>
     <p>${p.x}</p>
     <div class="stat"><span>👍 ${p.l+(liked[p.id]?1:0)}</span><span>${p.m} bình luận</span></div>
