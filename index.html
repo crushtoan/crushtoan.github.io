@@ -123,6 +123,15 @@ h2{font-size:19px;margin:0 0 8px;line-height:1.25}
 .tfb button[aria-pressed=true].f{background:var(--bad);border-color:var(--bad);color:#fff}
 input.sa{width:100%;font-size:20px;font-weight:700;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);text-align:center;letter-spacing:.04em}
 input.sa:focus{border-color:var(--pri);outline:none}
+.sarow{display:flex;gap:8px}.sarow .btn{flex:none;min-width:52px;font-size:20px}
+.qfig{margin:0 0 14px;overflow-x:auto;text-align:center}.qfig svg{max-width:100%;height:auto}
+.qtb{border-collapse:collapse;margin:0 auto;font-size:15px}.qtb th,.qtb td{border:1px solid var(--line);padding:6px 10px;text-align:center;white-space:nowrap}.qtb th{background:var(--bg);font-weight:600}
+.opt.ms b{border-radius:8px}
+.ddb{font-size:17px;line-height:2.5;margin:0 0 12px}
+.blank{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:40px;padding:2px 10px;margin:2px 3px;border-radius:10px;border:2px dashed var(--pri);background:var(--bg);line-height:1.4;vertical-align:middle;color:inherit}
+.blank.on{border-style:solid;background:var(--soft)}.blank.over{background:var(--soft)}
+.toks{display:flex;flex-wrap:wrap;gap:8px}.tok{min-height:44px;min-width:52px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:16px;color:inherit;cursor:grab}
+.tok:disabled{opacity:.3;cursor:default}
 .exfoot{display:flex;gap:10px;margin:14px 0}
 .exfoot .btn{flex:1}
 /* result */
@@ -575,8 +584,13 @@ const LOCKED = [
  {kind:'gk', grade:12, title:'Giữa kì 1 – Toán 12', sub:'Ứng dụng đạo hàm, vectơ trong không gian', min:45},
  {kind:'qg', grade:12, title:'THPT QG – Đề luyện số 2', sub:'Đề đầy đủ 22 câu, 90 phút', min:90}
 ];
-const KIND = {gk:'Giữa kì', ck:'Cuối kì', qg:'THPT QG', dg:'ĐGNL'};
+/* Đề TSA: câu hỏi nằm ở tệp riêng de/tsa-N.json, chỉ tải khi học sinh bấm Làm bài. */
+['#0f766e','#1d4ed8','#7c3aed','#b45309','#be123c'].forEach((color,k)=>EXAMS.push({id:`tsa${k+1}`, kind:'tsa', grade:12, ki:2, color, title:`TSA – Đề luyện số ${k+1}`, sub:'Tư duy Toán học', min:60, n:40, file:`/de/tsa-${k+1}.json`, qs:[]}));
+const soCau = e => e.qs.length || e.n;
+const KIND = {gk:'Giữa kì', ck:'Cuối kì', qg:'THPT QG', dg:'ĐGNL', tsa:'TSA'};
 const PART = {mc:'Phần I · Trắc nghiệm nhiều lựa chọn', tf:'Phần II · Trắc nghiệm đúng sai', sa:'Phần III · Trả lời ngắn'};
+const PARTTSA = {mc:'Chọn một đáp án đúng', ms:'Chọn tất cả các đáp án đúng', tf:'Chọn Đúng hoặc Sai cho mỗi ý', dd:'Kéo thả vào chỗ trống', sa:'Điền đáp số'};
+const partOf = (e,q) => e.kind==='tsa' ? PARTTSA[q.t] : PART[q.t];
 const PCOL = {mc:'var(--pri)', tf:'var(--acc)', sa:'var(--ok)'};
 EXAMS.forEach(e => e.qs.sort((a,b)=>'mc tf sa'.indexOf(a.t)-'mc tf sa'.indexOf(b.t)));
 
@@ -722,7 +736,7 @@ const CATS = [
  {k:'dgnl', icon:'🧠', t:'ĐGNL', s:'Luyện đề Đánh giá năng lực', subs:[
    {t:'HSA – ĐHQG Hà Nội', s:'Phần Toán học và xử lí số liệu', items:[{exam:'hsa1'},{t:'Đề luyện HSA số 2'}]},
    {t:'V-ACT – ĐHQG TP.HCM', s:'Phần Toán học', items:[{t:'Đề luyện V-ACT số 1'}]},
-   {t:'TSA – ĐH Bách khoa Hà Nội', s:'Đánh giá tư duy, phần Toán', items:[{t:'Đề luyện TSA số 1'}]}
+   {t:'TSA – ĐH Bách khoa Hà Nội', s:'Đánh giá tư duy, phần Toán', items:[1,2,3,4,5].map(k=>({exam:`tsa${k}`}))}
  ]},
  {k:'ts10', icon:'💡', t:'Tuyển sinh 10', s:'Luyện đề tuyển sinh lớp 10', subs:[
    {t:'Đề chung theo cấu trúc mới', s:'Dùng được cho hầu hết các tỉnh', items:[{t:'Đề luyện tuyển sinh 10 số 1'}]},
@@ -767,7 +781,7 @@ function renderCat(cat){
   <h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>
   ${cat.subs.map(s=>`<div class="card sub"><h2 style="margin-bottom:2px">${s.t}</h2><div class="meta">${s.s}</div>
     ${s.items.map(it=>{ const e = it.exam && EXAMS.find(x=>x.id===it.exam);
-      if(e){ const b=best(e.id); return `<div class="it"><div><div class="nm">${e.title}</div><div class="meta">${e.qs.length} câu · ${e.min} phút${b!==null?` · Cao nhất ${fmt(b)}`:''}</div></div><button class="btn" data-exam="${e.id}">${b!==null?'Làm lại':'Làm bài'}</button></div>`; }
+      if(e){ const b=best(e.id); return `<div class="it"><div><div class="nm">${e.title}</div><div class="meta">${soCau(e)} câu · ${e.min} phút${b!==null?` · Cao nhất ${fmt(b)}`:''}</div></div><button class="btn" data-exam="${e.id}">${b!==null?'Làm lại':'Làm bài'}</button></div>`; }
       return `<div class="it off"><div><div class="nm">${it.t}</div>${it.m?`<div class="meta">${it.m}</div>`:''}</div><span class="tag">Sắp có</span></div>`; }).join('')}
   </div>`).join('')}`;
 }
@@ -800,24 +814,41 @@ function renderExams(){
 }
 
 /* ---------- Làm bài ---------- */
-function startExam(id){
+async function startExam(id){
   const e = EXAMS.find(x=>x.id===id); if(!e) return;
   closeModal();
-  take = {e, i:0, ans:e.qs.map(q=>q.t==='tf'?[null,null,null,null]:null), left:e.min*60};
+  if(e.file && !e.qs.length){
+    toast('Đang tải đề…');
+    try{ const r = await fetch(e.file); if(!r.ok) throw 0; e.qs = (await r.json()).qs; $('#toast').classList.remove('on'); }
+    catch(x){ toast('Chưa tải được đề, cậu kiểm tra mạng rồi thử lại nhé.'); return; }
+  }
+  take = {e, i:0, ans:e.qs.map(q=>q.t==='tf'?q.s.map(()=>null):q.t==='dd'?q.a.map(()=>null):q.t==='ms'?[]:null), left:e.min*60};
   clearInterval(tick);
   tick = setInterval(()=>{ if(!take) return clearInterval(tick); take.left--; paintTimer(); if(take.left<=0){ clearInterval(tick); submit(true); } },1000);
   go('take'); renderTake();
 }
-function answered(q,a){ return q.t==='tf' ? a.every(v=>v!==null) : (a!==null && a!==''); }
+function answered(q,a){ return q.t==='tf'||q.t==='dd' ? a.every(v=>v!==null) : q.t==='ms' ? a.length>0 : (a!==null && a!==''); }
+const figHtml = q => q.fig ? `<div class="qfig" role="group" aria-label="${esc(q.figAlt||'Hình vẽ')}">${q.fig}</div>` : '';
+// Câu kéo thả: thay [[1]], [[2]]… trong q.b bằng nội dung do hàm f trả về
+const ddFill = (q,f) => q.b.replace(/\[\[(\d+)\]\]/g, (_,n)=>f(Number(n)-1));
+function ddPut(tok, blank){
+  const a = take.ans[take.i]; if(blank===undefined) blank = a.indexOf(null); if(blank<0) return;
+  const old = a.indexOf(tok); if(old>=0) a[old] = null;
+  a[blank] = tok; renderTake();
+}
 function paintTimer(){ const el=$('#timer'); if(!el||!take) return; const m=Math.floor(take.left/60), s=take.left%60; el.lastChild.textContent=` ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; el.classList.toggle('low', take.left<=120); }
 function renderTake(){
   const {e,i,ans} = take, q = e.qs[i], a = ans[i];
   const prevT = i>0 ? e.qs[i-1].t : null;
   let body = '';
   if(q.t==='mc') body = q.o.map((o,k)=>`<button class="opt" data-opt="${k}" aria-pressed="${a===k}"><b>${L[k]}</b><span>${o}</span></button>`).join('');
+  if(q.t==='ms') body = q.o.map((o,k)=>`<button class="opt ms" data-ms="${k}" aria-pressed="${a.includes(k)}"><b>${L[k]}</b><span>${o}</span></button>`).join('');
+  if(q.t==='dd') body = `<div class="ddb">${ddFill(q,k=>`<button class="blank ${a[k]!==null?'on':''}" data-blank="${k}" aria-label="Chỗ trống ${k+1}">${a[k]===null?'&nbsp;':q.tok[a[k]]}</button>`)}</div>
+     <div class="toks">${q.tok.map((x,k)=>`<button class="tok" draggable="true" data-tok="${k}" ${a.includes(k)?'disabled':''}>${x}</button>`).join('')}</div>
+     <p class="meta" style="margin:10px 0 0">Kéo thẻ vào chỗ trống, hoặc bấm vào thẻ. Bấm vào chỗ trống để bỏ thẻ ra.</p>`;
   if(q.t==='tf') body = q.s.map((s,k)=>`<div class="tf"><div><span class="lab">${'abcd'[k]})</span>${s.x}</div>
      <div class="tfb" role="group" aria-label="Ý ${'abcd'[k]}"><button class="t" data-tf="${k}" data-v="1" aria-pressed="${a[k]===true}">Đúng</button><button class="f" data-tf="${k}" data-v="0" aria-pressed="${a[k]===false}">Sai</button></div></div>`).join('');
-  if(q.t==='sa') body = `<label class="meta" for="sa-${i}">Nhập đáp số của bạn</label><input class="sa" id="sa-${i}" inputmode="decimal" autocomplete="off" placeholder="Ví dụ: 12 hoặc 1,5" value="${a===null?'':esc(a)}">`;
+  if(q.t==='sa') body = `<label class="meta" for="sa-${i}">Nhập đáp số của bạn</label><div class="sarow"><input class="sa" id="sa-${i}" inputmode="decimal" autocomplete="off" placeholder="Ví dụ: 12 hoặc 1,5" value="${a===null?'':esc(a)}"><button type="button" class="btn plain" id="sadau" aria-label="Đổi dấu âm, dương">±</button></div>`;
   $('#v-take').innerHTML = `
   <div class="ex-top">
     <div class="row"><button class="btn plain" id="quit" style="padding:0 12px">Thoát</button>
@@ -826,10 +857,10 @@ function renderTake(){
     <div class="qnav" aria-label="Danh sách câu">${e.qs.map((qq,k)=>`<button data-jump="${k}" class="${answered(qq,ans[k])?'done':''} ${k===i?'cur':''}" aria-label="Câu ${k+1}">${k+1}</button>`).join('')}</div>
   </div>
   <div class="card" style="margin-top:12px">
-    <div class="part">${PART[q.t]}</div>
+    <div class="part">${partOf(e,q)}</div>
     <div class="nm" style="margin-bottom:6px">Câu ${i+1}/${e.qs.length}</div>
     <p class="qtext">${q.q}</p>
-    ${body}
+    ${figHtml(q)}${body}
   </div>
   <div class="exfoot">
     <button class="btn plain" id="prev" ${i===0?'disabled':''}>Câu trước</button>
@@ -848,7 +879,16 @@ function confirmSubmit(){
 /* ---------- Chấm điểm theo cấu trúc BGD ---------- */
 const TFPTS = [0,0.1,0.25,0.5,1];
 const num = s => { if(s===null||s===undefined) return NaN; const t=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.'); return t===''?NaN:Number(t); };
-function grade(q,a){
+function grade(q,a,tsa){
+  if(tsa){   // TSA: mỗi câu 1 điểm, phải đúng trọn vẹn cả câu
+    const x = {max:1, blank:Array.isArray(a) ? a.every(v=>v===null) : a===null||a===''};
+    if(q.t==='mc') x.ok = a===q.a;
+    else if(q.t==='sa') x.ok = Math.abs(num(a)-q.a)<1e-9;
+    else if(q.t==='ms') x.ok = a.length===q.a.length && q.a.every(k=>a.includes(k));
+    else if(q.t==='dd'){ x.nRight = q.a.filter((t,k)=>a[k]===t).length; x.ok = x.nRight===q.a.length; }
+    else { x.nRight = q.s.filter((s,k)=>a[k]===s.a).length; x.ok = x.nRight===q.s.length; }
+    x.pts = x.ok?1:0; return x;
+  }
   if(q.t==='mc') return {pts:a===q.a?0.25:0, max:0.25, ok:a===q.a, blank:a===null};
   if(q.t==='sa') { const ok = Math.abs(num(a)-q.a)<1e-9; return {pts:ok?0.5:0, max:0.5, ok, blank:a===null||a===''}; }
   const n = q.s.filter((s,k)=>a[k]===s.a).length;
@@ -857,7 +897,7 @@ function grade(q,a){
 function submit(auto){
   closeModal(); clearInterval(tick);
   const {e,ans} = take;
-  const g = e.qs.map((q,k)=>grade(q,ans[k]));
+  const g = e.qs.map((q,k)=>grade(q,ans[k],e.kind==='tsa'));
   const raw = g.reduce((s,x)=>s+x.pts,0), max = g.reduce((s,x)=>s+x.max,0);
   const score = Math.round(raw/max*10*100)/100;
   const used = e.min*60 - take.left;
@@ -875,11 +915,15 @@ function submit(auto){
 function ansLabel(q,a){
   if(q.t==='mc') return a===null?'bỏ trống':L[a];
   if(q.t==='sa') return a===null||a===''?'bỏ trống':String(a);
+  if(q.t==='ms') return a.length?a.map(k=>L[k]).join(', '):'bỏ trống';
+  if(q.t==='dd') return a.map((t,k)=>`ô ${k+1}: ${t===null?'bỏ trống':q.tok[t]}`).join('; ');
   return a.map((v,k)=>'abcd'[k]+') '+(v===null?'bỏ trống':v?'Đúng':'Sai')).join(', ');
 }
 function rightLabel(q){
   if(q.t==='mc') return L[q.a];
   if(q.t==='sa') return String(q.a).replace('.',',');
+  if(q.t==='ms') return q.a.map(k=>L[k]).join(', ');
+  if(q.t==='dd') return q.a.map((t,k)=>`ô ${k+1}: ${q.tok[t]}`).join('; ');
   return q.s.map((s,k)=>'abcd'[k]+') '+(s.a?'Đúng':'Sai')).join(', ');
 }
 function renderResult(){
@@ -892,7 +936,7 @@ function renderResult(){
   <div class="card res-hero">
     <div class="meta">${e.title}${auto?' · Hết giờ, đã tự nộp':''}</div>
     <div class="big">${fmt(score)}</div>
-    <div class="muted">điểm / 10 · ${mm} phút ${ss} giây</div>
+    <div class="muted">điểm / 10${e.kind==='tsa'?` · đúng ${g.filter(x=>x.ok).length}/${g.length} câu`:''} · ${mm} phút ${ss} giây</div>
     <p style="margin:12px 0 0;font-weight:600">${msg}</p>
     <button class="btn" style="margin-top:14px" data-card="exam">${ICON.share}Chia sẻ kết quả</button>
   </div>
@@ -906,10 +950,10 @@ function renderResult(){
   <div class="card">
     <h2>Xem lại từng câu</h2>
     <p class="small muted" style="margin:0 0 4px">${wrong?`Có ${wrong} câu chưa đúng hết. Bấm vào câu sai để Crush giải thích từng bước.`:'Bạn làm đúng hết! Bấm vào câu bất kì để xem lại lời giải.'}</p>
-    ${e.qs.map((q,k)=>{ const x=g[k]; const cls=x.ok?'ok':(q.t==='tf'&&x.nRight>=2?'half':'no');
+    ${e.qs.map((q,k)=>{ const x=g[k]; const nY=q.t==='tf'?q.s.length:q.t==='dd'?q.a.length:0; const cls=x.ok?'ok':(q.t==='tf'&&e.kind!=='tsa'&&x.nRight>=2?'half':'no');
       return `<button class="rq" data-ask="${k}"><span class="mk ${cls}">${k+1}</span><span>
         <span class="q">${q.q}</span>
-        <span class="meta" style="display:block;margin-top:3px">${q.t==='tf'?`Đúng ${x.nRight}/4 ý · `:''}+${fmt(x.pts)} điểm${x.blank?' · bỏ trống':''}</span>
+        <span class="meta" style="display:block;margin-top:3px">${nY?`Đúng ${x.nRight}/${nY} ${q.t==='dd'?'ô':'ý'} · `:''}${e.kind==='tsa'?(x.ok?'Đúng':'Chưa đúng'):`+${fmt(x.pts)} điểm`}${x.blank?' · bỏ trống':''}</span>
         ${x.ok?'':`<span class="ask">${BUDDY.replace('<svg','<svg width="18" height="18"')}Hỏi Crush</span>`}
       </span></button>`; }).join('')}
   </div>
@@ -1086,7 +1130,7 @@ function openFromLink(){
   if(ch==='old'){ openDuel(null); toast('Lời thách này không còn dùng được. Cậu chơi ván mới nhé!'); }
   else if(ch) openDuel(ch);
   else if(q.has('dau')) openDuel(null);
-  else if(e) modal(`<h2>${e.title}</h2><p class="muted" style="margin:0">${e.sub}. ${e.qs.length} câu, ${e.min} phút, chấm điểm ngay.</p><div class="row"><button class="btn plain" data-close>Để sau</button><button class="btn" data-exam="${e.id}">Làm bài</button></div>`);
+  else if(e) modal(`<h2>${e.title}</h2><p class="muted" style="margin:0">${e.sub}. ${soCau(e)} câu, ${e.min} phút, chấm điểm ngay.</p><div class="row"><button class="btn plain" data-close>Để sau</button><button class="btn" data-exam="${e.id}">Làm bài</button></div>`);
 }
 
 /* ---------- Crush ---------- */
@@ -1117,7 +1161,7 @@ function openChat(k){
     const q = ctx.q;
     let open;
     if(ctx.g.ok) open = `Câu ${k+1} cậu làm đúng rồi, giỏi quá! Muốn xem lại cách giải gọn nhất thì bấm "Xem lời giải từng bước" nhé.`;
-    else if(q.t==='tf') open = `Tớ xem câu ${k+1} của cậu rồi nè. Cậu đúng ${ctx.g.nRight}/4 ý, ${4-ctx.g.nRight} ý còn lại chưa chuẩn. Không sao đâu, tụi mình cùng gỡ nhé!\n\n${q.hint}`;
+    else if(q.t==='tf') open = `Tớ xem câu ${k+1} của cậu rồi nè. Cậu đúng ${ctx.g.nRight}/${q.s.length} ý, ${q.s.length-ctx.g.nRight} ý còn lại chưa chuẩn. Không sao đâu, tụi mình cùng gỡ nhé!\n\n${q.hint}`;
     else open = `Tớ xem câu ${k+1} của cậu rồi nè. Cậu ${ctx.g.blank?'đang bỏ trống câu này':'trả lời '+ansLabel(q,ctx.a)+', chưa đúng rồi'}. Không sao đâu, tụi mình cùng gỡ từng bước nhé!\n\n${q.hint}`;
     say(open);
   } else {
@@ -1134,8 +1178,9 @@ function quick(){
 function renderChat(){
   const c = chat.ctx;
   $('#v-chat').innerHTML = `<div class="chat-wrap">
-   ${c?`<div class="ctx"><div class="meta">${esc(c.e.title)} · Câu ${c.k+1} · ${esc(c.q.topic)}</div><div style="margin-top:4px">${c.q.q}</div>
-     ${c.q.t==='mc'?`<div class="small muted" style="margin-top:6px">${c.q.o.map((o,i)=>`<b>${L[i]}.</b> ${o}`).join('&emsp;')}</div>`:''}
+   ${c?`<div class="ctx"><div class="meta">${esc(c.e.title)} · Câu ${c.k+1} · ${esc(c.q.topic)}</div><div style="margin-top:4px">${c.q.q}</div>${figHtml(c.q)}
+     ${c.q.t==='dd'?`<div class="small" style="margin-top:6px">${ddFill(c.q,k=>`<b>(${k+1}) ……</b>`)}</div><div class="small muted" style="margin-top:6px">${c.q.tok.join('&emsp;')}</div>`:''}
+     ${c.q.t==='mc'||c.q.t==='ms'?`<div class="small muted" style="margin-top:6px">${c.q.o.map((o,i)=>`<b>${L[i]}.</b> ${o}`).join('&emsp;')}</div>`:''}
      ${c.q.t==='tf'?`<div class="small" style="margin-top:6px">${c.q.s.map((s,i)=>`<div>${'abcd'[i]}) ${s.x}</div>`).join('')}</div>`:''}</div>`:''}
    <div class="mode">${ai?'Crush dùng AI để trả lời, đôi khi có thể nhầm, cậu kiểm tra lại nhé.':'Crush đang dùng lời giảng soạn sẵn.'}</div>
    ${ai&&!c?`<div class="lop" role="group" aria-label="Cậu học lớp mấy"><span>${lopCuaToi()?'Tớ học lớp':'Cậu học lớp mấy?'}</span>${[10,11,12].map(k=>`<button data-lop="${k}" aria-pressed="${k===lopCuaToi()}" ${chat.busy?'disabled':''}>${k}</button>`).join('')}</div>`:''}
@@ -1171,7 +1216,7 @@ function simReply(t){
   }
   if(/tương tự|luyện|bài khác/.test(low)){
     if(q.sim){ chat.simQ = true; say(`Thử bài này nhé, cùng dạng luôn:\n\n${q.sim.q}\n\nGõ đáp số vào ô bên dưới nha.`); }
-    else say('Dạng Đúng/Sai này tớ sẽ sớm có thêm bài luyện. Giờ cậu thử tự giải thích lại vì sao ý sai là sai xem, nói cho tớ nghe nhé!');
+    else say('Dạng này tớ sẽ sớm có thêm bài luyện. Giờ cậu thử tự giải lại câu này từ đầu mà không nhìn lời giải xem nhé!');
     return;
   }
   if(/chưa hiểu|không hiểu|khó|cách khác|ko hiểu|k hiểu/.test(low)){
@@ -1182,14 +1227,17 @@ function simReply(t){
   }
   if(/lời giải|đáp án|giải chi tiết|xem/.test(low)){ say(solution(q)+'\n\nCậu thấy bước nào còn lấn cấn thì nói tớ nghe nha!'); return; }
   // gợi ý từng bước
-  const steps = q.t==='tf' ? q.s.map((s,k)=>`Ý ${'abcd'[k]}) ${s.a?'**Đúng**':'**Sai**'}. ${s.why}`) : q.steps;
+  const steps = q.t==='tf' ? q.s.map((s,k)=>`Ý ${'abcd'[k]}) ${s.a?'**Đúng**':'**Sai**'}. ${s.why}`) : q.t==='ms' ? msWhy(q) : q.steps;
   if(chat.step < steps.length){
     const st = steps[chat.step++];
     const more = chat.step < steps.length;
     say(`Bước ${chat.step}: ${st}${more?'\n\nCậu thử tự làm bước tiếp theo xem? Bí thì bấm "Gợi ý thêm" nhé.':'\n\nXong rồi đó! Muốn chắc tay hơn thì bấm "Cho tớ bài tương tự" nha.'}`);
   } else say('Tớ đã đi hết các bước rồi. Cậu thử bài tương tự để kiểm tra lại nhé, tớ tin cậu làm được!');
 }
+const msWhy = q => q.o.map((o,k)=>`Phương án ${L[k]} ${q.a.includes(k)?'**đúng**':'**không đúng**'}. ${q.why[k]}`);
 function solution(q){
+  if(q.t==='ms') return `Chọn **${rightLabel(q)}**.\n\n`+msWhy(q).join('\n');
+  if(q.t==='dd') return `Đáp án: ${rightLabel(q)}.\n\n`+q.steps.map((s,k)=>`**Bước ${k+1}.** ${s}`).join('\n');
   if(q.t==='tf') return 'Lời giải từng ý:\n\n'+q.s.map((s,k)=>`${'abcd'[k]}) ${s.a?'**Đúng**':'**Sai**'}. ${s.why}`).join('\n');
   return 'Lời giải từng bước:\n\n'+q.steps.map((s,k)=>`**Bước ${k+1}.** ${s}`).join('\n');
 }
@@ -1207,10 +1255,12 @@ Nguyên tắc dạy: khi học sinh hỏi một câu hỏi hay một bài toán 
   if(w.length) s += `\nCác phần học sinh còn yếu gần đây: ${w.join(', ')}.`;
   if(c){
     const q = c.q;
-    s += `\n\nBối cảnh: học sinh vừa làm đề "${c.e.title}" và bấm vào câu ${c.k+1} (chủ đề: ${q.topic}, dạng: ${PART[q.t]}).\nĐề bài: ${q.q}`;
-    if(q.t==='mc') s += '\nCác phương án: '+q.o.map((o,i)=>L[i]+'. '+o).join(' | ');
+    s += `\n\nBối cảnh: học sinh vừa làm đề "${c.e.title}" và bấm vào câu ${c.k+1} (chủ đề: ${q.topic}, dạng: ${partOf(c.e,q)}).\nĐề bài: ${q.q}`;
+    if(q.figAlt) s += `\nHình kèm đề: ${q.figAlt}`;
+    if(q.t==='dd') s += `\nCâu cần điền: ${ddFill(q,k=>`(ô ${k+1})`)}\nCác thẻ: ${q.tok.join(' | ')}`;
+    if(q.t==='mc'||q.t==='ms') s += '\nCác phương án: '+q.o.map((o,i)=>L[i]+'. '+o).join(' | ');
     if(q.t==='tf') s += '\nCác ý: '+q.s.map((x,i)=>'abcd'[i]+') '+x.x).join(' | ');
-    s += `\nHọc sinh trả lời: ${ansLabel(q,c.a)}.\nĐáp án đúng: ${rightLabel(q)}.\nLời giải tham khảo: ${q.t==='tf'?q.s.map((x,i)=>'abcd'[i]+') '+x.why).join(' '):q.steps.join(' ')}`;
+    s += `\nHọc sinh trả lời: ${ansLabel(q,c.a)}.\nĐáp án đúng: ${rightLabel(q)}.\nLời giải tham khảo: ${q.t==='tf'?q.s.map((x,i)=>'abcd'[i]+') '+x.why).join(' '):q.t==='ms'?msWhy(q).join(' '):q.steps.join(' ')}`;
     s += `\n\nLượt đầu tiên: ${c.g.ok?'khen học sinh đã làm đúng, hỏi xem cậu ấy muốn xem lại cách giải hay luyện bài tương tự.':'nói ngắn gọn cậu ấy đã chọn gì (đừng nói đáp án đúng), trấn an, rồi đặt MỘT câu hỏi gợi mở để học sinh tự tìm ra chỗ sai.'}`;
   }
   return s;
@@ -1643,6 +1693,10 @@ document.addEventListener('click', ev => {
   if(d.qr){ userSays(d.qr); return; }
   if(!take) return;
   if(d.opt){ take.ans[take.i]=Number(d.opt); renderTake(); return; }
+  if(d.ms){ const a=take.ans[take.i], k=Number(d.ms), j=a.indexOf(k); if(j<0) a.push(k); else a.splice(j,1); a.sort(); renderTake(); return; }
+  if(d.tok){ ddPut(Number(d.tok)); return; }
+  if(d.blank){ take.ans[take.i][Number(d.blank)]=null; renderTake(); return; }
+  if(b.id==='sadau'){ const i=$('input.sa'); const v=i.value.trim(); i.value = /^[-−]/.test(v)?v.slice(1):'-'+v; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus(); return; }
   if(d.tf){ take.ans[take.i][Number(d.tf)] = d.v==='1'; renderTake(); return; }
   if(d.jump){ take.i=Number(d.jump); renderTake(); return; }
   if(b.id==='prev' && take.i>0){ take.i--; renderTake(); return; }
@@ -1650,6 +1704,10 @@ document.addEventListener('click', ev => {
   if(b.id==='sub'){ confirmSubmit(); return; }
   if(b.id==='quit'){ askQuit(); return; }
 });
+// Kéo thả bằng chuột; trên điện thoại thì bấm vào thẻ
+document.addEventListener('dragstart', ev => { const t=ev.target.closest&&ev.target.closest('.tok'); if(t) ev.dataTransfer.setData('text/plain', 'tok'+t.dataset.tok); });
+document.addEventListener('dragover', ev => { const t=ev.target.closest&&ev.target.closest('.blank'); if(t) ev.preventDefault(); });
+document.addEventListener('drop', ev => { const t=ev.target.closest&&ev.target.closest('.blank'), m=/^tok(\d+)$/.exec(ev.dataTransfer.getData('text/plain')); if(t&&m&&take){ ev.preventDefault(); ddPut(Number(m[1]), Number(t.dataset.blank)); } });
 document.addEventListener('click', ev => { if(ev.target.closest('#doQuit')){ closeModal(); clearInterval(tick); take=null; go('exams'); } });
 document.addEventListener('input', ev => { if(take && ev.target.classList.contains('sa')){ take.ans[take.i]=ev.target.value; const nb=document.querySelector(`.qnav [data-jump="${take.i}"]`); if(nb) nb.classList.toggle('done', ev.target.value.trim()!==''); } });
 document.addEventListener('submit', ev => { if(ev.target.id==='authForm'){ ev.preventDefault(); doAuth(ev.target); return; } if(ev.target.id==='profForm'){ ev.preventDefault(); saveProfile(ev.target); return; } if(ev.target.id==='composer'){ ev.preventDefault(); const i=$('#chatIn'); const v=i.value; i.value=''; userSays(v); } });

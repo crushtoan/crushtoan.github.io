@@ -1,0 +1,1041 @@
+{
+ "id": "tsa1",
+ "kind": "tsa",
+ "grade": 12,
+ "ki": 2,
+ "color": "#0f766e",
+ "title": "TSA – Đề luyện số 1",
+ "sub": "Tư duy Toán học, 40 câu, 60 phút",
+ "min": 60,
+ "n": 40,
+ "qs": [
+  {
+   "id": "tsa1-ml1",
+   "t": "dd",
+   "topic": "Mũ – logarit",
+   "dang": "ML1",
+   "tenDang": "Mũ – logarit: biến đổi, tập xác định, đồ thị",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $a=\\log_2 3$. Kéo thả biểu thức thích hợp vào mỗi chỗ trống.",
+   "b": "$\\log_2 12=$ [[1]]; $\\log_4 9=$ [[2]]; $\\log_3 8=$ [[3]].",
+   "tok": [
+    "$\\dfrac{3}{a}$",
+    "$a+2$",
+    "$2a$",
+    "$\\dfrac{a}{3}$",
+    "$a+4$",
+    "$a$"
+   ],
+   "a": [
+    1,
+    5,
+    0
+   ],
+   "hint": "Viết $12=4\\cdot3$, $9=3^2$, $4=2^2$, $8=2^3$ rồi đưa hết về cơ số 2.",
+   "steps": [
+    "$\\log_2 12=\\log_2 4+\\log_2 3=2+a$.",
+    "$\\log_4 9=\\log_{2^2}3^2=\\log_2 3=a$.",
+    "$\\log_3 8=3\\log_3 2=\\dfrac{3}{\\log_2 3}=\\dfrac3a$."
+   ],
+   "alt": "Số mũ ở cơ số và ở biểu thức trong lôgarit bằng nhau thì triệt tiêu: $\\log_{b^n}c^n=\\log_b c$."
+  },
+  {
+   "id": "tsa1-goc1",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "GOC",
+   "tenDang": "Góc và quan hệ vuông góc trong không gian",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, $SA=a\\sqrt3$ và $AB=a$. Góc giữa đường thẳng $SB$ và mặt phẳng $(ABC)$ bằng",
+   "o": [
+    "$30^\\circ$",
+    "$60^\\circ$",
+    "$90^\\circ$",
+    "$45^\\circ$"
+   ],
+   "a": 1,
+   "hint": "Hình chiếu vuông góc của $SB$ lên $(ABC)$ là đoạn nào?",
+   "steps": [
+    "$SA\\perp(ABC)$ nên $AB$ là hình chiếu của $SB$ trên $(ABC)$; góc cần tìm là $\\widehat{SBA}$.",
+    "$\\tan\\widehat{SBA}=\\dfrac{SA}{AB}=\\sqrt3\\Rightarrow\\widehat{SBA}=60^\\circ$. Chọn **B**."
+   ],
+   "alt": "$30^\\circ$ là góc $\\widehat{ASB}$, tức góc giữa $SB$ và đường cao $SA$."
+  },
+  {
+   "id": "tsa1-mp",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "MP",
+   "tenDang": "Oxyz: mặt phẳng, đường thẳng, góc, khoảng cách",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, cho mặt phẳng $(P):2x-y+2z-3=0$ và đường thẳng $d:\\begin{cases}x=1+t\\\\y=-1+2t\\\\z=0\\end{cases}$.",
+   "s": [
+    {
+     "x": "Khoảng cách từ gốc toạ độ $O$ đến $(P)$ bằng 1.",
+     "a": true,
+     "why": "$\\dfrac{|-3|}{\\sqrt{4+1+4}}=1$."
+    },
+    {
+     "x": "Vectơ $\\vec n=(2;-1;2)$ là một vectơ pháp tuyến của $(P)$.",
+     "a": true,
+     "why": "Lấy các hệ số của $x$, $y$, $z$ trong phương trình $(P)$."
+    },
+    {
+     "x": "Đường thẳng $d$ song song với $(P)$.",
+     "a": false,
+     "why": "$\\vec u\\cdot\\vec n=2-2+0=0$ nhưng điểm $(1;-1;0)$ của $d$ thuộc $(P)$, nên $d$ nằm trong $(P)$."
+    }
+   ],
+   "hint": "Khi $\\vec u\\cdot\\vec n=0$, hãy kiểm tra thêm một điểm của $d$ có thuộc $(P)$ không.",
+   "alt": "$\\vec u\\perp\\vec n$ mới cho hai khả năng: $d\\parallel(P)$ hoặc $d\\subset(P)$."
+  },
+  {
+   "id": "tsa1-cs2",
+   "t": "dd",
+   "topic": "Dãy số – cấp số",
+   "dang": "CS",
+   "tenDang": "Cấp số cộng, cấp số nhân",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Tuần đầu tiên An để dành 20 nghìn đồng. Mỗi tuần sau, An để dành nhiều hơn tuần ngay trước đó 5 nghìn đồng. Kéo thả số thích hợp vào mỗi chỗ trống.",
+   "b": "Tuần thứ 12 An để dành [[1]] nghìn đồng. Sau 12 tuần An có tất cả [[2]] nghìn đồng. Để có đủ 780 nghìn đồng mua máy tính cầm tay, An cần để dành ít nhất [[3]] tuần.",
+   "tok": [
+    "80",
+    "600",
+    "15",
+    "14",
+    "75",
+    "570"
+   ],
+   "a": [
+    4,
+    5,
+    2
+   ],
+   "hint": "Số tiền mỗi tuần lập thành cấp số cộng với $u_1=20$, $d=5$.",
+   "steps": [
+    "$u_{12}=20+11\\cdot5=75$.",
+    "$S_{12}=\\dfrac{12(20+75)}{2}=570$.",
+    "$S_n=\\dfrac{n(35+5n)}{2}$; $S_{14}=735\\lt 780$ và $S_{15}=825\\ge780$ nên cần ít nhất 15 tuần."
+   ],
+   "alt": "Lỗi hay gặp: lấy $u_{12}=20+12\\cdot5=80$. Đến tuần 12 mới tăng 11 lần."
+  },
+  {
+   "id": "tsa1-lg1",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "LG1",
+   "tenDang": "Lượng giác: giá trị, công thức, tính chất hàm số",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tập giá trị của hàm số $y=4\\cos^2x-1$ là",
+   "o": [
+    "$[-1;3]$",
+    "$[-5;3]$",
+    "$[3;5]$",
+    "$[0;3]$"
+   ],
+   "a": 0,
+   "hint": "$\\cos^2x$ nhận những giá trị nào khi $x$ chạy khắp $\\mathbb R$?",
+   "steps": [
+    "Vì $0\\le\\cos^2x\\le1$ nên $0\\le4\\cos^2x\\le4$.",
+    "Suy ra $-1\\le y\\le3$, dấu bằng đạt được ở cả hai đầu. Chọn **A**."
+   ],
+   "alt": "Phương án $[-5;3]$ là do dùng nhầm $-1\\le\\cos x\\le1$ cho $\\cos^2x$. Bình phương thì không âm."
+  },
+  {
+   "id": "tsa1-xd1",
+   "t": "tf",
+   "topic": "Xác suất",
+   "dang": "XD",
+   "tenDang": "Xác suất có điều kiện, toàn phần, Bayes",
+   "mang": "Xác suất – Thống kê",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một bệnh hiếm gặp có tỉ lệ người mắc là 2%. Một loại xét nghiệm cho kết quả dương tính với 95% người mắc bệnh và với 4% người không mắc bệnh. Chọn ngẫu nhiên một người đi xét nghiệm.",
+   "s": [
+    {
+     "x": "Xác suất để người đó có kết quả dương tính là 5,82%.",
+     "a": true,
+     "why": "$0{,}02\\cdot0{,}95+0{,}98\\cdot0{,}04=0{,}0582$."
+    },
+    {
+     "x": "Nếu người đó có kết quả dương tính thì khả năng mắc bệnh vẫn thấp hơn 50%.",
+     "a": true,
+     "why": "$\\dfrac{0{,}02\\cdot0{,}95}{0{,}0582}\\approx0{,}326$, chỉ khoảng 33%."
+    },
+    {
+     "x": "Xác suất để xét nghiệm cho kết quả đúng với tình trạng của người đó lớn hơn 95%.",
+     "a": true,
+     "why": "$0{,}02\\cdot0{,}95+0{,}98\\cdot0{,}96=0{,}9598$."
+    }
+   ],
+   "hint": "Vẽ sơ đồ cây: mắc bệnh / không mắc bệnh, rồi dương tính / âm tính ở mỗi nhánh.",
+   "alt": "Hình dung 10 000 người: 200 người mắc bệnh thì 190 người dương tính; 9800 người khoẻ mạnh thì có tới 392 người dương tính. Vì vậy phần lớn người dương tính không mắc bệnh."
+  },
+  {
+   "id": "tsa1-lg3",
+   "t": "sa",
+   "topic": "Lượng giác",
+   "dang": "LG3",
+   "tenDang": "Mô hình dao động, thủy triều (hàm lượng giác thực tế)",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Độ sâu của mực nước tại một bến cảng sau $t$ giờ kể từ nửa đêm là $h(t)=3\\cos\\left(\\dfrac{\\pi t}{6}+\\dfrac{\\pi}{3}\\right)+12$ (mét), $0\\le t\\le24$. Tàu hàng chỉ ra vào cảng được khi độ sâu không dưới 13,5 m. Trong 24 giờ đó, tổng thời gian tàu có thể ra vào cảng là bao nhiêu giờ?",
+   "a": 8,
+   "hint": "Đưa về $\\cos u\\ge\\dfrac12$. Trong mỗi chu kì, phần thời gian thoả mãn chiếm bao nhiêu?",
+   "steps": [
+    "$h(t)\\ge13{,}5\\iff\\cos\\left(\\frac{\\pi t}{6}+\\frac\\pi3\\right)\\ge\\frac12$.",
+    "Trên một vòng $2\\pi$, $\\cos u\\ge\\frac12$ khi $u\\in\\left[-\\frac\\pi3;\\frac\\pi3\\right]$, chiếm $\\frac{2\\pi/3}{2\\pi}=\\frac13$ chu kì.",
+    "Chu kì của $h$ là $T=\\frac{2\\pi}{\\pi/6}=12$ giờ nên mỗi chu kì có 4 giờ. Trong 24 giờ có đúng 2 chu kì: $2\\cdot4=8$ giờ."
+   ],
+   "alt": "Khoảng xét dài đúng 2 chu kì nên không cần giải ra từng mốc thời gian, chỉ cần tỉ lệ trong một chu kì."
+  },
+  {
+   "id": "tsa1-xs3",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS",
+   "tenDang": "Xác suất cổ điển, biến cố",
+   "mang": "Xác suất – Thống kê",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một nhóm bạn gồm 5 nam và 3 nữ xếp ngẫu nhiên thành một hàng ngang để chụp ảnh. Xác suất để không có hai bạn nữ nào đứng cạnh nhau bằng",
+   "o": [
+    "$\\dfrac{5}{28}$",
+    "$\\dfrac5{14}$",
+    "$\\dfrac{3}{28}$",
+    "$\\dfrac{9}{14}$"
+   ],
+   "a": 1,
+   "hint": "Xếp 5 bạn nam trước, rồi chọn các khoảng trống để xếp các bạn nữ.",
+   "steps": [
+    "Số cách xếp tuỳ ý: $8!$.",
+    "Xếp 5 nam: $5!$ cách, tạo ra 6 khoảng trống (kể cả hai đầu). Xếp 3 nữ vào 3 khoảng khác nhau: $A_6^3=120$ cách.",
+    "Xác suất: $\\dfrac{5!\\cdot120}{8!}=\\dfrac5{14}$. Chọn **B**."
+   ],
+   "alt": "\"Không có hai bạn nữ nào cạnh nhau\" không phải là phần bù của \"ba bạn nữ đứng liền nhau\"."
+  },
+  {
+   "id": "tsa1-gh1",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "GH",
+   "tenDang": "Giới hạn dãy số, hàm số",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "$\\lim\\left(\\sqrt{4n^2+n}-2n\\right)$ bằng",
+   "o": [
+    "$\\dfrac12$",
+    "$0$",
+    "$+\\infty$",
+    "$\\dfrac14$"
+   ],
+   "a": 3,
+   "hint": "Nhân và chia với biểu thức liên hợp $\\sqrt{4n^2+n}+2n$.",
+   "steps": [
+    "$\\sqrt{4n^2+n}-2n=\\dfrac{n}{\\sqrt{4n^2+n}+2n}=\\dfrac{1}{\\sqrt{4+\\frac1n}+2}$.",
+    "Cho $n\\to+\\infty$: giới hạn bằng $\\dfrac{1}{2+2}=\\dfrac14$. Chọn **D**."
+   ],
+   "alt": "Thử $n=100$: $\\sqrt{40100}-200\\approx0{,}2498$, khớp với $\\frac14$."
+  },
+  {
+   "id": "tsa1-xd2",
+   "t": "dd",
+   "topic": "Xác suất",
+   "dang": "XD",
+   "tenDang": "Xác suất có điều kiện, toàn phần, Bayes",
+   "mang": "Xác suất – Thống kê",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hai biến cố $A$, $B$ có $P(A)=0{,}5$; $P(B\\mid A)=0{,}6$; $P(B\\mid\\overline A)=0{,}2$. Kéo thả số thích hợp vào mỗi chỗ trống.",
+   "b": "$P(A\\cap B)=$ [[1]]; $P(B)=$ [[2]]; $P(A\\mid B)=$ [[3]].",
+   "tok": [
+    "$0{,}12$",
+    "$0{,}4$",
+    "$0{,}75$",
+    "$0{,}8$",
+    "$0{,}6$",
+    "$0{,}3$"
+   ],
+   "a": [
+    5,
+    1,
+    2
+   ],
+   "hint": "Lần lượt dùng công thức nhân, công thức xác suất toàn phần, rồi công thức Bayes.",
+   "steps": [
+    "$P(A\\cap B)=P(A)P(B\\mid A)=0{,}5\\cdot0{,}6=0{,}3$.",
+    "$P(B)=0{,}3+P(\\overline A)P(B\\mid\\overline A)=0{,}3+0{,}5\\cdot0{,}2=0{,}4$.",
+    "$P(A\\mid B)=\\dfrac{0{,}3}{0{,}4}=0{,}75$."
+   ],
+   "alt": "$P(A\\mid B)$ và $P(B\\mid A)$ khác nhau: một bên chia cho $P(B)$, một bên chia cho $P(A)$."
+  },
+  {
+   "id": "tsa1-oc",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "OC",
+   "tenDang": "Oxyz: cực trị, quỹ tích, chuyển động",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Trong không gian $Oxyz$ (đơn vị trên mỗi trục là mét), lúc bắt đầu quan sát, hai drone ở các vị trí $A(5;10;20)$ và $B(17;4;29)$. Mỗi giây, drone thứ nhất di chuyển theo vectơ $\\vec u=(2;-1;2)$, drone thứ hai di chuyển theo vectơ $\\vec v=(0;1;1)$. Khoảng cách nhỏ nhất giữa hai drone trong quá trình bay là bao nhiêu mét?",
+   "a": 6,
+   "hint": "Viết toạ độ hai drone sau $t$ giây rồi tính bình phương khoảng cách theo $t$.",
+   "steps": [
+    "Sau $t$ giây: $M(5+2t;10-t;20+2t)$, $N(17;4+t;29+t)$.",
+    "$\\overrightarrow{MN}=(12-2t;-6+2t;9-t)$.",
+    "$MN^2=(12-2t)^2+(2t-6)^2+(9-t)^2=9t^2-90t+261=9(t-5)^2+36$.",
+    "Nhỏ nhất khi $t=5$: $MN=\\sqrt{36}=6$ m."
+   ],
+   "alt": "Đừng tính khoảng cách giữa hai đường thẳng: hai drone phải ở gần nhau tại cùng một thời điểm."
+  },
+  {
+   "id": "tsa1-un",
+   "t": "sa",
+   "topic": "Số học – tỉ lệ",
+   "dang": "UN",
+   "tenDang": "Ước – bội, số nguyên tố, số chính phương",
+   "mang": "Số học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Số 10800 có bao nhiêu ước nguyên dương là số chính phương?",
+   "a": 12,
+   "hint": "Phân tích 10800 ra thừa số nguyên tố. Ước là số chính phương thì mọi số mũ đều chẵn.",
+   "steps": [
+    "$10800=2^4\\cdot3^3\\cdot5^2$.",
+    "Ước chính phương có dạng $2^a3^b5^c$ với $a\\in\\{0;2;4\\}$, $b\\in\\{0;2\\}$, $c\\in\\{0;2\\}$.",
+    "Có $3\\cdot2\\cdot2=12$ ước."
+   ],
+   "alt": "Đừng quên số mũ 0 cũng là số chẵn; 1 là ước chính phương."
+  },
+  {
+   "id": "tsa1-tr",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "TR",
+   "tenDang": "Nón, trụ, cầu",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một cốc hình trụ có bán kính đáy 3 cm và chiều cao 12 cm (tính theo lòng cốc), mực nước trong cốc cao 8 cm. Người ta thả vào cốc các viên bi sắt hình cầu bán kính 1,5 cm. Phải thả ít nhất bao nhiêu viên bi để nước tràn ra ngoài?",
+   "o": [
+    "7 viên",
+    "8 viên",
+    "9 viên",
+    "10 viên"
+   ],
+   "a": 2,
+   "hint": "Tính xem mỗi viên bi làm mực nước dâng thêm bao nhiêu cm.",
+   "steps": [
+    "Thể tích một viên bi: $\\dfrac43\\pi\\cdot1{,}5^3=4{,}5\\pi$ (cm³).",
+    "Mỗi viên làm nước dâng $\\dfrac{4{,}5\\pi}{\\pi\\cdot3^2}=0{,}5$ cm.",
+    "Phần cốc còn trống cao 4 cm. Thả 8 viên thì nước vừa đầy tới miệng cốc, chưa tràn; thả viên thứ 9 thì nước tràn. Chọn **C**."
+   ],
+   "alt": "8 viên chỉ làm nước đầy đúng miệng cốc. Đề hỏi khi nào nước tràn ra ngoài."
+  },
+  {
+   "id": "tsa1-ml3",
+   "t": "tf",
+   "topic": "Mũ – logarit",
+   "dang": "ML3",
+   "tenDang": "Mô hình mũ – logarit thực tế (tăng trưởng, phân rã, lãi suất, mức âm)",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Sau khi một người uống cà phê, lượng caffeine còn lại trong cơ thể sau $t$ giờ được ước tính bởi $C(t)=160\\cdot\\left(\\dfrac12\\right)^{\\frac t5}$ (mg).",
+   "s": [
+    {
+     "x": "Lượng caffeine ban đầu là 160 mg.",
+     "a": true,
+     "why": "$C(0)=160$."
+    },
+    {
+     "x": "Sau 10 giờ, lượng caffeine còn lại là 40 mg.",
+     "a": true,
+     "why": "$C(10)=160\\cdot\\left(\\frac12\\right)^2=40$."
+    },
+    {
+     "x": "Sau 12 giờ, lượng caffeine còn lại vẫn nhiều hơn 30 mg.",
+     "a": true,
+     "why": "$C(12)=160\\cdot2^{-2{,}4}\\approx30{,}3\\gt 30$."
+    }
+   ],
+   "hint": "Cứ 5 giờ thì lượng caffeine giảm một nửa. Thay từng giá trị $t$ vào công thức.",
+   "alt": "Ước lượng nhanh: $C(10)=40$, $C(15)=20$; đồ thị lõm xuống nhanh lúc đầu rồi thoải dần, nên $C(12)$ phải tính cẩn thận chứ không nội suy bừa."
+  },
+  {
+   "id": "tsa1-goc2",
+   "t": "sa",
+   "topic": "Hình học không gian",
+   "dang": "GOC",
+   "tenDang": "Góc và quan hệ vuông góc trong không gian",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA\\perp(ABCD)$ và $SA=a$. Số đo của góc nhị diện $[B,SC,D]$ bằng bao nhiêu độ?",
+   "a": 120,
+   "hint": "Kẻ $BH\\perp SC$ tại $H$. Do tính đối xứng, $DH\\perp SC$. Góc phẳng nhị diện là $\\widehat{BHD}$.",
+   "steps": [
+    "$BC\\perp(SAB)$ nên tam giác $SBC$ vuông tại $B$, $SB=a\\sqrt2$, $BC=a$, $SC=a\\sqrt3$.",
+    "Kẻ $BH\\perp SC$: $BH=\\dfrac{SB\\cdot BC}{SC}=\\dfrac{a\\sqrt2}{\\sqrt3}$. Tương tự $DH=BH$ và $DH\\perp SC$.",
+    "$BD=a\\sqrt2$, $\\cos\\widehat{BHD}=\\dfrac{\\frac{2a^2}3+\\frac{2a^2}3-2a^2}{2\\cdot\\frac{2a^2}3}=-\\dfrac12$ nên $\\widehat{BHD}=120^\\circ$."
+   ],
+   "alt": "Góc giữa hai mặt phẳng $(SBC)$, $(SCD)$ là $60^\\circ$, còn góc nhị diện có thể tù. Đề hỏi nhị diện nên đáp số là 120."
+  },
+  {
+   "id": "tsa1-qh",
+   "t": "mc",
+   "topic": "Đại số tổng hợp",
+   "dang": "QH",
+   "tenDang": "Hệ bất phương trình bậc nhất hai ẩn, bài toán tối ưu tuyến tính",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một xưởng mộc làm bàn và ghế. Mỗi chiếc bàn cần 2 giờ cắt gỗ, 1 giờ sơn và lãi 300 nghìn đồng. Mỗi chiếc ghế cần 1 giờ cắt gỗ, 1 giờ sơn và lãi 200 nghìn đồng. Mỗi tuần xưởng có tối đa 40 giờ cắt gỗ và 30 giờ sơn. Tiền lãi lớn nhất mỗi tuần của xưởng là",
+   "o": [
+    "9 triệu đồng",
+    "7 triệu đồng",
+    "6 triệu đồng",
+    "8 triệu đồng"
+   ],
+   "a": 1,
+   "hint": "Gọi $x$ là số bàn, $y$ là số ghế. Viết hệ bất phương trình rồi tính lãi tại các đỉnh của miền nghiệm.",
+   "steps": [
+    "Ràng buộc: $x,y\\ge0$; $2x+y\\le40$; $x+y\\le30$. Lãi $F=300x+200y$ (nghìn đồng).",
+    "Các đỉnh: $(0;0)$, $(20;0)$, $(10;20)$, $(0;30)$.",
+    "$F(20;0)=6000$, $F(10;20)=7000$, $F(0;30)=6000$. Lớn nhất là 7000 nghìn đồng, tức 7 triệu đồng. Chọn **B**."
+   ],
+   "alt": "Chỉ làm bàn hoặc chỉ làm ghế đều lãi 6 triệu; làm 10 bàn và 20 ghế dùng hết cả hai loại giờ nên lãi hơn."
+  },
+  {
+   "id": "tsa1-dh",
+   "t": "tf",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "DH",
+   "tenDang": "Đạo hàm, tiếp tuyến, tốc độ thay đổi",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)=x^3-3x^2+2$ có đồ thị $(C)$.",
+   "s": [
+    {
+     "x": "$(C)$ có đúng hai tiếp tuyến song song với trục hoành.",
+     "a": true,
+     "why": "$f'(x)=0\\iff x=0$ hoặc $x=2$; hai tiếp tuyến là $y=2$ và $y=-2$, đều song song với $Ox$."
+    },
+    {
+     "x": "Tiếp tuyến của $(C)$ tại điểm có hoành độ 1 có hệ số góc bằng 3.",
+     "a": false,
+     "why": "$f'(x)=3x^2-6x$, $f'(1)=-3$."
+    },
+    {
+     "x": "$(C)$ có tiếp tuyến với hệ số góc bằng $-4$.",
+     "a": false,
+     "why": "$f'(x)=3(x-1)^2-3\\ge-3$ nên hệ số góc nhỏ nhất là $-3$."
+    }
+   ],
+   "hint": "Hệ số góc của tiếp tuyến là giá trị của $f'(x)$. Để biết một số có thể là hệ số góc hay không, tìm giá trị nhỏ nhất của $f'(x)$.",
+   "alt": "Với hàm bậc ba hệ số dương, tiếp tuyến có hệ số góc nhỏ nhất nằm ở tâm đối xứng của đồ thị."
+  },
+  {
+   "id": "tsa1-tt",
+   "t": "tf",
+   "topic": "Hình học không gian",
+   "dang": "TT",
+   "tenDang": "Thể tích khối đa diện, tỉ số thể tích",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho khối chóp $S.ABC$ có thể tích bằng 24. Gọi $M$, $P$ lần lượt là trung điểm của $SA$ và $SC$; điểm $N$ thuộc cạnh $SB$ sao cho $SN=2NB$.",
+   "s": [
+    {
+     "x": "Thể tích khối chóp $S.MNP$ bằng 4.",
+     "a": true,
+     "why": "$\\dfrac{V_{S.MNP}}{V_{S.ABC}}=\\dfrac12\\cdot\\dfrac23\\cdot\\dfrac12=\\dfrac16$ nên $V=4$."
+    },
+    {
+     "x": "Mặt phẳng $(MNP)$ chia khối chóp $S.ABC$ thành hai phần có tỉ số thể tích là $\\dfrac16$.",
+     "a": false,
+     "why": "Phần còn lại có thể tích $24-4=20$ nên tỉ số hai phần là $\\dfrac{4}{20}=\\dfrac15$."
+    },
+    {
+     "x": "Thể tích khối chóp $N.ABC$ bằng 16.",
+     "a": false,
+     "why": "$\\dfrac{d(N,(ABC))}{d(S,(ABC))}=\\dfrac{BN}{BS}=\\dfrac13$ nên $V_{N.ABC}=8$."
+    }
+   ],
+   "hint": "Dùng công thức tỉ số $\\dfrac{V_{S.MNP}}{V_{S.ABC}}=\\dfrac{SM}{SA}\\cdot\\dfrac{SN}{SB}\\cdot\\dfrac{SP}{SC}$.",
+   "alt": "\"Tỉ số thể tích hai phần\" khác với \"tỉ số giữa một phần và cả khối\". Đọc kĩ đề hỏi tỉ số nào."
+  },
+  {
+   "id": "tsa1-hp",
+   "t": "sa",
+   "topic": "Hình học phẳng",
+   "dang": "HP",
+   "tenDang": "Hình học phẳng, Oxy, ba đường conic",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng $Oxy$, đường thẳng $3x+4y+m=0$ cắt đường tròn $(x-1)^2+(y-2)^2=25$ theo một dây cung có độ dài bằng 8. Tổng tất cả các giá trị của $m$ bằng bao nhiêu?",
+   "a": -22,
+   "hint": "Tính khoảng cách từ tâm đến dây cung bằng định lí Pythagore: $d^2=R^2-\\left(\\frac{8}{2}\\right)^2$.",
+   "steps": [
+    "Tâm $I(1;2)$, $R=5$. Khoảng cách từ $I$ đến dây: $d=\\sqrt{25-16}=3$.",
+    "$\\dfrac{|3\\cdot1+4\\cdot2+m|}{5}=3\\iff|m+11|=15\\iff m=4$ hoặc $m=-26$.",
+    "Tổng: $4+(-26)=-22$."
+   ],
+   "alt": "Hai giá trị $m$ đối xứng nhau qua $-11$ nên tổng là $2\\cdot(-11)=-22$, không cần tính riêng từng giá trị."
+  },
+  {
+   "id": "tsa1-ml2",
+   "t": "sa",
+   "topic": "Mũ – logarit",
+   "dang": "ML2",
+   "tenDang": "Phương trình, bất phương trình mũ – logarit",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Có bao nhiêu số nguyên $x$ thoả mãn $\\left(3^{x^2-1}-27^{x+1}\\right)\\left(\\log_2(x+6)-4\\right)\\le 0$?",
+   "a": 12,
+   "hint": "Tìm điều kiện $x\\gt -6$, rồi xét dấu từng thừa số. Thừa số thứ nhất cùng dấu với $x^2-1-3(x+1)$.",
+   "steps": [
+    "Điều kiện: $x\\gt -6$.",
+    "$3^{x^2-1}-3^{3x+3}$ cùng dấu với $x^2-3x-4=(x+1)(x-4)$; $\\log_2(x+6)-4$ cùng dấu với $x-10$.",
+    "Bất phương trình trở thành $(x+1)(x-4)(x-10)\\le0\\iff x\\le-1$ hoặc $4\\le x\\le10$.",
+    "Kết hợp $x\\gt -6$: $x\\in\\{-5;-4;-3;-2;-1\\}$ hoặc $x\\in\\{4;5;\\dots;10\\}$, có $5+7=12$ số."
+   ],
+   "alt": "Lỗi hay gặp: quên điều kiện $x\\gt -6$ nên không chặn được nhánh $x\\le-1$."
+  },
+  {
+   "id": "tsa1-xs1",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS",
+   "tenDang": "Xác suất cổ điển, biến cố",
+   "mang": "Xác suất – Thống kê",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Gieo đồng thời hai con xúc xắc cân đối, đồng chất. Xác suất để tổng số chấm trên hai con là một số nguyên tố bằng",
+   "o": [
+    "$\\dfrac12$",
+    "$\\dfrac7{18}$",
+    "$\\dfrac5{12}$",
+    "$\\dfrac{5}{11}$"
+   ],
+   "a": 2,
+   "hint": "Tổng có thể là 2, 3, 5, 7, 11. Đếm số cặp cho mỗi tổng.",
+   "steps": [
+    "Không gian mẫu có 36 phần tử.",
+    "Số cặp có tổng 2, 3, 5, 7, 11 lần lượt là 1, 2, 4, 6, 2, tổng cộng 15.",
+    "Xác suất: $\\dfrac{15}{36}=\\dfrac5{12}$. Chọn **C**."
+   ],
+   "alt": "$\\frac5{11}$ là do coi 11 giá trị của tổng (từ 2 đến 12) có khả năng như nhau. Thực ra tổng 7 dễ xuất hiện hơn tổng 2 nhiều."
+  },
+  {
+   "id": "tsa1-kc",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "KC",
+   "tenDang": "Khoảng cách, độ dài ngắn nhất trong không gian",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh 2, $SA\\perp(ABCD)$ và $SA=2$. Khoảng cách giữa hai đường thẳng $BD$ và $SC$ bằng",
+   "o": [
+    "$\\sqrt2$",
+    "$\\dfrac{\\sqrt6}{2}$",
+    "$\\dfrac{2\\sqrt3}{3}$",
+    "$\\dfrac{\\sqrt6}{3}$"
+   ],
+   "a": 3,
+   "hint": "$BD\\perp(SAC)$. Gọi $O$ là tâm đáy, đoạn vuông góc chung kẻ từ $O$ đến $SC$.",
+   "steps": [
+    "$BD\\perp AC$, $BD\\perp SA$ nên $BD\\perp(SAC)$. Kẻ $OK\\perp SC$ tại $K$ thì $OK$ là đoạn vuông góc chung.",
+    "$AC=2\\sqrt2$, $OC=\\sqrt2$, $SC=\\sqrt{4+8}=2\\sqrt3$.",
+    "Hai tam giác vuông $OKC$ và $SAC$ đồng dạng: $OK=\\dfrac{SA\\cdot OC}{SC}=\\dfrac{2\\sqrt2}{2\\sqrt3}=\\dfrac{\\sqrt6}3$. Chọn **D**."
+   ],
+   "alt": "Thấy hai đường thẳng vuông góc và chéo nhau thì tìm mặt phẳng chứa đường này và vuông góc với đường kia."
+  },
+  {
+   "id": "tsa1-ds",
+   "t": "tf",
+   "topic": "Dãy số – cấp số",
+   "dang": "DS",
+   "tenDang": "Dãy số: tăng/giảm, bị chặn, truy hồi, tìm quy luật",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho dãy số $(u_n)$ với $u_n=\\dfrac{3n-1}{n+2}$, $n\\in\\mathbb N^*$.",
+   "s": [
+    {
+     "x": "$(u_n)$ là dãy số tăng.",
+     "a": true,
+     "why": "$u_n=3-\\dfrac{7}{n+2}$; $n$ tăng thì $\\dfrac{7}{n+2}$ giảm nên $u_n$ tăng."
+    },
+    {
+     "x": "Có số hạng của dãy bằng 3.",
+     "a": false,
+     "why": "$\\dfrac{7}{n+2}\\gt 0$ nên $u_n\\lt 3$ với mọi $n$."
+    },
+    {
+     "x": "Dãy số có đúng một số hạng là số nguyên.",
+     "a": true,
+     "why": "$u_n$ nguyên khi $n+2$ là ước của 7, mà $n+2\\ge3$ nên $n+2=7$, $n=5$, $u_5=2$."
+    }
+   ],
+   "hint": "Tách phần nguyên: $\\dfrac{3n-1}{n+2}=3-\\dfrac{7}{n+2}$, cả ba ý đều đọc được từ dạng này.",
+   "alt": "Dãy tăng và bị chặn trên bởi 3, càng ngày càng gần 3 nhưng không bao giờ bằng 3."
+  },
+  {
+   "id": "tsa1-tk",
+   "t": "tf",
+   "topic": "Thống kê",
+   "dang": "TK",
+   "tenDang": "Thống kê: mẫu số liệu, biểu đồ, sai số",
+   "mang": "Xác suất – Thống kê",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Thời gian chờ xe buýt (phút) của 40 học sinh được ghi lại trong bảng sau.",
+   "fig": "<table class=\"qtb\"><tr><th>Thời gian (phút)</th><th>Số học sinh</th></tr><tr><th>[0; 5)</th><td>6</td></tr><tr><th>[5; 10)</th><td>12</td></tr><tr><th>[10; 15)</th><td>14</td></tr><tr><th>[15; 20)</th><td>8</td></tr></table>",
+   "figAlt": "Bảng: [0;5): 6 học sinh; [5;10): 12; [10;15): 14; [15;20): 8.",
+   "s": [
+    {
+     "x": "Giá trị đại diện của nhóm $[5;10)$ là 7,5.",
+     "a": true,
+     "why": "$\\dfrac{5+10}2=7{,}5$."
+    },
+    {
+     "x": "Thời gian chờ trung bình là 8 phút.",
+     "a": false,
+     "why": "$\\dfrac{6\\cdot2{,}5+12\\cdot7{,}5+14\\cdot12{,}5+8\\cdot17{,}5}{40}=\\dfrac{420}{40}=10{,}5$."
+    },
+    {
+     "x": "Trung vị của mẫu số liệu thuộc nhóm $[5;10)$.",
+     "a": false,
+     "why": "Hai nhóm đầu mới có $6+12=18\\lt 20$ học sinh, nên trung vị thuộc nhóm $[10;15)$."
+    }
+   ],
+   "hint": "Số trung bình tính theo giá trị đại diện. Tìm nhóm chứa trung vị bằng cách cộng dồn tần số đến khi đạt $\\frac n2=20$.",
+   "alt": "Lỗi hay gặp: chọn nhóm \"ở giữa bảng\" làm nhóm chứa trung vị mà không cộng dồn tần số."
+  },
+  {
+   "id": "tsa1-nn",
+   "t": "sa",
+   "topic": "Số học – tỉ lệ",
+   "dang": "NN",
+   "tenDang": "Nghiệm nguyên, giá trị nguyên của biểu thức",
+   "mang": "Số học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Có bao nhiêu cặp số nguyên dương $(x;y)$ thoả mãn $xy-3x-2y=6$?",
+   "a": 6,
+   "hint": "Thêm 6 vào hai vế để đưa vế trái về tích $(x-2)(y-3)$.",
+   "steps": [
+    "$xy-3x-2y+6=12\\iff(x-2)(y-3)=12$.",
+    "$x\\ge1$, $y\\ge1$ nên $x-2\\ge-1$, $y-3\\ge-2$. Nếu cả hai thừa số âm thì tích lớn nhất là $(-1)(-2)=2\\lt 12$, loại.",
+    "Vậy $x-2$ là ước nguyên dương của 12: có 6 ước, ứng với 6 cặp $(x;y)$."
+   ],
+   "alt": "Cách viết $(x-a)(y-b)=c$ giúp chuyển bài nghiệm nguyên về đếm ước."
+  },
+  {
+   "id": "tsa1-dth",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "DTH",
+   "tenDang": "Ứng dụng tích phân: diện tích, thể tích",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Diện tích hình phẳng giới hạn bởi parabol $y=4-x^2$ và đường thẳng $y=x+2$ (phần tô đậm) bằng",
+   "fig": "<svg viewBox=\"0 0 320 240\" width=\"320\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M73.8 169.0 L75.9 163.0 L78.1 157.1 L80.2 151.3 L82.4 145.7 L84.5 140.3 L86.7 135.0 L88.8 129.9 L91.0 124.9 L93.2 120.1 L95.3 115.4 L97.5 110.9 L99.6 106.5 L101.8 102.3 L103.9 98.3 L106.1 94.4 L108.2 90.6 L110.4 87.0 L112.6 83.6 L114.7 80.3 L116.9 77.1 L119.0 74.1 L121.2 71.3 L123.3 68.6 L125.5 66.1 L127.7 63.7 L129.8 61.5 L132.0 59.4 L134.1 57.5 L136.3 55.8 L138.4 54.2 L140.6 52.7 L142.8 51.4 L144.9 50.3 L147.1 49.3 L149.2 48.4 L151.4 47.7 L153.5 47.2 L155.7 46.8 L157.8 46.6 L160.0 46.5 L162.2 46.6 L164.3 46.8 L166.5 47.2 L168.6 47.7 L170.8 48.4 L172.9 49.3 L175.1 50.3 L177.2 51.4 L179.4 52.7 L181.6 54.2 L183.7 55.8 L185.9 57.5 L188.0 59.4 L190.2 61.5 L192.3 63.7 L194.5 66.1 L196.7 68.6 L198.8 71.3 L201.0 74.1 L203.1 77.1 L203.1 77.1 L201.0 78.7 L198.8 80.2 L196.7 81.7 L194.5 83.2 L192.3 84.8 L190.2 86.3 L188.0 87.8 L185.9 89.4 L183.7 90.9 L181.6 92.4 L179.4 94.0 L177.2 95.5 L175.1 97.0 L172.9 98.6 L170.8 100.1 L168.6 101.6 L166.5 103.2 L164.3 104.7 L162.2 106.2 L160.0 107.8 L157.8 109.3 L155.7 110.8 L153.5 112.3 L151.4 113.9 L149.2 115.4 L147.1 116.9 L144.9 118.5 L142.8 120.0 L140.6 121.5 L138.4 123.1 L136.3 124.6 L134.1 126.1 L132.0 127.7 L129.8 129.2 L127.7 130.7 L125.5 132.2 L123.3 133.8 L121.2 135.3 L119.0 136.8 L116.9 138.4 L114.7 139.9 L112.6 141.4 L110.4 143.0 L108.2 144.5 L106.1 146.0 L103.9 147.6 L101.8 149.1 L99.6 150.6 L97.5 152.2 L95.3 153.7 L93.2 155.2 L91.0 156.8 L88.8 158.3 L86.7 159.8 L84.5 161.3 L82.4 162.9 L80.2 164.4 L78.1 165.9 L75.9 167.5 L73.8 169.0Z\" fill=\"rgba(36,83,216,.18)\" stroke=\"none\" stroke-width=\"0\"/><line x1=\"22.0\" y1=\"169.0\" x2=\"298.0\" y2=\"169.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"160.0\" y1=\"218.0\" x2=\"160.0\" y2=\"22.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M291.0 165.0 L298.0 169.0 L291.0 173.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M156.0 29.0 L160.0 22.0 L164.0 29.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"296.0\" y=\"186.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">x</text><text x=\"148.0\" y=\"32.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">y</text><text x=\"151.0\" y=\"184.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">O</text><line x1=\"203.1\" y1=\"169.0\" x2=\"203.1\" y2=\"77.1\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M58.2 217.1 L60.0 211.3 L61.7 205.7 L63.4 200.2 L65.1 194.7 L66.8 189.4 L68.6 184.1 L70.3 179.0 L72.0 173.9 L73.8 169.0 L75.5 164.1 L77.2 159.4 L78.9 154.7 L80.7 150.2 L82.4 145.7 L84.1 141.4 L85.8 137.1 L87.6 132.9 L89.3 128.9 L91.0 124.9 L92.7 121.0 L94.5 117.3 L96.2 113.6 L97.9 110.0 L99.6 106.5 L101.4 103.1 L103.1 99.9 L104.8 96.7 L106.5 93.6 L108.2 90.6 L110.0 87.7 L111.7 84.9 L113.4 82.2 L115.2 79.6 L116.9 77.1 L118.6 74.7 L120.3 72.4 L122.1 70.2 L123.8 68.1 L125.5 66.1 L127.2 64.2 L129.0 62.4 L130.7 60.7 L132.4 59.0 L134.1 57.5 L135.8 56.1 L137.6 54.8 L139.3 53.6 L141.0 52.4 L142.8 51.4 L144.5 50.5 L146.2 49.6 L147.9 48.9 L149.6 48.3 L151.4 47.7 L153.1 47.3 L154.8 46.9 L156.5 46.7 L158.3 46.5 L160.0 46.5 L161.7 46.5 L163.4 46.7 L165.2 46.9 L166.9 47.3 L168.6 47.7 L170.3 48.3 L172.1 48.9 L173.8 49.6 L175.5 50.5 L177.2 51.4 L179.0 52.4 L180.7 53.6 L182.4 54.8 L184.2 56.1 L185.9 57.5 L187.6 59.0 L189.3 60.7 L191.0 62.4 L192.8 64.2 L194.5 66.1 L196.2 68.1 L197.9 70.2 L199.7 72.4 L201.4 74.7 L203.1 77.1 L204.8 79.6 L206.6 82.2 L208.3 84.9 L210.0 87.7 L211.8 90.6 L213.5 93.6 L215.2 96.7 L216.9 99.9 L218.7 103.1 L220.4 106.5 L222.1 110.0 L223.8 113.6 L225.6 117.3 L227.3 121.0 L229.0 124.9 L230.7 128.9 L232.5 132.9 L234.2 137.1 L235.9 141.4 L237.6 145.7 L239.3 150.2 L241.1 154.7 L242.8 159.4 L244.5 164.1 L246.3 169.0 L248.0 173.9 L249.7 179.0 L251.4 184.1 L253.1 189.4 L254.9 194.7 L256.6 200.2 L258.3 205.7 L260.0 211.3 L261.8 217.1\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M30.6 199.6 L32.5 198.3 L34.4 196.9 L36.3 195.6 L38.2 194.2 L40.1 192.9 L42.1 191.5 L44.0 190.2 L45.9 188.8 L47.8 187.5 L49.7 186.1 L51.6 184.7 L53.5 183.4 L55.4 182.0 L57.3 180.7 L59.2 179.3 L61.1 178.0 L63.0 176.6 L64.9 175.3 L66.8 173.9 L68.7 172.6 L70.6 171.2 L72.5 169.9 L74.4 168.5 L76.3 167.2 L78.2 165.8 L80.1 164.5 L82.1 163.1 L84.0 161.8 L85.9 160.4 L87.8 159.0 L89.7 157.7 L91.6 156.3 L93.5 155.0 L95.4 153.6 L97.3 152.3 L99.2 150.9 L101.1 149.6 L103.0 148.2 L104.9 146.9 L106.8 145.5 L108.7 144.2 L110.6 142.8 L112.5 141.5 L114.4 140.1 L116.3 138.8 L118.2 137.4 L120.1 136.1 L122.0 134.7 L124.0 133.3 L125.9 132.0 L127.8 130.6 L129.7 129.3 L131.6 127.9 L133.5 126.6 L135.4 125.2 L137.3 123.9 L139.2 122.5 L141.1 121.2 L143.0 119.8 L144.9 118.5 L146.8 117.1 L148.7 115.8 L150.6 114.4 L152.5 113.1 L154.4 111.7 L156.3 110.4 L158.2 109.0 L160.1 107.6 L162.0 106.3 L164.0 104.9 L165.9 103.6 L167.8 102.2 L169.7 100.9 L171.6 99.5 L173.5 98.2 L175.4 96.8 L177.3 95.5 L179.2 94.1 L181.1 92.8 L183.0 91.4 L184.9 90.1 L186.8 88.7 L188.7 87.4 L190.6 86.0 L192.5 84.7 L194.4 83.3 L196.3 81.9 L198.2 80.6 L200.1 79.2 L202.0 77.9 L204.0 76.5 L205.9 75.2 L207.8 73.8 L209.7 72.5 L211.6 71.1 L213.5 69.8 L215.4 68.4 L217.3 67.1 L219.2 65.7 L221.1 64.4 L223.0 63.0 L224.9 61.7 L226.8 60.3 L228.7 59.0 L230.6 57.6 L232.5 56.2 L234.4 54.9 L236.3 53.5 L238.2 52.2 L240.1 50.8 L242.0 49.5 L244.0 48.1 L245.9 46.8 L247.8 45.4 L249.7 44.1 L251.6 42.7 L253.5 41.4 L255.4 40.0 L257.3 38.7 L259.2 37.3\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"73.8\" y1=\"166.0\" x2=\"73.8\" y2=\"172.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"73.8\" y=\"186.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\"></text><line x1=\"203.1\" y1=\"166.0\" x2=\"203.1\" y2=\"172.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"203.1\" y=\"186.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"157.0\" y1=\"46.5\" x2=\"163.0\" y2=\"46.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"153.0\" y=\"51.5\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\"></text><text x=\"60.8\" y=\"161.3\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−2</text><text x=\"170.8\" y=\"41.9\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text></svg>",
+   "figAlt": "Parabol y = 4 − x² và đường thẳng y = x + 2 cắt nhau tại x = −2 và x = 1, phần giữa hai đồ thị được tô đậm.",
+   "o": [
+    "$\\dfrac92$",
+    "$\\dfrac72$",
+    "$\\dfrac{32}{3}$",
+    "$\\dfrac{15}{2}$"
+   ],
+   "a": 0,
+   "hint": "Tìm hoành độ hai giao điểm trước. Trên khoảng giữa hai giao điểm, đồ thị nào nằm phía trên?",
+   "steps": [
+    "$4-x^2=x+2\\iff x^2+x-2=0\\iff x=-2$ hoặc $x=1$.",
+    "$S=\\displaystyle\\int_{-2}^{1}\\left[(4-x^2)-(x+2)\\right]dx=\\int_{-2}^{1}(2-x-x^2)\\,dx$.",
+    "$S=\\left[2x-\\dfrac{x^2}2-\\dfrac{x^3}3\\right]_{-2}^{1}=\\dfrac76-\\left(-\\dfrac{10}3\\right)=\\dfrac92$. Chọn **A**."
+   ],
+   "alt": "Công thức nhanh: diện tích giữa parabol $y=ax^2+\\dots$ và đường thẳng là $\\dfrac{|a|(x_2-x_1)^3}{6}=\\dfrac{3^3}{6}=\\dfrac92$."
+  },
+  {
+   "id": "tsa1-th2",
+   "t": "sa",
+   "topic": "Tổ hợp – nhị thức",
+   "dang": "TH",
+   "tenDang": "Tổ hợp: quy tắc đếm, hoán vị, chỉnh hợp, đếm hình/đường đi",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Có bao nhiêu số tự nhiên gồm 4 chữ số đôi một khác nhau, trong đó có đúng 2 chữ số chẵn và hai chữ số chẵn đó không đứng cạnh nhau?",
+   "a": 1040,
+   "hint": "Chia trường hợp theo vị trí của hai chữ số chẵn: (1;3), (1;4), (2;4). Chữ số đầu không được bằng 0.",
+   "steps": [
+    "Hai vị trí còn lại xếp 2 chữ số lẻ khác nhau: $5\\cdot4=20$ cách.",
+    "Chữ số chẵn ở vị trí (1;3) hoặc (1;4): vị trí đầu có 4 cách (khác 0), vị trí kia có 4 cách, mỗi trường hợp $16$ cách.",
+    "Chữ số chẵn ở vị trí (2;4): $5\\cdot4=20$ cách.",
+    "Tổng: $(16+16+20)\\cdot20=1040$."
+   ],
+   "alt": "Chữ số 0 là số chẵn nên phải tách riêng trường hợp chữ số chẵn đứng đầu."
+  },
+  {
+   "id": "tsa1-gh2",
+   "t": "dd",
+   "topic": "Giới hạn",
+   "dang": "GH",
+   "tenDang": "Giới hạn dãy số, hàm số",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Biết $\\lim\\limits_{x\\to2}\\dfrac{x^2+ax+b}{x-2}=7$ với $a$, $b$ là các số thực. Kéo thả số thích hợp vào mỗi chỗ trống.",
+   "b": "$a=$ [[1]]; $b=$ [[2]]; $\\lim\\limits_{x\\to-5}\\dfrac{x^2+ax+b}{x+5}=$ [[3]].",
+   "tok": [
+    "$-3$",
+    "$3$",
+    "$7$",
+    "$-10$",
+    "$10$",
+    "$-7$"
+   ],
+   "a": [
+    1,
+    3,
+    5
+   ],
+   "hint": "Mẫu tiến về 0 mà giới hạn hữu hạn thì tử cũng phải tiến về 0 khi $x\\to2$.",
+   "steps": [
+    "Tử bằng 0 tại $x=2$: $4+2a+b=0\\Rightarrow b=-2a-4$.",
+    "$x^2+ax-2a-4=(x-2)(x+2+a)$ nên giới hạn bằng $4+a=7\\Rightarrow a=3$, $b=-10$.",
+    "$x^2+3x-10=(x-2)(x+5)$ nên $\\lim\\limits_{x\\to-5}\\dfrac{(x-2)(x+5)}{x+5}=-5-2=-7$."
+   ],
+   "alt": "Tử có nghiệm $x=2$, nghiệm còn lại tính theo Vi-ét là $\\frac{b}{2}=-5$, trùng với điểm lấy giới hạn ở câu sau."
+  },
+  {
+   "id": "tsa1-tc",
+   "t": "ms",
+   "topic": "Khảo sát hàm số",
+   "dang": "TC",
+   "tenDang": "Tiệm cận",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $y=\\dfrac{x^2-3x+2}{x^2-1}$. Những khẳng định nào sau đây đúng?",
+   "o": [
+    "Đồ thị có đúng 3 đường tiệm cận.",
+    "Đường thẳng $y=1$ là tiệm cận ngang của đồ thị.",
+    "Đường thẳng $x=-1$ là tiệm cận đứng của đồ thị.",
+    "Đường thẳng $x=1$ là tiệm cận đứng của đồ thị."
+   ],
+   "a": [
+    1,
+    2
+   ],
+   "why": [
+    "Chỉ có $x=-1$ và $y=1$.",
+    "Tử và mẫu cùng bậc 2, hệ số cao nhất đều bằng 1.",
+    "Khi $x\\to-1$, tử tiến về 6, mẫu tiến về 0 nên $y\\to\\pm\\infty$.",
+    "Với $x\\ne1$, $y=\\dfrac{x-2}{x+1}\\to-\\dfrac12$ khi $x\\to1$, giới hạn hữu hạn."
+   ],
+   "hint": "Phân tích tử và mẫu thành nhân tử, xem có rút gọn được không rồi mới kết luận tiệm cận đứng.",
+   "alt": "Nghiệm của mẫu chỉ cho tiệm cận đứng khi giới hạn tại đó là vô cực. Nghiệm chung với tử có thể chỉ tạo một \"lỗ thủng\"."
+  },
+  {
+   "id": "tsa1-cs1",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "CS",
+   "tenDang": "Cấp số cộng, cấp số nhân",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cấp số cộng $(u_n)$ có $u_3=7$ và $u_8=22$. Tổng 20 số hạng đầu của cấp số cộng đó bằng",
+   "o": [
+    "$590$",
+    "$560$",
+    "$620$",
+    "$610$"
+   ],
+   "a": 0,
+   "hint": "Từ $u_3$ đến $u_8$ là 5 lần công sai.",
+   "steps": [
+    "$5d=22-7=15\\Rightarrow d=3$, $u_1=7-2\\cdot3=1$.",
+    "$S_{20}=\\dfrac{20\\left(2\\cdot1+19\\cdot3\\right)}{2}=590$. Chọn **A**."
+   ],
+   "alt": "Kiểm tra lại: $u_{20}=1+57=58$, $S_{20}=\\frac{20(1+58)}{2}=590$."
+  },
+  {
+   "id": "tsa1-xs2",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "XS",
+   "tenDang": "Xác suất cổ điển, biến cố",
+   "mang": "Xác suất – Thống kê",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Chọn ngẫu nhiên 3 đỉnh của một đa giác đều 12 cạnh. Xác suất để 3 đỉnh đó tạo thành một tam giác vuông không cân là $\\dfrac ab$, với $\\dfrac ab$ là phân số tối giản, $a,b\\in\\mathbb N^*$. Tính $a+b$.",
+   "a": 67,
+   "hint": "Tam giác nội tiếp đường tròn là tam giác vuông khi có một cạnh là đường kính.",
+   "steps": [
+    "Số tam giác: $C_{12}^3=220$.",
+    "Có 6 đường kính, với mỗi đường kính chọn đỉnh góc vuông trong 10 đỉnh còn lại: $6\\cdot10=60$ tam giác vuông.",
+    "Với mỗi đường kính có 2 đỉnh cho tam giác vuông cân, nên có $6\\cdot2=12$ tam giác vuông cân. Còn $60-12=48$ tam giác vuông không cân.",
+    "Xác suất $\\dfrac{48}{220}=\\dfrac{12}{55}$, $a+b=67$."
+   ],
+   "alt": "12 chia hết cho 4 nên điểm chính giữa cung là một đỉnh của đa giác, vì thế mới có tam giác vuông cân."
+  },
+  {
+   "id": "tsa1-ch",
+   "t": "mc",
+   "topic": "Số học – tỉ lệ",
+   "dang": "CH",
+   "tenDang": "Chia hết, số dư, chữ số tận cùng",
+   "mang": "Số học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Chữ số tận cùng của số $7^{2027}+3^{2026}$ là",
+   "o": [
+    "$8$",
+    "$0$",
+    "$2$",
+    "$6$"
+   ],
+   "a": 2,
+   "hint": "Chữ số tận cùng của luỹ thừa của 7 và của 3 lặp lại theo chu kì 4.",
+   "steps": [
+    "Luỹ thừa của 7 có chữ số tận cùng lần lượt 7, 9, 3, 1. $2027=4\\cdot506+3$ nên $7^{2027}$ tận cùng bằng 3.",
+    "Luỹ thừa của 3 có chữ số tận cùng lần lượt 3, 9, 7, 1. $2026=4\\cdot506+2$ nên $3^{2026}$ tận cùng bằng 9.",
+    "$3+9=12$ nên chữ số tận cùng là 2. Chọn **C**."
+   ],
+   "alt": "Chỉ cần lấy số mũ chia 4 rồi nhìn số dư; dư 0 thì ứng với số cuối cùng của chu kì."
+  },
+  {
+   "id": "tsa1-tu",
+   "t": "sa",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "TU",
+   "tenDang": "Tối ưu thực tế bằng khảo sát hàm số",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một xe tải chạy đều với tốc độ $v$ (km/h), $40\\le v\\le90$, trên quãng đường dài 240 km. Mỗi giờ xe tiêu thụ $4+\\dfrac{v^2}{400}$ lít dầu, giá dầu là 20 nghìn đồng mỗi lít. Tiền công lái xe là 100 nghìn đồng mỗi giờ. Xe chạy với tốc độ bao nhiêu km/h thì tổng tiền dầu và tiền công cho cả chuyến là ít nhất?",
+   "a": 60,
+   "hint": "Tính chi phí mỗi giờ trước, rồi nhân với số giờ $\\dfrac{240}{v}$.",
+   "steps": [
+    "Chi phí mỗi giờ: $20\\left(4+\\frac{v^2}{400}\\right)+100=180+\\frac{v^2}{20}$ (nghìn đồng).",
+    "Tổng chi phí: $T(v)=\\dfrac{240}{v}\\left(180+\\dfrac{v^2}{20}\\right)=240\\left(\\dfrac{180}{v}+\\dfrac{v}{20}\\right)$.",
+    "$T'(v)=0\\iff\\dfrac{180}{v^2}=\\dfrac1{20}\\iff v^2=3600\\iff v=60$; $T'$ đổi dấu từ âm sang dương nên chi phí nhỏ nhất tại $v=60$."
+   ],
+   "alt": "Có thể dùng bất đẳng thức Cauchy: $\\frac{180}{v}+\\frac{v}{20}\\ge2\\sqrt9=6$, dấu bằng khi $v=60$."
+  },
+  {
+   "id": "tsa1-dt",
+   "t": "ms",
+   "topic": "Đại số tổng hợp",
+   "dang": "DT",
+   "tenDang": "Đa thức, phương trình, bất phương trình đại số",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho đa thức $P(x)=x^4-5x^2+4$. Những khẳng định nào sau đây đúng?",
+   "o": [
+    "Số dư khi chia $P(x)$ cho $x+3$ bằng 40.",
+    "$P(x)$ chia hết cho $x-3$.",
+    "Bất phương trình $P(x)\\lt 0$ có đúng 2 nghiệm nguyên.",
+    "Tổng bình phương các nghiệm của $P(x)$ bằng 10."
+   ],
+   "a": [
+    0,
+    3
+   ],
+   "why": [
+    "$P(-3)=81-45+4=40$.",
+    "$P(3)=81-45+4=40\\ne0$.",
+    "$P(x)=(x^2-1)(x^2-4)\\lt 0\\iff1\\lt x^2\\lt 4$, không có số nguyên nào.",
+    "Các nghiệm là $\\pm1$, $\\pm2$; tổng bình phương $1+1+4+4=10$."
+   ],
+   "hint": "Đặt $t=x^2$ để phân tích $P(x)$ thành nhân tử. Số dư khi chia $P(x)$ cho $x-a$ là $P(a)$.",
+   "alt": "Chia cho $x+3$ thì thay $x=-3$, không phải $x=3$ (dù ở đa thức chẵn này hai giá trị bằng nhau)."
+  },
+  {
+   "id": "tsa1-ox",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "OX",
+   "tenDang": "Oxyz: tọa độ điểm, vectơ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, cho $A(1;2;-1)$ và $B(3;0;3)$. Điểm $M$ thuộc trục $Oz$ và cách đều $A$, $B$ có cao độ bằng",
+   "o": [
+    "$3$",
+    "$\\dfrac32$",
+    "$-\\dfrac32$",
+    "$1$"
+   ],
+   "a": 1,
+   "hint": "Điểm trên trục $Oz$ có dạng $M(0;0;m)$. Viết $MA^2=MB^2$.",
+   "steps": [
+    "$MA^2=1+4+(m+1)^2$, $MB^2=9+0+(m-3)^2$.",
+    "$MA^2=MB^2\\iff m^2+2m+6=m^2-6m+18\\iff8m=12\\iff m=\\dfrac32$. Chọn **B**."
+   ],
+   "alt": "So sánh bình phương độ dài để khỏi phải xử lí căn."
+  },
+  {
+   "id": "tsa1-db",
+   "t": "mc",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "DB",
+   "tenDang": "Đơn điệu, cực trị (kể cả tham số, hàm hợp)",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hàm số $y=f(x)$ có đạo hàm $f'(x)=(x+1)(x-3)(x-8)^2$ với mọi $x\\in\\mathbb R$. Số điểm cực trị của hàm số $g(x)=f(x^2-2x)$ là",
+   "o": [
+    "$3$",
+    "$4$",
+    "$7$",
+    "$5$"
+   ],
+   "a": 0,
+   "hint": "$g'(x)=(2x-2)\\cdot f'(x^2-2x)$. Phân tích thành nhân tử rồi chỉ đếm những nghiệm mà $g'$ đổi dấu.",
+   "steps": [
+    "$g'(x)=2(x-1)(x^2-2x+1)(x^2-2x-3)(x^2-2x-8)^2$.",
+    "$=2(x-1)^3(x+1)(x-3)(x-4)^2(x+2)^2$.",
+    "$g'$ đổi dấu qua $x=1$, $x=-1$, $x=3$ (nghiệm bội lẻ); không đổi dấu qua $x=4$, $x=-2$ (nghiệm bội chẵn). Có 3 điểm cực trị. Chọn **A**."
+   ],
+   "alt": "Đếm tất cả 5 nghiệm phân biệt sẽ ra đáp án sai 5. Nghiệm bội chẵn không cho cực trị."
+  },
+  {
+   "id": "tsa1-th1",
+   "t": "mc",
+   "topic": "Tổ hợp – nhị thức",
+   "dang": "TH",
+   "tenDang": "Tổ hợp: quy tắc đếm, hoán vị, chỉnh hợp, đếm hình/đường đi",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một robot giao hàng đi trên lưới đường phố ô vuông từ điểm $A(0;0)$ đến điểm $B(5;4)$. Mỗi bước, robot chỉ đi sang phải hoặc đi lên trên đúng một ô. Robot phải ghé trạm sạc ở điểm $C(2;2)$. Số đường đi khác nhau của robot là",
+   "o": [
+    "$16$",
+    "$126$",
+    "$36$",
+    "$60$"
+   ],
+   "a": 3,
+   "hint": "Chia đường đi thành hai chặng $A\\to C$ và $C\\to B$. Mỗi chặng là một cách chọn vị trí các bước đi lên.",
+   "steps": [
+    "Chặng $A\\to C$: 4 bước, trong đó 2 bước lên: $C_4^2=6$ cách.",
+    "Chặng $C\\to B$: 5 bước, trong đó 2 bước lên: $C_5^2=10$ cách.",
+    "Quy tắc nhân: $6\\cdot10=60$. Chọn **D**."
+   ],
+   "alt": "126 là số đường đi $C_9^4$ khi không bắt buộc ghé $C$; 16 là do cộng thay vì nhân."
+  },
+  {
+   "id": "tsa1-nh",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "NH",
+   "tenDang": "Nguyên hàm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Gọi $F(x)$ là nguyên hàm của hàm số $f(x)=2x+e^{2x}$ thoả mãn $F(0)=1$.",
+   "s": [
+    {
+     "x": "$F(x)=x^2+\\dfrac12e^{2x}+1$.",
+     "a": false,
+     "why": "$F(0)=\\frac12+C=1$ nên $C=\\frac12$, không phải 1."
+    },
+    {
+     "x": "$F(1)=\\dfrac{e^2+4}{2}$.",
+     "a": false,
+     "why": "$F(1)=1+\\frac12e^2+\\frac12=\\frac{e^2+3}{2}$."
+    },
+    {
+     "x": "Họ nguyên hàm của $f(x)$ là $x^2+\\dfrac12e^{2x}+C$.",
+     "a": true,
+     "why": "Lấy đạo hàm: $\\left(x^2+\\frac12e^{2x}\\right)^{\\prime}=2x+e^{2x}$."
+    }
+   ],
+   "hint": "Tìm họ nguyên hàm trước, rồi dùng $F(0)=1$ để tìm hằng số $C$.",
+   "alt": "$e^{2\\cdot0}=1$ chứ không phải 0, nên $C\\ne F(0)$."
+  },
+  {
+   "id": "tsa1-qhs",
+   "t": "dd",
+   "topic": "Hình học không gian",
+   "dang": "QHS",
+   "tenDang": "Quan hệ song song, thiết diện, khối đa diện (lý thuyết)",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M$, $N$ lần lượt là trung điểm của $SA$ và $SD$. Kéo thả đối tượng thích hợp vào mỗi chỗ trống.",
+   "b": "Giao tuyến của hai mặt phẳng $(SAC)$ và $(SBD)$ là đường thẳng [[1]]. Đường thẳng $MN$ song song với mặt phẳng [[2]]. Đường thẳng $OM$ song song với mặt phẳng [[3]].",
+   "tok": [
+    "$SB$",
+    "$(SCD)$",
+    "$(ABCD)$",
+    "$(SAB)$",
+    "$(SAD)$",
+    "$SO$"
+   ],
+   "a": [
+    5,
+    2,
+    1
+   ],
+   "hint": "$MN$ là đường trung bình của tam giác $SAD$, $OM$ là đường trung bình của tam giác $SAC$.",
+   "steps": [
+    "$S$ và $O$ là hai điểm chung của $(SAC)$ và $(SBD)$ nên giao tuyến là $SO$.",
+    "$MN\\parallel AD$, $AD\\subset(ABCD)$, $MN\\not\\subset(ABCD)$ nên $MN\\parallel(ABCD)$.",
+    "$OM\\parallel SC$, $SC\\subset(SCD)$, $OM\\not\\subset(SCD)$ nên $OM\\parallel(SCD)$."
+   ],
+   "alt": "Loại nhanh: $M$ thuộc cả $(SAB)$ và $(SAD)$ nên không đường thẳng nào đi qua $M$ song song với hai mặt phẳng này được."
+  },
+  {
+   "id": "tsa1-do",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "DO",
+   "tenDang": "Đồ thị, bảng biến thiên, tương giao, số nghiệm",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số bậc ba $y=f(x)$ có đồ thị như hình vẽ. Số nghiệm thực của phương trình $|f(x)|=1$ là",
+   "fig": "<svg viewBox=\"0 0 320 240\" width=\"320\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"22.0\" y1=\"120.0\" x2=\"298.0\" y2=\"120.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"160.0\" y1=\"218.0\" x2=\"160.0\" y2=\"22.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M291.0 116.0 L298.0 120.0 L291.0 124.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M156.0 29.0 L160.0 22.0 L164.0 29.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"296.0\" y=\"137.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">x</text><text x=\"148.0\" y=\"32.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">y</text><text x=\"151.0\" y=\"135.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">O</text><line x1=\"110.7\" y1=\"120.0\" x2=\"110.7\" y2=\"54.7\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"110.7\" y1=\"54.7\" x2=\"160.0\" y2=\"54.7\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"209.3\" y1=\"120.0\" x2=\"209.3\" y2=\"185.3\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"209.3\" y1=\"185.3\" x2=\"160.0\" y2=\"185.3\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M57.0 213.4 L58.8 201.6 L60.6 190.3 L62.4 179.5 L64.2 169.3 L66.0 159.6 L67.8 150.4 L69.6 141.6 L71.4 133.4 L73.3 125.6 L75.1 118.3 L76.9 111.5 L78.7 105.0 L80.5 99.1 L82.3 93.5 L84.1 88.4 L85.9 83.7 L87.7 79.3 L89.5 75.4 L91.3 71.8 L93.1 68.6 L94.9 65.8 L96.8 63.3 L98.6 61.1 L100.4 59.3 L102.2 57.8 L104.0 56.6 L105.8 55.7 L107.6 55.1 L109.4 54.7 L111.2 54.7 L113.0 54.9 L114.8 55.3 L116.6 56.0 L118.4 56.9 L120.2 58.1 L122.0 59.5 L123.9 61.0 L125.7 62.8 L127.5 64.7 L129.3 66.8 L131.1 69.1 L132.9 71.5 L134.7 74.1 L136.5 76.8 L138.3 79.7 L140.1 82.6 L141.9 85.7 L143.7 88.8 L145.5 92.1 L147.3 95.4 L149.2 98.8 L151.0 102.2 L152.8 105.7 L154.6 109.3 L156.4 112.8 L158.2 116.4 L160.0 120.0 L161.8 123.6 L163.6 127.2 L165.4 130.7 L167.2 134.3 L169.0 137.8 L170.8 141.2 L172.6 144.6 L174.5 147.9 L176.3 151.2 L178.1 154.3 L179.9 157.4 L181.7 160.3 L183.5 163.2 L185.3 165.9 L187.1 168.5 L188.9 170.9 L190.7 173.2 L192.5 175.3 L194.3 177.2 L196.1 179.0 L198.0 180.5 L199.8 181.9 L201.6 183.1 L203.4 184.0 L205.2 184.7 L207.0 185.1 L208.8 185.3 L210.6 185.3 L212.4 184.9 L214.2 184.3 L216.0 183.4 L217.8 182.2 L219.6 180.7 L221.4 178.9 L223.3 176.7 L225.1 174.2 L226.9 171.4 L228.7 168.2 L230.5 164.6 L232.3 160.7 L234.1 156.3 L235.9 151.6 L237.7 146.5 L239.5 140.9 L241.3 135.0 L243.1 128.5 L244.9 121.7 L246.7 114.4 L248.6 106.6 L250.4 98.4 L252.2 89.6 L254.0 80.4 L255.8 70.7 L257.6 60.5 L259.4 49.7 L261.2 38.4 L263.0 26.6\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"110.7\" y1=\"117.0\" x2=\"110.7\" y2=\"123.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"110.7\" y=\"137.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><line x1=\"209.3\" y1=\"117.0\" x2=\"209.3\" y2=\"123.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"209.3\" y=\"137.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\"></text><line x1=\"157.0\" y1=\"54.7\" x2=\"163.0\" y2=\"54.7\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"153.0\" y=\"59.7\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\"></text><line x1=\"157.0\" y1=\"185.3\" x2=\"163.0\" y2=\"185.3\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"153.0\" y=\"190.3\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−2</text><text x=\"209.3\" y=\"113.5\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"169.9\" y=\"59.6\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text></svg>",
+   "figAlt": "Đồ thị hàm số bậc ba đi lên, đạt cực đại bằng 2 tại x = −1, cực tiểu bằng −2 tại x = 1, đi qua gốc toạ độ.",
+   "o": [
+    "$3$",
+    "$4$",
+    "$6$",
+    "$5$"
+   ],
+   "a": 2,
+   "hint": "$|f(x)|=1$ tách thành hai phương trình $f(x)=1$ và $f(x)=-1$. Kẻ hai đường thẳng nằm ngang rồi đếm giao điểm.",
+   "steps": [
+    "$|f(x)|=1\\iff f(x)=1$ hoặc $f(x)=-1$.",
+    "Cực đại bằng 2, cực tiểu bằng $-2$ nên mỗi đường thẳng $y=1$ và $y=-1$ cắt đồ thị tại 3 điểm.",
+    "Các nghiệm của hai phương trình khác nhau, tổng cộng $3+3=6$ nghiệm. Chọn **C**."
+   ],
+   "alt": "Có thể vẽ đồ thị $y=|f(x)|$ bằng cách lật phần dưới trục hoành lên rồi đếm giao điểm với $y=1$."
+  }
+ ]
+}
