@@ -45,6 +45,7 @@ const GROQ_TOKEN_PHUT = 7500;            // gói miễn phí cho 8.000 token m�
 const CHO_IT_NHAT = 1500;                // phần trả lời ngắn hơn chừng này token thì dễ bị cắt giữa chừng
 const GROQ_MS = 30000;
 const groqKey = () => (process.env.GROQ_API_KEY || '').trim();
+export const coGroq = () => Boolean(groqKey());
 export const coChat = () => coAI() || Boolean(groqKey());
 
 const NGHI_MS = 75000;       // chờ Gemma suy nghĩ tối đa chừng này, quá thì hỏi lại ở chế độ trả lời nhanh
@@ -70,8 +71,8 @@ function askCF(b, messages, opt, ms) {
 // Các mẫu của Groq hay quên cách xưng hô và kiểu viết công thức của web nên nhắc lại ở cuối lời dặn.
 const NHAC_GROQ = '\n\nNHẮC LẠI: xưng "tớ", gọi học sinh là "cậu", mở đầu bằng một câu thân thiện, giọng bạn bè. Công thức nào cũng đặt trong $...$ trên một dòng, KHÔNG dùng \\( \\), \\[ \\], $$, tiêu đề #, bảng, đường kẻ ---. Viết gọn, chỉ giữ các bước cần thiết.';
 function askGroq(b, messages, opt, ms) {
-  messages = messages.map(m => m.role === 'system' ? { ...m, content: m.content + NHAC_GROQ } : m);
-  const payload = { model: b.model, messages, max_completion_tokens: b.cho, temperature: opt.temperature ?? 0.4, reasoning_effort: coAnh(messages) ? 'low' : 'medium' };
+  if (!opt.nhap) messages = messages.map(m => m.role === 'system' ? { ...m, content: m.content + NHAC_GROQ } : m);
+  const payload = { model: b.model, messages, max_completion_tokens: b.cho, temperature: opt.temperature ?? 0.4, reasoning_effort: 'medium' };
   if (b.model.startsWith('openai/')) payload.include_reasoning = false; else payload.reasoning_format = 'hidden';
   return fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
@@ -90,9 +91,10 @@ function cacBuoc(messages, opt) {
     const cho = Math.min(4500, Math.floor(GROQ_TOKEN_PHUT - uocToken(messages)));
     if (cho >= CHO_IT_NHAT) groq = (coAnh(messages) ? GROQ_ANH : GROQ_CHU).map(model => ({ groq: true, model, ms: GROQ_MS, cho }));
   }
+  if (opt.nhap) return groq;                // chỉ xin lời giải nháp
   if (!opt.nghi) return [...cf, ...groq];   // trò chuyện, gợi ý: Gemma trả lời nhanh là đủ, để dành Groq cho bài toán
   const nghi = cf.length && MODELS[0].includes('gemma-4') ? [{ model: MODELS[0], ms: NGHI_MS, nghi: true }] : [];
-  return [...groq, ...nghi, ...cf];
+  return [...(opt.boGroq ? [] : groq), ...nghi, ...cf];
 }
 
 // Bỏ phần nghĩ thầm nếu nó lọt vào câu trả lời.
