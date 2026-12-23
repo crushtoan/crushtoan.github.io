@@ -160,6 +160,7 @@ Cách giải từng dạng nằm trong thư mục `the-phuong-phap/`, tệp `.md
 - **Đăng kí báo "Tài khoản chưa được kích hoạt"** → chưa tắt "Confirm email" (bước 2.4).
 - **Supabase báo dự án bị tạm dừng (paused)** → gói miễn phí tự tạm dừng nếu 7 ngày không ai dùng. Vào Supabase bấm **Restore** là chạy lại, dữ liệu vẫn còn.
 - **Muốn đổi đề / thêm câu hỏi** → câu hỏi nằm trong `index.html`, phần `const EXAMS = [`. Sửa trên GitHub (bấm tệp → biểu tượng bút chì → Commit), Vercel tự cập nhật web sau khoảng 1 phút.
+- **Muốn thêm đề vào thư mục Kiểm tra** → đề tự vào đúng thư mục theo các ô ghi ở đầu đề: `kind:'gk'` (giữa kì) hoặc `kind:'ck'` (cuối kì), `grade:10` (lớp), `ki:1` (học kì). Đề cuối kì nằm ở "Bộ đề phủ dạng thi"; muốn nằm ở "Các đề thi chính thức" thì ghi thêm `bo:'ct'`.
 - **Muốn sửa đề TSA, V-ACT** → câu hỏi nằm trong `de/tsa-1.json` … `de/tsa-5.json` và `de/vact-1.json` … `de/vact-6.json`. Sửa xong phải tăng số `VERSION` trong `sw.js` lên 1, để máy đã lưu bản cũ nhận đề mới.
 
 ## Giới hạn của các gói miễn phí (nên biết)

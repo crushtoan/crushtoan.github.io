@@ -228,6 +228,9 @@ body.exam-mode .app{padding-bottom:20px}
 .sub .it:first-of-type{margin-top:10px}
 .sub .it.off .nm{color:var(--mut)}
 .sub .it .btn{flex:none}
+.fold{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:left;margin-bottom:10px}
+.fold .fi{font-size:26px;line-height:1;flex:none}.fold .ft{flex:1}.fold .ft span{display:block}
+.fold .tag{flex:none}.fold .fa{flex:none;font-size:22px;line-height:1;color:var(--mut)}
 /* cài app */
 .ins{display:flex;align-items:center;gap:12px}
 .ins img{width:52px;height:52px;flex:none}
@@ -748,11 +751,18 @@ const CATS = [
    {t:'TP. Hồ Chí Minh', s:'Theo cấu trúc đề của Sở GD&ĐT TP.HCM', items:[{t:'Đề luyện TP.HCM số 1'}]},
    {t:'Trường chuyên', s:'Toán chung và Toán chuyên', items:[{t:'Đề luyện vào lớp 10 chuyên số 1'}]}
  ]},
- {k:'kt', icon:'📖', t:'Kiểm tra', s:'Kiểm tra định kỳ Toán 10 • 11 • 12', subs:[10,11,12].map(g=>({t:'Toán '+g, s:'Giữa kì và cuối kì, cả hai học kì', items:[
-   {t:'Giữa kì 1 – Toán '+g}, {t:'Cuối kì 1 – Toán '+g}, {t:'Giữa kì 2 – Toán '+g}, {t:'Cuối kì 2 – Toán '+g}
- ].map(it=>{ const e = EXAMS.find(x=>x.title===it.t); return e?{exam:e.id}:it; })}))}
+ {k:'kt', icon:'📖', t:'Kiểm tra', s:'Kiểm tra định kỳ Toán 10 • 11 • 12'}
 ];
-let homeCat = null;
+/* Kiểm tra định kỳ: Lớp → Học kì → Giữa kì / Cuối kì. Cuối kì chia tiếp thành 2 mục.
+   Đề tự vào đúng chỗ theo kind ('gk' | 'ck'), grade, ki của đề trong EXAMS; đề thi chính thức thì ghi thêm bo:'ct'. */
+const KY = [1,2].flatMap(ki=>[{k:'gk'+ki, kind:'gk', ki, t:'Giữa kì '+ki}, {k:'ck'+ki, kind:'ck', ki, t:'Cuối kì '+ki}]);
+const deKy = (g,p) => EXAMS.filter(e=>e.grade===g && e.kind===p.kind && e.ki===p.ki);
+const mucKy = (g,p) => { const ds = deKy(g,p), it = l => l.length ? l.map(e=>({exam:e.id})) : [{t:'Chưa có đề'}];
+  return p.kind==='gk' ? [{t:'Đề luyện '+p.t.toLowerCase(), s:'Toán '+g, items:it(ds)}] : [
+    {t:'Bộ đề phủ dạng thi', s:'Đủ các dạng hay gặp trong đề '+p.t.toLowerCase(), items:it(ds.filter(e=>e.bo!=='ct'))},
+    {t:'Các đề thi chính thức', s:'Đề '+p.t.toLowerCase()+' các trường đã thi', items:it(ds.filter(e=>e.bo==='ct'))}]; };
+const catCha = k => k && k.includes('/') ? k.slice(0,k.lastIndexOf('/')) : null;   // lùi một cấp thư mục: 'kt/10/ck1' → 'kt/10'
+let homeCat = null;   // 'thpt', 'kt', 'kt/10', 'kt/10/ck1'…
 const POSTS = [
  {id:'p1', n:'Thầy Minh Hoàng', c:'#2453d8', t:'2 giờ', x:'Mỗi ngày em chỉ cần nỗ lực hơn một ít, thì ngày em chạm tay đến thành công đang rất gần', l:128, m:14},
  {id:'p2', n:'Lan Anh · 12/5', c:'#f2522e', t:'5 giờ', x:'Hôm nay mình làm đề THPT QG luyện số 1 được 8,25 điểm 🎉 Phần trả lời ngắn vẫn còn sai 1 câu tích phân, ai có mẹo không?', l:86, m:21},
@@ -779,9 +789,21 @@ function renderFeed(){
   <p class="sample">Các bài đăng trên là bài mẫu để minh hoạ; tính năng đăng bài sắp có.</p>`;
   math(v); paintInstall();
 }
-function renderCat(cat){
+function renderKT(cat){
+  const [,lop,ky] = homeCat.split('/'), g = Number(lop), p = KY.find(x=>x.k===ky);
+  if(p){ renderCat({icon:'📂', t:`${p.t} – Toán ${g}`, s:`Kiểm tra › Toán ${g} › Học kì ${p.ki}`, subs:mucKy(g,p)}, homeCat); return; }
+  const dem = n => n ? `<span class="tag" style="background:var(--oksoft);color:var(--ok)">${n} đề</span>` : '<span class="tag">Sắp có</span>';
+  const dong = (k,t,s,n) => `<button class="card fold" data-cat="${k}"><span class="fi" aria-hidden="true">📁</span><span class="ft"><span class="nm">${t}</span>${s?`<span class="meta">${s}</span>`:''}</span>${dem(n)}<span class="fa" aria-hidden="true">›</span></button>`;
+  const tong = (g,ds) => ds.reduce((n,x)=>n+deKy(g,x).length,0);
+  $('#v-exams').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-cat="${catCha(homeCat)||''}" style="padding:0 12px">‹ Quay lại</button></div>` + (g
+    ? `<h1 style="margin:0 4px 2px">📂 Toán ${g}</h1><p class="muted" style="margin:0 4px 12px">Kiểm tra › Toán ${g}</p>
+      ${[1,2].map(ki=>`<h2 style="margin:16px 4px 8px">Học kì ${ki}</h2>${KY.filter(x=>x.ki===ki).map(x=>dong(`kt/${g}/${x.k}`, x.t, x.kind==='ck'?'Bộ đề phủ dạng thi • Các đề thi chính thức':'', deKy(g,x).length)).join('')}`).join('')}`
+    : `<h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>
+      ${[10,11,12].map(g=>dong(`kt/${g}`, 'Toán '+g, 'Học kì 1 • Học kì 2', tong(g,KY))).join('')}`);
+}
+function renderCat(cat, k){
   const best = id => { const h=history.filter(x=>x.id===id); return h.length?Math.max(...h.map(x=>x.score)):null; };
-  $('#v-exams').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-cat="" style="padding:0 12px">‹ Quay lại</button></div>
+  $('#v-exams').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-cat="${catCha(k)||''}" style="padding:0 12px">‹ Quay lại</button></div>
   <h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>
   ${cat.subs.map(s=>`<div class="card sub"><h2 style="margin-bottom:2px">${s.t}</h2><div class="meta">${s.s}</div>
     ${s.items.map(it=>{ const e = it.exam && EXAMS.find(x=>x.id===it.exam);
@@ -797,8 +819,8 @@ function structBar(e){
   <div class="legend">${c.mc?`<span><i style="background:${PCOL.mc}"></i>${c.mc} trắc nghiệm</span>`:''}${c.tf?`<span><i style="background:${PCOL.tf}"></i>${c.tf} đúng/sai</span>`:''}${c.sa?`<span><i style="background:${PCOL.sa}"></i>${c.sa} trả lời ngắn</span>`:''}</div>`;
 }
 function renderExams(){
-  const cat = homeCat && CATS.find(c=>c.k===homeCat);
-  if(cat){ renderCat(cat); return; }
+  const cat = homeCat && CATS.find(c=>c.k===homeCat.split('/')[0]);
+  if(cat){ cat.k==='kt' ? renderKT(cat) : renderCat(cat); return; }
   const best = id => { const h=history.filter(x=>x.id===id); return h.length?Math.max(...h.map(x=>x.score)):null; };
   const done = []; const seen = new Set();
   history.forEach(h=>{ if(!seen.has(h.id)){ seen.add(h.id); done.push(h); } });
@@ -1661,7 +1683,7 @@ window.addEventListener('popstate', () => {
   const v = document.querySelector('section.view.on').id.slice(2);
   if($('#modal').classList.contains('on')){ closeModal(); if(v!=='feed') holdBack(); return; }
   if(take){ askQuit(); return; }
-  if(v==='exams' && homeCat){ homeCat = null; renderExams(); window.scrollTo(0,0); holdBack(); return; }
+  if(v==='exams' && homeCat){ homeCat = catCha(homeCat); renderExams(); window.scrollTo(0,0); holdBack(); return; }
   if(v!=='feed') go('feed');
 });
 function askQuit(){ modal(`<h2>Thoát bài thi?</h2><p class="muted" style="margin:0">Bài làm sẽ không được lưu.</p><div class="row"><button class="btn plain" data-close>Ở lại</button><button class="btn" id="doQuit" style="background:var(--bad);color:#fff">Thoát</button></div>`); }
