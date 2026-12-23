@@ -12,6 +12,7 @@ Trong thư mục này có:
 | `de/tsa-1.json` … `de/tsa-5.json` | 5 đề luyện TSA, chỉ tải khi học sinh bấm Làm bài |
 | `de/vact-1.json` … `de/vact-6.json` | 6 đề luyện V-ACT (phần Toán học), chỉ tải khi học sinh bấm Làm bài |
 | `de/hsa-1.json` … `de/hsa-5.json` | 5 đề luyện HSA (Toán học và xử lí số liệu), chỉ tải khi học sinh bấm Làm bài |
+| `de/ct10-…json`, `de/ct11-…json`, `de/ct12-…json` | 10 đề cuối kì 1 chính thức của các trường (Kiểm tra → Toán 10, 11, 12 → Cuối kì 1 → Các đề thi chính thức) |
 | `api/chat.js` | Máy chủ nhỏ gọi AI trên Cloudflare. Khoá AI nằm ở đây, trình duyệt không thấy được |
 | `api/_kien-thuc.js` | Tự nhận kì 1, kì 2 theo ngày và chọn thẻ phương pháp cho Crush |
 | `the-phuong-phap/` | Thẻ phương pháp: cách giải từng dạng theo khối, kì |
@@ -166,6 +167,7 @@ Cách giải từng dạng nằm trong thư mục `the-phuong-phap/`, tệp `.md
 - **Supabase báo dự án bị tạm dừng (paused)** → gói miễn phí tự tạm dừng nếu 7 ngày không ai dùng. Vào Supabase bấm **Restore** là chạy lại, dữ liệu vẫn còn.
 - **Muốn đổi đề / thêm câu hỏi** → câu hỏi nằm trong `index.html`, phần `const EXAMS = [`. Sửa trên GitHub (bấm tệp → biểu tượng bút chì → Commit), Vercel tự cập nhật web sau khoảng 1 phút.
 - **Muốn thêm đề vào thư mục Kiểm tra** → đề tự vào đúng thư mục theo các ô ghi ở đầu đề: `kind:'gk'` (giữa kì) hoặc `kind:'ck'` (cuối kì), `grade:10` (lớp), `ki:1` (học kì). Đề cuối kì nằm ở "Bộ đề phủ dạng thi"; muốn nằm ở "Các đề thi chính thức" thì ghi thêm `bo:'ct'`.
+- **Muốn sửa đề chính thức cuối kì 1** → mỗi đề là một tệp `de/ct….json`; `a` là đáp án đúng (câu trắc nghiệm tính từ 0: 0 là A, 1 là B…). Phần `tuLuan` là câu tự luận, web không chấm, chỉ hiện sau khi nộp bài. Sửa xong cũng phải tăng `VERSION` trong `sw.js`.
 - **Muốn sửa đề TSA, V-ACT, HSA** → câu hỏi nằm trong `de/tsa-1.json` … `de/tsa-5.json`, `de/vact-1.json` … `de/vact-6.json` và `de/hsa-1.json` … `de/hsa-5.json`. Sửa xong phải tăng số `VERSION` trong `sw.js` lên 1, để máy đã lưu bản cũ nhận đề mới.
 
 ## Giới hạn của các gói miễn phí (nên biết)

@@ -1,0 +1,631 @@
+{
+ "id": "ct10-lqd-2627",
+ "kind": "ck",
+ "grade": 10,
+ "ki": 1,
+ "color": "#1d4ed8",
+ "title": "CK1 Toán 10 – Chuyên Lê Quý Đôn 2026–2027",
+ "sub": "Đề chính thức, mã 102 · THPT chuyên Lê Quý Đôn, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT chuyên Lê Quý Đôn, Đà Nẵng",
+ "namHoc": "2026–2027",
+ "maDe": "102",
+ "dapAn": {
+  "nguon": "tu-giai",
+  "ghiChu": "Đáp án và lời giải tự giải, không phải đáp án công bố của trường."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ct10-lqd-2627-tn1",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Phủ định mệnh đề có kí hiệu ∀, ∃",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho mệnh đề $P$: “$\\forall x\\in\\mathbb{R},\\ x^2+10x+26\\gt0$”. Mệnh đề phủ định của $P$ là",
+   "o": [
+    "$\\forall x\\in\\mathbb{R},\\ x^2+10x+26\\le0.$",
+    "$\\exists x\\in\\mathbb{R},\\ x^2+10x+26\\gt0.$",
+    "$\\exists x\\in\\mathbb{R},\\ x^2+10x+26\\le0.$",
+    "$\\exists x\\in\\mathbb{R},\\ x^2+10x+26\\lt0.$"
+   ],
+   "a": 2,
+   "hint": "Khi phủ định, kí hiệu $\\forall$ đổi thành kí hiệu nào? Dấu “$\\gt$” đổi thành dấu nào?",
+   "steps": [
+    "Phủ định của “$\\forall x\\in\\mathbb{R},\\ P(x)$” là “$\\exists x\\in\\mathbb{R},\\ \\overline{P(x)}$”.",
+    "Phủ định của “$\\gt0$” là “$\\le0$”, nên mệnh đề phủ định của $P$ là “$\\exists x\\in\\mathbb{R},\\ x^2+10x+26\\le0$”. Chọn **C**."
+   ],
+   "alt": "Phủ định của “lớn hơn” là “không lớn hơn”, tức là “nhỏ hơn hoặc bằng”. Vì vậy phương án D (dấu “$\\lt$”) vẫn thiếu trường hợp bằng 0."
+  },
+  {
+   "id": "ct10-lqd-2627-tn2",
+   "t": "mc",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Phần tử, tập con, cách viết tập hợp",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tập hợp $M=\\{x\\in\\mathbb{Z}\\mid-2\\lt x\\le2\\}.$ Khẳng định nào sau đây đúng?",
+   "o": [
+    "$\\{-1;2\\}\\subset M.$",
+    "$-2\\in M.$",
+    "$\\{0;1\\}\\in M.$",
+    "$M$ có 5 phần tử."
+   ],
+   "a": 0,
+   "hint": "Hãy liệt kê các phần tử của $M,$ chú ý đầu mút nào được lấy.",
+   "steps": [
+    "Các số nguyên thoả mãn $-2\\lt x\\le2$ là $-1;0;1;2$ nên $M=\\{-1;0;1;2\\},$ có 4 phần tử và $-2\\notin M.$",
+    "Hai số $-1$ và $2$ đều thuộc $M$ nên $\\{-1;2\\}\\subset M.$ Chọn **A**."
+   ],
+   "alt": "Dấu “$\\in$” dùng giữa phần tử và tập hợp, dấu “$\\subset$” dùng giữa hai tập hợp. Vì $\\{0;1\\}$ là một tập hợp nên phải viết $\\{0;1\\}\\subset M.$"
+  },
+  {
+   "id": "ct10-lqd-2627-tn3",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B3",
+   "tenDang": "Nghiệm của bất phương trình bậc nhất hai ẩn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cặp số nào sau đây là một nghiệm của bất phương trình $5x-2y\\ge8$?",
+   "o": [
+    "$(1;1).$",
+    "$(2;2).$",
+    "$(1;2).$",
+    "$(2;1).$"
+   ],
+   "a": 3,
+   "hint": "Thay từng cặp $(x;y)$ vào vế trái rồi so với 8.",
+   "steps": [
+    "Thay lần lượt bốn cặp số, vế trái $5x-2y$ bằng $3;$ $6;$ $1;$ $8.$",
+    "Chỉ có $(2;1)$ cho $8\\ge8$ là đúng. Chọn **D**."
+   ],
+   "alt": "Dấu “$\\ge$” có dấu bằng nên điểm nằm trên đường thẳng $5x-2y=8$ vẫn là nghiệm."
+  },
+  {
+   "id": "ct10-lqd-2627-tn4",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B3",
+   "tenDang": "Lập bất phương trình từ bài toán thực tế",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một xưởng đồ gỗ dự định làm $x$ chiếc tủ và $y$ chiếc kệ sách trong một tuần $(x,\\ y\\in\\mathbb{N}).$ Mỗi chiếc tủ cần 12 giờ công, mỗi chiếc kệ sách cần 5 giờ công và tổng số giờ công của xưởng trong một tuần tối đa là 150 giờ công. Bất phương trình biểu diễn ràng buộc về số giờ công là",
+   "o": [
+    "$12x+5y\\lt150.$",
+    "$12x+5y\\le150.$",
+    "$5x+12y\\le150.$",
+    "$12x+5y\\ge150.$"
+   ],
+   "a": 1,
+   "hint": "Viết tổng số giờ công theo $x,$ $y.$ “Tối đa 150” nghĩa là gì?",
+   "steps": [
+    "Làm $x$ chiếc tủ cần $12x$ giờ công, làm $y$ chiếc kệ sách cần $5y$ giờ công, tổng cộng $12x+5y$ giờ công.",
+    "“Tối đa 150” nghĩa là không vượt quá 150, nên $12x+5y\\le150.$ Chọn **B**."
+   ],
+   "alt": "Các từ khoá hay gặp: “tối đa”, “không quá” ứng với “$\\le$”; “tối thiểu”, “ít nhất” ứng với “$\\ge$”."
+  },
+  {
+   "id": "ct10-lqd-2627-tn5",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Giá trị lượng giác của hai góc bù nhau",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hai góc $\\alpha$ và $\\beta$ bù nhau. Khẳng định nào sau đây luôn đúng?",
+   "o": [
+    "$\\sin\\alpha=\\sin\\beta.$",
+    "$\\sin\\alpha=-\\sin\\beta.$",
+    "$\\cos\\alpha=\\cos\\beta.$",
+    "$\\tan\\alpha=\\tan\\beta.$"
+   ],
+   "a": 0,
+   "hint": "Hai góc bù nhau có tổng bằng $180^\\circ.$ Trong các giá trị lượng giác, giá trị nào giữ nguyên dấu?",
+   "steps": [
+    "Ta có $\\beta=180^\\circ-\\alpha$ nên $\\sin\\beta=\\sin(180^\\circ-\\alpha)=\\sin\\alpha.$",
+    "Còn $\\cos\\beta=-\\cos\\alpha,$ và $\\tan\\beta=-\\tan\\alpha$ khi $\\alpha\\ne90^\\circ.$ Chọn **A**."
+   ],
+   "alt": "Câu nhớ nhanh: “sin bù”, nghĩa là hai góc bù nhau có sin bằng nhau, còn côsin, tang, côtang đối nhau."
+  },
+  {
+   "id": "ct10-lqd-2627-tn6",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Định lí côsin, định lí sin, công thức diện tích",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ có $BC=a,$ $AC=b,$ $AB=c$ và $R$ là bán kính đường tròn ngoại tiếp. Khẳng định nào sau đây đúng?",
+   "o": [
+    "$\\dfrac{a}{\\sin A}=R.$",
+    "$\\cos A=\\dfrac{b^2+c^2+a^2}{2bc}.$",
+    "$a^2=b^2+c^2-2bc\\cos A.$",
+    "$S_{\\triangle ABC}=bc\\sin A.$"
+   ],
+   "a": 2,
+   "hint": "Nhớ lại định lí sin, định lí côsin và công thức diện tích theo hai cạnh và góc xen giữa.",
+   "steps": [
+    "Theo định lí côsin: $a^2=b^2+c^2-2bc\\cos A.$",
+    "Ba phương án còn lại sửa đúng là $\\dfrac{a}{\\sin A}=2R;$ $\\cos A=\\dfrac{b^2+c^2-a^2}{2bc};$ $S=\\dfrac12bc\\sin A.$ Chọn **C**."
+   ],
+   "alt": "Thử với tam giác vuông tại $A$: $\\cos A=0$ nên $a^2=b^2+c^2,$ đúng định lí Pythagore. Cách thử này giúp loại nhanh các công thức sai."
+  },
+  {
+   "id": "ct10-lqd-2627-tn7",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B7",
+   "tenDang": "Hai vectơ bằng nhau",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình bình hành $ABCD$ có tâm $O$ như hình dưới. Khẳng định nào sau đây đúng?",
+   "fig": "<svg viewBox=\"0 0 290 170\" width=\"290\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"71.2\" y1=\"29.2\" x2=\"263.2\" y2=\"29.2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"263.2\" y1=\"29.2\" x2=\"220\" y2=\"142\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"142\" x2=\"28\" y2=\"142\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"28\" y1=\"142\" x2=\"71.2\" y2=\"29.2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"71.2\" y1=\"29.2\" x2=\"220\" y2=\"142\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"263.2\" y1=\"29.2\" x2=\"28\" y2=\"142\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><circle cx=\"71.2\" cy=\"29.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"60.2\" y=\"25.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"263.2\" cy=\"29.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"275.2\" y=\"25.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"220\" cy=\"142\" r=\"2.6\" fill=\"currentColor\"/><text x=\"231\" y=\"159.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"28\" cy=\"142\" r=\"2.6\" fill=\"currentColor\"/><text x=\"17\" y=\"159.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"145.6\" cy=\"85.6\" r=\"2.6\" fill=\"currentColor\"/><text x=\"145.6\" y=\"74.9\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text></svg>",
+   "figAlt": "Hình bình hành ABCD với A trên trái, B trên phải, C dưới phải, D dưới trái; hai đường chéo AC và BD cắt nhau tại O.",
+   "o": [
+    "$\\overrightarrow{AD}=\\overrightarrow{CB}.$",
+    "$\\overrightarrow{OB}=\\overrightarrow{OD}.$",
+    "$\\overrightarrow{AC}=\\overrightarrow{DB}.$",
+    "$\\overrightarrow{AD}=\\overrightarrow{BC}.$"
+   ],
+   "a": 3,
+   "hint": "Hai vectơ bằng nhau khi chúng cùng hướng và cùng độ dài. Hãy để ý chiều mũi tên.",
+   "steps": [
+    "$ABCD$ là hình bình hành nên $AD\\parallel BC,$ $AD=BC$ và $\\overrightarrow{AD},$ $\\overrightarrow{BC}$ cùng hướng. Vậy $\\overrightarrow{AD}=\\overrightarrow{BC}.$",
+    "Ở phương án A và B hai vectơ ngược hướng, ở phương án C hai vectơ không cùng phương. Chọn **D**."
+   ],
+   "alt": "$ABCD$ là hình bình hành thì $\\overrightarrow{AB}=\\overrightarrow{DC}$ và $\\overrightarrow{AD}=\\overrightarrow{BC}.$ Cẩn thận với thứ tự đỉnh: $\\overrightarrow{AD}$ và $\\overrightarrow{CB}$ là hai vectơ đối nhau."
+  },
+  {
+   "id": "ct10-lqd-2627-tn8",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B10",
+   "tenDang": "Toạ độ của vectơ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng toạ độ $Oxy,$ cho vectơ $\\vec u=-7\\vec i+13\\vec j.$ Toạ độ của vectơ $\\vec u$ là",
+   "o": [
+    "$(13;-7).$",
+    "$(-7;13).$",
+    "$(7;13).$",
+    "$(7;-13).$"
+   ],
+   "a": 1,
+   "hint": "Hệ số của $\\vec i$ là hoành độ hay tung độ?",
+   "steps": [
+    "Nếu $\\vec u=x\\vec i+y\\vec j$ thì $\\vec u=(x;y).$",
+    "Vậy $\\vec u=(-7;13).$ Chọn **B**."
+   ],
+   "alt": "Thứ tự luôn là hệ số của $\\vec i$ trước, hệ số của $\\vec j$ sau, kể cả khi đề viết đảo hai số hạng."
+  },
+  {
+   "id": "ct10-lqd-2627-tn9",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B11",
+   "tenDang": "Biểu thức toạ độ của tích vô hướng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng toạ độ $Oxy,$ cho hai vectơ $\\vec a=(4;-3)$ và $\\vec b=(6;5).$ Tích vô hướng $\\vec a\\cdot\\vec b$ bằng",
+   "o": [
+    "$9.$",
+    "$39.$",
+    "$(24;-15).$",
+    "$2.$"
+   ],
+   "a": 0,
+   "hint": "Tích vô hướng là một số. Nhân hoành độ với hoành độ, tung độ với tung độ rồi cộng lại.",
+   "steps": [
+    "$\\vec a\\cdot\\vec b=4\\cdot6+(-3)\\cdot5=24-15=9.$ Chọn **A**."
+   ],
+   "alt": "Phương án C là một cặp số nên chắc chắn sai, vì tích vô hướng của hai vectơ là một số thực."
+  },
+  {
+   "id": "ct10-lqd-2627-tn10",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "10B12",
+   "tenDang": "Quy tròn số gần đúng theo độ chính xác",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Độ dài của một cây cầu được đo và ghi là $l=2\\,351\\text{ m}\\pm30\\text{ m}.$ Số quy tròn của số gần đúng $2\\,351$ là",
+   "o": [
+    "$2\\,350.$",
+    "$2\\,400.$",
+    "$2\\,300.$",
+    "$2\\,000.$"
+   ],
+   "a": 1,
+   "hint": "Độ chính xác $d=30$ có chữ số khác 0 đầu tiên ở hàng nào? Ta quy tròn đến hàng cao hơn hàng đó một bậc.",
+   "steps": [
+    "Độ chính xác $d=30$ đến hàng chục, nên ta quy tròn số gần đúng đến hàng trăm.",
+    "Chữ số hàng chục của $2\\,351$ là $5$ nên làm tròn lên: $2\\,351\\approx2\\,400.$ Chọn **B**."
+   ],
+   "alt": "Phương án A là quy tròn đến hàng chục, chưa đúng quy tắc “quy tròn đến hàng gấp 10 lần hàng của độ chính xác”."
+  },
+  {
+   "id": "ct10-lqd-2627-tn11",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Mệnh đề kéo theo, điều kiện cần, điều kiện đủ",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho mệnh đề $P$: “Nếu số nguyên $n$ chia hết cho 10 thì $n$ chia hết cho 5”. Phát biểu nào sau đây đúng?",
+   "o": [
+    "“$n$ chia hết cho 5” là điều kiện đủ để $n$ chia hết cho 10.",
+    "Mệnh đề đảo của $P$ là “Nếu $n$ không chia hết cho 5 thì $n$ không chia hết cho 10”.",
+    "Mệnh đề đảo của $P$ là mệnh đề đúng.",
+    "“$n$ chia hết cho 5” là điều kiện cần để $n$ chia hết cho 10."
+   ],
+   "a": 3,
+   "hint": "Trong định lí “Nếu $X$ thì $Y$”, đâu là điều kiện đủ, đâu là điều kiện cần?",
+   "steps": [
+    "$P$ là mệnh đề đúng, có dạng “$X\\Rightarrow Y$” với $X$: “$n$ chia hết cho 10” và $Y$: “$n$ chia hết cho 5”. Khi đó $X$ là điều kiện đủ để có $Y,$ còn $Y$ là điều kiện cần để có $X.$",
+    "Mệnh đề đảo là “Nếu $n$ chia hết cho 5 thì $n$ chia hết cho 10”, mệnh đề này sai, chẳng hạn $n=5.$ Vì vậy A, B, C đều sai. Chọn **D**."
+   ],
+   "alt": "Mẹo nhớ: trong “$X\\Rightarrow Y$”, vế đứng trước mũi tên là “đủ”, vế đứng sau mũi tên là “cần”."
+  },
+  {
+   "id": "ct10-lqd-2627-tn12",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B10",
+   "tenDang": "Toạ độ trọng tâm tam giác",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng toạ độ $Oxy,$ cho tam giác $ABC$ có $A(-2;7),$ $B(9;-5)$ và trọng tâm $G(3;1).$ Toạ độ đỉnh $C$ là",
+   "o": [
+    "$\\left(\\dfrac{10}3;1\\right)\\!.$",
+    "$(2;-1).$",
+    "$(2;1).$",
+    "$(-1;0).$"
+   ],
+   "a": 2,
+   "hint": "Viết công thức toạ độ trọng tâm rồi rút toạ độ của $C$ ra.",
+   "steps": [
+    "$x_G=\\dfrac{x_A+x_B+x_C}3\\Rightarrow x_C=3x_G-x_A-x_B=9+2-9=2.$",
+    "$y_C=3y_G-y_A-y_B=3-7+5=1.$ Vậy $C(2;1).$ Chọn **C**."
+   ],
+   "alt": "Thử lại: trung bình cộng các hoành độ $\\dfrac{-2+9+2}3=3$ và các tung độ $\\dfrac{7-5+1}3=1,$ đúng toạ độ của $G.$"
+  },
+  {
+   "id": "ct10-lqd-2627-ds1",
+   "t": "tf",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Giải tam giác, khoảng cách ngắn nhất (thực tế)",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Từ một trạm quan sát $A$ trên bờ biển thẳng, người ta nhìn thấy hai hòn đảo nhỏ $B$ và $C$ trên mặt biển phẳng (hình dưới). Bằng thiết bị đo đạc, kĩ sư xác định được $AB=8\\ \\mathrm{km},$ $AC=15\\ \\mathrm{km}$ và $\\widehat{BAC}=60^\\circ.$",
+   "fig": "<svg viewBox=\"0 0 330 205\" width=\"330\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"5.9\" y1=\"176\" x2=\"323.4\" y2=\"176\" stroke=\"currentColor\" stroke-width=\"1.6\"/><ellipse cx=\"68.3\" cy=\"48\" rx=\"17\" ry=\"9\" fill=\"currentColor\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"1.2\"/><ellipse cx=\"274.9\" cy=\"88.9\" rx=\"17\" ry=\"9\" fill=\"currentColor\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"48\" y1=\"176\" x2=\"68.3\" y2=\"48\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"48\" y1=\"176\" x2=\"274.9\" y2=\"88.9\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"68.3\" y1=\"48\" x2=\"274.9\" y2=\"88.9\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M79.7 163.8 A34 34 0 0 0 53.3 142.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"81.2\" y=\"134.7\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">60°</text><text x=\"50.2\" y=\"103.6\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" transform=\"rotate(-81 50.2 103.6)\" fill=\"currentColor\">8 km</text><text x=\"184.6\" y=\"142.5\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" transform=\"rotate(-21 184.6 142.5)\" fill=\"currentColor\">15 km</text><circle cx=\"48\" cy=\"176\" r=\"2.6\" fill=\"currentColor\"/><text x=\"48\" y=\"196.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"68.3\" cy=\"48\" r=\"2.6\" fill=\"currentColor\"/><text x=\"68.3\" y=\"34.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"274.9\" cy=\"88.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"279.9\" y=\"75.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text></svg>",
+   "figAlt": "Trạm A trên bờ biển nằm ngang, đảo B ở phía trên gần A với AB = 8 km, đảo C ở bên phải với AC = 15 km, góc BAC = 60 độ, có vẽ đoạn BC.",
+   "s": [
+    {
+     "x": "Diện tích tam giác $ABC$ bằng $60\\sqrt3\\ \\mathrm{km}^2.$",
+     "a": false,
+     "why": "$S=\\dfrac12AB\\cdot AC\\cdot\\sin60^\\circ=\\dfrac12\\cdot8\\cdot15\\cdot\\dfrac{\\sqrt3}2=30\\sqrt3$ (km²). Kết quả $60\\sqrt3$ là do quên nhân $\\dfrac12.$"
+    },
+    {
+     "x": "Khoảng cách giữa hai hòn đảo $B$ và $C$ bằng 13 km.",
+     "a": true,
+     "why": "$BC^2=8^2+15^2-2\\cdot8\\cdot15\\cdot\\cos60^\\circ=169$ nên $BC=13$ (km)."
+    },
+    {
+     "x": "Bán kính đường tròn ngoại tiếp tam giác $ABC$ bằng $\\dfrac{13\\sqrt3}3\\ \\mathrm{km}.$",
+     "a": true,
+     "why": "$R=\\dfrac{BC}{2\\sin A}=\\dfrac{13}{2\\sin60^\\circ}=\\dfrac{13}{\\sqrt3}=\\dfrac{13\\sqrt3}3$ (km)."
+    },
+    {
+     "x": "Một ca nô đi thẳng từ đảo $B$ đến đảo $C.$ Trong suốt hành trình đó, khoảng cách từ ca nô đến trạm $A$ luôn không nhỏ hơn 8 km.",
+     "a": false,
+     "why": "Đường cao $AH=\\dfrac{2S}{BC}=\\dfrac{60\\sqrt3}{13}\\approx7{,}99\\lt8.$ Mà $\\cos B=\\dfrac1{26}\\gt0$ và $\\cos C=\\dfrac{11}{13}\\gt0$ nên hai góc $B,$ $C$ đều nhọn, chân đường cao $H$ nằm giữa $B$ và $C.$ Khi ca nô đi qua $H,$ khoảng cách đến $A$ chỉ khoảng 7,99 km."
+    }
+   ],
+   "hint": "Biết hai cạnh và góc xen giữa: dùng công thức $S=\\dfrac12bc\\sin A$ và định lí côsin. Ở ý d), khoảng cách ngắn nhất từ $A$ đến đường thẳng $BC$ là đoạn nào?",
+   "alt": "Góc $B\\approx87{,}8^\\circ$ rất gần góc vuông nên dễ tưởng $AB=8\\ \\mathrm{km}$ là khoảng cách ngắn nhất. Muốn chắc chắn, hãy so sánh đường cao $AH$ với 8 và kiểm tra góc $B$ có nhọn không."
+  },
+  {
+   "id": "ct10-lqd-2627-ds2",
+   "t": "tf",
+   "topic": "Vectơ",
+   "dang": "10B11",
+   "tenDang": "Tích vô hướng, góc giữa hai vectơ trong hình vuông",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hình vuông $ABCD$ có cạnh bằng $6.$ Gọi $M$ là trung điểm của cạnh $CD$ (hình dưới).",
+   "fig": "<svg viewBox=\"0 0 210 210\" width=\"210\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"30\" y1=\"30\" x2=\"180\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"30\" x2=\"180\" y2=\"180\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"180\" x2=\"30\" y2=\"180\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"180\" x2=\"30\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"30\" x2=\"105\" y2=\"180\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"30\" x2=\"30\" y2=\"180\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><circle cx=\"30\" cy=\"30\" r=\"2.6\" fill=\"currentColor\"/><text x=\"19\" y=\"26.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"180\" cy=\"30\" r=\"2.6\" fill=\"currentColor\"/><text x=\"191\" y=\"26.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"180\" cy=\"180\" r=\"2.6\" fill=\"currentColor\"/><text x=\"191\" y=\"197.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"30\" cy=\"180\" r=\"2.6\" fill=\"currentColor\"/><text x=\"19\" y=\"197.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"105\" cy=\"180\" r=\"2.6\" fill=\"currentColor\"/><text x=\"105\" y=\"200.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text></svg>",
+   "figAlt": "Hình vuông ABCD cạnh 6 với A trên trái, B trên phải, C dưới phải, D dưới trái; M là trung điểm cạnh đáy CD; vẽ đoạn AM và đường chéo BD.",
+   "s": [
+    {
+     "x": "Góc giữa hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{BD}$ bằng $135^\\circ.$",
+     "a": true,
+     "why": "Dựng $\\overrightarrow{BE}=\\overrightarrow{AB}.$ Góc giữa $\\overrightarrow{AB}$ và $\\overrightarrow{BD}$ bằng $\\widehat{EBD}=180^\\circ-\\widehat{ABD}=180^\\circ-45^\\circ=135^\\circ.$"
+    },
+    {
+     "x": "$\\overrightarrow{AB}\\cdot\\overrightarrow{BD}=36.$",
+     "a": false,
+     "why": "$BD=6\\sqrt2$ nên $\\overrightarrow{AB}\\cdot\\overrightarrow{BD}=6\\cdot6\\sqrt2\\cdot\\cos135^\\circ=-36.$ Góc tù thì tích vô hướng âm."
+    },
+    {
+     "x": "$\\overrightarrow{AM}\\cdot\\overrightarrow{BD}=18.$",
+     "a": true,
+     "why": "$\\overrightarrow{AM}=\\overrightarrow{AD}+\\dfrac12\\overrightarrow{AB},$ $\\overrightarrow{BD}=\\overrightarrow{AD}-\\overrightarrow{AB}$ và $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=0$ nên $\\overrightarrow{AM}\\cdot\\overrightarrow{BD}=AD^2-\\dfrac12AB^2=36-18=18.$"
+    },
+    {
+     "x": "Côsin của góc giữa hai vectơ $\\overrightarrow{AM}$ và $\\overrightarrow{BD}$ bằng $\\dfrac{\\sqrt5}5.$",
+     "a": false,
+     "why": "$AM=\\sqrt{6^2+3^2}=3\\sqrt5$ nên $\\cos\\left(\\overrightarrow{AM},\\overrightarrow{BD}\\right)=\\dfrac{18}{3\\sqrt5\\cdot6\\sqrt2}=\\dfrac1{\\sqrt{10}}=\\dfrac{\\sqrt{10}}{10}.$"
+    }
+   ],
+   "hint": "Hãy đưa hai vectơ về chung gốc trước khi đọc góc. Hoặc chọn hệ trục toạ độ gốc $D$ rồi tính.",
+   "alt": "Cách nhanh cho cả câu: chọn $D(0;0),$ $C(6;0),$ $A(0;6),$ $B(6;6),$ $M(3;0).$ Khi đó $\\overrightarrow{AB}=(6;0),$ $\\overrightarrow{BD}=(-6;-6),$ $\\overrightarrow{AM}=(3;-6),$ chỉ còn thay số."
+  },
+  {
+   "id": "ct10-lqd-2627-tln1",
+   "t": "sa",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Giá trị lớn nhất của biểu thức trên miền đa giác",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho miền nghiệm của một hệ bất phương trình bậc nhất hai ẩn là miền tứ giác $ABCD$ (phần không bị gạch, kể cả bờ) như hình dưới. Tìm giá trị lớn nhất của biểu thức $F(x;y)=5x+2y$ trên miền nghiệm đó.",
+   "fig": "<svg viewBox=\"0 0 290 270\" width=\"290\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><defs><pattern id=\"hLqd27\" width=\"7\" height=\"7\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"currentColor\" stroke-width=\"1\" stroke-opacity=\"0.75\"/></pattern></defs><rect x=\"11.2\" y=\"11.2\" width=\"265.2\" height=\"251.6\" fill=\"url(#hLqd27)\"/><path d=\"M52 188 L154 222 L222 120 L120 52Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M279.8 222 L270.8 225.4 L270.8 218.6Z\" fill=\"currentColor\"/><line x1=\"11.2\" y1=\"222\" x2=\"270.8\" y2=\"222\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M52 7.8 L55.4 16.8 L48.6 16.8Z\" fill=\"currentColor\"/><line x1=\"52\" y1=\"262.8\" x2=\"52\" y2=\"16.8\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"52\" cy=\"188\" r=\"3\" fill=\"currentColor\"/><circle cx=\"154\" cy=\"222\" r=\"3\" fill=\"currentColor\"/><circle cx=\"222\" cy=\"120\" r=\"3\" fill=\"currentColor\"/><circle cx=\"120\" cy=\"52\" r=\"3\" fill=\"currentColor\"/><rect x=\"17\" y=\"168\" width=\"51\" height=\"15.7\" fill=\"var(--card,#fff)\"/><text x=\"42.5\" y=\"179.5\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">A(0;1)</text><rect x=\"147.2\" y=\"231.6\" width=\"51\" height=\"15.7\" fill=\"var(--card,#fff)\"/><text x=\"172.7\" y=\"243.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">B(3;0)</text><rect x=\"225.4\" y=\"98.3\" width=\"51\" height=\"15.7\" fill=\"var(--card,#fff)\"/><text x=\"250.9\" y=\"109.8\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">C(5;3)</text><rect x=\"114.9\" y=\"26.9\" width=\"51\" height=\"15.7\" fill=\"var(--card,#fff)\"/><text x=\"140.4\" y=\"38.4\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">D(2;5)</text><rect x=\"34.6\" y=\"225.9\" width=\"13\" height=\"17.9\" fill=\"var(--card,#fff)\"/><text x=\"41.1\" y=\"239\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><rect x=\"266.5\" y=\"227.6\" width=\"13\" height=\"17.9\" fill=\"var(--card,#fff)\"/><text x=\"273\" y=\"240.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><rect x=\"33.6\" y=\"8.3\" width=\"13\" height=\"17.9\" fill=\"var(--card,#fff)\"/><text x=\"40.1\" y=\"21.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text></svg>",
+   "figAlt": "Miền tứ giác ABCD trong mặt phẳng Oxy với bốn đỉnh A(0;1), B(3;0), C(5;3), D(2;5); phần bên ngoài tứ giác bị gạch.",
+   "a": 31,
+   "hint": "Biểu thức bậc nhất đạt giá trị lớn nhất ở đâu trên miền đa giác?",
+   "steps": [
+    "$F$ đạt giá trị lớn nhất tại một trong các đỉnh của miền tứ giác.",
+    "$F(0;1)=2;$ $F(3;0)=15;$ $F(5;3)=31;$ $F(2;5)=20.$",
+    "Vậy giá trị lớn nhất là $31,$ đạt tại đỉnh $C(5;3).$"
+   ],
+   "alt": "Chỉ cần tính tại các đỉnh, không phải thử các điểm bên trong miền."
+  },
+  {
+   "id": "ct10-lqd-2627-tln2",
+   "t": "sa",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Bán kính đường tròn nội tiếp, công thức Heron",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ có $BC=13,$ $CA=14$ và $AB=15.$ Tính bán kính $r$ của đường tròn nội tiếp tam giác $ABC.$",
+   "a": 4,
+   "hint": "Tính diện tích bằng công thức Heron trước, rồi dùng $S=pr.$",
+   "steps": [
+    "Nửa chu vi $p=\\dfrac{13+14+15}2=21.$",
+    "Công thức Heron: $S=\\sqrt{21\\cdot8\\cdot7\\cdot6}=84.$",
+    "$S=pr\\Rightarrow r=\\dfrac{84}{21}=4.$"
+   ],
+   "alt": "$p$ là nửa chu vi. Nếu lấy cả chu vi 42 thì sẽ ra 2, sai một nửa."
+  },
+  {
+   "id": "ct10-lqd-2627-tln3",
+   "t": "sa",
+   "topic": "Thống kê",
+   "dang": "10B13",
+   "tenDang": "Trung vị và ý nghĩa trong bài toán thực tế",
+   "mang": "Thống kê",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Số sản phẩm làm được trong một giờ của 8 công nhân tại một tổ sản xuất được ghi lại như sau:<br>$17;$ $21;$ $19;$ $25;$ $19;$ $23;$ $18;$ $24.$<br> Sau đó, tổ nhận thêm một công nhân mới làm được 15 sản phẩm trong một giờ. Tổ trưởng quy định: công nhân nào làm được số sản phẩm trong một giờ ít hơn số trung vị của mẫu số liệu gồm cả 9 công nhân thì phải tham gia lớp bồi dưỡng tay nghề. Hỏi tổ có bao nhiêu công nhân phải tham gia lớp bồi dưỡng tay nghề?",
+   "a": 3,
+   "hint": "Thêm số 15 vào mẫu rồi sắp xếp lại 9 số theo thứ tự không giảm. Trung vị là số đứng thứ mấy?",
+   "steps": [
+    "Sắp xếp 9 số liệu: $15;$ $17;$ $18;$ $19;$ $19;$ $21;$ $23;$ $24;$ $25.$",
+    "Trung vị là số thứ 5, bằng $19.$",
+    "Các công nhân làm được ít hơn $19$ sản phẩm ứng với $15;$ $17;$ $18,$ tức là có $3$ người."
+   ],
+   "alt": "Đề ghi “ít hơn” nên hai người làm đúng 19 sản phẩm không phải học. Nếu quên thêm người mới thì trung vị là 20 và sẽ ra 4."
+  },
+  {
+   "id": "ct10-lqd-2627-tln4",
+   "t": "sa",
+   "topic": "Vectơ",
+   "dang": "10B10",
+   "tenDang": "Toạ độ, chuyển động thẳng đều (thực tế)",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Trên màn hình ra-đa của một trạm kiểm soát ven biển, người ta thiết lập hệ toạ độ $Oxy$ với đơn vị trên mỗi trục là ki-lô-mét (hình dưới). Lúc 8 giờ sáng, trạm ghi nhận tàu cá $A$ đang ở vị trí có toạ độ $(12;4)$ và tàu hàng $B$ đang ở vị trí có toạ độ $(50;6).$ Hai tàu chuyển động thẳng đều với các vectơ vận tốc (đơn vị: km/h) lần lượt là $\\vec u=(9;12)$ và $\\vec v=(-12;9).$ Biết rằng sau $t$ giờ kể từ lúc 8 giờ, vị trí $M$ của mỗi tàu được xác định bởi $\\overrightarrow{M_0M}=t\\vec w$ (trong đó $M_0$ là vị trí của tàu lúc 8 giờ và $\\vec w$ là vectơ vận tốc tương ứng). Đến thời điểm 10 giờ cùng ngày, khoảng cách giữa tàu cá $A$ và tàu hàng $B$ bằng bao nhiêu ki-lô-mét (làm tròn kết quả đến hàng phần mười)?",
+   "fig": "<svg viewBox=\"0 0 330 215\" width=\"330\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M318 190 L309 193.4 L309 186.6Z\" fill=\"currentColor\"/><line x1=\"13\" y1=\"190\" x2=\"309\" y2=\"190\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M28 5 L31.4 14 L24.6 14Z\" fill=\"currentColor\"/><line x1=\"28\" y1=\"205\" x2=\"28\" y2=\"14\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"88\" y1=\"170\" x2=\"200.5\" y2=\"20\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"278\" y1=\"160\" x2=\"128\" y2=\"47.5\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><path d=\"M126.2 119 L123.6 128.2 L118.1 124.2Z\" fill=\"var(--pri,#2453d8)\"/><line x1=\"88\" y1=\"170\" x2=\"120.8\" y2=\"126.2\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2\"/><path d=\"M227 121.8 L236.2 124.4 L232.2 129.9Z\" fill=\"var(--pri,#2453d8)\"/><line x1=\"278\" y1=\"160\" x2=\"234.2\" y2=\"127.2\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2\"/><circle cx=\"88\" cy=\"170\" r=\"2.6\" fill=\"currentColor\"/><text x=\"76\" y=\"175.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"278\" cy=\"160\" r=\"2.6\" fill=\"currentColor\"/><text x=\"290\" y=\"162.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><text x=\"95\" y=\"136.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">u</text><line x1=\"89\" y1=\"122.7\" x2=\"102\" y2=\"122.7\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M98 120.3 L102 122.7 L98 125.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"265.5\" y=\"122.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">v</text><line x1=\"259.5\" y1=\"108.7\" x2=\"272.5\" y2=\"108.7\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M268.5 106.3 L272.5 108.7 L268.5 111.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"14.5\" y=\"207\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><text x=\"313\" y=\"208.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"13.5\" y=\"15\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text></svg>",
+   "figAlt": "Hệ trục Oxy. Tàu A(12;4) đi theo vectơ u hướng lên phải, tàu B(50;6) đi theo vectơ v hướng lên trái; hai đường đi nét đứt cắt nhau.",
+   "a": 5.7,
+   "hint": "Từ 8 giờ đến 10 giờ là bao nhiêu giờ? Tìm toạ độ mỗi tàu lúc 10 giờ rồi tính khoảng cách.",
+   "steps": [
+    "Từ 8 giờ đến 10 giờ là $t=2$ giờ.",
+    "Tàu cá ở vị trí $A'(12+2\\cdot9;\\ 4+2\\cdot12)=(30;28).$ Tàu hàng ở vị trí $B'(50-2\\cdot12;\\ 6+2\\cdot9)=(26;24).$",
+    "$A'B'=\\sqrt{(26-30)^2+(24-28)^2}=4\\sqrt2\\approx5{,}7$ (km)."
+   ],
+   "alt": "Chỉ làm tròn ở bước cuối. Hai đường đi cắt nhau không có nghĩa là hai tàu gặp nhau, vì chúng qua điểm đó ở hai thời điểm khác nhau."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ct10-lqd-2627-tl1",
+   "t": "tl",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Các phép toán trên khoảng, đoạn",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Cho hai tập hợp $A=(-3;7]$ và $B=[1;10).$",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Xác định các tập hợp $A\\cap B$ và $A\\cup B.$",
+     "diem": 0.5,
+     "dapAn": "$A\\cap B=[1;7];$ $A\\cup B=(-3;10).$",
+     "steps": [
+      "Biểu diễn hai tập hợp trên cùng một trục số.",
+      "Phần chung là $A\\cap B=[1;7],$ phần gộp lại là $A\\cup B=(-3;10).$"
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Xác định tập hợp $C_{\\mathbb{R}}(A\\setminus B).$",
+     "diem": 0.5,
+     "dapAn": "$(-\\infty;-3]\\cup[1;+\\infty).$",
+     "steps": [
+      "$A\\setminus B$ gồm các số thuộc $A$ nhưng không thuộc $B$: $A\\setminus B=(-3;1).$",
+      "$C_{\\mathbb{R}}(A\\setminus B)=\\mathbb{R}\\setminus(-3;1)=(-\\infty;-3]\\cup[1;+\\infty).$"
+     ]
+    }
+   ],
+   "hint": "Vẽ trục số rồi gạch bỏ phần không lấy. Ở ý b), tìm $A\\setminus B$ trước, sau đó mới lấy phần bù trong $\\mathbb{R}.$",
+   "alt": "Vì $1\\in B$ nên $1\\notin A\\setminus B.$ Khi lấy phần bù, dấu ngoặc ở hai đầu mút đều đổi: ngoặc tròn thành ngoặc vuông và ngược lại."
+  },
+  {
+   "id": "ct10-lqd-2627-tl2",
+   "t": "tl",
+   "topic": "Vectơ",
+   "dang": "10B9",
+   "tenDang": "Tích của vectơ với một số, phân tích vectơ",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Cho tam giác $ABC.$",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Xác định vị trí điểm $M$ thoả mãn $\\overrightarrow{MB}+3\\overrightarrow{MC}=\\vec0.$",
+     "diem": 0.5,
+     "dapAn": "$M$ thuộc đoạn thẳng $BC$ và $CM=\\dfrac14BC.$",
+     "steps": [
+      "$\\overrightarrow{MB}+3\\overrightarrow{MC}=\\vec0\\Leftrightarrow\\overrightarrow{MB}=-3\\overrightarrow{MC}.$",
+      "Hai vectơ $\\overrightarrow{MB},$ $\\overrightarrow{MC}$ ngược hướng nên $M$ thuộc đoạn thẳng $BC$ và $MB=3MC,$ tức là $CM=\\dfrac14BC.$"
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Với điểm $M$ ở câu a), phân tích vectơ $\\overrightarrow{AM}$ theo hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}.$",
+     "diem": 0.5,
+     "dapAn": "$\\overrightarrow{AM}=\\dfrac14\\overrightarrow{AB}+\\dfrac34\\overrightarrow{AC}.$",
+     "steps": [
+      "$\\overrightarrow{MB}+3\\overrightarrow{MC}=\\vec0\\Leftrightarrow\\left(\\overrightarrow{AB}-\\overrightarrow{AM}\\right)+3\\left(\\overrightarrow{AC}-\\overrightarrow{AM}\\right)=\\vec0.$",
+      "$4\\overrightarrow{AM}=\\overrightarrow{AB}+3\\overrightarrow{AC},$ suy ra $\\overrightarrow{AM}=\\dfrac14\\overrightarrow{AB}+\\dfrac34\\overrightarrow{AC}.$"
+     ]
+    }
+   ],
+   "hint": "Chuyển vế để so sánh hướng và độ dài của $\\overrightarrow{MB}$ với $\\overrightarrow{MC}.$ Ở ý b), chèn điểm $A$ vào từng vectơ.",
+   "alt": "Tổng hai hệ số $\\dfrac14+\\dfrac34=1$ là dấu hiệu $M$ nằm trên đường thẳng $BC.$ $M$ gần $C$ hơn nên hệ số của $\\overrightarrow{AC}$ lớn hơn."
+  },
+  {
+   "id": "ct10-lqd-2627-tl3",
+   "t": "tl",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Định lí côsin trong thực tế",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 0.5,
+   "q": "Một chiếc compa có hai chân $OA$ và $OB$ cùng dài 12 cm, đầu kim tại $A$ và đầu chì tại $B$ (hình dưới). Bạn Minh mở compa sao cho $\\widehat{AOB}=50^\\circ,$ giữ cố định đầu kim $A$ và quay đầu chì $B$ để vẽ một đường tròn trên giấy.",
+   "fig": "<svg viewBox=\"0 0 230 215\" width=\"230\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"110\" y1=\"36\" x2=\"49.1\" y2=\"166.5\" stroke=\"currentColor\" stroke-width=\"2.6\"/><line x1=\"110\" y1=\"36\" x2=\"170.9\" y2=\"166.5\" stroke=\"currentColor\" stroke-width=\"2.6\"/><line x1=\"49.1\" y1=\"166.5\" x2=\"170.9\" y2=\"166.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><circle cx=\"110\" cy=\"29\" r=\"7\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M92.3 74.1 A42 42 0 0 0 127.7 74.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"110\" y=\"94.8\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">50°</text><path d=\"M160.3 216 A121.7 121.7 0 0 0 163.5 124.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><text x=\"39.2\" y=\"100.8\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">12 cm</text><text x=\"180.8\" y=\"100.8\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">12 cm</text><text x=\"110\" y=\"19.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><circle cx=\"49.1\" cy=\"166.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"38.1\" y=\"180.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"170.9\" cy=\"166.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"183.9\" y=\"178.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text></svg>",
+   "figAlt": "Compa có đỉnh O ở trên, hai chân OA và OB cùng dài 12 cm, góc AOB = 50 độ, A là đầu kim, B là đầu chì.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Tính bán kính của đường tròn vẽ được (làm tròn kết quả đến hàng phần mười theo đơn vị xăng-ti-mét).",
+     "diem": 0.25,
+     "dapAn": "Khoảng 10,1 cm.",
+     "steps": [
+      "Bán kính đường tròn chính là độ dài $AB.$",
+      "$AB^2=12^2+12^2-2\\cdot12\\cdot12\\cdot\\cos50^\\circ\\approx102{,}88$ nên $AB\\approx10{,}1$ (cm)."
+     ],
+     "dapSo": 10.1,
+     "donVi": "cm"
+    },
+    {
+     "nhan": "b",
+     "x": "Minh cần vẽ một đường tròn có đường kính 18 cm để làm mặt một chiếc đồng hồ. Hỏi Minh phải mở compa một góc $\\widehat{AOB}$ bằng bao nhiêu độ (làm tròn kết quả đến hàng đơn vị)?",
+     "diem": 0.25,
+     "dapAn": "Khoảng $44^\\circ.$",
+     "steps": [
+      "Đường kính 18 cm nên bán kính $AB=9\\ \\mathrm{cm}.$",
+      "$\\cos\\widehat{AOB}=\\dfrac{12^2+12^2-9^2}{2\\cdot12\\cdot12}=\\dfrac{23}{32},$ suy ra $\\widehat{AOB}\\approx44^\\circ.$"
+     ],
+     "dapSo": 44,
+     "donVi": "độ"
+    }
+   ],
+   "hint": "Bán kính đường tròn vẽ được là độ dài đoạn nào của tam giác $OAB$?",
+   "alt": "Ý b) cho đường kính, còn khoảng cách giữa hai đầu compa là bán kính. Lấy nhầm $AB=18$ sẽ ra góc khoảng $97^\\circ.$"
+  },
+  {
+   "id": "ct10-lqd-2627-tl4",
+   "t": "tl",
+   "topic": "Vectơ",
+   "dang": "10B11",
+   "tenDang": "Công của lực, tổng hợp lực (thực tế)",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 0.5,
+   "q": "Hai người đi trên hai bờ của một con kênh thẳng (hai bờ song song, cách nhau 16 m) kéo một chiếc thuyền bằng hai sợi dây cùng buộc vào điểm $B$ ở mũi thuyền (hình dưới mô tả mặt kênh nhìn từ trên xuống). Trong suốt quá trình kéo, điểm $B$ di chuyển trên đường thẳng $\\Delta$ cách đều hai bờ; mỗi người luôn đi ở phía trước điểm $B$ (theo hướng chuyển động của thuyền) và giữ đoạn dây của mình luôn căng, song song với mặt nước, có độ dài và hướng không đổi; lực kéo của mỗi người có hướng dọc theo dây (từ $B$ về phía người kéo) và có độ lớn không đổi. Coi rằng thuyền đi thẳng dọc theo $\\Delta$ khi và chỉ khi hợp lực của hai lực kéo cùng hướng với hướng chuyển động của thuyền. Người thứ nhất dùng đoạn dây dài 10 m và kéo với lực 60 N.",
+   "fig": "<svg viewBox=\"0 0 330 255\" width=\"330\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"21\" y1=\"32\" x2=\"315\" y2=\"32\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"21\" y1=\"224\" x2=\"315\" y2=\"224\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M105 128 L85.8 113.6 L40.2 113.6 L40.2 142.4 L85.8 142.4Z\" fill=\"currentColor\" fill-opacity=\"0.1\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"21\" y1=\"128\" x2=\"40.2\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"105\" y1=\"128\" x2=\"177\" y2=\"32\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"105\" y1=\"128\" x2=\"215.4\" y2=\"224\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M138.1 83.8 L135.4 93.1 L130 89Z\" fill=\"var(--pri,#2453d8)\"/><line x1=\"105\" y1=\"128\" x2=\"132.7\" y2=\"91\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M158 174.1 L149 170.7 L153.4 165.6Z\" fill=\"var(--pri,#2453d8)\"/><line x1=\"105\" y1=\"128\" x2=\"151.2\" y2=\"168.2\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M246.6 128 L237.6 131.4 L237.6 124.6Z\" fill=\"currentColor\"/><line x1=\"105\" y1=\"128\" x2=\"237.6\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><text x=\"239.4\" y=\"119.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">Δ</text><circle cx=\"105\" cy=\"128\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"177\" cy=\"32\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"215.4\" cy=\"224\" r=\"2.6\" fill=\"currentColor\"/><path d=\"M287.4 224 L284 215 L290.8 215Z\" fill=\"currentColor\"/><path d=\"M287.4 32 L290.8 41 L284 41Z\" fill=\"currentColor\"/><line x1=\"287.4\" y1=\"41\" x2=\"287.4\" y2=\"215\" stroke=\"currentColor\" stroke-width=\"1.2\"/><rect x=\"269.7\" y=\"85.3\" width=\"35.4\" height=\"15.7\" fill=\"var(--card,#fff)\"/><text x=\"287.4\" y=\"96.8\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">16 m</text><text x=\"177\" y=\"22.4\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">người thứ nhất</text><text x=\"205.8\" y=\"240.8\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">người thứ hai</text><text x=\"137.4\" y=\"57.2\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">10 m</text><text x=\"113.4\" y=\"94.9\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">F<tspan font-size=\"70%\" dy=\"4\">1</tspan><tspan dy=\"-4\">&#8203;</tspan></text><line x1=\"103.5\" y1=\"81.3\" x2=\"124.3\" y2=\"81.3\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M120.3 78.9 L124.3 81.3 L120.3 83.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"133.8\" y=\"188.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">F<tspan font-size=\"70%\" dy=\"4\">2</tspan><tspan dy=\"-4\">&#8203;</tspan></text><line x1=\"123.9\" y1=\"174.9\" x2=\"144.7\" y2=\"174.9\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M140.7 172.5 L144.7 174.9 L140.7 177.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"98\" y=\"154.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text></svg>",
+   "figAlt": "Kênh nhìn từ trên xuống, hai bờ song song cách nhau 16 m, thuyền ở giữa với mũi B trên đường thẳng Δ. Người thứ nhất ở bờ trên kéo dây dài 10 m với lực F1, người thứ hai ở bờ dưới kéo với lực F2, cả hai đều ở phía trước B.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Giả sử thuyền đi thẳng dọc theo $\\Delta.$ Tính công của lực $\\vec{F_1}$ khi thuyền đi được 25 m.",
+     "diem": 0.25,
+     "dapAn": "$900$ J.",
+     "steps": [
+      "Điểm $B$ cách mỗi bờ $16:2=8$ (m). Gọi $\\alpha$ là góc giữa $\\vec{F_1}$ và hướng chuyển động: $\\sin\\alpha=\\dfrac8{10}=0{,}8$ nên $\\cos\\alpha=0{,}6.$",
+      "Công của $\\vec{F_1}$ là $A_1=60\\cdot25\\cdot0{,}6=900$ (J)."
+     ],
+     "dapSo": 900,
+     "donVi": "J"
+    },
+    {
+     "nhan": "b",
+     "x": "Người thứ hai có một sợi dây dài 20 m, có thể thu bớt dây để tự chọn độ dài đoạn dây căng (giữ nguyên trong suốt quá trình kéo) nhưng chỉ kéo được với lực không quá 96 N; người thứ nhất vẫn kéo như trên. Tìm công lớn nhất của hợp lực hai lực kéo khi thuyền đi thẳng được 25 m (làm tròn kết quả đến hàng đơn vị theo đơn vị jun).",
+     "diem": 0.25,
+     "dapAn": "Khoảng $2978$ J.",
+     "steps": [
+      "Gọi $\\beta$ là góc giữa $\\vec{F_2}$ và hướng chuyển động. Thuyền đi thẳng khi các thành phần vuông góc với $\\Delta$ triệt tiêu: $F_2\\sin\\beta=F_1\\sin\\alpha=60\\cdot0{,}8=48$ (N).",
+      "Thành phần của $\\vec{F_2}$ dọc theo $\\Delta$: $F_2\\cos\\beta=\\sqrt{F_2^2-48^2}\\le\\sqrt{96^2-48^2}=48\\sqrt3.$",
+      "Công của hợp lực: $A=25(F_1\\cos\\alpha+F_2\\cos\\beta)\\le25(36+48\\sqrt3)=900+1200\\sqrt3\\approx2978$ (J).",
+      "Dấu “=” xảy ra khi $F_2=96\\ \\mathrm{N}.$ Khi đó $\\sin\\beta=\\dfrac{48}{96}=\\dfrac12$ nên đoạn dây căng dài $\\dfrac8{\\sin\\beta}=16$ (m), nhỏ hơn 20 m nên thực hiện được."
+     ],
+     "dapSo": 2978,
+     "donVi": "J"
+    }
+   ],
+   "hint": "Tách mỗi lực thành hai thành phần: dọc theo $\\Delta$ và vuông góc với $\\Delta.$ Chỉ thành phần dọc theo $\\Delta$ sinh công.",
+   "alt": "Nếu dùng hết dây 20 m thì $\\sin\\beta=0{,}4$ và cần $F_2=\\dfrac{48}{0{,}4}=120\\ \\mathrm{N},$ vượt quá 96 N, nên không phải dây càng dài càng lợi."
+  }
+ ]
+}
