@@ -938,7 +938,7 @@ const tlHtml = e => { if(!coTL(e)) return '';
     ${e.tuLuan.map((q,k)=>`<div class="tl"><div class="nm">Câu ${k+1}${ch||q.diem?` <span class="meta">(${fmt(ch?diemCau(q):q.diem)} điểm)</span>`:''}</div>
       <p class="qtext">${q.q}</p>${figHtml(q)}
       ${q.y.filter(y=>y.x).map(y=>`<p class="qtext">${y.nhan?`<b>${y.nhan})</b> `:''}${y.x}</p>`).join('')}
-      <details><summary>${ch?`Mở lời giải và tự chấm <span class="tag" data-tlc="${k}"></span>`:'Xem lời giải'}</summary>${q.y.map((y,m)=>`<div class="tly">${y.nhan?`<b>${y.nhan})</b>`:''}${giai(q,k,y,m)}<p><b>Đáp án:</b> ${dam(y.dapAn)}</p></div>`).join('')}
+      <details><summary>${ch?`Mở lời giải và tự chấm <span class="tag" style="display:inline-block" data-tlc="${k}"></span>`:'Xem lời giải'}</summary>${q.y.map((y,m)=>`<div class="tly">${y.nhan?`<b>${y.nhan})</b>`:''}${giai(q,k,y,m)}<p><b>Đáp án:</b> ${dam(y.dapAn)}</p></div>`).join('')}
       ${ch?`<button class="btn ghost block" data-tlall="${k}"></button>`:''}</details></div>`).join('')}
     ${ch?'<div class="tltong" role="status"><span>Điểm tự luận em tự chấm</span><b id="tlTong"></b></div><p class="meta" style="margin:8px 0 0">Điểm tự chấm chỉ lưu trên máy này. Muốn chấm tiếp sau, em vào Kỳ thi, mục Đề thi em đã làm.</p>':''}
   </div>`; };
@@ -948,7 +948,7 @@ function tinhTL(e){
   let tong = 0;
   e.tuLuan.forEach((q,k)=>{
     const o = [...document.querySelectorAll(`#tuluan [data-tl^="${k}."]`)], d = o.filter(x=>x.checked).reduce((t,x)=>t+Number(x.dataset.d),0);
-    tong += d; $(`[data-tlc="${k}"]`).textContent = `${fmt(d)}/${fmt(diemCau(q))} điểm`;
+    tong += d; $(`[data-tlc="${k}"]`).textContent = `${fmt(d)}/${fmt(diemCau(q))}đ`;
     $(`[data-tlall="${k}"]`).textContent = o.every(x=>x.checked) ? 'Bỏ tích cả câu' : 'Em làm đúng cả câu này';
   });
   $('#tlTong').textContent = `${fmt(tong)}/${diemTL(e)}`;
