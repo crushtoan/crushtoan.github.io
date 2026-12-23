@@ -1,0 +1,607 @@
+{
+ "id": "ct11-nt-2526",
+ "kind": "ck",
+ "grade": 11,
+ "ki": 1,
+ "color": "#0369a1",
+ "title": "CK1 Toán 11 – THPT Nguyễn Trãi (Hội An) 2025–2026",
+ "sub": "Đề chính thức, mã 1101 · THPT Nguyễn Trãi – Hội An, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Nguyễn Trãi – Hội An, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "1101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án theo hướng dẫn chấm của trường, đã tự giải lại và khớp toàn bộ. Lời giải trình bày lại cho dễ đọc."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ct11-nt-2526-tn1",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "11B15",
+   "tenDang": "Giới hạn của luỹ thừa qⁿ",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Mệnh đề nào sau đây <b>sai</b>?",
+   "o": [
+    "$\\displaystyle\\lim_{n\\to+\\infty}\\left(\\dfrac{2026}{2025}\\right)^n=+\\infty.$",
+    "$\\displaystyle\\lim_{n\\to+\\infty}\\left(\\sqrt3\\right)^n=+\\infty.$",
+    "$\\displaystyle\\lim_{n\\to+\\infty}\\left(\\dfrac13\\right)^n=0.$",
+    "$\\displaystyle\\lim_{n\\to+\\infty}\\left(\\dfrac53\\right)^n=0.$"
+   ],
+   "a": 3,
+   "hint": "So sánh cơ số $q$ với $1{:}$ $q\\gt1$ thì $q^n\\to+\\infty,$ còn $|q|\\lt1$ thì $q^n\\to0.$",
+   "steps": [
+    "$\\dfrac53\\gt1$ nên $\\displaystyle\\lim_{n\\to+\\infty}\\left(\\dfrac53\\right)^n=+\\infty.$ Vậy D sai.",
+    "A, B đúng vì $\\dfrac{2026}{2025}\\gt1$ và $\\sqrt3\\gt1;$ C đúng vì $\\left|\\dfrac13\\right|\\lt1.$ Chọn **D**."
+   ],
+   "alt": "$\\dfrac{2026}{2025}$ chỉ lớn hơn $1$ một chút nhưng vẫn lớn hơn $1,$ nên luỹ thừa của nó vẫn tiến ra $+\\infty.$"
+  },
+  {
+   "id": "ct11-nt-2526-tn2",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B3",
+   "tenDang": "Nhận dạng đồ thị hàm số lượng giác",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Đồ thị sau đây là đồ thị của hàm số nào?",
+   "fig": "<svg viewBox=\"0 0 350 140\" width=\"350\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"46.3\" y1=\"74\" x2=\"46.3\" y2=\"108\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"209.7\" y1=\"74\" x2=\"209.7\" y2=\"108\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"46.3\" y1=\"108\" x2=\"209.7\" y2=\"108\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"128\" y1=\"40\" x2=\"291.4\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"291.4\" y1=\"74\" x2=\"291.4\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M346.4 74 L337.4 77.4 L337.4 70.6Z\" fill=\"currentColor\"/><line x1=\"5.8\" y1=\"74\" x2=\"337.4\" y2=\"74\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M128 2.6 L131.4 11.6 L124.6 11.6Z\" fill=\"currentColor\"/><line x1=\"128\" y1=\"133.5\" x2=\"128\" y2=\"11.6\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"342.4\" y=\"91\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"116\" y=\"11.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"118\" y=\"89\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M11 81.2 L13.6 84.5 L16.3 87.7 L18.9 90.8 L21.6 93.7 L24.2 96.4 L26.9 98.9 L29.5 101.1 L32.1 103.1 L34.8 104.7 L37.4 106 L40.1 107 L42.7 107.7 L45.4 108 L48 107.9 L50.6 107.5 L53.3 106.8 L55.9 105.7 L58.6 104.3 L61.2 102.6 L63.9 100.5 L66.5 98.3 L69.2 95.7 L71.8 92.9 L74.4 90 L77.1 86.8 L79.7 83.6 L82.4 80.2 L85 76.8 L87.7 73.3 L90.3 69.9 L92.9 66.5 L95.6 63.2 L98.2 60 L100.9 56.9 L103.5 54 L106.2 51.3 L108.8 48.9 L111.4 46.7 L114.1 44.8 L116.7 43.1 L119.4 41.9 L122 40.9 L124.7 40.3 L127.3 40 L130 40.1 L132.6 40.5 L135.2 41.3 L137.9 42.4 L140.5 43.9 L143.2 45.6 L145.8 47.7 L148.5 50 L151.1 52.6 L153.7 55.3 L156.4 58.3 L159 61.5 L161.7 64.7 L164.3 68.1 L167 71.5 L169.6 75 L172.2 78.4 L174.9 81.8 L177.5 85.2 L180.2 88.4 L182.8 91.4 L185.5 94.3 L188.1 96.9 L190.7 99.4 L193.4 101.5 L196 103.4 L198.7 105 L201.3 106.3 L204 107.2 L206.6 107.8 L209.2 108 L211.9 107.9 L214.5 107.4 L217.2 106.6 L219.8 105.4 L222.5 104 L225.1 102.2 L227.8 100.1 L230.4 97.8 L233 95.2 L235.7 92.4 L238.3 89.4 L241 86.2 L243.6 82.9 L246.3 79.6 L248.9 76.1 L251.5 72.7 L254.2 69.2 L256.8 65.8 L259.5 62.5 L262.1 59.3 L264.8 56.3 L267.4 53.4 L270 50.8 L272.7 48.4 L275.3 46.3 L278 44.4 L280.6 42.9 L283.3 41.6 L285.9 40.7 L288.6 40.2 L291.2 40 L293.8 40.2 L296.5 40.7 L299.1 41.5 L301.8 42.7 L304.4 44.2 L307.1 46 L309.7 48.1 L312.3 50.5 L315 53.1 L317.6 55.9 L320.3 58.9 L322.9 62.1 L325.6 65.4 L328.2 68.8\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><circle cx=\"128\" cy=\"40\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"46.3\" cy=\"108\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"209.7\" cy=\"108\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"291.4\" cy=\"40\" r=\"2.6\" fill=\"currentColor\"/><text x=\"46.3\" y=\"67\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−π</text><text x=\"209.7\" y=\"67\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">π</text><text x=\"291.4\" y=\"90\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2π</text><text x=\"121\" y=\"37\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"134\" y=\"123\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text></svg>",
+   "figAlt": "Đồ thị dạng sóng, đi qua điểm (0;1), xuống thấp nhất bằng −1 tại x = π và x = −π, lên cao nhất bằng 1 tại x = 2π.",
+   "o": [
+    "$y=\\cot x.$",
+    "$y=\\sin x.$",
+    "$y=\\tan x.$",
+    "$y=\\cos x.$"
+   ],
+   "a": 3,
+   "hint": "Đọc giá trị của hàm số tại $x=0$ và tại $x=\\pi.$",
+   "steps": [
+    "Đồ thị đi qua $(0;1),$ $(\\pi;-1),$ $(2\\pi;1).$ Đây là đồ thị hàm số $y=\\cos x.$ Chọn **D**."
+   ],
+   "alt": "$\\sin0=0$ nên đồ thị $y=\\sin x$ phải đi qua gốc toạ độ. Đồ thị $\\tan x,$ $\\cot x$ có nhiều nhánh rời nhau và không bị chặn."
+  },
+  {
+   "id": "ct11-nt-2526-tn3",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "11B15",
+   "tenDang": "Giới hạn dãy số dạng phân thức",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tìm $\\displaystyle\\lim_{n\\to+\\infty}\\dfrac{2n+1}{2-n}.$",
+   "o": [
+    "$2.$",
+    "$+\\infty.$",
+    "$-2.$",
+    "$-\\infty.$"
+   ],
+   "a": 2,
+   "hint": "Chia cả tử và mẫu cho $n.$",
+   "steps": [
+    "$\\displaystyle\\lim_{n\\to+\\infty}\\dfrac{2n+1}{2-n}=\\lim_{n\\to+\\infty}\\dfrac{2+\\dfrac1n}{\\dfrac2n-1}=\\dfrac2{-1}=-2.$ Chọn **C**."
+   ],
+   "alt": "Tử và mẫu cùng bậc thì giới hạn bằng tỉ số hai hệ số của $n{:}$ $\\dfrac2{-1}.$ Mẫu viết $2-n$ nên hệ số của $n$ là $-1.$"
+  },
+  {
+   "id": "ct11-nt-2526-tn4",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B11",
+   "tenDang": "Vị trí tương đối của hai đường thẳng trong hình chóp",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Khẳng định nào sau đây <b>sai</b>?",
+   "fig": "<svg viewBox=\"0 0 225 240\" width=\"225\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"43.5\" y1=\"28\" x2=\"59.1\" y2=\"148.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"59.1\" y1=\"148.9\" x2=\"191.8\" y2=\"148.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"59.1\" y1=\"148.9\" x2=\"26\" y2=\"217.2\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"43.5\" y1=\"28\" x2=\"26\" y2=\"217.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"43.5\" y1=\"28\" x2=\"160.5\" y2=\"217.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"43.5\" y1=\"28\" x2=\"191.8\" y2=\"148.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"26\" y1=\"217.2\" x2=\"160.5\" y2=\"217.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"160.5\" y1=\"217.2\" x2=\"191.8\" y2=\"148.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"43.5\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"41.5\" y=\"20.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"59.1\" cy=\"148.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"48.1\" y=\"151.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"191.8\" cy=\"148.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"203.8\" y=\"150.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"160.5\" cy=\"217.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"167.5\" y=\"235.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"26\" cy=\"217.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"17\" y=\"235.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text></svg>",
+   "figAlt": "Hình chóp S.ABCD đáy là hình bình hành; A ở phía sau bên trái, B phía sau bên phải, D phía trước bên trái, C phía trước bên phải; SA, AB, AD vẽ nét đứt.",
+   "o": [
+    "$SD$ và $BC$ chéo nhau.",
+    "$AB$ song song với $CD.$",
+    "$SA$ và $BC$ chéo nhau.",
+    "$AB$ cắt $SC.$"
+   ],
+   "a": 3,
+   "hint": "$AB$ nằm trong mặt đáy. $SC$ cắt mặt đáy tại điểm nào, điểm đó có thuộc $AB$ không?",
+   "steps": [
+    "$SC$ cắt $(ABCD)$ tại $C,$ mà $C$ không thuộc $AB$ nên $AB$ và $SC$ chéo nhau. Vậy D sai.",
+    "Tương tự, $SD$ và $BC$ chéo nhau, $SA$ và $BC$ chéo nhau; $AB\\parallel CD$ vì $ABCD$ là hình bình hành. Chọn **D**."
+   ],
+   "alt": "Trên hình vẽ hai đường có thể trông như cắt nhau. Muốn khẳng định cắt nhau phải chỉ ra được điểm chung."
+  },
+  {
+   "id": "ct11-nt-2526-tn5",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B10",
+   "tenDang": "Điểm thuộc mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình vẽ sau. Mệnh đề nào sau đây đúng?",
+   "fig": "<svg viewBox=\"0 0 250 160\" width=\"250\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"96\" y1=\"26\" x2=\"24\" y2=\"130\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"96\" y1=\"26\" x2=\"156\" y2=\"130\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"24\" y1=\"130\" x2=\"222\" y2=\"130\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"96\" cy=\"26\" r=\"2.6\" fill=\"currentColor\"/><text x=\"96\" y=\"18.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"24\" cy=\"130\" r=\"2.6\" fill=\"currentColor\"/><text x=\"21\" y=\"151.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"156\" cy=\"130\" r=\"2.6\" fill=\"currentColor\"/><text x=\"156\" y=\"151.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"222\" cy=\"130\" r=\"2.6\" fill=\"currentColor\"/><text x=\"224\" y=\"151.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text></svg>",
+   "figAlt": "Tam giác ABC, điểm M nằm trên đường thẳng BC, ở ngoài đoạn BC về phía C.",
+   "o": [
+    "$M\\in(ABC).$",
+    "$M\\not\\in(ABC).$",
+    "$M\\not\\in BC.$",
+    "$M\\subset(ABC).$"
+   ],
+   "a": 0,
+   "hint": "Trong hình, $M$ nằm trên đường thẳng nào? Đường thẳng đó có nằm trong $(ABC)$ không?",
+   "steps": [
+    "$M$ nằm trên đường thẳng $BC,$ mà $BC\\subset(ABC)$ nên $M\\in(ABC).$ Chọn **A**."
+   ],
+   "alt": "Phương án D dùng sai kí hiệu: điểm thì dùng $\\in,$ đường thẳng nằm trong mặt phẳng mới dùng $\\subset.$"
+  },
+  {
+   "id": "ct11-nt-2526-tn6",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "11B8",
+   "tenDang": "Đọc mẫu số liệu ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Điểm thi môn Toán (thang điểm 100, điểm được làm tròn đến 1) của $60$ thí sinh được cho trong bảng dưới. Có bao nhiêu học sinh dưới $50$ điểm?",
+   "fig": "<table class=\"qtb\"><tr><th>Điểm</th><th>Số thí sinh</th></tr><tr><th>[20; 30)</th><td>4</td></tr><tr><th>[30; 40)</th><td>6</td></tr><tr><th>[40; 50)</th><td>15</td></tr><tr><th>[50; 60)</th><td>12</td></tr><tr><th>[60; 70)</th><td>10</td></tr><tr><th>[70; 80)</th><td>6</td></tr><tr><th>[80; 90)</th><td>4</td></tr><tr><th>[90; 100]</th><td>3</td></tr></table>",
+   "figAlt": "Bảng số liệu. Điểm: [20; 30); [30; 40); [40; 50); [50; 60); [60; 70); [70; 80); [80; 90); [90; 100]. Số thí sinh: 4; 6; 15; 12; 10; 6; 4; 3.",
+   "o": [
+    "$35.$",
+    "$10.$",
+    "$23.$",
+    "$25.$"
+   ],
+   "a": 3,
+   "hint": "Cộng tần số của ba nhóm đầu.",
+   "steps": [
+    "Số học sinh dưới $50$ điểm: $4+6+15=25.$ Chọn **D**."
+   ],
+   "alt": "Phương án A là số học sinh từ $50$ điểm trở lên ($60-25=35).$ Đọc kĩ chữ “dưới”."
+  },
+  {
+   "id": "ct11-nt-2526-tn7",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B11",
+   "tenDang": "Giao tuyến của hai mặt phẳng chứa hai đường thẳng song song",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $\\Delta$ là giao tuyến chung của hai mặt phẳng $(SAD)$ và $(SBC).$ Mệnh đề nào sau đây đúng?",
+   "fig": "<svg viewBox=\"0 0 225 240\" width=\"225\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"43.5\" y1=\"28\" x2=\"59.1\" y2=\"148.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"59.1\" y1=\"148.9\" x2=\"191.8\" y2=\"148.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"59.1\" y1=\"148.9\" x2=\"26\" y2=\"217.2\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"43.5\" y1=\"28\" x2=\"26\" y2=\"217.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"43.5\" y1=\"28\" x2=\"160.5\" y2=\"217.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"43.5\" y1=\"28\" x2=\"191.8\" y2=\"148.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"26\" y1=\"217.2\" x2=\"160.5\" y2=\"217.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"160.5\" y1=\"217.2\" x2=\"191.8\" y2=\"148.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"43.5\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"41.5\" y=\"20.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"59.1\" cy=\"148.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"48.1\" y=\"151.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"191.8\" cy=\"148.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"203.8\" y=\"150.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"160.5\" cy=\"217.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"167.5\" y=\"235.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"26\" cy=\"217.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"17\" y=\"235.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text></svg>",
+   "figAlt": "Hình chóp S.ABCD đáy là hình bình hành; A ở phía sau bên trái, B phía sau bên phải, D phía trước bên trái, C phía trước bên phải; SA, AB, AD vẽ nét đứt.",
+   "o": [
+    "Đường thẳng $\\Delta$ đi qua $S$ và song song với $AD.$",
+    "Đường thẳng $\\Delta$ đi qua $S$ và song song với $AB.$",
+    "Đường thẳng $\\Delta$ đi qua $S$ và song song với $SA.$",
+    "Đường thẳng $\\Delta$ đi qua $S$ và song song với $AC.$"
+   ],
+   "a": 0,
+   "hint": "Trong hai mặt phẳng này có cặp đường thẳng nào song song với nhau?",
+   "steps": [
+    "$S$ là điểm chung của $(SAD)$ và $(SBC);$ $AD\\subset(SAD),$ $BC\\subset(SBC)$ và $AD\\parallel BC.$",
+    "Vậy giao tuyến $\\Delta$ đi qua $S$ và song song với $AD$ (và $BC).$ Chọn **A**."
+   ],
+   "alt": "Phương án C sai ngay vì $\\Delta$ và $SA$ cùng đi qua $S$ nên không thể song song. Phương án B là giao tuyến của $(SAB)$ và $(SCD).$"
+  },
+  {
+   "id": "ct11-nt-2526-tn8",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B14",
+   "tenDang": "Hình biểu diễn của một hình phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Mệnh đề nào sau đây <b>sai</b>?",
+   "o": [
+    "Hình biểu diễn của hình thoi là hình bình hành.",
+    "Hình biểu diễn của hình chữ nhật là hình bình hành.",
+    "Hình biểu diễn của hình vuông là hình bình hành.",
+    "Hình biểu diễn của hình thang là hình bình hành."
+   ],
+   "a": 3,
+   "hint": "Phép chiếu song song giữ nguyên tính song song và tỉ số độ dài của hai đoạn thẳng song song.",
+   "steps": [
+    "Hình thoi, hình chữ nhật, hình vuông đều là hình bình hành nên hình biểu diễn của chúng là hình bình hành.",
+    "Hình thang có hai đáy không bằng nhau. Tỉ số hai đáy được giữ nguyên nên hình biểu diễn là hình thang, không phải hình bình hành. Vậy D sai. Chọn **D**."
+   ],
+   "alt": "Phép chiếu song song không giữ góc và độ dài (vuông, đều có thể mất), nhưng giữ tính song song và tỉ số trên các đường song song."
+  },
+  {
+   "id": "ct11-nt-2526-tn9",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B12",
+   "tenDang": "Đường thẳng song song với mặt phẳng trong tứ diện",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tứ diện $ABCD,$ gọi $M,$ $N$ lần lượt là trung điểm các cạnh $AB$ và $BC.$ Đường thẳng $MN$ song song với mặt phẳng nào sau đây?",
+   "fig": "<svg viewBox=\"0 0 205 205\" width=\"205\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"28\" y1=\"144.8\" x2=\"173.6\" y2=\"141.6\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"62.4\" y1=\"86.4\" x2=\"135.2\" y2=\"84.8\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"96.8\" y1=\"28\" x2=\"28\" y2=\"144.8\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"96.8\" y1=\"28\" x2=\"80.8\" y2=\"181.6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"96.8\" y1=\"28\" x2=\"173.6\" y2=\"141.6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"28\" y1=\"144.8\" x2=\"80.8\" y2=\"181.6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"80.8\" y1=\"181.6\" x2=\"173.6\" y2=\"141.6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"96.8\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"96.8\" y=\"20.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"28\" cy=\"144.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"16\" y=\"153.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"173.6\" cy=\"141.6\" r=\"2.6\" fill=\"currentColor\"/><text x=\"185.6\" y=\"150.9\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"80.8\" cy=\"181.6\" r=\"2.6\" fill=\"currentColor\"/><text x=\"79.8\" y=\"203.9\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"62.4\" cy=\"86.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"49.4\" y=\"87.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><circle cx=\"135.2\" cy=\"84.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"147.2\" y=\"86.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">N</text></svg>",
+   "figAlt": "Tứ diện ABCD vẽ với đỉnh B ở trên, đáy ACD ở dưới; M là trung điểm AB, N là trung điểm BC; MN và AC vẽ nét đứt.",
+   "o": [
+    "$(BCD).$",
+    "$(ABC).$",
+    "$(ACD).$",
+    "$(BAD).$"
+   ],
+   "a": 2,
+   "hint": "$MN$ là đường trung bình của tam giác $ABC$ nên song song với cạnh nào?",
+   "steps": [
+    "$MN$ là đường trung bình của tam giác $ABC$ nên $MN\\parallel AC.$",
+    "$AC\\subset(ACD)$ và $MN\\not\\subset(ACD)$ nên $MN\\parallel(ACD).$ Chọn **C**."
+   ],
+   "alt": "$N\\in(BCD),$ $M\\in(BAD)$ và $MN\\subset(ABC)$ nên ba phương án còn lại đều bị loại."
+  },
+  {
+   "id": "ct11-nt-2526-tn10",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B14",
+   "tenDang": "Hình chiếu song song của một điểm",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O.$ Hình chiếu song song của điểm $C$ lên $(SAB)$ theo phương của đường thẳng $AD$ là",
+   "fig": "<svg viewBox=\"0 0 225 240\" width=\"225\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"43.5\" y1=\"28\" x2=\"59.1\" y2=\"148.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"59.1\" y1=\"148.9\" x2=\"191.8\" y2=\"148.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"59.1\" y1=\"148.9\" x2=\"26\" y2=\"217.2\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"43.5\" y1=\"28\" x2=\"26\" y2=\"217.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"43.5\" y1=\"28\" x2=\"160.5\" y2=\"217.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"43.5\" y1=\"28\" x2=\"191.8\" y2=\"148.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"26\" y1=\"217.2\" x2=\"160.5\" y2=\"217.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"160.5\" y1=\"217.2\" x2=\"191.8\" y2=\"148.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"43.5\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"41.5\" y=\"20.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"59.1\" cy=\"148.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"48.1\" y=\"151.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"191.8\" cy=\"148.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"203.8\" y=\"150.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"160.5\" cy=\"217.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"167.5\" y=\"235.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"26\" cy=\"217.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"17\" y=\"235.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text></svg>",
+   "figAlt": "Hình chóp S.ABCD đáy là hình bình hành; A ở phía sau bên trái, B phía sau bên phải, D phía trước bên trái, C phía trước bên phải; SA, AB, AD vẽ nét đứt.",
+   "o": [
+    "điểm $B.$",
+    "điểm $A.$",
+    "điểm $D.$",
+    "điểm $O.$"
+   ],
+   "a": 0,
+   "hint": "Kẻ qua $C$ đường thẳng song song với $AD.$ Đường thẳng này cắt $(SAB)$ tại đâu?",
+   "steps": [
+    "$CB\\parallel AD$ và $B\\in(SAB)$ nên hình chiếu của $C$ lên $(SAB)$ theo phương $AD$ là điểm $B.$ Chọn **A**."
+   ],
+   "alt": "Hình chiếu phải nằm trong $(SAB)$ nên loại ngay $D$ và $O.$ Điểm $A$ là hình chiếu của $D.$"
+  },
+  {
+   "id": "ct11-nt-2526-tn11",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "11B16",
+   "tenDang": "Giới hạn của hàm số tại một điểm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Giới hạn $\\displaystyle\\lim_{x\\to1}\\dfrac{-2x+4}{x+1}$ bằng",
+   "o": [
+    "$+\\infty.$",
+    "$1.$",
+    "$-\\infty.$",
+    "$-2.$"
+   ],
+   "a": 1,
+   "hint": "Khi $x=1$ mẫu số có bằng $0$ không? Nếu không, cứ thay trực tiếp.",
+   "steps": [
+    "$\\displaystyle\\lim_{x\\to1}\\dfrac{-2x+4}{x+1}=\\dfrac{-2+4}{1+1}=1.$ Chọn **B**."
+   ],
+   "alt": "Phương án D là giới hạn khi $x\\to\\pm\\infty$ (tỉ số hệ số $\\dfrac{-2}1).$ Ở đây $x\\to1$ nên chỉ cần thay số."
+  },
+  {
+   "id": "ct11-nt-2526-tn12",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B13",
+   "tenDang": "Hai mặt phẳng song song trong hình hộp",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình hộp $ABCD.A'B'C'D'.$ Mặt phẳng $(ABB'A')$ song song với mặt phẳng",
+   "fig": "<svg viewBox=\"0 0 270 215\" width=\"270\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"38\" y1=\"183.5\" x2=\"76.9\" y2=\"143\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"76.9\" y1=\"143\" x2=\"198.4\" y2=\"143\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"76.9\" y1=\"143\" x2=\"92.9\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"38\" y1=\"183.5\" x2=\"159.5\" y2=\"183.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"159.5\" y1=\"183.5\" x2=\"198.4\" y2=\"143\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"38\" y1=\"183.5\" x2=\"54\" y2=\"68.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"159.5\" y1=\"183.5\" x2=\"175.5\" y2=\"68.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"198.4\" y1=\"143\" x2=\"214.4\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"54\" y1=\"68.5\" x2=\"92.9\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"92.9\" y1=\"28\" x2=\"214.4\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"214.4\" y1=\"28\" x2=\"175.5\" y2=\"68.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"175.5\" y1=\"68.5\" x2=\"54\" y2=\"68.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"38\" cy=\"183.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"31\" y=\"201.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"159.5\" cy=\"183.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"165.5\" y=\"202.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"76.9\" cy=\"143\" r=\"2.6\" fill=\"currentColor\"/><text x=\"65.9\" y=\"141.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"198.4\" cy=\"143\" r=\"2.6\" fill=\"currentColor\"/><text x=\"211.4\" y=\"150.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"54\" cy=\"68.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"40\" y=\"75.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text><circle cx=\"92.9\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"86.9\" y=\"20.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B′</text><circle cx=\"214.4\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"224.4\" y=\"22.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C′</text><circle cx=\"175.5\" cy=\"68.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"190.5\" y=\"78.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D′</text></svg>",
+   "figAlt": "Hình hộp ABCD.A'B'C'D' đáy ABCD ở dưới, A'B'C'D' ở trên; A và D ở phía trước, B và C ở phía sau; ba cạnh BA, BC, BB' vẽ nét đứt.",
+   "o": [
+    "$(CC'D'D).$",
+    "$(ADD'A').$",
+    "$(BB'A'A).$",
+    "$(AA'C'C).$"
+   ],
+   "a": 0,
+   "hint": "Tìm mặt bên đối diện với $(ABB'A').$",
+   "steps": [
+    "Trong hình hộp, hai mặt đối diện song song với nhau. Mặt đối diện với $(ABB'A')$ là $(CC'D'D).$ Chọn **A**."
+   ],
+   "alt": "Mặt phẳng nào có chung điểm $A$ với $(ABB'A')$ thì không thể song song với nó. Phương án C chính là mặt phẳng $(ABB'A').$"
+  },
+  {
+   "id": "ct11-nt-2526-ds1",
+   "t": "tf",
+   "topic": "Hình học không gian",
+   "dang": "11B13",
+   "tenDang": "Quan hệ song song trong hình hộp",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình hộp $ABCD.A'B'C'D'.$ Gọi $M,$ $N,$ $P$ lần lượt là trung điểm các cạnh $AD,$ $BC$ và $CC'.$ Xét tính đúng sai của các khẳng định sau:",
+   "fig": "<svg viewBox=\"0 0 275 235\" width=\"275\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"79.7\" y1=\"157.9\" x2=\"36\" y2=\"202.7\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"79.7\" y1=\"157.9\" x2=\"217.4\" y2=\"157.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"79.7\" y1=\"157.9\" x2=\"97.7\" y2=\"27.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"36\" y1=\"202.7\" x2=\"173.8\" y2=\"202.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"173.8\" y1=\"202.7\" x2=\"217.4\" y2=\"157.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"36\" y1=\"202.7\" x2=\"54\" y2=\"72.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"173.8\" y1=\"202.7\" x2=\"191.8\" y2=\"72.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"217.4\" y1=\"157.9\" x2=\"235.4\" y2=\"27.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"54\" y1=\"72.7\" x2=\"191.8\" y2=\"72.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"191.8\" y1=\"72.7\" x2=\"235.4\" y2=\"27.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"235.4\" y1=\"27.9\" x2=\"97.7\" y2=\"27.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"97.7\" y1=\"27.9\" x2=\"54\" y2=\"72.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"36\" cy=\"202.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"27\" y=\"221\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"173.8\" cy=\"202.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"179.8\" y=\"223\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"79.7\" cy=\"157.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"68.7\" y=\"156.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"217.4\" cy=\"157.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"230.4\" y=\"167.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"54\" cy=\"72.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"40\" y=\"78\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text><circle cx=\"191.8\" cy=\"72.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"206.8\" y=\"86\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B′</text><circle cx=\"235.4\" cy=\"27.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"247.4\" y=\"23.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C′</text><circle cx=\"97.7\" cy=\"27.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"92.7\" y=\"20.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D′</text></svg>",
+   "figAlt": "Hình hộp ABCD.A'B'C'D' đáy ABCD ở dưới, A'B'C'D' ở trên; A và B ở phía trước, D và C ở phía sau; ba cạnh DA, DC, DD' vẽ nét đứt.",
+   "s": [
+    {
+     "x": "$(MNP)$ song song với $(BC'D').$",
+     "a": true,
+     "why": "$MN\\parallel AB\\parallel C'D';$ $NP$ là đường trung bình của tam giác $BCC'$ nên $NP\\parallel BC'.$ Hai đường cắt nhau $MN,$ $NP$ cùng song song với $(BC'D')$ nên $(MNP)\\parallel(BC'D').$"
+    },
+    {
+     "x": "$MN$ song song với $C'D'.$",
+     "a": true,
+     "why": "$M,$ $N$ là trung điểm của $AD,$ $BC$ nên $MN\\parallel CD,$ mà $CD\\parallel C'D'$ nên $MN\\parallel C'D'.$"
+    },
+    {
+     "x": "$NP$ cắt $A'B'.$",
+     "a": false,
+     "why": "$NP\\subset(BCC'B'),$ còn $A'B'$ cắt $(BCC'B')$ tại $B'.$ Vì $B'$ không thuộc $NP$ nên $NP$ và $A'B'$ chéo nhau."
+    },
+    {
+     "x": "$NP$ song song với mặt phẳng $(ADD'A').$",
+     "a": true,
+     "why": "$NP\\subset(BCC'B')$ và $(BCC'B')\\parallel(ADD'A')$ nên $NP\\parallel(ADD'A').$"
+    }
+   ],
+   "hint": "$MN$ là đường nối trung điểm hai cạnh đối của hình bình hành $ABCD,$ $NP$ là đường trung bình của tam giác $BCC'.$",
+   "alt": "Một đường thẳng nằm trong mặt này thì song song với mặt đối diện của hình hộp. Dùng tính chất này xử lí ý d) rất nhanh."
+  },
+  {
+   "id": "ct11-nt-2526-ds2",
+   "t": "tf",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B6",
+   "tenDang": "Cấp số cộng cho bởi công thức truy hồi",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho cấp số cộng $(u_n)$ thoả mãn $\\begin{cases}u_1=-2\\\\u_{n+1}=u_n+5\\end{cases}$ với $n\\ge1,$ $n\\in\\mathbb{N}.$ Khi đó:",
+   "s": [
+    {
+     "x": "Ba số hạng đầu tiên của cấp số cộng $(u_n)$ lần lượt là $-2;$ $3;$ $8.$",
+     "a": true,
+     "why": "$u_1=-2;$ $u_2=-2+5=3;$ $u_3=3+5=8.$"
+    },
+    {
+     "x": "$45$ là một số hạng của cấp số cộng đã cho.",
+     "a": false,
+     "why": "$u_n=5n-7.$ $5n-7=45\\Leftrightarrow n=\\dfrac{52}5=10{,}4,$ không phải số nguyên dương nên $45$ không là số hạng của cấp số cộng."
+    },
+    {
+     "x": "Tổng $20$ số hạng đầu của cấp số cộng $(u_n)$ bằng $910.$",
+     "a": true,
+     "why": "$S_{20}=\\dfrac{20[2\\cdot(-2)+19\\cdot5]}2=10\\cdot91=910.$"
+    },
+    {
+     "x": "Công thức số hạng tổng quát của cấp số cộng $(u_n)$ là $u_n=5n-3.$",
+     "a": false,
+     "why": "$u_n=u_1+(n-1)d=-2+5(n-1)=5n-7.$"
+    }
+   ],
+   "hint": "Từ công thức truy hồi suy ra $u_1=-2,$ $d=5.$ Viết số hạng tổng quát trước rồi xét các ý.",
+   "alt": "Kiểm tra nhanh ý d): thay $n=1$ vào $5n-3$ được $2,$ khác $u_1=-2.$"
+  },
+  {
+   "id": "ct11-nt-2526-tln1",
+   "t": "sa",
+   "topic": "Thống kê",
+   "dang": "11B9",
+   "tenDang": "Trung vị của mẫu số liệu ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Bảng số liệu ghép nhóm dưới đây cho biết chiều cao (cm) của $50$ học sinh lớp 11A. Trung vị của mẫu số liệu ghép nhóm này bằng bao nhiêu?",
+   "fig": "<table class=\"qtb\"><tr><th>Chiều cao (cm)</th><th>Số học sinh</th></tr><tr><th>[145; 150)</th><td>7</td></tr><tr><th>[150; 155)</th><td>14</td></tr><tr><th>[155; 160)</th><td>10</td></tr><tr><th>[160; 165)</th><td>10</td></tr><tr><th>[165; 170)</th><td>9</td></tr></table>",
+   "figAlt": "Bảng số liệu. Chiều cao (cm): [145; 150); [150; 155); [155; 160); [160; 165); [165; 170). Số học sinh: 7; 14; 10; 10; 9.",
+   "a": 157,
+   "hint": "$\\dfrac n2=25.$ Dò tần số tích luỹ để tìm nhóm chứa trung vị.",
+   "steps": [
+    "$n=50,$ $\\dfrac n2=25.$ Tần số tích luỹ: $7;$ $21;$ $31;$ $41;$ $50$ nên nhóm chứa trung vị là $[155;160).$",
+    "$M_e=155+\\dfrac{25-21}{10}\\cdot5=157$ (cm)."
+   ],
+   "alt": "Hai nhóm đầu mới có $21$ học sinh nên cần thêm $4$ trong số $10$ học sinh của nhóm thứ ba, tức là đi thêm $\\dfrac4{10}$ độ dài nhóm."
+  },
+  {
+   "id": "ct11-nt-2526-tln2",
+   "t": "sa",
+   "topic": "Giới hạn",
+   "dang": "11B16",
+   "tenDang": "Tìm tham số khi biết giới hạn tại âm vô cực",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho biết $\\displaystyle\\lim_{x\\to-\\infty}\\left(\\sqrt{x^2+ax-3}+x\\right)=3,$ tính giá trị của $a.$",
+   "a": -6,
+   "hint": "Nhân với biểu thức liên hợp. Khi $x\\to-\\infty$ thì $\\sqrt{x^2}=-x.$",
+   "steps": [
+    "$\\sqrt{x^2+ax-3}+x=\\dfrac{ax-3}{\\sqrt{x^2+ax-3}-x}.$",
+    "Với $x\\lt0,$ chia cả tử và mẫu cho $x{:}$ $\\dfrac{a-\\dfrac3x}{-\\sqrt{1+\\dfrac ax-\\dfrac3{x^2}}-1}\\to\\dfrac a{-2}$ khi $x\\to-\\infty.$",
+    "$-\\dfrac a2=3\\Leftrightarrow a=-6.$"
+   ],
+   "alt": "Với $x$ âm, $\\sqrt{x^2+ax-3}=|x|\\sqrt{1+\\ldots}=-x\\sqrt{1+\\ldots}.$ Quên dấu trừ này sẽ ra kết quả sai."
+  },
+  {
+   "id": "ct11-nt-2526-tln3",
+   "t": "sa",
+   "topic": "Lượng giác",
+   "dang": "11B2",
+   "tenDang": "Công thức cộng của tan trong bài toán góc ngắm",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một vận động viên bắn súng nằm trên mặt đất ở vị trí $A$ để ngắm các mục tiêu khác nhau trên một bức tường thẳng đứng. Vận động viên bắn trúng mục tiêu $B$ cách mặt đất 3 m tại góc ngắm $\\alpha^\\circ$ (góc hợp bởi phương bắn với phương ngang). Nếu tăng thêm góc ngắm đó $15^\\circ$ thì vận động viên bắn trúng mục tiêu $C$ cách mặt đất 9 m (hình vẽ minh hoạ). Khi đó khoảng cách từ vận động viên đến bức tường lớn nhất bằng bao nhiêu mét? (Làm tròn đến hàng phần chục.)",
+   "fig": "<svg viewBox=\"0 0 330 205\" width=\"330\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"34\" y1=\"172\" x2=\"246\" y2=\"172\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"34\" y1=\"172\" x2=\"246\" y2=\"125.2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"34\" y1=\"172\" x2=\"246\" y2=\"31.6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"246\" y1=\"172\" x2=\"246\" y2=\"31.6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M237 172 L237 163 L246 163\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><circle cx=\"34\" cy=\"172\" r=\"2.6\" fill=\"currentColor\"/><text x=\"23\" y=\"179.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"246\" cy=\"172\" r=\"2.6\" fill=\"currentColor\"/><text x=\"249\" y=\"193.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">H</text><circle cx=\"246\" cy=\"125.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"259\" y=\"127.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"246\" cy=\"31.6\" r=\"2.6\" fill=\"currentColor\"/><text x=\"246\" y=\"23.9\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><path d=\"M100 172 A66 66 0 0 0 98.4 157.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M80.9 161.7 A48 48 0 0 0 74 145.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M84.8 160.8 A52 52 0 0 0 77.4 143.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"120\" y=\"166\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">α°</text><text x=\"96\" y=\"143\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">15°</text><text x=\"255\" y=\"156.6\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3 m</text><path d=\"M294 31.6 L297.4 40.6 L290.6 40.6Z\" fill=\"currentColor\"/><path d=\"M294 172 L290.6 163 L297.4 163Z\" fill=\"currentColor\"/><line x1=\"294\" y1=\"163\" x2=\"294\" y2=\"40.6\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"300\" y=\"106.8\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">9 m</text></svg>",
+   "figAlt": "Tam giác AHC vuông tại H, điểm B trên HC; HB = 3 m, HC = 9 m; góc HAB bằng α°, góc BAC bằng 15°.",
+   "a": 21.1,
+   "hint": "Đặt $AH=x.$ Tính $\\tan\\widehat{HAB},$ $\\tan\\widehat{HAC}$ rồi dùng công thức $\\tan(a-b).$",
+   "steps": [
+    "Đặt $AH=x$ (m), $x\\gt0.$ $\\tan\\widehat{HAB}=\\dfrac3x,$ $\\tan\\widehat{HAC}=\\dfrac9x$ và $\\widehat{HAC}-\\widehat{HAB}=15^\\circ.$",
+    "$\\tan15^\\circ=\\dfrac{\\dfrac9x-\\dfrac3x}{1+\\dfrac9x\\cdot\\dfrac3x}=\\dfrac{6x}{x^2+27}.$",
+    "Ta được phương trình $\\tan15^\\circ\\cdot x^2-6x+27\\tan15^\\circ=0,$ có hai nghiệm $x\\approx21{,}1$ và $x\\approx1{,}3.$",
+    "Khoảng cách lớn nhất là khoảng 21,1 m."
+   ],
+   "alt": "Tích hai nghiệm bằng $27$ nên có hai vị trí cùng nhìn đoạn $BC$ dưới góc $15^\\circ.$ Đề hỏi khoảng cách lớn nhất nên lấy nghiệm lớn."
+  },
+  {
+   "id": "ct11-nt-2526-tln4",
+   "t": "sa",
+   "topic": "Hình học không gian",
+   "dang": "11B13",
+   "tenDang": "Hai mặt phẳng song song và diện tích thiết diện (thực tế)",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Anh Long có kệ sách cũ hình lăng trụ $ABC.A'B'C'$ và anh muốn cải tạo kệ sách này. Anh tiến hành làm như sau: nối dài $AA'$ một đoạn $A'H,$ $A'H=\\dfrac12AA',$ từ $H$ anh dựng mặt phẳng $(\\alpha)$ song song với mặt phẳng $(A'BC)$ cắt các cạnh $A'B',$ $BB',$ $CC',$ $A'C'$ lần lượt tại các điểm $M,$ $N,$ $P,$ $Q$ và từ đó cắt đi phần thừa. Diện tích của tứ giác $MNPQ$ bằng bao nhiêu m², biết $\\Delta A'BC$ là tam giác đều có cạnh bằng 1 m? (Kết quả làm tròn đến hàng phần trăm.)",
+   "fig": "<svg viewBox=\"0 0 205 305\" width=\"205\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"41.8\" y1=\"244.2\" x2=\"155.8\" y2=\"242.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"39.3\" y1=\"98.2\" x2=\"155.8\" y2=\"242.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"41.8\" y1=\"244.2\" x2=\"84.1\" y2=\"281.3\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"84.1\" y1=\"281.3\" x2=\"155.8\" y2=\"242.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"41.8\" y1=\"244.2\" x2=\"38\" y2=\"24\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"84.1\" y1=\"281.3\" x2=\"81.5\" y2=\"135.4\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"155.8\" y1=\"242.9\" x2=\"153.2\" y2=\"97\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"39.3\" y1=\"98.2\" x2=\"81.5\" y2=\"135.4\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"81.5\" y1=\"135.4\" x2=\"153.2\" y2=\"97\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"39.3\" y1=\"98.2\" x2=\"153.2\" y2=\"97\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"39.3\" y1=\"98.2\" x2=\"84.1\" y2=\"281.3\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"41.8\" cy=\"244.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"29.8\" y=\"252.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"84.1\" cy=\"281.3\" r=\"2.6\" fill=\"currentColor\"/><text x=\"82.1\" y=\"302.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"155.8\" cy=\"242.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"167.8\" y=\"252.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"39.3\" cy=\"98.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"25.3\" y=\"106.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text><circle cx=\"81.5\" cy=\"135.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"93.5\" y=\"146.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B′</text><circle cx=\"153.2\" cy=\"97\" r=\"2.6\" fill=\"currentColor\"/><text x=\"167.2\" y=\"99.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C′</text><circle cx=\"38\" cy=\"24\" r=\"2.6\" fill=\"currentColor\"/><text x=\"25\" y=\"32.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">H</text></svg>",
+   "figAlt": "Hình lăng trụ ABC.A'B'C' đáy ABC ở dưới; cạnh AA' kéo dài lên trên đến H; vẽ thêm hai đoạn A'B và A'C.",
+   "a": 0.32,
+   "hint": "$(\\alpha)$ cắt cả ba đường thẳng $AA',$ $BB',$ $CC'.$ So sánh tam giác $HNP$ với tam giác $A'BC.$",
+   "steps": [
+    "$(\\alpha)\\parallel(A'BC)$ nên $HN\\parallel A'B,$ $HP\\parallel A'C.$ Các tứ giác $A'HNB,$ $A'HPC$ là hình bình hành nên $HN=A'B=1,$ $HP=A'C=1,$ $NP=BC=1.$ Tam giác $HNP$ đều cạnh 1 m.",
+    "$BN=A'H=\\dfrac12AA'=\\dfrac12BB'$ nên $N$ là trung điểm của $BB',$ suy ra $NB'=A'H.$ Vì $NB'\\parallel A'H$ nên $M=HN\\cap A'B'$ là trung điểm của $HN.$ Tương tự $Q$ là trung điểm của $HP.$",
+    "$S_{HMQ}=\\dfrac14S_{HNP}$ nên $S_{MNPQ}=\\dfrac34S_{HNP}=\\dfrac34\\cdot\\dfrac{\\sqrt3}4=\\dfrac{3\\sqrt3}{16}\\approx0{,}32$ (m²)."
+   ],
+   "alt": "$MNPQ$ là hình thang có đáy lớn $NP=1\\ \\mathrm{m},$ đáy nhỏ $MQ=0{,}5\\ \\mathrm{m}$ và chiều cao bằng nửa chiều cao tam giác đều, tức là $\\dfrac{\\sqrt3}4\\ \\mathrm{m}.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ct11-nt-2526-tl1",
+   "t": "tl",
+   "topic": "Lượng giác",
+   "dang": "11B4",
+   "tenDang": "Giải phương trình lượng giác cơ bản",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Giải các phương trình lượng giác sau:",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "$\\cos\\left(x+\\dfrac{\\pi}3\\right)=\\dfrac{\\sqrt3}2.$",
+     "diem": 0.5,
+     "dapAn": "$x=-\\dfrac{\\pi}6+k2\\pi$ hoặc $x=-\\dfrac{\\pi}2+k2\\pi$ $(k\\in\\mathbb{Z}).$",
+     "steps": [
+      "$\\cos\\left(x+\\dfrac{\\pi}3\\right)=\\dfrac{\\sqrt3}2\\Leftrightarrow\\cos\\left(x+\\dfrac{\\pi}3\\right)=\\cos\\dfrac{\\pi}6.$",
+      "$\\Leftrightarrow x+\\dfrac{\\pi}3=\\dfrac{\\pi}6+k2\\pi$ hoặc $x+\\dfrac{\\pi}3=-\\dfrac{\\pi}6+k2\\pi.$",
+      "$\\Leftrightarrow x=-\\dfrac{\\pi}6+k2\\pi$ hoặc $x=-\\dfrac{\\pi}2+k2\\pi$ $(k\\in\\mathbb{Z}).$"
+     ],
+     "cham": [
+      0,
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "$\\sqrt3\\tan x+1=0.$",
+     "diem": 0.5,
+     "dapAn": "$x=-\\dfrac{\\pi}6+k\\pi$ $(k\\in\\mathbb{Z}).$",
+     "steps": [
+      "$\\sqrt3\\tan x+1=0\\Leftrightarrow\\tan x=-\\dfrac1{\\sqrt3}.$",
+      "$\\Leftrightarrow\\tan x=\\tan\\left(-\\dfrac{\\pi}6\\right)\\Leftrightarrow x=-\\dfrac{\\pi}6+k\\pi$ $(k\\in\\mathbb{Z}).$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "$\\dfrac{\\sqrt3}2=\\cos\\dfrac{\\pi}6$ và $-\\dfrac1{\\sqrt3}=\\tan\\left(-\\dfrac{\\pi}6\\right)\\!.$",
+   "alt": "Họ nghiệm của $\\cos$ cộng $k2\\pi,$ họ nghiệm của $\\tan$ cộng $k\\pi.$"
+  },
+  {
+   "id": "ct11-nt-2526-tl2",
+   "t": "tl",
+   "topic": "Hình học không gian",
+   "dang": "11B12",
+   "tenDang": "Giao tuyến của hai mặt phẳng, đường thẳng song song với mặt phẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang, $AD$ là đáy lớn. $M,$ $N$ lần lượt là trọng tâm của tam giác $ABC$ và $SBC.$",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Xác định giao tuyến của mặt phẳng $(SAB)$ và mặt phẳng $(SCD).$",
+     "diem": 0.5,
+     "dapAn": "Giao tuyến là đường thẳng $SI$ với $I=AB\\cap CD.$",
+     "steps": [
+      "$S$ là điểm chung thứ nhất của $(SAB)$ và $(SCD).$",
+      "$AD$ là đáy lớn nên hai cạnh bên $AB$ và $CD$ cắt nhau. Gọi $I=AB\\cap CD$ thì $I\\in(SAB)$ và $I\\in(SCD).$",
+      "Vậy $(SAB)\\cap(SCD)=SI.$"
+     ],
+     "cham": [
+      0.25,
+      0,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Chứng minh $MN\\parallel(SAB).$",
+     "diem": 0.5,
+     "dapAn": "Chứng minh $MN\\parallel SA.$",
+     "steps": [
+      "Gọi $E$ là trung điểm của $BC.$ $M,$ $N$ là trọng tâm của các tam giác $ABC,$ $SBC$ nên $\\dfrac{EM}{EA}=\\dfrac{EN}{ES}=\\dfrac13.$",
+      "Trong tam giác $EAS,$ theo định lí Thalès đảo: $MN\\parallel SA.$",
+      "$SA\\subset(SAB)$ và $MN\\not\\subset(SAB)$ nên $MN\\parallel(SAB).$"
+     ],
+     "cham": [
+      0,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý a): kéo dài hai cạnh bên của hình thang. Ý b): hai trọng tâm cùng nằm trên hai trung tuyến xuất phát từ trung điểm $E$ của $BC.$",
+   "alt": "Đáy là hình thang có $AD\\parallel BC$ nên $AB$ và $CD$ cắt nhau. Nếu đáy là hình bình hành thì giao tuyến lại là đường thẳng qua $S$ song song với $AB.$"
+  },
+  {
+   "id": "ct11-nt-2526-tl3",
+   "t": "tl",
+   "topic": "Giới hạn",
+   "dang": "11B17",
+   "tenDang": "Xét tính liên tục của hàm số tại một điểm",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Xét tính liên tục của hàm số $f(x)=\\begin{cases}\\dfrac{x^2-x-6}{x+2}&\\text{khi }x\\ne-2\\\\1-2x&\\text{khi }x=-2\\end{cases}$ tại $x_0=-2.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "Hàm số không liên tục tại $x_0=-2.$",
+     "steps": [
+      "$f(-2)=1-2\\cdot(-2)=5.$",
+      "$\\displaystyle\\lim_{x\\to-2}f(x)=\\lim_{x\\to-2}\\dfrac{(x-3)(x+2)}{x+2}=\\lim_{x\\to-2}(x-3)=-5.$",
+      "$\\displaystyle\\lim_{x\\to-2}f(x)\\ne f(-2)$ nên hàm số không liên tục tại $x_0=-2.$"
+     ],
+     "cham": [
+      0.25,
+      0.5,
+      0.25
+     ]
+    }
+   ],
+   "hint": "So sánh $\\displaystyle\\lim_{x\\to-2}f(x)$ với $f(-2).$",
+   "alt": "Hàm số có giới hạn hữu hạn tại $x_0$ vẫn chưa đủ để liên tục, giới hạn đó còn phải bằng $f(x_0).$ Ở đây hai giá trị là $-5$ và $5,$ khác nhau về dấu."
+  }
+ ]
+}

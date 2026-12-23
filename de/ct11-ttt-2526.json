@@ -1,0 +1,599 @@
+{
+ "id": "ct11-ttt-2526",
+ "kind": "ck",
+ "grade": 11,
+ "ki": 1,
+ "color": "#be123c",
+ "title": "CK1 Toán 11 – THPT Tôn Thất Tùng 2025–2026",
+ "sub": "Đề chính thức, mã 111 · THPT Tôn Thất Tùng, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Tôn Thất Tùng, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "111",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án theo hướng dẫn chấm của trường, đã tự giải lại. Khác bản công bố ở hai chỗ: câu 1 trả lời ngắn (tính lại được $17{,}9,$ bản công bố ghi $17{,}4)$ và ý a câu 2 tự luận (giao tuyến là $SI$ với $I=AD\\cap BC,$ bản công bố ghi $SO).$"
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ct11-ttt-2526-tn1",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "11B9",
+   "tenDang": "Nhóm chứa mốt của mẫu số liệu ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Lượng nước tiêu thụ trong một tháng của các hộ gia đình trong một khu chung cư được ghi lại ở bảng dưới. Nhóm chứa mốt của mẫu số liệu này là",
+   "fig": "<table class=\"qtb\"><tr><th>Lượng nước (m³)</th><th>Số hộ gia đình</th></tr><tr><th>[0; 20)</th><td>5</td></tr><tr><th>[20; 40)</th><td>13</td></tr><tr><th>[40; 60)</th><td>10</td></tr><tr><th>[60; 80)</th><td>8</td></tr><tr><th>[80; 100)</th><td>4</td></tr></table>",
+   "figAlt": "Bảng số liệu. Lượng nước (m³): [0; 20); [20; 40); [40; 60); [60; 80); [80; 100). Số hộ gia đình: 5; 13; 10; 8; 4.",
+   "o": [
+    "$[0;20).$",
+    "$[20;40).$",
+    "$[60;80).$",
+    "$[40;60).$"
+   ],
+   "a": 1,
+   "hint": "Nhóm chứa mốt là nhóm có tần số lớn nhất.",
+   "steps": [
+    "Tần số lớn nhất là $13,$ ứng với nhóm $[20;40).$ Chọn **B**."
+   ],
+   "alt": "Đọc tần số ở dòng “Số hộ gia đình”, không chọn nhóm có giá trị lớn nhất."
+  },
+  {
+   "id": "ct11-ttt-2526-tn2",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "11B15",
+   "tenDang": "Giới hạn dãy số dạng phân thức",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "$\\displaystyle\\lim_{n\\to+\\infty}\\dfrac{-3n+2}{4+n}$ bằng",
+   "o": [
+    "$-\\infty.$",
+    "$-3.$",
+    "$-1.$",
+    "$4.$"
+   ],
+   "a": 1,
+   "hint": "Chia cả tử và mẫu cho $n.$",
+   "steps": [
+    "$\\displaystyle\\lim_{n\\to+\\infty}\\dfrac{-3n+2}{4+n}=\\lim_{n\\to+\\infty}\\dfrac{-3+\\dfrac2n}{\\dfrac4n+1}=\\dfrac{-3}1=-3.$ Chọn **B**."
+   ],
+   "alt": "Mẫu viết $4+n$ nên hệ số của $n$ ở mẫu là $1,$ không phải $4.$"
+  },
+  {
+   "id": "ct11-ttt-2526-tn3",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "11B8",
+   "tenDang": "Đọc mẫu số liệu ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Cho mẫu số liệu về thời gian (phút) đi từ nhà đến trường của các học sinh trong một lớp 11 của một trường như bảng dưới. Có bao nhiêu học sinh có thời gian đi từ nhà đến trường từ $10$ phút đến dưới $15$ phút?",
+   "fig": "<table class=\"qtb\"><tr><th>Thời gian (phút)</th><th>Số học sinh</th></tr><tr><th>[0; 5)</th><td>2</td></tr><tr><th>[5; 10)</th><td>11</td></tr><tr><th>[10; 15)</th><td>18</td></tr><tr><th>[15; 20)</th><td>9</td></tr><tr><th>[20; 25)</th><td>5</td></tr></table>",
+   "figAlt": "Bảng số liệu. Thời gian (phút): [0; 5); [5; 10); [10; 15); [15; 20); [20; 25). Số học sinh: 2; 11; 18; 9; 5.",
+   "o": [
+    "$11.$",
+    "$31.$",
+    "$18.$",
+    "$29.$"
+   ],
+   "a": 2,
+   "hint": "“Từ 10 phút đến dưới 15 phút” ứng với nhóm nào?",
+   "steps": [
+    "Nhóm $[10;15)$ có tần số $18$ nên có $18$ học sinh. Chọn **C**."
+   ],
+   "alt": "Phương án B là số học sinh đi dưới $15$ phút ($2+11+18=31).$"
+  },
+  {
+   "id": "ct11-ttt-2526-tn4",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B2",
+   "tenDang": "Công thức cộng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Công thức nào sau đây là <b>sai</b>?",
+   "o": [
+    "$\\cos(a-b)=\\sin a\\sin b-\\cos a\\cos b.$",
+    "$\\sin(a+b)=\\sin a\\cos b+\\cos a\\sin b.$",
+    "$\\cos(a+b)=\\cos a\\cos b-\\sin a\\sin b.$",
+    "$\\sin(a-b)=\\sin a\\cos b-\\cos a\\sin b.$"
+   ],
+   "a": 0,
+   "hint": "“Cos thì cos cos, sin sin”, dấu ở giữa đổi so với dấu trong ngoặc.",
+   "steps": [
+    "Công thức đúng là $\\cos(a-b)=\\cos a\\cos b+\\sin a\\sin b$ nên A sai. Chọn **A**."
+   ],
+   "alt": "Thử $a=b=0{:}$ $\\cos0=1,$ nhưng vế phải của A bằng $0-1=-1.$"
+  },
+  {
+   "id": "ct11-ttt-2526-tn5",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B7",
+   "tenDang": "Số hạng của cấp số nhân",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho cấp số nhân $(u_n)$ với $u_1=3$ và công bội $q=-2.$ Giá trị của $u_3$ bằng",
+   "o": [
+    "$12.$",
+    "$24.$",
+    "$-12.$",
+    "$-24.$"
+   ],
+   "a": 0,
+   "hint": "$u_3=u_1\\cdot q^2.$",
+   "steps": [
+    "$u_3=3\\cdot(-2)^2=12.$ Chọn **A**."
+   ],
+   "alt": "Bình phương của $-2$ là số dương. Phương án D là $u_4=3\\cdot(-2)^3=-24.$"
+  },
+  {
+   "id": "ct11-ttt-2526-tn6",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B10",
+   "tenDang": "Số cạnh của hình chóp",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Một hình chóp có đáy là ngũ giác có số cạnh là",
+   "o": [
+    "$9$ cạnh.",
+    "$6$ cạnh.",
+    "$5$ cạnh.",
+    "$10$ cạnh."
+   ],
+   "a": 3,
+   "hint": "Đếm riêng số cạnh đáy và số cạnh bên.",
+   "steps": [
+    "Đáy ngũ giác có $5$ cạnh đáy và có $5$ cạnh bên nối đỉnh với các đỉnh của đáy, tổng cộng $10$ cạnh. Chọn **D**."
+   ],
+   "alt": "Hình chóp có đáy $n$ cạnh thì có $2n$ cạnh, $n+1$ mặt, $n+1$ đỉnh. Phương án B là số mặt."
+  },
+  {
+   "id": "ct11-ttt-2526-tn7",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B1",
+   "tenDang": "Đổi độ sang radian",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Khẳng định nào sau đây là <b>đúng</b>?",
+   "o": [
+    "$1^\\circ=\\left(\\dfrac{\\pi}{180}\\right)$ rad.",
+    "$1^\\circ=180$ rad.",
+    "$1^\\circ=1$ rad.",
+    "$1^\\circ=\\pi$ rad."
+   ],
+   "a": 0,
+   "hint": "$180^\\circ=\\pi$ rad.",
+   "steps": [
+    "$180^\\circ=\\pi$ rad nên $1^\\circ=\\dfrac{\\pi}{180}$ rad. Chọn **A**."
+   ],
+   "alt": "$1$ rad $=\\left(\\dfrac{180}{\\pi}\\right)^\\circ\\approx57{,}3^\\circ,$ lớn hơn $1^\\circ$ rất nhiều, nên C sai."
+  },
+  {
+   "id": "ct11-ttt-2526-tn8",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B3",
+   "tenDang": "Tập xác định của hàm số lượng giác",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tập xác định của hàm số $y=\\tan x$ là",
+   "o": [
+    "$D=\\mathbb{R}.$",
+    "$D=\\mathbb{R}\\setminus\\{k\\pi,\\ k\\in\\mathbb{Z}\\}.$",
+    "$D=\\mathbb{R}\\setminus\\left\\{\\dfrac{\\pi}2+k\\pi,\\ k\\in\\mathbb{Z}\\right\\}\\!.$",
+    "$D=\\mathbb{R}\\setminus\\{0\\}.$"
+   ],
+   "a": 2,
+   "hint": "$\\tan x=\\dfrac{\\sin x}{\\cos x}$ nên cần $\\cos x\\ne0.$",
+   "steps": [
+    "Điều kiện: $\\cos x\\ne0\\Leftrightarrow x\\ne\\dfrac{\\pi}2+k\\pi$ $(k\\in\\mathbb{Z}).$",
+    "Vậy $D=\\mathbb{R}\\setminus\\left\\{\\dfrac{\\pi}2+k\\pi,\\ k\\in\\mathbb{Z}\\right\\}\\!.$ Chọn **C**."
+   ],
+   "alt": "Phương án B là tập xác định của $y=\\cot x$ (cần $\\sin x\\ne0).$"
+  },
+  {
+   "id": "ct11-ttt-2526-tn9",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B6",
+   "tenDang": "Nhận biết cấp số cộng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Dãy số nào sau đây <b>không</b> phải là cấp số cộng?",
+   "o": [
+    "$10;\\ 10;\\ 10;\\ 10;\\ 10;\\ \\ldots$",
+    "$2;\\ 0;\\ -2;\\ -4;\\ -6;\\ \\ldots$",
+    "$1;\\ 5;\\ 9;\\ 13;\\ 17;\\ \\ldots$",
+    "$0;\\ -3;\\ 6;\\ -9;\\ \\ldots$"
+   ],
+   "a": 3,
+   "hint": "Tính hiệu của hai số hạng liên tiếp xem có không đổi hay không.",
+   "steps": [
+    "Ở D: $-3-0=-3$ nhưng $6-(-3)=9,$ hiệu thay đổi nên không phải cấp số cộng.",
+    "A có $d=0,$ B có $d=-2,$ C có $d=4.$ Chọn **D**."
+   ],
+   "alt": "Dãy số không đổi như ở A vẫn là cấp số cộng, với công sai bằng $0.$"
+  },
+  {
+   "id": "ct11-ttt-2526-tn10",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B13",
+   "tenDang": "Tính chất của hình lăng trụ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình lăng trụ $ABC.A'B'C'$ (như hình dưới). Khẳng định nào sau đây là <b>sai</b>?",
+   "fig": "<svg viewBox=\"0 0 235 250\" width=\"235\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"116.6\" y1=\"28\" x2=\"99.6\" y2=\"155.8\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"30\" y1=\"187\" x2=\"99.6\" y2=\"155.8\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"99.6\" y1=\"155.8\" x2=\"186.2\" y2=\"218.3\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"47\" y1=\"59.2\" x2=\"116.6\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"116.6\" y1=\"28\" x2=\"203.2\" y2=\"90.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"47\" y1=\"59.2\" x2=\"203.2\" y2=\"90.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"47\" y1=\"59.2\" x2=\"30\" y2=\"187\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"203.2\" y1=\"90.5\" x2=\"186.2\" y2=\"218.3\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"30\" y1=\"187\" x2=\"186.2\" y2=\"218.3\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"47\" cy=\"59.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"35\" y=\"64.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"116.6\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"116.6\" y=\"20.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"203.2\" cy=\"90.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"216.2\" y=\"95.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"30\" cy=\"187\" r=\"2.6\" fill=\"currentColor\"/><text x=\"16\" y=\"195.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text><circle cx=\"99.6\" cy=\"155.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"87.6\" y=\"151.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B′</text><circle cx=\"186.2\" cy=\"218.3\" r=\"2.6\" fill=\"currentColor\"/><text x=\"198.2\" y=\"231.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C′</text></svg>",
+   "figAlt": "Hình lăng trụ tam giác ABC.A'B'C', đáy ABC ở trên, đáy A'B'C' ở dưới; các cạnh B'A', B'C', BB' vẽ nét đứt.",
+   "o": [
+    "Các cạnh bên song song với nhau.",
+    "Các mặt bên là các hình chữ nhật.",
+    "Hai tam giác đáy bằng nhau.",
+    "Hai đáy nằm trên hai mặt phẳng song song."
+   ],
+   "a": 1,
+   "hint": "Hình lăng trụ bất kì thì cạnh bên có nhất thiết vuông góc với đáy không?",
+   "steps": [
+    "Các mặt bên của hình lăng trụ là các hình bình hành, chưa chắc là hình chữ nhật. Vậy B sai.",
+    "A, C, D là các tính chất đúng của mọi hình lăng trụ. Chọn **B**."
+   ],
+   "alt": "Mặt bên là hình chữ nhật chỉ khi lăng trụ là lăng trụ đứng, học ở học kì 2."
+  },
+  {
+   "id": "ct11-ttt-2526-tn11",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "11B15",
+   "tenDang": "Tổng của cấp số nhân lùi vô hạn",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tổng $S=1+\\dfrac12+\\dfrac14+\\dfrac18+\\ldots$ bằng",
+   "o": [
+    "$1.$",
+    "$\\dfrac23.$",
+    "$2.$",
+    "$\\dfrac32.$"
+   ],
+   "a": 2,
+   "hint": "$S=\\dfrac{u_1}{1-q}$ với $|q|\\lt1.$",
+   "steps": [
+    "Đây là tổng của cấp số nhân lùi vô hạn có $u_1=1,$ $q=\\dfrac12.$",
+    "$S=\\dfrac1{1-\\dfrac12}=2.$ Chọn **C**."
+   ],
+   "alt": "Tổng của ba số hạng đầu đã là $1{,}75$ nên $S$ phải lớn hơn $1{,}75,$ chỉ có C phù hợp."
+  },
+  {
+   "id": "ct11-ttt-2526-tn12",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B5",
+   "tenDang": "Dãy số cho bởi công thức truy hồi",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho dãy số $(u_n),$ biết $\\begin{cases}u_1=-1\\\\u_{n+1}=u_n+3\\end{cases}$ với $n\\ge1.$ Ba số hạng đầu tiên của dãy số đó lần lượt là những số nào dưới đây?",
+   "o": [
+    "$1;$ $4;$ $7.$",
+    "$2;$ $5;$ $8.$",
+    "$-1;$ $5;$ $8.$",
+    "$-1;$ $2;$ $5.$"
+   ],
+   "a": 3,
+   "hint": "Số hạng sau bằng số hạng trước cộng $3.$",
+   "steps": [
+    "$u_1=-1;$ $u_2=-1+3=2;$ $u_3=2+3=5.$ Chọn **D**."
+   ],
+   "alt": "$u_1=-1$ đã cho sẵn nên loại ngay A và B."
+  },
+  {
+   "id": "ct11-ttt-2526-ds1",
+   "t": "tf",
+   "topic": "Lượng giác",
+   "dang": "11B4",
+   "tenDang": "Phương trình sin x = a",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho phương trình lượng giác $2\\sin x=\\sqrt2$ (1). Xét tính đúng sai của các khẳng định sau:",
+   "s": [
+    {
+     "x": "Phương trình tương đương với phương trình (1) là $\\sin x=\\sin\\dfrac{\\pi}4.$",
+     "a": true,
+     "why": "$2\\sin x=\\sqrt2\\Leftrightarrow\\sin x=\\dfrac{\\sqrt2}2=\\sin\\dfrac{\\pi}4.$"
+    },
+    {
+     "x": "Phương trình (1) có nghiệm là $x=\\pm\\dfrac{\\pi}4+k2\\pi$ $(k\\in\\mathbb{Z}).$",
+     "a": false,
+     "why": "$\\sin x=\\sin\\dfrac{\\pi}4\\Leftrightarrow x=\\dfrac{\\pi}4+k2\\pi$ hoặc $x=\\pi-\\dfrac{\\pi}4+k2\\pi=\\dfrac{3\\pi}4+k2\\pi.$"
+    },
+    {
+     "x": "Phương trình đã cho có nghiệm dương nhỏ nhất bằng $\\dfrac{\\pi}4.$",
+     "a": true,
+     "why": "Hai họ nghiệm cho các nghiệm dương nhỏ nhất là $\\dfrac{\\pi}4$ và $\\dfrac{3\\pi}4,$ số nhỏ hơn là $\\dfrac{\\pi}4.$"
+    },
+    {
+     "x": "Số nghiệm của phương trình trong khoảng $(-\\pi;\\pi)$ là hai nghiệm.",
+     "a": true,
+     "why": "Trong khoảng $(-\\pi;\\pi)$ có đúng hai nghiệm $x=\\dfrac{\\pi}4$ và $x=\\dfrac{3\\pi}4.$"
+    }
+   ],
+   "hint": "$\\sin x=\\sin\\alpha$ có hai họ nghiệm: $x=\\alpha+k2\\pi$ và $x=\\pi-\\alpha+k2\\pi.$",
+   "alt": "Dấu $\\pm$ là của phương trình $\\cos x=\\cos\\alpha.$ Thử ý b): $\\sin\\left(-\\dfrac{\\pi}4\\right)=-\\dfrac{\\sqrt2}2,$ không thoả mãn."
+  },
+  {
+   "id": "ct11-ttt-2526-ds2",
+   "t": "tf",
+   "topic": "Hình học không gian",
+   "dang": "11B12",
+   "tenDang": "Giao tuyến, giao điểm và quan hệ song song trong hình chóp",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD,$ đáy là hình bình hành. Gọi $O$ là giao điểm của $AC$ và $BD,$ $M$ là trung điểm $SC$ (tham khảo hình dưới). Xét tính đúng sai của các khẳng định sau:",
+   "fig": "<svg viewBox=\"0 0 265 235\" width=\"265\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"125.9\" y1=\"28\" x2=\"91.7\" y2=\"151.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"91.7\" y1=\"151.9\" x2=\"28\" y2=\"199.1\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"91.7\" y1=\"151.9\" x2=\"229.8\" y2=\"151.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"166.1\" y1=\"199.1\" x2=\"91.7\" y2=\"151.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"229.8\" y1=\"151.9\" x2=\"28\" y2=\"199.1\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"108.8\" y1=\"89.9\" x2=\"128.9\" y2=\"175.5\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"125.9\" y1=\"28\" x2=\"28\" y2=\"199.1\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"125.9\" y1=\"28\" x2=\"166.1\" y2=\"199.1\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"125.9\" y1=\"28\" x2=\"229.8\" y2=\"151.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"28\" y1=\"199.1\" x2=\"166.1\" y2=\"199.1\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"166.1\" y1=\"199.1\" x2=\"229.8\" y2=\"151.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"125.9\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"125.9\" y=\"20.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"28\" cy=\"199.1\" r=\"2.6\" fill=\"currentColor\"/><text x=\"18\" y=\"215.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"166.1\" cy=\"199.1\" r=\"2.6\" fill=\"currentColor\"/><text x=\"170.1\" y=\"219.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"229.8\" cy=\"151.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"242.8\" y=\"160.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"91.7\" cy=\"151.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"80.7\" y=\"152.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"128.9\" cy=\"175.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"129.9\" y=\"195.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><circle cx=\"108.8\" cy=\"89.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"96.8\" y=\"96.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text></svg>",
+   "figAlt": "Hình chóp S.ABCD đáy là hình bình hành tâm O; C ở phía sau, D phía trước bên trái, A phía trước bên phải, B bên phải; M là trung điểm SC.",
+   "s": [
+    {
+     "x": "Giao tuyến của hai mặt phẳng $(SAC)$ và $(SBD)$ là đường thẳng $SO.$",
+     "a": true,
+     "why": "$S$ và $O=AC\\cap BD$ là hai điểm chung của hai mặt phẳng."
+    },
+    {
+     "x": "$MO$ song song $SB.$",
+     "a": false,
+     "why": "$MO$ là đường trung bình của tam giác $SAC$ nên $MO\\parallel SA.$ Mà $SA$ cắt $SB$ tại $S$ nên $MO$ không song song với $SB.$"
+    },
+    {
+     "x": "Giao điểm của $AM$ với mặt phẳng $(SBD)$ chính là giao điểm của $AM$ với $BD.$",
+     "a": false,
+     "why": "Trong $(SAC),$ $AM$ cắt $SO$ tại $I$ và $SO\\subset(SBD)$ nên giao điểm cần tìm là $I=AM\\cap SO.$ Hai đường $AM$ và $BD$ chéo nhau, không có điểm chung."
+    },
+    {
+     "x": "$MO$ song song với mặt phẳng $(SAD).$",
+     "a": true,
+     "why": "$MO\\parallel SA,$ $SA\\subset(SAD)$ và $MO\\not\\subset(SAD)$ nên $MO\\parallel(SAD).$"
+    }
+   ],
+   "hint": "$M,$ $O$ là trung điểm của $SC$ và $AC,$ vậy $MO$ là đường trung bình của tam giác nào?",
+   "alt": "$M,$ $O$ đều nằm trong $(SAC),$ nên $MO$ chỉ có thể song song với một cạnh của tam giác $SAC.$ Từ đó loại ngay ý b)."
+  },
+  {
+   "id": "ct11-ttt-2526-tln1",
+   "t": "sa",
+   "topic": "Thống kê",
+   "dang": "11B9",
+   "tenDang": "Số trung bình của mẫu số liệu ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Điều tra thời gian (giờ) sử dụng Facebook của $30$ học sinh trong $02$ tuần thu được mẫu số liệu ghép nhóm như bảng dưới. Tìm số trung bình của mẫu số liệu ghép nhóm trên (kết quả làm tròn đến hàng phần chục).",
+   "fig": "<table class=\"qtb\"><tr><th>Số giờ</th><th>Số học sinh</th></tr><tr><th>[12; 15)</th><td>5</td></tr><tr><th>[15; 18)</th><td>12</td></tr><tr><th>[18; 21)</th><td>8</td></tr><tr><th>[21; 24)</th><td>4</td></tr><tr><th>[24; 27)</th><td>1</td></tr></table>",
+   "figAlt": "Bảng số liệu. Số giờ: [12; 15); [15; 18); [18; 21); [21; 24); [24; 27). Số học sinh: 5; 12; 8; 4; 1.",
+   "a": 17.9,
+   "hint": "Giá trị đại diện của nhóm $[12;15)$ là $\\dfrac{12+15}2=13{,}5,$ tương tự cho các nhóm khác.",
+   "steps": [
+    "Giá trị đại diện: $13{,}5;$ $16{,}5;$ $19{,}5;$ $22{,}5;$ $25{,}5.$",
+    "Tổng các tích: $5\\cdot13{,}5+12\\cdot16{,}5+8\\cdot19{,}5+4\\cdot22{,}5+1\\cdot25{,}5=537.$",
+    "$\\overline x=\\dfrac{537}{30}=17{,}9$ (giờ)."
+   ],
+   "alt": "Bản đáp án công bố ghi $17{,}4$ do lấy giá trị đại diện là $13;$ $16;$ $19;$ $22;$ $25.$ Theo định nghĩa trong sách giáo khoa phải lấy trung bình cộng hai đầu mút nên kết quả đúng là $17{,}9.$"
+  },
+  {
+   "id": "ct11-ttt-2526-tln2",
+   "t": "sa",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B6",
+   "tenDang": "Tổng cấp số cộng trong bài toán xếp gỗ",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một người xếp chồng những khúc gỗ có kích thước như nhau thành $10$ hàng. Sau khi xếp xong người đó nhận thấy mỗi hàng nằm liền phía trên thì ít hơn hàng dưới $3$ khúc gỗ và hàng trên cùng có $1$ khúc gỗ. Hỏi người đó có tổng cộng bao nhiêu khúc gỗ?",
+   "a": 145,
+   "hint": "Đếm từ hàng trên cùng xuống: mỗi hàng nhiều hơn hàng ngay phía trên $3$ khúc.",
+   "steps": [
+    "Số khúc gỗ từ hàng trên cùng xuống dưới lập thành cấp số cộng có $u_1=1,$ $d=3.$",
+    "Hàng dưới cùng có $u_{10}=1+9\\cdot3=28$ khúc.",
+    "Tổng số khúc gỗ: $S_{10}=\\dfrac{10(1+28)}2=145.$"
+   ],
+   "alt": "Chọn $u_1$ là hàng trên cùng thì công sai dương, dễ tính hơn so với bắt đầu từ hàng dưới cùng."
+  },
+  {
+   "id": "ct11-ttt-2526-tln3",
+   "t": "sa",
+   "topic": "Lượng giác",
+   "dang": "11B3",
+   "tenDang": "Tính giá trị của hàm số lượng giác trong thực tế",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Huyết áp của mỗi người thay đổi trong ngày. Giả sử huyết áp tâm trương (tức là áp lực máu lên thành động mạch khi tim giãn ra) của một người nào đó ở trạng thái nghỉ ngơi tại thời điểm $t$ được cho bởi công thức $B(t)=80+7\\sin\\dfrac{\\pi t}{12},$ trong đó $t$ là số giờ tính từ lúc nửa đêm và $B(t)$ tính bằng mmHg (milimét thuỷ ngân). Tìm huyết áp tâm trương của người này vào thời điểm $6$ giờ sáng.",
+   "a": 87,
+   "hint": "Từ nửa đêm đến 6 giờ sáng là mấy giờ? Thay $t$ vào công thức.",
+   "steps": [
+    "Lúc $6$ giờ sáng thì $t=6{:}$ $B(6)=80+7\\sin\\dfrac{6\\pi}{12}=80+7\\sin\\dfrac{\\pi}2.$",
+    "$B(6)=80+7=87$ (mmHg)."
+   ],
+   "alt": "Máy tính phải để ở chế độ radian. Đây cũng là giá trị lớn nhất của $B(t)$ vì $\\sin\\dfrac{\\pi t}{12}\\le1.$"
+  },
+  {
+   "id": "ct11-ttt-2526-tln4",
+   "t": "sa",
+   "topic": "Giới hạn",
+   "dang": "11B15",
+   "tenDang": "Viết số thập phân vô hạn tuần hoàn thành phân số",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Số thập phân vô hạn tuần hoàn $0{,}35212121\\ldots$ viết dạng phân số có dạng $\\dfrac mn$ với $m;\\,n$ là các số tự nhiên và $\\dfrac mn$ là phân số tối giản. Tính $n-3m.$",
+   "a": -93,
+   "hint": "Tách $0{,}35212121\\ldots=0{,}35+0{,}0021+0{,}000021+\\ldots$ Phần sau là tổng của một cấp số nhân lùi vô hạn.",
+   "steps": [
+    "$0{,}35212121\\ldots=0{,}35+\\left(0{,}0021+0{,}000021+\\ldots\\right)\\!,$ phần trong ngoặc có $u_1=0{,}0021,$ $q=0{,}01.$",
+    "Tổng phần trong ngoặc: $\\dfrac{0{,}0021}{1-0{,}01}=\\dfrac{21}{9900}.$",
+    "$0{,}35212121\\ldots=\\dfrac{35}{100}+\\dfrac{21}{9900}=\\dfrac{3486}{9900}=\\dfrac{581}{1650}$ (tối giản).",
+    "$m=581,$ $n=1650$ nên $n-3m=1650-1743=-93.$"
+   ],
+   "alt": "Cách nhanh: đặt $x=0{,}35212121\\ldots$ thì $10000x-100x=3521-35=3486,$ suy ra $x=\\dfrac{3486}{9900}.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ct11-ttt-2526-tl1",
+   "t": "tl",
+   "topic": "Giới hạn",
+   "dang": "11B16",
+   "tenDang": "Tính giới hạn dãy số và giới hạn hàm số",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Tính các giới hạn sau:",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "$\\displaystyle\\lim_{n\\to+\\infty}\\dfrac{n+2}{n^2+n+1}.$",
+     "diem": 0.5,
+     "dapAn": "$0.$",
+     "steps": [
+      "Chia cả tử và mẫu cho $n^2{:}$ $\\displaystyle\\lim_{n\\to+\\infty}\\dfrac{\\dfrac1n+\\dfrac2{n^2}}{1+\\dfrac1n+\\dfrac1{n^2}}.$",
+      "$=\\dfrac{0+0}{1+0+0}=0.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 0,
+     "donVi": null
+    },
+    {
+     "nhan": "b",
+     "x": "$\\displaystyle\\lim_{x\\to2}\\dfrac{x-2}{\\sqrt{7+x}-3}.$",
+     "diem": 0.5,
+     "dapAn": "$6.$",
+     "steps": [
+      "Nhân cả tử và mẫu với $\\sqrt{7+x}+3{:}$ $\\displaystyle\\lim_{x\\to2}\\dfrac{(x-2)(\\sqrt{7+x}+3)}{(7+x)-9}.$",
+      "$=\\displaystyle\\lim_{x\\to2}\\dfrac{(x-2)(\\sqrt{7+x}+3)}{x-2}=\\lim_{x\\to2}(\\sqrt{7+x}+3)=6.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 6,
+     "donVi": null
+    }
+   ],
+   "hint": "Ý a): bậc của tử nhỏ hơn bậc của mẫu. Ý b): dạng $\\dfrac00,$ nhân với biểu thức liên hợp của mẫu.",
+   "alt": "Kiểm tra ý b) bằng cách thay $x=2{,}0001{:}$ kết quả rất gần $6.$"
+  },
+  {
+   "id": "ct11-ttt-2526-tl2",
+   "t": "tl",
+   "topic": "Hình học không gian",
+   "dang": "11B12",
+   "tenDang": "Giao tuyến của hai mặt phẳng, đường thẳng song song với mặt phẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.25,
+   "q": "Cho hình chóp $S.ABCD$ có đáy là hình thang, đáy lớn là $CD.$ Gọi $M$ là trung điểm của cạnh $SA,$ $N$ là giao điểm của cạnh $SB$ và mặt phẳng $(MCD).$",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Tìm giao tuyến của hai mặt phẳng $(SAD)$ và $(SBC).$",
+     "diem": 0.75,
+     "dapAn": "Giao tuyến là đường thẳng $SI$ với $I=AD\\cap BC.$",
+     "steps": [
+      "Vẽ hình đúng.",
+      "$S$ là điểm chung thứ nhất của $(SAD)$ và $(SBC).$",
+      "$CD$ là đáy lớn nên hai cạnh bên $AD,$ $BC$ cắt nhau. Gọi $I=AD\\cap BC$ thì $I$ là điểm chung thứ hai.",
+      "Vậy $(SAD)\\cap(SBC)=SI.$"
+     ],
+     "cham": [
+      0.25,
+      0,
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Chứng minh đường thẳng $MN$ song song với mặt phẳng $(SCD).$",
+     "diem": 0.5,
+     "dapAn": "Chứng minh $MN\\parallel CD.$",
+     "steps": [
+      "$MN$ là giao tuyến của $(MCD)$ và $(SAB).$",
+      "$CD\\subset(MCD),$ $AB\\subset(SAB)$ và $AB\\parallel CD$ nên $MN\\parallel AB\\parallel CD.$",
+      "$CD\\subset(SCD)$ và $MN\\not\\subset(SCD)$ nên $MN\\parallel(SCD).$"
+     ],
+     "cham": [
+      0,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý a): kéo dài hai cạnh bên $AD,$ $BC$ của hình thang. Ý b): $MN$ là giao tuyến của hai mặt phẳng chứa hai đường thẳng song song.",
+   "alt": "Vẽ hình đúng được $0{,}25$ điểm. Ở ý a), $AC\\cap BD=O$ chỉ cho giao tuyến $SO$ của $(SAC)$ và $(SBD),$ không phải của $(SAD)$ và $(SBC).$"
+  },
+  {
+   "id": "ct11-ttt-2526-tl3",
+   "t": "tl",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B7",
+   "tenDang": "Tổng cấp số nhân trong bài toán doanh thu",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 0.75,
+   "q": "Do ảnh hưởng của tình hình kinh tế toàn cầu nên doanh thu $6$ tháng đầu năm của công ty A không đạt kế hoạch. Cụ thể, doanh thu $6$ tháng đầu năm đạt $20$ tỷ đồng, trong đó tháng 6 đạt $7$ tỷ đồng. Để đảm bảo doanh thu cuối năm đạt được kế hoạch năm, công ty đưa ra chỉ tiêu: kể từ tháng 7 mỗi tháng phải tăng doanh thu so với tháng kề trước $10\\%.$ Hỏi theo chỉ tiêu đề ra thì doanh thu cả năm của công ty A đạt được là bao nhiêu tỷ đồng (làm tròn đến một chữ số thập phân)?",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.75,
+     "dapAn": "Khoảng $79{,}4$ tỷ đồng.",
+     "steps": [
+      "Doanh thu tháng 7 là $7\\cdot1{,}1=7{,}7$ (tỷ đồng). Doanh thu từ tháng 7 đến tháng 12 lập thành cấp số nhân có $u_1=7{,}7,$ $q=1{,}1.$",
+      "Tổng doanh thu $6$ tháng cuối năm: $S_6=\\dfrac{7{,}7\\left(1{,}1^6-1\\right)}{1{,}1-1}\\approx59{,}4$ (tỷ đồng).",
+      "Doanh thu cả năm: $20+59{,}4=79{,}4$ (tỷ đồng)."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 79.4,
+     "donVi": "tỷ đồng"
+    }
+   ],
+   "hint": "Từ tháng 7 đến tháng 12 có mấy tháng? Số hạng đầu là doanh thu tháng 7, không phải tháng 6.",
+   "alt": "Doanh thu tháng 6 ($7$ tỷ đồng) đã nằm trong $20$ tỷ của 6 tháng đầu năm nên không cộng thêm lần nữa."
+  }
+ ],
+ "luuY": "Câu 1 trả lời ngắn: bản công bố ra $17{,}4$ vì lấy giá trị đại diện là $13;$ $16;$ $19;$ $22;$ $25$ thay cho $13{,}5;$ $16{,}5;$ $19{,}5;$ $22{,}5;$ $25{,}5.$ Câu 2 tự luận ý a: bản công bố chép nhầm lời giải của câu hỏi về giao tuyến của $(SAC)$ và $(SBD).$"
+}
