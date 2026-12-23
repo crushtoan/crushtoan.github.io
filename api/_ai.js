@@ -66,8 +66,11 @@ function askCF(b, messages, opt, ms) {
   });
 }
 
+// Các mẫu của Groq hay quên cách xưng hô và kiểu viết công thức của web nên nhắc lại ở cuối lời dặn.
+const NHAC_GROQ = '\n\nNHẮC LẠI: xưng "tớ", gọi học sinh là "cậu", mở đầu bằng một câu thân thiện, giọng bạn bè. Công thức nào cũng đặt trong $...$ trên một dòng, KHÔNG dùng \\( \\), \\[ \\], $$, tiêu đề #, bảng, đường kẻ ---. Viết gọn, chỉ giữ các bước cần thiết.';
 function askGroq(b, messages, opt, ms) {
-  const payload = { model: b.model, messages, max_completion_tokens: b.cho, temperature: opt.temperature ?? 0.4, reasoning_effort: 'medium' };
+  messages = messages.map(m => m.role === 'system' ? { ...m, content: m.content + NHAC_GROQ } : m);
+  const payload = { model: b.model, messages, max_completion_tokens: b.cho, temperature: opt.temperature ?? 0.4, reasoning_effort: coAnh(messages) ? 'low' : 'medium' };
   if (b.model.startsWith('openai/')) payload.include_reasoning = false; else payload.reasoning_format = 'hidden';
   return fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
@@ -93,6 +96,16 @@ function cacBuoc(messages, opt) {
 
 // Bỏ phần nghĩ thầm nếu nó lọt vào câu trả lời.
 export const boNghi = s => s.replace(/<think>[\s\S]*?<\/think>/g, '').replace(/<\|channel>[\s\S]*?<channel\|>/g, '').trim();
+// Đưa công thức về $...$ trên một dòng, vì trang web chỉ nhận kiểu đó. Bỏ dấu > đầu dòng và đường kẻ ---.
+export function chuanCongThuc(s) {
+  const gon = (ct, lon) => { const t = ct.replace(/\s+/g, ' ').trim(); return t && '$' + (lon ? '\\displaystyle ' : '') + t + '$'; };
+  return s
+    .replace(/(?<!\\)\\\[([\s\S]*?)(?<!\\)\\\]/g, (_, c) => gon(c, true))
+    .replace(/\$\$([\s\S]*?)\$\$/g, (_, c) => gon(c, true))
+    .replace(/(?<!\\)\\\(([\s\S]*?)(?<!\\)\\\)/g, (_, c) => gon(c))
+    .replace(/^[ \t]*(?:-{3,}|\*{3,}|_{3,})[ \t]*$/gm, '').replace(/^[ \t]*>[ \t]?/gm, '')
+    .replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, '\n\n').trim();
+}
 const nghiDoDang = s => /<think>|<\|channel>/.test(s);
 
 // Trả về { text, model } khi được, { status, error, detail } khi không.
@@ -114,7 +127,8 @@ export async function hoiAI(messages, opt = {}) {
       if (!r.ok) {
         const t = (await r.text()).slice(0, 500);
         console.error('AI', ten, r.status, t);
-        errs.push(ten + ' ' + r.status);
+        const ma = /"code"\s*:\s*"?([\w-]{1,40})/.exec(t);
+        errs.push(ten + ' ' + r.status + (ma ? ' ' + ma[1] : ''));
         if (b.groq) {
           if (r.status === 401) saiGroq = true;
           if (r.status === 429 && !/per day|\b(?:TPD|RPD)\b/i.test(t)) groqBan = true;   // chỉ quá nhanh trong phút này, chưa hết lượt ngày
@@ -131,7 +145,7 @@ export async function hoiAI(messages, opt = {}) {
       // Suy nghĩ quá dài nên lời giải bị cắt giữa chừng: bỏ, hỏi mẫu khác.
       if (suyNghi && text && (choice?.finish_reason === 'length' || nghiDoDang(text))) { errs.push(ten + ' cut'); continue; }
       const doc = text && (opt.doc ? opt.doc(text) : true);
-      if (doc) return { text, model: b.model, doc };
+      if (doc) return { text, model: b.model, doc, detail: errs };
       if (text && ++khongDung === 2) return { status: 422, error: 'unreadable', detail: errs };
       errs.push(ten + (text ? ' unreadable ' : ' empty ') + (choice?.finish_reason || ''));
     } catch (e) { console.error('AI', ten, e.message); errs.push(ten + ' ' + e.name); }

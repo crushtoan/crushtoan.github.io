@@ -1,6 +1,6 @@
 import { cors } from './_cors.js';
 import { loiDanKienThuc } from './_kien-thuc.js';
-import { MAX_IMAGES, anhDung, coChat, hoiAI, tooMany, whoIs } from './_ai.js';
+import { MAX_IMAGES, anhDung, chuanCongThuc, coChat, hoiAI, tooMany, whoIs } from './_ai.js';
 // Chatbot "Crush": nhận hội thoại từ trình duyệt, gọi AI miễn phí (Cloudflare, và Groq nếu có khoá) ở phía máy chủ.
 // Các khoá chỉ nằm trong biến môi trường của Vercel, không bao giờ gửi xuống trình duyệt.
 // Không dùng Gemini API: điều khoản của Gemini cấm ứng dụng mà người dưới 18 tuổi có thể dùng.
@@ -50,5 +50,6 @@ export default async function handler(req, res) {
 
   const r = await hoiAI(messages, { chat: true, nghi: canNghi(msgs[msgs.length - 1]) });
   if (r.error) return res.status(r.status).json({ error: r.error, detail: r.detail });
-  return res.status(200).json({ text: r.text, model: r.model });
+  // detail: các mẫu AI đã thử mà không được (chỉ có tên mẫu và mã lỗi), để biết vì sao chậm.
+  return res.status(200).json({ text: chuanCongThuc(r.text), model: r.model, detail: r.detail });
 }
