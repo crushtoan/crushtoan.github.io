@@ -1,0 +1,583 @@
+{
+ "id": "ct10-lqd-2526",
+ "kind": "ck",
+ "grade": 10,
+ "ki": 1,
+ "color": "#0369a1",
+ "title": "CK1 Toán 10 – Chuyên Lê Quý Đôn 2025–2026",
+ "sub": "Đề chính thức, mã 103 · THPT chuyên Lê Quý Đôn, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT chuyên Lê Quý Đôn, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "103",
+ "dapAn": {
+  "nguon": "tu-giai",
+  "ghiChu": "Đáp án và lời giải tự giải, không phải đáp án công bố của trường."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ct10-lqd-2526-tn1",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Định lí sin",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ có $\\widehat A=60^\\circ,$ $\\widehat B=45^\\circ$ và $BC=10.$ Độ dài cạnh $AC$ bằng",
+   "o": [
+    "$10\\sqrt2.$",
+    "$5\\sqrt6.$",
+    "$\\dfrac{5\\sqrt6}3.$",
+    "$\\dfrac{10\\sqrt6}3.$"
+   ],
+   "a": 3,
+   "hint": "Biết hai góc và một cạnh thì dùng định lí sin. Cạnh $AC$ đối diện với góc nào?",
+   "steps": [
+    "Định lí sin: $\\dfrac{AC}{\\sin B}=\\dfrac{BC}{\\sin A}.$",
+    "$AC=\\dfrac{10\\sin45^\\circ}{\\sin60^\\circ}=\\dfrac{10\\cdot\\dfrac{\\sqrt2}2}{\\dfrac{\\sqrt3}2}=\\dfrac{10\\sqrt2}{\\sqrt3}=\\dfrac{10\\sqrt6}3.$ Chọn **D**."
+   ],
+   "alt": "Góc $B$ nhỏ hơn góc $A$ nên $AC\\lt BC=10.$ Phương án A ($\\approx14{,}1$) và B ($\\approx12{,}2$) bị loại ngay."
+  },
+  {
+   "id": "ct10-lqd-2526-tn2",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "10B12",
+   "tenDang": "Quy tròn số gần đúng theo độ chính xác",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho số gần đúng $a=23748593$ với độ chính xác $d=300.$ Hãy viết số quy tròn của số $a.$",
+   "o": [
+    "$23748000.$",
+    "$23748590.$",
+    "$23748600.$",
+    "$23749000.$"
+   ],
+   "a": 3,
+   "hint": "Độ chính xác $d=300$ đến hàng trăm, vậy phải quy tròn đến hàng nào?",
+   "steps": [
+    "$d=300$ đến hàng trăm nên quy tròn số $a$ đến hàng nghìn.",
+    "Chữ số hàng trăm của $a$ là $5$ nên làm tròn lên: $a\\approx23749000.$ Chọn **D**."
+   ],
+   "alt": "Phương án C chỉ quy tròn đến hàng trăm. Phương án A đúng hàng nhưng quên làm tròn lên."
+  },
+  {
+   "id": "ct10-lqd-2526-tn3",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B8",
+   "tenDang": "Quy tắc hiệu của hai vectơ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho ba điểm phân biệt $A,$ $B,$ $C.$ Đẳng thức nào sau đây đúng?",
+   "o": [
+    "$\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{BC}.$",
+    "$\\overrightarrow{AB}+\\overrightarrow{AC}=\\overrightarrow{BC}.$",
+    "$\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{CB}.$",
+    "$\\overrightarrow{AB}-\\overrightarrow{BC}=\\overrightarrow{AC}.$"
+   ],
+   "a": 2,
+   "hint": "Hiệu hai vectơ chung gốc $A$ là vectơ nối hai điểm ngọn. Chiều mũi tên đi từ đâu đến đâu?",
+   "steps": [
+    "Quy tắc hiệu: $\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{CB}.$ Chọn **C**."
+   ],
+   "alt": "Kiểm tra bằng phép cộng: chuyển vế được $\\overrightarrow{AB}=\\overrightarrow{AC}+\\overrightarrow{CB},$ đúng quy tắc ba điểm."
+  },
+  {
+   "id": "ct10-lqd-2526-tn4",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "10B13",
+   "tenDang": "Mốt của mẫu số liệu cho bằng biểu đồ cột",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Biểu đồ cột dưới đây minh hoạ số giờ tự học trong một tuần của 8 nhóm học sinh lớp 10. Mốt của mẫu số liệu trên bằng",
+   "fig": "<svg viewBox=\"0 0 340 250\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"190\" y=\"16\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" font-weight=\"700\" fill=\"currentColor\">Số giờ tự học trong 1 tuần của các nhóm</text><line x1=\"56\" y1=\"179.5\" x2=\"326\" y2=\"179.5\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.25\"/><text x=\"48\" y=\"184.5\" text-anchor=\"end\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">10</text><line x1=\"56\" y1=\"159\" x2=\"326\" y2=\"159\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.25\"/><text x=\"48\" y=\"164\" text-anchor=\"end\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">20</text><line x1=\"56\" y1=\"138.5\" x2=\"326\" y2=\"138.5\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.25\"/><text x=\"48\" y=\"143.5\" text-anchor=\"end\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">30</text><line x1=\"56\" y1=\"118\" x2=\"326\" y2=\"118\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.25\"/><text x=\"48\" y=\"123\" text-anchor=\"end\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">40</text><line x1=\"56\" y1=\"97.5\" x2=\"326\" y2=\"97.5\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.25\"/><text x=\"48\" y=\"102.5\" text-anchor=\"end\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">50</text><line x1=\"56\" y1=\"77\" x2=\"326\" y2=\"77\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.25\"/><text x=\"48\" y=\"82\" text-anchor=\"end\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">60</text><line x1=\"56\" y1=\"56.5\" x2=\"326\" y2=\"56.5\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.25\"/><text x=\"48\" y=\"61.5\" text-anchor=\"end\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">70</text><line x1=\"56\" y1=\"36\" x2=\"326\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.25\"/><text x=\"48\" y=\"41\" text-anchor=\"end\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">80</text><text x=\"48\" y=\"205\" text-anchor=\"end\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">0</text><rect x=\"70\" y=\"118\" width=\"20\" height=\"82\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"80\" y=\"217\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">1</text><rect x=\"102\" y=\"138.5\" width=\"20\" height=\"61.5\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"112\" y=\"217\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">2</text><rect x=\"134\" y=\"97.5\" width=\"20\" height=\"102.5\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"144\" y=\"217\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">3</text><rect x=\"166\" y=\"56.5\" width=\"20\" height=\"143.5\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"176\" y=\"217\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">4</text><rect x=\"198\" y=\"97.5\" width=\"20\" height=\"102.5\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"208\" y=\"217\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">5</text><rect x=\"230\" y=\"97.5\" width=\"20\" height=\"102.5\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"240\" y=\"217\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">6</text><rect x=\"262\" y=\"77\" width=\"20\" height=\"123\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"272\" y=\"217\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">7</text><rect x=\"294\" y=\"77\" width=\"20\" height=\"123\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"304\" y=\"217\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">8</text><path d=\"M334 200 L325 203.4 L325 196.6Z\" fill=\"currentColor\"/><line x1=\"56\" y1=\"200\" x2=\"325\" y2=\"200\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M56 26 L59.4 35 L52.6 35Z\" fill=\"currentColor\"/><line x1=\"56\" y1=\"200\" x2=\"56\" y2=\"35\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"190\" y=\"238\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Nhóm</text><text x=\"15\" y=\"115\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" transform=\"rotate(-90 15 115)\" fill=\"currentColor\">Số giờ tự học (giờ)</text></svg>",
+   "figAlt": "Biểu đồ cột số giờ tự học trong 1 tuần của 8 nhóm: nhóm 1: 40; nhóm 2: 30; nhóm 3: 50; nhóm 4: 70; nhóm 5: 50; nhóm 6: 50; nhóm 7: 60; nhóm 8: 60 (giờ).",
+   "o": [
+    "$70.$",
+    "$50.$",
+    "$2.$",
+    "$3.$"
+   ],
+   "a": 1,
+   "hint": "Đọc số giờ của từng nhóm. Giá trị nào xuất hiện nhiều lần nhất?",
+   "steps": [
+    "Số giờ tự học của 8 nhóm lần lượt là $40;$ $30;$ $50;$ $70;$ $50;$ $50;$ $60;$ $60.$",
+    "Giá trị $50$ xuất hiện nhiều nhất (3 lần) nên mốt là $50.$ Chọn **B**."
+   ],
+   "alt": "Mốt không phải là cột cao nhất ($70$). Ở biểu đồ này, chiều cao cột là giá trị của số liệu, không phải tần số."
+  },
+  {
+   "id": "ct10-lqd-2526-tn5",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B10",
+   "tenDang": "Toạ độ của vectơ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng toạ độ $Oxy,$ cho $\\vec u=\\vec j-2\\vec i.$ Toạ độ của vectơ $\\vec u$ là",
+   "o": [
+    "$(-2;1).$",
+    "$(1;2).$",
+    "$(1;-2).$",
+    "$(2;-1).$"
+   ],
+   "a": 0,
+   "hint": "Viết lại theo thứ tự $\\vec i$ trước, $\\vec j$ sau.",
+   "steps": [
+    "$\\vec u=-2\\vec i+1\\cdot\\vec j$ nên $\\vec u=(-2;1).$ Chọn **A**."
+   ],
+   "alt": "Đề cố ý đảo thứ tự hai số hạng. Phương án C là lấy hệ số theo thứ tự viết trong đề."
+  },
+  {
+   "id": "ct10-lqd-2526-tn6",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B11",
+   "tenDang": "Biểu thức toạ độ của tích vô hướng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng toạ độ $Oxy,$ cho $\\vec u=(x;y)$ và $\\vec v=(x';y').$ Khẳng định nào sau đây đúng?",
+   "o": [
+    "$\\vec u\\cdot\\vec v=(xx';yy').$",
+    "$\\vec u\\cdot\\vec v=xx'+yy'.$",
+    "$\\vec u\\cdot\\vec v=(x+x';y+y').$",
+    "$\\vec u\\cdot\\vec v=xy+x'y'.$"
+   ],
+   "a": 1,
+   "hint": "Tích vô hướng là một số hay một cặp số?",
+   "steps": [
+    "Biểu thức toạ độ của tích vô hướng: $\\vec u\\cdot\\vec v=xx'+yy'.$ Chọn **B**."
+   ],
+   "alt": "Phương án C là toạ độ của vectơ tổng $\\vec u+\\vec v,$ không phải tích vô hướng."
+  },
+  {
+   "id": "ct10-lqd-2526-tn7",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B9",
+   "tenDang": "Vectơ và trung điểm của đoạn thẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $I$ là trung điểm của đoạn thẳng $AB.$ Khẳng định nào sau đây đúng?",
+   "o": [
+    "$\\overrightarrow{IA}=\\overrightarrow{IB}.$",
+    "$\\overrightarrow{IA}=\\dfrac12\\overrightarrow{AB}.$",
+    "$\\overrightarrow{IA}+\\overrightarrow{IB}=\\overrightarrow{AB}.$",
+    "$\\overrightarrow{IB}=\\dfrac12\\overrightarrow{AB}.$"
+   ],
+   "a": 3,
+   "hint": "Vẽ đoạn $AB$ với trung điểm $I,$ chú ý chiều của từng vectơ.",
+   "steps": [
+    "$I$ là trung điểm nên $IB=\\dfrac12AB,$ đồng thời $\\overrightarrow{IB}$ và $\\overrightarrow{AB}$ cùng hướng. Vậy $\\overrightarrow{IB}=\\dfrac12\\overrightarrow{AB}.$",
+    "$\\overrightarrow{IA}$ và $\\overrightarrow{IB}$ đối nhau nên A sai; $\\overrightarrow{IA}$ ngược hướng $\\overrightarrow{AB}$ nên B sai; $\\overrightarrow{IA}+\\overrightarrow{IB}=\\vec0$ nên C sai. Chọn **D**."
+   ],
+   "alt": "Hai đẳng thức nên nhớ khi $I$ là trung điểm $AB$: $\\overrightarrow{IA}+\\overrightarrow{IB}=\\vec0$ và $\\overrightarrow{AI}=\\overrightarrow{IB}=\\dfrac12\\overrightarrow{AB}.$"
+  },
+  {
+   "id": "ct10-lqd-2526-tn8",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B7",
+   "tenDang": "Điều kiện để hai vectơ bằng nhau",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Điều kiện cần và đủ để $\\vec a=\\vec b$ là",
+   "o": [
+    "$\\vec a$ và $\\vec b$ có cùng độ dài.",
+    "$\\vec a$ và $\\vec b$ cùng hướng và cùng độ dài.",
+    "$\\vec a$ và $\\vec b$ cùng phương.",
+    "$\\vec a$ và $\\vec b$ cùng phương và cùng độ dài."
+   ],
+   "a": 1,
+   "hint": "Hai vectơ cùng phương có thể ngược hướng không?",
+   "steps": [
+    "Theo định nghĩa, hai vectơ bằng nhau khi chúng cùng hướng và cùng độ dài. Chọn **B**."
+   ],
+   "alt": "Phương án D thiếu chữ “hướng”: hai vectơ đối nhau cũng cùng phương và cùng độ dài nhưng không bằng nhau."
+  },
+  {
+   "id": "ct10-lqd-2526-tn9",
+   "t": "mc",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Hợp của hai tập hợp số",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $A=(-3;4],$ $B=[2;5].$ Khẳng định nào sau đây đúng?",
+   "o": [
+    "$A\\cup B=[2;4].$",
+    "$A\\cup B=(-3;5].$",
+    "$A\\cup B=\\{-3;5\\}.$",
+    "$A\\cup B=(-3;2).$"
+   ],
+   "a": 1,
+   "hint": "Hợp là gộp tất cả các phần tử của hai tập hợp.",
+   "steps": [
+    "Trên trục số, $A$ phủ từ $-3$ (không lấy) đến $4,$ $B$ phủ từ $2$ đến $5.$",
+    "Gộp lại được $A\\cup B=(-3;5].$ Chọn **B**."
+   ],
+   "alt": "Phương án A chính là $A\\cap B,$ phương án D chính là $A\\setminus B.$"
+  },
+  {
+   "id": "ct10-lqd-2526-tn10",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Phủ định mệnh đề có kí hiệu ∀, ∃",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Mệnh đề phủ định của mệnh đề “$\\exists n\\in\\mathbb{N};\\ n^2\\gt2025$” là mệnh đề",
+   "o": [
+    "$\\forall n\\in\\mathbb{N},\\ n^2\\le2025.$",
+    "$\\exists n\\in\\mathbb{N},\\ n^2\\le2025.$",
+    "$\\forall n\\in\\mathbb{N},\\ n^2\\lt2025.$",
+    "$\\forall n\\in\\mathbb{N},\\ n^2\\gt2025.$"
+   ],
+   "a": 0,
+   "hint": "$\\exists$ đổi thành $\\forall,$ còn “$\\gt$” đổi thành dấu nào?",
+   "steps": [
+    "Phủ định của “$\\exists n\\in\\mathbb{N},\\ P(n)$” là “$\\forall n\\in\\mathbb{N},\\ \\overline{P(n)}$”.",
+    "Phủ định của “$n^2\\gt2025$” là “$n^2\\le2025$”. Vậy chọn mệnh đề “$\\forall n\\in\\mathbb{N},\\ n^2\\le2025$”. Chọn **A**."
+   ],
+   "alt": "$45^2=2025$ nên trường hợp dấu bằng thật sự xảy ra. Vì vậy phương án C (thiếu dấu bằng) không phải mệnh đề phủ định."
+  },
+  {
+   "id": "ct10-lqd-2526-tn11",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "10B14",
+   "tenDang": "Công thức độ lệch chuẩn",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho mẫu số liệu $x_1;\\ x_2;\\ \\ldots;\\ x_n$ có số trung bình là $\\overline x.$ Độ lệch chuẩn của mẫu số liệu bằng",
+   "o": [
+    "$\\small\\dfrac{\\sqrt{(x_1-\\overline x)^2+\\cdots+(x_n-\\overline x)^2}}n$",
+    "$\\small\\dfrac{(x_1-\\overline x)^2+\\cdots+(x_n-\\overline x)^2}n$",
+    "$\\small\\sqrt{(x_1-\\overline x)^2+\\cdots+(x_n-\\overline x)^2}$",
+    "$\\small\\sqrt{\\dfrac{(x_1-\\overline x)^2+\\cdots+(x_n-\\overline x)^2}n}$"
+   ],
+   "a": 3,
+   "hint": "Độ lệch chuẩn là căn bậc hai của phương sai. Phương sai có chia cho $n$ không?",
+   "steps": [
+    "Phương sai: $s^2=\\dfrac{(x_1-\\overline x)^2+\\cdots+(x_n-\\overline x)^2}n.$",
+    "Độ lệch chuẩn $s=\\sqrt{s^2},$ căn bậc hai lấy trên cả phân số. Chọn **D**."
+   ],
+   "alt": "Phương án A chỉ lấy căn ở tử, phương án B là phương sai. Nhìn kĩ dấu căn kéo dài đến đâu."
+  },
+  {
+   "id": "ct10-lqd-2526-tn12",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B3",
+   "tenDang": "Nhận biết bất phương trình bậc nhất hai ẩn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các bất phương trình sau, bất phương trình nào là bất phương trình bậc nhất hai ẩn?",
+   "o": [
+    "$2x+0\\cdot y\\ge3.$",
+    "$x^2+y\\lt7.$",
+    "$0\\cdot x+0\\cdot y\\le1.$",
+    "$3x-\\sqrt y\\ge1.$"
+   ],
+   "a": 0,
+   "hint": "Dạng tổng quát là $ax+by\\ge c$ với $a,$ $b$ thoả mãn điều kiện gì?",
+   "steps": [
+    "Bất phương trình bậc nhất hai ẩn có dạng $ax+by\\ge c$ (hoặc $\\le,$ $\\lt,$ $\\gt$), trong đó $a,$ $b$ không đồng thời bằng 0.",
+    "$2x+0\\cdot y\\ge3$ có $a=2\\ne0$ nên thoả mãn. B có $x^2,$ D có $\\sqrt y,$ còn C có $a=b=0.$ Chọn **A**."
+   ],
+   "alt": "Một hệ số bằng 0 vẫn được, chỉ không được cả hai hệ số cùng bằng 0."
+  },
+  {
+   "id": "ct10-lqd-2526-ds1",
+   "t": "tf",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Tập hợp, tập con, hiệu của hai tập hợp",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho tập hợp $A=\\{x\\in\\mathbb{Z}\\mid x^2\\le1\\}$ và $B=\\{2n\\mid n\\in\\mathbb{N}\\text{ và }n\\lt3\\}.$ Các khẳng định sau đúng hay sai?",
+   "s": [
+    {
+     "x": "$A=\\{0;1\\}.$",
+     "a": false,
+     "why": "$x^2\\le1\\Leftrightarrow-1\\le x\\le1,$ mà $x\\in\\mathbb{Z}$ nên $A=\\{-1;0;1\\}.$ Đề bỏ sót số $-1.$"
+    },
+    {
+     "x": "$B=\\{0;2;4\\}.$",
+     "a": true,
+     "why": "$n\\in\\{0;1;2\\}$ nên $2n\\in\\{0;2;4\\}.$"
+    },
+    {
+     "x": "Số tập con có nhiều nhất 2 phần tử của $B$ là 6.",
+     "a": false,
+     "why": "Các tập con có nhiều nhất 2 phần tử: $\\varnothing,$ $\\{0\\},$ $\\{2\\},$ $\\{4\\},$ $\\{0;2\\},$ $\\{0;4\\},$ $\\{2;4\\},$ tất cả 7 tập."
+    },
+    {
+     "x": "$B\\setminus A=\\{2;4\\}.$",
+     "a": true,
+     "why": "$B\\setminus A$ gồm các phần tử thuộc $B$ nhưng không thuộc $A.$ Bỏ số $0$ khỏi $B$ được $\\{2;4\\}.$"
+    }
+   ],
+   "hint": "Liệt kê phần tử của $A$ và $B$ trước. “Nhiều nhất 2 phần tử” gồm những trường hợp nào?",
+   "alt": "Đừng quên tập rỗng: nó có 0 phần tử nên cũng là tập con “có nhiều nhất 2 phần tử”."
+  },
+  {
+   "id": "ct10-lqd-2526-ds2",
+   "t": "tf",
+   "topic": "Vectơ",
+   "dang": "10B10",
+   "tenDang": "Toạ độ trong tam giác: trọng tâm, chân đường phân giác",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trong mặt phẳng toạ độ $Oxy,$ cho tam giác $ABC$ biết $A(0;1),$ $B(3;1),$ $C(3;-3).$ Các khẳng định sau đúng hay sai?",
+   "s": [
+    {
+     "x": "Gọi $D(a;b)$ là chân đường phân giác trong của góc $A$ của tam giác $ABC.$ Khi đó, $a+4b=1.$",
+     "a": true,
+     "why": "$AB=3,$ $AC=5$ nên $\\dfrac{DB}{DC}=\\dfrac35,$ suy ra $\\overrightarrow{BD}=\\dfrac38\\overrightarrow{BC}=\\dfrac38(0;-4)=\\left(0;-\\dfrac32\\right)$ và $D\\left(3;-\\dfrac12\\right)\\!.$ Vậy $a+4b=3-2=1.$"
+    },
+    {
+     "x": "Toạ độ trọng tâm $G$ của tam giác $ABC$ là $\\left(2;\\dfrac{-1}3\\right)\\!.$",
+     "a": true,
+     "why": "$G\\left(\\dfrac{0+3+3}3;\\ \\dfrac{1+1-3}3\\right)=\\left(2;-\\dfrac13\\right)\\!.$"
+    },
+    {
+     "x": "$ABC$ là một tam giác vuông.",
+     "a": true,
+     "why": "$\\overrightarrow{BA}=(-3;0),$ $\\overrightarrow{BC}=(0;-4)$ nên $\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=0.$ Tam giác $ABC$ vuông tại $B.$"
+    },
+    {
+     "x": "Toạ độ của $\\overrightarrow{AB}$ là $(-3;0).$",
+     "a": false,
+     "why": "$\\overrightarrow{AB}=(3-0;\\ 1-1)=(3;0).$ Đề ghi toạ độ của $\\overrightarrow{BA}.$"
+    }
+   ],
+   "hint": "Tính độ dài $AB,$ $AC$ rồi dùng tính chất đường phân giác: $\\dfrac{DB}{DC}=\\dfrac{AB}{AC}.$",
+   "alt": "Vẽ nhanh lên giấy: $AB$ nằm ngang, $BC$ thẳng đứng, thấy ngay tam giác vuông tại $B$ với ba cạnh $3,$ $4,$ $5.$"
+  },
+  {
+   "id": "ct10-lqd-2526-tln1",
+   "t": "sa",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Bài toán tối ưu lợi nhuận",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một xưởng sản xuất hai loại sản phẩm là sản phẩm loại I và sản phẩm loại II: Mỗi kg sản phẩm loại I cần dùng 2 kg nguyên liệu, 30 giờ làm việc và lợi nhuận thu được là 50 nghìn đồng. Mỗi kg sản phẩm loại II cần dùng 4 kg nguyên liệu, 15 giờ làm việc và lợi nhuận thu được là 40 nghìn đồng. Xưởng có 200 kg nguyên liệu và 1200 giờ làm việc tối đa. Hỏi xưởng có thể thu được lợi nhuận lớn nhất là bao nhiêu triệu đồng?",
+   "a": 2.6,
+   "hint": "Gọi $x,$ $y$ là số kg sản phẩm loại I, loại II. Viết hệ bất phương trình rồi tính lợi nhuận tại các đỉnh.",
+   "steps": [
+    "Gọi $x,$ $y$ $(x,\\ y\\ge0)$ là số kg sản phẩm loại I, loại II. Ta có $\\begin{cases}2x+4y\\le200\\\\30x+15y\\le1200\\end{cases}\\Leftrightarrow\\begin{cases}x+2y\\le100\\\\2x+y\\le80\\end{cases}$",
+    "Miền nghiệm là miền tứ giác có các đỉnh $(0;0),$ $(40;0),$ $(20;40),$ $(0;50).$",
+    "Lợi nhuận $F=50x+40y$ (nghìn đồng): $F(40;0)=2000;$ $F(20;40)=2600;$ $F(0;50)=2000.$",
+    "Lợi nhuận lớn nhất là $2600$ nghìn đồng, tức là $2{,}6$ triệu đồng."
+   ],
+   "alt": "Đề hỏi đơn vị triệu đồng, nhớ đổi $2600$ nghìn đồng thành $2{,}6$ triệu đồng trước khi ghi đáp số."
+  },
+  {
+   "id": "ct10-lqd-2526-tln2",
+   "t": "sa",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Định lí sin, bán kính đường tròn ngoại tiếp",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một giếng nước cổ xây bằng đá ong hình tròn khi được tìm thấy chỉ còn lại một phần là một cung tròn. Để tính bán kính của giếng, người ta chọn 3 điểm trên cung tròn (hình dưới) và đo được $\\widehat A=15^\\circ,$ $BC=3{,}2\\ \\mathrm{m}.$ Tính bán kính của giếng nước (đơn vị là mét, làm tròn kết quả đến hàng phần mười).",
+   "fig": "<svg viewBox=\"0 0 330 190\" width=\"330\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M33.7 105.3 A135 135 0 0 1 291.7 176.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"41.4\" y1=\"89.9\" x2=\"233.5\" y2=\"46.1\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"41.4\" y1=\"89.9\" x2=\"279.3\" y2=\"98.8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"233.5\" y1=\"46.1\" x2=\"279.3\" y2=\"98.8\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M87.4 91.6 A46 46 0 0 0 86.3 79.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"109.4\" y=\"87.9\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">15°</text><text x=\"270.4\" y=\"64.4\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3,2 m</text><circle cx=\"41.4\" cy=\"89.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"28.4\" y=\"92.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"233.5\" cy=\"46.1\" r=\"2.6\" fill=\"currentColor\"/><text x=\"241.5\" y=\"38.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"279.3\" cy=\"98.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"294.3\" y=\"106.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text></svg>",
+   "figAlt": "Cung tròn đi qua ba điểm A, B, C; tam giác ABC có góc A = 15 độ và cạnh BC = 3,2 m.",
+   "a": 6.2,
+   "hint": "Đường tròn miệng giếng chính là đường tròn ngoại tiếp tam giác $ABC.$",
+   "steps": [
+    "Định lí sin: $\\dfrac{BC}{\\sin A}=2R.$",
+    "$R=\\dfrac{3{,}2}{2\\sin15^\\circ}\\approx6{,}2$ (m)."
+   ],
+   "alt": "Quên chia 2 sẽ ra 12,4 m, đó là đường kính. Máy tính phải để ở chế độ độ (DEG)."
+  },
+  {
+   "id": "ct10-lqd-2526-tln3",
+   "t": "sa",
+   "topic": "Thống kê",
+   "dang": "10B13",
+   "tenDang": "Tìm tần số khi biết số trung bình",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Kết quả khảo sát về số giờ chơi thể thao trong một tuần của một nhóm học sinh được ghi lại trong bảng dưới đây. Tìm $x$ biết rằng số giờ chơi thể thao trung bình của nhóm học sinh này là 13 giờ/tuần.",
+   "fig": "<table class=\"qtb\"><tr><th>Số giờ chơi thể thao</th><th>Số học sinh</th></tr><tr><th>5</th><td>4</td></tr><tr><th>10</th><td>6</td></tr><tr><th>16</th><td>$x$</td></tr><tr><th>20</th><td>5</td></tr></table>",
+   "figAlt": "Bảng số liệu. Số giờ chơi thể thao: 5; 10; 16; 20. Số học sinh: 4; 6; x; 5.",
+   "a": 5,
+   "hint": "Số trung bình bằng tổng số giờ chia cho tổng số học sinh. Lập phương trình theo $x.$",
+   "steps": [
+    "$\\dfrac{4\\cdot5+6\\cdot10+16x+5\\cdot20}{4+6+x+5}=13\\Leftrightarrow\\dfrac{180+16x}{15+x}=13.$",
+    "$180+16x=195+13x\\Leftrightarrow3x=15\\Leftrightarrow x=5.$"
+   ],
+   "alt": "Cách nhẩm: so với 13, các nhóm lệch $-8,$ $-3,$ $+3,$ $+7.$ Tổng độ lệch bằng 0: $-32-18+3x+35=0\\Leftrightarrow x=5.$"
+  },
+  {
+   "id": "ct10-lqd-2526-tln4",
+   "t": "sa",
+   "topic": "Vectơ",
+   "dang": "10B9",
+   "tenDang": "Phân tích một vectơ theo hai vectơ",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC.$ Gọi $M$ là một điểm trên cạnh $BC$ sao cho $MB=3MC.$ Biết $\\overrightarrow{AM}=x\\overrightarrow{AB}+y\\overrightarrow{AC},$ hãy tính $x-y$ (viết kết quả dưới dạng số thập phân).",
+   "a": -0.5,
+   "hint": "$\\overrightarrow{BM}$ bằng bao nhiêu lần $\\overrightarrow{BC}$? Sau đó viết $\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{BM}.$",
+   "steps": [
+    "$M$ thuộc cạnh $BC$ và $MB=3MC$ nên $\\overrightarrow{BM}=\\dfrac34\\overrightarrow{BC}.$",
+    "$\\overrightarrow{AM}=\\overrightarrow{AB}+\\dfrac34\\left(\\overrightarrow{AC}-\\overrightarrow{AB}\\right)=\\dfrac14\\overrightarrow{AB}+\\dfrac34\\overrightarrow{AC}.$",
+    "$x=\\dfrac14,$ $y=\\dfrac34$ nên $x-y=-0{,}5.$"
+   ],
+   "alt": "$M$ gần $C$ hơn nên hệ số của $\\overrightarrow{AC}$ phải lớn hơn hệ số của $\\overrightarrow{AB},$ do đó $x-y$ âm."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ct10-lqd-2526-tl1",
+   "t": "tl",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Tìm tham số để giao của hai tập hợp khác rỗng",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "diem": null,
+   "q": "Cho hai tập hợp $A=(-3;4]$ và $B=[m-1;m+5).$ Tìm tất cả các giá trị của tham số $m$ sao cho $A\\cap B\\ne\\varnothing.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": null,
+     "dapAn": "$-8\\lt m\\le5.$",
+     "steps": [
+      "Xét trường hợp $A\\cap B=\\varnothing$: khi đó $B$ nằm hẳn bên trái hoặc hẳn bên phải $A$ trên trục số.",
+      "$B$ nằm bên trái $A$: $m+5\\le-3\\Leftrightarrow m\\le-8.$ $B$ nằm bên phải $A$: $m-1\\gt4\\Leftrightarrow m\\gt5.$",
+      "Vậy $A\\cap B\\ne\\varnothing\\Leftrightarrow-8\\lt m\\le5.$"
+     ]
+    }
+   ],
+   "hint": "Tìm điều kiện để $A\\cap B=\\varnothing$ trước rồi lấy phần còn lại sẽ dễ hơn.",
+   "alt": "Kiểm tra hai đầu mút: $m=-8$ thì $B=[-9;-3)$ không có phần tử chung với $A;$ $m=5$ thì $B=[4;10)$ có chung số $4.$"
+  },
+  {
+   "id": "ct10-lqd-2526-tl2",
+   "t": "tl",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Diện tích tam giác lớn nhất, định lí côsin",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "diem": null,
+   "q": "Cho $\\widehat{xOy}=120^\\circ.$ Hai điểm $A,$ $B$ lần lượt di động trên hai tia $Ox,$ $Oy$ sao cho độ dài đoạn $AB$ luôn bằng 60 m. Tam giác $OAB$ có diện tích lớn nhất bằng bao nhiêu (đơn vị m², làm tròn đến hàng phần trăm)?",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": null,
+     "dapAn": "$300\\sqrt3\\approx519{,}62\\ \\mathrm{m}^2.$",
+     "steps": [
+      "Đặt $OA=x,$ $OB=y$ $(x,\\ y\\gt0).$ Định lí côsin: $60^2=x^2+y^2-2xy\\cos120^\\circ=x^2+y^2+xy.$",
+      "Vì $x^2+y^2\\ge2xy$ nên $3600\\ge3xy,$ suy ra $xy\\le1200.$",
+      "$S=\\dfrac12xy\\sin120^\\circ=\\dfrac{\\sqrt3}4xy\\le\\dfrac{\\sqrt3}4\\cdot1200=300\\sqrt3\\approx519{,}62$ (m²).",
+      "Dấu “=” xảy ra khi $x=y=20\\sqrt3$ (m)."
+     ],
+     "dapSo": 519.62,
+     "donVi": "m²"
+    }
+   ],
+   "hint": "Đặt $OA=x,$ $OB=y.$ Viết $AB^2$ theo $x,$ $y$ bằng định lí côsin rồi tìm giá trị lớn nhất của tích $xy.$",
+   "alt": "Diện tích lớn nhất khi tam giác $OAB$ cân tại $O.$ Có thể kiểm tra bằng đường cao: $30\\cdot\\tan30^\\circ=10\\sqrt3,$ $S=\\dfrac12\\cdot60\\cdot10\\sqrt3=300\\sqrt3.$"
+  },
+  {
+   "id": "ct10-lqd-2526-tl3",
+   "t": "tl",
+   "topic": "Vectơ",
+   "dang": "10B8",
+   "tenDang": "Ba lực cân bằng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "diem": null,
+   "q": "Cho ba lực $\\vec{F_1}=\\overrightarrow{MA},$ $\\vec{F_2}=\\overrightarrow{MB},$ $\\vec{F_3}=\\overrightarrow{MC}$ cùng tác động vào một vật tại điểm $M$ và vật đứng yên (hình dưới). Tính cường độ của lực $\\vec{F_3}$ (đơn vị Niu-tơn), biết cường độ của hai lực $\\vec{F_1},$ $\\vec{F_2}$ đều bằng 60 N và góc $\\widehat{AMB}=90^\\circ.$",
+   "fig": "<svg viewBox=\"0 0 300 200\" width=\"300\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M231.6 43.4 L227.6 52.2 L222.8 47.4Z\" fill=\"currentColor\"/><line x1=\"175\" y1=\"100\" x2=\"225.2\" y2=\"49.8\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M231.6 156.6 L222.8 152.6 L227.6 147.8Z\" fill=\"currentColor\"/><line x1=\"175\" y1=\"100\" x2=\"225.2\" y2=\"150.2\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M61.9 100 L70.9 96.6 L70.9 103.4Z\" fill=\"currentColor\"/><line x1=\"175\" y1=\"100\" x2=\"70.9\" y2=\"100\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"175\" cy=\"100\" r=\"2.6\" fill=\"currentColor\"/><text x=\"171\" y=\"121.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><text x=\"243.6\" y=\"42.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><text x=\"243.6\" y=\"169.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><text x=\"48.9\" y=\"105.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><text x=\"187.3\" y=\"69\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">F<tspan font-size=\"70%\" dy=\"4\">1</tspan><tspan dy=\"-4\">&#8203;</tspan></text><line x1=\"177.4\" y1=\"55.4\" x2=\"198.2\" y2=\"55.4\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M194.2 53 L198.2 55.4 L194.2 57.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"189.3\" y=\"147.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">F<tspan font-size=\"70%\" dy=\"4\">2</tspan><tspan dy=\"-4\">&#8203;</tspan></text><line x1=\"179.4\" y1=\"134\" x2=\"200.2\" y2=\"134\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M196.2 131.6 L200.2 134 L196.2 136.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"117\" y=\"90.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">F<tspan font-size=\"70%\" dy=\"4\">3</tspan><tspan dy=\"-4\">&#8203;</tspan></text><line x1=\"107.1\" y1=\"76.7\" x2=\"127.9\" y2=\"76.7\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M123.9 74.3 L127.9 76.7 L123.9 79.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/></svg>",
+   "figAlt": "Ba lực đặt tại M: F1 = MA hướng lên phải, F2 = MB hướng xuống phải, F3 = MC hướng sang trái.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": null,
+     "dapAn": "$60\\sqrt2\\approx84{,}85\\ \\mathrm{N}.$",
+     "steps": [
+      "Vật đứng yên nên $\\vec{F_1}+\\vec{F_2}+\\vec{F_3}=\\vec0\\Leftrightarrow\\vec{F_3}=-\\left(\\vec{F_1}+\\vec{F_2}\\right)\\!.$",
+      "Dựng hình bình hành $MADB.$ Vì $MA=MB=60$ và $\\widehat{AMB}=90^\\circ$ nên $MADB$ là hình vuông, $\\left|\\vec{F_1}+\\vec{F_2}\\right|=MD=60\\sqrt2.$",
+      "Vậy cường độ của $\\vec{F_3}$ là $60\\sqrt2\\approx84{,}85$ (N)."
+     ],
+     "dapSo": 84.85,
+     "donVi": "N"
+    }
+   ],
+   "hint": "Vật đứng yên thì tổng ba lực bằng vectơ nào?",
+   "alt": "$\\vec{F_3}$ ngược hướng nhưng có độ lớn bằng hợp lực của $\\vec{F_1}$ và $\\vec{F_2}.$"
+  },
+  {
+   "id": "ct10-lqd-2526-tl4",
+   "t": "tl",
+   "topic": "Thống kê",
+   "dang": "10B14",
+   "tenDang": "Trung vị, giá trị bất thường của mẫu số liệu",
+   "mang": "Thống kê",
+   "muc": 3,
+   "thucTe": true,
+   "diem": null,
+   "q": "Bạn Việt thống kê hệ số Elo cờ tiêu chuẩn của 10 kỳ thủ được các bạn trong câu lạc bộ cờ vua yêu thích. Nhưng khi xem lại phần ghi chép, một số liệu bị mờ, chỉ còn 9 số liệu sau:<br>$2352;$ $2463;$ $2432;$ $2418;$ $2731;$ $2407;$ $2600;$ $2326;$ $2318.$<br>Rất may, Việt trước đó đã tính được số trung vị của mẫu số liệu trên là $2415{,}5.$ Hãy tìm số liệu bị mờ và chỉ ra hệ số Elo bất thường (nếu có) trong mẫu số liệu trên.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": null,
+     "dapAn": "Số liệu bị mờ là $2413;$ hệ số Elo bất thường là $2731.$",
+     "steps": [
+      "Sắp xếp 9 số còn lại: $2318;$ $2326;$ $2352;$ $2407;$ $2418;$ $2432;$ $2463;$ $2600;$ $2731.$ Gọi $x$ là số bị mờ. Với 10 số liệu, trung vị là trung bình cộng của số thứ 5 và số thứ 6.",
+      "Nếu $x\\le2407$ thì trung vị là $\\dfrac{2407+2418}2=2412{,}5;$ nếu $x\\ge2418$ thì trung vị không nhỏ hơn $2418.$ Cả hai đều không đúng, nên $2407\\lt x\\lt2418.$",
+      "Khi đó $\\dfrac{x+2418}2=2415{,}5\\Leftrightarrow x=2413.$",
+      "$Q_1=2352,$ $Q_3=2463,$ $\\Delta_Q=111.$ Ta có $Q_1-1{,}5\\Delta_Q=2185{,}5$ và $Q_3+1{,}5\\Delta_Q=2629{,}5.$",
+      "Chỉ có $2731\\gt2629{,}5$ nên $2731$ là giá trị bất thường."
+     ]
+    }
+   ],
+   "hint": "Trung vị của 10 số là trung bình cộng của số thứ 5 và thứ 6. Số bị mờ phải nằm ở vị trí nào? Giá trị bất thường nằm ngoài đoạn $[Q_1-1{,}5\\Delta_Q;\\ Q_3+1{,}5\\Delta_Q].$",
+   "alt": "Số $2600$ cũng khá lớn nhưng vẫn nhỏ hơn $2629{,}5$ nên chưa bị coi là bất thường."
+  }
+ ],
+ "luuY": "Tệp nguồn là bản song ngữ Việt – Anh, bản này dùng phần tiếng Việt. Câu 11 viết gọn tổng $(x_1-\\overline x)^2+(x_2-\\overline x)^2+\\cdots+(x_n-\\overline x)^2$ trong các phương án để vừa màn hình điện thoại. Phần tự luận (3,0 điểm) đề không ghi điểm từng câu."
+}
