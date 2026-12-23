@@ -592,9 +592,11 @@ const LOCKED = [
 ['#0f766e','#1d4ed8','#7c3aed','#b45309','#be123c'].forEach((color,k)=>EXAMS.push({id:`tsa${k+1}`, kind:'tsa', grade:12, ki:2, color, title:`TSA – Đề luyện số ${k+1}`, sub:'Tư duy Toán học', min:60, n:40, file:`/de/tsa-${k+1}.json`, qs:[]}));
 /* Đề V-ACT: 30 câu chọn một đáp án, có các chùm 2–3 câu dùng chung dữ kiện (q.chung, q.nhom). */
 ['#1d4ed8','#0f766e','#b45309','#7c3aed','#be123c','#0369a1'].forEach((color,k)=>EXAMS.push({id:`vact${k+1}`, kind:'vact', grade:12, ki:2, color, title:`V-ACT – Đề luyện số ${k+1}`, sub:'Phần Toán học', min:40, n:30, file:`/de/vact-${k+1}.json`, qs:[]}));
+/* Đề HSA: 35 câu trắc nghiệm, 15 câu điền đáp án là số nguyên hoặc phân số tối giản (q.ps là phân số viết dạng 'a/b'); câu 45–50 là hai chùm ba câu. */
+['#178a52','#1d4ed8','#b45309','#7c3aed','#be123c'].forEach((color,k)=>EXAMS.push({id:`hsa-de${k+1}`, kind:'hsa', grade:12, ki:2, color, title:`HSA – Đề luyện số ${k+1}`, sub:'Toán học và xử lí số liệu', min:75, n:50, file:`/de/hsa-${k+1}.json`, qs:[]}));
 const soCau = e => e.qs.length || e.n;
-const KIND = {gk:'Giữa kì', ck:'Cuối kì', qg:'THPT QG', dg:'ĐGNL', tsa:'TSA', vact:'V-ACT'};
-const tronCau = e => e.kind==='tsa' || e.kind==='vact';   // mỗi câu 1 điểm, không chia Phần I, II, III
+const KIND = {gk:'Giữa kì', ck:'Cuối kì', qg:'THPT QG', dg:'ĐGNL', tsa:'TSA', vact:'V-ACT', hsa:'HSA'};
+const tronCau = e => ['tsa','vact','hsa'].includes(e.kind);   // mỗi câu 1 điểm, không chia Phần I, II, III
 const PART = {mc:'Phần I · Trắc nghiệm nhiều lựa chọn', tf:'Phần II · Trắc nghiệm đúng sai', sa:'Phần III · Trả lời ngắn'};
 const PARTTSA = {mc:'Chọn một đáp án đúng', ms:'Chọn tất cả các đáp án đúng', tf:'Chọn Đúng hoặc Sai cho mỗi ý', dd:'Kéo thả vào chỗ trống', sa:'Điền đáp số'};
 const partOf = (e,q) => tronCau(e) ? PARTTSA[q.t] : PART[q.t];
@@ -741,7 +743,7 @@ const CATS = [
    {t:'Luyện theo chuyên đề', s:'Ôn từng phần hay gặp trong đề thi', items:[{t:'Ứng dụng đạo hàm, khảo sát hàm số'},{t:'Nguyên hàm – tích phân'},{t:'Hình học Oxyz'},{t:'Xác suất – thống kê'}]}
  ]},
  {k:'dgnl', icon:'🧠', t:'ĐGNL', s:'Luyện đề Đánh giá năng lực', subs:[
-   {t:'HSA – ĐHQG Hà Nội', s:'Phần Toán học và xử lí số liệu', items:[{exam:'hsa1'},{t:'Đề luyện HSA số 2'}]},
+   {t:'HSA – ĐHQG Hà Nội', s:'Phần Toán học và xử lí số liệu', items:[...[1,2,3,4,5].map(k=>({exam:`hsa-de${k}`})),{exam:'hsa1'}]},
    {t:'V-ACT – ĐHQG TP.HCM', s:'Phần Toán học', items:[1,2,3,4,5,6].map(k=>({exam:`vact${k}`}))},
    {t:'TSA – ĐH Bách khoa Hà Nội', s:'Đánh giá tư duy, phần Toán', items:[1,2,3,4,5].map(k=>({exam:`tsa${k}`}))}
  ]},
@@ -876,7 +878,7 @@ function renderTake(){
      <p class="meta" style="margin:10px 0 0">Kéo thẻ vào chỗ trống, hoặc bấm vào thẻ. Bấm vào chỗ trống để bỏ thẻ ra.</p>`;
   if(q.t==='tf') body = q.s.map((s,k)=>`<div class="tf"><div><span class="lab">${'abcd'[k]})</span>${s.x}</div>
      <div class="tfb" role="group" aria-label="Ý ${'abcd'[k]}"><button class="t" data-tf="${k}" data-v="1" aria-pressed="${a[k]===true}">Đúng</button><button class="f" data-tf="${k}" data-v="0" aria-pressed="${a[k]===false}">Sai</button></div></div>`).join('');
-  if(q.t==='sa') body = `<label class="meta" for="sa-${i}">Nhập đáp số của bạn</label><div class="sarow"><input class="sa" id="sa-${i}" inputmode="decimal" autocomplete="off" placeholder="Ví dụ: 12 hoặc 1,5" value="${a===null?'':esc(a)}"><button type="button" class="btn plain" id="sadau" aria-label="Đổi dấu âm, dương">±</button></div>`;
+  if(q.t==='sa') body = `<label class="meta" for="sa-${i}">Nhập đáp số của bạn</label><div class="sarow"><input class="sa" id="sa-${i}" inputmode="decimal" autocomplete="off" placeholder="Ví dụ: ${e.kind==='hsa'?'3/4':'12 hoặc 1,5'}" value="${a===null?'':esc(a)}"><button type="button" class="btn plain" id="sadau" aria-label="Đổi dấu âm, dương">±</button>${e.kind==='hsa'?'<button type="button" class="btn plain" id="saphan" aria-label="Thêm dấu gạch phân số">/</button>':''}</div>${e.kind==='hsa'?'<p class="meta" style="margin:10px 0 0">Nhập số nguyên hoặc phân số tối giản. Phân số ba phần tư nhập là 3/4.</p>':''}`;
   $('#v-take').innerHTML = `
   <div class="ex-top">
     <div class="row"><button class="btn plain" id="quit" style="padding:0 12px">Thoát</button>
@@ -906,9 +908,9 @@ function confirmSubmit(){
 
 /* ---------- Chấm điểm theo cấu trúc BGD ---------- */
 const TFPTS = [0,0.1,0.25,0.5,1];
-const num = s => { if(s===null||s===undefined) return NaN; const t=String(s).trim().replace(/\s/g,'').replace('−','-').replace(',','.'); return t===''?NaN:Number(t); };
+const num = s => { if(s===null||s===undefined) return NaN; const t=String(s).trim().replace(/\s/g,'').replace('−','-').replace(/,/g,'.'), p=t.split('/'); if(p.length===2 && p[0]!=='' && p[1]!=='') return Number(p[0])/Number(p[1]); return t===''?NaN:Number(t); };
 function grade(q,a,tron){
-  if(tron){   // TSA, V-ACT: mỗi câu 1 điểm, phải đúng trọn vẹn cả câu
+  if(tron){   // TSA, V-ACT, HSA: mỗi câu 1 điểm, phải đúng trọn vẹn cả câu
     const x = {max:1, blank:Array.isArray(a) ? a.every(v=>v===null) : a===null||a===''};
     if(q.t==='mc') x.ok = a===q.a;
     else if(q.t==='sa') x.ok = Math.abs(num(a)-q.a)<1e-9;
@@ -949,7 +951,7 @@ function ansLabel(q,a){
 }
 function rightLabel(q){
   if(q.t==='mc') return L[q.a];
-  if(q.t==='sa') return String(q.a).replace('.',',');
+  if(q.t==='sa') return q.ps || String(q.a).replace('.',',');
   if(q.t==='ms') return q.a.map(k=>L[k]).join(', ');
   if(q.t==='dd') return q.a.map((t,k)=>`ô ${k+1}: ${q.tok[t]}`).join('; ');
   return q.s.map((s,k)=>'abcd'[k]+') '+(s.a?'Đúng':'Sai')).join(', ');
@@ -1725,6 +1727,7 @@ document.addEventListener('click', ev => {
   if(d.ms){ const a=take.ans[take.i], k=Number(d.ms), j=a.indexOf(k); if(j<0) a.push(k); else a.splice(j,1); a.sort(); renderTake(); return; }
   if(d.tok){ ddPut(Number(d.tok)); return; }
   if(d.blank){ take.ans[take.i][Number(d.blank)]=null; renderTake(); return; }
+  if(b.id==='saphan'){ const i=$('input.sa'); if(!i.value.includes('/')) i.value = i.value.trim()+'/'; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus(); i.setSelectionRange(i.value.length,i.value.length); return; }
   if(b.id==='sadau'){ const i=$('input.sa'); const v=i.value.trim(); i.value = /^[-−]/.test(v)?v.slice(1):'-'+v; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus(); return; }
   if(d.tf){ take.ans[take.i][Number(d.tf)] = d.v==='1'; renderTake(); return; }
   if(d.jump){ take.i=Number(d.jump); renderTake(); return; }
