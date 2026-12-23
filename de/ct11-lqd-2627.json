@@ -1,0 +1,652 @@
+{
+ "id": "ct11-lqd-2627",
+ "kind": "ck",
+ "grade": 11,
+ "ki": 1,
+ "color": "#4338ca",
+ "title": "CK1 Toán 11 – Chuyên Lê Quý Đôn 2026–2027",
+ "sub": "Đề chính thức, mã 111 · THPT chuyên Lê Quý Đôn, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT chuyên Lê Quý Đôn, Đà Nẵng",
+ "namHoc": "2026–2027",
+ "maDe": "111",
+ "dapAn": {
+  "nguon": "tu-giai",
+  "ghiChu": "Đáp án và lời giải tự giải, không phải đáp án công bố của trường."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ct11-lqd-2627-tn1",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B1",
+   "tenDang": "Độ dài cung tròn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trên đường tròn bán kính $R=15\\ \\mathrm{cm},$ độ dài $l$ của cung tròn có số đo $\\alpha=\\dfrac{2\\pi}5$ rad bằng",
+   "o": [
+    "$\\dfrac{75}{2\\pi}\\ \\mathrm{cm}.$",
+    "$6\\pi\\ \\mathrm{cm}.$",
+    "$3\\pi\\ \\mathrm{cm}.$",
+    "$12\\pi\\ \\mathrm{cm}.$"
+   ],
+   "a": 1,
+   "hint": "Cung có số đo $\\alpha$ rad trên đường tròn bán kính $R$ có độ dài $l=R\\alpha.$",
+   "steps": [
+    "$l=R\\alpha=15\\cdot\\dfrac{2\\pi}5=6\\pi$ (cm). Chọn **B**."
+   ],
+   "alt": "Kiểm tra: cả đường tròn dài $2\\pi\\cdot15=30\\pi$ (cm), cung $\\dfrac{2\\pi}5$ rad bằng $\\dfrac15$ đường tròn nên dài $6\\pi$ (cm). Phương án A lấy nhầm $R$ chia cho $\\alpha.$"
+  },
+  {
+   "id": "ct11-lqd-2627-tn2",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B2",
+   "tenDang": "Công thức cộng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Với mọi góc lượng giác $a,$ $b,$ khẳng định nào sau đây đúng?",
+   "o": [
+    "$\\cos(a+b)=\\cos a\\cos b+\\sin a\\sin b.$",
+    "$\\cos(a+b)=\\sin a\\cos b-\\cos a\\sin b.$",
+    "$\\cos(a+b)=\\sin a\\cos b+\\cos a\\sin b.$",
+    "$\\cos(a+b)=\\cos a\\cos b-\\sin a\\sin b.$"
+   ],
+   "a": 3,
+   "hint": "“Cos thì cos cos, sin sin” và dấu ở giữa ngược với dấu trong ngoặc.",
+   "steps": [
+    "Theo công thức cộng: $\\cos(a+b)=\\cos a\\cos b-\\sin a\\sin b.$ Chọn **D**."
+   ],
+   "alt": "Thử $a=b=\\dfrac{\\pi}2{:}$ vế trái là $\\cos\\pi=-1,$ còn vế phải ở A, B, C, D lần lượt là $1;$ $0;$ $0;$ $-1.$ Chỉ D đúng."
+  },
+  {
+   "id": "ct11-lqd-2627-tn3",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B3",
+   "tenDang": "Tập giá trị của hàm số lượng giác",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tập giá trị của hàm số $y=3-2\\cos x$ là",
+   "o": [
+    "$\\mathbb{R}.$",
+    "$[-2;2].$",
+    "$[1;5].$",
+    "$[3;5].$"
+   ],
+   "a": 2,
+   "hint": "Bắt đầu từ $-1\\le\\cos x\\le1,$ nhân với $-2$ rồi cộng thêm $3.$",
+   "steps": [
+    "$-1\\le\\cos x\\le1$ $\\Rightarrow-2\\le-2\\cos x\\le2$ $\\Rightarrow1\\le3-2\\cos x\\le5.$",
+    "$y=1$ khi $\\cos x=1$ và $y=5$ khi $\\cos x=-1$ nên tập giá trị là $[1;5].$ Chọn **C**."
+   ],
+   "alt": "Nhẩm nhanh: $y=A\\cos x+B$ có tập giá trị là $[B-|A|;\\ B+|A|],$ ở đây là $[3-2;\\ 3+2].$"
+  },
+  {
+   "id": "ct11-lqd-2627-tn4",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B5",
+   "tenDang": "Dãy số bị chặn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Dãy số $(u_n)$ nào dưới đây là dãy số bị chặn?",
+   "o": [
+    "$u_n=2n+3.$",
+    "$u_n=(-2)^n.$",
+    "$u_n=\\dfrac{2n}{n+1}.$",
+    "$u_n=3-n^2.$"
+   ],
+   "a": 2,
+   "hint": "Thay $n=100$ vào từng dãy để xem dãy nào có số hạng không vượt quá một mức cố định.",
+   "steps": [
+    "$u_n=\\dfrac{2n}{n+1}=2-\\dfrac2{n+1}$ nên $0\\lt u_n\\lt2$ với mọi $n\\in\\mathbb{N}^*.$ Vậy dãy số này bị chặn.",
+    "$2n+3$ lớn tuỳ ý, $3-n^2$ nhỏ tuỳ ý, còn $(-2)^n$ vừa lớn tuỳ ý vừa nhỏ tuỳ ý nên ba dãy kia không bị chặn. Chọn **C**."
+   ],
+   "alt": "Bị chặn nghĩa là vừa bị chặn trên, vừa bị chặn dưới. Dãy ở A bị chặn dưới bởi $5,$ dãy ở D bị chặn trên bởi $2,$ nhưng như thế chưa đủ."
+  },
+  {
+   "id": "ct11-lqd-2627-tn5",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B6",
+   "tenDang": "Nhận biết cấp số cộng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các dãy số $(u_n)$ cho bởi công thức số hạng tổng quát dưới đây, dãy số nào là một cấp số cộng?",
+   "o": [
+    "$u_n=7\\cdot4^n.$",
+    "$u_n=7-4n.$",
+    "$u_n=7n^2-4.$",
+    "$u_n=\\dfrac7n-4.$"
+   ],
+   "a": 1,
+   "hint": "Tính hiệu $u_{n+1}-u_n.$ Với cấp số cộng, hiệu này không phụ thuộc $n.$",
+   "steps": [
+    "Ở B: $u_{n+1}-u_n=7-4(n+1)-(7-4n)=-4$ (không đổi) nên $(u_n)$ là cấp số cộng có công sai $d=-4.$",
+    "Ba số hạng đầu của các dãy còn lại: A là $28;$ $112;$ $448.$ C là $3;$ $24;$ $59.$ D là $3;$ $-\\dfrac12;$ $-\\dfrac53.$ Hiệu của hai số hạng liên tiếp đều thay đổi. Chọn **B**."
+   ],
+   "alt": "Số hạng tổng quát của cấp số cộng luôn là biểu thức bậc nhất theo $n{:}$ $u_n=an+b,$ với công sai $d=a.$ Dãy ở A là cấp số nhân có công bội $q=4.$"
+  },
+  {
+   "id": "ct11-lqd-2627-tn6",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "11B8",
+   "tenDang": "Đọc bảng tần số ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Thống kê thời gian tự học mỗi ngày (đơn vị: phút) của một lớp 11 được cho trong bảng ghép nhóm dưới. Số học sinh có thời gian tự học mỗi ngày dưới $35$ phút là",
+   "fig": "<table class=\"qtb\"><tr><th>Thời gian (phút)</th><th>Số học sinh</th></tr><tr><th>[15; 25)</th><td>8</td></tr><tr><th>[25; 35)</th><td>14</td></tr><tr><th>[35; 45)</th><td>12</td></tr><tr><th>[45; 55)</th><td>6</td></tr></table>",
+   "figAlt": "Bảng số liệu. Thời gian (phút): [15; 25); [25; 35); [35; 45); [45; 55). Số học sinh: 8; 14; 12; 6.",
+   "o": [
+    "$22.$",
+    "$14.$",
+    "$34.$",
+    "$20.$"
+   ],
+   "a": 0,
+   "hint": "Những nhóm nào chỉ gồm các giá trị nhỏ hơn $35?$",
+   "steps": [
+    "Thời gian dưới $35$ phút gồm hai nhóm $[15;25)$ và $[25;35),$ có $8+14=22$ (học sinh). Chọn **A**."
+   ],
+   "alt": "Phương án B chỉ đếm nhóm $[25;35)$ mà quên nhóm $[15;25).$ Phương án C cộng thừa nhóm $[35;45).$"
+  },
+  {
+   "id": "ct11-lqd-2627-tn7",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "11B9",
+   "tenDang": "Nhóm chứa tứ phân vị thứ nhất",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho mẫu số liệu ghép nhóm có cỡ mẫu $n=40$ như bảng dưới. Nhóm chứa tứ phân vị thứ nhất $Q_1$ của mẫu số liệu đó là",
+   "fig": "<table class=\"qtb\"><tr><th>Nhóm</th><th>Tần số</th></tr><tr><th>[10; 20)</th><td>6</td></tr><tr><th>[20; 30)</th><td>13</td></tr><tr><th>[30; 40)</th><td>14</td></tr><tr><th>[40; 50)</th><td>7</td></tr></table>",
+   "figAlt": "Bảng số liệu. Nhóm: [10; 20); [20; 30); [30; 40); [40; 50). Tần số: 6; 13; 14; 7.",
+   "o": [
+    "$[30;40).$",
+    "$[10;20).$",
+    "$[40;50).$",
+    "$[20;30).$"
+   ],
+   "a": 3,
+   "hint": "Tính $\\dfrac n4$ rồi cộng dồn tần số cho đến khi đạt mức đó.",
+   "steps": [
+    "$\\dfrac n4=10.$ Tần số tích luỹ lần lượt là $6;$ $19;$ $33;$ $40.$",
+    "Vì $6\\lt10\\lt19$ nên $Q_1$ thuộc nhóm $[20;30).$ Chọn **D**."
+   ],
+   "alt": "Nhóm $[30;40)$ có tần số lớn nhất nên là nhóm chứa mốt, đừng nhầm với nhóm chứa $Q_1.$ Tính thêm thì $Q_1=20+\\dfrac{10-6}{13}\\cdot10\\approx23{,}1.$"
+  },
+  {
+   "id": "ct11-lqd-2627-tn8",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B11",
+   "tenDang": "Giao tuyến của hai mặt phẳng chứa hai đường thẳng song song",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O.$ Giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$ là đường thẳng nào sau đây?",
+   "o": [
+    "Đường thẳng đi qua $S$ và song song với $AD.$",
+    "Đường thẳng $AC.$",
+    "Đường thẳng $SO.$",
+    "Đường thẳng đi qua $S$ và song song với $AB.$"
+   ],
+   "a": 3,
+   "hint": "Hai mặt phẳng có chung điểm $S$ và lần lượt chứa hai đường thẳng nào song song với nhau?",
+   "steps": [
+    "$S$ là điểm chung của $(SAB)$ và $(SCD);$ $AB\\subset(SAB),$ $CD\\subset(SCD)$ và $AB\\parallel CD.$",
+    "Vậy giao tuyến là đường thẳng đi qua $S$ và song song với $AB,$ $CD.$ Chọn **D**."
+   ],
+   "alt": "$SO$ là giao tuyến của $(SAC)$ và $(SBD).$ Đường thẳng đi qua $S$ và song song với $AD$ là giao tuyến của $(SAD)$ và $(SBC).$"
+  },
+  {
+   "id": "ct11-lqd-2627-tn9",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B11",
+   "tenDang": "Hai đường thẳng song song trong hình hộp",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình hộp $ABCD.A'B'C'D'.$ Đường thẳng nào sau đây song song với đường thẳng $AB?$",
+   "o": [
+    "$C'D'.$",
+    "$AD'.$",
+    "$B'C'.$",
+    "$CC'.$"
+   ],
+   "a": 0,
+   "hint": "Các mặt của hình hộp đều là hình bình hành. Từ $AB$ tìm lần lượt các cạnh song song với nó.",
+   "steps": [
+    "$ABCD$ là hình bình hành nên $AB\\parallel CD;$ $CDD'C'$ là hình bình hành nên $CD\\parallel C'D'.$ Do đó $AB\\parallel C'D'.$ Chọn **A**."
+   ],
+   "alt": "Bốn cạnh $AB,$ $CD,$ $A'B',$ $C'D'$ đôi một song song. Còn $AD'$ cắt $AB$ tại $A;$ $B'C'$ và $CC'$ chéo nhau với $AB.$"
+  },
+  {
+   "id": "ct11-lqd-2627-tn10",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B12",
+   "tenDang": "Đường thẳng song song với mặt phẳng trong hình chóp",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $G$ là trọng tâm của tam giác $SAB$ và $N$ là điểm thuộc cạnh $SC$ sao cho $SN=2\\cdot NC.$ Khẳng định nào sau đây đúng?",
+   "o": [
+    "$GN\\parallel(SAD).$",
+    "$GN\\parallel(SBD).$",
+    "$GN\\parallel(BCD).$",
+    "$GN\\parallel(SAC).$"
+   ],
+   "a": 2,
+   "hint": "Gọi $M$ là trung điểm của $AB$ rồi so sánh hai tỉ số $\\dfrac{SG}{SM}$ và $\\dfrac{SN}{SC}.$",
+   "steps": [
+    "Gọi $M$ là trung điểm của $AB.$ $G$ là trọng tâm tam giác $SAB$ nên $\\dfrac{SG}{SM}=\\dfrac23.$",
+    "$SN=2NC$ nên $\\dfrac{SN}{SC}=\\dfrac23.$ Vậy $\\dfrac{SG}{SM}=\\dfrac{SN}{SC},$ suy ra $GN\\parallel MC$ (định lí Thalès đảo).",
+    "$MC\\subset(BCD)$ và $GN\\not\\subset(BCD)$ nên $GN\\parallel(BCD).$ Chọn **C**."
+   ],
+   "alt": "$(BCD)$ chính là mặt phẳng đáy. Loại nhanh D vì $N\\in SC$ nên $GN$ có điểm chung với $(SAC).$ $GN\\parallel MC$ mà $MC$ cắt cả hai đường thẳng $AD,$ $BD$ nên A và B cũng sai."
+  },
+  {
+   "id": "ct11-lqd-2627-tn11",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B13",
+   "tenDang": "Định lí Thalès trong không gian",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho ba mặt phẳng $(P),$ $(Q),$ $(R)$ đôi một song song. Hai đường thẳng $d_1$ và $d_2$ cắt ba mặt phẳng $(P),$ $(Q),$ $(R)$ lần lượt tại $A,$ $B,$ $C$ và $A',$ $B',$ $C'.$ Biết $AB=6,$ $BC=9$ và $B'C'=15.$ Độ dài đoạn thẳng $A'B'$ bằng",
+   "o": [
+    "$12.$",
+    "$22{,}5.$",
+    "$6.$",
+    "$10.$"
+   ],
+   "a": 3,
+   "hint": "Ba mặt phẳng đôi một song song chắn trên hai đường thẳng những đoạn thẳng tương ứng tỉ lệ.",
+   "steps": [
+    "Theo định lí Thalès: $\\dfrac{A'B'}{B'C'}=\\dfrac{AB}{BC}=\\dfrac69=\\dfrac23.$",
+    "$A'B'=\\dfrac23\\cdot15=10.$ Chọn **D**."
+   ],
+   "alt": "$AB\\lt BC$ nên $A'B'\\lt B'C'=15,$ loại ngay B. Phương án A do giữ nguyên hiệu thay vì giữ nguyên tỉ số: $6+(15-9)=12.$"
+  },
+  {
+   "id": "ct11-lqd-2627-tn12",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "11B15",
+   "tenDang": "Tổng của cấp số nhân lùi vô hạn",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tính tổng $S=2-1+\\dfrac12-\\dfrac14+\\cdots+2\\left(-\\dfrac12\\right)^{n-1}+\\cdots$",
+   "o": [
+    "$S=4.$",
+    "$S=\\dfrac43.$",
+    "$S=\\dfrac23.$",
+    "$S=1.$"
+   ],
+   "a": 1,
+   "hint": "Đây là tổng của một cấp số nhân lùi vô hạn. Hãy tìm $u_1$ và $q.$",
+   "steps": [
+    "Cấp số nhân có $u_1=2,$ $q=-\\dfrac12$ và $|q|\\lt1.$",
+    "$S=\\dfrac{u_1}{1-q}=\\dfrac2{1+\\dfrac12}=\\dfrac43.$ Chọn **B**."
+   ],
+   "alt": "Phương án A do lấy nhầm $q=\\dfrac12.$ Cộng thử vài số hạng đầu: $2-1+0{,}5-0{,}25+0{,}125=1{,}375,$ đã gần $\\dfrac43\\approx1{,}333.$"
+  },
+  {
+   "id": "ct11-lqd-2627-ds1",
+   "t": "tf",
+   "topic": "Lượng giác",
+   "dang": "11B4",
+   "tenDang": "Phương trình lượng giác trong mô hình huyết áp",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Huyết áp $p(t)$ (đơn vị: mmHg) của một người tại thời điểm $t$ giây $(t\\ge0)$ được mô hình hoá bởi hàm số $p(t)=106+24\\sin\\left(\\dfrac{5\\pi}2t\\right)\\!,$ có đồ thị ở hình dưới. Huyết áp tối đa và huyết áp tối thiểu được gọi tương ứng là huyết áp tâm thu và huyết áp tâm trương.",
+   "fig": "<svg viewBox=\"0 0 336 215\" width=\"336\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"54\" y1=\"47.4\" x2=\"289.2\" y2=\"47.4\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"5 4\" stroke-opacity=\"0.45\"/><line x1=\"54\" y1=\"71.9\" x2=\"289.2\" y2=\"71.9\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"5 4\" stroke-opacity=\"0.45\"/><line x1=\"54\" y1=\"96.4\" x2=\"289.2\" y2=\"96.4\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"5 4\" stroke-opacity=\"0.45\"/><line x1=\"132.4\" y1=\"180\" x2=\"132.4\" y2=\"71.9\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"5 4\" stroke-opacity=\"0.45\"/><line x1=\"132.4\" y1=\"177\" x2=\"132.4\" y2=\"183\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"210.8\" y1=\"180\" x2=\"210.8\" y2=\"71.9\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"5 4\" stroke-opacity=\"0.45\"/><line x1=\"210.8\" y1=\"177\" x2=\"210.8\" y2=\"183\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"289.2\" y1=\"180\" x2=\"289.2\" y2=\"71.9\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"5 4\" stroke-opacity=\"0.45\"/><line x1=\"289.2\" y1=\"177\" x2=\"289.2\" y2=\"183\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M314.7 180 L305.7 183.4 L305.7 176.6Z\" fill=\"currentColor\"/><line x1=\"54\" y1=\"180\" x2=\"305.7\" y2=\"180\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M54 18.8 L57.4 27.8 L50.6 27.8Z\" fill=\"currentColor\"/><line x1=\"54\" y1=\"180\" x2=\"54\" y2=\"27.8\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M54 71.9 L56 70 L57.9 68.1 L59.9 66.2 L61.8 64.3 L63.8 62.5 L65.8 60.8 L67.7 59.1 L69.7 57.5 L71.6 56 L73.6 54.6 L75.6 53.3 L77.5 52.1 L79.5 51 L81.4 50.1 L83.4 49.3 L85.4 48.6 L87.3 48.1 L89.3 47.7 L91.2 47.5 L93.2 47.4 L95.2 47.5 L97.1 47.7 L99.1 48.1 L101 48.6 L103 49.3 L105 50.1 L106.9 51 L108.9 52.1 L110.8 53.3 L112.8 54.6 L114.8 56 L116.7 57.5 L118.7 59.1 L120.6 60.8 L122.6 62.5 L124.6 64.3 L126.5 66.2 L128.5 68.1 L130.4 70 L132.4 71.9 L134.4 73.8 L136.3 75.7 L138.3 77.6 L140.2 79.4 L142.2 81.2 L144.2 83 L146.1 84.7 L148.1 86.3 L150 87.8 L152 89.2 L154 90.5 L155.9 91.7 L157.9 92.8 L159.8 93.7 L161.8 94.5 L163.8 95.2 L165.7 95.7 L167.7 96.1 L169.6 96.3 L171.6 96.4 L173.6 96.3 L175.5 96.1 L177.5 95.7 L179.4 95.2 L181.4 94.5 L183.4 93.7 L185.3 92.8 L187.3 91.7 L189.2 90.5 L191.2 89.2 L193.2 87.8 L195.1 86.3 L197.1 84.7 L199 83 L201 81.2 L203 79.4 L204.9 77.6 L206.9 75.7 L208.8 73.8 L210.8 71.9 L212.8 70 L214.7 68.1 L216.7 66.2 L218.6 64.3 L220.6 62.5 L222.6 60.8 L224.5 59.1 L226.5 57.5 L228.4 56 L230.4 54.6 L232.4 53.3 L234.3 52.1 L236.3 51 L238.2 50.1 L240.2 49.3 L242.2 48.6 L244.1 48.1 L246.1 47.7 L248 47.5 L250 47.4 L252 47.5 L253.9 47.7 L255.9 48.1 L257.8 48.6 L259.8 49.3 L261.8 50.1 L263.7 51 L265.7 52.1 L267.6 53.3 L269.6 54.6 L271.6 56 L273.5 57.5 L275.5 59.1 L277.4 60.8 L279.4 62.5 L281.4 64.3 L283.3 66.2 L285.3 68.1 L287.2 70 L289.2 71.9\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><text x=\"47\" y=\"52.4\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">130</text><text x=\"47\" y=\"76.9\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">106</text><text x=\"47\" y=\"101.4\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">82</text><text x=\"132.4\" y=\"198\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">0,4</text><text x=\"210.8\" y=\"198\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">0,8</text><text x=\"289.2\" y=\"198\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1,2</text><text x=\"44\" y=\"194\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><text x=\"63\" y=\"26.8\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">p (mmHg)</text><text x=\"313.7\" y=\"171\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">t (s)</text></svg>",
+   "figAlt": "Đồ thị của p(t) với t từ 0 đến 1,2 giây: xuất phát ở mức 106, lên cao nhất 130, xuống thấp nhất 82, lên lại 130 rồi về 106. Trục ngang có các mốc 0,4; 0,8; 1,2 giây.",
+   "s": [
+    {
+     "x": "Huyết áp của người này bằng $106$ mmHg tại các thời điểm $t=\\dfrac{2k}5$ giây $(k\\in\\mathbb{N}).$",
+     "a": true,
+     "why": "$p(t)=106$ $\\Leftrightarrow\\sin\\left(\\dfrac{5\\pi}2t\\right)=0$ $\\Leftrightarrow\\dfrac{5\\pi}2t=k\\pi$ $\\Leftrightarrow t=\\dfrac{2k}5.$ Vì $t\\ge0$ nên $k\\in\\mathbb{N}.$"
+    },
+    {
+     "x": "Thời điểm đầu tiên huyết áp của người này đạt mức tâm thu là $t=0{,}4$ giây.",
+     "a": false,
+     "why": "Mức tâm thu là $130$ mmHg, đạt được khi $\\sin\\left(\\dfrac{5\\pi}2t\\right)=1$ $\\Leftrightarrow t=\\dfrac15+\\dfrac{4k}5.$ Thời điểm đầu tiên là $t=\\dfrac15=0{,}2$ (giây)."
+    },
+    {
+     "x": "Khoảng thời gian giữa hai lần đầu tiên huyết áp của người này đạt mức $118$ mmHg là $\\dfrac4{15}$ giây.",
+     "a": true,
+     "why": "$p(t)=118$ $\\Leftrightarrow\\sin\\left(\\dfrac{5\\pi}2t\\right)=\\dfrac12$ $\\Leftrightarrow t=\\dfrac1{15}+\\dfrac{4k}5$ hoặc $t=\\dfrac13+\\dfrac{4k}5.$ Hai lần đầu tiên là $t=\\dfrac1{15}$ và $t=\\dfrac13,$ cách nhau $\\dfrac13-\\dfrac1{15}=\\dfrac4{15}$ (giây)."
+    },
+    {
+     "x": "Trong $5$ giây đầu tiên $(0\\le t\\le5),$ có đúng $12$ thời điểm huyết áp của người này đạt mức $118$ mmHg.",
+     "a": false,
+     "why": "$\\dfrac1{15}+\\dfrac{4k}5\\le5$ có $7$ giá trị $k=0;1;\\ldots;6.$ $\\dfrac13+\\dfrac{4k}5\\le5$ có $6$ giá trị $k=0;1;\\ldots;5.$ Tổng cộng có $13$ thời điểm."
+    }
+   ],
+   "hint": "Chu kì của $p(t)$ là $T=2\\pi:\\dfrac{5\\pi}2=0{,}8$ (giây). Trong mỗi chu kì, huyết áp đạt mức $118$ mmHg đúng hai lần.",
+   "alt": "Ý d): $5$ giây gồm $6$ chu kì trọn vẹn ($4{,}8$ giây, có $12$ thời điểm) và thêm $0{,}2$ giây. Trong $0{,}2$ giây đó còn một thời điểm nữa là $t=4{,}8+\\dfrac1{15}\\approx4{,}87.$"
+  },
+  {
+   "id": "ct11-lqd-2627-ds2",
+   "t": "tf",
+   "topic": "Hình học không gian",
+   "dang": "11B12",
+   "tenDang": "Mặt phẳng song song với hai đường thẳng, giao tuyến và tỉ số",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang với hai cạnh đáy $AB$ và $CD$ thoả mãn $AB=2CD.$ Gọi $M$ là điểm thuộc cạnh bên $SA$ sao cho $2SM=3MA.$ Mặt phẳng $(\\alpha)$ đi qua $M$ và song song với hai đường thẳng $SC$ và $AB.$ Mặt phẳng $(\\alpha)$ cắt các cạnh $SB,$ $AD$ lần lượt tại $Q,$ $N$ và cắt mặt đáy $(ABCD)$ theo đoạn giao tuyến $NP$ $(P\\in BC).$",
+   "s": [
+    {
+     "x": "$CD\\parallel(\\alpha).$",
+     "a": true,
+     "why": "$CD\\parallel AB$ và $AB\\parallel(\\alpha)$ nên $CD\\parallel(\\alpha)$ hoặc $CD\\subset(\\alpha).$ Vì $SC\\parallel(\\alpha)$ nên $C\\not\\in(\\alpha),$ do đó $CD\\parallel(\\alpha).$"
+    },
+    {
+     "x": "$MQ\\parallel AB$ và $MN\\parallel SD.$",
+     "a": true,
+     "why": "$(\\alpha)\\parallel AB$ nên $MQ\\parallel AB,$ $NP\\parallel AB;$ $(\\alpha)\\parallel SC$ nên $QP\\parallel SC.$ Theo định lí Thalès: $\\dfrac{AN}{AD}=\\dfrac{BP}{BC}=\\dfrac{BQ}{BS}=\\dfrac{AM}{AS}=\\dfrac25.$ Từ $\\dfrac{AN}{AD}=\\dfrac{AM}{AS}$ suy ra $MN\\parallel SD.$"
+    },
+    {
+     "x": "$NP=\\dfrac75CD.$",
+     "a": false,
+     "why": "Gọi $I=NP\\cap BD.$ $NI\\parallel AB$ nên $\\dfrac{NI}{AB}=\\dfrac{DN}{DA}=\\dfrac35,$ suy ra $NI=\\dfrac35\\cdot2CD=\\dfrac65CD.$ $IP\\parallel CD$ nên $\\dfrac{IP}{CD}=\\dfrac{BP}{BC}=\\dfrac25,$ suy ra $IP=\\dfrac25CD.$ Vậy $NP=\\dfrac85CD.$"
+    },
+    {
+     "x": "Gọi $\\Delta$ là giao tuyến của $(\\alpha)$ và $(SBD)$ còn $I$ là giao điểm của $\\Delta$ với $NP.$ Khi đó tứ giác $MNIQ$ là hình bình hành.",
+     "a": true,
+     "why": "$\\Delta$ là đường thẳng $QI.$ Vì $MN\\parallel SD$ nên $SD\\parallel(\\alpha),$ do đó $QI\\parallel SD\\parallel MN.$ Mà $MQ\\parallel NI$ (cùng song song với $AB)$ nên $MNIQ$ là hình bình hành."
+    }
+   ],
+   "hint": "Khi $(\\alpha)$ song song với một đường thẳng $d$ thì mọi mặt phẳng chứa $d$ và cắt $(\\alpha)$ sẽ cắt theo giao tuyến song song với $d.$ Đổi $2SM=3MA$ thành $\\dfrac{AM}{AS}=\\dfrac25.$",
+   "alt": "Kiểm tra ý d) bằng độ dài: $MQ=\\dfrac35AB=\\dfrac65CD,$ đúng bằng $NI.$ Con số $\\dfrac75$ ở ý c) là kết quả khi lấy nhầm $\\dfrac{AN}{AD}=\\dfrac35.$"
+  },
+  {
+   "id": "ct11-lqd-2627-tln1",
+   "t": "sa",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B7",
+   "tenDang": "Tổng cấp số nhân trong bài toán khí thải",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một nhà máy phát điện phát thải $64$ nghìn tấn khí nhà kính trong năm đầu tiên hoạt động. Do áp dụng hệ thống lọc khí tiên tiến, lượng phát thải ở mỗi năm tiếp theo đều giảm $25\\%$ so với năm liền trước. Tính tổng lượng khí thải (theo đơn vị nghìn tấn) mà nhà máy xả ra môi trường trong $15$ năm đầu tiên (làm tròn kết quả đến hàng đơn vị).",
+   "a": 253,
+   "hint": "Giảm $25\\%$ nghĩa là năm sau bằng $0{,}75$ lần năm trước. Đề hỏi tổng của $15$ năm.",
+   "steps": [
+    "Lượng khí thải mỗi năm (nghìn tấn) lập thành cấp số nhân có $u_1=64,$ $q=1-25\\%=0{,}75.$",
+    "$S_{15}=\\dfrac{64\\left(1-0{,}75^{15}\\right)}{1-0{,}75}\\approx252{,}6.$",
+    "Làm tròn đến hàng đơn vị được $253$ nghìn tấn."
+   ],
+   "alt": "Dù nhà máy hoạt động mãi thì tổng lượng khí thải cũng nhỏ hơn $\\dfrac{64}{1-0{,}75}=256$ (nghìn tấn). Đáp số vượt quá $256$ là chắc chắn sai."
+  },
+  {
+   "id": "ct11-lqd-2627-tln2",
+   "t": "sa",
+   "topic": "Thống kê",
+   "dang": "11B9",
+   "tenDang": "Mốt của mẫu số liệu ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Khảo sát thời gian sạc nhanh pin (đơn vị: phút) của $40$ xe máy điện tại một trạm sạc công cộng, thu được mẫu số liệu ghép nhóm như bảng dưới. Tính mốt $M_o$ của mẫu số liệu ghép nhóm đó (làm tròn kết quả đến hàng phần mười).",
+   "fig": "<table class=\"qtb\"><tr><th>Thời gian (phút)</th><th>Số xe</th></tr><tr><th>[20; 30)</th><td>5</td></tr><tr><th>[30; 40)</th><td>11</td></tr><tr><th>[40; 50)</th><td>18</td></tr><tr><th>[50; 60)</th><td>6</td></tr></table>",
+   "figAlt": "Bảng số liệu. Thời gian (phút): [20; 30); [30; 40); [40; 50); [50; 60). Số xe: 5; 11; 18; 6.",
+   "a": 43.7,
+   "hint": "Nhóm có tần số lớn nhất là nhóm chứa mốt.",
+   "steps": [
+    "Nhóm chứa mốt là $[40;50)$ (tần số lớn nhất, bằng $18).$",
+    "$M_o=40+\\dfrac{18-11}{(18-11)+(18-6)}\\cdot10=40+\\dfrac{70}{19}\\approx43{,}7$ (phút)."
+   ],
+   "alt": "Nhóm liền trước ($11$ xe) đông hơn nhóm liền sau ($6$ xe) nên mốt phải lệch về phía trước, tức là nhỏ hơn $45.$"
+  },
+  {
+   "id": "ct11-lqd-2627-tln3",
+   "t": "sa",
+   "topic": "Giới hạn",
+   "dang": "11B15",
+   "tenDang": "Tìm tham số từ giới hạn hữu hạn của dãy số",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hai số thực $a,$ $b$ thoả mãn $\\lim\\left(\\dfrac{3n^2-2n+4}{n+1}-an\\right)=b.$ Tính giá trị của $a+b.$",
+   "a": -2,
+   "hint": "Chia đa thức $3n^2-2n+4$ cho $n+1$ để tách phần chứa $n.$",
+   "steps": [
+    "Chia đa thức: $\\dfrac{3n^2-2n+4}{n+1}=3n-5+\\dfrac9{n+1}.$",
+    "Do đó $\\lim\\left[(3-a)n-5+\\dfrac9{n+1}\\right]=b.$ Giới hạn này hữu hạn nên $3-a=0,$ tức là $a=3.$",
+    "Khi đó $b=-5.$ Vậy $a+b=3+(-5)=-2.$"
+   ],
+   "alt": "Bấm máy kiểm tra: với $a=3,$ thay $n=10^4$ vào biểu thức trong ngoặc được khoảng $-4{,}999,$ rất gần $b=-5.$"
+  },
+  {
+   "id": "ct11-lqd-2627-tln4",
+   "t": "sa",
+   "topic": "Lượng giác",
+   "dang": "11B4",
+   "tenDang": "Phương trình lượng giác trong bài toán dao động điều hoà",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Hai chất điểm $A$ và $B$ dao động điều hoà với li độ (cm) tại thời điểm $t$ giờ $(0\\le t\\lt24)$ lần lượt là $x_A=6\\cos\\left(\\dfrac{\\pi t}4\\right)$ và $x_B=6\\cos\\left(\\dfrac{\\pi t}{12}+\\dfrac{\\pi}7\\right)\\!.$ Tìm thời điểm cuối cùng trong ngày hai chất điểm có cùng li độ (kết quả làm tròn đến hàng phần mười, đơn vị giờ).",
+   "a": 23.6,
+   "hint": "$\\cos u=\\cos v$ khi $u=v+k2\\pi$ hoặc $u=-v+k2\\pi.$ Xét đủ hai trường hợp rồi chọn $t$ lớn nhất nhỏ hơn $24.$",
+   "steps": [
+    "Hai chất điểm có cùng li độ khi $\\cos\\dfrac{\\pi t}4=\\cos\\left(\\dfrac{\\pi t}{12}+\\dfrac{\\pi}7\\right)\\!.$",
+    "Trường hợp 1: $\\dfrac{\\pi t}4=\\dfrac{\\pi t}{12}+\\dfrac{\\pi}7+k2\\pi$ $\\Leftrightarrow t=\\dfrac67+12k.$ Giá trị lớn nhất nhỏ hơn $24$ là $t=\\dfrac67+12\\approx12{,}9.$",
+    "Trường hợp 2: $\\dfrac{\\pi t}4=-\\dfrac{\\pi t}{12}-\\dfrac{\\pi}7+k2\\pi$ $\\Leftrightarrow t=-\\dfrac37+6k.$ Giá trị lớn nhất nhỏ hơn $24$ là $t=-\\dfrac37+24\\approx23{,}6.$",
+    "Vậy thời điểm cuối cùng là $t\\approx23{,}6$ (giờ)."
+   ],
+   "alt": "Chỉ xét trường hợp 1 sẽ ra $12{,}9$ là sai. Thử lại: tại $t=\\dfrac{165}7$ thì $x_A$ và $x_B$ cùng xấp xỉ $5{,}66$ (cm)."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ct11-lqd-2627-tl1",
+   "t": "tl",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B6",
+   "tenDang": "Cấp số cộng trong bài toán xếp ghế",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 0.75,
+   "q": "Khán đài của một nhà hát được thiết kế với các hàng ghế xếp hình vòng cung. Hàng ghế đầu tiên (gần sân khấu nhất) có $18$ ghế. Kể từ hàng ghế thứ hai, mỗi hàng ghế đều có nhiều hơn hàng ghế ngay trước nó $3$ ghế.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Tính số ghế có ở hàng thứ $12.$",
+     "diem": null,
+     "dapAn": "$51$ ghế.",
+     "steps": [
+      "Số ghế ở các hàng lập thành cấp số cộng có $u_1=18,$ $d=3.$",
+      "$u_{12}=u_1+11d=18+11\\cdot3=51$ (ghế)."
+     ],
+     "cham": [
+      0,
+      0.25
+     ],
+     "dapSo": 51,
+     "donVi": "ghế"
+    },
+    {
+     "nhan": "b",
+     "x": "Ban quản lý nhà hát muốn tổng số ghế trên khán đài đạt tối thiểu $420$ chỗ ngồi. Hỏi cần thiết kế ít nhất bao nhiêu hàng ghế?",
+     "diem": null,
+     "dapAn": "Ít nhất $13$ hàng ghế.",
+     "steps": [
+      "Tổng số ghế của $n$ hàng: $S_n=\\dfrac n2\\big[2\\cdot18+(n-1)\\cdot3\\big]=\\dfrac{3n^2+33n}2.$",
+      "$S_n\\ge420$ $\\Leftrightarrow n^2+11n-280\\ge0.$ Vì $n\\gt0$ nên $n\\ge\\dfrac{-11+\\sqrt{1241}}2\\approx12{,}1.$",
+      "$n$ là số nguyên dương nên giá trị nhỏ nhất là $n=13.$"
+     ],
+     "cham": [
+      0.25,
+      0,
+      0.25
+     ],
+     "dapSo": 13,
+     "donVi": "hàng"
+    }
+   ],
+   "hint": "Ý a): tìm số hạng thứ $12$ của cấp số cộng. Ý b): lập bất phương trình với tổng $S_n.$",
+   "alt": "Thử lại ý b): $S_{12}=\\dfrac{12(18+51)}2=414\\lt420$ và $S_{13}=414+54=468\\ge420.$"
+  },
+  {
+   "id": "ct11-lqd-2627-tl2",
+   "t": "tl",
+   "topic": "Hình học không gian",
+   "dang": "11B10",
+   "tenDang": "Giao điểm của đường thẳng và mặt phẳng trong tứ diện",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 0.75,
+   "q": "Cho tứ diện $ABCD.$ Gọi $M$ là điểm thuộc cạnh $AB$ ($M$ khác $A$ và $B),$ $G$ là trọng tâm của tam giác $BCD.$ Tìm giao điểm của đường thẳng $AG$ và mặt phẳng $(MCD).$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.75,
+     "dapAn": "Giao điểm là $K=AG\\cap MN,$ với $N$ là trung điểm của $CD.$",
+     "steps": [
+      "Gọi $N$ là trung điểm của $CD.$ $G$ là trọng tâm tam giác $BCD$ nên $G\\in BN,$ do đó $AG\\subset(ABN).$",
+      "$M\\in AB$ và $N\\in CD$ nên $M,$ $N$ là hai điểm chung của $(ABN)$ và $(MCD).$ Vậy $(ABN)\\cap(MCD)=MN.$",
+      "Trong mặt phẳng $(ABN),$ gọi $K=AG\\cap MN.$ Vì $MN\\subset(MCD)$ nên $K$ là giao điểm của $AG$ và $(MCD).$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Chọn một mặt phẳng chứa $AG$ và dễ tìm giao tuyến với $(MCD).$ Kéo dài $BG$ thì gặp $CD$ tại điểm nào?",
+   "alt": "Nhớ quy trình ba bước: chọn mặt phẳng phụ chứa đường thẳng, tìm giao tuyến của nó với mặt phẳng đã cho, rồi cho đường thẳng cắt giao tuyến. Phải ghi rõ $AG$ và $MN$ cùng nằm trong $(ABN)$ thì mới được nói chúng cắt nhau."
+  },
+  {
+   "id": "ct11-lqd-2627-tl3",
+   "t": "tl",
+   "topic": "Hình học không gian",
+   "dang": "11B12",
+   "tenDang": "Đường thẳng song song với mặt phẳng trong hình lăng trụ",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 0.75,
+   "q": "Cho hình lăng trụ tam giác $ABC.A'B'C'.$ Gọi $G$ là trọng tâm tam giác $ABC$ và $M$ là điểm thuộc cạnh $AA'$ sao cho $AM=2MA'.$",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Chứng minh rằng đường thẳng $GM$ song song với mặt phẳng $(A'BC).$",
+     "diem": null,
+     "dapAn": "Chứng minh $GM\\parallel A'E$ với $E$ là trung điểm của $BC.$",
+     "steps": [
+      "Gọi $E$ là trung điểm của $BC.$ $G$ là trọng tâm tam giác $ABC$ nên $\\dfrac{AG}{AE}=\\dfrac23.$",
+      "Vì $AM=2MA'$ nên $\\dfrac{AM}{AA'}=\\dfrac23=\\dfrac{AG}{AE}.$ Trong tam giác $AEA',$ theo định lí Thalès đảo, $GM\\parallel A'E.$",
+      "$A'E\\subset(A'BC)$ và $GM\\not\\subset(A'BC)$ nên $GM\\parallel(A'BC).$"
+     ],
+     "cham": [
+      0,
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Mặt phẳng $(\\alpha)$ đi qua $G$ và song song với hai đường thẳng $A'B,$ $BC.$ Gọi $P$ là giao điểm của $(\\alpha)$ với đường thẳng $A'B',$ tính tỉ số $\\dfrac{A'P}{A'B'}.$",
+     "diem": null,
+     "dapAn": "$\\dfrac{A'P}{A'B'}=\\dfrac13.$",
+     "steps": [
+      "$(\\alpha)\\parallel BC$ nên $(\\alpha)$ cắt $(ABC)$ theo đường thẳng đi qua $G$ và song song với $BC.$ Đường thẳng này cắt $AB$ tại $H$ với $\\dfrac{AH}{AB}=\\dfrac{AG}{AE}=\\dfrac23,$ suy ra $HB=\\dfrac13AB.$",
+      "$(\\alpha)\\parallel A'B$ nên $(\\alpha)$ cắt $(ABB'A')$ theo đường thẳng đi qua $H$ và song song với $A'B.$ Đường thẳng này cắt đường thẳng $A'B'$ tại $P.$",
+      "$A'P\\parallel HB$ và $HP\\parallel A'B$ nên $A'PHB$ là hình bình hành, suy ra $A'P=HB=\\dfrac13AB=\\dfrac13A'B'.$ Vậy $\\dfrac{A'P}{A'B'}=\\dfrac13.$"
+     ],
+     "cham": [
+      0,
+      0,
+      0.25
+     ],
+     "dapSo": 0.3333,
+     "donVi": null
+    }
+   ],
+   "hint": "Ý a): gọi $E$ là trung điểm của $BC$ rồi so sánh hai tỉ số trên $AE$ và $AA'.$ Ý b): lần lượt tìm giao tuyến của $(\\alpha)$ với $(ABC)$ và với $(ABB'A').$",
+   "alt": "$P$ nằm ngoài đoạn $A'B',$ về phía $A'.$ Đường thẳng $HP$ đi qua $M$ vì $\\dfrac{AH}{AB}=\\dfrac{AM}{AA'},$ nên cũng có thể dùng hai tam giác đồng dạng $MA'P$ và $MAH{:}$ $A'P=\\dfrac12AH=\\dfrac13AB.$"
+  },
+  {
+   "id": "ct11-lqd-2627-tl4",
+   "t": "tl",
+   "topic": "Hình học không gian",
+   "dang": "11B13",
+   "tenDang": "Hai mặt phẳng song song, thiết diện của hình hộp chữ nhật",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 0.75,
+   "q": "Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có đáy là hình vuông cạnh bằng $a$ và $AA'=3a.$",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Chứng minh rằng $(AB'D')\\parallel(DBC').$",
+     "diem": null,
+     "dapAn": "Chứng minh $AB'\\parallel DC'$ và $B'D'\\parallel BD.$",
+     "steps": [
+      "$AD\\parallel B'C',$ $AD=B'C'$ nên $ADC'B'$ là hình bình hành, suy ra $AB'\\parallel DC'.$ Tương tự, $BB'D'D$ là hình bình hành nên $B'D'\\parallel BD.$",
+      "Hai đường thẳng $AB',$ $B'D'$ cắt nhau, cùng nằm trong $(AB'D')$ và cùng song song với $(DBC').$ Vậy $(AB'D')\\parallel(DBC').$"
+     ],
+     "cham": [
+      0,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Gọi $(\\beta)$ là mặt phẳng đi qua tâm $O$ của hình hộp và song song với $(AB'D').$ Xác định các đoạn giao tuyến của $(\\beta)$ với các mặt của hình hộp và tính theo $a$ diện tích đa giác tạo bởi các giao tuyến đó.",
+     "diem": null,
+     "dapAn": "Đa giác là lục giác có sáu đỉnh lần lượt là trung điểm của $AB,$ $BB',$ $B'C',$ $C'D',$ $D'D,$ $DA.$ Diện tích bằng $\\dfrac{3\\sqrt{19}}4a^2.$",
+     "steps": [
+      "Gọi $E,$ $F,$ $G,$ $H,$ $I,$ $K$ lần lượt là trung điểm của $AB,$ $BB',$ $B'C',$ $C'D',$ $D'D,$ $DA.$ Mặt phẳng $(\\beta)$ đi qua $O$ và song song với $B'D'$ nên cắt $(BB'D'D)$ theo đường thẳng $FI.$",
+      "$(\\beta)$ song song với $AB',$ $BC',$ $C'D,$ $AD'$ nên cắt bốn mặt bên theo các đoạn $EF,$ $FG,$ $HI,$ $IK$ (đường trung bình của các tam giác $ABB',$ $BB'C',$ $C'D'D,$ $ADD').$ $(\\beta)$ cắt hai mặt đáy theo các đoạn $KE$ và $GH.$ Đa giác cần tìm là lục giác $EFGHIK.$",
+      "Nối $O$ với sáu đỉnh, lục giác được chia thành $6$ tam giác. Mỗi tam giác có ba cạnh bằng một nửa ba cạnh của tam giác $AB'D'$ nên có diện tích bằng $\\dfrac14S_{AB'D'}.$",
+      "$AB'=AD'=\\sqrt{a^2+9a^2}=a\\sqrt{10}$ và $B'D'=a\\sqrt2.$ Đường cao kẻ từ $A$ của tam giác cân $AB'D'$ là $h=\\sqrt{10a^2-\\dfrac{a^2}2}=\\dfrac{a\\sqrt{38}}2.$",
+      "$S_{AB'D'}=\\dfrac12\\cdot a\\sqrt2\\cdot\\dfrac{a\\sqrt{38}}2=\\dfrac{a^2\\sqrt{19}}2,$ suy ra $S_{EFGHIK}=6\\cdot\\dfrac14\\cdot\\dfrac{a^2\\sqrt{19}}2=\\dfrac{3\\sqrt{19}}4a^2.$"
+     ],
+     "cham": [
+      0,
+      0.25,
+      0,
+      0,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý a): tìm hai cặp đường thẳng song song. Ý b): $O$ là trung điểm của đoạn nối trung điểm $BB'$ với trung điểm $DD'.$ Trên mỗi mặt, giao tuyến song song với một cạnh của tam giác $AB'D'$ hoặc $DBC'.$",
+   "alt": "Cách khác tính diện tích: kéo dài ba cạnh xen kẽ của lục giác được một tam giác đồng dạng với tam giác $AB'D'$ theo tỉ số $\\dfrac32,$ rồi bớt đi ba tam giác nhỏ ở ba góc (tỉ số $\\dfrac12).$ Ta được $\\dfrac94-3\\cdot\\dfrac14=\\dfrac32$ lần $S_{AB'D'}.$"
+  }
+ ],
+ "luuY": "Đọc từ ảnh chụp đề có nét bút của học sinh. Câu 5 trắc nghiệm: phương án A bị nét bút đè lên, đọc theo khoảng cách chữ là $7\\cdot4^n,$ không ảnh hưởng đến đáp án. Phần tự luận đề chỉ ghi điểm của cả câu ($0{,}75),$ điểm từng ý là chia tạm."
+}
