@@ -42,6 +42,7 @@ export async function whoIs(req) {
 const GROQ_CHU = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
 const GROQ_ANH = ['qwen/qwen3.8-27b'];   // trong các mẫu trên chỉ mẫu này đọc được ảnh
 const GROQ_TOKEN_PHUT = 7500;            // gói miễn phí cho 8.000 token mỗi phút, tính cả câu hỏi lẫn phần trả lời
+const CHO_IT_NHAT = 1500;                // phần trả lời ngắn hơn chừng này token thì dễ bị cắt giữa chừng
 const GROQ_MS = 30000;
 const groqKey = () => (process.env.GROQ_API_KEY || '').trim();
 export const coChat = () => coAI() || Boolean(groqKey());
@@ -87,7 +88,7 @@ function cacBuoc(messages, opt) {
   let groq = [];
   if (groqKey()) {
     const cho = Math.min(4500, Math.floor(GROQ_TOKEN_PHUT - uocToken(messages)));
-    if (cho >= 1500) groq = (coAnh(messages) ? GROQ_ANH : GROQ_CHU).map(model => ({ groq: true, model, ms: GROQ_MS, cho }));
+    if (cho >= CHO_IT_NHAT) groq = (coAnh(messages) ? GROQ_ANH : GROQ_CHU).map(model => ({ groq: true, model, ms: GROQ_MS, cho }));
   }
   if (!opt.nghi) return [...cf, ...groq];   // trò chuyện, gợi ý: Gemma trả lời nhanh là đủ, để dành Groq cho bài toán
   const nghi = cf.length && MODELS[0].includes('gemma-4') ? [{ model: MODELS[0], ms: NGHI_MS, nghi: true }] : [];
@@ -97,12 +98,20 @@ function cacBuoc(messages, opt) {
 // Bỏ phần nghĩ thầm nếu nó lọt vào câu trả lời.
 export const boNghi = s => s.replace(/<think>[\s\S]*?<\/think>/g, '').replace(/<\|channel>[\s\S]*?<channel\|>/g, '').trim();
 // Đưa công thức về $...$ trên một dòng, vì trang web chỉ nhận kiểu đó. Bỏ dấu > đầu dòng và đường kẻ ---.
+// Bảng thì đổi thành gạch đầu dòng, vì khung chat không vẽ được bảng.
+function boBang(s) {
+  const o = d => (d.trim().replace(/^\||\|$/g, '').match(/(?:\$[^$]*\$|[^|$])+/g) || []).map(x => x.trim());
+  return s.replace(/^[ \t]*\|.*\|[ \t]*\n[ \t]*\|[ \t:|-]+\|[ \t]*\n(?:[ \t]*\|.*\|[ \t]*(?:\n|$))+/gm, bang => {
+    const [dau, , ...hang] = bang.trim().split('\n'), ten = o(dau);
+    return hang.map(h => '- ' + o(h).map((c, k) => (ten[k] ? ten[k] + ': ' : '') + c).join('; ')).join('\n') + '\n';
+  });
+}
 export function chuanCongThuc(s) {
   const gon = (ct, lon) => { const t = ct.replace(/\s+/g, ' ').trim(); return t && '$' + (lon ? '\\displaystyle ' : '') + t + '$'; };
-  return s
+  return boBang(s
     .replace(/(?<!\\)\\\[([\s\S]*?)(?<!\\)\\\]/g, (_, c) => gon(c, true))
     .replace(/\$\$([\s\S]*?)\$\$/g, (_, c) => gon(c, true))
-    .replace(/(?<!\\)\\\(([\s\S]*?)(?<!\\)\\\)/g, (_, c) => gon(c))
+    .replace(/(?<!\\)\\\(([\s\S]*?)(?<!\\)\\\)/g, (_, c) => gon(c)))
     .replace(/^[ \t]*(?:-{3,}|\*{3,}|_{3,})[ \t]*$/gm, '').replace(/^[ \t]*>[ \t]?/gm, '')
     .replace(/\n[ \t]*\n(?:[ \t]*\n)+/g, '\n\n').trim();
 }
@@ -116,7 +125,8 @@ export async function hoiAI(messages, opt = {}) {
   let khongDung = 0;         // số câu trả lời không đúng khuôn; hai lần thì dừng để đỡ tốn lượt
   let hetCF = false, saiCF = false, saiGroq = false, groqBan = false;
   const t0 = Date.now(), tong = opt.nghi ? TOTAL_NGHI_MS : TOTAL_MS;
-  for (const b of cacBuoc(messages, opt)) {
+  const buoc = cacBuoc(messages, opt);
+  for (const b of buoc) {
     if (b.groq ? saiGroq : hetCF || saiCF) continue;
     if (b.doi) await new Promise(r => setTimeout(r, 1000));   // thử lại mẫu đầu một lần, phòng khi nó chỉ bận trong chốc lát
     const left = tong - (Date.now() - t0);
@@ -130,6 +140,11 @@ export async function hoiAI(messages, opt = {}) {
         const ma = /"code"\s*:\s*"?([\w-]{1,40})/.exec(t);
         errs.push(ten + ' ' + r.status + (ma ? ' ' + ma[1] : ''));
         if (b.groq) {
+          // Groq tính cả phần trả lời xin trước vào hạn mức phút. Xin quá phần còn lại thì xin ít đi rồi hỏi lại ngay (lần bị từ chối không tốn lượt).
+          const so = /Limit (\d+)(?:, Used (\d+))?, Requested (\d+)/i.exec(t);
+          if (so) errs[errs.length - 1] += ` ${so[1]}/${so[2] || 0}/${so[3]}`;
+          const bot = so && /per minute|\bTPM\b/i.test(t) ? b.cho + Number(so[1]) - Number(so[2] || 0) - Number(so[3]) - 50 : 0;
+          if (bot >= CHO_IT_NHAT && !b.lai) { buoc.splice(buoc.indexOf(b) + 1, 0, { ...b, cho: bot, lai: true }); continue; }
           if (r.status === 401) saiGroq = true;
           if (r.status === 429 && !/per day|\b(?:TPD|RPD)\b/i.test(t)) groqBan = true;   // chỉ quá nhanh trong phút này, chưa hết lượt ngày
           continue;
