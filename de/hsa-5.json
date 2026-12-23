@@ -1,0 +1,1208 @@
+{
+ "id": "hsa-de5",
+ "kind": "hsa",
+ "grade": 12,
+ "ki": 2,
+ "color": "#be123c",
+ "title": "HSA – Đề luyện số 5",
+ "sub": "Toán học và xử lí số liệu",
+ "min": 75,
+ "n": 50,
+ "qs": [
+  {
+   "id": "hsa5-ds1",
+   "t": "sa",
+   "topic": "Dãy số – cấp số",
+   "dang": "DAYSO",
+   "tenDang": "Dãy số, cấp số cộng, cấp số nhân",
+   "mang": "Dãy số – lượng giác",
+   "muc": 1,
+   "thucTe": false,
+   "ra": 50,
+   "q": "Tính $S=40^2-39^2+38^2-37^2+\\dots+2^2-1^2$.",
+   "a": 820,
+   "hint": "Ghép từng cặp và dùng $a^2-b^2=(a-b)(a+b)$ với $a-b=1$.",
+   "steps": [
+    "$40^2-39^2=40+39$, $38^2-37^2=38+37$, …, $2^2-1^2=2+1$.",
+    "$S=40+39+38+\\dots+2+1=\\dfrac{40\\cdot41}2=820$. Đáp án: **820**."
+   ],
+   "alt": "Thử với tổng ngắn: $4^2-3^2+2^2-1^2=10=1+2+3+4$."
+  },
+  {
+   "id": "hsa5-ml1",
+   "t": "sa",
+   "topic": "Mũ – logarit",
+   "dang": "ML",
+   "tenDang": "Mũ – logarit: biểu thức, phương trình, bất phương trình",
+   "mang": "Mũ – logarit, giới hạn, đạo hàm",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Bất phương trình $\\log_2^2(4x)-11\\log_2x+6\\le0$ có bao nhiêu nghiệm nguyên?",
+   "a": 29,
+   "hint": "Đặt $t=\\log_2x$. Khi đó $\\log_2(4x)=t+2$.",
+   "steps": [
+    "$(t+2)^2-11t+6\\le0\\iff t^2-7t+10\\le0\\iff2\\le t\\le5$.",
+    "$4\\le x\\le32$.",
+    "Số nghiệm nguyên: $32-4+1=29$. Đáp án: **29**."
+   ],
+   "alt": "$\\log_2^2(4x)$ là **bình phương** của $\\log_2(4x)$, không phải $2\\log_2(4x)$."
+  },
+  {
+   "id": "hsa5-md1",
+   "t": "mc",
+   "topic": "Đại số tổng hợp",
+   "dang": "TAPHOP",
+   "tenDang": "Mệnh đề, tập hợp",
+   "mang": "Đại số 10",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phủ định của mệnh đề \"Mọi học sinh lớp 10A đều biết bơi\" là",
+   "o": [
+    "Không có học sinh nào của lớp 10A biết bơi",
+    "Có ít nhất một học sinh lớp 10A biết bơi",
+    "Mọi học sinh lớp 10A đều không biết bơi",
+    "Có ít nhất một học sinh lớp 10A không biết bơi"
+   ],
+   "a": 3,
+   "hint": "Mệnh đề phủ định phải đúng khi mệnh đề ban đầu sai, và ngược lại.",
+   "steps": [
+    "Câu \"Mọi học sinh lớp 10A đều biết bơi\" sai ngay khi có một bạn không biết bơi.",
+    "Phủ định của \"với mọi $x$, $P(x)$\" là \"tồn tại $x$ để không $P(x)$\". Chọn **D**."
+   ],
+   "alt": "Giả sử đúng một nửa lớp biết bơi: khi đó câu ban đầu sai, câu \"Mọi học sinh đều không biết bơi\" cũng sai, nên câu này không phải là phủ định."
+  },
+  {
+   "id": "hsa5-lg1",
+   "t": "sa",
+   "topic": "Lượng giác",
+   "dang": "LG",
+   "tenDang": "Lượng giác: công thức, hàm số, phương trình",
+   "mang": "Dãy số – lượng giác",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tính $S=\\sin^21^\\circ+\\sin^22^\\circ+\\sin^23^\\circ+\\dots+\\sin^290^\\circ$. (Điền phân số tối giản.)",
+   "a": 45.5,
+   "ps": "91/2",
+   "hint": "$\\sin(90^\\circ-x)=\\cos x$. Ghép $\\sin^21^\\circ$ với $\\sin^289^\\circ$, $\\sin^22^\\circ$ với $\\sin^288^\\circ$, …",
+   "steps": [
+    "Có 44 cặp $(1^\\circ;89^\\circ)$, …, $(44^\\circ;46^\\circ)$, mỗi cặp có tổng $\\sin^2x+\\cos^2x=1$.",
+    "Còn lại $\\sin^245^\\circ=\\dfrac12$ và $\\sin^290^\\circ=1$.",
+    "$S=44+\\dfrac12+1=\\dfrac{91}2$. Đáp án: $\\dfrac{91}{2}$, nhập là **91/2**."
+   ],
+   "alt": "Hai số hạng lẻ cặp hay bị quên là $45^\\circ$ và $90^\\circ$."
+  },
+  {
+   "id": "hsa5-ml2",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML",
+   "tenDang": "Mũ – logarit: biểu thức, phương trình, bất phương trình",
+   "mang": "Mũ – logarit, giới hạn, đạo hàm",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tích tất cả các nghiệm của phương trình $\\log_2x\\cdot\\log_2(4x)=8$ bằng",
+   "o": [
+    "$\\dfrac{65}{16}$",
+    "$\\dfrac14$",
+    "$4$",
+    "$-8$"
+   ],
+   "a": 1,
+   "hint": "Đặt $t=\\log_2x$. Tích hai nghiệm $x_1x_2=2^{t_1+t_2}$.",
+   "steps": [
+    "$t(t+2)=8\\iff t^2+2t-8=0\\iff t=2$ hoặc $t=-4$.",
+    "$x_1=4$, $x_2=\\dfrac1{16}$, tích bằng $\\dfrac14$. Chọn **B**."
+   ],
+   "alt": "$-8$ là tích hai nghiệm $t$, không phải tích hai nghiệm $x$. $\\frac{65}{16}$ là tổng hai nghiệm $x$."
+  },
+  {
+   "id": "hsa5-ds2",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "DAYSO",
+   "tenDang": "Dãy số, cấp số cộng, cấp số nhân",
+   "mang": "Dãy số – lượng giác",
+   "muc": 1,
+   "thucTe": false,
+   "ra": 18,
+   "q": "Cấp số cộng $(u_n)$ có $u_3=7$ và $u_8=22$. Số 2026 là số hạng thứ mấy của cấp số cộng này?",
+   "o": [
+    "676",
+    "674",
+    "677",
+    "675"
+   ],
+   "a": 0,
+   "hint": "Từ $u_8-u_3=5d$ tìm công sai $d$.",
+   "steps": [
+    "$5d=22-7=15\\Rightarrow d=3$, $u_1=7-2\\cdot3=1$.",
+    "$u_n=1+3(n-1)=3n-2$.",
+    "$3n-2=2026\\iff n=676$. Chọn **A**."
+   ],
+   "alt": "Ra 675 là quên cộng 1: $\\dfrac{2026-1}3=675$ là số bước nhảy, còn số thứ tự là $675+1$."
+  },
+  {
+   "id": "hsa5-bc1",
+   "t": "mc",
+   "topic": "Đại số tổng hợp",
+   "dang": "BAC2",
+   "tenDang": "Hàm số bậc hai, tam thức, phương trình bậc hai",
+   "mang": "Đại số 10",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một vòi phun đặt ở độ cao 2,5 m so với mặt đất, tia nước phun ra có dạng parabol. Tia nước cao nhất là 4,5 m so với mặt đất, tại vị trí cách vòi 2 m theo phương ngang. Tia nước rơi xuống đất tại vị trí cách vòi bao xa theo phương ngang?",
+   "o": [
+    "6 m",
+    "5 m",
+    "4,5 m",
+    "4 m"
+   ],
+   "a": 1,
+   "hint": "Đặt trục $Oy$ đi qua vòi, $Ox$ là mặt đất. Parabol có đỉnh $(2;4{,}5)$.",
+   "steps": [
+    "$y=a(x-2)^2+4{,}5$, đi qua $(0;2{,}5)$: $4a+4{,}5=2{,}5\\Rightarrow a=-\\dfrac12$.",
+    "Chạm đất: $-\\dfrac12(x-2)^2+4{,}5=0\\iff(x-2)^2=9\\iff x=5$ (loại $x=-1$). Chọn **B**."
+   ],
+   "alt": "4 m là nơi tia nước trở lại độ cao 2,5 m, chưa chạm đất."
+  },
+  {
+   "id": "hsa5-lg2",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "LG",
+   "tenDang": "Lượng giác: công thức, hàm số, phương trình",
+   "mang": "Dãy số – lượng giác",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tổng tất cả các nghiệm thuộc đoạn $[0;2\\pi]$ của phương trình $\\sin2x=\\cos x$ bằng",
+   "o": [
+    "$3\\pi$",
+    "$\\dfrac{5\\pi}2$",
+    "$\\pi$",
+    "$2\\pi$"
+   ],
+   "a": 0,
+   "hint": "Viết $\\sin2x=2\\sin x\\cos x$ rồi đặt nhân tử chung, không chia hai vế cho $\\cos x$.",
+   "steps": [
+    "$\\cos x(2\\sin x-1)=0$.",
+    "$\\cos x=0$: $x=\\dfrac\\pi2$, $x=\\dfrac{3\\pi}2$. $\\sin x=\\dfrac12$: $x=\\dfrac\\pi6$, $x=\\dfrac{5\\pi}6$.",
+    "Tổng: $2\\pi+\\pi=3\\pi$. Chọn **A**."
+   ],
+   "alt": "Chia hai vế cho $\\cos x$ làm mất hai nghiệm, khi đó tổng chỉ còn $\\pi$."
+  },
+  {
+   "id": "hsa5-ml3",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML",
+   "tenDang": "Mũ – logarit: biểu thức, phương trình, bất phương trình",
+   "mang": "Mũ – logarit, giới hạn, đạo hàm",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Iốt-131 có chu kì bán rã 8 ngày: cứ sau 8 ngày, khối lượng còn lại một nửa. Cần ít nhất bao nhiêu ngày (số nguyên) để lượng iốt-131 còn lại ít hơn 5% lượng ban đầu?",
+   "o": [
+    "34",
+    "40",
+    "160",
+    "35"
+   ],
+   "a": 3,
+   "hint": "Sau $t$ ngày, tỉ lệ còn lại là $\\left(\\dfrac12\\right)^{t/8}$.",
+   "steps": [
+    "$\\left(\\dfrac12\\right)^{t/8}\\lt 0{,}05\\iff\\dfrac t8\\gt \\log_220$.",
+    "$t\\gt 8\\log_220\\approx34{,}58$. Vậy cần ít nhất 35 ngày. Chọn **D**."
+   ],
+   "alt": "Ước lượng: sau 32 ngày còn $\\frac1{16}=6{,}25\\%$, sau 40 ngày còn $3{,}1\\%$, nên đáp số nằm giữa 32 và 40."
+  },
+  {
+   "id": "hsa5-cd1",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "CD",
+   "tenDang": "Chuyển động: vận tốc, gia tốc, quãng đường",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Hai xe cùng xuất phát từ một vị trí, chạy cùng chiều trên một đường thẳng. Sau $t$ giây, tốc độ của xe I là $v_1(t)=10+0{,}5t$ (m/s), của xe II là $v_2(t)=1{,}5t$ (m/s). Trước khi xe II đuổi kịp xe I, khoảng cách lớn nhất giữa hai xe là",
+   "o": [
+    "100 m",
+    "300 m",
+    "50 m",
+    "75 m"
+   ],
+   "a": 2,
+   "hint": "Khoảng cách tăng khi xe I còn chạy nhanh hơn. Khoảng cách lớn nhất khi hai tốc độ bằng nhau.",
+   "steps": [
+    "$v_1=v_2\\iff10+0{,}5t=1{,}5t\\iff t=10$ (giây).",
+    "Khoảng cách khi đó: $\\displaystyle\\int_0^{10}\\left[v_1(t)-v_2(t)\\right]dt=\\int_0^{10}(10-t)\\,dt=50$ (m).",
+    "Xe II đuổi kịp xe I lúc $t=20$ giây, nên $t=10$ là trước khi gặp nhau. Chọn **C**."
+   ],
+   "alt": "300 m là quãng đường mỗi xe đã đi khi gặp nhau; 75 m là quãng đường xe II đi được sau 10 giây."
+  },
+  {
+   "id": "hsa5-gn2",
+   "t": "sa",
+   "topic": "Khảo sát hàm số",
+   "dang": "GTLN",
+   "tenDang": "Giá trị lớn nhất, nhỏ nhất; bài toán tối ưu",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tính tổng tất cả các giá trị thực của $m$ để giá trị lớn nhất của hàm số $y=\\left|x^2-4x+m\\right|$ trên đoạn $[0;3]$ bằng 10.",
+   "a": 4,
+   "hint": "Tìm giá trị lớn nhất, nhỏ nhất của $x^2-4x+m$ trên $[0;3]$ theo $m$ trước.",
+   "steps": [
+    "Trên $[0;3]$: $x^2-4x+m$ nhận giá trị từ $m-4$ (tại $x=2$) đến $m$ (tại $x=0$).",
+    "Giá trị lớn nhất của $|x^2-4x+m|$ là số lớn hơn trong $|m-4|$ và $|m|$.",
+    "$m=10$: hai số là $6$ và $10$, thoả mãn. $m-4=-10\\iff m=-6$: hai số là $10$ và $6$, thoả mãn.",
+    "Các giá trị $m=-10$, $m=14$ cho số lớn nhất bằng 14, loại. Tổng: $10+(-6)=4$. Đáp án: **4**."
+   ],
+   "alt": "Do đối xứng, hai giá trị $m$ luôn có trung bình cộng bằng 2 (giá trị $m$ làm $|m-4|=|m|$)."
+  },
+  {
+   "id": "hsa5-dd1",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "DONDIEU",
+   "tenDang": "Đơn điệu của hàm số (kể cả tìm tham số m)",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Có bao nhiêu số nguyên $m\\in[-10;10]$ để hàm số $y=\\dfrac{x^2+mx+4}{x-1}$ đồng biến trên khoảng $(3;+\\infty)$?",
+   "o": [
+    "10",
+    "9",
+    "6",
+    "12"
+   ],
+   "a": 0,
+   "hint": "Tính $y'$, viết tử số dưới dạng $(x-1)^2-(\\dots)$.",
+   "steps": [
+    "$y'=\\dfrac{x^2-2x-m-4}{(x-1)^2}=\\dfrac{(x-1)^2-(m+5)}{(x-1)^2}$.",
+    "Cần $m+5\\le(x-1)^2$ với mọi $x\\gt 3$. Khi $x\\gt 3$ thì $(x-1)^2\\gt 4$, nên $m+5\\le4\\iff m\\le-1$.",
+    "Trong $[-10;10]$ có 10 số: từ $-10$ đến $-1$. Chọn **A**."
+   ],
+   "alt": "Ra 6 là do đòi hàm số đồng biến trên cả $(-\\infty;1)$ và $(1;+\\infty)$, chặt hơn yêu cầu của đề."
+  },
+  {
+   "id": "hsa5-gn3",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "GTLN",
+   "tenDang": "Giá trị lớn nhất, nhỏ nhất; bài toán tối ưu",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một xưởng sản xuất $x$ sản phẩm mỗi tháng thì bán hết với giá $120-0{,}02x$ (nghìn đồng/sản phẩm). Tổng chi phí sản xuất $x$ sản phẩm là $C(x)=0{,}02x^2+40x+10\\,000$ (nghìn đồng). Để lợi nhuận lớn nhất, mỗi tháng xưởng cần sản xuất",
+   "o": [
+    "1500 sản phẩm",
+    "1000 sản phẩm",
+    "3000 sản phẩm",
+    "2000 sản phẩm"
+   ],
+   "a": 1,
+   "hint": "Lợi nhuận = doanh thu − chi phí. Doanh thu bằng giá bán nhân số sản phẩm.",
+   "steps": [
+    "$L(x)=x(120-0{,}02x)-(0{,}02x^2+40x+10\\,000)=-0{,}04x^2+80x-10\\,000$.",
+    "Tam thức bậc hai đạt giá trị lớn nhất tại $x=\\dfrac{80}{2\\cdot0{,}04}=1000$. Chọn **B**."
+   ],
+   "alt": "3000 sản phẩm làm **doanh thu** lớn nhất, nhưng khi đó chi phí cũng rất cao."
+  },
+  {
+   "id": "hsa5-gh1",
+   "t": "sa",
+   "topic": "Giới hạn – đạo hàm",
+   "dang": "GH",
+   "tenDang": "Giới hạn, hàm số liên tục",
+   "mang": "Mũ – logarit, giới hạn, đạo hàm",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một quả bóng cao su được thả từ độ cao 12 m xuống sàn. Mỗi lần chạm sàn, bóng nảy lên theo phương thẳng đứng đến độ cao bằng $\\dfrac23$ độ cao trước đó. Tổng quãng đường bóng đi được từ lúc thả đến khi dừng hẳn là bao nhiêu mét?",
+   "a": 60,
+   "hint": "Sau lần chạm sàn đầu tiên, mỗi độ cao được đi qua hai lần: đi lên và rơi xuống.",
+   "steps": [
+    "Lần rơi đầu: 12 m.",
+    "Các lần nảy có độ cao $8;\\ \\dfrac{16}3;\\ \\dots$ là cấp số nhân lùi vô hạn với công bội $\\dfrac23$, tổng: $\\dfrac8{1-\\frac23}=24$ m.",
+    "Quãng đường: $12+2\\cdot24=60$ (m). Đáp án: **60**."
+   ],
+   "alt": "Ra 36 là quên nhân đôi các lần nảy; ra 72 là nhân đôi cả lần rơi đầu tiên."
+  },
+  {
+   "id": "hsa5-dh1",
+   "t": "mc",
+   "topic": "Giới hạn – đạo hàm",
+   "dang": "DH",
+   "tenDang": "Đạo hàm (quy tắc, ý nghĩa)",
+   "mang": "Mũ – logarit, giới hạn, đạo hàm",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Thân nhiệt của một bệnh nhân sau $t$ giờ kể từ khi phát bệnh ($0\\le t\\le12$) là $T(t)=-0{,}1t^2+1{,}2t+37$ ($^\\circ$C). Tốc độ thay đổi thân nhiệt tại thời điểm $t=3$ là",
+   "o": [
+    "39,7 °C/giờ",
+    "0,9 °C/giờ",
+    "0,6 °C/giờ",
+    "1,2 °C/giờ"
+   ],
+   "a": 2,
+   "hint": "Tốc độ thay đổi tức thời tại $t=3$ là $T'(3)$.",
+   "steps": [
+    "$T'(t)=-0{,}2t+1{,}2$.",
+    "$T'(3)=0{,}6$ ($^\\circ$C/giờ), thân nhiệt đang tăng. Chọn **C**."
+   ],
+   "alt": "0,9 là tốc độ **trung bình** trong 3 giờ đầu. 39,7 là thân nhiệt lúc $t=3$."
+  },
+  {
+   "id": "hsa5-tp1",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "TP",
+   "tenDang": "Tích phân (tính toán, tính chất, hàm ẩn)",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tích phân $\\displaystyle\\int_{-1}^4\\left|x^2-2x-3\\right|dx$ bằng bao nhiêu?",
+   "a": 13,
+   "hint": "Xét dấu $x^2-2x-3$ trên $[-1;4]$ rồi tách thành hai tích phân.",
+   "steps": [
+    "$x^2-2x-3\\le0$ trên $[-1;3]$, $\\ge0$ trên $[3;4]$.",
+    "$\\displaystyle\\int_{-1}^3(-x^2+2x+3)\\,dx=\\dfrac{4^3}6=\\dfrac{32}3$.",
+    "$\\displaystyle\\int_3^4(x^2-2x-3)\\,dx=\\dfrac73$.",
+    "Tổng: $\\dfrac{32}3+\\dfrac73=13$. Đáp án: **13**."
+   ],
+   "alt": "Bỏ dấu giá trị tuyệt đối thì ra $-\\dfrac{25}3$. Tích phân của hàm không âm không thể âm."
+  },
+  {
+   "id": "hsa5-tc1",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "TC",
+   "tenDang": "Tiệm cận của đồ thị",
+   "mang": "Hàm số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Hai đường tiệm cận của đồ thị hàm số $y=\\dfrac{(m+1)x-5}{x-m}$ cắt nhau tại một điểm thuộc đường thẳng $y=2x-3$. Giá trị của $m$ là",
+   "o": [
+    "$-4$",
+    "$4$",
+    "$2$",
+    "$\\dfrac43$"
+   ],
+   "a": 1,
+   "hint": "Viết toạ độ giao điểm của hai tiệm cận theo $m$.",
+   "steps": [
+    "Tiệm cận đứng $x=m$, tiệm cận ngang $y=m+1$, giao điểm $I(m;m+1)$.",
+    "$I$ thuộc $y=2x-3$: $m+1=2m-3\\iff m=4$.",
+    "Với $m=4$: $y=\\dfrac{5x-5}{x-4}$, đúng là có hai tiệm cận. Chọn **B**."
+   ],
+   "alt": "Giao điểm hai tiệm cận cũng là tâm đối xứng của đồ thị, đề có thể hỏi theo cách này."
+  },
+  {
+   "id": "hsa5-tt1",
+   "t": "sa",
+   "topic": "Giới hạn – đạo hàm",
+   "dang": "TT",
+   "tenDang": "Tiếp tuyến của đồ thị",
+   "mang": "Mũ – logarit, giới hạn, đạo hàm",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong các tiếp tuyến của đồ thị hàm số $y=x^3-6x^2+9x+1$, tiếp tuyến có hệ số góc nhỏ nhất cắt trục tung tại điểm có tung độ bằng bao nhiêu?",
+   "a": 9,
+   "hint": "Hệ số góc là $y'(x)$. Tìm $x$ để $y'(x)$ nhỏ nhất.",
+   "steps": [
+    "$y'=3x^2-12x+9=3(x-2)^2-3\\ge-3$, nhỏ nhất tại $x=2$.",
+    "$y(2)=3$. Tiếp tuyến: $y=-3(x-2)+3=-3x+9$.",
+    "Cắt trục tung tại điểm có tung độ 9. Đáp án: **9**."
+   ],
+   "alt": "Với hàm bậc ba có $a\\gt 0$, tiếp tuyến có hệ số góc nhỏ nhất chính là tiếp tuyến tại điểm uốn ($y''=0$)."
+  },
+  {
+   "id": "hsa5-nh1",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "NH",
+   "tenDang": "Nguyên hàm",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 1,
+   "thucTe": false,
+   "q": "$\\displaystyle\\int x\\cos x\\,dx$ bằng",
+   "o": [
+    "$-x\\sin x+\\cos x+C$",
+    "$\\dfrac{x^2}2\\sin x+C$",
+    "$x\\sin x-\\cos x+C$",
+    "$x\\sin x+\\cos x+C$"
+   ],
+   "a": 3,
+   "hint": "Lấy đạo hàm từng phương án, xem phương án nào cho $x\\cos x$.",
+   "steps": [
+    "$(x\\sin x+\\cos x)'=\\sin x+x\\cos x-\\sin x=x\\cos x$.",
+    "Vậy $\\displaystyle\\int x\\cos x\\,dx=x\\sin x+\\cos x+C$. Chọn **D**."
+   ],
+   "alt": "Nguyên hàm của một tích không bằng tích các nguyên hàm, nên $\\dfrac{x^2}2\\sin x$ sai."
+  },
+  {
+   "id": "hsa5-gn4",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "GTLN",
+   "tenDang": "Giá trị lớn nhất, nhỏ nhất; bài toán tối ưu",
+   "mang": "Hàm số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hai số thực dương $x$, $y$ thoả mãn $\\log_2x+\\log_2y=\\log_2(x+4y)$. Giá trị nhỏ nhất của $x+y$ bằng",
+   "o": [
+    "9",
+    "8",
+    "16",
+    "10"
+   ],
+   "a": 0,
+   "hint": "Giả thiết cho $xy=x+4y$. Chia hai vế cho $xy$.",
+   "steps": [
+    "$xy=x+4y\\iff\\dfrac4x+\\dfrac1y=1$.",
+    "$x+y=(x+y)\\left(\\dfrac4x+\\dfrac1y\\right)=5+\\dfrac{4y}x+\\dfrac xy\\ge5+2\\sqrt4=9$.",
+    "Dấu bằng khi $x=2y$, tức $x=6$, $y=3$. Giá trị nhỏ nhất bằng 9. Chọn **A**."
+   ],
+   "alt": "Ra 8 là do dùng bất đẳng thức Cauchy hai lần: $xy\\ge4\\sqrt{xy}\\Rightarrow xy\\ge16$ rồi $x+y\\ge2\\sqrt{xy}\\ge8$. Hai dấu bằng ($x=4y$ và $x=y$) không xảy ra cùng lúc."
+  },
+  {
+   "id": "hsa5-tp2",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "TP",
+   "tenDang": "Tích phân (tính toán, tính chất, hàm ẩn)",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ liên tục trên $\\mathbb R$ thoả mãn $\\displaystyle\\int_1^4\\dfrac{f(\\sqrt x)}{\\sqrt x}\\,dx=6$ và $\\displaystyle\\int_0^{\\frac\\pi2}f(\\sin x)\\cos x\\,dx=5$. Giá trị $\\displaystyle\\int_0^2f(x)\\,dx$ bằng",
+   "o": [
+    "8",
+    "11",
+    "17",
+    "2"
+   ],
+   "a": 0,
+   "hint": "Đổi biến $t=\\sqrt x$ ở tích phân thứ nhất, $t=\\sin x$ ở tích phân thứ hai.",
+   "steps": [
+    "$t=\\sqrt x\\Rightarrow dt=\\dfrac{dx}{2\\sqrt x}$: $\\displaystyle\\int_1^4\\dfrac{f(\\sqrt x)}{\\sqrt x}\\,dx=2\\int_1^2f(t)\\,dt=6\\Rightarrow\\int_1^2f(t)\\,dt=3$.",
+    "$t=\\sin x\\Rightarrow dt=\\cos x\\,dx$: $\\displaystyle\\int_0^1f(t)\\,dt=5$.",
+    "$\\displaystyle\\int_0^2f(x)\\,dx=5+3=8$. Chọn **A**."
+   ],
+   "alt": "11 là quên chia 2 ở tích phân thứ nhất; 17 là nhân 2 thay vì chia 2."
+  },
+  {
+   "id": "hsa5-ud1",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "UDTP",
+   "tenDang": "Ứng dụng tích phân: diện tích, thể tích",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một viên gạch hình vuông cạnh 12 cm được trang trí bằng một bông hoa bốn cánh bằng nhau, tâm hoa là tâm viên gạch (hình vẽ). Trong hệ trục $Oxy$ có gốc là tâm viên gạch, mỗi đơn vị dài 1 cm, cánh hoa ở góc phần tư thứ nhất giới hạn bởi hai parabol $y=\\dfrac{x^2}6$ và $x=\\dfrac{y^2}6$. Diện tích bông hoa là bao nhiêu xentimét vuông?",
+   "fig": "<svg viewBox=\"0 0 228 215\" width=\"228\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"25.0\" y=\"25.0\" width=\"170\" height=\"170\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M110.0 110.0 L112.8 109.9 L115.7 109.6 L118.5 109.2 L121.3 108.5 L124.2 107.6 L127.0 106.6 L129.8 105.4 L132.7 104.0 L135.5 102.3 L138.3 100.6 L141.2 98.6 L144.0 96.4 L146.8 94.0 L149.7 91.5 L152.5 88.8 L155.3 85.8 L158.2 82.7 L161.0 79.4 L163.8 75.9 L166.7 72.2 L169.5 68.3 L172.3 64.3 L175.2 60.0 L178.0 55.6 L180.8 51.0 L183.7 46.2 L186.5 41.1 L189.3 36.0 L192.2 30.6 L195.0 25.0 L195.0 25.0 L189.4 27.8 L184.0 30.7 L178.9 33.5 L173.8 36.3 L169.0 39.2 L164.4 42.0 L160.0 44.8 L155.7 47.7 L151.7 50.5 L147.8 53.3 L144.1 56.2 L140.6 59.0 L137.3 61.8 L134.2 64.7 L131.2 67.5 L128.5 70.3 L126.0 73.2 L123.6 76.0 L121.4 78.8 L119.4 81.7 L117.7 84.5 L116.0 87.3 L114.6 90.2 L113.4 93.0 L112.4 95.8 L111.5 98.7 L110.8 101.5 L110.4 104.3 L110.1 107.2 L110.0 110.0Z\" fill=\"rgba(36,83,216,.2)\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1.8\"/><path d=\"M110.0 110.0 L112.8 110.1 L115.7 110.4 L118.5 110.8 L121.3 111.5 L124.2 112.4 L127.0 113.4 L129.8 114.6 L132.7 116.0 L135.5 117.7 L138.3 119.4 L141.2 121.4 L144.0 123.6 L146.8 126.0 L149.7 128.5 L152.5 131.2 L155.3 134.2 L158.2 137.3 L161.0 140.6 L163.8 144.1 L166.7 147.8 L169.5 151.7 L172.3 155.7 L175.2 160.0 L178.0 164.4 L180.8 169.0 L183.7 173.8 L186.5 178.9 L189.3 184.0 L192.2 189.4 L195.0 195.0 L195.0 195.0 L189.4 192.2 L184.0 189.3 L178.9 186.5 L173.8 183.7 L169.0 180.8 L164.4 178.0 L160.0 175.2 L155.7 172.3 L151.7 169.5 L147.8 166.7 L144.1 163.8 L140.6 161.0 L137.3 158.2 L134.2 155.3 L131.2 152.5 L128.5 149.7 L126.0 146.8 L123.6 144.0 L121.4 141.2 L119.4 138.3 L117.7 135.5 L116.0 132.7 L114.6 129.8 L113.4 127.0 L112.4 124.2 L111.5 121.3 L110.8 118.5 L110.4 115.7 L110.1 112.8 L110.0 110.0Z\" fill=\"rgba(36,83,216,.2)\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1.8\"/><path d=\"M110.0 110.0 L107.2 109.9 L104.3 109.6 L101.5 109.2 L98.7 108.5 L95.8 107.6 L93.0 106.6 L90.2 105.4 L87.3 104.0 L84.5 102.3 L81.7 100.6 L78.8 98.6 L76.0 96.4 L73.2 94.0 L70.3 91.5 L67.5 88.8 L64.7 85.8 L61.8 82.7 L59.0 79.4 L56.2 75.9 L53.3 72.2 L50.5 68.3 L47.7 64.3 L44.8 60.0 L42.0 55.6 L39.2 51.0 L36.3 46.2 L33.5 41.1 L30.7 36.0 L27.8 30.6 L25.0 25.0 L25.0 25.0 L30.6 27.8 L36.0 30.7 L41.1 33.5 L46.2 36.3 L51.0 39.2 L55.6 42.0 L60.0 44.8 L64.3 47.7 L68.3 50.5 L72.2 53.3 L75.9 56.2 L79.4 59.0 L82.7 61.8 L85.8 64.7 L88.8 67.5 L91.5 70.3 L94.0 73.2 L96.4 76.0 L98.6 78.8 L100.6 81.7 L102.3 84.5 L104.0 87.3 L105.4 90.2 L106.6 93.0 L107.6 95.8 L108.5 98.7 L109.2 101.5 L109.6 104.3 L109.9 107.2 L110.0 110.0Z\" fill=\"rgba(36,83,216,.2)\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1.8\"/><path d=\"M110.0 110.0 L107.2 110.1 L104.3 110.4 L101.5 110.8 L98.7 111.5 L95.8 112.4 L93.0 113.4 L90.2 114.6 L87.3 116.0 L84.5 117.7 L81.7 119.4 L78.8 121.4 L76.0 123.6 L73.2 126.0 L70.3 128.5 L67.5 131.2 L64.7 134.2 L61.8 137.3 L59.0 140.6 L56.2 144.1 L53.3 147.8 L50.5 151.7 L47.7 155.7 L44.8 160.0 L42.0 164.4 L39.2 169.0 L36.3 173.8 L33.5 178.9 L30.7 184.0 L27.8 189.4 L25.0 195.0 L25.0 195.0 L30.6 192.2 L36.0 189.3 L41.1 186.5 L46.2 183.7 L51.0 180.8 L55.6 178.0 L60.0 175.2 L64.3 172.3 L68.3 169.5 L72.2 166.7 L75.9 163.8 L79.4 161.0 L82.7 158.2 L85.8 155.3 L88.8 152.5 L91.5 149.7 L94.0 146.8 L96.4 144.0 L98.6 141.2 L100.6 138.3 L102.3 135.5 L104.0 132.7 L105.4 129.8 L106.6 127.0 L107.6 124.2 L108.5 121.3 L109.2 118.5 L109.6 115.7 L109.9 112.8 L110.0 110.0Z\" fill=\"rgba(36,83,216,.2)\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1.8\"/><line x1=\"11.0\" y1=\"110.0\" x2=\"223.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"110.0\" y1=\"209.0\" x2=\"110.0\" y2=\"9.0\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"221.0\" y=\"125.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">x</text><text x=\"100.0\" y=\"17.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">y</text><text x=\"101.0\" y=\"126.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">O</text><text x=\"198.0\" y=\"125.0\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">6</text><text x=\"116.0\" y=\"22.0\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">6</text></svg>",
+   "figAlt": "Viên gạch hình vuông cạnh 12, tâm O, bốn cánh hoa từ tâm tới bốn đỉnh, mỗi cánh giới hạn bởi hai parabol",
+   "a": 48,
+   "hint": "Tính diện tích một cánh hoa rồi nhân 4. Trong góc phần tư thứ nhất, $x=\\dfrac{y^2}6$ viết lại là $y=\\sqrt{6x}$.",
+   "steps": [
+    "Hai parabol cắt nhau tại $x=0$ và $x=6$.",
+    "Diện tích một cánh: $\\displaystyle\\int_0^6\\left(\\sqrt{6x}-\\dfrac{x^2}6\\right)dx=24-12=12\\ (\\text{cm}^2)$.",
+    "Cả bông hoa: $4\\cdot12=48\\ (\\text{cm}^2)$. Đáp án: **48**."
+   ],
+   "alt": "Mỗi cánh chiếm đúng $\\frac13$ hình vuông cạnh 6 chứa nó, nên cả bông hoa chiếm $\\frac13$ viên gạch: $\\frac{144}3=48$."
+  },
+  {
+   "id": "hsa5-gn1",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "GTLN",
+   "tenDang": "Giá trị lớn nhất, nhỏ nhất; bài toán tối ưu",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Đảo $B$ cách bờ biển thẳng 6 km, $C$ là điểm trên bờ gần đảo nhất. Trạm điện $A$ nằm trên bờ, cách $C$ 9 km. Người ta kéo dây từ $A$ dọc theo bờ đến điểm $M$ (giữa $A$ và $C$) rồi đi ngầm dưới biển thẳng đến $B$. Mỗi kilômét dây trên bờ giá 50 triệu đồng, dưới biển giá 130 triệu đồng. Chi phí nhỏ nhất là",
+   "o": [
+    "1230 triệu đồng",
+    "1406 triệu đồng",
+    "1170 triệu đồng",
+    "1200 triệu đồng"
+   ],
+   "a": 2,
+   "hint": "Đặt $CM=x$ ($0\\le x\\le9$). Khi đó $AM=9-x$, $MB=\\sqrt{x^2+36}$.",
+   "steps": [
+    "$T(x)=50(9-x)+130\\sqrt{x^2+36}$.",
+    "$T'(x)=-50+\\dfrac{130x}{\\sqrt{x^2+36}}=0\\iff13x=5\\sqrt{x^2+36}\\iff144x^2=900\\iff x=2{,}5$.",
+    "$T(2{,}5)=50\\cdot6{,}5+130\\cdot6{,}5=1170$ (triệu đồng).",
+    "So với hai đầu: $T(0)=1230$, $T(9)\\approx1406$. Nhỏ nhất là 1170 triệu đồng. Chọn **C**."
+   ],
+   "alt": "Tại điểm tối ưu, $\\cos\\widehat{CMB}=\\dfrac{50}{130}=\\dfrac5{13}$, đúng bằng tỉ số hai giá."
+  },
+  {
+   "id": "hsa5-tg1",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "TUONGGIAO",
+   "tenDang": "Đồ thị, tương giao, số nghiệm phương trình (hàm hợp)",
+   "mang": "Hàm số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hàm số bậc ba $y=f(x)$ có đồ thị như hình. Số nghiệm thực phân biệt của phương trình $\\left|f(x^2-4x+3)\\right|=1$ là",
+   "fig": "<svg viewBox=\"0 0 320 240\" width=\"320\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"22.0\" y1=\"143.1\" x2=\"298.0\" y2=\"143.1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"117.0\" y1=\"218.0\" x2=\"117.0\" y2=\"22.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M291.0 139.1 L298.0 143.1 L291.0 147.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M113.0 29.0 L117.0 22.0 L121.0 29.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"296.0\" y=\"160.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">x</text><text x=\"105.0\" y=\"32.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">y</text><text x=\"108.0\" y=\"158.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">O</text><line x1=\"71.8\" y1=\"143.1\" x2=\"71.8\" y2=\"171.9\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"71.8\" y1=\"171.9\" x2=\"207.5\" y2=\"171.9\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"207.5\" y1=\"143.1\" x2=\"207.5\" y2=\"171.9\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"117.0\" y1=\"56.6\" x2=\"252.8\" y2=\"56.6\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"252.8\" y1=\"143.1\" x2=\"252.8\" y2=\"56.6\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M66.0 207.6 L67.8 196.1 L69.5 185.1 L71.3 174.7 L73.0 164.8 L74.8 155.3 L76.5 146.4 L78.3 138.0 L80.0 130.1 L81.8 122.6 L83.5 115.6 L85.3 109.1 L87.0 102.9 L88.8 97.3 L90.5 92.0 L92.3 87.1 L94.0 82.7 L95.8 78.6 L97.5 74.9 L99.3 71.6 L101.0 68.7 L102.8 66.0 L104.5 63.8 L106.3 61.8 L108.0 60.2 L109.8 58.9 L111.5 57.9 L113.3 57.2 L115.0 56.8 L116.8 56.6 L118.5 56.7 L120.3 57.0 L122.0 57.6 L123.8 58.4 L125.5 59.5 L127.3 60.7 L129.0 62.1 L130.8 63.8 L132.5 65.6 L134.3 67.6 L136.0 69.7 L137.8 72.0 L139.5 74.4 L141.3 77.0 L143.0 79.7 L144.8 82.5 L146.5 85.4 L148.3 88.3 L150.0 91.4 L151.8 94.5 L153.5 97.7 L155.3 101.0 L157.0 104.2 L158.8 107.6 L160.5 110.9 L162.3 114.2 L164.0 117.6 L165.8 120.9 L167.5 124.2 L169.3 127.5 L171.0 130.7 L172.8 133.9 L174.5 137.1 L176.3 140.1 L178.0 143.1 L179.8 146.0 L181.5 148.8 L183.3 151.5 L185.0 154.0 L186.8 156.5 L188.5 158.8 L190.3 160.9 L192.0 162.9 L193.8 164.7 L195.5 166.3 L197.3 167.8 L199.0 169.0 L200.8 170.1 L202.5 170.9 L204.3 171.4 L206.0 171.8 L207.7 171.9 L209.5 171.7 L211.2 171.3 L213.0 170.6 L214.7 169.6 L216.5 168.2 L218.2 166.6 L220.0 164.7 L221.7 162.4 L223.5 159.8 L225.2 156.9 L227.0 153.5 L228.7 149.9 L230.5 145.8 L232.2 141.3 L234.0 136.5 L235.7 131.2 L237.5 125.5 L239.2 119.4 L241.0 112.9 L242.7 105.8 L244.5 98.4 L246.2 90.4 L248.0 82.0 L249.7 73.1 L251.5 63.7 L253.2 53.8 L255.0 43.4 L256.7 32.4\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"71.8\" y1=\"140.1\" x2=\"71.8\" y2=\"146.1\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"65.8\" y=\"134.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><line x1=\"207.5\" y1=\"140.1\" x2=\"207.5\" y2=\"146.1\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"207.5\" y=\"134.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><line x1=\"252.8\" y1=\"140.1\" x2=\"252.8\" y2=\"146.1\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"259.8\" y=\"160.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><line x1=\"114.0\" y1=\"56.6\" x2=\"120.0\" y2=\"56.6\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"103.0\" y=\"55.6\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><line x1=\"114.0\" y1=\"171.9\" x2=\"120.0\" y2=\"171.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"138.0\" y=\"189.9\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><circle cx=\"71.8\" cy=\"171.9\" r=\"3\" fill=\"currentColor\"/><circle cx=\"207.5\" cy=\"171.9\" r=\"3\" fill=\"currentColor\"/><circle cx=\"117.0\" cy=\"56.6\" r=\"3\" fill=\"currentColor\"/><circle cx=\"252.8\" cy=\"56.6\" r=\"3\" fill=\"currentColor\"/></svg>",
+   "figAlt": "Đồ thị hàm bậc ba qua (−1; −1), cực đại (0; 3), cực tiểu (2; −1) và qua (3; 3)",
+   "o": [
+    "7",
+    "10",
+    "9",
+    "8"
+   ],
+   "a": 2,
+   "hint": "Đặt $u=x^2-4x+3=(x-2)^2-1\\ge-1$. Mỗi giá trị $u$ cho mấy nghiệm $x$?",
+   "steps": [
+    "$u=-1$ cho 1 nghiệm $x=2$; mỗi $u\\gt -1$ cho 2 nghiệm $x$; $u\\lt -1$ không cho nghiệm.",
+    "$f(u)=1$: ba nghiệm $u_1\\in(-1;0)$, $u_2\\in(0;2)$, $u_3\\in(2;3)$, đều lớn hơn $-1$, cho 6 nghiệm $x$.",
+    "$f(u)=-1$: $u=-1$ (cho 1 nghiệm $x$) và $u=2$ (cho 2 nghiệm $x$).",
+    "Tổng: $6+1+2=9$. Chọn **C**."
+   ],
+   "alt": "Ra 10 là coi $u=-1$ cũng cho hai nghiệm. Số nghiệm lẻ khi có $u$ rơi đúng vào đỉnh parabol."
+  },
+  {
+   "id": "hsa5-ct1",
+   "t": "sa",
+   "topic": "Khảo sát hàm số",
+   "dang": "CUCTRI",
+   "tenDang": "Cực trị của hàm số (kể cả tìm tham số m)",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Có bao nhiêu số nguyên $m$ để đồ thị hàm số $y=x^3-3x^2+(m^2-30)x+1$ có hai điểm cực trị nằm về hai phía của trục tung?",
+   "a": 11,
+   "hint": "Hai điểm cực trị nằm về hai phía của $Oy$ khi phương trình $y'=0$ có hai nghiệm trái dấu.",
+   "steps": [
+    "$y'=3x^2-6x+m^2-30$.",
+    "Hai nghiệm trái dấu $\\iff3(m^2-30)\\lt 0\\iff m^2\\lt 30$.",
+    "$m\\in\\{-5;-4;\\dots;5\\}$, có 11 số. Đáp án: **11**."
+   ],
+   "alt": "Khi $ac\\lt 0$ thì tự động $\\Delta\\gt 0$, không cần xét thêm."
+  },
+  {
+   "id": "hsa5-mc1",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "MC",
+   "tenDang": "Oxyz: mặt cầu",
+   "mang": "Hình học Oxyz",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Coi Trái Đất là hình cầu tâm $O$, bán kính 6400 km. Trong hệ trục $Oxyz$ (đơn vị là bán kính Trái Đất), điểm có vĩ độ $\\varphi$ bắc, kinh độ $\\lambda$ đông có toạ độ $(\\cos\\varphi\\cos\\lambda;\\ \\cos\\varphi\\sin\\lambda;\\ \\sin\\varphi)$. Hai thành phố $A(45^\\circ\\text{B},0^\\circ\\text{Đ})$ và $B(45^\\circ\\text{B},90^\\circ\\text{Đ})$ cách nhau bao xa, nếu đi theo đường ngắn nhất trên mặt cầu (làm tròn đến hàng trăm)?",
+   "o": [
+    "7100 km",
+    "6400 km",
+    "10 100 km",
+    "6700 km"
+   ],
+   "a": 3,
+   "hint": "Đường ngắn nhất là cung của đường tròn lớn. Tính góc $\\widehat{AOB}$ bằng tích vô hướng.",
+   "steps": [
+    "$A\\left(\\dfrac{\\sqrt2}2;0;\\dfrac{\\sqrt2}2\\right)$, $B\\left(0;\\dfrac{\\sqrt2}2;\\dfrac{\\sqrt2}2\\right)$.",
+    "$\\cos\\widehat{AOB}=\\overrightarrow{OA}\\cdot\\overrightarrow{OB}=\\dfrac12\\Rightarrow\\widehat{AOB}=\\dfrac\\pi3$.",
+    "Độ dài cung: $6400\\cdot\\dfrac\\pi3\\approx6702$ (km). Chọn **D**."
+   ],
+   "alt": "7100 km là khi đi dọc theo vĩ tuyến $45^\\circ$: vĩ tuyến không phải đường ngắn nhất. 6400 km là độ dài dây cung, xuyên qua lòng đất."
+  },
+  {
+   "id": "hsa5-mp1",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "MP",
+   "tenDang": "Oxyz: mặt phẳng",
+   "mang": "Hình học Oxyz",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, mặt phẳng đi qua $A(2;-1;3)$ và vuông góc với đường thẳng $\\dfrac{x-1}1=\\dfrac y{-2}=\\dfrac{z+4}2$ có phương trình là",
+   "o": [
+    "$x-2y+2z-10=0$",
+    "$x-2y+2z-2=0$",
+    "$x-2y+2z+10=0$",
+    "$2x-y+3z-14=0$"
+   ],
+   "a": 0,
+   "hint": "Vectơ chỉ phương của đường thẳng là vectơ pháp tuyến của mặt phẳng.",
+   "steps": [
+    "$\\vec n=(1;-2;2)$.",
+    "$(x-2)-2(y+1)+2(z-3)=0\\iff x-2y+2z-10=0$. Chọn **A**."
+   ],
+   "alt": "Thay toạ độ $A$ vào từng phương án để kiểm tra: $2+2+6-10=0$."
+  },
+  {
+   "id": "hsa5-oz2",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "OXYZ",
+   "tenDang": "Oxyz: toạ độ điểm, vectơ, cực trị khoảng cách",
+   "mang": "Hình học Oxyz",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, đường thẳng đi qua $A(-4;1;3)$ và $B(6;5;-1)$ cắt mặt phẳng $(Oyz)$ tại $M$. Tỉ số $\\dfrac{MA}{MB}$ bằng",
+   "o": [
+    "$3$",
+    "$\\dfrac32$",
+    "$\\dfrac23$",
+    "$\\dfrac15$"
+   ],
+   "a": 2,
+   "hint": "Tỉ số $\\dfrac{MA}{MB}$ bằng tỉ số khoảng cách từ $A$ và từ $B$ đến mặt phẳng $(Oyz)$.",
+   "steps": [
+    "$d(A,(Oyz))=|x_A|=4$, $d(B,(Oyz))=|x_B|=6$.",
+    "$\\dfrac{MA}{MB}=\\dfrac46=\\dfrac23$. Chọn **C**."
+   ],
+   "alt": "Mặt phẳng $(Oyz)$ có phương trình $x=0$ nên chỉ dùng **hoành độ**. Lấy tung độ thì ra $\\frac15$, lấy cao độ thì ra 3."
+  },
+  {
+   "id": "hsa5-tv1",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "TTICH",
+   "tenDang": "Thể tích khối đa diện, tỉ số thể tích",
+   "mang": "Hình học không gian",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tứ diện $ABCD$ có $AB=CD=\\sqrt{13}$, $AC=BD=2\\sqrt5$, $AD=BC=5$. Thể tích khối tứ diện bằng",
+   "o": [
+    "4",
+    "12",
+    "8",
+    "24"
+   ],
+   "a": 2,
+   "hint": "Tứ diện có các cặp cạnh đối bằng nhau nằm vừa trong một hình hộp chữ nhật: mỗi cạnh tứ diện là đường chéo của một mặt.",
+   "steps": [
+    "Gọi ba kích thước hình hộp là $x,y,z$: $x^2+y^2=13$, $x^2+z^2=20$, $y^2+z^2=25$.",
+    "Cộng lại: $x^2+y^2+z^2=29$, suy ra $z=4$, $y=3$, $x=2$.",
+    "Tứ diện bằng hình hộp bỏ đi 4 góc, mỗi góc bằng $\\dfrac16$ thể tích hộp: $V=\\dfrac13xyz=\\dfrac13\\cdot24=8$. Chọn **C**."
+   ],
+   "alt": "24 là thể tích cả hình hộp."
+  },
+  {
+   "id": "hsa5-hl1",
+   "t": "mc",
+   "topic": "Hình học phẳng, Oxy",
+   "dang": "HTL",
+   "tenDang": "Hệ thức lượng trong tam giác, đo đạc, hình học phẳng",
+   "mang": "Hình học phẳng, Oxy",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Một viên gạch lát sân có dạng hình lục giác đều cạnh 20 cm. Diện tích viên gạch là",
+   "o": [
+    "$1200\\sqrt3\\ \\text{cm}^2$",
+    "$300\\sqrt3\\ \\text{cm}^2$",
+    "$1200\\ \\text{cm}^2$",
+    "$600\\sqrt3\\ \\text{cm}^2$"
+   ],
+   "a": 3,
+   "hint": "Lục giác đều chia được thành 6 tam giác đều có cạnh bằng cạnh lục giác.",
+   "steps": [
+    "Diện tích một tam giác đều cạnh 20: $\\dfrac{20^2\\sqrt3}4=100\\sqrt3\\ (\\text{cm}^2)$.",
+    "Viên gạch: $6\\cdot100\\sqrt3=600\\sqrt3\\approx1039\\ (\\text{cm}^2)$. Chọn **D**."
+   ],
+   "alt": "Ước lượng: đường tròn ngoại tiếp bán kính 20 có diện tích khoảng 1257 cm², viên gạch phải nhỏ hơn một chút."
+  },
+  {
+   "id": "hsa5-ox1",
+   "t": "mc",
+   "topic": "Hình học phẳng, Oxy",
+   "dang": "OXY",
+   "tenDang": "Toạ độ Oxy: đường thẳng, đường tròn, conic",
+   "mang": "Hình học phẳng, Oxy",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng $Oxy$, cho đường tròn $(C):(x-1)^2+(y-2)^2=25$ và điểm $M(3;3)$. Đường thẳng qua $M$ cắt $(C)$ tại $A$, $B$ sao cho $M$ là trung điểm $AB$ có phương trình là",
+   "o": [
+    "$2x-y-3=0$",
+    "$2x+y-4=0$",
+    "$2x+y-9=0$",
+    "$x-2y+3=0$"
+   ],
+   "a": 2,
+   "hint": "Đường nối tâm với trung điểm dây cung thì vuông góc với dây cung.",
+   "steps": [
+    "Tâm $I(1;2)$, $\\overrightarrow{IM}=(2;1)$.",
+    "$AB$ đi qua $M(3;3)$ và vuông góc với $IM$: $2(x-3)+(y-3)=0\\iff2x+y-9=0$. Chọn **C**."
+   ],
+   "alt": "$x-2y+3=0$ là đường thẳng $IM$, song song với phương của $\\overrightarrow{IM}$ chứ không vuông góc."
+  },
+  {
+   "id": "hsa5-mc2",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "MC",
+   "tenDang": "Oxyz: mặt cầu",
+   "mang": "Hình học Oxyz",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, mặt cầu $(S):(x-1)^2+(y-2)^2+(z+1)^2=25$ cắt đường thẳng $d:\\dfrac{x-4}1=\\dfrac{y-5}2=\\dfrac{z+1}{-2}$ tại hai điểm $A$, $B$. Độ dài đoạn $AB$ bằng",
+   "o": [
+    "$2\\sqrt{34}$",
+    "4",
+    "6",
+    "8"
+   ],
+   "a": 3,
+   "hint": "Tính khoảng cách $h$ từ tâm mặt cầu đến $d$, rồi $AB=2\\sqrt{R^2-h^2}$.",
+   "steps": [
+    "$I(1;2;-1)$, $R=5$. Lấy $M(4;5;-1)\\in d$, $\\vec u=(1;2;-2)$, $\\overrightarrow{IM}=(3;3;0)$.",
+    "$[\\overrightarrow{IM},\\vec u]=(-6;6;3)$, độ dài 9; $h=\\dfrac93=3$.",
+    "$AB=2\\sqrt{25-9}=8$. Chọn **D**."
+   ],
+   "alt": "4 là nửa độ dài $AB$. $2\\sqrt{34}$ là do cộng $R^2+h^2$."
+  },
+  {
+   "id": "hsa5-oz1",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "OXYZ",
+   "tenDang": "Oxyz: toạ độ điểm, vectơ, cực trị khoảng cách",
+   "mang": "Hình học Oxyz",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, cho $A(3;4;8)$ và $B(1;1;-2)$. Điểm $M$ di động trên mặt phẳng $(Oxy)$. Giá trị lớn nhất của $|MA-MB|$ bằng bao nhiêu?",
+   "a": 7,
+   "hint": "$A$ và $B$ nằm khác phía so với $(Oxy)$. Lấy điểm $B'$ đối xứng với $B$ qua $(Oxy)$ thì $MB=MB'$.",
+   "steps": [
+    "$B'(1;1;2)$, cùng phía với $A$.",
+    "$|MA-MB|=|MA-MB'|\\le AB'$, dấu bằng khi $M$ là giao điểm của đường thẳng $AB'$ với $(Oxy)$.",
+    "$AB'=\\sqrt{2^2+3^2+6^2}=7$. Đáp án: **7**."
+   ],
+   "alt": "Đường thẳng $AB'$ không song song với $(Oxy)$ (hai cao độ 8 và 2 khác nhau) nên điểm $M$ như vậy có tồn tại."
+  },
+  {
+   "id": "hsa5-dt1",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "DTH",
+   "tenDang": "Oxyz: đường thẳng",
+   "mang": "Hình học Oxyz",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, khoảng cách giữa hai đường thẳng $d_1:\\dfrac{x-1}1=\\dfrac y2=\\dfrac{z-2}2$ và $d_2:\\dfrac{x-4}2=\\dfrac{y+1}1=\\dfrac{z-6}{-2}$ bằng",
+   "o": [
+    "$\\sqrt{26}$",
+    "12",
+    "$\\dfrac43$",
+    "4"
+   ],
+   "a": 3,
+   "hint": "Dùng công thức $d=\\dfrac{\\left|[\\vec u_1,\\vec u_2]\\cdot\\overrightarrow{M_1M_2}\\right|}{\\left|[\\vec u_1,\\vec u_2]\\right|}$.",
+   "steps": [
+    "$\\vec u_1=(1;2;2)$, $\\vec u_2=(2;1;-2)$, $[\\vec u_1,\\vec u_2]=(-6;6;-3)$, độ dài bằng 9.",
+    "$M_1(1;0;2)$, $M_2(4;-1;6)$, $\\overrightarrow{M_1M_2}=(3;-1;4)$.",
+    "$d=\\dfrac{|-18-6-12|}9=\\dfrac{36}9=4$. Chọn **D**."
+   ],
+   "alt": "$\\sqrt{26}$ là độ dài $M_1M_2$, luôn lớn hơn hoặc bằng khoảng cách giữa hai đường thẳng."
+  },
+  {
+   "id": "hsa5-kc1",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "KC",
+   "tenDang": "Khoảng cách trong hình không gian",
+   "mang": "Hình học không gian",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$, tam giác $SAB$ đều và nằm trong mặt phẳng vuông góc với đáy. Khoảng cách từ $A$ đến mặt phẳng $(SCD)$ bằng",
+   "o": [
+    "$\\dfrac{a\\sqrt7}3$",
+    "$\\dfrac{a\\sqrt3}2$",
+    "$\\dfrac{a\\sqrt{21}}7$",
+    "$\\dfrac{a\\sqrt{21}}{14}$"
+   ],
+   "a": 2,
+   "hint": "Gọi $H$ là trung điểm $AB$. Vì $AB\\parallel CD$ nên $d(A,(SCD))=d(H,(SCD))$.",
+   "steps": [
+    "$SH\\perp(ABCD)$, $SH=\\dfrac{a\\sqrt3}2$.",
+    "Gọi $K$ là trung điểm $CD$, $HK=a$, $CD\\perp(SHK)$.",
+    "$d(H,(SCD))=\\dfrac{SH\\cdot HK}{\\sqrt{SH^2+HK^2}}=\\dfrac{\\frac{a\\sqrt3}2\\cdot a}{\\frac{a\\sqrt7}2}=\\dfrac{a\\sqrt{21}}7$. Chọn **C**."
+   ],
+   "alt": "$\\frac{a\\sqrt3}2$ là khoảng cách từ $A$ đến $(SBC)$."
+  },
+  {
+   "id": "hsa5-hk1",
+   "t": "sa",
+   "topic": "Hình học không gian",
+   "dang": "HKG",
+   "tenDang": "Quan hệ song song, vuông góc; góc; thiết diện",
+   "mang": "Hình học không gian",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy là hình bình hành. $M$ là trung điểm $SC$, $N$ thuộc cạnh $SB$ sao cho $SN=\\dfrac34SB$. Mặt phẳng $(AMN)$ cắt cạnh $SD$ tại $P$. Tỉ số $\\dfrac{SP}{SD}$ bằng bao nhiêu? (Điền phân số tối giản.)",
+   "a": 0.6,
+   "ps": "3/5",
+   "hint": "Ba đường thẳng $AM$, $NP$, $SO$ ($O$ là tâm đáy) cắt nhau tại một điểm $I$. Tính $\\dfrac{SI}{SO}$ trước.",
+   "steps": [
+    "$I=AM\\cap SO$ là trọng tâm tam giác $SAC$ nên $\\dfrac{SO}{SI}=\\dfrac32$.",
+    "Trong tam giác $SBD$ với trung tuyến $SO$ và đường thẳng $NP$ qua $I$: $\\dfrac{SB}{SN}+\\dfrac{SD}{SP}=2\\cdot\\dfrac{SO}{SI}=3$.",
+    "$\\dfrac{SD}{SP}=3-\\dfrac43=\\dfrac53\\Rightarrow\\dfrac{SP}{SD}=\\dfrac35$. Đáp án: $\\dfrac{3}{5}$, nhập là **3/5**."
+   ],
+   "alt": "Công thức cần nhớ khi đáy là hình bình hành: $\\dfrac{SA}{SA_1}+\\dfrac{SC}{SC_1}=\\dfrac{SB}{SB_1}+\\dfrac{SD}{SD_1}$."
+  },
+  {
+   "id": "hsa5-nt1",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "NTC",
+   "tenDang": "Khối nón, trụ, cầu; mặt cầu ngoại tiếp",
+   "mang": "Hình học không gian",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, $SA=2\\sqrt5$, $BC=2\\sqrt3$ và $\\widehat{BAC}=120^\\circ$. Diện tích mặt cầu ngoại tiếp hình chóp bằng",
+   "o": [
+    "$16\\pi$",
+    "$9\\pi$",
+    "$96\\pi$",
+    "$36\\pi$"
+   ],
+   "a": 3,
+   "hint": "Tính bán kính $r$ của đường tròn ngoại tiếp tam giác $ABC$ bằng định lí sin, rồi $R^2=r^2+\\left(\\dfrac{SA}2\\right)^2$.",
+   "steps": [
+    "$r=\\dfrac{BC}{2\\sin A}=\\dfrac{2\\sqrt3}{2\\cdot\\frac{\\sqrt3}2}=2$.",
+    "$R^2=2^2+(\\sqrt5)^2=9\\Rightarrow R=3$.",
+    "$S=4\\pi R^2=36\\pi$. Chọn **D**."
+   ],
+   "alt": "$96\\pi$ là do cộng cả $SA^2$ thay vì $\\left(\\frac{SA}2\\right)^2$."
+  },
+  {
+   "id": "hsa5-xs2",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS",
+   "tenDang": "Xác suất cổ điển, quy tắc cộng – nhân xác suất",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 3,
+   "thucTe": true,
+   "q": "An và Bình lần lượt ném bóng vào rổ, An ném trước, ai ném trúng trước thì thắng và trò chơi dừng. Mỗi lần ném, An trúng với xác suất $\\dfrac13$, Bình trúng với xác suất $\\dfrac14$, các lần ném độc lập. Xác suất để An thắng là",
+   "o": [
+    "$\\dfrac13$",
+    "$\\dfrac23$",
+    "$\\dfrac47$",
+    "$\\dfrac12$"
+   ],
+   "a": 1,
+   "hint": "An thắng ở lượt 1, hoặc cả hai trượt rồi An thắng ở lượt 2, …. Đây là tổng một cấp số nhân lùi vô hạn.",
+   "steps": [
+    "Một vòng (mỗi người ném một lần) mà cả hai đều trượt có xác suất $\\dfrac23\\cdot\\dfrac34=\\dfrac12$.",
+    "$P=\\dfrac13+\\dfrac12\\cdot\\dfrac13+\\left(\\dfrac12\\right)^2\\cdot\\dfrac13+\\dots=\\dfrac{\\frac13}{1-\\frac12}=\\dfrac23$. Chọn **B**."
+   ],
+   "alt": "Cách ngắn: gọi $p$ là xác suất An thắng. Sau một vòng cả hai trượt, trò chơi trở lại như đầu, nên $p=\\dfrac13+\\dfrac12p$, suy ra $p=\\dfrac23$."
+  },
+  {
+   "id": "hsa5-db1",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "DOCBD",
+   "tenDang": "Đọc bảng số liệu, biểu đồ",
+   "mang": "Thống kê, số liệu",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Biểu đồ cho biết số lượt khách (nghìn lượt) đến một khu du lịch trong năm năm. So với năm liền trước, số lượt khách của năm nào có tỉ lệ phần trăm tăng cao nhất?",
+   "fig": "<svg viewBox=\"0 0 340 220\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"50.4\" y=\"143.3\" width=\"37.1\" height=\"41.7\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"69.0\" y=\"138.3\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">20</text><text x=\"69.0\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2021</text><rect x=\"108.4\" y=\"126.7\" width=\"37.1\" height=\"58.3\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"127.0\" y=\"121.7\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">28</text><text x=\"127.0\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2022</text><rect x=\"166.4\" y=\"97.5\" width=\"37.1\" height=\"87.5\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"185.0\" y=\"92.5\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">42</text><text x=\"185.0\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2023</text><rect x=\"224.4\" y=\"64.2\" width=\"37.1\" height=\"120.8\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"243.0\" y=\"59.2\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">58</text><text x=\"243.0\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2024</text><rect x=\"282.4\" y=\"35.0\" width=\"37.1\" height=\"150.0\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"301.0\" y=\"30.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">72</text><text x=\"301.0\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2025</text><line x1=\"38.0\" y1=\"185.0\" x2=\"332.0\" y2=\"185.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"38.0\" y1=\"14.0\" x2=\"38.0\" y2=\"185.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg>",
+   "figAlt": "Biểu đồ cột: 2021: 20; 2022: 28; 2023: 42; 2024: 58; 2025: 72 (nghìn lượt)",
+   "o": [
+    "2023",
+    "2025",
+    "2024",
+    "2022"
+   ],
+   "a": 0,
+   "hint": "Tính tỉ số giữa số khách năm sau và năm trước.",
+   "steps": [
+    "2022: $\\dfrac{28}{20}=1{,}4$ (tăng 40%). 2023: $\\dfrac{42}{28}=1{,}5$ (tăng 50%).",
+    "2024: $\\dfrac{58}{42}\\approx1{,}38$ (tăng 38%). 2025: $\\dfrac{72}{58}\\approx1{,}24$ (tăng 24%).",
+    "Cao nhất là năm 2023. Chọn **A**."
+   ],
+   "alt": "Năm 2024 tăng nhiều nhất về **số lượt** (16 nghìn), nhưng câu hỏi là tỉ lệ phần trăm."
+  },
+  {
+   "id": "hsa5-xs3",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS",
+   "tenDang": "Xác suất cổ điển, quy tắc cộng – nhân xác suất",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Chọn ngẫu nhiên một số tự nhiên có ba chữ số $\\overline{abc}$. Xác suất để $a\\le b\\le c$ là",
+   "o": [
+    "$\\dfrac2{15}$",
+    "$\\dfrac{11}{60}$",
+    "$\\dfrac7{75}$",
+    "$\\dfrac{11}{75}$"
+   ],
+   "a": 1,
+   "hint": "Vì $a\\ge1$ nên cả ba chữ số thuộc $\\{1;\\dots;9\\}$. Chia trường hợp theo số chữ số khác nhau.",
+   "steps": [
+    "$n(\\Omega)=900$.",
+    "Ba chữ số khác nhau: $C_9^3=84$. Đúng hai chữ số khác nhau: $C_9^2\\cdot2=72$ (dạng $aac$ hoặc $acc$). Ba chữ số bằng nhau: 9.",
+    "Tổng: $84+72+9=165$. $P=\\dfrac{165}{900}=\\dfrac{11}{60}$. Chọn **B**."
+   ],
+   "alt": "$\\frac7{75}$ ứng với $a\\lt b\\lt c$. Đếm nhanh: đặt $b_1=b+1$, $c_1=c+2$ thì $a\\lt b_1\\lt c_1$ trong $\\{1;\\dots;11\\}$, có $C_{11}^3=165$ cách."
+  },
+  {
+   "id": "hsa5-dm1",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "DEM",
+   "tenDang": "Tổ hợp – bài toán đếm",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Trong một giải cờ, hai người chơi bất kì đều đấu với nhau đúng một ván. Cả giải có 105 ván đấu. Giải cờ có bao nhiêu người chơi?",
+   "a": 15,
+   "hint": "Mỗi ván đấu ứng với một cách chọn 2 người.",
+   "steps": [
+    "$C_n^2=\\dfrac{n(n-1)}2=105\\iff n^2-n-210=0$.",
+    "$n=15$ (loại $n=-14$). Đáp án: **15**."
+   ],
+   "alt": "Tìm hai số tự nhiên liên tiếp có tích 210: $14\\cdot15$."
+  },
+  {
+   "id": "hsa5-xs1",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS",
+   "tenDang": "Xác suất cổ điển, quy tắc cộng – nhân xác suất",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Năm hành khách lên một đoàn tàu có ba toa, mỗi người chọn ngẫu nhiên một toa, độc lập với nhau. Xác suất để toa nào cũng có ít nhất một người trong năm hành khách đó là",
+   "o": [
+    "$\\dfrac{20}{81}$",
+    "$\\dfrac{50}{81}$",
+    "$\\dfrac{31}{81}$",
+    "$\\dfrac{49}{81}$"
+   ],
+   "a": 1,
+   "hint": "Tính số cách chọn có toa trống. Cẩn thận: trường hợp có hai toa trống bị tính lặp.",
+   "steps": [
+    "$n(\\Omega)=3^5=243$.",
+    "Số cách để một toa đã định bị trống: $2^5=32$, có 3 toa: $96$. Các cách cả năm người vào cùng một toa (3 cách) đã bị tính hai lần.",
+    "Số cách có toa trống: $96-3=93$.",
+    "$P=1-\\dfrac{93}{243}=\\dfrac{150}{243}=\\dfrac{50}{81}$. Chọn **B**."
+   ],
+   "alt": "Cách khác: chia người theo kiểu $3+1+1$ (60 cách) hoặc $2+2+1$ (90 cách), tổng 150 cách."
+  },
+  {
+   "id": "hsa5-lo1",
+   "t": "mc",
+   "topic": "Logic – số học",
+   "dang": "LOGIC",
+   "tenDang": "Tư duy logic, số học, quy luật, trò chơi",
+   "mang": "Logic – số học",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Có 80 đồng xu giống hệt nhau về hình dạng, trong đó đúng một đồng nhẹ hơn các đồng còn lại. Chỉ dùng cân hai đĩa (không có quả cân), cần ít nhất bao nhiêu lần cân để chắc chắn tìm ra đồng xu nhẹ?",
+   "o": [
+    "4",
+    "3",
+    "5",
+    "6"
+   ],
+   "a": 0,
+   "hint": "Mỗi lần cân có ba kết quả: đĩa trái nhẹ, đĩa phải nhẹ, hoặc thăng bằng. Nên chia các đồng xu thành ba phần.",
+   "steps": [
+    "Mỗi lần cân thu hẹp nhiều nhất còn một phần ba: $n$ lần cân phân biệt được nhiều nhất $3^n$ đồng xu.",
+    "$3^3=27\\lt 80\\le81=3^4$ nên cần ít nhất 4 lần.",
+    "Cách cân: chia $27+27+26$, rồi $9+9+9$ (hoặc $9+9+8$), rồi $3+3+3$, rồi $1+1+1$. Đủ 4 lần. Chọn **A**."
+   ],
+   "alt": "Chia đôi mỗi lần ($40+40$, $20+20$, …) có thể mất tới 6 lần, vì bỏ phí kết quả \"thăng bằng\"."
+  },
+  {
+   "id": "hsa5-lo2",
+   "t": "sa",
+   "topic": "Logic – số học",
+   "dang": "LOGIC",
+   "tenDang": "Tư duy logic, số học, quy luật, trò chơi",
+   "mang": "Logic – số học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Viết liền nhau các số tự nhiên từ 1 đến 2026 ta được một dãy chữ số $123456789101112\\ldots20252026$. Dãy này có bao nhiêu chữ số?",
+   "a": 6997,
+   "hint": "Đếm riêng các số có 1, 2, 3, 4 chữ số.",
+   "steps": [
+    "Số có 1 chữ số: 9 số, 9 chữ số. Số có 2 chữ số: 90 số, 180 chữ số.",
+    "Số có 3 chữ số: 900 số, 2700 chữ số. Số có 4 chữ số (từ 1000 đến 2026): 1027 số, 4108 chữ số.",
+    "Tổng: $9+180+2700+4108=6997$. Đáp án: **6997**."
+   ],
+   "alt": "Từ 1000 đến 2026 có $2026-1000+1=1027$ số, đừng quên cộng 1."
+  },
+  {
+   "id": "hsa5-bb1",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XSDK",
+   "tenDang": "Xác suất có điều kiện, toàn phần, Bayes",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    45,
+    47
+   ],
+   "chung": "Một bệnh có 1% dân số mắc. Người ta dùng một loại xét nghiệm nhanh: người mắc bệnh cho kết quả dương tính với xác suất 0,99; người không mắc bệnh cho kết quả dương tính với xác suất 0,05.",
+   "q": "Chọn ngẫu nhiên một người để xét nghiệm. Xác suất người đó có kết quả dương tính là",
+   "o": [
+    "0,0099",
+    "0,0594",
+    "0,0495",
+    "0,5"
+   ],
+   "a": 1,
+   "hint": "Dùng công thức xác suất toàn phần với hai trường hợp: mắc bệnh và không mắc bệnh.",
+   "steps": [
+    "$P(+)=0{,}01\\cdot0{,}99+0{,}99\\cdot0{,}05=0{,}0099+0{,}0495=0{,}0594$. Chọn **B**."
+   ],
+   "alt": "Phần lớn kết quả dương tính (0,0495 trong 0,0594) đến từ người **không** mắc bệnh, vì nhóm này đông hơn nhiều."
+  },
+  {
+   "id": "hsa5-bb2",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "XSDK",
+   "tenDang": "Xác suất có điều kiện, toàn phần, Bayes",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    45,
+    47
+   ],
+   "chung": "Một bệnh có 1% dân số mắc. Người ta dùng một loại xét nghiệm nhanh: người mắc bệnh cho kết quả dương tính với xác suất 0,99; người không mắc bệnh cho kết quả dương tính với xác suất 0,05.",
+   "q": "Một người có kết quả dương tính. Xác suất người đó thực sự mắc bệnh là bao nhiêu? (Điền phân số tối giản.)",
+   "a": 0.16666666666666666,
+   "ps": "1/6",
+   "hint": "Dùng công thức Bayes.",
+   "steps": [
+    "Xác suất mắc bệnh khi đã biết dương tính: $\\dfrac{0{,}01\\cdot0{,}99}{0{,}0594}=\\dfrac{0{,}0099}{0{,}0594}=\\dfrac16$. Đáp án: $\\dfrac{1}{6}$, nhập là **1/6**."
+   ],
+   "alt": "Hình dung 10 000 người: 100 người bệnh có 99 dương tính; 9900 người không bệnh có 495 dương tính. Tỉ lệ $\\dfrac{99}{99+495}=\\dfrac16$."
+  },
+  {
+   "id": "hsa5-bb3",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XSDK",
+   "tenDang": "Xác suất có điều kiện, toàn phần, Bayes",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 3,
+   "thucTe": true,
+   "nhom": [
+    45,
+    47
+   ],
+   "chung": "Một bệnh có 1% dân số mắc. Người ta dùng một loại xét nghiệm nhanh: người mắc bệnh cho kết quả dương tính với xác suất 0,99; người không mắc bệnh cho kết quả dương tính với xác suất 0,05.",
+   "q": "Một người làm xét nghiệm này hai lần, kết quả hai lần độc lập với nhau (khi đã biết người đó có bệnh hay không), và cả hai lần đều dương tính. Xác suất người đó mắc bệnh (làm tròn đến hàng phần trăm) là",
+   "o": [
+    "0,17",
+    "0,97",
+    "0,80",
+    "0,33"
+   ],
+   "a": 2,
+   "hint": "Tính xác suất hai lần đều dương tính trong từng nhóm người.",
+   "steps": [
+    "Mắc bệnh và hai lần dương tính: $0{,}01\\cdot0{,}99^2=0{,}009801$.",
+    "Không mắc bệnh và hai lần dương tính: $0{,}99\\cdot0{,}05^2=0{,}002475$.",
+    "$P=\\dfrac{0{,}009801}{0{,}009801+0{,}002475}\\approx0{,}80$. Chọn **C**."
+   ],
+   "alt": "Từ $\\frac16\\approx0{,}17$ tăng lên khoảng 0,80: vì vậy người có kết quả dương tính thường được yêu cầu xét nghiệm lại."
+  },
+  {
+   "id": "hsa5-da1",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "DAYSO",
+   "tenDang": "Dãy số, cấp số cộng, cấp số nhân",
+   "mang": "Dãy số – lượng giác",
+   "muc": 1,
+   "thucTe": false,
+   "ra": 20,
+   "nhom": [
+    48,
+    50
+   ],
+   "chung": "Các ô vuông đen và trắng được xếp thành dãy hình như hình vẽ. Hình thứ $n$ là hình vuông có $2n+1$ ô mỗi cạnh, các ô nằm trên hai đường chéo là ô đen, các ô còn lại là ô trắng.",
+   "chungFig": "<svg viewBox=\"0 0 313 162\" width=\"313\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"80\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"29\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"46\" y=\"80\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"12\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"29\" y=\"97\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"46\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"12\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"29\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"46\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><text x=\"37.5\" y=\"151.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Hình 1</text><rect x=\"80\" y=\"46\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"97\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"114\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"131\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"148\" y=\"46\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"80\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"97\" y=\"63\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"114\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"131\" y=\"63\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"148\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"80\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"97\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"114\" y=\"80\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"131\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"148\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"80\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"97\" y=\"97\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"114\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"131\" y=\"97\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"148\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"80\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"97\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"114\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"131\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"148\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><text x=\"122.5\" y=\"151.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Hình 2</text><rect x=\"182\" y=\"12\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"12\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"12\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"12\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"12\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"12\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"12\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"29\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"29\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"29\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"29\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"29\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"29\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"29\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"46\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"46\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"63\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"80\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"80\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"97\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"97\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><text x=\"241.5\" y=\"151.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Hình 3</text></svg>",
+   "chungFigAlt": "Ba hình vuông 3×3, 5×5, 7×7 ô; các ô trên hai đường chéo tô đen, các ô khác màu trắng",
+   "q": "Hình thứ 10 có bao nhiêu ô đen?",
+   "o": [
+    "41",
+    "42",
+    "21",
+    "40"
+   ],
+   "a": 0,
+   "hint": "Mỗi đường chéo có bao nhiêu ô? Hai đường chéo chung nhau mấy ô?",
+   "steps": [
+    "Mỗi đường chéo của hình thứ $n$ có $2n+1$ ô, hai đường chéo chung 1 ô ở giữa.",
+    "Số ô đen: $2(2n+1)-1=4n+1$. Với $n=10$: 41 ô. Chọn **A**."
+   ],
+   "alt": "42 là đếm ô chính giữa hai lần."
+  },
+  {
+   "id": "hsa5-da2",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "DAYSO",
+   "tenDang": "Dãy số, cấp số cộng, cấp số nhân",
+   "mang": "Dãy số – lượng giác",
+   "muc": 2,
+   "thucTe": false,
+   "ra": 20,
+   "nhom": [
+    48,
+    50
+   ],
+   "chung": "Các ô vuông đen và trắng được xếp thành dãy hình như hình vẽ. Hình thứ $n$ là hình vuông có $2n+1$ ô mỗi cạnh, các ô nằm trên hai đường chéo là ô đen, các ô còn lại là ô trắng.",
+   "chungFig": "<svg viewBox=\"0 0 313 162\" width=\"313\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"80\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"29\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"46\" y=\"80\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"12\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"29\" y=\"97\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"46\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"12\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"29\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"46\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><text x=\"37.5\" y=\"151.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Hình 1</text><rect x=\"80\" y=\"46\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"97\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"114\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"131\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"148\" y=\"46\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"80\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"97\" y=\"63\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"114\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"131\" y=\"63\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"148\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"80\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"97\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"114\" y=\"80\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"131\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"148\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"80\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"97\" y=\"97\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"114\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"131\" y=\"97\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"148\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"80\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"97\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"114\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"131\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"148\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><text x=\"122.5\" y=\"151.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Hình 2</text><rect x=\"182\" y=\"12\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"12\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"12\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"12\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"12\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"12\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"12\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"29\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"29\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"29\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"29\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"29\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"29\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"29\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"46\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"46\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"63\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"80\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"80\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"97\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"97\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><text x=\"241.5\" y=\"151.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Hình 3</text></svg>",
+   "chungFigAlt": "Ba hình vuông 3×3, 5×5, 7×7 ô; các ô trên hai đường chéo tô đen, các ô khác màu trắng",
+   "q": "Hình thứ mấy có đúng 1600 ô trắng?",
+   "o": [
+    "19",
+    "20",
+    "21",
+    "40"
+   ],
+   "a": 1,
+   "hint": "Số ô trắng bằng tổng số ô trừ số ô đen.",
+   "steps": [
+    "Số ô trắng: $(2n+1)^2-(4n+1)=4n^2$.",
+    "$4n^2=1600\\iff n=20$. Chọn **B**."
+   ],
+   "alt": "Kiểm tra với hình 1: $3\\times3$ ô, 5 ô đen, 4 ô trắng, đúng bằng $4\\cdot1^2$. 40 là $\\sqrt{1600}$, quên chia cho 2."
+  },
+  {
+   "id": "hsa5-da3",
+   "t": "sa",
+   "topic": "Dãy số – cấp số",
+   "dang": "DAYSO",
+   "tenDang": "Dãy số, cấp số cộng, cấp số nhân",
+   "mang": "Dãy số – lượng giác",
+   "muc": 3,
+   "thucTe": false,
+   "ra": 20,
+   "nhom": [
+    48,
+    50
+   ],
+   "chung": "Các ô vuông đen và trắng được xếp thành dãy hình như hình vẽ. Hình thứ $n$ là hình vuông có $2n+1$ ô mỗi cạnh, các ô nằm trên hai đường chéo là ô đen, các ô còn lại là ô trắng.",
+   "chungFig": "<svg viewBox=\"0 0 313 162\" width=\"313\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"80\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"29\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"46\" y=\"80\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"12\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"29\" y=\"97\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"46\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"12\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"29\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"46\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><text x=\"37.5\" y=\"151.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Hình 1</text><rect x=\"80\" y=\"46\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"97\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"114\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"131\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"148\" y=\"46\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"80\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"97\" y=\"63\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"114\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"131\" y=\"63\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"148\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"80\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"97\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"114\" y=\"80\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"131\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"148\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"80\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"97\" y=\"97\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"114\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"131\" y=\"97\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"148\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"80\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"97\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"114\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"131\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"148\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><text x=\"122.5\" y=\"151.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Hình 2</text><rect x=\"182\" y=\"12\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"12\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"12\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"12\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"12\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"12\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"12\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"29\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"29\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"29\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"29\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"29\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"29\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"29\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"46\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"46\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"46\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"63\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"63\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"80\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"80\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"80\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"97\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"97\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"97\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"182\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"199\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"216\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"233\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"250\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"267\" y=\"114\" width=\"17\" height=\"17\" fill=\"#fff\" stroke=\"#777\" stroke-width=\"1\"/><rect x=\"284\" y=\"114\" width=\"17\" height=\"17\" fill=\"#333\" stroke=\"#777\" stroke-width=\"1\"/><text x=\"241.5\" y=\"151.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Hình 3</text></svg>",
+   "chungFigAlt": "Ba hình vuông 3×3, 5×5, 7×7 ô; các ô trên hai đường chéo tô đen, các ô khác màu trắng",
+   "q": "Có 2000 ô đen và số ô trắng nhiều tuỳ ý. Người ta xếp lần lượt hình 1, hình 2, hình 3, … (mỗi hình dùng các ô riêng). Xếp hoàn chỉnh được nhiều nhất bao nhiêu hình?",
+   "a": 30,
+   "hint": "Số ô đen của các hình $5;\\,9;\\,13;\\dots$ lập thành cấp số cộng.",
+   "steps": [
+    "Tổng số ô đen của $n$ hình đầu: $S_n=\\dfrac{n\\left[5+(4n+1)\\right]}2=2n^2+3n$.",
+    "$2n^2+3n\\le2000$. $S_{30}=1890$, $S_{31}=2015$.",
+    "Vậy xếp được nhiều nhất 30 hình. Đáp án: **30**."
+   ],
+   "alt": "Giải $2n^2+3n=2000$ được $n\\approx30{,}9$, phải làm tròn **xuống**."
+  }
+ ]
+}
