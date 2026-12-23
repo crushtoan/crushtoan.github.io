@@ -12,7 +12,7 @@ Trong thư mục này có:
 | `de/tsa-1.json` … `de/tsa-5.json` | 5 đề luyện TSA, chỉ tải khi học sinh bấm Làm bài |
 | `de/vact-1.json` … `de/vact-6.json` | 6 đề luyện V-ACT (phần Toán học), chỉ tải khi học sinh bấm Làm bài |
 | `de/hsa-1.json` … `de/hsa-5.json` | 5 đề luyện HSA (Toán học và xử lí số liệu), chỉ tải khi học sinh bấm Làm bài |
-| `de/ct10-…json`, `de/ct11-…json`, `de/ct12-…json` | 23 đề cuối kì 1 chính thức của các trường (Kiểm tra → Toán 10, 11, 12 → Cuối kì 1 → Các đề thi chính thức) |
+| `de/ct10-…json`, `de/ct11-…json`, `de/ct12-…json` | 25 đề cuối kì 1 chính thức của các trường (Kiểm tra → Toán 10, 11, 12 → Cuối kì 1 → Các đề thi chính thức) |
 | `api/chat.js` | Máy chủ nhỏ gọi AI trên Cloudflare. Khoá AI nằm ở đây, trình duyệt không thấy được |
 | `api/_kien-thuc.js` | Tự nhận kì 1, kì 2 theo ngày và chọn thẻ phương pháp cho Crush |
 | `the-phuong-phap/` | Thẻ phương pháp: cách giải từng dạng theo khối, kì |
