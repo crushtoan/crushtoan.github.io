@@ -1,0 +1,852 @@
+{
+ "id": "vact3",
+ "kind": "vact",
+ "grade": 12,
+ "ki": 2,
+ "color": "#b45309",
+ "title": "V-ACT – Đề luyện số 3",
+ "sub": "Phần Toán học",
+ "min": 40,
+ "n": 30,
+ "qs": [
+  {
+   "id": "vact3-ml3",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML3",
+   "tenDang": "Mũ – logarit có tham số, đếm nghiệm nguyên, cặp số nguyên",
+   "mang": "Mũ – logarit",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Có bao nhiêu giá trị nguyên của tham số $m$ để phương trình $\\log_2^2x-2\\log_2x+3-m=0$ có nghiệm thuộc đoạn $[1;8]$?",
+   "o": [
+    "5",
+    "3",
+    "6",
+    "4"
+   ],
+   "a": 0,
+   "hint": "Đặt $t=\\log_2x$. Khi $x\\in[1;8]$ thì $t\\in[0;3]$. Cô lập $m$ rồi tìm tập giá trị.",
+   "steps": [
+    "Phương trình thành $m=t^2-2t+3$ với $t\\in[0;3]$.",
+    "$g(t)=t^2-2t+3$ có $g(0)=3$, $g(1)=2$ (nhỏ nhất), $g(3)=6$ (lớn nhất).",
+    "Phương trình có nghiệm khi $2\\le m\\le6$, có 5 giá trị nguyên. Chọn **A**."
+   ],
+   "alt": "4 là do chỉ tính giá trị ở hai đầu mút ($3\\le m\\le6$) mà bỏ quên đỉnh $t=1$ của parabol."
+  },
+  {
+   "id": "vact3-pt3",
+   "t": "mc",
+   "topic": "Đại số tổng hợp",
+   "dang": "PT3",
+   "tenDang": "Phương trình, bất phương trình chứa căn",
+   "mang": "Phương trình – bất phương trình",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tích tất cả các nghiệm của phương trình $x^2-4x=2\\sqrt{x^2-4x+8}$ bằng",
+   "o": [
+    "$8$",
+    "$4$",
+    "$-8$",
+    "$-32$"
+   ],
+   "a": 2,
+   "hint": "Đặt $t=\\sqrt{x^2-4x+8}$ với $t\\gt 0$, khi đó $x^2-4x=t^2-8$.",
+   "steps": [
+    "Phương trình thành $t^2-8=2t\\iff t^2-2t-8=0\\iff t=4$ (nhận) hoặc $t=-2$ (loại).",
+    "$t=4$: $x^2-4x+8=16\\iff x^2-4x-8=0$.",
+    "$\\Delta'=4+8=12\\gt 0$ nên có hai nghiệm phân biệt, tích bằng $-8$. Chọn **C**."
+   ],
+   "alt": "$-32$ là do nhận cả $t=-2$ rồi nhân thêm tích các nghiệm của $x^2-4x+4=0$. Căn bậc hai không bao giờ âm nên phải loại $t=-2$."
+  },
+  {
+   "id": "vact3-lg3",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "LG3",
+   "tenDang": "Hệ thức lượng, nhận dạng tam giác, đo đạc",
+   "mang": "Lượng giác – hệ thức lượng",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Để đo chiều cao $SH$ của một tháp, người ta chọn hai điểm $A$, $B$ trên mặt đất sao cho $A$, $B$, $H$ thẳng hàng, $B$ nằm giữa $A$ và $H$, $AB=50$ m. Tại $A$ và $B$ người ta nhìn thấy đỉnh $S$ với góc nâng lần lượt là $30^\\circ$ và $45^\\circ$. Chiều cao của tháp (làm tròn đến hàng đơn vị của mét) là",
+   "fig": "<svg viewBox=\"0 0 340 190\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15.0 160.0 L325.0 160.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"290.0\" y1=\"160.0\" x2=\"290.0\" y2=\"42.0\" stroke=\"currentColor\" stroke-width=\"2.6\"/><line x1=\"60.0\" y1=\"160.0\" x2=\"290.0\" y2=\"42.0\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1.6\"/><line x1=\"172.0\" y1=\"160.0\" x2=\"290.0\" y2=\"42.0\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1.6\"/><text x=\"60.0\" y=\"178.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">A</text><text x=\"172.0\" y=\"178.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">B</text><text x=\"290.0\" y=\"178.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">H</text><text x=\"290.0\" y=\"33.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">S</text><text x=\"95.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">30°</text><text x=\"196.0\" y=\"152.0\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">45°</text><text x=\"116.0\" y=\"178.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">50 m</text><path d=\"M278.0 160.0 L278.0 148.0 L290.0 148.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/></svg>",
+   "figAlt": "Tháp SH vuông góc mặt đất; A, B, H thẳng hàng, AB = 50 m, góc SAH = 30°, góc SBH = 45°.",
+   "o": [
+    "87 m",
+    "43 m",
+    "50 m",
+    "68 m"
+   ],
+   "a": 3,
+   "hint": "Đặt $SH=h$ rồi tính $AH$ và $BH$ theo $h$.",
+   "steps": [
+    "$BH=\\dfrac h{\\tan45^\\circ}=h$, $AH=\\dfrac h{\\tan30^\\circ}=h\\sqrt3$.",
+    "$AB=AH-BH=h(\\sqrt3-1)=50$.",
+    "$h=\\dfrac{50}{\\sqrt3-1}=25(\\sqrt3+1)\\approx68{,}3$ m. Chọn **D**."
+   ],
+   "alt": "Có thể dùng định lí sin trong tam giác $SAB$: $\\widehat{ASB}=45^\\circ-30^\\circ=15^\\circ$, $SB=\\dfrac{50\\sin30^\\circ}{\\sin15^\\circ}\\approx96{,}6$ rồi $SH=SB\\sin45^\\circ$."
+  },
+  {
+   "id": "vact3-tp4",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "TP4",
+   "tenDang": "Chuyển động, tốc độ thay đổi",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một ô tô đang chạy với tốc độ 10 m/s thì tăng tốc với gia tốc $a(t)=2t$ (m/s²), trong đó $t$ là thời gian tính bằng giây kể từ lúc bắt đầu tăng tốc. Quãng đường ô tô đi được trong 6 giây đầu kể từ lúc tăng tốc là",
+   "o": [
+    "96 m",
+    "132 m",
+    "276 m",
+    "72 m"
+   ],
+   "a": 1,
+   "hint": "Lấy nguyên hàm của gia tốc để có vận tốc, dùng $v(0)=10$ để tìm hằng số, rồi lấy tích phân của vận tốc.",
+   "steps": [
+    "$v(t)=\\displaystyle\\int2t\\,dt=t^2+C$; $v(0)=10\\Rightarrow C=10$.",
+    "$s=\\displaystyle\\int_0^6(t^2+10)\\,dt=\\left(\\dfrac{t^3}3+10t\\right)\\Big|_0^6=72+60=132$ (m). Chọn **B**."
+   ],
+   "alt": "72 m là do quên vận tốc ban đầu 10 m/s. 276 m là do lấy tốc độ lúc cuối (46 m/s) nhân với 6 giây."
+  },
+  {
+   "id": "vact3-pt1",
+   "t": "mc",
+   "topic": "Đại số tổng hợp",
+   "dang": "PT1",
+   "tenDang": "Phương trình, bất phương trình bậc hai có tham số (Viète, tam thức bậc hai)",
+   "mang": "Phương trình – bất phương trình",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tập hợp tất cả các giá trị của tham số $m$ để bất phương trình $(m-1)x^2-2(m-1)x+3\\gt 0$ nghiệm đúng với mọi $x\\in\\mathbb R$ là",
+   "o": [
+    "$(-\\infty;1]\\cup(4;+\\infty)$",
+    "$(1;4)$",
+    "$[1;4]$",
+    "$[1;4)$"
+   ],
+   "a": 3,
+   "hint": "Hệ số của $x^2$ chứa tham số, nên phải xét riêng trường hợp $m=1$.",
+   "steps": [
+    "$m=1$: bất phương trình thành $3\\gt 0$, đúng với mọi $x$. Nhận $m=1$.",
+    "$m\\ne1$: cần $m-1\\gt 0$ và $\\Delta'=(m-1)^2-3(m-1)\\lt0\\iff(m-1)(m-4)\\lt0\\iff1\\lt m\\lt4$.",
+    "Kết hợp hai trường hợp: $1\\le m\\lt4$. Chọn **D**."
+   ],
+   "alt": "$(1;4)$ là do quên trường hợp $m=1$. Còn khi $m=4$: $3x^2-6x+3=3(x-1)^2$ bằng 0 tại $x=1$ nên không thoả mãn."
+  },
+  {
+   "id": "vact3-dt1",
+   "t": "mc",
+   "topic": "Lý thuyết đồ thị",
+   "dang": "DT1",
+   "tenDang": "Bậc của đỉnh, số cạnh, đếm kết nối",
+   "mang": "Lý thuyết đồ thị",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một nhóm có 9 bạn. Hai bạn bất kì hoặc quen nhau, hoặc không quen nhau (quan hệ quen có tính hai chiều). Tình huống nào sau đây không thể xảy ra?",
+   "o": [
+    "Mỗi bạn quen đúng 6 bạn khác trong nhóm.",
+    "Mỗi bạn quen đúng 4 bạn khác trong nhóm.",
+    "Mỗi bạn quen đúng 3 bạn khác trong nhóm.",
+    "Mỗi bạn quen đúng 2 bạn khác trong nhóm."
+   ],
+   "a": 2,
+   "hint": "Cộng số người quen của cả 9 bạn. Mỗi cặp quen nhau được đếm mấy lần trong tổng đó?",
+   "steps": [
+    "Coi mỗi bạn là một đỉnh, mỗi cặp quen nhau là một cạnh. Tổng bậc các đỉnh bằng hai lần số cạnh nên phải là số chẵn.",
+    "Mỗi bạn quen đúng 3 bạn: tổng bậc $9\\cdot3=27$ là số lẻ, không thể xảy ra.",
+    "Các trường hợp 2, 4, 6 có tổng 18, 36, 54 đều chẵn, và đều xếp được: cho 9 bạn đứng thành vòng tròn, mỗi bạn quen 1, 2 hoặc 3 bạn gần nhất ở mỗi bên. Chọn **C**."
+   ],
+   "alt": "Ghi nhớ: trong một đồ thị, số đỉnh bậc lẻ luôn là số chẵn. Ở đây có 9 đỉnh cùng bậc 3 là trái với điều đó."
+  },
+  {
+   "id": "vact3-gh1",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "GH1",
+   "tenDang": "Giới hạn hàm số, hàm số liên tục",
+   "mang": "Giới hạn – đạo hàm",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Biết $\\lim\\limits_{x\\to2}\\dfrac{x^2+ax+b}{x-2}=5$ với $a,b$ là các số thực. Giá trị của $a+b$ bằng",
+   "o": [
+    "7",
+    "$-5$",
+    "5",
+    "$-7$"
+   ],
+   "a": 1,
+   "hint": "Mẫu dần tới 0 mà giới hạn hữu hạn thì tử cũng phải dần tới 0, tức là tử có nghiệm $x=2$.",
+   "steps": [
+    "Tử có nghiệm $x=2$ nên $x^2+ax+b=(x-2)(x-c)$.",
+    "Giới hạn bằng $2-c=5\\Rightarrow c=-3$.",
+    "$(x-2)(x+3)=x^2+x-6$ nên $a=1$, $b=-6$, $a+b=-5$. Chọn **B**."
+   ],
+   "alt": "Kiểm tra nhanh: $a+b$ bằng giá trị của tử tại $x=1$ trừ đi 1, tức là $(1-2)(1+3)-1=-5$."
+  },
+  {
+   "id": "vact3-dt3",
+   "t": "mc",
+   "topic": "Lý thuyết đồ thị",
+   "dang": "DT3",
+   "tenDang": "Đường đi ngắn nhất, chu trình giao hàng, đi qua mọi đoạn đường",
+   "mang": "Lý thuyết đồ thị",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một nhân viên giao hàng xuất phát từ kho $K$, đến mỗi điểm $A$, $B$, $C$, $D$ đúng một lần rồi trở về kho. Thời gian đi giữa các địa điểm (phút) được cho trong bảng. Tổng thời gian đi đường ít nhất là bao nhiêu phút?",
+   "fig": "<table class=\"qtb\"><tr><th></th><th>$K$</th><th>$A$</th><th>$B$</th><th>$C$</th><th>$D$</th></tr><tr><th>$K$</th><td>–</td><td>18</td><td>15</td><td>5</td><td>11</td></tr><tr><th>$A$</th><td>18</td><td>–</td><td>6</td><td>10</td><td>14</td></tr><tr><th>$B$</th><td>15</td><td>6</td><td>–</td><td>14</td><td>13</td></tr><tr><th>$C$</th><td>5</td><td>10</td><td>14</td><td>–</td><td>7</td></tr><tr><th>$D$</th><td>11</td><td>14</td><td>13</td><td>7</td><td>–</td></tr></table>",
+   "figAlt": "Bảng thời gian (phút): KA 18, KB 15, KC 5, KD 11, AB 6, AC 10, AD 14, BC 14, BD 13, CD 7.",
+   "o": [
+    "45",
+    "52",
+    "47",
+    "49"
+   ],
+   "a": 0,
+   "hint": "Có $4!=24$ thứ tự đi, nhưng đi xuôi và đi ngược mất thời gian như nhau nên chỉ cần so sánh 12 lộ trình.",
+   "steps": [
+    "Cần chọn 5 đoạn đường tạo thành một vòng khép kín. Ưu tiên các đoạn ngắn: $KC$ (5), $AB$ (6), $AC$ (10), $KD$ (11).",
+    "Lộ trình $K-C-A-B-D-K$: $5+10+6+13+11=45$ phút.",
+    "So với các lộ trình khác: $K-B-A-D-C-K$: $15+6+14+7+5=47$; $K-C-D-B-A-K$: $5+7+13+6+18=49$; các lộ trình còn lại không ít hơn 49 phút. Vậy thời gian ít nhất là 45 phút. Chọn **A**."
+   ],
+   "alt": "Luôn đi đến điểm gần nhất ($K-C-D-B-A-K$) mất 49 phút, vì đoạn cuối về kho rất dài. Chọn tốt ở từng bước chưa chắc tốt cho cả lộ trình."
+  },
+  {
+   "id": "vact3-ml4",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML4",
+   "tenDang": "Mô hình mũ: gửi góp, tăng trưởng, phân rã, nguội dần",
+   "mang": "Mũ – logarit",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Đầu mỗi tháng, chị Lan gửi vào ngân hàng 5 triệu đồng theo thể thức lãi kép với lãi suất 0,5%/tháng. Giả sử lãi suất không đổi và chị không rút tiền ra. Hỏi sau ít nhất bao nhiêu tháng thì tổng số tiền cả gốc lẫn lãi không ít hơn 200 triệu đồng?",
+   "o": [
+    "40",
+    "35",
+    "36",
+    "37"
+   ],
+   "a": 3,
+   "hint": "Khoản gửi đầu tháng thứ nhất sinh lãi $n$ lần, khoản gửi đầu tháng thứ $n$ sinh lãi 1 lần. Cộng lại thành tổng của cấp số nhân.",
+   "steps": [
+    "Sau $n$ tháng: $S_n=5\\left(1{,}005+1{,}005^2+\\dots+1{,}005^n\\right)=5\\cdot1{,}005\\cdot\\dfrac{1{,}005^n-1}{0{,}005}=1005\\left(1{,}005^n-1\\right)$ (triệu đồng).",
+    "$S_n\\ge200\\iff1{,}005^n\\ge\\dfrac{1205}{1005}\\iff n\\ge\\log_{1{,}005}\\dfrac{1205}{1005}\\approx36{,}4$.",
+    "Cần ít nhất 37 tháng. Chọn **D**."
+   ],
+   "alt": "40 là kết quả khi không tính lãi ($200:5=40$). Nhờ tiền lãi, chị Lan đạt mục tiêu sớm hơn 3 tháng."
+  },
+  {
+   "id": "vact3-ks4",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS4",
+   "tenDang": "Tiệm cận: đếm số đường, tìm m, hình tạo bởi tiệm cận",
+   "mang": "Tiệm cận",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $y=\\dfrac{2x^2+3x-1}{x+2}$ có đồ thị $(C)$. Tiệm cận đứng, tiệm cận xiên của $(C)$ và trục hoành tạo thành một tam giác có diện tích bằng",
+   "o": [
+    "$\\dfrac{25}2$",
+    "$\\dfrac14$",
+    "$\\dfrac{25}4$",
+    "$\\dfrac{9}4$"
+   ],
+   "a": 2,
+   "hint": "Chia tử cho mẫu để tìm tiệm cận xiên, rồi tìm ba đỉnh của tam giác.",
+   "steps": [
+    "$y=2x-1+\\dfrac1{x+2}$: tiệm cận đứng $x=-2$, tiệm cận xiên $y=2x-1$.",
+    "Ba đỉnh: $(-2;0)$, $\\left(\\dfrac12;0\\right)$ và giao điểm hai tiệm cận $(-2;-5)$.",
+    "Tam giác vuông tại $(-2;0)$ có hai cạnh góc vuông $\\dfrac52$ và $5$: $S=\\dfrac12\\cdot\\dfrac52\\cdot5=\\dfrac{25}4$. Chọn **C**."
+   ],
+   "alt": "$\\frac14$ là diện tích tam giác tạo bởi tiệm cận xiên với hai trục toạ độ. Hãy đọc kĩ ba đường tạo thành tam giác."
+  },
+  {
+   "id": "vact3-tp3",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "TP3",
+   "tenDang": "Diện tích hình phẳng, thể tích tròn xoay",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình phẳng $(H)$ giới hạn bởi đồ thị hàm số $y=\\sqrt{x+4}$, trục hoành và hai đường thẳng $x=0$, $x=12$. Quay $(H)$ quanh trục $Ox$ ta được một khối tròn xoay có thể tích bằng",
+   "o": [
+    "$\\dfrac{112\\pi}3$",
+    "$120\\pi$",
+    "$72\\pi$",
+    "$120$"
+   ],
+   "a": 1,
+   "hint": "Dùng công thức $V=\\pi\\displaystyle\\int_a^b f^2(x)\\,dx$.",
+   "steps": [
+    "$V=\\pi\\displaystyle\\int_0^{12}(x+4)\\,dx$.",
+    "$V=\\pi\\left(\\dfrac{x^2}2+4x\\right)\\Big|_0^{12}=\\pi(72+48)=120\\pi$. Chọn **B**."
+   ],
+   "alt": "$\\frac{112\\pi}3$ là do quên bình phương hàm số dưới dấu tích phân, 120 là do quên nhân $\\pi$."
+  },
+  {
+   "id": "vact3-lg4",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "LG4",
+   "tenDang": "Vectơ và tích vô hướng trong hình phẳng",
+   "mang": "Lượng giác – hệ thức lượng",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ đều cạnh bằng 6. Điểm $M$ thuộc cạnh $BC$ sao cho $BM=2MC$. Giá trị của $\\overrightarrow{AM}\\cdot\\overrightarrow{BC}$ bằng",
+   "o": [
+    "6",
+    "$-6$",
+    "42",
+    "18"
+   ],
+   "a": 0,
+   "hint": "Tách $\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{BM}$ với $\\overrightarrow{BM}=\\dfrac23\\overrightarrow{BC}$. Chú ý góc giữa $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$.",
+   "steps": [
+    "$\\overrightarrow{AM}\\cdot\\overrightarrow{BC}=\\overrightarrow{AB}\\cdot\\overrightarrow{BC}+\\dfrac23BC^2$.",
+    "Góc giữa $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$ là $120^\\circ$ nên $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=6\\cdot6\\cdot\\left(-\\dfrac12\\right)=-18$.",
+    "Kết quả: $-18+\\dfrac23\\cdot36=6$. Chọn **A**."
+   ],
+   "alt": "42 là do lấy góc giữa $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$ bằng $60^\\circ$. Cách khác: gọi $H$ là trung điểm $BC$, tích vô hướng bằng $\\overrightarrow{HM}\\cdot\\overrightarrow{BC}=1\\cdot6=6$."
+  },
+  {
+   "id": "vact3-ds1",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "DS1",
+   "tenDang": "Cấp số cộng, cấp số nhân",
+   "mang": "Dãy số",
+   "muc": 1,
+   "thucTe": false,
+   "nhom": [
+    13,
+    14
+   ],
+   "chung": "Cho cấp số nhân $(u_n)$ thoả mãn $u_2+u_4=60$ và $u_3+u_5=180$.",
+   "q": "Số hạng đầu $u_1$ của cấp số nhân bằng",
+   "o": [
+    "$\\dfrac{20}3$",
+    "2",
+    "3",
+    "6"
+   ],
+   "a": 1,
+   "hint": "Chú ý $u_3+u_5=q(u_2+u_4)$.",
+   "steps": [
+    "$q=\\dfrac{u_3+u_5}{u_2+u_4}=\\dfrac{180}{60}=3$.",
+    "$u_2+u_4=u_1(q+q^3)=30u_1=60\\Rightarrow u_1=2$. Chọn **B**."
+   ],
+   "alt": "6 là giá trị của $u_2$. Khi đã có $q=3$, hãy viết mọi số hạng theo $u_1$ để không nhầm chỉ số."
+  },
+  {
+   "id": "vact3-ds2",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "DS1",
+   "tenDang": "Cấp số cộng, cấp số nhân",
+   "mang": "Dãy số",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    13,
+    14
+   ],
+   "chung": "Cho cấp số nhân $(u_n)$ thoả mãn $u_2+u_4=60$ và $u_3+u_5=180$.",
+   "q": "Số nguyên dương $n$ nhỏ nhất để tổng $n$ số hạng đầu của $(u_n)$ lớn hơn 10 000 là",
+   "o": [
+    "9",
+    "11",
+    "8",
+    "10"
+   ],
+   "a": 0,
+   "hint": "Dùng công thức $S_n=u_1\\cdot\\dfrac{q^n-1}{q-1}$.",
+   "steps": [
+    "$S_n=2\\cdot\\dfrac{3^n-1}{3-1}=3^n-1$.",
+    "$3^n-1\\gt 10\\,000\\iff3^n\\gt 10\\,001$.",
+    "$3^8=6561$; $3^9=19\\,683$. Vậy $n=9$. Chọn **A**."
+   ],
+   "alt": "Khi $n=8$, tổng mới bằng 6 560. Chỉ thêm một số hạng $u_9=13\\,122$ là tổng đã vượt 10 000."
+  },
+  {
+   "id": "vact3-qh1",
+   "t": "mc",
+   "topic": "Quy hoạch tuyến tính",
+   "dang": "QH1",
+   "tenDang": "Lập hệ bất phương trình, miền nghiệm",
+   "mang": "Quy hoạch tuyến tính",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    15,
+    16
+   ],
+   "chung": "Một cửa hàng dự định nhập quạt bàn và quạt cây với tổng số tiền không quá 40 triệu đồng. Mỗi quạt bàn có giá nhập 400 nghìn đồng, bán lãi 90 nghìn đồng. Mỗi quạt cây có giá nhập 800 nghìn đồng, bán lãi 150 nghìn đồng. Kho chỉ chứa được tối đa 70 chiếc quạt. Giả sử cửa hàng bán hết số quạt đã nhập.",
+   "q": "Nếu cửa hàng nhập 26 quạt cây thì có thể nhập nhiều nhất bao nhiêu quạt bàn?",
+   "o": [
+    "48",
+    "40",
+    "44",
+    "74"
+   ],
+   "a": 2,
+   "hint": "Phải thoả mãn cùng lúc hai điều kiện: số tiền nhập và sức chứa của kho.",
+   "steps": [
+    "Gọi $x$ là số quạt bàn. Về tiền: $400x+800\\cdot26\\le40\\,000\\iff x\\le48$.",
+    "Về kho: $x+26\\le70\\iff x\\le44$.",
+    "Phải thoả mãn cả hai điều kiện nên nhập được nhiều nhất 44 quạt bàn. Chọn **C**."
+   ],
+   "alt": "48 chỉ xét số tiền mà quên sức chứa của kho: $48+26=74\\gt 70$."
+  },
+  {
+   "id": "vact3-qh2",
+   "t": "mc",
+   "topic": "Quy hoạch tuyến tính",
+   "dang": "QH2",
+   "tenDang": "Tìm phương án tối ưu",
+   "mang": "Quy hoạch tuyến tính",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    15,
+    16
+   ],
+   "chung": "Một cửa hàng dự định nhập quạt bàn và quạt cây với tổng số tiền không quá 40 triệu đồng. Mỗi quạt bàn có giá nhập 400 nghìn đồng, bán lãi 90 nghìn đồng. Mỗi quạt cây có giá nhập 800 nghìn đồng, bán lãi 150 nghìn đồng. Kho chỉ chứa được tối đa 70 chiếc quạt. Giả sử cửa hàng bán hết số quạt đã nhập.",
+   "q": "Số tiền lãi lớn nhất cửa hàng có thể thu được là bao nhiêu triệu đồng?",
+   "o": [
+    "6,3",
+    "7,5",
+    "8,4",
+    "8,1"
+   ],
+   "a": 3,
+   "hint": "Gọi $x$, $y$ là số quạt bàn, quạt cây. Tìm các đỉnh của miền nghiệm rồi tính tiền lãi $90x+150y$.",
+   "steps": [
+    "Điều kiện: $x+2y\\le100$, $x+y\\le70$, $x\\ge0$, $y\\ge0$. Hai đường $x+2y=100$ và $x+y=70$ cắt nhau tại $(40;30)$.",
+    "Tiền lãi tại các đỉnh $(0;0)$, $(70;0)$, $(40;30)$, $(0;50)$ lần lượt là $0$; $6300$; $8100$; $7500$ (nghìn đồng).",
+    "Lãi lớn nhất là 8,1 triệu đồng, khi nhập 40 quạt bàn và 30 quạt cây. Chọn **D**."
+   ],
+   "alt": "Quạt cây lãi nhiều hơn trên mỗi chiếc, nhưng nhập toàn quạt cây thì hết vốn khi kho mới dùng 50 chỗ, chỉ lãi 7,5 triệu đồng."
+  },
+  {
+   "id": "vact3-oz1",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "OZ5",
+   "tenDang": "Oxyz: mô hình thực tế (máy bay, vùng phủ sóng)",
+   "mang": "Hình học Oxyz",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    17,
+    18
+   ],
+   "chung": "Trong không gian $Oxyz$, đơn vị trên mỗi trục là 1 km, mặt phẳng $(Oxy)$ trùng với mặt đất. Một trạm ra đa đặt tại gốc toạ độ $O$ phát hiện được mọi máy bay cách trạm không quá 17 km. Một máy bay đang ở điểm $A(-27;-9;8)$, bay thẳng theo hướng vectơ $\\vec u=(4;3;0)$ với tốc độ không đổi 15 km/phút.",
+   "q": "Sau 2 phút kể từ khi ở $A$, máy bay ở điểm có toạ độ",
+   "o": [
+    "$(93;81;8)$",
+    "$(-3;9;8)$",
+    "$(-19;-3;8)$",
+    "$(-15;0;8)$"
+   ],
+   "a": 1,
+   "hint": "Sau 2 phút máy bay đi được 30 km. Tìm vectơ cùng hướng với $\\vec u$ có độ dài 30.",
+   "steps": [
+    "$|\\vec u|=\\sqrt{4^2+3^2}=5$. Sau 2 phút máy bay bay được 30 km, ứng với vectơ $6\\vec u=(24;18;0)$.",
+    "Vị trí mới: $(-27+24;\\,-9+18;\\,8)=(-3;9;8)$. Chọn **B**."
+   ],
+   "alt": "$(-19;-3;8)$ là do cộng $2\\vec u$. Vectơ $\\vec u$ chỉ cho biết hướng, không phải quãng đường bay trong 1 phút."
+  },
+  {
+   "id": "vact3-oz2",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "OZ5",
+   "tenDang": "Oxyz: mô hình thực tế (máy bay, vùng phủ sóng)",
+   "mang": "Hình học Oxyz",
+   "muc": 3,
+   "thucTe": true,
+   "nhom": [
+    17,
+    18
+   ],
+   "chung": "Trong không gian $Oxyz$, đơn vị trên mỗi trục là 1 km, mặt phẳng $(Oxy)$ trùng với mặt đất. Một trạm ra đa đặt tại gốc toạ độ $O$ phát hiện được mọi máy bay cách trạm không quá 17 km. Một máy bay đang ở điểm $A(-27;-9;8)$, bay thẳng theo hướng vectơ $\\vec u=(4;3;0)$ với tốc độ không đổi 15 km/phút.",
+   "q": "Máy bay ở trong vùng phát hiện của ra đa trong khoảng thời gian bao nhiêu giây?",
+   "o": [
+    "96",
+    "48",
+    "72",
+    "120"
+   ],
+   "a": 0,
+   "hint": "Tìm hai thời điểm mà khoảng cách từ $O$ đến máy bay bằng đúng 17 km.",
+   "steps": [
+    "Khi máy bay bay được $s$ km kể từ $A$, toạ độ là $\\left(-27+\\dfrac{4s}5;\\,-9+\\dfrac{3s}5;\\,8\\right)$.",
+    "Khoảng cách đến $O$ bằng 17: $\\left(-27+\\dfrac{4s}5\\right)^2+\\left(-9+\\dfrac{3s}5\\right)^2+64=289\\iff s^2-54s+585=0$.",
+    "$s=15$ hoặc $s=39$. Đoạn bay trong vùng phát hiện dài $39-15=24$ km.",
+    "Thời gian: $24:15=1{,}6$ phút $=96$ giây. Chọn **A**."
+   ],
+   "alt": "Có thể dùng hình học: tính khoảng cách từ $O$ đến đường bay là $\\sqrt{145}$ km, rồi nửa dây cung bằng $\\sqrt{17^2-145}=12$ km. 48 giây là do quên nhân đôi."
+  },
+  {
+   "id": "vact3-ks1",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS1",
+   "tenDang": "Đơn điệu: tìm khoảng, tìm m",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    19,
+    21
+   ],
+   "chung": "Cho hàm số $f(x)=\\dfrac{x^2+2x+m}{x-1}$ với $m$ là tham số thực.",
+   "q": "Tìm tất cả các giá trị của $m$ để hàm số đồng biến trên từng khoảng xác định.",
+   "o": [
+    "$m\\le3$",
+    "$m\\le-3$",
+    "$m\\ge-3$",
+    "$m\\ge3$"
+   ],
+   "a": 1,
+   "hint": "Chia tử cho mẫu để viết $f(x)=x+3+\\dfrac{m+3}{x-1}$ rồi lấy đạo hàm.",
+   "steps": [
+    "$f'(x)=1-\\dfrac{m+3}{(x-1)^2}=\\dfrac{(x-1)^2-(m+3)}{(x-1)^2}$.",
+    "$f'(x)\\ge0$ với mọi $x\\ne1$ khi $(x-1)^2\\ge m+3$ với mọi $x\\ne1$.",
+    "$(x-1)^2$ nhận mọi giá trị dương nên cần $m+3\\le0\\iff m\\le-3$. Chọn **B**."
+   ],
+   "alt": "Khi $m=-3$, $f(x)=x+3$ với $x\\ne1$, vẫn đồng biến trên từng khoảng xác định, nên lấy cả dấu bằng."
+  },
+  {
+   "id": "vact3-ks2",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS2",
+   "tenDang": "Cực trị: số điểm, điều kiện của m",
+   "mang": "Hàm số",
+   "muc": 3,
+   "thucTe": false,
+   "nhom": [
+    19,
+    21
+   ],
+   "chung": "Cho hàm số $f(x)=\\dfrac{x^2+2x+m}{x-1}$ với $m$ là tham số thực.",
+   "q": "Tìm $m$ để đồ thị hàm số có hai điểm cực trị và khoảng cách giữa chúng bằng 10.",
+   "o": [
+    "$m=-2$",
+    "$m=22$",
+    "$m=2$",
+    "$m=5$"
+   ],
+   "a": 2,
+   "hint": "Đặt $k=\\sqrt{m+3}$. Hai nghiệm của $f'(x)=0$ là $1\\pm k$. Tính tung độ tương ứng.",
+   "steps": [
+    "$f'(x)=0\\iff(x-1)^2=m+3$, có hai nghiệm $x=1\\pm k$ với $k=\\sqrt{m+3}$, $m\\gt -3$.",
+    "$f(1\\pm k)=4\\pm k\\pm\\dfrac{k^2}k=4\\pm2k$. Hai điểm cực trị: $(1+k;4+2k)$ và $(1-k;4-2k)$.",
+    "Khoảng cách: $\\sqrt{(2k)^2+(4k)^2}=2k\\sqrt5=10\\iff k=\\sqrt5\\iff m=2$. Chọn **C**."
+   ],
+   "alt": "Đường thẳng qua hai điểm cực trị có phương trình $y=(x^2+2x+m)':(x-1)'=2x+2$, hệ số góc 2. Vì vậy khoảng cách bằng $\\sqrt5$ lần hiệu hai hoành độ."
+  },
+  {
+   "id": "vact3-ks3",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS3",
+   "tenDang": "Giá trị lớn nhất, nhỏ nhất",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    19,
+    21
+   ],
+   "chung": "Cho hàm số $f(x)=\\dfrac{x^2+2x+m}{x-1}$ với $m$ là tham số thực.",
+   "q": "Khi $m=1$, tổng giá trị lớn nhất và giá trị nhỏ nhất của $f(x)$ trên đoạn $[2;5]$ bằng",
+   "o": [
+    "8",
+    "17",
+    "9",
+    "18"
+   ],
+   "a": 1,
+   "hint": "Tìm nghiệm của $f'(x)=0$ trong đoạn $[2;5]$, rồi so sánh với giá trị ở hai đầu mút.",
+   "steps": [
+    "$f(x)=x+3+\\dfrac4{x-1}$, $f'(x)=1-\\dfrac4{(x-1)^2}=0\\iff x=3$ (vì $x\\in[2;5]$).",
+    "$f(2)=9$; $f(3)=8$; $f(5)=9$.",
+    "Giá trị lớn nhất là 9, nhỏ nhất là 8, tổng bằng 17. Chọn **B**."
+   ],
+   "alt": "18 là do chỉ tính ở hai đầu mút. Hai đầu mút bằng nhau là dấu hiệu bên trong đoạn phải có điểm cực trị."
+  },
+  {
+   "id": "vact3-ox1",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "OX1",
+   "tenDang": "Oxy: điểm, trọng tâm, vectơ, dựng hình",
+   "mang": "Toạ độ Oxy",
+   "muc": 1,
+   "thucTe": false,
+   "nhom": [
+    22,
+    24
+   ],
+   "chung": "Trong mặt phẳng $Oxy$, cho đường tròn $(C):x^2+y^2-4x+2y-20=0$ có tâm $I$ và điểm $A(-1;3)$ thuộc $(C)$.",
+   "q": "Gọi $AB$ là đường kính của $(C)$. Toạ độ điểm $B$ là",
+   "o": [
+    "$(5;-5)$",
+    "$(-3;-1)$",
+    "$(2;-1)$",
+    "$(-4;7)$"
+   ],
+   "a": 0,
+   "hint": "Tâm $I$ là trung điểm của đường kính $AB$.",
+   "steps": [
+    "$(C)$ có tâm $I(2;-1)$.",
+    "$x_B=2\\cdot2-(-1)=5$; $y_B=2\\cdot(-1)-3=-5$. Chọn **A**."
+   ],
+   "alt": "$(2;-1)$ là toạ độ tâm $I$. $(-4;7)$ là điểm đối xứng với $I$ qua $A$."
+  },
+  {
+   "id": "vact3-ox2",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "OX3",
+   "tenDang": "Oxy: đường tròn, tiếp tuyến, dây cung",
+   "mang": "Toạ độ Oxy",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    22,
+    24
+   ],
+   "chung": "Trong mặt phẳng $Oxy$, cho đường tròn $(C):x^2+y^2-4x+2y-20=0$ có tâm $I$ và điểm $A(-1;3)$ thuộc $(C)$.",
+   "q": "Phương trình tiếp tuyến của $(C)$ tại điểm $A$ là",
+   "o": [
+    "$3x+4y-9=0$",
+    "$4x+3y-5=0$",
+    "$3x-4y+15=0$",
+    "$3x-4y-9=0$"
+   ],
+   "a": 2,
+   "hint": "Tiếp tuyến tại $A$ vuông góc với bán kính $IA$.",
+   "steps": [
+    "$\\overrightarrow{IA}=(-3;4)$ là vectơ pháp tuyến của tiếp tuyến.",
+    "$-3(x+1)+4(y-3)=0\\iff3x-4y+15=0$. Chọn **C**."
+   ],
+   "alt": "$4x+3y-5=0$ đi qua cả $A$ và $I$, đó là đường kính chứ không phải tiếp tuyến."
+  },
+  {
+   "id": "vact3-ox3",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "OX3",
+   "tenDang": "Oxy: đường tròn, tiếp tuyến, dây cung",
+   "mang": "Toạ độ Oxy",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    22,
+    24
+   ],
+   "chung": "Trong mặt phẳng $Oxy$, cho đường tròn $(C):x^2+y^2-4x+2y-20=0$ có tâm $I$ và điểm $A(-1;3)$ thuộc $(C)$.",
+   "q": "Tìm tất cả các giá trị của $m$ để đường thẳng $\\Delta:3x+4y+m=0$ cắt $(C)$ theo một dây cung có độ dài bằng 8.",
+   "o": [
+    "$m=13$ hoặc $m=-17$",
+    "$m=23$ hoặc $m=-27$",
+    "$m=5$ hoặc $m=-9$",
+    "$m=13$"
+   ],
+   "a": 0,
+   "hint": "Khoảng cách từ tâm đến dây cung độ dài $l$ là $d=\\sqrt{R^2-\\left(\\dfrac l2\\right)^2}$.",
+   "steps": [
+    "$R=\\sqrt{2^2+(-1)^2+20}=5$, nửa dây cung bằng 4 nên $d(I,\\Delta)=\\sqrt{25-16}=3$.",
+    "$\\dfrac{|3\\cdot2+4\\cdot(-1)+m|}5=3\\iff|m+2|=15$.",
+    "$m=13$ hoặc $m=-17$. Chọn **A**."
+   ],
+   "alt": "$m=23$ hoặc $m=-27$ là hai giá trị để $\\Delta$ tiếp xúc với $(C)$ (khoảng cách bằng 5)."
+  },
+  {
+   "id": "vact3-hk1",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "HK4",
+   "tenDang": "Thể tích, tỉ số thể tích",
+   "mang": "Hình học không gian",
+   "muc": 1,
+   "thucTe": false,
+   "nhom": [
+    25,
+    27
+   ],
+   "chung": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, $AB=a$, $AD=2a$. Tam giác $SAB$ đều và nằm trong mặt phẳng vuông góc với mặt đáy.",
+   "q": "Thể tích khối chóp $S.ABCD$ bằng",
+   "o": [
+    "$a^3\\sqrt3$",
+    "$\\dfrac{2a^3}3$",
+    "$\\dfrac{a^3\\sqrt3}6$",
+    "$\\dfrac{a^3\\sqrt3}3$"
+   ],
+   "a": 3,
+   "hint": "Đường cao của tam giác đều $SAB$ cũng là đường cao của hình chóp.",
+   "steps": [
+    "Gọi $H$ là trung điểm $AB$. $SH\\perp AB$ và $(SAB)\\perp(ABCD)$ nên $SH\\perp(ABCD)$, $SH=\\dfrac{a\\sqrt3}2$.",
+    "$V=\\dfrac13\\cdot a\\cdot2a\\cdot\\dfrac{a\\sqrt3}2=\\dfrac{a^3\\sqrt3}3$. Chọn **D**."
+   ],
+   "alt": "$a^3\\sqrt3$ là do quên hệ số $\\frac13$. $\\frac{2a^3}3$ là do lấy cạnh $SA=a$ làm chiều cao."
+  },
+  {
+   "id": "vact3-hk2",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "HK4",
+   "tenDang": "Thể tích, tỉ số thể tích",
+   "mang": "Hình học không gian",
+   "muc": 3,
+   "thucTe": false,
+   "nhom": [
+    25,
+    27
+   ],
+   "chung": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, $AB=a$, $AD=2a$. Tam giác $SAB$ đều và nằm trong mặt phẳng vuông góc với mặt đáy.",
+   "q": "Gọi $M$ là trung điểm của $SC$. Mặt phẳng $(ABM)$ cắt $SD$ tại $N$. Tỉ số thể tích của khối chóp $S.ABMN$ và khối chóp $S.ABCD$ bằng",
+   "o": [
+    "$\\dfrac38$",
+    "$\\dfrac12$",
+    "$\\dfrac58$",
+    "$\\dfrac14$"
+   ],
+   "a": 0,
+   "hint": "Mặt phẳng $(ABM)$ chứa $AB\\parallel CD$ nên cắt $(SCD)$ theo giao tuyến song song với $CD$. Tách khối chóp thành hai khối tứ diện.",
+   "steps": [
+    "$MN\\parallel CD$ nên $N$ là trung điểm $SD$.",
+    "$\\dfrac{V_{S.ABM}}{V_{S.ABC}}=\\dfrac{SM}{SC}=\\dfrac12\\Rightarrow V_{S.ABM}=\\dfrac14V_{S.ABCD}$.",
+    "$\\dfrac{V_{S.AMN}}{V_{S.ACD}}=\\dfrac{SM}{SC}\\cdot\\dfrac{SN}{SD}=\\dfrac14\\Rightarrow V_{S.AMN}=\\dfrac18V_{S.ABCD}$.",
+    "Tổng: $\\dfrac14+\\dfrac18=\\dfrac38$. Chọn **A**."
+   ],
+   "alt": "Công thức tỉ số thể tích chỉ dùng trực tiếp cho khối tứ diện. Với khối chóp tứ giác phải chia đôi trước. $\\frac58$ là tỉ số của phần còn lại."
+  },
+  {
+   "id": "vact3-hk3",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "HK3",
+   "tenDang": "Khoảng cách: điểm – mặt phẳng, hai đường chéo nhau",
+   "mang": "Hình học không gian",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    25,
+    27
+   ],
+   "chung": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, $AB=a$, $AD=2a$. Tam giác $SAB$ đều và nằm trong mặt phẳng vuông góc với mặt đáy.",
+   "q": "Khoảng cách từ điểm $D$ đến mặt phẳng $(SBC)$ bằng",
+   "o": [
+    "$\\dfrac{a\\sqrt3}4$",
+    "$a\\sqrt3$",
+    "$a$",
+    "$\\dfrac{a\\sqrt3}2$"
+   ],
+   "a": 3,
+   "hint": "$AD\\parallel BC$ nên khoảng cách từ $D$ và từ $A$ đến $(SBC)$ bằng nhau.",
+   "steps": [
+    "$AD\\parallel BC\\Rightarrow AD\\parallel(SBC)\\Rightarrow d(D,(SBC))=d(A,(SBC))$.",
+    "$BC\\perp AB$ và $(SAB)\\perp(ABCD)$ nên $BC\\perp(SAB)$, suy ra $(SBC)\\perp(SAB)$.",
+    "Kẻ $AK\\perp SB$ thì $AK\\perp(SBC)$. Tam giác $SAB$ đều cạnh $a$ nên $AK=\\dfrac{a\\sqrt3}2$. Chọn **D**."
+   ],
+   "alt": "$\\frac{a\\sqrt3}4$ là khoảng cách từ $H$ (trung điểm $AB$) đến $(SBC)$, bằng một nửa khoảng cách từ $A$."
+  },
+  {
+   "id": "vact3-xs1",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS3",
+   "tenDang": "Cộng – nhân xác suất, biến cố độc lập",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    28,
+    30
+   ],
+   "chung": "Hộp I có 6 bút xanh và 4 bút đen, hộp II có 5 bút xanh và 3 bút đen. An lấy ngẫu nhiên một chiếc bút từ hộp I bỏ sang hộp II, sau đó Bình lấy ngẫu nhiên một chiếc bút từ hộp II.",
+   "q": "Xác suất để cả An và Bình đều lấy được bút xanh là",
+   "o": [
+    "$\\dfrac35$",
+    "$\\dfrac25$",
+    "$\\dfrac13$",
+    "$\\dfrac38$"
+   ],
+   "a": 1,
+   "hint": "Sau khi An bỏ một bút xanh sang, hộp II có bao nhiêu bút, trong đó bao nhiêu bút xanh?",
+   "steps": [
+    "Xác suất An lấy được bút xanh: $\\dfrac6{10}=\\dfrac35$.",
+    "Khi đó hộp II có 9 bút, trong đó 6 bút xanh, nên xác suất Bình lấy được bút xanh là $\\dfrac69=\\dfrac23$.",
+    "Xác suất cần tìm: $\\dfrac35\\cdot\\dfrac23=\\dfrac25$. Chọn **B**."
+   ],
+   "alt": "$\\frac38$ là do dùng $\\frac58$ cho hộp II lúc đầu, quên rằng An đã bỏ thêm một chiếc bút vào hộp này."
+  },
+  {
+   "id": "vact3-xs2",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS4",
+   "tenDang": "Xác suất có điều kiện, toàn phần, Bayes",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    28,
+    30
+   ],
+   "chung": "Hộp I có 6 bút xanh và 4 bút đen, hộp II có 5 bút xanh và 3 bút đen. An lấy ngẫu nhiên một chiếc bút từ hộp I bỏ sang hộp II, sau đó Bình lấy ngẫu nhiên một chiếc bút từ hộp II.",
+   "q": "Xác suất để Bình lấy được bút xanh là",
+   "o": [
+    "$\\dfrac23$",
+    "$\\dfrac{11}{18}$",
+    "$\\dfrac{28}{45}$",
+    "$\\dfrac58$"
+   ],
+   "a": 2,
+   "hint": "Chia hai trường hợp theo màu chiếc bút An lấy, rồi dùng công thức xác suất toàn phần.",
+   "steps": [
+    "An lấy bút xanh (xác suất $\\dfrac35$): Bình lấy được bút xanh với xác suất $\\dfrac69$.",
+    "An lấy bút đen (xác suất $\\dfrac25$): Bình lấy được bút xanh với xác suất $\\dfrac59$.",
+    "$P=\\dfrac35\\cdot\\dfrac69+\\dfrac25\\cdot\\dfrac59=\\dfrac{18}{45}+\\dfrac{10}{45}=\\dfrac{28}{45}$. Chọn **C**."
+   ],
+   "alt": "$\\frac{11}{18}$ là trung bình cộng của $\\frac69$ và $\\frac59$. Hai trường hợp không có khả năng xảy ra như nhau nên không được lấy trung bình cộng."
+  },
+  {
+   "id": "vact3-xs3",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS4",
+   "tenDang": "Xác suất có điều kiện, toàn phần, Bayes",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    28,
+    30
+   ],
+   "chung": "Hộp I có 6 bút xanh và 4 bút đen, hộp II có 5 bút xanh và 3 bút đen. An lấy ngẫu nhiên một chiếc bút từ hộp I bỏ sang hộp II, sau đó Bình lấy ngẫu nhiên một chiếc bút từ hộp II.",
+   "q": "Biết rằng Bình lấy được bút xanh. Xác suất để An cũng đã lấy được bút xanh là",
+   "o": [
+    "$\\dfrac23$",
+    "$\\dfrac25$",
+    "$\\dfrac35$",
+    "$\\dfrac9{14}$"
+   ],
+   "a": 3,
+   "hint": "Dùng công thức Bayes: lấy xác suất cả hai cùng lấy bút xanh chia cho xác suất Bình lấy bút xanh.",
+   "steps": [
+    "Xác suất cả hai lấy bút xanh: $\\dfrac{18}{45}$.",
+    "Xác suất Bình lấy bút xanh: $\\dfrac{28}{45}$.",
+    "Xác suất cần tìm: $\\dfrac{18}{45}:\\dfrac{28}{45}=\\dfrac9{14}$. Chọn **D**."
+   ],
+   "alt": "$\\frac9{14}\\approx0{,}643$ lớn hơn một chút so với $\\frac35$: việc Bình lấy được bút xanh làm tăng khả năng An đã bỏ sang một bút xanh."
+  }
+ ]
+}
