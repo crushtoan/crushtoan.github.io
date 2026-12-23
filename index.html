@@ -519,58 +519,6 @@ const EXAMS = [
   alt:'Đề hỏi mét mà tọa độ tính theo đơn vị 100 m: tính ra 13 xong nhớ nhân 100.',
   sim:{q:R`Khoảng cách giữa $A(1;2;3)$ và $B(3;3;5)$ bằng bao nhiêu?`, a:['3'], why:R`Đúng: $\sqrt{4+1+4}=3$.`}}
 ]},
-{ id:'hsa1', kind:'dg', grade:12, color:'#178a52', title:'Đề luyện ĐGNL số 1', sub:'Phần Toán học và xử lí số liệu, soạn theo dạng đề HSA', min:20, qs:[
- {t:'mc', topic:'Đại số', q:R`Số các số nguyên $x$ thỏa mãn $|2x-3|\le5$ là`, o:['4','5','6','7'], a:2,
-  hint:R`$|A|\le5\iff -5\le A\le5$. Giải ra khoảng của $x$ rồi đếm số nguyên.`,
-  steps:[R`$-5\le2x-3\le5\iff-2\le2x\le8\iff-1\le x\le4$.`, R`Các số nguyên: $-1;0;1;2;3;4$, có 6 số. Đáp án **C**.`],
-  alt:'Đếm số nguyên từ a đến b (tính cả hai đầu) bằng b − a + 1 = 4 − (−1) + 1 = 6.',
-  sim:{q:R`Có bao nhiêu số nguyên $x$ thỏa mãn $|x-1|<3$?`, a:['5'], why:R`Đúng: $-2<x<4$ gồm $-1;0;1;2;3$.`}},
- {t:'mc', topic:'Xử lí số liệu', q:'Một cửa hàng giảm giá một chiếc áo 20%, sau đó giảm tiếp 10% trên giá đã giảm. So với giá ban đầu, chiếc áo được giảm tổng cộng', o:['30%','28%','32%','25%'], a:1,
-  hint:'Lần giảm thứ hai tính trên giá đã giảm, không phải giá gốc. Thử với giá gốc 100 nghìn xem.',
-  steps:['Giá sau hai lần giảm: 100% · 0,8 · 0,9 = 72% giá gốc.', 'Tổng mức giảm: 100% − 72% = 28%. Đáp án **B**.'],
-  alt:'Áo 100 nghìn: giảm 20% còn 80 nghìn; giảm tiếp 10% của 80 là 8 nghìn, còn 72 nghìn. Tổng giảm 28 nghìn, tức 28%.',
-  sim:{q:'Giá tăng 10% rồi giảm 10%. So với ban đầu, giá giảm bao nhiêu phần trăm?', a:['1'], why:'Đúng: 1,1 · 0,9 = 0,99.'}},
- {t:'mc', topic:'Xử lí số liệu', q:'Doanh thu (triệu đồng) của một cửa hàng trong 4 quý lần lượt là: Quý 1: 120; Quý 2: 150; Quý 3: 135; Quý 4: 195. Quý nào có mức tăng trưởng (%) so với quý liền trước cao nhất?', o:['Quý 2','Quý 3','Quý 4','Quý 2 và Quý 4 bằng nhau'], a:2,
-  hint:'Tăng trưởng % = (quý này − quý trước) : quý trước × 100%. Tính cho từng quý.',
-  steps:['Quý 2: (150 − 120) : 120 = 25%.', 'Quý 3: (135 − 150) : 150 = −10% (giảm).', R`Quý 4: $(195-135):135\approx44{,}4\%$. Cao nhất là **Quý 4**. Đáp án **C**.`],
-  alt:'Đề ĐGNL hay bẫy giữa "tăng nhiều nhất về số tiền" và "tăng nhiều nhất về phần trăm". Ở đây cả hai đều là Quý 4, nhưng luôn đọc kĩ đề hỏi cái nào.',
-  sim:{q:'Doanh thu tăng từ 80 lên 100. Tăng trưởng bao nhiêu phần trăm?', a:['25'], why:'Đúng: 20 : 80 = 25%.'}},
- {t:'mc', topic:'Dãy số', q:R`Cho cấp số cộng $(u_n)$ có $u_1=3$, công sai $d=4$. Tổng 10 số hạng đầu $S_{10}$ bằng`, o:['39','120','210','420'], a:2,
-  hint:R`$S_n=\dfrac n2\left[2u_1+(n-1)d\right]$.`,
-  steps:[R`$S_{10}=\dfrac{10}{2}\left[2\cdot3+9\cdot4\right]=5\cdot42=210$. Đáp án **C**.`],
-  alt:R`Cách khác: $u_{10}=3+9\cdot4=39$, tổng $=\dfrac{(3+39)\cdot10}{2}=210$, giống cách Gauss cộng số đầu với số cuối.`,
-  sim:{q:R`Tính tổng $1+3+5+\dots+19$.`, a:['100'], why:'Đúng: 10 số lẻ đầu tiên có tổng 10² = 100.'}},
- {t:'mc', topic:'Xác suất', q:'Một nhóm có 4 bạn nam và 3 bạn nữ. Chọn ngẫu nhiên 2 bạn. Xác suất chọn được 1 nam và 1 nữ là', o:[R`$\dfrac27$`,R`$\dfrac47$`,R`$\dfrac37$`,R`$\dfrac{12}{49}$`], a:1,
-  hint:R`Số cách chọn 2 bạn từ 7 bạn là $C_7^2$. Số cách chọn 1 nam và 1 nữ là bao nhiêu?`,
-  steps:[R`$n(\Omega)=C_7^2=21$.`, R`Số cách chọn 1 nam, 1 nữ: $4\cdot3=12$.`, R`$P=\dfrac{12}{21}=\dfrac47$. Đáp án **B**.`],
-  alt:R`$\frac{12}{49}$ là nhầm sang "chọn có hoàn lại". Chọn 2 bạn cùng lúc thì không có chuyện một bạn bị chọn hai lần.`,
-  sim:{q:'Hộp có 3 bi đỏ, 2 bi xanh. Lấy ngẫu nhiên 2 bi. Xác suất cả 2 đều đỏ (dạng số thập phân)?', a:['0.3','0,3'], why:R`Đúng: $\frac{C_3^2}{C_5^2}=\frac3{10}$.`}},
- {t:'mc', topic:'Mũ – logarit', q:R`Nghiệm của phương trình $2^{x+1}=32$ là`, o:[R`$x=5$`,R`$x=16$`,R`$x=3$`,R`$x=4$`], a:3,
-  hint:R`Viết $32$ dưới dạng lũy thừa cơ số 2.`,
-  steps:[R`$32=2^5$ nên $x+1=5$.`, R`$x=4$. Đáp án **D**.`],
-  alt:'x = 5 là quên trừ 1 ở số mũ. Đưa về cùng cơ số rồi cho hai số mũ bằng nhau.',
-  sim:{q:R`Giải $3^{x-2}=27$.`, a:['5'], why:R`Đúng: $x-2=3$.`}},
- {t:'mc', topic:'Hình học', q:'Một bể cá hình lập phương có cạnh 3 dm. Độ dài đường chéo của bể là', o:[R`$3\sqrt2$ dm`,R`$3\sqrt3$ dm`,'9 dm','6 dm'], a:1,
-  hint:R`Đường chéo hình lập phương cạnh $a$ bằng $a\sqrt3$. Hoặc dùng Pi-ta-go hai lần.`,
-  steps:[R`Đường chéo mặt đáy: $3\sqrt2$.`, R`Đường chéo khối: $\sqrt{(3\sqrt2)^2+3^2}=\sqrt{27}=3\sqrt3$ dm. Đáp án **B**.`],
-  alt:R`$3\sqrt2$ chỉ là đường chéo của một mặt. Đường chéo bể đi xuyên từ góc dưới lên góc trên đối diện, nên dài hơn.`,
-  sim:{q:R`Hình hộp chữ nhật có ba kích thước 2; 3; 6. Đường chéo dài bao nhiêu?`, a:['7'], why:R`Đúng: $\sqrt{4+9+36}=7$.`}},
- {t:'sa', topic:'Toán thực tế', q:'Hai xe xuất phát cùng lúc từ hai địa điểm A và B cách nhau 180 km, đi ngược chiều nhau. Xe từ A đi với vận tốc 40 km/h, xe từ B đi với vận tốc 50 km/h. Sau bao nhiêu giờ hai xe gặp nhau?', a:2,
-  hint:'Đi ngược chiều thì mỗi giờ khoảng cách giữa hai xe giảm bao nhiêu km?',
-  steps:['Mỗi giờ hai xe tiến lại gần nhau 40 + 50 = 90 km.', 'Thời gian gặp nhau: 180 : 90 = 2 giờ. Đáp án: **2**.'],
-  alt:'Coi như một xe đứng yên, xe kia chạy với "vận tốc tổng" 90 km/h trên quãng 180 km.',
-  sim:{q:'Hai xe cách nhau 150 km, đi ngược chiều với vận tốc 30 và 45 km/h. Sau mấy giờ gặp nhau?', a:['2'], why:'Đúng: 150 : 75 = 2.'}},
- {t:'sa', topic:'Đại số', q:R`Tìm giá trị nhỏ nhất của biểu thức $f(x)=x^2-6x+11$.`, a:2,
-  hint:R`Thử viết $f(x)$ dưới dạng $(x-a)^2+b$.`,
-  steps:[R`$f(x)=(x-3)^2+2\ge2$.`, R`Dấu bằng khi $x=3$. Giá trị nhỏ nhất là **2**.`],
-  alt:R`Parabol hướng lên có đáy tại $x=-\frac b{2a}=3$; thay vào được $9-18+11=2$.`,
-  sim:{q:R`Tìm giá trị nhỏ nhất của $x^2+4x+7$.`, a:['3'], why:R`Đúng: $(x+2)^2+3$.`}},
- {t:'sa', topic:'Tổ hợp', q:'Có bao nhiêu cách xếp 5 bạn thành một hàng ngang sao cho bạn An luôn đứng đầu hàng?', a:24,
-  hint:'An đã cố định ở vị trí đầu. Còn bao nhiêu bạn xếp vào bao nhiêu chỗ?',
-  steps:['An đứng đầu: 1 cách.', R`4 bạn còn lại xếp vào 4 chỗ: $4!=24$ cách. Đáp án: **24**.`],
-  alt:'Chỗ nào bị "khoá" thì xếp trước, phần còn lại hoán vị tự do.',
-  sim:{q:'Xếp 4 bạn thành hàng ngang sao cho Bình đứng cuối. Có bao nhiêu cách?', a:['6'], why:'Đúng: 3! = 6.'}}
-]},
 { id:'c11', kind:'ck', grade:11, ki:1, color:'#f2522e', title:'Cuối kì 1 – Toán 11', sub:'Lượng giác, dãy số, cấp số, giới hạn, hàm số liên tục', min:25, qs:[
  {t:'mc', topic:'Lượng giác', q:R`Đổi $60^\circ$ sang radian ta được`, o:[R`$\dfrac{\pi}{3}$`,R`$\dfrac{\pi}{6}$`,R`$\dfrac{2\pi}{3}$`,R`$\dfrac{\pi}{2}$`], a:0,
   hint:R`Cậu còn nhớ mối liên hệ $180^\circ=\pi$ rad chứ? Vậy $60^\circ$ là mấy phần của $180^\circ$?`,
@@ -679,7 +627,7 @@ const LOCKED = [
 /* Đề HSA: 35 câu trắc nghiệm, 15 câu điền đáp án là số nguyên hoặc phân số tối giản (q.ps là phân số viết dạng 'a/b'); câu 45–50 là hai chùm ba câu. */
 ['#178a52','#1d4ed8','#b45309','#7c3aed','#be123c'].forEach((color,k)=>EXAMS.push({id:`hsa-de${k+1}`, kind:'hsa', grade:12, ki:2, color, title:`HSA – Đề luyện số ${k+1}`, sub:'Toán học và xử lí số liệu', min:75, n:50, file:`/de/hsa-${k+1}.json`, qs:[]}));
 const soCau = e => e.qs.length || e.n;
-const KIND = {gk:'Giữa kì', ck:'Cuối kì', qg:'THPT QG', dg:'ĐGNL', tsa:'TSA', vact:'V-ACT', hsa:'HSA'};
+const KIND = {gk:'Giữa kì', ck:'Cuối kì', qg:'THPT QG', tsa:'TSA', vact:'V-ACT', hsa:'HSA'};
 const tronCau = e => ['tsa','vact','hsa'].includes(e.kind);   // mỗi câu 1 điểm, không chia Phần I, II, III
 const PART = {mc:'Phần I · Trắc nghiệm nhiều lựa chọn', tf:'Phần II · Trắc nghiệm đúng sai', sa:'Phần III · Trả lời ngắn'};
 const PARTTSA = {mc:'Chọn một đáp án đúng', ms:'Chọn tất cả các đáp án đúng', tf:'Chọn Đúng hoặc Sai cho mỗi ý', dd:'Kéo thả vào chỗ trống', sa:'Điền đáp số'};
@@ -827,7 +775,7 @@ const CATS = [
    {t:'Luyện theo chuyên đề', s:'Ôn từng phần hay gặp trong đề thi', items:[{t:'Ứng dụng đạo hàm, khảo sát hàm số'},{t:'Nguyên hàm – tích phân'},{t:'Hình học Oxyz'},{t:'Xác suất – thống kê'}]}
  ]},
  {k:'dgnl', icon:'🧠', t:'ĐGNL', s:'Luyện đề Đánh giá năng lực', subs:[
-   {t:'HSA – ĐHQG Hà Nội', s:'Phần Toán học và xử lí số liệu', items:[...[1,2,3,4,5].map(k=>({exam:`hsa-de${k}`})),{exam:'hsa1'}]},
+   {t:'HSA – ĐHQG Hà Nội', s:'Phần Toán học và xử lí số liệu', items:[1,2,3,4,5].map(k=>({exam:`hsa-de${k}`}))},
    {t:'V-ACT – ĐHQG TP.HCM', s:'Phần Toán học', items:[1,2,3,4,5,6].map(k=>({exam:`vact${k}`}))},
    {t:'TSA – ĐH Bách khoa Hà Nội', s:'Đánh giá tư duy, phần Toán', items:[1,2,3,4,5].map(k=>({exam:`tsa${k}`}))}
  ]},
@@ -916,7 +864,7 @@ function renderExams(){
   <div class="cats">${CATS.map(c=>`<div class="card cat"><div class="ct"><span aria-hidden="true">${c.icon}</span>${c.t}</div><p>${c.s}</p><button class="btn" data-cat="${c.k}">Làm bài</button></div>`).join('')}</div>
   <h2 style="margin:8px 4px 10px">Đề thi em đã làm</h2>
   <div class="pc-box pc-grid2">${done.length?done.map(h=>{ const e=EXAMS.find(x=>x.id===h.id); const n=history.filter(x=>x.id===h.id).length; return `<div class="card exam">
-    <div class="ic" style="background:${e?e.color:'var(--mut)'}">${e?e.grade:'?'}<small>Lớp</small></div>
+    <div class="ic" style="background:${e?e.color:'var(--mut)'}">${e?`${e.grade}<small>Lớp</small>`:'✓'}</div>
     <div><div class="nm" style="font-size:17px">${e?e.title:h.title}</div>
       <div class="meta">Lần gần nhất ${new Date(h.at).toLocaleDateString('vi-VN')} · ${n} lần làm</div>
       <div class="tags"><span class="tag">Gần nhất ${fmt(h.score)}</span><span class="tag" style="background:var(--oksoft);color:var(--ok)">Cao nhất ${fmt(best(h.id))}</span></div>
@@ -1313,7 +1261,7 @@ function userSays(t){
   t = t.trim(); if(chat.busy) return;
   if(chat.img && ai){ const img = chat.img; chat.img = null; me(t, img); store.set('asked', store.get('asked',0)+1); return askAI(t, img); }
   if(!t) return;
-  if(!chat.ctx && /đề|thi/i.test(t) && !ai){ me(t); const id=/ĐGNL|năng lực/i.test(t)?'hsa1':/QG|quốc/i.test(t)?'tn25':/12/.test(t)?'c12':/11/.test(t)?'c11':'c10'; say('Ok, vào đề luôn! Làm xong nhớ quay lại đây nhé.'); setTimeout(()=>startExam(id),700); return; }
+  if(!chat.ctx && /đề|thi/i.test(t) && !ai){ me(t); const id=/ĐGNL|năng lực/i.test(t)?'hsa-de1':/QG|quốc/i.test(t)?'tn25':/12/.test(t)?'c12':/11/.test(t)?'c11':'c10'; say('Ok, vào đề luôn! Làm xong nhớ quay lại đây nhé.'); setTimeout(()=>startExam(id),700); return; }
   me(t); store.set('asked', store.get('asked',0)+1);
   if(ai) return askAI(t);
   setTimeout(()=>simReply(t), 450);
