@@ -1,7 +1,7 @@
 // Giúp "Thi Điểm Cao" cài được như app và mở được khi mất mạng.
 // Sửa đề trong index.html thì KHÔNG cần đụng tệp này: có mạng là app luôn lấy bản mới nhất.
 // Chỉ tăng số VERSION khi thêm/bớt tệp trong danh sách ASSETS.
-const VERSION = 'v7';
+const VERSION = 'v11';
 const CACHE = 'tdc-' + VERSION;
 const PAGE = '/';
 const ASSETS = [
@@ -67,6 +67,32 @@ const ASSETS = [
   '/de/ct12-tp-2627.json',
   '/de/ct12-tp-2526.json',
   '/de/ct12-tp-2425.json',
+  '/de/ct10-nh-2526.json',
+  '/de/ct10-nk-2627.json',
+  '/de/ct11-lqd-2627.json',
+  '/de/ct10-nt-2526.json',
+  '/de/ct10-qs-2526.json',
+  '/de/ct11-pct-2526.json',
+  '/de/ct11-hva-2526.json',
+  '/de/ct11-ttt-2526.json',
+  '/de/ct11-nt-2526.json',
+  '/de/ct11-qs-2526.json',
+  '/de/ct11-hva-2425.json',
+  '/de/ct12-lqd-2627.json',
+  '/de/ct12-hva-2526.json',
+  '/de/ct12-nt-2526.json',
+  '/de/ct12-qs-2526.json',
+  '/de/ct12-hva-2425.json',
+  '/de/ts10-dn-2627.json',
+  '/de/ts10-dn-2526.json',
+  '/de/hinh/ts10-2526-1b.png',
+  '/de/hinh/ts10-2526-1c.png',
+  '/de/hinh/ts10-2526-3b.png',
+  '/de/hinh/ts10-2526-5.png',
+  '/de/hinh/ts10-2627-1b.png',
+  '/de/hinh/ts10-2627-4a.png',
+  '/de/hinh/ts10-2627-4b.png',
+  '/de/hinh/ts10-2627-4c.png',
   '/icons/icon.svg',
   '/icons/icon-192.png',
   '/icons/apple-touch-icon.png',

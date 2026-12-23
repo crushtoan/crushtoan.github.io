@@ -12,7 +12,11 @@ Trong thư mục này có:
 | `de/tsa-1.json` … `de/tsa-5.json` | 5 đề luyện TSA, chỉ tải khi học sinh bấm Làm bài |
 | `de/vact-1.json` … `de/vact-6.json` | 6 đề luyện V-ACT (phần Toán học), chỉ tải khi học sinh bấm Làm bài |
 | `de/hsa-1.json` … `de/hsa-5.json` | 5 đề luyện HSA (Toán học và xử lí số liệu), chỉ tải khi học sinh bấm Làm bài |
-| `de/ct10-…json`, `de/ct11-…json`, `de/ct12-…json` | 10 đề cuối kì 1 chính thức của các trường (Kiểm tra → Toán 10, 11, 12 → Cuối kì 1 → Các đề thi chính thức) |
+| `de/ct10-…json`, `de/ct11-…json`, `de/ct12-…json` | 26 đề cuối kì 1 chính thức của các trường (Kiểm tra → Toán 10, 11, 12 → Cuối kì 1 → Các đề thi chính thức) |
+| `de/ts10-….json`, `de/hinh/` | 2 đề vào 10 Đà Nẵng (chỉ phần đề) và hình vẽ |
+| `api/_cham/ts10-….json` | Lời giải và thang điểm của đề vào 10, dùng để AI chấm. Học sinh chỉ thấy sau khi nộp bài |
+| `api/cham.js` | Máy chủ nhận ảnh bài làm, nhờ AI chấm từng bước |
+| `api/_ai.js` | Phần gọi AI dùng chung cho Crush và chấm bài |
 | `api/chat.js` | Máy chủ nhỏ gọi AI trên Cloudflare. Khoá AI nằm ở đây, trình duyệt không thấy được |
 | `api/_kien-thuc.js` | Tự nhận kì 1, kì 2 theo ngày và chọn thẻ phương pháp cho Crush |
 | `the-phuong-phap/` | Thẻ phương pháp: cách giải từng dạng theo khối, kì |
@@ -63,6 +67,17 @@ Nếu Claude đã có quyền vào kho thì Claude đẩy mã giúp, bạn bỏ 
 >
 > Không dùng Gemini API: [điều khoản của Gemini](https://ai.google.dev/gemini-api/terms) cấm ứng dụng mà người dưới 18 tuổi có thể dùng.
 
+### Bước 3b. Thêm khoá Groq (miễn phí, nên có)
+
+Có khoá này thì gặp bài phải tính toán, Crush hỏi các mẫu AI lớn hơn của Groq trước, nhanh hơn và có thêm lượt mỗi ngày. Không có khoá thì Crush vẫn chạy bằng Cloudflare như thường.
+
+1. Vào **console.groq.com**, đăng nhập (chủ tài khoản phải từ 18 tuổi), giữ gói **Free**.
+2. Mở **API Keys** → **Create API Key** → chép khoá. Đừng gửi cho ai, đừng dán vào mã.
+3. Nên bật **Zero Data Retention** trong **Settings → Data Controls**.
+4. Trên Vercel: **Settings → Environment Variables**, thêm `GROQ_API_KEY`, rồi **Deployments → … → Redeploy**.
+
+> Groq cho phép ứng dụng có người dùng dưới 18 tuổi, nhưng [điều khoản của họ](https://console.groq.com/docs/legal/services-agreement) giao cho chủ web tự chịu trách nhiệm tuân thủ luật về trẻ vị thành niên. Groq chỉ dùng cho chat, không dùng để chấm ảnh bài làm.
+
 ## Bước 4. Vercel (máy chủ cho chatbot)
 
 1. Vào **vercel.com** → **Sign Up** → chọn gói **Hobby** (miễn phí) → **Continue with GitHub**, đăng nhập bằng tài khoản GitHub có kho `crushtoan.github.io`.
@@ -74,6 +89,7 @@ Nếu Claude đã có quyền vào kho thì Claude đẩy mã giúp, bạn bỏ 
    |---|---|
    | `CLOUDFLARE_ACCOUNT_ID` | Account ID ở bước 3 |
    | `CLOUDFLARE_API_TOKEN` | API Token ở bước 3 |
+   | `GROQ_API_KEY` | Khoá Groq ở bước 3b (không bắt buộc) |
 
 5. Bấm **Deploy**. Xong, mở **Settings → Domains** của dự án xem địa chỉ có đúng là `crushtoangithubio.vercel.app` không.
    ⚠️ Nếu Vercel đặt tên khác (ví dụ `crushtoan-abc.vercel.app` vì tên bị trùng), báo Claude để sửa một dòng trong `index.html`.
@@ -136,6 +152,16 @@ Học sinh bấm **chuông** ở trên cùng (hoặc thẻ "Nhắc ôn bài mỗ
 - Khoá gửi thông báo được tính từ `VAPID_SECRET`, hoặc từ `GEMINI_API_KEY` cũ nếu chưa đặt `VAPID_SECRET`. Vì vậy **đừng xoá `GEMINI_API_KEY`** trên Vercel dù Crush không còn dùng Gemini. Xoá hoặc đổi biến này thì mỗi máy phải mở app lại một lần mới nhận nhắc tiếp (app tự đăng kí lại).
 - Sửa câu nhắc: phần `TEXTS` trong `api/remind-send.js`.
 
+## Đề vào 10, AI chấm ảnh bài làm
+
+Nằm ở **Kỳ thi → Tuyển sinh 10 → Đà Nẵng**. Học sinh xem cả đề, làm ra giấy trong 120 phút, chụp ảnh từng câu (tối đa 3 ảnh mỗi câu) rồi nộp. AI chấm từng bước theo thang điểm, máy chủ tự cộng điểm.
+
+- **AI có thể đọc nhầm hoặc chấm lệch.** Trang kết quả có mục "AI đọc được gì trong ảnh" để em so lại, và nút chụp lại để chấm lại từng câu. Đừng dùng để lấy điểm chính thức.
+- **Dấu ⇔, ⇒**: chỉ nhắc, không trừ điểm. Lời dặn cho AI nằm trong hàm `loiDan` của `api/cham.js`.
+- **Sửa thang điểm**: `api/_cham/ts10-….json`, mỗi bước có `y` (ý), `d` (điểm), `nd` (nội dung). Tổng `d` của một câu phải bằng `diem` của câu đó trong `de/ts10-….json`. Sửa tệp trong `de/` thì tăng `VERSION` trong `sw.js`.
+- **Lượt AI**: chung 10.000 neuron mỗi ngày với Crush. Ước tính (chưa đo) một đề tốn khoảng 250–300 neuron, tức chừng 30 đề mỗi ngày nếu không ai hỏi Crush. Hết lượt thì ảnh vẫn giữ trên máy em, sau 7 giờ sáng hôm sau bấm Chấm tiếp.
+- Ảnh chỉ gửi tới AI để chấm, web không lưu. Kho mã công khai nên người rành kĩ thuật vẫn tìm được tệp lời giải.
+
 ## Thẻ phương pháp cho Crush
 
 Crush tự nhận kì theo ngày học sinh hỏi (giờ Việt Nam), lặp lại mỗi năm học, rồi chỉ giải bằng kiến thức đã học:
@@ -179,6 +205,9 @@ Cách giải từng dạng nằm trong thư mục `the-phuong-phap/`, tệp `.md
 - **Vercel Hobby**: miễn phí cho dự án cá nhân, phi thương mại. Nếu sau này thu tiền học sinh thì cần gói trả phí.
 - **Supabase Free**: đủ cho vài chục nghìn học sinh đăng nhập mỗi tháng; tạm dừng sau 7 ngày không hoạt động.
 - **Cloudflare Workers AI Free**: 10.000 neuron mỗi ngày, dùng chung cho cả web (xem đã dùng bao nhiêu ở trang Workers AI). Web giới hạn mỗi người 8 câu/phút.
+- **Groq Free** (nếu có khoá): mỗi mẫu AI 100 câu và 200.000 token mỗi ngày, 8.000 token mỗi phút. Crush dùng lần lượt 3 mẫu, hết thì quay về Cloudflare.
+- **Câu nào không tốn lượt AI**: lời mở đầu khi bấm vào câu sai, nút "Xem lời giải từng bước" và lần đầu bấm "Tớ chưa hiểu" đều dùng lời giảng soạn sẵn trong đề.
+- **Khi nào Crush suy nghĩ kĩ**: tin nhắn có ảnh, có số hoặc có chữ như "giải", "tính", "tìm" (`RE_TINH` trong `api/chat.js`). Câu khác thì trả lời nhanh để đỡ tốn lượt.
 - **Tên miền**: miễn phí là `crushtoan.github.io`. Muốn tên riêng như `crushtoan.vn` thì phải mua (khoảng vài trăm nghìn/năm) rồi gắn vào Vercel.
 
 ## Đấu Toán 60 giây và chia sẻ
