@@ -759,7 +759,7 @@ const KY = [1,2].flatMap(ki=>[{k:'gk'+ki, kind:'gk', ki, t:'Giữa kì '+ki}, {k
 const deKy = (g,p) => EXAMS.filter(e=>e.grade===g && e.kind===p.kind && e.ki===p.ki);
 const mucKy = (g,p) => { const ds = deKy(g,p), it = l => l.length ? l.map(e=>({exam:e.id})) : [{t:'Chưa có đề'}];
   return p.kind==='gk' ? [{t:'Đề luyện '+p.t.toLowerCase(), s:'Toán '+g, items:it(ds)}] : [
-    {t:'Bộ đề phủ dạng thi', s:'Luyện đủ các dạng bài hay gặp trong đề '+p.t.toLowerCase(), items:it(ds.filter(e=>e.bo!=='ct'))},
+    {t:'Bộ đề phủ dạng thi', s:'Đủ các dạng hay gặp trong đề '+p.t.toLowerCase(), items:it(ds.filter(e=>e.bo!=='ct'))},
     {t:'Các đề thi chính thức', s:'Đề '+p.t.toLowerCase()+' các trường đã thi', items:it(ds.filter(e=>e.bo==='ct'))}]; };
 const catCha = k => k && k.includes('/') ? k.slice(0,k.lastIndexOf('/')) : null;   // lùi một cấp thư mục: 'kt/10/ck1' → 'kt/10'
 let homeCat = null;   // 'thpt', 'kt', 'kt/10', 'kt/10/ck1'…
