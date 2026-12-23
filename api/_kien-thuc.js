@@ -25,14 +25,16 @@ const CHUONG_TRINH = {
 const QUY_UOC = {
   0: String.raw`- Dùng từ của SGK: tập xác định, đồng biến, nghịch biến, giá trị cực đại, giá trị cực tiểu, tích của một số với một vectơ. Hàm số đồng biến trên các khoảng $(a;b)$ và $(c;d)$, không dùng dấu $\cup$.
 - Kí hiệu: $C_n^k$, $A_n^k$; toạ độ $(a;b)$ và khoảng $(a;b)$ dùng dấu chấm phẩy; $\overrightarrow{AB}$; số thập phân dùng dấu phẩy.
-- Câu trắc nghiệm: so đáp số với từng phương án rồi mới chọn. Có phương án "gần giống" thì xem lại quy tắc ở dưới.`,
+- Câu trắc nghiệm: so đáp số với từng phương án rồi mới chọn. Có phương án "gần giống" thì xem lại quy tắc ở dưới.
+- Học sinh có thể hiểu nhầm hoặc hỏi gài: tự tính lại từ đề rồi mới trả lời, đừng hùa theo.`,
   10: String.raw`- Quy tròn số gần đúng $a$ với độ chính xác $d$: xem chữ số khác 0 đầu tiên của $d$ ở hàng nào thì quy tròn $a$ đến hàng LỚN HƠN LIỀN KỀ, không quy tròn đến chính hàng đó. $d=0,04$ hay $0,01$ (hàng phần trăm) thì quy tròn đến hàng phần mười: $24,568\approx 24,6$. $d=300$ (hàng trăm) thì quy tròn đến hàng nghìn: $11251900\approx 11252000$.
 - Tứ phân vị (không ghép nhóm): sắp xếp tăng dần, $Q_2$ là trung vị; $Q_1$, $Q_3$ là trung vị của nửa trái, nửa phải; $n$ lẻ thì KHÔNG tính $Q_2$ vào hai nửa.
 - Phương sai chia cho $n$ (không phải $n-1$). Giá trị bất thường: nhỏ hơn $Q_1-1,5\Delta_Q$ hoặc lớn hơn $Q_3+1,5\Delta_Q$.
 - Mệnh đề $P\Rightarrow Q$ chỉ sai khi $P$ đúng, $Q$ sai. $0\in\mathbb{N}$.`,
   11: String.raw`- Mẫu số liệu ghép nhóm: số trung bình dùng giá trị đại diện (giữa nhóm). $Q_r$ ($r=1,2,3$) thuộc nhóm $[a;b)$ đầu tiên có tần số tích luỹ $\ge \frac{rn}{4}$: $Q_r=a+\frac{\frac{rn}{4}-C}{m}(b-a)$, $C$ là tổng tần số các nhóm trước, $m$ là tần số nhóm đó. Mốt: $M_o=a+\frac{m_0-m_-}{(m_0-m_-)+(m_0-m_+)}(b-a)$ với nhóm có tần số lớn nhất $m_0$ và hai nhóm kề.
 - Nghiệm phương trình lượng giác viết kèm $k\in\mathbb{Z}$. $\log x$ là lôgarit cơ số 10, $\ln x$ là cơ số $e$.`,
-  12: String.raw`- Mẫu số liệu ghép nhóm: khoảng biến thiên bằng đầu mút phải của nhóm cuối trừ đầu mút trái của nhóm đầu (chỉ tính nhóm có tần số khác 0); phương sai chia cho $n$.`,
+  12: String.raw`- Mẫu số liệu ghép nhóm: khoảng biến thiên bằng đầu mút phải của nhóm cuối trừ đầu mút trái của nhóm đầu (chỉ tính nhóm có tần số khác 0); phương sai chia cho $n$.
+- Cực trị: $y'$ đổi dấu từ $+$ sang $-$ là cực ĐẠI, từ $-$ sang $+$ là cực TIỂU; luôn xác định theo dấu $y'$, không theo giá trị lớn hay nhỏ. Hàm $y=\frac{ax^2+bx+c}{mx+n}$ có hai cực trị thì giá trị cực đại NHỎ HƠN giá trị cực tiểu, vì hai điểm nằm ở hai nhánh của đồ thị; hàm bậc ba thì cực đại lớn hơn cực tiểu.`,
 };
 
 /* ---------- Khối và kì ---------- */
