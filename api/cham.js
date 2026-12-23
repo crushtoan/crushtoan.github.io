@@ -72,7 +72,7 @@ export function docKetQua(text, buoc) {
     kq[k] = { d, mo, nx: g[2].trim().replace(/^ĐÚNG HẾT\.?$/i, 'Em làm đúng.').slice(0, 400) };
   }
   if (kq.some(x => !x)) return null;
-  const doc = m[1].trim().slice(0, 6000);
+  const doc = m[1].replace(/^\s*\*+|\*+\s*$/g, '').trim().slice(0, 6000);
   return { doc, buoc: kq, dau: /[⇔⇒]|\\(?:Left)?rightarrow\b|\\iff\b|\\implies\b/i.test(doc) || /^\W*CÓ(\W|$)/.test(m[3] || '') };
 }
 
