@@ -40,7 +40,8 @@ export async function whoIs(req) {
 // Nguồn miễn phí thứ hai (không bắt buộc): Groq, bật khi có biến GROQ_API_KEY. Mỗi mẫu có hạn mức ngày riêng nên dùng lần lượt.
 // Chỉ dùng cho chat, không dùng để chấm bài. Groq không huấn luyện bằng nội dung hỏi.
 const GROQ_CHU = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
-const GROQ_ANH = ['qwen/qwen3.8-27b'];   // trong các mẫu trên chỉ mẫu này đọc được ảnh
+const GROQ_NHAP = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'];   // tính giỏi nhưng giảng khô: chỉ cho giải nháp
+const GROQ_ANH = ['qwen/qwen3.8-27b'];   // đọc được ảnh, vừa tính giỏi vừa giảng tự nhiên
 const GROQ_TOKEN_PHUT = 7500;            // gói miễn phí cho 8.000 token mỗi phút, tính cả câu hỏi lẫn phần trả lời
 const CHO_IT_NHAT = 1500;                // phần trả lời ngắn hơn chừng này token thì dễ bị cắt giữa chừng
 const GROQ_MS = 30000;
@@ -89,9 +90,9 @@ function cacBuoc(messages, opt) {
   let groq = [];
   if (groqKey()) {
     const cho = Math.min(4500, Math.floor(GROQ_TOKEN_PHUT - uocToken(messages)));
-    if (cho >= CHO_IT_NHAT) groq = (coAnh(messages) ? GROQ_ANH : GROQ_CHU).map(model => ({ groq: true, model, ms: GROQ_MS, cho }));
+    if (cho >= CHO_IT_NHAT) groq = (opt.nhap ? GROQ_NHAP : opt.qwen || coAnh(messages) ? GROQ_ANH : GROQ_CHU).map(model => ({ groq: true, model, ms: GROQ_MS, cho }));
   }
-  if (opt.nhap) return groq;                // chỉ xin lời giải nháp
+  if (opt.nhap || opt.qwen) return groq;    // chỉ hỏi Groq, không được thì để api/chat.js chọn cách khác
   if (!opt.nghi) return [...cf, ...groq];   // trò chuyện, gợi ý: Gemma trả lời nhanh là đủ, để dành Groq cho bài toán
   const nghi = cf.length && MODELS[0].includes('gemma-4') ? [{ model: MODELS[0], ms: NGHI_MS, nghi: true }] : [];
   return [...(opt.boGroq ? [] : groq), ...nghi, ...cf];
