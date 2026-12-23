@@ -669,7 +669,7 @@ for(const [id, grade, color, title, sub, diemTL] of [
  ['ct12-hva-2425', 12, '#7c3aed', 'CK1 Toán 12 – THPT Hòa Vang 2024–2025', 'Đề chính thức, đề gốc mã 000 · THPT Hòa Vang, Đà Nẵng', 3],
 ]) EXAMS.push({id, kind:'ck', grade, ki:1, color, title, sub, min:90, n:18, bo:'ct', diemTL, file:`/de/${id}.json`, qs:[]});
 /* Đề vào 10 chính thức: tự luận cả đề, học sinh nộp ảnh bài làm để AI chấm (xem "Đề vào 10" bên dưới). */
-[['2627','2026–2027','#0f766e'],['2526','2025–2026','#7c3aed']].forEach(([nam,ten,color])=>EXAMS.push({id:`ts10-dn-${nam}`, kind:'ts10', grade:10, color, title:`Vào 10 Đà Nẵng ${ten}`, sub:'Đề chính thức môn Toán, tự luận, nộp ảnh cho AI chấm', min:120, n:6, file:`/de/ts10-dn-${nam}.json`, qs:[]}));
+[['2627','2026–2027','#0f766e'],['2526','2025–2026','#7c3aed']].forEach(([nam,ten,color])=>EXAMS.push({id:`ts10-dn-${nam}`, kind:'ts10', grade:10, color, title:`Tuyển sinh 10 Đà Nẵng chính thức năm học ${ten}`, sub:'Đề chính thức môn Toán, tự luận, nộp ảnh cho AI chấm', min:120, n:6, file:`/de/ts10-dn-${nam}.json`, qs:[]}));
 const soCau = e => e.qs.length || e.n;
 const KIND = {gk:'Giữa kì', ck:'Cuối kì', qg:'THPT QG', tsa:'TSA', vact:'V-ACT', hsa:'HSA', ts10:'Vào 10'};
 const tronCau = e => ['tsa','vact','hsa'].includes(e.kind);   // mỗi câu 1 điểm, không chia Phần I, II, III
@@ -824,11 +824,11 @@ const CATS = [
    {t:'TSA – ĐH Bách khoa Hà Nội', s:'Đánh giá tư duy, phần Toán', items:[1,2,3,4,5].map(k=>({exam:`tsa${k}`}))}
  ]},
  {k:'ts10', icon:'💡', t:'Tuyển sinh 10', s:'Luyện đề tuyển sinh lớp 10', subs:[
-   {t:'Đà Nẵng', s:'Đề chính thức, làm ra giấy rồi nộp ảnh cho AI chấm', items:[{exam:'ts10-dn-2627'},{exam:'ts10-dn-2526'}]},
-   {t:'Đề chung theo cấu trúc mới', s:'Dùng được cho hầu hết các tỉnh', items:[{t:'Đề luyện tuyển sinh 10 số 1'}]},
+   {t:'Đà Nẵng', s:'Em lấy giấy ra trình bày tự luận như thi thật, rồi chụp ảnh lại nộp cho hệ thống chấm tự động nhé', items:[{exam:'ts10-dn-2627'},{exam:'ts10-dn-2526'}]},
    {t:'Hà Nội', s:'Theo cấu trúc đề của Sở GD&ĐT Hà Nội', items:[{t:'Đề luyện Hà Nội số 1'}]},
    {t:'TP. Hồ Chí Minh', s:'Theo cấu trúc đề của Sở GD&ĐT TP.HCM', items:[{t:'Đề luyện TP.HCM số 1'}]},
-   {t:'Trường chuyên', s:'Toán chung và Toán chuyên', items:[{t:'Đề luyện vào lớp 10 chuyên số 1'}]}
+   {t:'Trường chuyên', s:'Toán chung và Toán chuyên', items:[{t:'Đề luyện vào lớp 10 chuyên số 1'}]},
+   {t:'Đề chung theo cấu trúc mới', s:'Dùng được cho hầu hết các tỉnh', items:[{t:'Đề luyện tuyển sinh 10 số 1'}]}
  ]},
  {k:'kt', icon:'📖', t:'Kiểm tra', s:'Kiểm tra định kỳ Toán 10 • 11 • 12'}
 ];
@@ -1454,7 +1454,8 @@ async function drawCard(c){
   x.fillStyle='#fff'; x.fill(new Path2D('M9 21a11 11 0 0 0 22 0')); [14.5,25.5].forEach(a=>{ x.beginPath(); x.arc(a,15.5,2.6,0,7); x.fill(); });
   x.restore();
   x.textAlign='center';
-  text(c.tag,470,semi(36),'#5b6272');
+  let co = 36; x.font = semi(co); while(x.measureText(c.tag).width>840 && co>24) x.font = semi(--co);   // tên đề dài thì thu nhỏ chữ cho vừa thẻ
+  text(c.tag,470,semi(co),'#5b6272');
   let size = 84; x.font = heavy(size); let ls = wrap(c.head,800);
   while((ls.length>(c.big?2:4) || ls.some(l=>x.measureText(l).width>800)) && size>44){ size-=4; x.font=heavy(size); ls=wrap(c.head,800); }
   const lh = size*1.2, h = ls.length*lh, y0 = (c.big?600:760)-h/2+size*.85;
