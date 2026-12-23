@@ -1,0 +1,604 @@
+{
+ "id": "ct11-hva-2425",
+ "kind": "ck",
+ "grade": 11,
+ "ki": 1,
+ "color": "#b45309",
+ "title": "CK1 Toán 11 – THPT Hòa Vang 2024–2025",
+ "sub": "Đề chính thức, mã 101 · THPT Hòa Vang, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Hòa Vang, Đà Nẵng",
+ "namHoc": "2024–2025",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án theo hướng dẫn chấm của trường, đã tự giải lại và khớp toàn bộ. Lời giải trình bày lại cho dễ đọc."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ct11-hva-2425-tn1",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "11B15",
+   "tenDang": "Giới hạn của luỹ thừa qⁿ",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Giới hạn $\\displaystyle\\lim_{n\\to+\\infty}2^n$ bằng",
+   "o": [
+    "$0.$",
+    "$2.$",
+    "$+\\infty.$",
+    "$-\\infty.$"
+   ],
+   "a": 2,
+   "hint": "So sánh cơ số $2$ với $1.$",
+   "steps": [
+    "$q=2\\gt1$ nên $\\displaystyle\\lim_{n\\to+\\infty}2^n=+\\infty.$ Chọn **C**."
+   ],
+   "alt": "Thử vài giá trị: $2^{10}=1024,$ $2^{20}=1\\,048\\,576,$ tăng rất nhanh."
+  },
+  {
+   "id": "ct11-hva-2425-tn2",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "11B8",
+   "tenDang": "Đọc mẫu số liệu ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Khảo sát thời gian truy cập Internet mỗi buổi tối của một số học sinh được cho trong bảng dưới. Có bao nhiêu học sinh trong nhóm khảo sát truy cập Internet mỗi buổi tối có thời gian từ $18{,}5$ phút đến dưới $21{,}5$ phút?",
+   "fig": "<table class=\"qtb\"><tr><th>Thời gian (phút)</th><th>Số học sinh</th></tr><tr><th>[9,5; 12,5)</th><td>3</td></tr><tr><th>[12,5; 15,5)</th><td>12</td></tr><tr><th>[15,5; 18,5)</th><td>15</td></tr><tr><th>[18,5; 21,5)</th><td>24</td></tr><tr><th>[21,5; 24,5)</th><td>2</td></tr></table>",
+   "figAlt": "Bảng số liệu. Thời gian (phút): [9,5; 12,5); [12,5; 15,5); [15,5; 18,5); [18,5; 21,5); [21,5; 24,5). Số học sinh: 3; 12; 15; 24; 2.",
+   "o": [
+    "$2.$",
+    "$20.$",
+    "$24.$",
+    "$15.$"
+   ],
+   "a": 2,
+   "hint": "Tìm nhóm $[18{,}5;21{,}5)$ trong bảng rồi đọc tần số.",
+   "steps": [
+    "Nhóm $[18{,}5;21{,}5)$ có tần số $24$ nên có $24$ học sinh. Chọn **C**."
+   ],
+   "alt": "Phương án B là giá trị đại diện của nhóm ($\\dfrac{18{,}5+21{,}5}2=20),$ không phải số học sinh."
+  },
+  {
+   "id": "ct11-hva-2425-tn3",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "11B16",
+   "tenDang": "Giới hạn của hàm số tại vô cực",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "$\\displaystyle\\lim_{x\\to-\\infty}\\dfrac1{x+2}$ bằng",
+   "o": [
+    "$1.$",
+    "$0.$",
+    "$+\\infty.$",
+    "$-\\infty.$"
+   ],
+   "a": 1,
+   "hint": "Tử số không đổi, mẫu số tiến ra $-\\infty.$",
+   "steps": [
+    "Khi $x\\to-\\infty$ thì $x+2\\to-\\infty$ nên $\\displaystyle\\lim_{x\\to-\\infty}\\dfrac1{x+2}=0.$ Chọn **B**."
+   ],
+   "alt": "Thay $x=-1000{:}$ $\\dfrac1{-998}\\approx-0{,}001,$ rất gần $0.$"
+  },
+  {
+   "id": "ct11-hva-2425-tn4",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "11B17",
+   "tenDang": "Hàm số liên tục trên ℝ",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các hàm số sau, hàm số nào liên tục trên $\\mathbb{R}?$",
+   "o": [
+    "$y=x^3-x.$",
+    "$y=\\cot x.$",
+    "$y=\\dfrac{2x-1}{x-1}.$",
+    "$y=\\sqrt{x^2-1}.$"
+   ],
+   "a": 0,
+   "hint": "Hàm số nào có tập xác định là $\\mathbb{R}?$",
+   "steps": [
+    "Hàm đa thức $y=x^3-x$ liên tục trên $\\mathbb{R}.$",
+    "$y=\\cot x$ không xác định tại $x=k\\pi;$ $y=\\dfrac{2x-1}{x-1}$ không xác định tại $x=1;$ $y=\\sqrt{x^2-1}$ không xác định khi $-1\\lt x\\lt1.$ Chọn **A**."
+   ],
+   "alt": "Hàm đa thức, $y=\\sin x,$ $y=\\cos x$ luôn liên tục trên $\\mathbb{R}.$ Gặp mẫu hoặc căn thì kiểm tra tập xác định trước."
+  },
+  {
+   "id": "ct11-hva-2425-tn5",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B12",
+   "tenDang": "Đường thẳng song song với mặt phẳng trong hình chóp",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình chóp tứ giác $S.ABCD.$ Gọi $M,$ $N$ lần lượt là trung điểm của $SA$ và $SC.$ Mệnh đề nào sau đây đúng?",
+   "fig": "<svg viewBox=\"0 0 260 255\" width=\"260\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"47.8\" y1=\"128\" x2=\"225.2\" y2=\"145.5\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"47.8\" y1=\"128\" x2=\"162.8\" y2=\"204.2\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"97.1\" y1=\"78\" x2=\"154.6\" y2=\"116.1\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"146.5\" y1=\"28\" x2=\"47.8\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"146.5\" y1=\"28\" x2=\"225.2\" y2=\"145.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"146.5\" y1=\"28\" x2=\"162.8\" y2=\"204.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"146.5\" y1=\"28\" x2=\"34\" y2=\"229.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"47.8\" y1=\"128\" x2=\"34\" y2=\"229.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"229.2\" x2=\"162.8\" y2=\"204.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"162.8\" y1=\"204.2\" x2=\"225.2\" y2=\"145.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"146.5\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"146.5\" y=\"20.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"47.8\" cy=\"128\" r=\"2.6\" fill=\"currentColor\"/><text x=\"35.8\" y=\"131.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"225.2\" cy=\"145.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"238.2\" y=\"150.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"162.8\" cy=\"204.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"166.8\" y=\"224.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"34\" cy=\"229.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"28\" y=\"249.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"97.1\" cy=\"78\" r=\"2.6\" fill=\"currentColor\"/><text x=\"86.1\" y=\"77.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><circle cx=\"154.6\" cy=\"116.1\" r=\"2.6\" fill=\"currentColor\"/><text x=\"167.6\" y=\"124.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">N</text><line x1=\"119.7\" y1=\"48.1\" x2=\"126.8\" y2=\"55.1\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"116.8\" y1=\"50.9\" x2=\"124\" y2=\"57.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"70.3\" y1=\"98.1\" x2=\"77.4\" y2=\"105.1\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"67.5\" y1=\"100.9\" x2=\"74.6\" y2=\"107.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"145.6\" y1=\"72.5\" x2=\"155.5\" y2=\"71.6\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"153.7\" y1=\"160.6\" x2=\"163.7\" y2=\"159.7\" stroke=\"currentColor\" stroke-width=\"1.2\"/></svg>",
+   "figAlt": "Hình chóp S.ABCD; M là trung điểm SA, N là trung điểm SC; các đoạn AB, AC, MN vẽ nét đứt.",
+   "o": [
+    "$MN\\parallel(SAC).$",
+    "$MN\\parallel(ABCD).$",
+    "$MN\\parallel(SAB).$",
+    "$MN\\parallel(SBC).$"
+   ],
+   "a": 1,
+   "hint": "$MN$ là đường trung bình của tam giác $SAC$ nên song song với cạnh nào?",
+   "steps": [
+    "$MN$ là đường trung bình của tam giác $SAC$ nên $MN\\parallel AC.$",
+    "$AC\\subset(ABCD)$ và $MN\\not\\subset(ABCD)$ nên $MN\\parallel(ABCD).$ Chọn **B**."
+   ],
+   "alt": "$MN\\subset(SAC),$ $M\\in(SAB),$ $N\\in(SBC)$ nên ba phương án còn lại đều sai."
+  },
+  {
+   "id": "ct11-hva-2425-tn6",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B1",
+   "tenDang": "Độ dài cung tròn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trên đường tròn bán kính $r=5,$ độ dài cung có số đo $\\dfrac{\\pi}8$ là",
+   "o": [
+    "$l=\\dfrac{5\\pi}8.$",
+    "$l=\\dfrac{40}{\\pi}.$",
+    "$l=\\dfrac{\\pi}{40}.$",
+    "$l=\\dfrac{\\pi}8.$"
+   ],
+   "a": 0,
+   "hint": "$l=r\\alpha$ với $\\alpha$ tính bằng radian.",
+   "steps": [
+    "$l=r\\alpha=5\\cdot\\dfrac{\\pi}8=\\dfrac{5\\pi}8.$ Chọn **A**."
+   ],
+   "alt": "Phương án D là độ dài cung khi bán kính bằng $1.$ Bán kính lớn gấp $5$ thì cung dài gấp $5.$"
+  },
+  {
+   "id": "ct11-hva-2425-tn7",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "11B9",
+   "tenDang": "Nhóm chứa trung vị",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Doanh thu bán hàng trong $20$ ngày được lựa chọn ngẫu nhiên của một cửa hàng được ghi lại ở bảng dưới (đơn vị: triệu đồng). Trung vị của mẫu số liệu trên thuộc khoảng nào trong các khoảng dưới đây?",
+   "fig": "<table class=\"qtb\"><tr><th>Doanh thu</th><th>Số ngày</th></tr><tr><th>[5; 7)</th><td>2</td></tr><tr><th>[7; 9)</th><td>7</td></tr><tr><th>[9; 11)</th><td>7</td></tr><tr><th>[11; 13)</th><td>3</td></tr><tr><th>[13; 15)</th><td>1</td></tr></table>",
+   "figAlt": "Bảng số liệu. Doanh thu: [5; 7); [7; 9); [9; 11); [11; 13); [13; 15). Số ngày: 2; 7; 7; 3; 1.",
+   "o": [
+    "$[7;9).$",
+    "$[11;13).$",
+    "$[9;11).$",
+    "$[13;15).$"
+   ],
+   "a": 2,
+   "hint": "Tính $\\dfrac n2$ rồi dò tần số tích luỹ.",
+   "steps": [
+    "$n=20,$ $\\dfrac n2=10.$ Tần số tích luỹ: $2;$ $9;$ $16;$ $19;$ $20.$",
+    "Nhóm đầu tiên có tần số tích luỹ không nhỏ hơn $10$ là $[9;11).$ Chọn **C**."
+   ],
+   "alt": "Hết nhóm $[7;9)$ mới có $9$ ngày, còn thiếu $1$ ngày nên trung vị nằm ngay đầu nhóm $[9;11){:}$ $M_e=9+\\dfrac17\\cdot2\\approx9{,}29.$"
+  },
+  {
+   "id": "ct11-hva-2425-tn8",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B10",
+   "tenDang": "Giao tuyến của hai mặt phẳng trong hình chóp",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình chóp tứ giác $S.ABCD$ có đáy không là hình thang. Giao tuyến của hai mặt phẳng $(SAC)$ và $(SBD)$ là",
+   "fig": "<svg viewBox=\"0 0 245 260\" width=\"245\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"32\" y1=\"128\" x2=\"210.8\" y2=\"155.5\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"32\" y1=\"128\" x2=\"120.8\" y2=\"233\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"60.8\" y1=\"206.8\" x2=\"210.8\" y2=\"155.5\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"120.8\" y1=\"28\" x2=\"32\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"120.8\" y1=\"28\" x2=\"60.8\" y2=\"206.8\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"120.8\" y1=\"28\" x2=\"120.8\" y2=\"233\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"120.8\" y1=\"28\" x2=\"210.8\" y2=\"155.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"32\" y1=\"128\" x2=\"60.8\" y2=\"206.8\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"60.8\" y1=\"206.8\" x2=\"120.8\" y2=\"233\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"120.8\" y1=\"233\" x2=\"210.8\" y2=\"155.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"120.8\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"120.8\" y=\"20.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"32\" cy=\"128\" r=\"2.6\" fill=\"currentColor\"/><text x=\"20\" y=\"133.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"60.8\" cy=\"206.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"50.8\" y=\"223\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"120.8\" cy=\"233\" r=\"2.6\" fill=\"currentColor\"/><text x=\"123.8\" y=\"254.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"210.8\" cy=\"155.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"223.8\" y=\"161.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"90.1\" cy=\"196.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"93.1\" y=\"189\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text></svg>",
+   "figAlt": "Hình chóp S.ABCD, O là giao điểm hai đường chéo AC và BD của đáy.",
+   "o": [
+    "$SA.$",
+    "$SI$ ($I$ là giao điểm của $AB$ và $CD).$",
+    "$SK$ ($K$ là giao điểm của $AD$ và $BC).$",
+    "$SO$ ($O$ là giao điểm của $AC$ và $BD).$"
+   ],
+   "a": 3,
+   "hint": "Ngoài $S,$ hai mặt phẳng còn có điểm chung nào nằm trong mặt đáy?",
+   "steps": [
+    "$S$ là điểm chung thứ nhất. $O=AC\\cap BD$ thuộc cả $(SAC)$ và $(SBD)$ nên là điểm chung thứ hai.",
+    "Vậy giao tuyến là $SO.$ Chọn **D**."
+   ],
+   "alt": "$SI$ là giao tuyến của $(SAB)$ và $(SCD),$ $SK$ là giao tuyến của $(SAD)$ và $(SBC).$"
+  },
+  {
+   "id": "ct11-hva-2425-tn9",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B13",
+   "tenDang": "Hai mặt phẳng song song trong hình lăng trụ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình lăng trụ tam giác $ABC.A'B'C'.$ Khẳng định nào sau đây là đúng?",
+   "fig": "<svg viewBox=\"0 0 260 245\" width=\"260\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"30\" y1=\"166.6\" x2=\"176.5\" y2=\"166.6\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"77.5\" y1=\"28\" x2=\"225.4\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"77.5\" y1=\"28\" x2=\"151.4\" y2=\"74.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"151.4\" y1=\"74.2\" x2=\"225.4\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"30\" y1=\"166.6\" x2=\"77.5\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"102.6\" y1=\"214.1\" x2=\"151.4\" y2=\"74.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"176.5\" y1=\"166.6\" x2=\"225.4\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"30\" y1=\"166.6\" x2=\"102.6\" y2=\"214.1\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"102.6\" y1=\"214.1\" x2=\"176.5\" y2=\"166.6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"77.5\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"73.5\" y=\"20.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text><circle cx=\"225.4\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"235.4\" y=\"22.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C′</text><circle cx=\"151.4\" cy=\"74.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"165.4\" y=\"89.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B′</text><circle cx=\"30\" cy=\"166.6\" r=\"2.6\" fill=\"currentColor\"/><text x=\"18\" y=\"173.9\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"176.5\" cy=\"166.6\" r=\"2.6\" fill=\"currentColor\"/><text x=\"189.5\" y=\"174.9\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"102.6\" cy=\"214.1\" r=\"2.6\" fill=\"currentColor\"/><text x=\"101.6\" y=\"236.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text></svg>",
+   "figAlt": "Hình lăng trụ tam giác ABC.A'B'C' đáy ABC ở dưới, đáy A'B'C' ở trên, cạnh AC vẽ nét đứt.",
+   "o": [
+    "$(ABC')\\parallel(AB'C).$",
+    "$(ABC)\\parallel(A'B'C').$",
+    "$(BA'C')\\parallel(B'AC).$",
+    "$(A'BC)\\parallel(A'B'C').$"
+   ],
+   "a": 1,
+   "hint": "Hai mặt phẳng song song thì không có điểm chung. Loại các cặp mặt phẳng có điểm chung.",
+   "steps": [
+    "Theo định nghĩa hình lăng trụ, hai mặt đáy $(ABC)$ và $(A'B'C')$ song song với nhau. Chọn **B**."
+   ],
+   "alt": "Cặp ở A có chung điểm $A,$ cặp ở D có chung điểm $A'.$ Cặp ở C có điểm chung là tâm của hình bình hành $ABB'A'.$"
+  },
+  {
+   "id": "ct11-hva-2425-tn10",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B6",
+   "tenDang": "Tìm vị trí của một số hạng trong cấp số cộng",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho cấp số cộng $(u_n),$ biết $u_1=-5,$ $d=2.$ Số $83$ là số hạng thứ bao nhiêu?",
+   "o": [
+    "$45.$",
+    "$75.$",
+    "$44.$",
+    "$40.$"
+   ],
+   "a": 0,
+   "hint": "Giải phương trình $u_1+(n-1)d=83.$",
+   "steps": [
+    "$-5+(n-1)\\cdot2=83\\Leftrightarrow n-1=44\\Leftrightarrow n=45.$ Chọn **A**."
+   ],
+   "alt": "Phương án C là số bước nhảy $n-1=44,$ nhớ cộng thêm $1.$"
+  },
+  {
+   "id": "ct11-hva-2425-tn11",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B2",
+   "tenDang": "Công thức nhân đôi",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tìm mệnh đề <b>sai</b>.",
+   "o": [
+    "$\\cos2x=\\cos^2x-\\sin^2x.$",
+    "$\\cos2x=1-2\\sin^2x.$",
+    "$\\cos2x=2\\cos^2x-1.$",
+    "$\\cos2x=\\sin^2x-\\cos^2x.$"
+   ],
+   "a": 3,
+   "hint": "Thử với $x=0{:}$ $\\cos0=1.$",
+   "steps": [
+    "Công thức đúng là $\\cos2x=\\cos^2x-\\sin^2x=2\\cos^2x-1=1-2\\sin^2x.$ Vậy D sai. Chọn **D**."
+   ],
+   "alt": "Thay $x=0$ vào D: vế trái bằng $1,$ vế phải bằng $0-1=-1.$"
+  },
+  {
+   "id": "ct11-hva-2425-tn12",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B11",
+   "tenDang": "Vị trí tương đối của hai đường thẳng trong không gian",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian, cho hai đường thẳng $d$ và $d'.$ Có mấy vị trí tương đối giữa $d$ và $d'?$",
+   "o": [
+    "$2.$",
+    "$3.$",
+    "$4.$",
+    "$1.$"
+   ],
+   "a": 2,
+   "hint": "Xét hai trường hợp: có một mặt phẳng chứa cả hai đường, hoặc không có mặt phẳng nào chứa cả hai đường.",
+   "steps": [
+    "Nếu cùng nằm trong một mặt phẳng: hai đường thẳng cắt nhau, song song hoặc trùng nhau.",
+    "Nếu không cùng nằm trong mặt phẳng nào: hai đường thẳng chéo nhau.",
+    "Vậy có $4$ vị trí tương đối. Chọn **C**."
+   ],
+   "alt": "Phương án B là số vị trí tương đối trong mặt phẳng. Trong không gian có thêm trường hợp chéo nhau."
+  },
+  {
+   "id": "ct11-hva-2425-ds1",
+   "t": "tf",
+   "topic": "Lượng giác",
+   "dang": "11B4",
+   "tenDang": "Phương trình lượng giác cos 2x = cos x",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)=\\cos2x-\\cos x.$ Xét tính đúng sai của các khẳng định sau đây:",
+   "s": [
+    {
+     "x": "$f\\left(-\\dfrac{\\pi}4\\right)=\\dfrac{\\sqrt2}2.$",
+     "a": false,
+     "why": "$f\\left(-\\dfrac{\\pi}4\\right)=\\cos\\left(-\\dfrac{\\pi}2\\right)-\\cos\\left(-\\dfrac{\\pi}4\\right)=0-\\dfrac{\\sqrt2}2=-\\dfrac{\\sqrt2}2.$"
+    },
+    {
+     "x": "Phương trình $f(x)=0$ có nghiệm là $x=\\dfrac{k2\\pi}3$ $(k\\in\\mathbb{Z}).$",
+     "a": true,
+     "why": "$\\cos2x=\\cos x\\Leftrightarrow2x=x+k2\\pi$ hoặc $2x=-x+k2\\pi\\Leftrightarrow x=k2\\pi$ hoặc $x=\\dfrac{k2\\pi}3.$ Họ thứ nhất nằm trong họ thứ hai nên nghiệm là $x=\\dfrac{k2\\pi}3.$"
+    },
+    {
+     "x": "Tập xác định của hàm số $f(x)=\\cos2x-\\cos x$ là $\\mathbb{R}.$",
+     "a": true,
+     "why": "$\\cos2x$ và $\\cos x$ đều xác định với mọi $x\\in\\mathbb{R}.$"
+    },
+    {
+     "x": "Phương trình $f(x)=0$ có tất cả ba nghiệm thuộc đoạn $[0;2\\pi].$",
+     "a": false,
+     "why": "Trên đoạn $[0;2\\pi]$ có bốn nghiệm: $0;\\ \\dfrac{2\\pi}3;\\ \\dfrac{4\\pi}3;\\ 2\\pi.$"
+    }
+   ],
+   "hint": "$\\cos2x=\\cos x$ cho hai họ nghiệm $2x=\\pm x+k2\\pi.$ Ý d): đoạn $[0;2\\pi]$ lấy cả hai đầu mút.",
+   "alt": "Nếu đề ghi nửa khoảng $[0;2\\pi)$ thì mới có ba nghiệm. Đọc kĩ dấu ngoặc."
+  },
+  {
+   "id": "ct11-hva-2425-ds2",
+   "t": "tf",
+   "topic": "Hình học không gian",
+   "dang": "11B13",
+   "tenDang": "Quan hệ song song trong hình lập phương",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình lập phương $ABCD.A'B'C'D'.$ Gọi $P,$ $Q,$ $R,$ $S$ lần lượt là tâm của các mặt bên $ABB'A',$ $BCC'B',$ $CDD'C'$ và $DAA'D'.$ Xét tính đúng sai của các khẳng định sau:",
+   "s": [
+    {
+     "x": "Đường thẳng $AB'$ song song với mặt phẳng $(CC'D'D).$",
+     "a": true,
+     "why": "$AB'\\subset(ABB'A')$ và $(ABB'A')\\parallel(CC'D'D)$ nên $AB'\\parallel(CC'D'D).$"
+    },
+    {
+     "x": "Giao tuyến của hai mặt phẳng $(ABB'A')$ và mặt phẳng $(A'B'C'D')$ là đường thẳng $A'B'.$",
+     "a": true,
+     "why": "$A'$ và $B'$ là hai điểm chung của hai mặt phẳng."
+    },
+    {
+     "x": "$AC$ không song song với $A'C'.$",
+     "a": false,
+     "why": "$AA'\\parallel CC'$ và $AA'=CC'$ nên $ACC'A'$ là hình bình hành, suy ra $AC\\parallel A'C'.$"
+    },
+    {
+     "x": "Mặt phẳng $(PQRS)$ song song với mặt phẳng $(ABCD).$",
+     "a": true,
+     "why": "$P,$ $Q$ là trung điểm của $AB',$ $CB'$ nên $PQ\\parallel AC;$ $Q,$ $R$ là trung điểm của $BC',$ $DC'$ nên $QR\\parallel BD.$ Hai đường cắt nhau $PQ,$ $QR$ cùng song song với $(ABCD)$ nên $(PQRS)\\parallel(ABCD).$"
+    }
+   ],
+   "hint": "Tâm của mỗi mặt bên là trung điểm của hai đường chéo. Dùng đường trung bình của các tam giác $B'AC$ và $C'BD.$",
+   "alt": "Bốn tâm $P,$ $Q,$ $R,$ $S$ nằm ở đúng nửa chiều cao của hình lập phương nên mặt phẳng $(PQRS)$ song song với hai đáy."
+  },
+  {
+   "id": "ct11-hva-2425-tln1",
+   "t": "sa",
+   "topic": "Giới hạn",
+   "dang": "11B16",
+   "tenDang": "Tìm tham số khi biết giới hạn tại một điểm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tìm giá trị của $a$ để $\\displaystyle\\lim_{x\\to2}\\left(\\sqrt{2x^2+1}+ax\\right)$ bằng $1.$",
+   "a": -1,
+   "hint": "Thay trực tiếp $x=2$ vào biểu thức.",
+   "steps": [
+    "$\\displaystyle\\lim_{x\\to2}\\left(\\sqrt{2x^2+1}+ax\\right)=\\sqrt{2\\cdot4+1}+2a=3+2a.$",
+    "$3+2a=1\\Leftrightarrow a=-1.$"
+   ],
+   "alt": "Biểu thức xác định tại $x=2$ nên chỉ cần thay số, không cần nhân liên hợp."
+  },
+  {
+   "id": "ct11-hva-2425-tln2",
+   "t": "sa",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B7",
+   "tenDang": "Cấp số nhân trong bài toán tăng trưởng dân số",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một thành phố có dân số năm $2024$ là khoảng $2{,}1$ triệu người và tốc độ gia tăng dân số trung bình mỗi năm là $0{,}75\\%.$ Hỏi dân số của thành phố đó vào năm $2034$ là bao nhiêu triệu người (làm tròn đến hàng phần chục)?",
+   "a": 2.3,
+   "hint": "Từ năm 2024 đến năm 2034 là 10 năm, mỗi năm dân số nhân với $1{,}0075.$",
+   "steps": [
+    "Dân số sau $10$ năm: $2{,}1\\cdot(1+0{,}75\\%)^{10}=2{,}1\\cdot1{,}0075^{10}\\approx2{,}26$ (triệu người).",
+    "Làm tròn đến hàng phần chục được $2{,}3$ triệu người."
+   ],
+   "alt": "Số năm là $2034-2024=10,$ tức là số mũ bằng $10.$"
+  },
+  {
+   "id": "ct11-hva-2425-tln3",
+   "t": "sa",
+   "topic": "Hình học không gian",
+   "dang": "11B12",
+   "tenDang": "Giao điểm của đường thẳng và mặt phẳng, tỉ số đoạn thẳng",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho tứ diện $ABCD.$ Gọi $K,$ $L$ lần lượt là trung điểm của $AB$ và $BC.$ $N$ là điểm thuộc đoạn $CD$ sao cho $ND=\\dfrac13DC.$ Gọi $P$ là giao điểm của $AD$ với mặt phẳng $(KLN).$ Tính tỉ số $\\dfrac{PA}{PD}.$",
+   "a": 2,
+   "hint": "$KL$ song song với $AC.$ Tìm giao tuyến của $(KLN)$ và $(ACD).$",
+   "steps": [
+    "$KL$ là đường trung bình của tam giác $ABC$ nên $KL\\parallel AC.$",
+    "$(KLN)$ và $(ACD)$ có điểm chung $N,$ lần lượt chứa $KL\\parallel AC$ nên giao tuyến là đường thẳng qua $N$ song song với $AC.$ Đường này cắt $AD$ tại $P,$ tức là $NP\\parallel AC.$",
+    "Theo định lí Thalès trong tam giác $ACD{:}$ $\\dfrac{PA}{PD}=\\dfrac{NC}{ND}=2$ (vì $ND=\\dfrac13DC$ nên $NC=\\dfrac23DC).$"
+   ],
+   "alt": "Đề cho $ND=\\dfrac13DC$ nên $N$ gần $D$ hơn, do đó $P$ cũng gần $D$ hơn: $PA$ gấp đôi $PD.$"
+  },
+  {
+   "id": "ct11-hva-2425-tln4",
+   "t": "sa",
+   "topic": "Giới hạn",
+   "dang": "11B17",
+   "tenDang": "Tìm tham số để hàm số liên tục tại một điểm",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tìm $m$ để hàm số $f(x)=\\begin{cases}\\dfrac{x^2{-}(m{+}2)x{+}m{+}1}{x-1}&\\text{khi }x\\ne1\\\\-5x&\\text{khi }x=1\\end{cases}$ liên tục tại $x=1.$",
+   "a": 5,
+   "hint": "Tử số có nghiệm $x=1.$ Phân tích tử thành nhân tử rồi rút gọn.",
+   "steps": [
+    "$x^2-(m+2)x+m+1=(x-1)(x-m-1).$",
+    "$\\displaystyle\\lim_{x\\to1}f(x)=\\lim_{x\\to1}(x-m-1)=-m;$ $f(1)=-5.$",
+    "Hàm số liên tục tại $x=1$ khi $-m=-5\\Leftrightarrow m=5.$"
+   ],
+   "alt": "Tổng các hệ số của tử: $1-(m+2)+(m+1)=0$ nên $x=1$ luôn là nghiệm, nghiệm còn lại là $m+1.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ct11-hva-2425-tl1",
+   "t": "tl",
+   "topic": "Thống kê",
+   "dang": "11B9",
+   "tenDang": "Số trung bình và tứ phân vị của mẫu số liệu ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Thống kê tuổi thọ (năm) của các bình ắc quy xe máy điện của học sinh được cho như bảng dưới.",
+   "fig": "<table class=\"qtb\"><tr><th>Tuổi thọ (năm)</th><th>Tần số</th></tr><tr><th>[2; 2,5)</th><td>4</td></tr><tr><th>[2,5; 3)</th><td>9</td></tr><tr><th>[3; 3,5)</th><td>12</td></tr><tr><th>[3,5; 4)</th><td>10</td></tr><tr><th>[4; 4,5)</th><td>9</td></tr><tr><th>[4,5; 5)</th><td>6</td></tr></table>",
+   "figAlt": "Bảng số liệu. Tuổi thọ (năm): [2; 2,5); [2,5; 3); [3; 3,5); [3,5; 4); [4; 4,5); [4,5; 5). Tần số: 4; 9; 12; 10; 9; 6.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Tìm tuổi thọ trung bình của các bình ắc quy xe máy điện (kết quả làm tròn đến hàng phần trăm).",
+     "diem": 0.5,
+     "dapAn": "$3{,}54$ năm.",
+     "steps": [
+      "Cỡ mẫu $n=4+9+12+10+9+6=50.$ Giá trị đại diện: $2{,}25;$ $2{,}75;$ $3{,}25;$ $3{,}75;$ $4{,}25;$ $4{,}75.$",
+      "Tổng các tích của tần số với giá trị đại diện: $9+24{,}75+39+37{,}5+38{,}25+28{,}5=177.$",
+      "$\\overline x=\\dfrac{177}{50}=3{,}54$ (năm)."
+     ],
+     "cham": [
+      0.25,
+      0,
+      0.25
+     ],
+     "dapSo": 3.54,
+     "donVi": "năm"
+    },
+    {
+     "nhan": "b",
+     "x": "Tính tứ phân vị thứ nhất của mẫu số liệu trên (kết quả làm tròn đến hàng phần trăm).",
+     "diem": 0.5,
+     "dapAn": "$Q_1\\approx2{,}97$ năm.",
+     "steps": [
+      "$\\dfrac n4=12{,}5.$ Tần số tích luỹ của hai nhóm đầu là $4$ và $13$ nên $Q_1$ thuộc nhóm $[2{,}5;3).$",
+      "$Q_1=2{,}5+\\dfrac{12{,}5-4}9\\cdot0{,}5\\approx2{,}97$ (năm)."
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 2.97,
+     "donVi": "năm"
+    }
+   ],
+   "hint": "Ý a): lấy trung bình cộng hai đầu mút làm giá trị đại diện. Ý b): tìm nhóm chứa giá trị ở vị trí $\\dfrac n4.$",
+   "alt": "Độ dài mỗi nhóm là $0{,}5,$ không phải $1.$ Quên nhân $0{,}5$ sẽ ra $Q_1\\approx3{,}44,$ vượt khỏi nhóm $[2{,}5;3).$"
+  },
+  {
+   "id": "ct11-hva-2425-tl2",
+   "t": "tl",
+   "topic": "Hình học không gian",
+   "dang": "11B12",
+   "tenDang": "Chứng minh đường thẳng song song với mặt phẳng",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $G$ là trọng tâm tam giác $SAD,$ $H$ là điểm thuộc cạnh $AC$ sao cho $AC=3AH.$ Chứng minh rằng $GH\\parallel(SBC).$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "Chứng minh $GH\\parallel SB.$",
+     "steps": [
+      "Gọi $E$ là trung điểm của $AD.$ Trong $(ABCD),$ gọi $H'=BE\\cap AC.$ Vì $AE\\parallel BC$ nên $\\dfrac{H'A}{H'C}=\\dfrac{H'E}{H'B}=\\dfrac{AE}{BC}=\\dfrac12.$",
+      "Suy ra $AH'=\\dfrac13AC=AH,$ tức là $H'$ trùng với $H.$ Vậy $H$ thuộc $BE$ và $\\dfrac{EH}{EB}=\\dfrac13.$",
+      "$G$ là trọng tâm tam giác $SAD$ nên $\\dfrac{EG}{ES}=\\dfrac13.$",
+      "Trong tam giác $ESB{:}$ $\\dfrac{EG}{ES}=\\dfrac{EH}{EB}=\\dfrac13$ nên $GH\\parallel SB$ (định lí Thalès đảo).",
+      "$SB\\subset(SBC)$ và $GH\\not\\subset(SBC)$ nên $GH\\parallel(SBC).$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "$G$ nằm trên trung tuyến $SE.$ Thử nối $B$ với $E$ xem $BE$ có đi qua $H$ không.",
+   "alt": "Cách khác (theo hướng dẫn chấm): lấy $J\\in SD,$ $I\\in CD$ sao cho $JD=\\dfrac13SD,$ $ID=\\dfrac13CD,$ chứng minh $(GHIJ)\\parallel(SBC)$ rồi suy ra $GH\\parallel(SBC).$"
+  },
+  {
+   "id": "ct11-hva-2425-tl3",
+   "t": "tl",
+   "topic": "Giới hạn",
+   "dang": "11B16",
+   "tenDang": "Tính giới hạn, giới hạn một bên của hàm chứa dấu giá trị tuyệt đối",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Tính các giới hạn sau:",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "$\\displaystyle\\lim_{n\\to+\\infty}\\dfrac{n-1}{2n+3}.$",
+     "diem": 0.5,
+     "dapAn": "$\\dfrac12.$",
+     "steps": [
+      "Chia cả tử và mẫu cho $n{:}$ $\\displaystyle\\lim_{n\\to+\\infty}\\dfrac{1-\\dfrac1n}{2+\\dfrac3n}.$",
+      "$=\\dfrac{1-0}{2+0}=\\dfrac12.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 0.5,
+     "donVi": null
+    },
+    {
+     "nhan": "b",
+     "x": "$\\displaystyle\\lim_{x\\to2}\\dfrac{|x-2|}{-x^2+x+2}.$",
+     "diem": 0.5,
+     "dapAn": "Không tồn tại giới hạn.",
+     "steps": [
+      "Ta có $-x^2+x+2=-(x-2)(x+1).$",
+      "$\\displaystyle\\lim_{x\\to2^+}\\dfrac{|x-2|}{-x^2+x+2}=\\lim_{x\\to2^+}\\dfrac{x-2}{-(x-2)(x+1)}=\\lim_{x\\to2^+}\\dfrac{-1}{x+1}=-\\dfrac13.$",
+      "$\\displaystyle\\lim_{x\\to2^-}\\dfrac{|x-2|}{-x^2+x+2}=\\lim_{x\\to2^-}\\dfrac{-(x-2)}{-(x-2)(x+1)}=\\lim_{x\\to2^-}\\dfrac1{x+1}=\\dfrac13.$",
+      "Hai giới hạn một bên khác nhau nên không tồn tại $\\displaystyle\\lim_{x\\to2}\\dfrac{|x-2|}{-x^2+x+2}.$"
+     ],
+     "cham": [
+      0,
+      0.25,
+      0,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý b): bỏ dấu giá trị tuyệt đối theo từng phía của $2,$ tính riêng giới hạn trái và giới hạn phải.",
+   "alt": "Có dấu giá trị tuyệt đối đổi dấu tại điểm đang xét thì luôn tách thành hai giới hạn một bên."
+  }
+ ]
+}
