@@ -1,0 +1,847 @@
+{
+ "id": "vact1",
+ "kind": "vact",
+ "grade": 12,
+ "ki": 2,
+ "color": "#1d4ed8",
+ "title": "V-ACT – Đề luyện số 1",
+ "sub": "Phần Toán học",
+ "min": 40,
+ "n": 30,
+ "qs": [
+  {
+   "id": "vact1-tp3",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "TP3",
+   "tenDang": "Diện tích hình phẳng, thể tích tròn xoay",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Diện tích hình phẳng giới hạn bởi parabol $y=x^2-4x+3$ và đường thẳng $y=x-1$ bằng",
+   "o": [
+    "$\\dfrac{15}2$",
+    "$\\dfrac92$",
+    "$\\dfrac43$",
+    "$9$"
+   ],
+   "a": 1,
+   "hint": "Giải phương trình hoành độ giao điểm để tìm hai cận, rồi lấy tích phân của hiệu hai hàm số.",
+   "steps": [
+    "$x^2-4x+3=x-1\\iff x^2-5x+4=0\\iff x=1$ hoặc $x=4$.",
+    "Trên $[1;4]$ đường thẳng nằm trên parabol: $S=\\displaystyle\\int_1^4\\left(-x^2+5x-4\\right)dx$.",
+    "$S=\\left(-\\dfrac{x^3}3+\\dfrac{5x^2}2-4x\\right)\\Big|_1^4=\\dfrac92$. Chọn **B**."
+   ],
+   "alt": "Công thức nhanh: diện tích giữa parabol $y=ax^2+bx+c$ và đường thẳng cắt nó tại $x_1,x_2$ là $\\dfrac{|a|\\,|x_1-x_2|^3}6=\\dfrac{27}6=\\dfrac92$."
+  },
+  {
+   "id": "vact1-dt1",
+   "t": "mc",
+   "topic": "Lý thuyết đồ thị",
+   "dang": "DT1",
+   "tenDang": "Bậc của đỉnh, số cạnh, đếm kết nối",
+   "mang": "Lý thuyết đồ thị",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một phòng máy có 10 máy tính được nối với nhau bằng 17 dây mạng, mỗi dây nối trực tiếp hai máy. Có 4 máy, mỗi máy được nối với đúng 5 dây. Mỗi máy trong 6 máy còn lại được nối với 2 hoặc 3 dây. Số máy được nối với đúng 3 dây là",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ],
+   "a": 0,
+   "hint": "Mỗi dây có hai đầu, nên tổng số đầu dây cắm vào các máy bằng hai lần số dây.",
+   "steps": [
+    "Tổng số đầu dây là $2\\cdot17=34$. Bốn máy đầu dùng $4\\cdot5=20$ đầu dây, còn lại 14.",
+    "Gọi $x$ là số máy nối với 3 dây, khi đó có $6-x$ máy nối với 2 dây: $3x+2(6-x)=14\\iff x=2$. Chọn **A**."
+   ],
+   "alt": "Trong một đồ thị, tổng bậc của tất cả các đỉnh bằng hai lần số cạnh. Kết quả 4 là số máy nối với 2 dây."
+  },
+  {
+   "id": "vact1-lg1",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "LG1",
+   "tenDang": "Phương trình lượng giác",
+   "mang": "Lượng giác – hệ thức lượng",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Phương trình $2\\cos^2x+3\\sin x-3=0$ có bao nhiêu nghiệm thuộc khoảng $(0;3\\pi)$?",
+   "o": [
+    "3",
+    "4",
+    "6",
+    "5"
+   ],
+   "a": 2,
+   "hint": "Thay $\\cos^2x=1-\\sin^2x$ để được phương trình bậc hai theo $\\sin x$.",
+   "steps": [
+    "$2(1-\\sin^2x)+3\\sin x-3=0\\iff2\\sin^2x-3\\sin x+1=0\\iff\\sin x=1$ hoặc $\\sin x=\\dfrac12$.",
+    "$\\sin x=1$ trên $(0;3\\pi)$: $x=\\dfrac\\pi2$; $x=\\dfrac{5\\pi}2$ (2 nghiệm).",
+    "$\\sin x=\\dfrac12$ trên $(0;3\\pi)$: $x=\\dfrac\\pi6;\\dfrac{5\\pi}6;\\dfrac{13\\pi}6;\\dfrac{17\\pi}6$ (4 nghiệm). Tổng cộng 6 nghiệm. Chọn **C**."
+   ],
+   "alt": "Vẽ đường tròn lượng giác rồi đi một vòng rưỡi: nửa trên của đường tròn được đi qua 2 lần, mỗi lần gặp 3 nghiệm."
+  },
+  {
+   "id": "vact1-dt4",
+   "t": "mc",
+   "topic": "Lý thuyết đồ thị",
+   "dang": "DT4",
+   "tenDang": "Cây khung: nối mạng với chi phí thấp nhất",
+   "mang": "Lý thuyết đồ thị",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một công ty cần lắp cáp quang để 6 toà nhà $A,B,C,D,E,F$ liên lạc được với nhau (trực tiếp hoặc qua các toà nhà khác). Hình dưới cho biết các tuyến có thể lắp và chi phí của mỗi tuyến (triệu đồng). Tổng chi phí thấp nhất là bao nhiêu triệu đồng?",
+   "fig": "<svg viewBox=\"0 0 340 220\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"40.0\" y1=\"110.0\" x2=\"120.0\" y2=\"35.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"40.0\" y1=\"110.0\" x2=\"120.0\" y2=\"185.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"120.0\" y1=\"35.0\" x2=\"120.0\" y2=\"185.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"120.0\" y1=\"35.0\" x2=\"220.0\" y2=\"35.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"120.0\" y1=\"185.0\" x2=\"220.0\" y2=\"35.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"120.0\" y1=\"185.0\" x2=\"220.0\" y2=\"185.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"220.0\" y1=\"35.0\" x2=\"220.0\" y2=\"185.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"220.0\" y1=\"35.0\" x2=\"300.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"220.0\" y1=\"185.0\" x2=\"300.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><rect x=\"69.0\" y=\"62.5\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"80.0\" y=\"77.5\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text><rect x=\"69.0\" y=\"137.5\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"80.0\" y=\"152.5\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><rect x=\"109.0\" y=\"100.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"120.0\" y=\"115.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">5</text><rect x=\"159.0\" y=\"25.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"170.0\" y=\"40.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">6</text><rect x=\"142.0\" y=\"125.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"153.0\" y=\"140.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">7</text><rect x=\"159.0\" y=\"175.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"170.0\" y=\"190.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">8</text><rect x=\"209.0\" y=\"114.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"220.0\" y=\"129.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><rect x=\"249.0\" y=\"62.5\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"260.0\" y=\"77.5\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">9</text><rect x=\"249.0\" y=\"137.5\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"260.0\" y=\"152.5\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">5</text><circle cx=\"40\" cy=\"110\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"40\" y=\"115\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">A</text><circle cx=\"120\" cy=\"35\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"120\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">B</text><circle cx=\"120\" cy=\"185\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"120\" y=\"190\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">C</text><circle cx=\"220\" cy=\"35\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"220\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">D</text><circle cx=\"220\" cy=\"185\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"220\" y=\"190\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">E</text><circle cx=\"300\" cy=\"110\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"300\" y=\"115\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">F</text></svg>",
+   "figAlt": "Đồ thị 6 đỉnh A, B, C, D, E, F với chi phí: AB 4, AC 3, BC 5, BD 6, CD 7, CE 8, DE 2, DF 9, EF 5.",
+   "o": [
+    "21",
+    "20",
+    "25",
+    "22"
+   ],
+   "a": 1,
+   "hint": "Chọn dần các tuyến rẻ nhất, bỏ qua tuyến nào tạo thành vòng kín, đến khi nối đủ 6 toà nhà (cần 5 tuyến).",
+   "steps": [
+    "Xếp các tuyến theo chi phí tăng dần: $DE$ (2), $AC$ (3), $AB$ (4), $BC$ (5), $EF$ (5), $BD$ (6), …",
+    "Chọn $DE$, $AC$, $AB$. Bỏ $BC$ vì tạo vòng $A-B-C$. Chọn $EF$, rồi $BD$ để nối hai cụm.",
+    "Đủ 5 tuyến, tổng chi phí: $2+3+4+5+6=20$ (triệu đồng). Chọn **B**."
+   ],
+   "alt": "Có 6 toà nhà thì chỉ cần 5 tuyến. Nối thêm tuyến thứ sáu luôn tạo ra vòng kín, tức là lãng phí. Đây là thuật toán Kruskal."
+  },
+  {
+   "id": "vact1-lg3",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "LG3",
+   "tenDang": "Hệ thức lượng, nhận dạng tam giác, đo đạc",
+   "mang": "Lượng giác – hệ thức lượng",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tam giác $ABC$ thoả mãn $\\sin A=2\\sin B\\cos C$. Khẳng định nào sau đây luôn đúng?",
+   "o": [
+    "Tam giác $ABC$ cân tại $C$.",
+    "Tam giác $ABC$ cân tại $B$.",
+    "Tam giác $ABC$ vuông tại $A$.",
+    "Tam giác $ABC$ cân tại $A$."
+   ],
+   "a": 3,
+   "hint": "Vì $A+B+C=180^\\circ$ nên $\\sin A=\\sin(B+C)$. Khai triển rồi rút gọn.",
+   "steps": [
+    "$\\sin A=\\sin(B+C)=\\sin B\\cos C+\\cos B\\sin C$.",
+    "Thay vào giả thiết: $\\cos B\\sin C=\\sin B\\cos C\\iff\\sin(B-C)=0$.",
+    "Vì $B,C\\in(0^\\circ;180^\\circ)$ và $B+C\\lt180^\\circ$ nên $B=C$. Tam giác $ABC$ cân tại $A$. Chọn **D**."
+   ],
+   "alt": "Cách khác: dùng định lí sin và côsin, $a=2b\\cdot\\dfrac{a^2+b^2-c^2}{2ab}\\iff b^2=c^2\\iff b=c$."
+  },
+  {
+   "id": "vact1-tp1",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "TP1",
+   "tenDang": "Tính tích phân, tính chất, trị tuyệt đối, tham số",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $\\displaystyle\\int_1^5f(x)\\,dx=8$ và $\\displaystyle\\int_3^5f(x)\\,dx=2$. Giá trị của $\\displaystyle\\int_1^3\\left[2f(x)-3x^2\\right]dx$ bằng",
+   "o": [
+    "$38$",
+    "$-6$",
+    "$-14$",
+    "$-20$"
+   ],
+   "a": 2,
+   "hint": "Dùng tính chất tách cận để tìm $\\displaystyle\\int_1^3f(x)\\,dx$ trước.",
+   "steps": [
+    "$\\displaystyle\\int_1^3f(x)\\,dx=8-2=6$.",
+    "$\\displaystyle\\int_1^33x^2\\,dx=3^3-1^3=26$.",
+    "Kết quả: $2\\cdot6-26=-14$. Chọn **C**."
+   ],
+   "alt": "$-20$ là do quên nhân 2; $-6$ là do cộng $8+2=10$ thay vì trừ."
+  },
+  {
+   "id": "vact1-pt3",
+   "t": "mc",
+   "topic": "Đại số tổng hợp",
+   "dang": "PT3",
+   "tenDang": "Phương trình, bất phương trình chứa căn",
+   "mang": "Phương trình – bất phương trình",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tìm tất cả các giá trị của tham số $m$ để phương trình $\\sqrt{2x^2+mx-3}=x+1$ có hai nghiệm phân biệt.",
+   "o": [
+    "$m\\in\\mathbb R$",
+    "$m\\lt 4$",
+    "$m\\ge-1$",
+    "$m\\le-1$"
+   ],
+   "a": 3,
+   "hint": "Bình phương hai vế với điều kiện $x\\ge-1$. Phương trình bậc hai thu được phải có hai nghiệm phân biệt cùng không nhỏ hơn $-1$.",
+   "steps": [
+    "Phương trình tương đương $x\\ge-1$ và $x^2+(m-2)x-4=0$ (1).",
+    "(1) có $ac=-4\\lt 0$ nên luôn có hai nghiệm trái dấu $x_1\\lt 0\\lt x_2$. Chỉ cần thêm $x_1\\ge-1$.",
+    "Đặt $f(x)=x^2+(m-2)x-4$. Vì $x_1\\lt 0\\lt x_2$ nên $x_1\\ge-1\\iff f(-1)\\ge0\\iff1-(m-2)-4\\ge0\\iff m\\le-1$. Chọn **D**."
+   ],
+   "alt": "Chọn \"mọi $m$\" là do quên điều kiện $x\\ge-1$. Thử $m=0$: $x^2-2x-4=0$ có nghiệm $1-\\sqrt5\\approx-1{,}24$ bị loại, nên $m=0$ không thoả mãn."
+  },
+  {
+   "id": "vact1-ks4",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS4",
+   "tenDang": "Tiệm cận: đếm số đường, tìm m, hình tạo bởi tiệm cận",
+   "mang": "Tiệm cận",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y=\\dfrac{x^2-x-2}{x^3-4x}$ là",
+   "o": [
+    "3",
+    "4",
+    "1",
+    "2"
+   ],
+   "a": 0,
+   "hint": "Phân tích tử và mẫu thành nhân tử để xem nghiệm nào của mẫu bị rút gọn.",
+   "steps": [
+    "$y=\\dfrac{(x-2)(x+1)}{x(x-2)(x+2)}=\\dfrac{x+1}{x(x+2)}$ với $x\\ne2$.",
+    "Tại $x=2$ giới hạn hữu hạn nên không có tiệm cận đứng. Các tiệm cận đứng: $x=0$, $x=-2$.",
+    "Bậc tử nhỏ hơn bậc mẫu nên tiệm cận ngang là $y=0$. Tổng cộng 3 đường. Chọn **A**."
+   ],
+   "alt": "Mẫu có 3 nghiệm không có nghĩa là có 3 tiệm cận đứng. Phải kiểm tra nghiệm chung với tử trước."
+  },
+  {
+   "id": "vact1-gh1",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "GH1",
+   "tenDang": "Giới hạn hàm số, hàm số liên tục",
+   "mang": "Giới hạn – đạo hàm",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)=\\begin{cases}\\dfrac{\\sqrt{x+3}-2}{x^2-1}&\\text{khi }x\\gt 1\\\\mx-1&\\text{khi }x\\le1\\end{cases}$. Tìm $m$ để hàm số liên tục tại $x=1$.",
+   "o": [
+    "$m=\\dfrac78$",
+    "$m=\\dfrac18$",
+    "$m=\\dfrac98$",
+    "$m=\\dfrac54$"
+   ],
+   "a": 2,
+   "hint": "Tính giới hạn bên phải tại 1 bằng cách nhân lượng liên hợp $\\sqrt{x+3}+2$, rồi cho bằng $f(1)$.",
+   "steps": [
+    "$\\lim\\limits_{x\\to1^+}\\dfrac{\\sqrt{x+3}-2}{x^2-1}=\\lim\\limits_{x\\to1^+}\\dfrac{x-1}{(x-1)(x+1)(\\sqrt{x+3}+2)}=\\dfrac1{2\\cdot4}=\\dfrac18$.",
+    "$f(1)=\\lim\\limits_{x\\to1^-}f(x)=m-1$.",
+    "Hàm số liên tục tại $x=1$ khi $m-1=\\dfrac18\\iff m=\\dfrac98$. Chọn **C**."
+   ],
+   "alt": "$\\frac18$ mới là giá trị của giới hạn, chưa phải $m$. $\\frac54$ là do bỏ quên thừa số $x+1$ ở mẫu."
+  },
+  {
+   "id": "vact1-ml1",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML1",
+   "tenDang": "Biến đổi, biểu diễn logarit theo đại lượng cho trước",
+   "mang": "Mũ – logarit",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Đặt $a=\\log_23$, $b=\\log_35$. Biểu diễn $\\log_{12}45$ theo $a$ và $b$.",
+   "o": [
+    "$\\dfrac{2a+ab}{a+2}$",
+    "$\\dfrac{2a+b}{a+2}$",
+    "$\\dfrac{2+ab}{a+2}$",
+    "$\\dfrac{2a+ab}{2a+1}$"
+   ],
+   "a": 0,
+   "hint": "Đổi mọi logarit về cơ số 2. Chú ý $\\log_25=\\log_23\\cdot\\log_35$.",
+   "steps": [
+    "$\\log_25=\\log_23\\cdot\\log_35=ab$.",
+    "$\\log_{12}45=\\dfrac{\\log_2(3^2\\cdot5)}{\\log_2(2^2\\cdot3)}=\\dfrac{2\\log_23+\\log_25}{2+\\log_23}=\\dfrac{2a+ab}{a+2}$. Chọn **A**."
+   ],
+   "alt": "Có thể thử bằng máy tính: gán $A=\\log_23$, $B=\\log_35$ rồi so từng phương án với $\\log_{12}45\\approx1{,}532$."
+  },
+  {
+   "id": "vact1-pt1",
+   "t": "mc",
+   "topic": "Đại số tổng hợp",
+   "dang": "PT1",
+   "tenDang": "Phương trình, bất phương trình bậc hai có tham số (Viète, tam thức bậc hai)",
+   "mang": "Phương trình – bất phương trình",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-10;10]$ để phương trình $x^2-2mx+5m-4=0$ có hai nghiệm dương phân biệt?",
+   "o": [
+    "10",
+    "17",
+    "7",
+    "6"
+   ],
+   "a": 3,
+   "hint": "Phương trình bậc hai có hai nghiệm dương phân biệt khi $\\Delta'\\gt 0$, tổng hai nghiệm dương và tích hai nghiệm dương.",
+   "steps": [
+    "$\\Delta'=m^2-5m+4\\gt 0\\iff m\\lt 1$ hoặc $m\\gt 4$.",
+    "Tổng $2m\\gt 0\\iff m\\gt 0$; tích $5m-4\\gt 0\\iff m\\gt \\dfrac45$.",
+    "Kết hợp: $\\dfrac45\\lt m\\lt 1$ hoặc $m\\gt 4$. Khoảng $\\left(\\dfrac45;1\\right)$ không chứa số nguyên, nên $m\\in\\{5;6;7;8;9;10\\}$: có 6 giá trị. Chọn **D**."
+   ],
+   "alt": "Kết quả 7 là do lấy cả $m=4$ (khi đó phương trình có nghiệm kép), còn 17 là do chỉ xét $\\Delta'\\gt 0$ mà quên điều kiện hai nghiệm dương."
+  },
+  {
+   "id": "vact1-ml3",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML3",
+   "tenDang": "Mũ – logarit có tham số, đếm nghiệm nguyên, cặp số nguyên",
+   "mang": "Mũ – logarit",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Có bao nhiêu số nguyên $x$ thoả mãn $\\left(2^{x^2}-8^x\\right)\\left[\\log_3(x+25)-3\\right]\\le0$?",
+   "o": [
+    "27",
+    "28",
+    "26",
+    "25"
+   ],
+   "a": 0,
+   "hint": "Xét dấu từng thừa số: $2^{x^2}-8^x$ cùng dấu với $x^2-3x$, còn $\\log_3(x+25)-3$ cùng dấu với $x-2$.",
+   "steps": [
+    "Điều kiện: $x\\gt -25$. Ta có $2^{x^2}-8^x\\ge0\\iff x^2\\ge3x\\iff x\\le0$ hoặc $x\\ge3$; $\\log_3(x+25)\\ge3\\iff x\\ge2$.",
+    "Trường hợp thừa số đầu $\\ge0$, thừa số sau $\\le0$: $x\\le0$ (vì $x\\le2$). Kết hợp $x\\gt -25$ được $x\\in\\{-24;\\dots;0\\}$: 25 số.",
+    "Trường hợp thừa số đầu $\\le0$, thừa số sau $\\ge0$: $0\\le x\\le3$ và $x\\ge2$, được $x\\in\\{2;3\\}$: 2 số.",
+    "Tổng cộng $25+2=27$ số nguyên. Chọn **A**."
+   ],
+   "alt": "Dấu \"bằng\" xảy ra khi một trong hai thừa số bằng 0: $x=0$, $x=3$, $x=2$. Bỏ sót một trong ba số này sẽ ra 26."
+  },
+  {
+   "id": "vact1-oz1",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "OZ2",
+   "tenDang": "Oxyz: mặt phẳng, khoảng cách, giao với trục",
+   "mang": "Hình học Oxyz",
+   "muc": 1,
+   "thucTe": false,
+   "nhom": [
+    13,
+    14
+   ],
+   "chung": "Trong không gian $Oxyz$, cho điểm $A(3;-1;2)$ và mặt phẳng $(P):2x-2y+z+5=0$.",
+   "q": "Khoảng cách từ điểm $A$ đến mặt phẳng $(P)$ bằng",
+   "o": [
+    "15",
+    "5",
+    "$\\dfrac{10}3$",
+    "$\\dfrac{11}3$"
+   ],
+   "a": 1,
+   "hint": "Thay toạ độ $A$ vào vế trái phương trình $(P)$, lấy giá trị tuyệt đối rồi chia cho độ dài vectơ pháp tuyến.",
+   "steps": [
+    "$d(A,(P))=\\dfrac{|2\\cdot3-2\\cdot(-1)+2+5|}{\\sqrt{2^2+(-2)^2+1^2}}=\\dfrac{15}3=5$. Chọn **B**."
+   ],
+   "alt": "$\\frac{11}3$ là do sai dấu ở $-2\\cdot(-1)=+2$. 15 là do quên chia cho 3."
+  },
+  {
+   "id": "vact1-oz2",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "OZ2",
+   "tenDang": "Oxyz: mặt phẳng, khoảng cách, giao với trục",
+   "mang": "Hình học Oxyz",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    13,
+    14
+   ],
+   "chung": "Trong không gian $Oxyz$, cho điểm $A(3;-1;2)$ và mặt phẳng $(P):2x-2y+z+5=0$.",
+   "q": "Mặt phẳng $(Q)$ đi qua $A$, vuông góc với $(P)$ và song song với trục $Oz$. Phương trình của $(Q)$ là",
+   "o": [
+    "$x+y-2=0$",
+    "$2x-2y+z-10=0$",
+    "$x-y-4=0$",
+    "$x+y+2=0$"
+   ],
+   "a": 0,
+   "hint": "Vectơ pháp tuyến của $(Q)$ vuông góc với cả $\\vec n_P=(2;-2;1)$ và $\\vec k=(0;0;1)$.",
+   "steps": [
+    "$\\left[\\vec n_P,\\vec k\\right]=(-2;-2;0)$ nên chọn $\\vec n_Q=(1;1;0)$.",
+    "$(Q)$ đi qua $A(3;-1;2)$: $(x-3)+(y+1)=0\\iff x+y-2=0$.",
+    "$(Q)$ không chứa $Oz$ vì gốc $O$ không thuộc $(Q)$, nên $(Q)$ song song với $Oz$. Chọn **A**."
+   ],
+   "alt": "Mặt phẳng song song với $Oz$ thì phương trình không có $z$. Trong các phương án còn lại, chỉ cần kiểm tra điểm $A$ và tích $\\vec n_P\\cdot\\vec n_Q=0$."
+  },
+  {
+   "id": "vact1-ds1",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "DS1",
+   "tenDang": "Cấp số cộng, cấp số nhân",
+   "mang": "Dãy số",
+   "muc": 1,
+   "thucTe": false,
+   "nhom": [
+    15,
+    16
+   ],
+   "chung": "Cho cấp số cộng $(u_n)$ thoả mãn $u_2+u_6=30$ và $u_1+u_2+u_3+u_4+u_5=55$.",
+   "q": "Công sai của cấp số cộng $(u_n)$ bằng",
+   "o": [
+    "3",
+    "5",
+    "2",
+    "4"
+   ],
+   "a": 3,
+   "hint": "Trong cấp số cộng, $u_2+u_6=2u_4$ và tổng 5 số hạng đầu bằng $5u_3$.",
+   "steps": [
+    "$u_2+u_6=2u_4=30\\Rightarrow u_4=15$.",
+    "$u_1+u_2+\\dots+u_5=5u_3=55\\Rightarrow u_3=11$.",
+    "$d=u_4-u_3=4$. Chọn **D**."
+   ],
+   "alt": "Cũng có thể đặt $u_1$, $d$ rồi giải hệ $2u_1+6d=30$; $5u_1+10d=55$. Cách dùng số hạng đứng giữa nhanh hơn."
+  },
+  {
+   "id": "vact1-ds3",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "DS3",
+   "tenDang": "Dãy truy hồi, giới hạn dãy số",
+   "mang": "Dãy số",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    15,
+    16
+   ],
+   "chung": "Cho cấp số cộng $(u_n)$ thoả mãn $u_2+u_6=30$ và $u_1+u_2+u_3+u_4+u_5=55$.",
+   "q": "Gọi $S_n$ là tổng $n$ số hạng đầu của $(u_n)$. Giới hạn $\\lim\\dfrac{S_n}{3n^2+1}$ bằng",
+   "o": [
+    "$\\dfrac23$",
+    "$\\dfrac43$",
+    "$0$",
+    "$\\dfrac13$"
+   ],
+   "a": 0,
+   "hint": "Viết $S_n$ theo $n$ rồi so sánh hệ số của $n^2$ ở tử và mẫu.",
+   "steps": [
+    "$u_1=u_3-2d=11-8=3$.",
+    "$S_n=\\dfrac n2\\left[2\\cdot3+(n-1)\\cdot4\\right]=2n^2+n$.",
+    "$\\lim\\dfrac{2n^2+n}{3n^2+1}=\\dfrac23$. Chọn **A**."
+   ],
+   "alt": "Hệ số của $n^2$ trong $S_n$ luôn bằng $\\frac d2$, nên không cần tìm $u_1$: kết quả là $\\frac{d/2}3=\\frac23$. Quên chia 2 sẽ ra $\\frac43$."
+  },
+  {
+   "id": "vact1-qh1",
+   "t": "mc",
+   "topic": "Quy hoạch tuyến tính",
+   "dang": "QH1",
+   "tenDang": "Lập hệ bất phương trình, miền nghiệm",
+   "mang": "Quy hoạch tuyến tính",
+   "muc": 1,
+   "thucTe": true,
+   "nhom": [
+    17,
+    18
+   ],
+   "chung": "Mỗi tuần, một xưởng may dùng không quá 120 mét vải và 140 giờ công để may áo khoác và quần. May một áo khoác cần 3 mét vải và 4 giờ công, lãi 180 nghìn đồng. May một quần cần 2 mét vải và 2 giờ công, lãi 100 nghìn đồng. Gọi $x$, $y$ lần lượt là số áo khoác và số quần may được trong một tuần.",
+   "q": "Hệ bất phương trình nào sau đây mô tả đúng các điều kiện của $x$ và $y$?",
+   "o": [
+    "$\\begin{cases}3x+4y\\le120\\\\2x+2y\\le140\\\\x\\ge0,\\,y\\ge0\\end{cases}$",
+    "$\\begin{cases}3x+2y\\ge120\\\\2x+y\\ge70\\\\x\\ge0,\\,y\\ge0\\end{cases}$",
+    "$\\begin{cases}2x+3y\\le120\\\\x+2y\\le70\\\\x\\ge0,\\,y\\ge0\\end{cases}$",
+    "$\\begin{cases}3x+2y\\le120\\\\2x+y\\le70\\\\x\\ge0,\\,y\\ge0\\end{cases}$"
+   ],
+   "a": 3,
+   "hint": "Tính riêng tổng số mét vải và tổng số giờ công theo $x$, $y$, rồi so với mức tối đa.",
+   "steps": [
+    "Vải: $3x+2y\\le120$.",
+    "Giờ công: $4x+2y\\le140\\iff2x+y\\le70$.",
+    "Số sản phẩm không âm: $x\\ge0$, $y\\ge0$. Chọn **D**."
+   ],
+   "alt": "Khi một phương án trông lạ, hãy thử chia hai vế cho ước chung: $4x+2y\\le140$ và $2x+y\\le70$ là một."
+  },
+  {
+   "id": "vact1-qh2",
+   "t": "mc",
+   "topic": "Quy hoạch tuyến tính",
+   "dang": "QH2",
+   "tenDang": "Tìm phương án tối ưu",
+   "mang": "Quy hoạch tuyến tính",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    17,
+    18
+   ],
+   "chung": "Mỗi tuần, một xưởng may dùng không quá 120 mét vải và 140 giờ công để may áo khoác và quần. May một áo khoác cần 3 mét vải và 4 giờ công, lãi 180 nghìn đồng. May một quần cần 2 mét vải và 2 giờ công, lãi 100 nghìn đồng. Gọi $x$, $y$ lần lượt là số áo khoác và số quần may được trong một tuần.",
+   "q": "Số tiền lãi lớn nhất xưởng may có thể thu được trong một tuần là bao nhiêu triệu đồng?",
+   "o": [
+    "6,6",
+    "6,3",
+    "6",
+    "7,2"
+   ],
+   "a": 0,
+   "hint": "Tìm các đỉnh của miền nghiệm rồi tính tiền lãi $180x+100y$ (nghìn đồng) tại từng đỉnh.",
+   "steps": [
+    "Hai đường $3x+2y=120$ và $2x+y=70$ cắt nhau tại $(20;30)$. Miền nghiệm là tứ giác có các đỉnh $(0;0)$, $(35;0)$, $(20;30)$, $(0;60)$.",
+    "Tiền lãi tại các đỉnh: $0$; $6300$; $180\\cdot20+100\\cdot30=6600$; $6000$ (nghìn đồng).",
+    "Lãi lớn nhất là 6 600 nghìn đồng, tức 6,6 triệu đồng, khi may 20 áo khoác và 30 quần. Chọn **A**."
+   ],
+   "alt": "Chỉ may áo khoác (6,3 triệu) hay chỉ may quần (6 triệu) đều kém hơn phương án kết hợp dùng hết cả vải lẫn giờ công."
+  },
+  {
+   "id": "vact1-hk1",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "HK1",
+   "tenDang": "Hình chiếu, gọi tên góc, chọn phát biểu đúng/sai",
+   "mang": "Hình học không gian",
+   "muc": 1,
+   "thucTe": false,
+   "nhom": [
+    19,
+    21
+   ],
+   "chung": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA\\perp(ABCD)$ và $SA=a\\sqrt2$.",
+   "q": "Góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ là góc nào sau đây?",
+   "o": [
+    "$\\widehat{SCB}$",
+    "$\\widehat{CSB}$",
+    "$\\widehat{CSA}$",
+    "$\\widehat{SCA}$"
+   ],
+   "a": 1,
+   "hint": "Tìm hình chiếu vuông góc của điểm $C$ trên mặt phẳng $(SAB)$.",
+   "steps": [
+    "$BC\\perp AB$ và $BC\\perp SA$ nên $BC\\perp(SAB)$.",
+    "Hình chiếu của $C$ trên $(SAB)$ là $B$, nên hình chiếu của $SC$ trên $(SAB)$ là $SB$.",
+    "Góc giữa $SC$ và $(SAB)$ là $\\widehat{CSB}$. Chọn **B**."
+   ],
+   "alt": "$\\widehat{SCA}$ là góc giữa $SC$ và mặt đáy $(ABCD)$. Hãy đọc kĩ tên mặt phẳng."
+  },
+  {
+   "id": "vact1-hk2",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "HK2",
+   "tenDang": "Góc: đường – mặt, hai mặt phẳng, nhị diện",
+   "mang": "Hình học không gian",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    19,
+    21
+   ],
+   "chung": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA\\perp(ABCD)$ và $SA=a\\sqrt2$.",
+   "q": "Số đo góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ bằng",
+   "o": [
+    "$45^\\circ$",
+    "$60^\\circ$",
+    "$30^\\circ$",
+    "$90^\\circ$"
+   ],
+   "a": 2,
+   "hint": "Tính $SB$ rồi dùng tam giác $SBC$ vuông tại $B$.",
+   "steps": [
+    "$SB=\\sqrt{SA^2+AB^2}=\\sqrt{2a^2+a^2}=a\\sqrt3$.",
+    "$\\tan\\widehat{CSB}=\\dfrac{BC}{SB}=\\dfrac a{a\\sqrt3}=\\dfrac1{\\sqrt3}\\Rightarrow\\widehat{CSB}=30^\\circ$. Chọn **C**."
+   ],
+   "alt": "$45^\\circ$ là góc giữa $SC$ và mặt đáy, vì $AC=SA=a\\sqrt2$."
+  },
+  {
+   "id": "vact1-hk4",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "HK4",
+   "tenDang": "Thể tích, tỉ số thể tích",
+   "mang": "Hình học không gian",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    19,
+    21
+   ],
+   "chung": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA\\perp(ABCD)$ và $SA=a\\sqrt2$.",
+   "q": "Gọi $M$ là trung điểm của $SC$. Thể tích khối tứ diện $MBCD$ bằng",
+   "o": [
+    "$\\dfrac{a^3\\sqrt2}{3}$",
+    "$\\dfrac{a^3\\sqrt2}{12}$",
+    "$\\dfrac{a^3\\sqrt2}{24}$",
+    "$\\dfrac{a^3\\sqrt2}{6}$"
+   ],
+   "a": 1,
+   "hint": "Khoảng cách từ $M$ đến mặt đáy bằng một nửa $SA$. Diện tích tam giác $BCD$ bằng một nửa diện tích hình vuông.",
+   "steps": [
+    "$M$ là trung điểm $SC$ nên $d(M,(ABCD))=\\dfrac{SA}2=\\dfrac{a\\sqrt2}2$.",
+    "$S_{BCD}=\\dfrac{a^2}2$.",
+    "$V=\\dfrac13\\cdot\\dfrac{a^2}2\\cdot\\dfrac{a\\sqrt2}2=\\dfrac{a^3\\sqrt2}{12}$. Chọn **B**."
+   ],
+   "alt": "Thể tích cả khối chóp là $\\frac{a^3\\sqrt2}3$. Đáy giảm một nửa, chiều cao giảm một nửa nên thể tích bằng $\\frac14$."
+  },
+  {
+   "id": "vact1-xs1",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS1",
+   "tenDang": "Đếm: chọn, xếp, chia nhóm",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 1,
+   "thucTe": true,
+   "nhom": [
+    22,
+    24
+   ],
+   "chung": "Đội tình nguyện của một trường THPT có 4 học sinh khối 10, 5 học sinh khối 11 và 3 học sinh khối 12. Chọn ngẫu nhiên 4 học sinh của đội đi dạy học hè.",
+   "q": "Có bao nhiêu cách chọn 4 học sinh trong đó có đúng 2 học sinh khối 12?",
+   "o": [
+    "216",
+    "39",
+    "108",
+    "120"
+   ],
+   "a": 2,
+   "hint": "Chọn 2 học sinh khối 12, rồi chọn 2 học sinh trong 9 bạn của hai khối còn lại.",
+   "steps": [
+    "Chọn 2 trong 3 học sinh khối 12: $C_3^2=3$ cách.",
+    "Chọn 2 trong 9 học sinh còn lại: $C_9^2=36$ cách.",
+    "Theo quy tắc nhân: $3\\cdot36=108$ cách. Chọn **C**."
+   ],
+   "alt": "39 là do cộng thay vì nhân. Hai bước chọn làm nối tiếp nhau nên phải dùng quy tắc nhân."
+  },
+  {
+   "id": "vact1-xs2",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS2",
+   "tenDang": "Xác suất cổ điển",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    22,
+    24
+   ],
+   "chung": "Đội tình nguyện của một trường THPT có 4 học sinh khối 10, 5 học sinh khối 11 và 3 học sinh khối 12. Chọn ngẫu nhiên 4 học sinh của đội đi dạy học hè.",
+   "q": "Xác suất để 4 học sinh được chọn có đủ cả ba khối là",
+   "o": [
+    "$\\dfrac5{11}$",
+    "$\\dfrac6{11}$",
+    "$\\dfrac8{11}$",
+    "$\\dfrac4{11}$"
+   ],
+   "a": 1,
+   "hint": "Chọn 4 người mà có đủ ba khối thì phải có đúng một khối góp 2 người. Chia ba trường hợp.",
+   "steps": [
+    "Số cách chọn 4 trong 12 học sinh: $C_{12}^4=495$.",
+    "Đủ ba khối: $C_4^2\\cdot5\\cdot3+4\\cdot C_5^2\\cdot3+4\\cdot5\\cdot C_3^2=90+120+60=270$.",
+    "Xác suất: $\\dfrac{270}{495}=\\dfrac6{11}$. Chọn **B**."
+   ],
+   "alt": "Nếu chọn mỗi khối 1 người rồi chọn thêm 1 trong 9 người còn lại ($4\\cdot5\\cdot3\\cdot9=540$) thì mỗi cách bị đếm 2 lần, ra xác suất lớn hơn 1."
+  },
+  {
+   "id": "vact1-xs3",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS2",
+   "tenDang": "Xác suất cổ điển",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    22,
+    24
+   ],
+   "chung": "Đội tình nguyện của một trường THPT có 4 học sinh khối 10, 5 học sinh khối 11 và 3 học sinh khối 12. Chọn ngẫu nhiên 4 học sinh của đội đi dạy học hè.",
+   "q": "Xác suất để có ít nhất một học sinh khối 12 được chọn là",
+   "o": [
+    "$\\dfrac{3}{4}$",
+    "$\\dfrac{14}{55}$",
+    "$\\dfrac{28}{55}$",
+    "$\\dfrac{41}{55}$"
+   ],
+   "a": 3,
+   "hint": "Tính xác suất của biến cố đối: không có học sinh khối 12 nào được chọn.",
+   "steps": [
+    "Không có học sinh khối 12: chọn cả 4 bạn trong 9 bạn khối 10 và 11, có $C_9^4=126$ cách.",
+    "Xác suất cần tìm: $1-\\dfrac{126}{495}=1-\\dfrac{14}{55}=\\dfrac{41}{55}$. Chọn **D**."
+   ],
+   "alt": "$\\frac{14}{55}$ là xác suất của biến cố đối, quên lấy 1 trừ đi. $\\frac{28}{55}$ là xác suất có đúng một học sinh khối 12."
+  },
+  {
+   "id": "vact1-ks1",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS1",
+   "tenDang": "Đơn điệu: tìm khoảng, tìm m",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    25,
+    27
+   ],
+   "chung": "Mỗi ngày một xưởng sản xuất và bán hết $x$ tấn sản phẩm ($0\\le x\\le8$). Doanh thu là $R(x)=30x$ (triệu đồng), chi phí là $C(x)=x^3-6x^2+15x+10$ (triệu đồng). Lợi nhuận bằng doanh thu trừ chi phí.",
+   "q": "Khi tăng sản lượng $x$ trong khoảng nào sau đây thì lợi nhuận luôn tăng?",
+   "o": [
+    "$(0;8)$",
+    "$(5;8)$",
+    "$(0;5)$",
+    "$(2;8)$"
+   ],
+   "a": 2,
+   "hint": "Viết hàm lợi nhuận $P(x)=R(x)-C(x)$ rồi xét dấu đạo hàm.",
+   "steps": [
+    "$P(x)=30x-(x^3-6x^2+15x+10)=-x^3+6x^2+15x-10$.",
+    "$P'(x)=-3x^2+12x+15=-3(x+1)(x-5)$.",
+    "Trên $(0;5)$ có $P'(x)\\gt 0$; trên $(5;8)$ có $P'(x)\\lt 0$. Lợi nhuận tăng khi $x$ tăng trong khoảng $(0;5)$. Chọn **C**."
+   ],
+   "alt": "Sản xuất càng nhiều không có nghĩa là lãi càng nhiều: từ sau 5 tấn, chi phí tăng nhanh hơn doanh thu."
+  },
+  {
+   "id": "vact1-ks2",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS7",
+   "tenDang": "Tối ưu thực tế bằng đạo hàm",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    25,
+    27
+   ],
+   "chung": "Mỗi ngày một xưởng sản xuất và bán hết $x$ tấn sản phẩm ($0\\le x\\le8$). Doanh thu là $R(x)=30x$ (triệu đồng), chi phí là $C(x)=x^3-6x^2+15x+10$ (triệu đồng). Lợi nhuận bằng doanh thu trừ chi phí.",
+   "q": "Lợi nhuận lớn nhất mỗi ngày của xưởng là bao nhiêu triệu đồng?",
+   "o": [
+    "110",
+    "90",
+    "100",
+    "80"
+   ],
+   "a": 1,
+   "hint": "Lợi nhuận lớn nhất đạt tại điểm mà $P'(x)$ đổi dấu từ dương sang âm.",
+   "steps": [
+    "Từ bảng xét dấu, $P(x)$ đạt giá trị lớn nhất trên $[0;8]$ tại $x=5$.",
+    "$P(5)=-125+150+75-10=90$ (triệu đồng). Chọn **B**."
+   ],
+   "alt": "100 là do quên trừ chi phí cố định 10 triệu đồng (phần chi phí phải trả cả khi $x=0$)."
+  },
+  {
+   "id": "vact1-ks3",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS7",
+   "tenDang": "Tối ưu thực tế bằng đạo hàm",
+   "mang": "Hàm số",
+   "muc": 3,
+   "thucTe": true,
+   "nhom": [
+    25,
+    27
+   ],
+   "chung": "Mỗi ngày một xưởng sản xuất và bán hết $x$ tấn sản phẩm ($0\\le x\\le8$). Doanh thu là $R(x)=30x$ (triệu đồng), chi phí là $C(x)=x^3-6x^2+15x+10$ (triệu đồng). Lợi nhuận bằng doanh thu trừ chi phí.",
+   "q": "Giả sử xưởng phải nộp thêm thuế 15 triệu đồng cho mỗi tấn sản phẩm bán ra. Để lợi nhuận sau thuế lớn nhất, mỗi ngày xưởng nên sản xuất bao nhiêu tấn?",
+   "o": [
+    "5",
+    "4",
+    "2",
+    "3"
+   ],
+   "a": 1,
+   "hint": "Trừ thêm $15x$ vào hàm lợi nhuận rồi tìm lại điểm cực đại.",
+   "steps": [
+    "Lợi nhuận sau thuế: $Q(x)=P(x)-15x=-x^3+6x^2-10$.",
+    "$Q'(x)=-3x^2+12x=-3x(x-4)$, dương trên $(0;4)$ và âm trên $(4;8)$.",
+    "$Q(x)$ lớn nhất tại $x=4$, khi đó $Q(4)=22$ (triệu đồng). Chọn **B**."
+   ],
+   "alt": "Thuế tính theo từng tấn làm thay đổi sản lượng tối ưu. Nếu thuế là một khoản cố định mỗi ngày thì sản lượng tối ưu vẫn là 5 tấn."
+  },
+  {
+   "id": "vact1-ox1",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "OX1",
+   "tenDang": "Oxy: điểm, trọng tâm, vectơ, dựng hình",
+   "mang": "Toạ độ Oxy",
+   "muc": 1,
+   "thucTe": false,
+   "nhom": [
+    28,
+    30
+   ],
+   "chung": "Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(-2;5)$, $B(-3;-2)$, $C(6;1)$.",
+   "q": "Toạ độ điểm $D$ sao cho $ABCD$ là hình bình hành là",
+   "o": [
+    "$(7;8)$",
+    "$(1;4)$",
+    "$(-11;2)$",
+    "$(5;-6)$"
+   ],
+   "a": 0,
+   "hint": "$ABCD$ là hình bình hành khi $\\overrightarrow{AB}=\\overrightarrow{DC}$.",
+   "steps": [
+    "$\\overrightarrow{AB}=(-1;-7)$. Gọi $D(x;y)$ thì $\\overrightarrow{DC}=(6-x;1-y)$.",
+    "$6-x=-1$ và $1-y=-7$ nên $x=7$, $y=8$. Chọn **A**."
+   ],
+   "alt": "Tính nhanh: $D=A+C-B$. Hai điểm $(-11;2)$ và $(5;-6)$ là đỉnh thứ tư của hai hình bình hành khác, với thứ tự đỉnh không phải $ABCD$."
+  },
+  {
+   "id": "vact1-ox2",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "OX2",
+   "tenDang": "Oxy: đường thẳng, đường cao, hình chiếu",
+   "mang": "Toạ độ Oxy",
+   "muc": 1,
+   "thucTe": false,
+   "nhom": [
+    28,
+    30
+   ],
+   "chung": "Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(-2;5)$, $B(-3;-2)$, $C(6;1)$.",
+   "q": "Phương trình đường cao kẻ từ đỉnh $A$ của tam giác $ABC$ là",
+   "o": [
+    "$3x+y-1=0$",
+    "$3x-y+11=0$",
+    "$x-3y+17=0$",
+    "$3x+y+1=0$"
+   ],
+   "a": 3,
+   "hint": "Đường cao kẻ từ $A$ vuông góc với $BC$ nên nhận $\\overrightarrow{BC}$ làm vectơ pháp tuyến.",
+   "steps": [
+    "$\\overrightarrow{BC}=(9;3)=3(3;1)$, chọn vectơ pháp tuyến $\\vec n=(3;1)$.",
+    "Đường cao đi qua $A(-2;5)$: $3(x+2)+(y-5)=0\\iff3x+y+1=0$. Chọn **D**."
+   ],
+   "alt": "$x-3y+17=0$ là đường thẳng qua $A$ song song với $BC$, do lấy $\\overrightarrow{BC}$ làm vectơ chỉ phương."
+  },
+  {
+   "id": "vact1-ox3",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "OX3",
+   "tenDang": "Oxy: đường tròn, tiếp tuyến, dây cung",
+   "mang": "Toạ độ Oxy",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    28,
+    30
+   ],
+   "chung": "Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(-2;5)$, $B(-3;-2)$, $C(6;1)$.",
+   "q": "Phương trình đường tròn ngoại tiếp tam giác $ABC$ là",
+   "o": [
+    "$(x-1)^2+(y-1)^2=5$",
+    "$(x+1)^2+(y+1)^2=25$",
+    "$(x-1)^2+(y-1)^2=25$",
+    "$(x-1)^2+(y+1)^2=29$"
+   ],
+   "a": 2,
+   "hint": "Gọi tâm $I(a;b)$ rồi dùng $IA=IB=IC$.",
+   "steps": [
+    "$IA^2=IB^2$: $(a+2)^2+(b-5)^2=(a+3)^2+(b+2)^2\\iff a+7b=8$.",
+    "$IB^2=IC^2$: $(a+3)^2+(b+2)^2=(a-6)^2+(b-1)^2\\iff3a+b=4$.",
+    "Giải hệ được $a=1$, $b=1$. Bán kính $R=IA=\\sqrt{3^2+4^2}=5$, phương trình: $(x-1)^2+(y-1)^2=25$. Chọn **C**."
+   ],
+   "alt": "Khi làm trắc nghiệm, thay toạ độ $B$ và $C$ vào từng phương án sẽ nhanh hơn giải hệ."
+  }
+ ]
+}
