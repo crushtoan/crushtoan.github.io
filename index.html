@@ -1194,7 +1194,7 @@ function renderBai(){
     <div class="qnav" aria-label="Danh sách câu">${e.cau.map((c,k)=>`<button data-toi="cau${k}" class="${bai.anh[k].length?'done':''}" aria-label="Câu ${k+1}">${k+1}</button>`).join('')}<button data-toi="nopanh" class="toinop">Nộp ảnh</button></div>
   </div>
   <div class="detl">
-    <p class="small muted" style="margin:12px 4px">Em làm cả đề ra giấy như thi thật, mỗi câu nên viết sang phần giấy riêng. Làm xong thì chụp ảnh từng câu ở cuối trang.</p>
+    <p class="small muted" style="margin:12px 4px">Em làm cả đề ra giấy như thi thật, mỗi câu nên viết sang phần giấy riêng. Làm xong thì chụp ảnh từng câu ở cuối trang.${laKhach()?' Em chưa đăng nhập: điểm bài này được gửi cho thầy Hoàng, không kèm tên.':''}</p>
     ${e.cau.map((c,k)=>`<div class="card caude" id="cau${k}"><div class="nm">Câu ${k+1} <span class="meta">(${fmt(c.diem)} điểm)</span></div>${deCau(c)}</div>`).join('')}
     <p class="small muted" style="margin:0 4px 12px">Đề chính thức, gõ lại từ ảnh chụp. Hình được vẽ lại nên có thể khác hình gốc đôi chút.</p>
     <div class="card" id="nopanh"><h2>Nộp ảnh bài làm</h2>
@@ -1249,12 +1249,12 @@ const tongKq = b => b.kq.reduce((t,q)=>t+(q?diemKq(q):0),0);
 const chuDe = (b,e) => { const o = {}; e.cau.forEach((c,k)=>{ const t = o[c.ten]||(o[c.ten]={p:0,m:0}); t.p += diemKq(b.kq[k]); t.m += c.diem; }); return o; };
 function ghiDiem(b, e){
   const o = chuDe(b,e), cu = history.findIndex(h=>h.id===b.id && h.at===b.at);
-  if(cu>=0 && !history[cu].sync) history.splice(cu,1);   // chấm lại một câu mà điểm cũ chưa gửi lên tài khoản thì thay luôn
+  if(cu>=0 && !history[cu].sync && !history[cu].g) history.splice(cu,1);   // chấm lại một câu mà điểm cũ chưa gửi đi thì thay luôn
   const truoc = history.find(h=>h.id===b.id); b.truoc = truoc ? truoc.score : null;
   b.at = Date.now(); khoBai.luu(b);
-  history.unshift({id:b.id, title:e.title, score:Math.round(tongKq(b)*100)/100, at:b.at, topics:Object.fromEntries(Object.entries(o).map(([t,v])=>[t,v.p/v.m]))});
+  history.unshift({id:b.id, title:e.title, score:Math.round(tongKq(b)*100)/100, at:b.at, ...(user?{}:{k:1}), topics:Object.fromEntries(Object.entries(o).map(([t,v])=>[t,v.p/v.m]))});
   history = history.slice(0,200); store.set('hist', history);
-  if(user) pushResults();
+  guiDiem();
   if(remind) remindSave(remind.time).catch(()=>{});
 }
 function renderCham(){
@@ -1278,7 +1278,7 @@ function renderCham(){
       :`<h2 style="margin:10px 0 4px">${dangCham!==null?`AI đang chấm câu ${dangCham+1}/${b.kq.length}`:'Chưa chấm xong'}</h2><p class="muted" style="margin:0">${dangCham!==null?'Em giữ trang này mở nhé.':loiCham||'Em bấm Chấm tiếp để chấm các câu còn lại.'}</p>${dangCham===null?'<button class="btn" style="margin-top:12px" id="chamTiep">Chấm tiếp</button>':''}`}
     <p class="small muted" style="margin:10px 0 0">AI có thể đọc nhầm chữ viết tay hoặc chấm chưa đúng, em xem lại từng câu. Điểm từng câu theo đề, điểm từng bước là mức đề xuất, không phải hướng dẫn chấm của Sở.</p>
     ${xong?`<button class="btn" style="margin-top:14px" data-card="exam">${ICON.share}Chia sẻ kết quả</button>`:''}</div>
-  ${xong&&sb&&!user?`<div class="card"><div class="nm">Lưu điểm này vào tài khoản?</div><p class="muted small" style="margin:2px 0 10px">Không bắt buộc. Có tài khoản thì đổi máy vẫn còn điểm.</p><button class="btn ghost block" data-acc="signup">Tạo tài khoản miễn phí</button></div>`:''}
+  ${xong&&sb&&!user?`<div class="card"><div class="nm">Lưu điểm này vào tài khoản?</div><p class="muted small" style="margin:2px 0 10px">Không bắt buộc. Điểm bài này gửi cho thầy Hoàng nhưng không kèm tên. Có tài khoản thì thầy biết là cậu, và đổi máy vẫn còn điểm.</p><button class="btn ghost block" data-acc="signup">Tạo tài khoản miễn phí</button></div>`:''}
   ${e.cau.map(cau).join('')}
   <div class="exfoot"><button class="btn plain" data-go="exams">Về Kỳ thi</button></div></div>`;
   mo.forEach(id=>{ const d = document.getElementById(id); if(d) d.open = true; });
