@@ -14,7 +14,10 @@ const GUI_LAI = 8;           // chỉ gửi cho AI chừng này lượt gần nh
 
 // Tin nhắn cần tính toán thì cho AI suy nghĩ kĩ; cảm ơn, xin gợi ý, hỏi mẹo thì trả lời nhanh.
 const RE_TINH = /\d|[=<>√∫^+]|(?<!\p{L})(?:giải(?! thích| lao| trí)|tính(?! chất)|tìm(?! hiểu)|chứng minh|cmr|bao nhiêu|khảo sát|rút gọn|xác định|so sánh|biện luận|tương tự|đáp số|kết quả|kiểm tra)(?!\p{L})/iu;
-export const canNghi = m => Boolean(m && (m.image || RE_TINH.test(m.content)));
+// Hỏi vặn tiếp về bài vừa giải ("sao kì vậy", "cái nào lớn hơn") cũng phải tính lại cho chắc.
+const RE_VAN = /(?<!\p{L})(?:sao|vậy|thế nào|lớn hơn|nhỏ hơn|đúng|sai|phải không|nếu|còn)(?!\p{L})/iu;
+const laTinh = m => Boolean(m && (m.image || RE_TINH.test(m.content)));
+export const canNghi = (m, truoc = []) => laTinh(m) || Boolean(m && RE_VAN.test(m.content) && truoc.some(x => x.role === 'user' && laTinh(x)));
 // Mẫu lớn của Groq tính giỏi nhưng giảng khô và hay dùng từ nước ngoài, nên chỉ cho làm nháp; Gemma đọc nháp rồi giảng lại cho học sinh.
 const DAN_NHAP = 'Bạn giải Toán THPT Việt Nam, viết nháp cho một gia sư dùng. Giải thật chính xác điều học sinh hỏi ở tin nhắn cuối (học sinh đưa bài làm hoặc đáp số thì kiểm tra xem đúng hay sai, sai ở đâu; xin bài tương tự thì ra một bài kèm đáp số). Tự kiểm tra lại đáp số. Chỉ ghi các bước, phép tính và đáp số, ngắn gọn, không chào hỏi.';
 const dungNhap = nhap => `LỜI GIẢI NHÁP (đáp số đã được kiểm tra; học sinh không nhìn thấy)
@@ -53,7 +56,7 @@ export default async function handler(req, res) {
     const text = m.content || 'Giải giúp tớ bài trong ảnh này.';
     return { role: m.role, content: m.image ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: m.image } }] : text };
   });
-  const opt = { chat: true, nghi: canNghi(msgs[msgs.length - 1]) }, detail = [];
+  const opt = { chat: true, nghi: canNghi(msgs[msgs.length - 1], ganDay(msgs).slice(0, -1)) }, detail = [];
   // Bài bằng chữ: xin nháp trước. Bài có ảnh thì mẫu đọc ảnh trả lời thẳng. Không xin được nháp thì để Gemma tự suy nghĩ.
   if (opt.nghi && coGroq() && !messages.some(m => typeof m.content !== 'string')) {
     // Đang xem lại một câu trong đề thì nháp cần cả đề và đáp án nằm trong lời dặn của trang.
