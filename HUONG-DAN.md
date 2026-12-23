@@ -9,6 +9,7 @@ Trong thư mục này có:
 | Tệp | Là gì |
 |---|---|
 | `index.html` | Toàn bộ giao diện web (đề thi, chấm điểm, Crush, hồ sơ) |
+| `de/tsa-1.json` … `de/tsa-5.json` | 5 đề luyện TSA, chỉ tải khi học sinh bấm Làm bài |
 | `api/chat.js` | Máy chủ nhỏ gọi AI trên Cloudflare. Khoá AI nằm ở đây, trình duyệt không thấy được |
 | `api/_kien-thuc.js` | Tự nhận kì 1, kì 2 theo ngày và chọn thẻ phương pháp cho Crush |
 | `the-phuong-phap/` | Thẻ phương pháp: cách giải từng dạng theo khối, kì |
@@ -158,6 +159,7 @@ Cách giải từng dạng nằm trong thư mục `the-phuong-phap/`, tệp `.md
 - **Đăng kí báo "Tài khoản chưa được kích hoạt"** → chưa tắt "Confirm email" (bước 2.4).
 - **Supabase báo dự án bị tạm dừng (paused)** → gói miễn phí tự tạm dừng nếu 7 ngày không ai dùng. Vào Supabase bấm **Restore** là chạy lại, dữ liệu vẫn còn.
 - **Muốn đổi đề / thêm câu hỏi** → câu hỏi nằm trong `index.html`, phần `const EXAMS = [`. Sửa trên GitHub (bấm tệp → biểu tượng bút chì → Commit), Vercel tự cập nhật web sau khoảng 1 phút.
+- **Muốn sửa đề TSA** → câu hỏi nằm trong `de/tsa-1.json` … `de/tsa-5.json`. Sửa xong phải tăng số `VERSION` trong `sw.js` lên 1, để máy đã lưu bản cũ nhận đề mới.
 
 ## Giới hạn của các gói miễn phí (nên biết)
 

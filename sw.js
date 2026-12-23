@@ -1,7 +1,7 @@
 // Giúp "Thi Điểm Cao" cài được như app và mở được khi mất mạng.
 // Sửa đề trong index.html thì KHÔNG cần đụng tệp này: có mạng là app luôn lấy bản mới nhất.
 // Chỉ tăng số VERSION khi thêm/bớt tệp trong danh sách ASSETS.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'tdc-' + VERSION;
 const PAGE = '/';
 const ASSETS = [
@@ -41,6 +41,11 @@ const ASSETS = [
   '/vendor/katex/katex.min.js',
   '/vendor/supabase/supabase.js',
   '/manifest.webmanifest',
+  '/de/tsa-1.json',
+  '/de/tsa-2.json',
+  '/de/tsa-3.json',
+  '/de/tsa-4.json',
+  '/de/tsa-5.json',
   '/icons/icon.svg',
   '/icons/icon-192.png',
   '/icons/apple-touch-icon.png',
