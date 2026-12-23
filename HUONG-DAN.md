@@ -219,3 +219,12 @@ Cách giải từng dạng nằm trong thư mục `the-phuong-phap/`, tệp `.md
 - Kết quả nằm trong link và trên máy học sinh, không cần đăng nhập. Người biết sửa link có thể sửa điểm, nên đừng dùng để trao giải.
 - Ảnh xem trước khi gửi link: `icons/og-trang-chu.png` và `icons/og-dau-toan.png`, cỡ 1200×630.
 - `/?de=c12` mở thẳng một đề (đổi `c12` thành mã đề khác).
+
+## Photobook
+
+Học sinh mở camera ngay trên web, máy đếm ngược và chụp liên tục, rồi tự ghép thành một tấm để lưu, gửi hoặc in.
+
+- Link mở thẳng: `https://crushtoan.github.io/?photobook`.
+- Ảnh chỉ nằm trên máy của em, không gửi lên máy chủ. Đóng web là ảnh chưa lưu sẽ mất.
+- Máy không cho web mở camera (thường gặp khi mở trong Zalo, Messenger) thì em chụp từng tấm bằng camera của máy.
+- Bố cục nằm ở `PB_KIEU`, khung ở `PB_KHUNG`, màu ảnh ở `PB_MAU` trong `index.html`. Hết Noel muốn bỏ khung Giáng sinh thì xoá mục `noel` trong `PB_KHUNG`.
