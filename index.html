@@ -1549,11 +1549,71 @@ const pbTo = m => (x,W,H) => { x.fillStyle = m; x.fillRect(0,0,W,H); };
 const pbKiHieu = (ds,mau) => (x,k) => { for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i), phai = k.cot===1 ? i%2===0 : i%2===1;
   x.save(); x.translate(phai?a+k.w-30:a+30, b+k.h-34); x.rotate(phai?.16:-.16); x.font = '700 120px KaTeX_Main,serif'; x.textAlign = 'center';
   x.lineWidth = 12; x.lineJoin = 'round'; x.strokeStyle = 'rgba(0,0,0,.35)'; x.strokeText(ds[i],0,0); x.fillStyle = mau; x.fillText(ds[i],0,0); x.restore(); } };
+// Hình trang trí Noel
+const pbGoc = (k,i) => { const [a,b] = pbO(k,i), phai = k.cot===1 ? i%2===0 : i%2===1; return {a, b, phai, ngang:phai?a+k.w:a, day:b+k.h}; };
+const pbTron = (x,a,b,r,m) => { x.fillStyle = m; x.beginPath(); x.arc(a,b,r,0,7); x.fill(); };
+const PB_NO = {canh:new Path2D('M0 0C-28 -52 -100 -66 -104 -14C-107 40 -40 34 0 0Z'), nep:new Path2D('M-6 -2C-34 -22 -66 -26 -80 -14C-64 -10 -36 -4 -6 2Z'), duoi:new Path2D('M-4 4C-14 40 -42 74 -66 104L-40 100L-30 124C-8 84 8 44 6 4Z')};
+function pbVeNo(x, a, b, co, nghieng, mau, toi, sang){
+  x.save(); x.translate(a,b); x.rotate(nghieng); x.scale(co,co); x.shadowColor = 'rgba(60,10,20,.35)'; x.shadowBlur = 12; x.shadowOffsetY = 5;
+  for(const d of [1,-1]){ x.save(); x.scale(d,1); x.fillStyle = toi; x.fill(PB_NO.duoi); x.restore(); }
+  for(const d of [1,-1]){ x.save(); x.scale(d,1); x.fillStyle = mau; x.fill(PB_NO.canh); x.shadowColor = 'transparent'; x.fillStyle = toi; x.fill(PB_NO.nep);
+    x.strokeStyle = sang; x.lineWidth = 5; x.lineCap = 'round'; x.stroke(new Path2D('M-34 -38C-58 -50 -84 -46 -92 -26')); x.restore(); }
+  x.shadowColor = 'transparent'; x.fillStyle = mau; x.beginPath(); x.roundRect(-18,-20,36,40,13); x.fill(); x.strokeStyle = toi; x.lineWidth = 3; x.stroke(); x.restore();
+}
+function pbLapLanh(x, a, b, r, m){ x.save(); x.translate(a,b); x.beginPath(); for(let i=0;i<4;i++){ x.rotate(Math.PI/2); if(!i) x.moveTo(0,-r); x.quadraticCurveTo(r*.1,-r*.1,r,0); } x.closePath(); x.fillStyle = m; x.strokeStyle = '#6fa8e8'; x.lineWidth = 5; x.lineJoin = 'round'; x.stroke(); x.fill(); x.restore(); }
+function pbQuaChau(x, a, b, r, m, day){ x.strokeStyle = '#e3bf6a'; x.lineWidth = 4; x.beginPath(); x.moveTo(a,b-r-day); x.lineTo(a,b-r); x.stroke();
+  const g = x.createRadialGradient(a-r*.35,b-r*.4,r*.1,a,b,r); g.addColorStop(0,m[0]); g.addColorStop(.35,m[1]); g.addColorStop(1,m[2]); pbTron(x,a,b,r,g); x.fillStyle = '#e3bf6a'; x.fillRect(a-r*.25,b-r-9,r*.5,13); }
+function pbBanhGung(x, a, b, co, nghieng){
+  x.save(); x.translate(a,b); x.rotate(nghieng); x.scale(co,co); x.lineCap = 'round';
+  for(const [m,them] of [['#fff',12],['#b9713a',0]]){ x.strokeStyle = x.fillStyle = m; x.lineWidth = 34+them; x.beginPath(); x.moveTo(-46,-4); x.lineTo(46,-4); x.moveTo(0,10); x.lineTo(-26,66); x.moveTo(0,10); x.lineTo(26,66); x.stroke();
+    x.beginPath(); x.ellipse(0,18,28+them/2,36+them/2,0,0,7); x.fill(); x.beginPath(); x.arc(0,-50,37+them/2,0,7); x.fill(); }
+  pbTron(x,-13,-55,5,'#4a2712'); pbTron(x,13,-55,5,'#4a2712'); pbTron(x,-23,-43,6,'#f29aa0'); pbTron(x,23,-43,6,'#f29aa0');
+  x.strokeStyle = '#4a2712'; x.lineWidth = 4; x.beginPath(); x.arc(0,-47,11,.3,Math.PI-.3); x.stroke();
+  x.strokeStyle = '#fff'; x.lineWidth = 5; x.stroke(new Path2D('M-50 -14v20M50 -14v20M-38 58l18 9M38 58l-18 9')); pbTron(x,0,8,6,'#d4313a'); pbTron(x,0,28,6,'#2f8a5b'); x.restore();
+}
+function pbNguoiTuyet(x, a, b, co){
+  x.save(); x.translate(a,b); x.scale(co,co); x.shadowColor = 'rgba(30,60,120,.35)'; x.shadowBlur = 14;
+  pbTron(x,0,70,74,'#fff'); pbTron(x,0,-36,56,'#fff'); x.shadowColor = 'transparent';
+  x.strokeStyle = '#bcd6f2'; x.lineWidth = 6; x.beginPath(); x.arc(0,70,70,.2,1.5); x.stroke();
+  x.fillStyle = '#d4313a'; x.beginPath(); x.roundRect(-54,4,108,28,14); x.fill(); x.fill(new Path2D('M20 20L48 20L58 84L30 88Z')); x.strokeStyle = '#fff'; x.lineWidth = 5; x.stroke(new Path2D('M29 62L55 58M27 48L53 44'));
+  x.fillStyle = '#16181f'; x.beginPath(); x.roundRect(-46,-56,42,28,[6,6,14,14]); x.roundRect(4,-56,42,28,[6,6,14,14]); x.fill(); x.fillRect(-10,-54,20,7);
+  x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 5; x.lineCap = 'round'; x.stroke(new Path2D('M-36 -48l-5 9M14 -48l-5 9'));
+  x.fillStyle = '#f58a2c'; x.fill(new Path2D('M-4 -28L40 -17L-4 -14Z')); x.strokeStyle = '#16181f'; x.lineWidth = 4; x.beginPath(); x.arc(-4,-12,16,.4,2); x.stroke();
+  x.fillStyle = '#d4313a'; x.fill(new Path2D('M-46 -74C-34 -132 34 -150 84 -104C58 -108 46 -96 46 -74Z')); x.fillStyle = '#fff'; x.beginPath(); x.roundRect(-56,-88,112,26,13); x.fill(); pbTron(x,86,-100,16,'#fff');
+  pbTron(x,0,58,6,'#16181f'); pbTron(x,0,84,6,'#16181f'); x.restore();
+}
+const pbNhan = (x,W,H,nen,vien) => { x.fillStyle = nen; x.strokeStyle = vien; x.lineWidth = 6; x.beginPath(); x.roundRect(PB_LE,H-196,W-PB_LE*2,166,26); x.fill(); x.stroke(); };
 const PB_KHUNG = {
  xanh:{t:'Crush Toán', mau:'#2453d8', chu:'#fff', nen:pbTo('#2453d8'), trang:(x,k) => { const [a,b] = pbO(k,k.n-1);
    x.save(); x.translate(a+k.w-150,b+k.h-120); x.scale(4.6,4.6); x.fillStyle='#fff'; x.beginPath(); x.arc(20,20,21,0,7); x.fill();
    x.fillStyle='#f2522e'; x.beginPath(); x.arc(20,20,19,0,7); x.fill(); x.fillStyle='#fff'; x.fill(new Path2D('M9 21a11 11 0 0 0 22 0'));
    [14.5,25.5].forEach(c=>{ x.beginPath(); x.arc(c,15.5,2.6,0,7); x.fill(); }); x.strokeStyle='#f2522e'; x.lineWidth=2.4; x.lineCap='round'; x.stroke(new Path2D('M15 25q5 4 10 0')); x.restore(); }},
+ no:{t:'Nơ Noel', loi:'Merry Christmas', mau:'linear-gradient(90deg,#f39ab055 50%,#0000 50%) 0 0/12px 12px,linear-gradient(#f39ab055 50%,#0000 50%) 0 0/12px 12px,#fff4f3', chu:'#b3202f', nen:(x,W,H,k) => {
+   pbTo('#fff4f3')(x,W,H); x.fillStyle='rgba(243,154,176,.38)'; for(let i=0;i<W;i+=60) x.fillRect(i,0,30,H); for(let i=0;i<H;i+=60) x.fillRect(0,i,W,30);
+   for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i); for(let j=0;j<=k.w;j+=k.w/20) for(const y of [b,b+k.h]) pbTron(x,a+j,y,17,'#fff'); for(let j=0;j<=k.h;j+=k.h/20) for(const z of [a,a+k.w]) pbTron(x,z,b+j,17,'#fff'); }
+   pbNhan(x,W,H,'#fffdfb','#e8788f'); },
+   trang:(x,k) => { for(let i=0;i<k.n;i++){ const g = pbGoc(k,i), d = g.phai?1:-1; pbVeNo(x,g.ngang-d*60,g.b+34,i%2?1:1.15,d*.22,i%2?'#f28aa3':'#cf2338',i%2?'#d9627f':'#98142a',i%2?'#ffd3dd':'#f0808a'); } }},
+ caro:{t:'Caro cổ điển', loi:'Merry Christmas', mau:'linear-gradient(90deg,#a3202dbb 50%,#0000 50%) 0 0/18px 18px,linear-gradient(#a3202dbb 50%,#0000 50%) 0 0/18px 18px,#17402f', chu:'#7d1522', nen:(x,W,H,k) => {
+   pbTo('#17402f')(x,W,H); const soc = (m,d,r) => { x.fillStyle=m; for(let i=d;i<W;i+=150) x.fillRect(i,0,r,H); for(let i=d;i<H;i+=150) x.fillRect(0,i,W,r); };
+   soc('rgba(163,32,45,.72)',0,70); soc('rgba(10,25,40,.45)',88,14); soc('rgba(10,25,40,.45)',128,14); soc('rgba(236,205,130,.85)',33,4); soc('rgba(255,250,235,.55)',113,4);
+   for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i); x.fillStyle='#d9b35c'; x.fillRect(a-15,b-15,k.w+30,k.h+30); x.fillStyle='#fbf4e2'; x.fillRect(a-9,b-9,k.w+18,k.h+18); }
+   pbNhan(x,W,H,'#fbf4e2','#d9b35c'); },
+   trang:(x,k) => { for(let i=0;i<k.n;i++){ const g = pbGoc(k,i), d = g.phai?1:-1;
+     if((k.cot===1?i:Math.floor(i/2)+i)%2===0) pbVeNo(x,g.ngang-d*60,g.b+34,1.15,d*.2,'#b01f30','#74101f','#e57a80');
+     else { const z = g.ngang-d*60, V = ['#fff6d8','#e0b550','#9c6f1e'], D = ['#ffb3b3','#c4283a','#74101f'], L = ['#b9e6cc','#2c7a55','#123f2c']; pbQuaChau(x,z+d*28,g.b+62,30,D,48); pbQuaChau(x,z-d*36,g.b+92,34,V,74); pbQuaChau(x,z-d*98,g.b+50,25,L,41); } } }},
+ tuyet:{t:'Người tuyết', loi:'Noel này có nhau', mau:'radial-gradient(circle at 72% 72%,#fff 6px,#0000 7px),radial-gradient(circle at 72% 45%,#fff 4px,#0000 5px),linear-gradient(#a9d3ff,#e3dcff)', chu:'#2a4fa3', nen:(x,W,H,k) => {
+   const g = x.createLinearGradient(0,0,W,H); [[0,'#a9d3ff'],[.35,'#e9f5ff'],[.6,'#bcd0ff'],[1,'#e3d6ff']].forEach(([v,m])=>g.addColorStop(v,m)); pbTo(g)(x,W,H);
+   for(let i=0;i<110;i++) pbTron(x,(i*0.618034%1)*W,(i*0.754878%1)*(H-PB_CHAN+20),4+i%3*3,'#fff');
+   for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i); x.fillStyle='#fff'; x.beginPath(); x.roundRect(a-12,b-12,k.w+24,k.h+24,16); x.fill(); } },
+   trang:(x,k) => { const n = new Date(), hai = v => String(v).padStart(2,'0'), ngay = `${hai(n.getDate())} ${hai(n.getMonth()+1)} '${hai(n.getFullYear()%100)}`;
+     for(let i=0;i<k.n;i++){ const g = pbGoc(k,i), d = g.phai?1:-1, cuoi = i===k.n-1;
+       x.save(); x.font='700 38px "Courier New",monospace'; x.textAlign=g.phai?'left':'right'; x.shadowColor='#ff5a1f'; x.shadowBlur=10; x.fillStyle='#ffa53d'; x.fillText(ngay,g.phai?g.a+26:g.a+k.w-26,g.day-28); x.restore();
+       pbLapLanh(x,g.ngang-d*18,g.b+30,54,'#fff'); pbLapLanh(x,g.ngang-d*84,g.b+4,26,'#fff');
+       if(cuoi) pbNguoiTuyet(x,g.ngang-d*62,g.day-70,1.05); else if(i%2) pbBanhGung(x,g.ngang-d*46,g.day-62,1,-d*.2); } }},
+ noel:{t:'Giáng sinh', loi:'Merry Christmas', mau:'radial-gradient(circle at 30% 25%,#fff 2px,#0000 3px),radial-gradient(circle at 70% 60%,#fff 2px,#0000 3px),#a81e2c', chu:'#fff', nen:(x,W,H) => {
+   pbTo('#a81e2c')(x,W,H); x.fillStyle='rgba(255,255,255,.85)'; for(let i=0;i<150;i++){ x.beginPath(); x.arc((i*0.618034%1)*W,(i*0.754878%1)*(H-PB_CHAN+30),3+i%4*2,0,7); x.fill(); } },
+   trang:(x,k) => { for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i), phai = k.cot===1 ? i%2===0 : i%2===1; x.save(); x.translate(phai?a+k.w-20:a+20,b+24); x.lineCap='round';
+     [['rgba(0,0,0,.3)',15],['#fff',8]].forEach(([m,l])=>{ x.strokeStyle=m; x.lineWidth=l; for(let j=0;j<6;j++){ x.save(); x.rotate(j*Math.PI/3+.2); x.stroke(new Path2D('M0 0V-62M0 -36l-15 -15M0 -36l15 -15')); x.restore(); } }); x.restore(); } }},
  vo:{t:'Giấy kẻ ô', mau:'repeating-linear-gradient(#0000 0 6px,#a9c4ee 6px 7px),repeating-linear-gradient(90deg,#fdfdf8 0 6px,#a9c4ee 6px 7px)', chu:'#1f3f9c', nen:(x,W,H) => {
    pbTo('#fdfdf8')(x,W,H); x.strokeStyle='#c3d5f2'; x.lineWidth=2; x.beginPath();
    for(let i=30;i<W;i+=30){ x.moveTo(i,0); x.lineTo(i,H); } for(let i=30;i<H;i+=30){ x.moveTo(0,i); x.lineTo(W,i); } x.stroke(); }, trang:pbKiHieu(['π','√','∞','Δ','Σ','∫'],'#ffd166')},
@@ -1561,10 +1621,6 @@ const PB_KHUNG = {
  diem:{t:'Điểm 10', mau:'linear-gradient(#fff 70%,#d4313a 70%)', chu:'#d4313a', nen:pbTo('#fff'), trang:(x,k) => { const [a,b] = pbO(k,k.n-1);
    x.save(); x.translate(a+k.w-85,b+k.h-55); x.rotate(-.14); x.fillStyle='#fff'; x.beginPath(); x.ellipse(0,0,118,98,0,0,7); x.fill();
    x.strokeStyle='#d4313a'; x.lineWidth=9; x.stroke(); x.fillStyle='#d4313a'; x.font='800 116px "Be Vietnam Pro",sans-serif'; x.textAlign='center'; x.fillText('10',0,42); x.restore(); }},
- noel:{t:'Giáng sinh', mau:'radial-gradient(circle at 30% 25%,#fff 2px,#0000 3px),radial-gradient(circle at 70% 60%,#fff 2px,#0000 3px),#a81e2c', chu:'#fff', nen:(x,W,H) => {
-   pbTo('#a81e2c')(x,W,H); x.fillStyle='rgba(255,255,255,.85)'; for(let i=0;i<150;i++){ x.beginPath(); x.arc((i*0.618034%1)*W,(i*0.754878%1)*(H-PB_CHAN+30),3+i%4*2,0,7); x.fill(); } },
-   trang:(x,k) => { for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i), phai = k.cot===1 ? i%2===0 : i%2===1; x.save(); x.translate(phai?a+k.w-20:a+20,b+24); x.lineCap='round';
-     [['rgba(0,0,0,.3)',15],['#fff',8]].forEach(([m,l])=>{ x.strokeStyle=m; x.lineWidth=l; for(let j=0;j<6;j++){ x.save(); x.rotate(j*Math.PI/3+.2); x.stroke(new Path2D('M0 0V-62M0 -36l-15 -15M0 -36l15 -15')); x.restore(); } }); x.restore(); } }},
  trang:{t:'Trắng', mau:'#fff', chu:'#141a27', nen:pbTo('#fff')},
  den:{t:'Đen', mau:'#111', chu:'#fff', nen:pbTo('#111')},
  rieng:{t:'Tự chọn màu', get mau(){ return pb.mauRieng; }, get chu(){ const [r,g,b] = [1,3,5].map(i=>parseInt(pb.mauRieng.slice(i,i+2),16)); return .3*r+.59*g+.11*b>150?'#141a27':'#fff'; }, nen:(x,W,H) => pbTo(pb.mauRieng)(x,W,H)}
@@ -1691,11 +1747,11 @@ async function veKhung(){
   try{ await Promise.all([document.fonts.load(F(800,60),'Điểm ậế 10'), document.fonts.load(F(600,30),'Điểm'), document.fonts.load('700 120px KaTeX_Main','Δ√π')]); }catch(e){}
   if(lan!==veKhung.lan || !cv.isConnected) return;
   if(cv.width!==W || cv.height!==H){ cv.width = W; cv.height = H; }
-  const x = cv.getContext('2d'); x.textAlign = 'left'; kh.nen(x,W,H);
+  const x = cv.getContext('2d'); x.textAlign = 'left'; kh.nen(x,W,H,k);
   pb.anh.forEach((a,i)=>{ const [u,v] = pbO(k,i); x.save(); x.beginPath(); x.rect(u,v,k.w,k.h); x.clip(); x.drawImage(doiMau(a),u,v); x.restore(); });
   if(kh.trang) kh.trang(x,k);
   x.textAlign = 'center'; x.fillStyle = kh.chu;
-  const chu = pb.chu.trim() || 'Học Toán cùng Crush'; let s = 60; x.font = F(800,s); while(x.measureText(chu).width>W-PB_LE*2 && s>24) x.font = F(800,--s);
+  const chu = pb.chu.trim() || kh.loi || 'Học Toán cùng Crush'; let s = 60; x.font = F(800,s); while(x.measureText(chu).width>W-PB_LE*2 && s>24) x.font = F(800,--s);
   x.fillText(chu,W/2,H-110);
   x.globalAlpha = .85; x.font = F(600,30); x.fillText(`${new Date().toLocaleDateString('vi-VN')} · crushtoan.github.io`,W/2,H-56); x.globalAlpha = 1;
   clearTimeout(veKhung.h); veKhung.h = setTimeout(async()=>{ await taoTep(); const g = $('#pbGui'); if(g && pb.file && navigator.canShare && navigator.canShare({files:[pb.file]})) g.style.display = ''; }, 250);

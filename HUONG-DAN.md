@@ -227,4 +227,4 @@ Học sinh mở camera ngay trên web, máy đếm ngược và chụp liên t�
 - Link mở thẳng: `https://crushtoan.github.io/?photobook`.
 - Ảnh chỉ nằm trên máy của em, không gửi lên máy chủ. Đóng web là ảnh chưa lưu sẽ mất.
 - Máy không cho web mở camera (thường gặp khi mở trong Zalo, Messenger) thì em chụp từng tấm bằng camera của máy.
-- Bố cục nằm ở `PB_KIEU`, khung ở `PB_KHUNG`, màu ảnh ở `PB_MAU` trong `index.html`. Hết Noel muốn bỏ khung Giáng sinh thì xoá mục `noel` trong `PB_KHUNG`.
+- Bố cục nằm ở `PB_KIEU`, khung ở `PB_KHUNG`, màu ảnh ở `PB_MAU` trong `index.html`. Hết Noel muốn bỏ khung Giáng sinh thì xoá 4 mục `no`, `caro`, `tuyet`, `noel` trong `PB_KHUNG`.
