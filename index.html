@@ -1570,8 +1570,6 @@ function userSays(t){
   if(ai && chat.ctx){
     const q = chat.ctx.q;
     if(t==='Xem lời giải từng bước' && !chat.daGiai){ chat.daGiai = true; return saySan(t, solution(q)+'\n\nCậu thấy bước nào còn lấn cấn thì nói tớ nghe nha!'); }
-    // Chỉ dùng cách giảng thứ hai khi cậu ấy chưa hỏi AI câu nào, vì sau đó "chưa hiểu" là nói về câu AI vừa trả lời.
-    if(t==='Tớ chưa hiểu' && q.alt && !chat.altN && !chat.daHoiAI){ chat.altN++; return saySan(t, `Không sao cả, tớ thử giải thích theo cách khác nhé:\n\n${q.alt}`); }
   }
   if(ai) return askAI(t);
   setTimeout(()=>simReply(t), 450);
@@ -1643,7 +1641,6 @@ async function askAI(t, img){
   const turn = {role:'user', content: t || (img ? 'Giải giúp tớ bài trong ảnh này.' : '(Học sinh vừa mở cuộc trò chuyện.)')};
   if(img) turn.image = img;
   if(!chat.sys) chat.sys = aiBrief();
-  chat.daHoiAI = true;
   chat.hist.push(turn);
   chat.busy = true;
   const m = {r:'bot', t:'Crush đang soạn…', typing:true}; chat.msgs.push(m); renderChat();

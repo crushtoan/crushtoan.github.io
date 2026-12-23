@@ -206,7 +206,9 @@ Cách giải từng dạng nằm trong thư mục `the-phuong-phap/`, tệp `.md
 - **Supabase Free**: đủ cho vài chục nghìn học sinh đăng nhập mỗi tháng; tạm dừng sau 7 ngày không hoạt động.
 - **Cloudflare Workers AI Free**: 10.000 neuron mỗi ngày, dùng chung cho cả web (xem đã dùng bao nhiêu ở trang Workers AI). Web giới hạn mỗi người 8 câu/phút.
 - **Groq Free** (nếu có khoá): mỗi mẫu AI 100 câu và 200.000 token mỗi ngày, 8.000 token mỗi phút. Crush dùng lần lượt 3 mẫu, hết thì quay về Cloudflare.
-- **Câu nào không tốn lượt AI**: lời mở đầu khi bấm vào câu sai, nút "Xem lời giải từng bước" và lần đầu bấm "Tớ chưa hiểu" đều dùng lời giảng soạn sẵn trong đề.
+- **Câu nào không tốn lượt AI**: lời mở đầu khi bấm vào câu sai, và nút "Xem lời giải từng bước" đều dùng lời giảng soạn sẵn trong đề.
+- **Quy tắc riêng của SGK** (quy tròn số gần đúng, tứ phân vị, phương sai, kí hiệu…): nằm ở `QUY_UOC` trong `api/_kien-thuc.js`. Crush làm khác SGK ở dạng nào thì thêm một dòng ở đó.
+- **Hai bước với bài tính bằng chữ**: AI lớn của Groq giải nháp, rồi AI của Cloudflare viết lại thành lời giảng.
 - **Khi nào Crush suy nghĩ kĩ**: tin nhắn có ảnh, có số hoặc có chữ như "giải", "tính", "tìm" (`RE_TINH` trong `api/chat.js`). Câu khác thì trả lời nhanh để đỡ tốn lượt.
 - **Tên miền**: miễn phí là `crushtoan.github.io`. Muốn tên riêng như `crushtoan.vn` thì phải mua (khoảng vài trăm nghìn/năm) rồi gắn vào Vercel.
 

@@ -1,6 +1,6 @@
 import { cors } from './_cors.js';
 import { loiDanKienThuc } from './_kien-thuc.js';
-import { MAX_IMAGES, anhDung, chuanCongThuc, coChat, hoiAI, tooMany, whoIs } from './_ai.js';
+import { MAX_IMAGES, anhDung, chuanCongThuc, coChat, coGroq, hoiAI, tooMany, whoIs } from './_ai.js';
 // Chatbot "Crush": nhận hội thoại từ trình duyệt, gọi AI miễn phí (Cloudflare, và Groq nếu có khoá) ở phía máy chủ.
 // Các khoá chỉ nằm trong biến môi trường của Vercel, không bao giờ gửi xuống trình duyệt.
 // Không dùng Gemini API: điều khoản của Gemini cấm ứng dụng mà người dưới 18 tuổi có thể dùng.
@@ -13,8 +13,14 @@ const MAX_SYSTEM = 12000;    // độ dài tối đa của lời dặn hệ th�
 const GUI_LAI = 8;           // chỉ gửi cho AI chừng này lượt gần nhất, để cuộc trò chuyện dài không tốn lượt miễn phí
 
 // Tin nhắn cần tính toán thì cho AI suy nghĩ kĩ; cảm ơn, xin gợi ý, hỏi mẹo thì trả lời nhanh.
-const RE_TINH = /\d|[=<>√∫^+]|(?<!\p{L})(?:giải|tính|tìm|chứng minh|cmr|bao nhiêu|khảo sát|rút gọn|xác định|so sánh|biện luận|tương tự|đáp số|kết quả|kiểm tra)(?!\p{L})/iu;
+const RE_TINH = /\d|[=<>√∫^+]|(?<!\p{L})(?:giải(?! thích| lao| trí)|tính(?! chất)|tìm(?! hiểu)|chứng minh|cmr|bao nhiêu|khảo sát|rút gọn|xác định|so sánh|biện luận|tương tự|đáp số|kết quả|kiểm tra)(?!\p{L})/iu;
 export const canNghi = m => Boolean(m && (m.image || RE_TINH.test(m.content)));
+// Mẫu lớn của Groq tính giỏi nhưng giảng khô và hay dùng từ nước ngoài, nên chỉ cho làm nháp; Gemma đọc nháp rồi giảng lại cho học sinh.
+const DAN_NHAP = 'Bạn giải Toán THPT Việt Nam, viết nháp cho một gia sư dùng. Giải thật chính xác điều học sinh hỏi ở tin nhắn cuối (học sinh đưa bài làm hoặc đáp số thì kiểm tra xem đúng hay sai, sai ở đâu; xin bài tương tự thì ra một bài kèm đáp số). Tự kiểm tra lại đáp số. Chỉ ghi các bước, phép tính và đáp số, ngắn gọn, không chào hỏi.';
+const dungNhap = nhap => `LỜI GIẢI NHÁP (đáp số đã được kiểm tra; học sinh không nhìn thấy)
+${nhap}
+HẾT NHÁP. Dựa vào các bước và số liệu của nháp, giữ đúng đáp số, nhưng viết lại hoàn toàn bằng giọng của cậu: đi từng bước, nói rõ vì sao làm bước đó, bỏ phần rườm rà. Nháp có bài tương tự kèm đáp số thì chỉ đưa đề. Không nhắc tới bản nháp.`;
+
 export function ganDay(msgs) {
   let ds = msgs.slice(-GUI_LAI);
   while (ds.length > 1 && ds[0].role !== 'user') ds = ds.slice(1);
@@ -40,16 +46,26 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'bad_request' });
   }
   // Thêm mức kiến thức theo khối, kì (tính theo ngày hỏi) và thẻ phương pháp hợp với câu hỏi.
-  const system = [typeof body.system === 'string' ? body.system.slice(0, MAX_SYSTEM) : '', loiDanKienThuc(body.hoc, msgs)].filter(Boolean).join('\n\n');
+  const kienThuc = loiDanKienThuc(body.hoc, msgs);
+  let system = [typeof body.system === 'string' ? body.system.slice(0, MAX_SYSTEM) : '', kienThuc].filter(Boolean).join('\n\n');
   // Ảnh học sinh chụp đề bài được gửi kèm dưới dạng data URL.
   const messages = ganDay(msgs).map(m => {
     const text = m.content || 'Giải giúp tớ bài trong ảnh này.';
     return { role: m.role, content: m.image ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: m.image } }] : text };
   });
+  const opt = { chat: true, nghi: canNghi(msgs[msgs.length - 1]) }, detail = [];
+  // Bài bằng chữ: xin nháp trước. Bài có ảnh thì mẫu đọc ảnh trả lời thẳng. Không xin được nháp thì để Gemma tự suy nghĩ.
+  if (opt.nghi && coGroq() && !messages.some(m => typeof m.content !== 'string')) {
+    // Đang xem lại một câu trong đề thì nháp cần cả đề và đáp án nằm trong lời dặn của trang.
+    const n = await hoiAI([{ role: 'system', content: DAN_NHAP + '\n\n' + (body.hoc?.de ? system : kienThuc) }, ...messages], { chat: true, nhap: true, temperature: 0.2 });
+    detail.push(...(n.detail || []));
+    if (n.text) { system += '\n\n' + dungNhap(chuanCongThuc(n.text)); opt.nghi = false; detail.push('nháp ' + n.model); }
+    else opt.boGroq = true;
+  }
   messages.unshift({ role: 'system', content: system });
 
-  const r = await hoiAI(messages, { chat: true, nghi: canNghi(msgs[msgs.length - 1]) });
+  const r = await hoiAI(messages, opt);
   if (r.error) return res.status(r.status).json({ error: r.error, detail: r.detail });
   // detail: các mẫu AI đã thử mà không được (chỉ có tên mẫu và mã lỗi), để biết vì sao chậm.
-  return res.status(200).json({ text: chuanCongThuc(r.text), model: r.model, detail: r.detail });
+  return res.status(200).json({ text: chuanCongThuc(r.text), model: r.model, detail: [...detail, ...(r.detail || [])] });
 }

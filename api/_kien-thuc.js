@@ -21,6 +21,20 @@ const CHUONG_TRINH = {
     'nguyên hàm, tích phân; phương pháp toạ độ trong không gian (tích có hướng, phương trình mặt phẳng, đường thẳng, mặt cầu); xác suất có điều kiện, công thức Bayes'],
 };
 
+// Quy tắc, kí hiệu riêng của SGK Việt Nam mà AI hay làm theo kiểu nước ngoài. Lớp trên dùng cả quy tắc của lớp dưới.
+const QUY_UOC = {
+  0: String.raw`- Dùng từ của SGK: tập xác định, đồng biến, nghịch biến, giá trị cực đại, giá trị cực tiểu, tích của một số với một vectơ. Hàm số đồng biến trên các khoảng $(a;b)$ và $(c;d)$, không dùng dấu $\cup$.
+- Kí hiệu: $C_n^k$, $A_n^k$; toạ độ $(a;b)$ và khoảng $(a;b)$ dùng dấu chấm phẩy; $\overrightarrow{AB}$; số thập phân dùng dấu phẩy.
+- Câu trắc nghiệm: so đáp số với từng phương án rồi mới chọn. Có phương án "gần giống" thì xem lại quy tắc ở dưới.`,
+  10: String.raw`- Quy tròn số gần đúng $a$ với độ chính xác $d$: xem chữ số khác 0 đầu tiên của $d$ ở hàng nào thì quy tròn $a$ đến hàng LỚN HƠN LIỀN KỀ, không quy tròn đến chính hàng đó. $d=0,04$ hay $0,01$ (hàng phần trăm) thì quy tròn đến hàng phần mười: $24,568\approx 24,6$. $d=300$ (hàng trăm) thì quy tròn đến hàng nghìn: $11251900\approx 11252000$.
+- Tứ phân vị (không ghép nhóm): sắp xếp tăng dần, $Q_2$ là trung vị; $Q_1$, $Q_3$ là trung vị của nửa trái, nửa phải; $n$ lẻ thì KHÔNG tính $Q_2$ vào hai nửa.
+- Phương sai chia cho $n$ (không phải $n-1$). Giá trị bất thường: nhỏ hơn $Q_1-1,5\Delta_Q$ hoặc lớn hơn $Q_3+1,5\Delta_Q$.
+- Mệnh đề $P\Rightarrow Q$ chỉ sai khi $P$ đúng, $Q$ sai. $0\in\mathbb{N}$.`,
+  11: String.raw`- Mẫu số liệu ghép nhóm: số trung bình dùng giá trị đại diện (giữa nhóm). $Q_r$ ($r=1,2,3$) thuộc nhóm $[a;b)$ đầu tiên có tần số tích luỹ $\ge \frac{rn}{4}$: $Q_r=a+\frac{\frac{rn}{4}-C}{m}(b-a)$, $C$ là tổng tần số các nhóm trước, $m$ là tần số nhóm đó. Mốt: $M_o=a+\frac{m_0-m_-}{(m_0-m_-)+(m_0-m_+)}(b-a)$ với nhóm có tần số lớn nhất $m_0$ và hai nhóm kề.
+- Nghiệm phương trình lượng giác viết kèm $k\in\mathbb{Z}$. $\log x$ là lôgarit cơ số 10, $\ln x$ là cơ số $e$.`,
+  12: String.raw`- Mẫu số liệu ghép nhóm: khoảng biến thiên bằng đầu mút phải của nhóm cuối trừ đầu mút trái của nhóm đầu (chỉ tính nhóm có tần số khác 0); phương sai chia cho $n$.`,
+};
+
 /* ---------- Khối và kì ---------- */
 export function kiTheoNgay(luc = Date.now()) {
   const d = new Date(luc + 7 * 3600e3), ngay = (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
@@ -143,6 +157,8 @@ export function loiDanKienThuc(hoc, messages, luc = Date.now(), kho = khoThe()) 
     for (const k of [10, 11, 12]) s.push(`Toán ${k} ${ki === 1 ? `kì 1: ${CHUONG_TRINH[k][0]}. Kì 2 (CHƯA học): ${CHUONG_TRINH[k][1]}` : `cả năm: ${CHUONG_TRINH[k].join('; ')}`}.`);
   }
   s.push('Chỉ giải bằng kiến thức đã học. Nếu có nhiều cách, chọn cách theo kiến thức đã học, không nhắc tới cách chưa học. Chỉ khi chắc chắn bài không thể giải bằng kiến thức đã học thì nói rõ phần đó học ở kì nào, lớp nào, rồi hỏi học sinh có muốn xem trước không; học sinh đồng ý thì mới giải.');
+
+  s.push('', 'QUY TẮC CỦA SGK VIỆT NAM (bắt buộc, kể cả khi khác cách quen dùng ở nước ngoài)', ...Object.entries(QUY_UOC).filter(([k]) => Number(k) <= (khoi || 12)).map(x => x[1]));
 
   // Tìm thẻ theo câu mới nhất trước, không thấy thì lùi dần về các lượt trước ("tớ chưa hiểu", hoặc đề Crush đã chép lại từ ảnh).
   const gan = messages.slice(-6).reverse(), anhMoi = !!messages[messages.length - 1]?.image;
