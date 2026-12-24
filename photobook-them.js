@@ -126,10 +126,24 @@ window.PBThem = h => {
   // Em chọn phông sau khi chụp: học cảnh nền từ các khung hình nhỏ đã giữ trong lúc mở camera
   const hocCanh = ds => ds.canh = ds.canh || (hang = hang.catch(()=>{}).then(async()=>{ await taiMay(false,true,'IMAGE'); await doiKieu('IMAGE'); const s = await nguoi, C = taoCanh(ds[0].width,ds[0].height); let t = 1;
     for(let v=0;v<Math.ceil(26/ds.length);v++) for(const c of ds){ const r = s.segment(c), k = r.confidenceMasks[0]; doiCanh(C,c,k.getAsFloat32Array(),k.width,k.height,true,t+=100); r.close(); } return C; }));
+  // Camera xê dịch bao nhiêu điểm ảnh so với cảnh đã nhớ (dời, xoay, phóng), tính theo mép vật ở phần nền
+  function lechMay(mau, dem, d, g, a, W, H, ro){
+    const A = Array.from({length:4},()=>[0,0,0,0,0]), S = (o) => mau[o*3]+mau[o*3+1]+mau[o*3+2]; let so = 0;
+    for(let y=2;y<H-2;y++) for(let i=2;i<W-2;i++){ const j = y*W+i; if(a[j]>.1 || dem[j]<ro || dem[j-1]<ro || dem[j+1]<ro || dem[j-W]<ro || dem[j+W]<ro) continue;
+      const gx = (S(j+1)-S(j-1))/6, gy = (S(j+W)-S(j-W))/6, e = (d[j*4]*g[0]+d[j*4+1]*g[1]+d[j*4+2]*g[2]-S(j))/3; if(gx*gx+gy*gy<16 || Math.abs(e)>70) continue;
+      const u = (i-W/2)/(W/2), v = (y-H/2)/(W/2), q = [gx,gy,gx*u+gy*v,-gx*v+gy*u]; so++; for(let r=0;r<4;r++){ for(let c=0;c<4;c++) A[r][c] += q[r]*q[c]; A[r][4] -= q[r]*e; } }
+    if(so<60) return 0;
+    for(let r=0;r<4;r++) A[r][r] = A[r][r]*1.02+so*.5;
+    for(let r=0;r<4;r++) for(let k=0;k<4;k++) if(k!==r){ const f = A[k][r]/A[r][r]; for(let c=r;c<5;c++) A[k][c] -= f*A[r][c]; }
+    const [tx,ty,z,x] = A.map((h,r)=>h[4]/h[r]); return Math.hypot(tx,ty)+Math.hypot(z,x)*.7;
+  }
+  const mauDa = (d,p) => { const R = d[p], G = d[p+1], B = d[p+2]; return R<50 ? 0 : Math.min(1,Math.max(0,(1-Math.hypot((-.169*R-.331*G+.5*B+20)/19,(.5*R-.419*G-.081*B-24)/16))/.35)); };
   function doiCanh(C, anh, f, fw, fh, hoc, luc){
     const {W,H,mau,dem} = C, n = W*H, x = C.cv.getContext('2d',{willReadFrequently:true}); x.drawImage(anh,0,0,W,H);
     const d = x.getImageData(0,0,W,H).data, a = new Float32Array(n), ro = 12;
     for(let y=0;y<H;y++){ const v = Math.min(fh-1,Math.max(0,(y+.5)*fh/H-.5)), v0 = v|0, v1 = Math.min(fh-1,v0+1), t = v-v0; for(let i=0;i<W;i++){ const u = Math.min(fw-1,Math.max(0,(i+.5)*fw/W-.5)), u0 = u|0, u1 = Math.min(fw-1,u0+1), s = u-u0; a[y*W+i] = (f[v0*fw+u0]*(1-s)+f[v0*fw+u1]*s)*(1-t)+(f[v1*fw+u0]*(1-s)+f[v1*fw+u1]*s)*t; } }
+    // Chỗ có màu da mà bộ tách còn lưỡng lự (tay nhoè vì cử động) thì nghiêng về phía người; dùng được cả khi cầm máy trên tay
+    for(let i=0;i<n;i++) if(a[i]>.06 && a[i]<.8){ const da = mauDa(d,i*4); if(da>0) a[i] = Math.max(a[i],Math.min(1,(a[i]-.06)/.3)*da); }
     // Camera tự chỉnh sáng: cân lại độ sáng theo phần nền trước khi so
     const S = [0,0,0], M = [0,0,0]; let biet = 0;
     for(let i=0;i<n;i++) if(dem[i]>=ro && a[i]<.1){ biet++; for(let k=0;k<3;k++){ S[k] += d[i*4+k]; M[k] += mau[i*3+k]; } }
@@ -138,7 +152,9 @@ window.PBThem = h => {
       for(let q=0;q<5;q++){ const u = i+(q===1?1:q===2?-1:0), v = y+(q===3?1:q===4?-1:0), o = v*W+u; if(u<0||v<0||u>=W||v>=H||dem[o]<ro) continue; const r = R-mau[o*3], e = G-mau[o*3+1], b = B-mau[o*3+2], l = (r+e+b)/3, c = Math.abs(r-l)+Math.abs(e-l)+Math.abs(b-l), z = Math.abs(l)*(l<0?.7:1)+c*1.3; if(z<be) be = z; } k2[j] = be; }
     const kh = dung ? hop(k2,W,H,1) : k2, O = new Uint8Array(24), T = new Uint16Array(24), D = new Uint16Array(24);
     if(dung){ for(let y=0;y<H;y++) for(let i=0;i<W;i++){ const j = y*W+i, o = (y*4/H|0)*6+(i*6/W|0); if(dem[j]>=ro && a[j]<.1){ T[o]++; if(kh[j]>26) D[o]++; } }
-      let co = 0, doi = 0; for(let o=0;o<24;o++) if(T[o]>40){ co++; if(D[o]>T[o]*.1) doi++; } O[0] = co>3 && doi>co*.55; }
+      let co = 0, doi = 0; for(let o=0;o<24;o++) if(T[o]>40){ co++; if(D[o]>T[o]*.1) doi++; } O[0] = co>3 && doi>co*.55 || lechMay(mau,dem,d,g,a,W,H,ro)>.6; }
+    if(hoc) C.rung = Math.max(0,(C.rung||0)+(O[0]?dt:-dt*.15));   // cầm tay thì rung hoài: thôi không dùng cảnh đã nhớ nữa
+    if(C.rung>1) return a;
     if(O[0]){ if(hoc){ C.lech = (C.lech||0)+dt; if(C.lech>.35){ dem.fill(0); C.khac.fill(0); C.lech = 0; } C.luc = luc; } return a; }
     C.lech = 0;
     // Lan từ người ra những chỗ khác cảnh nền
@@ -149,9 +165,12 @@ window.PBThem = h => {
       const qua = new Uint8Array(n); for(let i=0;i<n;i++) if(kh[i]>30 && !noi[i] && !qua[i]){ dau = 0; cuoi = 1; hang2[0] = i; qua[i] = 1; let tong = 0;
         while(dau<cuoi){ const j = hang2[dau++], u = j%W; tong += kh[j]; for(const o of [u?j-1:-1,u<W-1?j+1:-1,j-W,j+W]) if(o>=0 && o<n && !noi[o] && !qua[o] && kh[o]>22){ qua[o] = 1; hang2[cuoi++] = o; } }
         if(cuoi>n*.008 && tong/cuoi>38) for(let q=0;q<cuoi;q++) noi[hang2[q]] = 1; } }
+    // Phần thêm vào phải có màu da và đủ dày: tay thì đúng vậy, còn mép tường, bóng đổ, vệt sáng thì không
+    const them = new Float32Array(n); if(dung){ for(let i=0;i<n;i++) if(noi[i] && a[i]<.5){ if(mauDa(d,i*4)>.1) them[i] = 1; }
+      const day = hop(Float32Array.from(them,(v,i)=>v||(a[i]>.5?1:0)),W,H,3), loi = new Float32Array(n); for(let i=0;i<n;i++) loi[i] = day[i]>.72?1:0; const quanh = hop(loi,W,H,3); for(let i=0;i<n;i++) if(!(quanh[i]>.02)) them[i] = 0; }
     const ra = new Float32Array(n);
-    for(let i=0;i<n;i++){ let v = a[i]; if(dung && dem[i]>=ro){ if(noi[i]) v = Math.max(v,Math.min(1,(kh[i]-12)/22)); if(kh[i]<9 && a[i]<.85) v *= kh[i]/9; } ra[i] = v; }
-    if(dung){ const tb = hop(ra,W,H,2); for(let i=0;i<n;i++) if(tb[i]>.5) ra[i] = Math.max(ra[i],Math.min(1,(tb[i]-.5)/.2)); }   // lấp các vết nứt nhỏ trong bàn tay
+    for(let i=0;i<n;i++){ let v = a[i]; if(dung && dem[i]>=ro){ if(them[i]) v = Math.max(v,Math.min(1,(kh[i]-12)/22)); if(kh[i]<9 && a[i]<.85) v *= kh[i]/9; } ra[i] = v; }
+    if(dung){ const tb = hop(ra,W,H,2); for(let i=0;i<n;i++) if(tb[i]>.6 && kh[i]>14) ra[i] = Math.max(ra[i],Math.min(1,(tb[i]-.5)/.2)); }   // lấp các vết nứt nhỏ trong bàn tay
     if(hoc){ const gan = hop(a,W,H,3);
       for(let i=0;i<n;i++){ const p = i*4, q = i*3; if(a[i]<.12 && gan[i]<.12 && !(noi[i] && kh[i]>20)){
           const l = Math.abs(d[p]*g[0]-mau[q])+Math.abs(d[p+1]*g[1]-mau[q+1])+Math.abs(d[p+2]*g[2]-mau[q+2]);
@@ -166,7 +185,7 @@ window.PBThem = h => {
     let a = f, W = w, H = h2;
     if(anh){ const k = Math.min(1,400/Math.max(w,h2)); W = Math.round(w*k); H = Math.round(h2*k); const c = xuong(W,H), x = c.getContext('2d',{willReadFrequently:true}); x.drawImage(anh,0,0,W,H); const d = x.getImageData(0,0,W,H).data, I = new Float32Array(W*H), p = new Float32Array(W*H);
       for(let y=0;y<H;y++) for(let i=0;i<W;i++){ const j = y*W+i; I[j] = (.3*d[j*4]+.59*d[j*4+1]+.11*d[j*4+2])/255; p[j] = f[Math.min(h2-1,Math.round((y+.5)/k-.5))*w+Math.min(w-1,Math.round((i+.5)/k-.5))]; } a = locMep(I,p,W,H,Math.max(3,Math.round(W/60)),.0008); }
-    const c = xuong(W,H), x = c.getContext('2d'), im = x.createImageData(W,H), [lo,hi] = anh?[.35,.72]:[.3,.68];
+    const c = xuong(W,H), x = c.getContext('2d'), im = x.createImageData(W,H), [lo,hi] = anh?[.32,.72]:[.35,.75];
     for(let i=0;i<W*H;i++){ const t = Math.min(1,Math.max(0,(a[i]-lo)/(hi-lo))); im.data[i*4+3] = 255*t*t*(3-2*t); } x.putImageData(im,0,0); return c;
   }
   function xuong(w,h2){ const c = document.createElement('canvas'); c.width = w; c.height = h2; return c; }
