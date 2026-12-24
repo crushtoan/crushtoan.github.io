@@ -1,0 +1,649 @@
+{
+ "id": "ct12-qs-2425",
+ "kind": "ck",
+ "grade": 12,
+ "ki": 1,
+ "color": "#4338ca",
+ "title": "CK1 Toán 12 – THPT Quế Sơn 2024–2025",
+ "sub": "Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng",
+ "min": 90,
+ "n": 21,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Quế Sơn, Đà Nẵng",
+ "namHoc": "2024–2025",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án và điểm từng bước theo hướng dẫn chấm của trường, đã tự giải lại và khớp hết."
+ },
+ "diem": {
+  "tn": 4,
+  "ds": 3,
+  "tln": 1,
+  "tl": 2
+ },
+ "qs": [
+  {
+   "id": "ct12-qs-2425-tn1",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Khoảng đồng biến đọc từ bảng biến thiên",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $y=f(x)$ có bảng biến thiên như hình dưới. Hàm số $y=f(x)$ đồng biến trên khoảng nào sau đây?",
+   "fig": "<svg viewBox=\"0 0 350 152\" width=\"350\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"1\" width=\"348\" height=\"150\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"1\" y1=\"30\" x2=\"349\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"1\" y1=\"58\" x2=\"349\" y2=\"58\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"46\" y1=\"1\" x2=\"46\" y2=\"151\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"23\" y=\"20\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"23\" y=\"49\" text-anchor=\"middle\" font-size=\"14\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">f′(x)</text><text x=\"23\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">f(x)</text><text x=\"66\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">−∞</text><text x=\"154\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">−2</text><text x=\"244\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"326\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">+∞</text><text x=\"110\" y=\"49\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">−</text><text x=\"154\" y=\"49\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">0</text><text x=\"199\" y=\"49\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">+</text><text x=\"244\" y=\"49\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">0</text><text x=\"285\" y=\"49\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">−</text><text x=\"66\" y=\"77\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">+∞</text><text x=\"154\" y=\"142\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">−2</text><text x=\"244\" y=\"77\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"326\" y=\"142\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">−∞</text><path d=\"M138.8 132 L130.9 128.6 L135.1 124.3Z\" fill=\"currentColor\"/><line x1=\"81.2\" y1=\"77\" x2=\"133\" y2=\"126.5\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M232.9 77 L228.8 84.5 L224.9 80Z\" fill=\"currentColor\"/><line x1=\"169.2\" y1=\"132\" x2=\"226.8\" y2=\"82.2\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M310.8 132 L303 128.5 L307.2 124.2Z\" fill=\"currentColor\"/><line x1=\"255.1\" y1=\"77\" x2=\"305.1\" y2=\"126.4\" stroke=\"currentColor\" stroke-width=\"1.4\"/></svg>",
+   "figAlt": "Bảng biến thiên. x: −∞; −2; 1; +∞. f'(x) âm trên (−∞;−2), bằng 0 tại −2, dương trên (−2;1), bằng 0 tại 1, âm trên (1;+∞). f(x): từ +∞ giảm xuống −2 tại x = −2, tăng lên 3 tại x = 1, giảm xuống −∞.",
+   "o": [
+    "$(-\\infty;-2).$",
+    "$(-2;1).$",
+    "$(-2;3).$",
+    "$(1;+\\infty).$"
+   ],
+   "a": 1,
+   "hint": "Tìm khoảng có $f'(x)\\gt0,$ tức là mũi tên đi lên.",
+   "steps": [
+    "$f'(x)\\gt0$ khi $-2\\lt x\\lt1$ nên hàm số đồng biến trên khoảng $(-2;1).$ Chọn **B**."
+   ],
+   "alt": "Phương án C lấy nhầm $-2$ và $3$ ở dòng $f(x).$ Khoảng đồng biến luôn đọc ở dòng $x.$"
+  },
+  {
+   "id": "ct12-qs-2425-tn2",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Giá trị cực đại đọc từ đồ thị",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $y=f(x)$ có đồ thị như hình dưới. Giá trị cực đại của hàm số đã cho là",
+   "fig": "<svg viewBox=\"0 0 256 262\" width=\"256\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M245.4 74 L236.4 77.4 L236.4 70.6Z\" fill=\"currentColor\"/><line x1=\"14.4\" y1=\"74\" x2=\"236.4\" y2=\"74\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M98 14.5 L101.4 23.5 L94.6 23.5Z\" fill=\"currentColor\"/><line x1=\"98\" y1=\"244\" x2=\"98\" y2=\"23.5\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"241.4\" y=\"91\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"86\" y=\"23.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"110\" y=\"89\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M46.5 15.9 L49.6 41.4 L52.7 64.7 L55.8 86.1 L58.9 105.4 L62 122.9 L65 138.5 L68.1 152.4 L71.2 164.5 L74.3 175.1 L77.4 184.1 L80.5 191.7 L83.6 197.8 L86.7 202.6 L89.7 206.2 L92.8 208.5 L95.9 209.8 L99 209.9 L102.1 209.1 L105.2 207.4 L108.3 204.9 L111.4 201.6 L114.4 197.5 L117.5 192.9 L120.6 187.7 L123.7 182 L126.8 175.9 L129.9 169.4 L133 162.6 L136.1 155.7 L139.1 148.6 L142.2 141.5 L145.3 134.3 L148.4 127.3 L151.5 120.3 L154.6 113.6 L157.7 107.2 L160.8 101.2 L163.8 95.5 L166.9 90.4 L170 85.8 L173.1 81.9 L176.2 78.7 L179.3 76.3 L182.4 74.7 L185.4 74 L188.5 74.3 L191.6 75.7 L194.7 78.3 L197.8 82 L200.9 87 L204 93.3 L207.1 101.1 L210.1 110.3 L213.2 121.1 L216.3 133.6 L219.4 147.7 L222.5 163.6 L225.6 181.3 L228.7 201 L231.8 222.6\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><circle cx=\"54\" cy=\"74\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"98\" cy=\"210\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"186\" cy=\"74\" r=\"2.6\" fill=\"currentColor\"/><text x=\"41\" y=\"91\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"186\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"91\" y=\"229\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−4</text></svg>",
+   "figAlt": "Đồ thị hàm bậc ba cắt trục Ox tại điểm có hoành độ −1, đi xuống đến điểm (0; −4), đi lên và tiếp xúc trục Ox tại điểm có hoành độ 2, rồi đi xuống.",
+   "o": [
+    "$-1.$",
+    "$-4.$",
+    "$0.$",
+    "$2.$"
+   ],
+   "a": 2,
+   "hint": "Tìm điểm cực đại của đồ thị rồi đọc tung độ của điểm đó.",
+   "steps": [
+    "Đồ thị đổi từ đi lên sang đi xuống tại điểm $(2;0)$ nên đó là điểm cực đại của đồ thị.",
+    "Giá trị cực đại của hàm số là $y=0.$ Chọn **C**."
+   ],
+   "alt": "$2$ là điểm cực đại của hàm số (hoành độ), không phải giá trị cực đại. $-4$ là giá trị cực tiểu."
+  },
+  {
+   "id": "ct12-qs-2425-tn3",
+   "t": "mc",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "12B2",
+   "tenDang": "Giá trị lớn nhất, nhỏ nhất đọc từ đồ thị",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $y=f(x)$ liên tục trên đoạn $[-1;3]$ và có đồ thị như hình dưới. Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và nhỏ nhất của hàm số đã cho trên đoạn $[-1;3].$ Giá trị của $M+2m$ bằng",
+   "fig": "<svg viewBox=\"0 0 290 268\" width=\"290\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"60\" y1=\"152\" x2=\"60\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"104\" y1=\"115\" x2=\"60\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"192\" y1=\"152\" x2=\"192\" y2=\"226\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"104\" y1=\"226\" x2=\"192\" y2=\"226\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"236\" y1=\"152\" x2=\"236\" y2=\"41\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"104\" y1=\"41\" x2=\"236\" y2=\"41\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M277.8 152 L268.8 155.4 L268.8 148.6Z\" fill=\"currentColor\"/><line x1=\"20.4\" y1=\"152\" x2=\"268.8\" y2=\"152\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M104 13.2 L107.4 22.2 L100.6 22.2Z\" fill=\"currentColor\"/><line x1=\"104\" y1=\"255.6\" x2=\"104\" y2=\"22.2\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"273.8\" y=\"169\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"92\" y=\"22.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"93\" y=\"167\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M60 115 L62.2 111.4 L64.4 108 L66.6 104.7 L68.8 101.7 L71 98.8 L73.2 96.1 L75.4 93.6 L77.6 91.3 L79.8 89.2 L82 87.2 L84.2 85.5 L86.4 83.9 L88.6 82.5 L90.8 81.3 L93 80.3 L95.2 79.5 L97.4 78.8 L99.6 78.4 L101.8 78.1 L104 78 L106.2 78.1 L108.4 78.4 L110.6 78.8 L112.8 79.5 L115 80.3 L117.2 81.3 L119.4 82.5 L121.6 83.9 L123.8 85.5 L126 87.2 L128.2 89.2 L130.4 91.3 L132.6 93.6 L134.8 96.1 L137 98.8 L139.2 101.7 L141.4 104.7 L143.6 108 L145.8 111.4 L148 115 L150.2 118.8 L152.4 122.8 L154.6 126.9 L156.8 131.3 L159 135.8 L161.2 140.5 L163.4 145.4 L165.6 150.5 L167.8 155.8 L170 161.2 L172.2 166.9 L174.4 172.7 L176.6 178.7 L178.8 184.9 L181 191.3 L183.2 197.9 L185.4 204.6 L187.6 211.6 L189.8 218.7 L192 226\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"192\" y1=\"226\" x2=\"236\" y2=\"41\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><circle cx=\"60\" cy=\"115\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"104\" cy=\"78\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"192\" cy=\"226\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"236\" cy=\"41\" r=\"2.6\" fill=\"currentColor\"/><text x=\"60\" y=\"168\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"236\" y=\"168\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"192\" y=\"145\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"97\" y=\"46\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"97\" y=\"231\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−2</text><text x=\"97\" y=\"75\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"111\" y=\"120\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text></svg>",
+   "figAlt": "Đồ thị đi lên từ điểm (−1; 1) đến điểm (0; 2), đi xuống đến điểm (2; −2) rồi đi lên theo đường thẳng đến điểm (3; 3).",
+   "o": [
+    "$-1.$",
+    "$1.$",
+    "$4.$",
+    "$5.$"
+   ],
+   "a": 0,
+   "hint": "Trên đoạn $[-1;3],$ điểm nào của đồ thị nằm cao nhất, điểm nào nằm thấp nhất?",
+   "steps": [
+    "Điểm cao nhất của đồ thị là $(3;3)$ nên $M=3.$ Điểm thấp nhất là $(2;-2)$ nên $m=-2.$",
+    "$M+2m=3+2\\cdot(-2)=-1.$ Chọn **A**."
+   ],
+   "alt": "Phương án B là $M+m,$ phương án D là $M-m.$ Số $2$ ở điểm $(0;2)$ chỉ là một giá trị cực đại, chưa phải giá trị lớn nhất."
+  },
+  {
+   "id": "ct12-qs-2425-tn4",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B3",
+   "tenDang": "Tiệm cận xiên của hàm phân thức",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tiệm cận xiên của đồ thị hàm số ${y=x-\\dfrac4{x-1}}$ là đường thẳng",
+   "o": [
+    "$y=x.$",
+    "$y=x-4.$",
+    "$y=x-1.$",
+    "$y=-4.$"
+   ],
+   "a": 0,
+   "hint": "Phần phân thức $\\dfrac4{x-1}$ dần tới bao nhiêu khi $x\\to±\\infty?$",
+   "steps": [
+    "$y-x=-\\dfrac4{x-1}$ dần tới $0$ khi $x\\to±\\infty$ nên đường thẳng $y=x$ là tiệm cận xiên. Chọn **A**."
+   ],
+   "alt": "Hàm số đã viết sẵn dạng $ax+b$ cộng một phân thức dần tới $0$ nên đọc ngay được tiệm cận xiên là $y=ax+b.$ Mẫu $x-1$ cho tiệm cận đứng $x=1.$"
+  },
+  {
+   "id": "ct12-qs-2425-tn5",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B4",
+   "tenDang": "Nhận dạng hàm bậc ba từ đồ thị",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Hình dưới là đồ thị của hàm số nào sau đây?",
+   "fig": "<svg viewBox=\"0 0 270 250\" width=\"270\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"80\" y1=\"124\" x2=\"80\" y2=\"52\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"156\" y1=\"52\" x2=\"80\" y2=\"52\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M254.8 124 L245.8 127.4 L245.8 120.6Z\" fill=\"currentColor\"/><line x1=\"15.4\" y1=\"124\" x2=\"245.8\" y2=\"124\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M156 8.8 L159.4 17.8 L152.6 17.8Z\" fill=\"currentColor\"/><line x1=\"156\" y1=\"235.6\" x2=\"156\" y2=\"17.8\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"250.8\" y=\"141\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"144\" y=\"17.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"168\" y=\"139\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M37.1 241.8 L39.8 215.9 L42.5 192.1 L45.2 170.6 L47.9 151.1 L50.5 133.6 L53.2 118.1 L55.9 104.4 L58.6 92.5 L61.3 82.3 L64 73.7 L66.7 66.7 L69.4 61.1 L72.1 56.9 L74.8 54.1 L77.5 52.5 L80.2 52 L82.9 52.6 L85.6 54.2 L88.3 56.8 L91 60.2 L93.7 64.4 L96.4 69.3 L99.1 74.7 L101.8 80.8 L104.5 87.3 L107.2 94.2 L109.9 101.3 L112.6 108.8 L115.3 116.3 L118 124 L120.7 131.7 L123.4 139.2 L126.1 146.7 L128.8 153.8 L131.5 160.7 L134.2 167.2 L136.9 173.3 L139.6 178.7 L142.3 183.6 L145 187.8 L147.7 191.2 L150.4 193.8 L153.1 195.4 L155.8 196 L158.5 195.5 L161.2 193.9 L163.9 191.1 L166.6 186.9 L169.3 181.3 L172 174.3 L174.7 165.7 L177.4 155.5 L180.1 143.6 L182.8 129.9 L185.4 114.4 L188.1 96.9 L190.8 77.4 L193.5 55.9 L196.2 32.1 L198.9 6.2\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><circle cx=\"80\" cy=\"52\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"118\" cy=\"124\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"156\" cy=\"196\" r=\"2.6\" fill=\"currentColor\"/><text x=\"80\" y=\"140\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−2</text><text x=\"111\" y=\"140\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"163\" y=\"57\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"149\" y=\"215\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−2</text></svg>",
+   "figAlt": "Đồ thị hàm bậc ba đi lên đến điểm cực đại (−2; 2), đi xuống qua điểm (−1; 0) đến điểm cực tiểu (0; −2) rồi đi lên.",
+   "o": [
+    "$y=x^3+3x^2-2.$",
+    "$y=-x^3+3x^2-2.$",
+    "$y=x^3-3x^2-2.$",
+    "$y=\\dfrac12x^3+\\dfrac32x^2-2.$"
+   ],
+   "a": 0,
+   "hint": "Nhìn nhánh bên phải để biết dấu của hệ số $a,$ rồi thay toạ độ điểm cực đại $(-2;2)$ vào từng hàm số.",
+   "steps": [
+    "Nhánh bên phải của đồ thị đi lên nên hệ số của $x^3$ dương, loại B.",
+    "Đồ thị đi qua điểm $(-2;2).$ Thay $x=-2{:}$ phương án A cho ${y=-8+12-2=2},$ phương án C cho ${y=-8-12-2=-22},$ phương án D cho ${y=-4+6-2=0}.$",
+    "Chỉ có hàm số ở phương án A nhận giá trị $2$ tại $x=-2.$ Chọn **A**."
+   ],
+   "alt": "Hàm số ở phương án D cũng đạt cực trị tại $x=-2,$ $x=0$ và cũng cắt trục $Oy$ tại điểm có tung độ $-2,$ nên phải kiểm tra thêm tung độ của điểm cực đại."
+  },
+  {
+   "id": "ct12-qs-2425-tn6",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "12B6",
+   "tenDang": "Quy tắc cộng, trừ vectơ trong tứ diện",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tứ diện $ABCD$ (hình dưới). Mệnh đề nào sau đây đúng?",
+   "fig": "<svg viewBox=\"0 0 262 240\" width=\"262\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"34\" y1=\"174.9\" x2=\"230.3\" y2=\"146.3\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"96.4\" y1=\"28\" x2=\"34\" y2=\"174.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"96.4\" y1=\"28\" x2=\"143.2\" y2=\"212.6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"96.4\" y1=\"28\" x2=\"230.3\" y2=\"146.3\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"174.9\" x2=\"143.2\" y2=\"212.6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"143.2\" y1=\"212.6\" x2=\"230.3\" y2=\"146.3\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"96.4\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"96.4\" y=\"20.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"34\" cy=\"174.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"21\" y=\"180.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"143.2\" cy=\"212.6\" r=\"2.6\" fill=\"currentColor\"/><text x=\"143.2\" y=\"233.9\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"230.3\" cy=\"146.3\" r=\"2.6\" fill=\"currentColor\"/><text x=\"244.3\" y=\"151.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text></svg>",
+   "figAlt": "Tứ diện ABCD, A ở trên, C ở phía trước, cạnh BD vẽ nét đứt.",
+   "o": [
+    "$\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{BD}.$",
+    "$\\overrightarrow{AB}+\\overrightarrow{CA}=\\overrightarrow{BC}.$",
+    "$\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{CB}.$",
+    "$\\overrightarrow{AD}+\\overrightarrow{DC}=\\overrightarrow{CA}.$"
+   ],
+   "a": 2,
+   "hint": "Hai vectơ chung gốc thì hiệu của chúng là vectơ nối hai điểm cuối, chỉ về phía vectơ bị trừ.",
+   "steps": [
+    "$\\overrightarrow{AB}$ và $\\overrightarrow{AC}$ chung gốc $A$ nên ${\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{CB}}.$ Vậy C đúng.",
+    "Các phương án còn lại sai: $\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC};$ $\\overrightarrow{AB}+\\overrightarrow{CA}=\\overrightarrow{CA}+\\overrightarrow{AB}=\\overrightarrow{CB};$ ${\\overrightarrow{AD}+\\overrightarrow{DC}=\\overrightarrow{AC}}.$ Chọn **C**."
+   ],
+   "alt": "Phương án B, D đúng độ dài nhưng ngược hướng: $\\overrightarrow{CB}$ khác $\\overrightarrow{BC},$ $\\overrightarrow{AC}$ khác $\\overrightarrow{CA}.$"
+  },
+  {
+   "id": "ct12-qs-2425-tn7",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "12B6",
+   "tenDang": "Quy tắc hình bình hành, quy tắc hình hộp",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình hộp $ABCD.A'B'C'D'$ (hình dưới). Mệnh đề nào sau đây <b>sai</b>?",
+   "fig": "<svg viewBox=\"0 0 290 234\" width=\"290\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"103.6\" y1=\"31.4\" x2=\"103.6\" y2=\"156.2\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"103.6\" y1=\"156.2\" x2=\"34\" y2=\"208.4\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"103.6\" y1=\"156.2\" x2=\"251.5\" y2=\"156.2\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"34\" y1=\"83.7\" x2=\"181.9\" y2=\"83.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"181.9\" y1=\"83.7\" x2=\"251.5\" y2=\"31.4\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"251.5\" y1=\"31.4\" x2=\"103.6\" y2=\"31.4\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"103.6\" y1=\"31.4\" x2=\"34\" y2=\"83.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"83.7\" x2=\"34\" y2=\"208.4\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"181.9\" y1=\"83.7\" x2=\"181.9\" y2=\"208.4\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"251.5\" y1=\"31.4\" x2=\"251.5\" y2=\"156.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"208.4\" x2=\"181.9\" y2=\"208.4\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"181.9\" y1=\"208.4\" x2=\"251.5\" y2=\"156.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"103.6\" cy=\"31.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"99.6\" y=\"23.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"251.5\" cy=\"31.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"259.5\" y=\"25.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"34\" cy=\"83.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"21\" y=\"86.9\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"181.9\" cy=\"83.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"194.9\" y=\"94.9\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"34\" cy=\"208.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"24\" y=\"226.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text><circle cx=\"181.9\" cy=\"208.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"185.9\" y=\"228.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B′</text><circle cx=\"103.6\" cy=\"156.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"90.6\" y=\"156.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D′</text><circle cx=\"251.5\" cy=\"156.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"267.5\" y=\"164.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C′</text></svg>",
+   "figAlt": "Hình hộp ABCD.A'B'C'D', đáy ABCD ở trên, đáy A'B'C'D' ở dưới; các cạnh DD', D'A', D'C' vẽ nét đứt.",
+   "o": [
+    "$\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}.$",
+    "$\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AA'}=\\overrightarrow{AC'}.$",
+    "$\\overrightarrow{BA}+\\overrightarrow{BC}+\\overrightarrow{BB'}=\\overrightarrow{BD'}.$",
+    "$\\overrightarrow{CB}+\\overrightarrow{CD}+\\overrightarrow{AA'}=\\overrightarrow{CD'}.$"
+   ],
+   "a": 3,
+   "hint": "Tổng ba vectơ nằm trên ba cạnh cùng xuất phát từ một đỉnh là vectơ đường chéo của hình hộp xuất phát từ đỉnh đó.",
+   "steps": [
+    "$\\overrightarrow{AA'}=\\overrightarrow{CC'}$ nên $\\overrightarrow{CB}+\\overrightarrow{CD}+\\overrightarrow{AA'}=\\overrightarrow{CB}+\\overrightarrow{CD}+\\overrightarrow{CC'}=\\overrightarrow{CA'},$ không phải $\\overrightarrow{CD'}.$ Vậy D sai.",
+    "A là quy tắc hình bình hành. B và C là quy tắc hình hộp tại đỉnh $A$ và đỉnh $B.$ Chọn **D**."
+   ],
+   "alt": "$\\overrightarrow{CD'}$ chỉ bằng $\\overrightarrow{CD}+\\overrightarrow{CC'},$ thiếu $\\overrightarrow{CB}.$ Đường chéo xuất phát từ $C$ là $CA'.$"
+  },
+  {
+   "id": "ct12-qs-2425-tn8",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B7",
+   "tenDang": "Toạ độ vectơ theo các vectơ đơn vị",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho $\\vec a=2\\vec j+5\\vec k-\\vec i.$ Vectơ $\\vec a$ có toạ độ là",
+   "o": [
+    "$\\vec a=(2;5;-1).$",
+    "$\\vec a=(2;-1;5).$",
+    "$\\vec a=(-1;2;5).$",
+    "$\\vec a=(5;2;-1).$"
+   ],
+   "a": 2,
+   "hint": "Sắp xếp lại theo thứ tự $\\vec i,$ $\\vec j,$ $\\vec k$ rồi mới đọc hệ số.",
+   "steps": [
+    "$\\vec a=-\\vec i+2\\vec j+5\\vec k$ nên $\\vec a=(-1;2;5).$ Chọn **C**."
+   ],
+   "alt": "Đề viết $\\vec j$ trước, $\\vec i$ sau. Đọc hệ số theo thứ tự trong đề sẽ chọn nhầm A."
+  },
+  {
+   "id": "ct12-qs-2425-tn9",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B7",
+   "tenDang": "Toạ độ vectơ khi biết hai điểm",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho điểm $M(2;-3;-1)$ và điểm $N(-2;5;1).$ Tìm toạ độ vectơ $\\overrightarrow{NM}.$",
+   "o": [
+    "$\\overrightarrow{NM}=(-4;8;2).$",
+    "$\\overrightarrow{NM}=(4;-8;-2).$",
+    "$\\overrightarrow{NM}=(0;1;0).$",
+    "$\\overrightarrow{NM}=(0;-1;0).$"
+   ],
+   "a": 1,
+   "hint": "$N$ là điểm đầu, $M$ là điểm cuối: lấy toạ độ của $M$ trừ toạ độ của $N.$",
+   "steps": [
+    "$\\overrightarrow{NM}=(2-(-2);\\ -3-5;\\ -1-1)=(4;-8;-2).$ Chọn **B**."
+   ],
+   "alt": "Phương án A là toạ độ của $\\overrightarrow{MN}.$ Phương án C là toạ độ trung điểm của đoạn thẳng $MN.$"
+  },
+  {
+   "id": "ct12-qs-2425-tn10",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Biểu thức toạ độ của phép toán vectơ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho ${\\vec a=(2;-3;-1)}$ và ${\\vec b=(-2;0;4)}.$ Vectơ $\\vec u=2\\vec a-\\vec b$ có toạ độ là",
+   "o": [
+    "$\\vec u=(6;-1;-3).$",
+    "$\\vec u=(6;-8;-6).$",
+    "$\\vec u=(6;-6;-6).$",
+    "$\\vec u=(6;-6;6).$"
+   ],
+   "a": 2,
+   "hint": "Nhân từng toạ độ của $\\vec a$ với $2$ rồi trừ toạ độ tương ứng của $\\vec b.$",
+   "steps": [
+    "$2\\vec a=(4;-6;-2).$",
+    "$\\vec u=(4-(-2);\\ -6-0;\\ -2-4)=(6;-6;-6).$ Chọn **C**."
+   ],
+   "alt": "Bốn phương án có cùng hoành độ $6$ nên phải tính cẩn thận tung độ và cao độ: ${-2-4=-6}.$"
+  },
+  {
+   "id": "ct12-qs-2425-tn11",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Tích vô hướng theo toạ độ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho ${\\vec u=(1;-3;0)},$ ${\\vec v=(1;2;0)}.$ Tính $\\vec u\\cdot\\vec v.$",
+   "o": [
+    "$\\vec u\\cdot\\vec v=5.$",
+    "$\\vec u\\cdot\\vec v=-5.$",
+    "$\\vec u\\cdot\\vec v=-1.$",
+    "$\\vec u\\cdot\\vec v=1.$"
+   ],
+   "a": 1,
+   "hint": "Nhân từng cặp toạ độ tương ứng rồi cộng lại.",
+   "steps": [
+    "$\\vec u\\cdot\\vec v=1\\cdot1+(-3)\\cdot2+0\\cdot0=-5.$ Chọn **B**."
+   ],
+   "alt": "Phương án C là kết quả nhân chéo: ${1\\cdot2}+{(-3)\\cdot1}=-1.$ Phải nhân hoành độ với hoành độ, tung độ với tung độ."
+  },
+  {
+   "id": "ct12-qs-2425-tn12",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "12B9",
+   "tenDang": "Khoảng biến thiên của mẫu số liệu ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Thời gian sử dụng internet trong $10$ ngày (tính bằng giờ) của $30$ em học sinh lớp 12 trường THPT Quế Sơn được cho trong mẫu số liệu ghép nhóm ở bảng dưới. Khoảng biến thiên của mẫu số liệu ghép nhóm đó bằng",
+   "fig": "<table class=\"qtb\"><tr><th>Số giờ</th><th>Số học sinh</th></tr><tr><th>[5; 10)</th><td>4</td></tr><tr><th>[10; 15)</th><td>7</td></tr><tr><th>[15; 20)</th><td>9</td></tr><tr><th>[20; 25)</th><td>5</td></tr><tr><th>[25; 30)</th><td>5</td></tr></table>",
+   "figAlt": "Bảng số liệu. Số giờ: [5; 10); [10; 15); [15; 20); [20; 25); [25; 30). Số học sinh: 4; 7; 9; 5; 5.",
+   "o": [
+    "$30.$",
+    "$9.$",
+    "$20.$",
+    "$25.$"
+   ],
+   "a": 3,
+   "hint": "Lấy đầu mút phải của nhóm cuối trừ đầu mút trái của nhóm đầu.",
+   "steps": [
+    "$R=30-5=25$ (giờ). Chọn **D**."
+   ],
+   "alt": "Phương án C lấy hiệu hai đầu mút trái $25-5.$ Phương án A quên trừ $5.$ Phương án B là tần số lớn nhất."
+  },
+  {
+   "id": "ct12-qs-2425-tn13",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "12B9",
+   "tenDang": "Ý nghĩa của khoảng tứ phân vị",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Mệnh đề nào sau đây <b>sai</b> khi nói về “khoảng tứ phân vị của mẫu số liệu ghép nhóm”?",
+   "o": [
+    "Là giá trị xấp xỉ cho khoảng tứ phân vị của mẫu số liệu gốc.",
+    "Không bị ảnh hưởng bởi các giá trị bất thường trong mẫu số liệu.",
+    "Có thể nhận giá trị âm.",
+    "Là hiệu số giữa tứ phân vị thứ ba $Q_3$ và tứ phân vị thứ nhất $Q_1$ của mẫu số liệu ghép nhóm đó."
+   ],
+   "a": 2,
+   "hint": "$\\Delta_Q=Q_3-Q_1,$ so sánh $Q_3$ với $Q_1.$",
+   "steps": [
+    "$\\Delta_Q=Q_3-Q_1$ mà $Q_3\\ge Q_1$ nên $\\Delta_Q\\ge0,$ không thể nhận giá trị âm. Vậy C sai.",
+    "D là định nghĩa. A và B là hai tính chất nêu trong sách giáo khoa: $\\Delta_Q$ tính theo nhóm nên chỉ là giá trị xấp xỉ, và chỉ dựa vào nửa số liệu ở giữa nên không phụ thuộc các giá trị bất thường ở hai đầu. Chọn **C**."
+   ],
+   "alt": "Các số đo độ phân tán (khoảng biến thiên, khoảng tứ phân vị, phương sai, độ lệch chuẩn) đều không âm."
+  },
+  {
+   "id": "ct12-qs-2425-tn14",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Toạ độ trọng tâm tam giác",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho tam giác $ABC$ với $A(-3;1;1),$ $B(3;-1;2),$ $C(0;3;-9).$ Biết điểm $G(a;b;c)$ là trọng tâm tam giác $ABC.$ Tính giá trị biểu thức $T=a+b+c.$",
+   "o": [
+    "$T=-1.$",
+    "$T=1.$",
+    "$T=-3.$",
+    "$T=3.$"
+   ],
+   "a": 0,
+   "hint": "Mỗi toạ độ của trọng tâm là trung bình cộng của ba toạ độ tương ứng.",
+   "steps": [
+    "$a=\\dfrac{-3+3+0}3=0.$",
+    "$b=\\dfrac{1-1+3}3=1.$",
+    "$c=\\dfrac{1+2-9}3=-2.$ Vậy $T=0+1-2=-1.$ Chọn **A**."
+   ],
+   "alt": "Phương án C là tổng tất cả các toạ độ, quên chia cho $3.$"
+  },
+  {
+   "id": "ct12-qs-2425-tn15",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B7",
+   "tenDang": "Đỉnh thứ tư của hình bình hành",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho ba điểm $M(2;0;0),$ $N(0;-3;0),$ $P(0;0;4).$ Tìm toạ độ điểm $Q$ để tứ giác $MNPQ$ là hình bình hành.",
+   "o": [
+    "$Q(2;-3;4).$",
+    "$Q(2;3;4).$",
+    "$Q(3;4;2).$",
+    "$Q(-2;-3;-4).$"
+   ],
+   "a": 1,
+   "hint": "$MNPQ$ là hình bình hành khi ${\\overrightarrow{MQ}=\\overrightarrow{NP}}.$",
+   "steps": [
+    "$\\overrightarrow{NP}=(0;3;4).$",
+    "$\\overrightarrow{MQ}=\\overrightarrow{NP}$ nên $Q={(2+0;\\ 0+3;\\ 0+4)}=(2;3;4).$ Chọn **B**."
+   ],
+   "alt": "Cách khác: $MP$ và $NQ$ có chung trung điểm nên toạ độ của $Q$ bằng $M+P-N.$ Phương án A quên đổi dấu tung độ của $N.$"
+  },
+  {
+   "id": "ct12-qs-2425-tn16",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Tìm hệ số hàm bậc ba khi biết hai điểm cực trị",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Biết đồ thị hàm số $f(x)=ax^3+bx^2+cx+d$ $(a,b,c,d\\in\\mathbb{R})$ có hai điểm cực trị là $M(-2;0)$ và $N(0;4).$ Tính giá trị biểu thức $T=10a+5b+100c-7d.$",
+   "o": [
+    "$T=-53.$",
+    "$T=11.$",
+    "$T=-33.$",
+    "$T=33.$"
+   ],
+   "a": 0,
+   "hint": "Bốn điều kiện cho bốn hệ số: $f(0)=4,$ $f'(0)=0,$ $f'(-2)=0,$ $f(-2)=0.$",
+   "steps": [
+    "$f'(x)=3ax^2+2bx+c.$ Từ $f(0)=4$ được $d=4,$ từ $f'(0)=0$ được $c=0.$",
+    "$f'(-2)=0$ nên $12a-4b=0\\Leftrightarrow b=3a.$",
+    "$f(-2)=0$ nên $-8a+4b+4=0.$ Thay $b=3a$ được $4a+4=0,$ suy ra $a=-1,$ $b=-3.$",
+    "$T=10\\cdot(-1)+5\\cdot(-3)+100\\cdot0-7\\cdot4=-53.$ Chọn **A**."
+   ],
+   "alt": "Thử lại: $f(x)=-x^3-3x^2+4$ có $f'(x)=-3x(x+2),$ đúng hai điểm cực trị đã cho."
+  },
+  {
+   "id": "ct12-qs-2425-ds1",
+   "t": "tf",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B4",
+   "tenDang": "Tiệm cận, điểm thuộc đồ thị và tâm đối xứng của hàm phân thức",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $y=\\dfrac{2x-3}{x+1}$ có đồ thị là $(C).$",
+   "s": [
+    {
+     "x": "Đồ thị $(C)$ của hàm số có tiệm cận ngang là đường thẳng $y=2.$",
+     "a": true,
+     "why": "$\\displaystyle\\lim_{x\\to±\\infty}\\dfrac{2x-3}{x+1}=2$ nên $y=2$ là tiệm cận ngang."
+    },
+    {
+     "x": "Đồ thị $(C)$ của hàm số có tiệm cận đứng là đường thẳng ${x=-1}.$",
+     "a": true,
+     "why": "Khi $x\\to-1$ thì tử dần tới $-5,$ mẫu dần tới $0$ nên $|y|$ dần tới $+\\infty.$ Vậy ${x=-1}$ là tiệm cận đứng."
+    },
+    {
+     "x": "Đồ thị $(C)$ đi qua điểm $M(0;-3).$",
+     "a": true,
+     "why": "Thay $x=0$ được $y=\\dfrac{-3}1=-3.$"
+    },
+    {
+     "x": "Tâm đối xứng của $(C)$ nằm trên đường thẳng $(\\Delta){:}$ ${3x-y+1=0}.$",
+     "a": false,
+     "why": "Tâm đối xứng của $(C)$ là giao điểm hai tiệm cận: $I(-1;2).$ Thay vào vế trái: ${3\\cdot(-1)}-2+1=-4\\ne0$ nên $I$ không thuộc $\\Delta.$"
+    }
+   ],
+   "hint": "Tâm đối xứng của đồ thị hàm số $y=\\dfrac{ax+b}{cx+d}$ là giao điểm của hai đường tiệm cận.",
+   "alt": "Ý d) dùng lại kết quả của ý a) và b). Làm đúng hai ý đầu thì chỉ còn một phép thay số."
+  },
+  {
+   "id": "ct12-qs-2425-ds2",
+   "t": "tf",
+   "topic": "Vectơ",
+   "dang": "12B6",
+   "tenDang": "Trung điểm, góc, độ dài và tích vô hướng trong hình lập phương",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $5.$ Gọi $M$ là trung điểm của $CC'.$",
+   "s": [
+    {
+     "x": "${\\overrightarrow{AM}=\\tfrac12\\big(\\overrightarrow{AC}+\\overrightarrow{AC'}\\big)}.$",
+     "a": true,
+     "why": "$M$ là trung điểm của $CC'$ nên $\\overrightarrow{AC}+\\overrightarrow{AC'}=2\\overrightarrow{AM}.$"
+    },
+    {
+     "x": "Góc giữa hai vectơ $\\overrightarrow{DB}$ và $\\overrightarrow{B'C'}$ bằng $45^\\circ.$",
+     "a": false,
+     "why": "$\\overrightarrow{B'C'}=\\overrightarrow{AD}=-\\overrightarrow{DA}.$ Góc giữa $\\overrightarrow{DB}$ và $\\overrightarrow{DA}$ là $\\widehat{ADB}=45^\\circ$ nên góc giữa $\\overrightarrow{DB}$ và $\\overrightarrow{B'C'}$ bằng ${180^\\circ-45^\\circ=135^\\circ}.$"
+    },
+    {
+     "x": "$\\left|\\overrightarrow{AB}+\\overrightarrow{B'C}+\\overrightarrow{AA'}\\right|=5\\sqrt3.$",
+     "a": false,
+     "why": "$\\overrightarrow{AA'}=\\overrightarrow{BB'}$ nên $\\overrightarrow{AB}+\\overrightarrow{AA'}+\\overrightarrow{B'C}=\\overrightarrow{AB}+\\overrightarrow{BB'}+\\overrightarrow{B'C}=\\overrightarrow{AC}.$ $AC$ là đường chéo của hình vuông cạnh $5$ nên độ dài bằng $5\\sqrt2.$"
+    },
+    {
+     "x": "$\\overrightarrow{BC}\\cdot\\overrightarrow{AC'}=25.$",
+     "a": true,
+     "why": "$\\overrightarrow{AC'}=\\overrightarrow{AB}+\\overrightarrow{BC}+\\overrightarrow{CC'},$ mà $BC\\perp AB$ và $BC\\perp CC'$ nên $\\overrightarrow{BC}\\cdot\\overrightarrow{AC'}=BC^2=25.$"
+    }
+   ],
+   "hint": "Thay vectơ bằng vectơ bằng nó để hai vectơ chung gốc hoặc nối đuôi nhau, rồi mới dùng quy tắc.",
+   "alt": "Ý b): muốn đọc góc trên hình thì hai vectơ phải chung gốc. $\\overrightarrow{DB}$ có gốc $D$ còn $\\overrightarrow{AD}$ có ngọn $D$ nên góc là $135^\\circ,$ không phải $45^\\circ.$"
+  },
+  {
+   "id": "ct12-qs-2425-ds3",
+   "t": "tf",
+   "topic": "Thống kê",
+   "dang": "12B10",
+   "tenDang": "Các số đặc trưng của mẫu số liệu ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Bảng dưới thống kê chiều cao của $32$ em học sinh lớp 12A.",
+   "fig": "<table class=\"qtb\"><tr><th>Chiều cao (cm)</th><th>Số học sinh</th></tr><tr><th>[150; 155)</th><td>5</td></tr><tr><th>[155; 160)</th><td>7</td></tr><tr><th>[160; 165)</th><td>8</td></tr><tr><th>[165; 170)</th><td>10</td></tr><tr><th>[170; 175)</th><td>2</td></tr></table>",
+   "figAlt": "Bảng số liệu. Chiều cao (cm): [150; 155); [155; 160); [160; 165); [165; 170); [170; 175). Số học sinh: 5; 7; 8; 10; 2.",
+   "s": [
+    {
+     "x": "Khoảng biến thiên của mẫu số liệu trên là $25.$",
+     "a": true,
+     "why": "$R=175-150=25$ (cm)."
+    },
+    {
+     "x": "Tứ phân vị thứ ba của mẫu số liệu trên thuộc nhóm $[165;170).$",
+     "a": true,
+     "why": "Tần số tích luỹ: $5;$ $12;$ $20;$ $30;$ $32.$ ${\\dfrac{3n}4=24}$ lớn hơn $20$ và nhỏ hơn $30$ nên $Q_3$ thuộc nhóm thứ tư $[165;170).$"
+    },
+    {
+     "x": "Tứ phân vị thứ nhất của mẫu số liệu trên (làm tròn đến hàng đơn vị) là $157.$",
+     "a": true,
+     "why": "${\\dfrac n4=8}$ nên $Q_1$ thuộc nhóm $[155;160).$ $Q_1=155+\\dfrac{8-5}7\\cdot5\\approx157{,}1.$"
+    },
+    {
+     "x": "Độ lệch chuẩn của mẫu số liệu trên (làm tròn đến $2$ chữ số thập phân) là $5{,}19.$",
+     "a": false,
+     "why": "Dùng giá trị đại diện $152{,}5;$ $157{,}5;$ $162{,}5;$ $167{,}5;$ $172{,}5$ được $\\overline x\\approx162{,}03,$ phương sai $s^2\\approx34{,}94$ nên $s\\approx5{,}91.$"
+    }
+   ],
+   "hint": "Tính tần số tích luỹ trước, dùng chung cho ý b) và c).",
+   "alt": "Ý d) đảo hai chữ số thập phân: $5{,}91$ thành $5{,}19.$ Bấm máy xong phải so từng chữ số."
+  },
+  {
+   "id": "ct12-qs-2425-tln1",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Khoảng cách giữa hai flycam (thực tế)",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một người đứng ở mặt đất điều khiển hai flycam để phục vụ trong một chương trình của đài truyền hình. Flycam I ở vị trí $A$ cách vị trí điều khiển 130 m về phía nam và 170 m về phía đông, đồng thời cách mặt đất 55 m. Flycam II ở vị trí $B$ cách vị trí điều khiển 170 m về phía bắc và 216 m về phía tây, đồng thời cách mặt đất 60 m. Chọn hệ trục toạ độ $Oxyz$ với gốc $O$ là vị trí người điều khiển, mặt phẳng $(Oxy)$ trùng với mặt đất, trục $Ox$ có hướng trùng với hướng nam, trục $Oy$ trùng với hướng đông, trục $Oz$ vuông góc với mặt đất hướng lên bầu trời, đơn vị trên mỗi trục tính theo mét. Khoảng cách giữa hai flycam (làm tròn đến hàng đơn vị của mét) bằng bao nhiêu?",
+   "a": 489,
+   "hint": "Phía bắc ngược với hướng nam, phía tây ngược với hướng đông nên hai toạ độ đầu của $B$ đều âm.",
+   "steps": [
+    "$A(130;170;55)$ và $B(-170;-216;60).$",
+    "$\\overrightarrow{AB}=(-300;-386;5).$",
+    "$AB=\\sqrt{300^2+386^2+5^2}=\\sqrt{239021}\\approx488{,}9$ (m). Làm tròn đến hàng đơn vị được 489 m."
+   ],
+   "alt": "Hai flycam ở hai phía ngược nhau so với người điều khiển nên khoảng cách theo mỗi hướng là tổng: ${130+170=300}$ và ${170+216=386}.$"
+  },
+  {
+   "id": "ct12-qs-2425-tln2",
+   "t": "sa",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "12B5",
+   "tenDang": "Lợi nhuận tối đa (thực tế)",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một hộ làm nghề dệt vải lụa tơ tằm sản xuất mỗi ngày được $x$ mét vải lụa ${(1\\le x\\le20)}.$ Tổng chi phí sản xuất $x$ mét vải lụa (tính bằng nghìn đồng) cho bởi hàm chi phí $C(x)=2x^3-30x^2-126x+2222.$ Giả sử hộ làm nghề dệt này bán hết sản phẩm dệt ra mỗi ngày với giá $210$ nghìn đồng/mét. Hãy tính lợi nhuận tối đa (đơn vị là nghìn đồng) của hộ này trong một ngày.",
+   "a": 2874,
+   "hint": "Lợi nhuận bằng doanh thu $210x$ trừ chi phí $C(x).$ Tìm giá trị lớn nhất trên đoạn $[1;20].$",
+   "steps": [
+    "Lợi nhuận: $L(x)=210x-C(x)=-2x^3+30x^2+336x-2222$ với ${1\\le x\\le20}.$",
+    "$L'(x)=-6x^2+60x+336=0\\Leftrightarrow{x^2-10x-56=0}\\Leftrightarrow x=14$ hoặc $x=-4$ (loại).",
+    "$L(1)=-1858,$ $L(14)=2874,$ $L(20)=498.$",
+    "Vậy lợi nhuận tối đa là $2874$ nghìn đồng, khi mỗi ngày dệt $14$ mét vải."
+   ],
+   "alt": "Khi trừ $C(x)$ phải đổi dấu mọi số hạng: $210x-(-126x)=336x.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ct12-qs-2425-tl1",
+   "t": "tl",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Góc của tam giác trong không gian",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Trong không gian $Oxyz,$ cho tam giác $ABC$ với $A(-3;1;1),$ $B(-15;0;5)$ và $C(-1;1;2).$ Tính góc $\\widehat A$ của tam giác $ABC.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$\\widehat A\\approx134^\\circ49'.$",
+     "steps": [
+      "$\\overrightarrow{AB}=(-12;-1;4),$ ${\\overrightarrow{AC}=(2;0;1)}.$",
+      "$\\cos A=\\cos\\left(\\overrightarrow{AB},\\overrightarrow{AC}\\right)=\\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{AB\\cdot AC}.$",
+      "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=-24+0+4=-20;$ $AB=\\sqrt{144+1+16}=\\sqrt{161};$ $AC=\\sqrt{4+0+1}=\\sqrt5.$",
+      "Suy ra $\\cos A=\\dfrac{-20}{\\sqrt{161}\\cdot\\sqrt5}=\\dfrac{-20}{\\sqrt{805}}\\approx-0{,}705.$",
+      "Vậy $\\widehat A\\approx134^\\circ49'.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0,
+      0.25,
+      0.25
+     ],
+     "dapSo": 134.8,
+     "donVi": "độ"
+    }
+   ],
+   "hint": "Góc $A$ của tam giác là góc giữa hai vectơ chung gốc $A{:}$ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}.$",
+   "alt": "Tích vô hướng âm nên góc $A$ tù. Nếu dùng nhầm $\\overrightarrow{BA}$ và $\\overrightarrow{AC}$ sẽ ra góc bù $45^\\circ11'.$"
+  },
+  {
+   "id": "ct12-qs-2425-tl2",
+   "t": "tl",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Toạ độ của máy bay chuyển động thẳng đều (thực tế)",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Trong không gian với một hệ trục toạ độ cho trước (đơn vị đo lấy theo kilômét), ra đa phát hiện một máy bay di chuyển với vận tốc và hướng không đổi từ điểm $M(1100;500;10)$ đến điểm $N(a;b;c)$ trong $30$ phút. Máy bay tiếp tục giữ nguyên vận tốc và hướng bay thì toạ độ của máy bay sau $10$ phút tiếp theo là $Q(1500;800;16).$ Tính giá trị biểu thức $T=a-b+2c.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$T=704.$",
+     "steps": [
+      "Vận tốc và hướng bay không đổi nên $\\overrightarrow{MN},$ $\\overrightarrow{MQ}$ cùng hướng và quãng đường tỉ lệ với thời gian. Đi từ $M$ đến $N$ mất $30$ phút, từ $M$ đến $Q$ mất $40$ phút.",
+      "Do đó $\\overrightarrow{MN}=\\dfrac{30}{40}\\overrightarrow{MQ}=\\dfrac34\\overrightarrow{MQ}.$",
+      "$\\overrightarrow{MQ}=(400;300;6)$ nên ${a-1100=300};$ ${b-500=225};$ ${c-10=4{,}5}.$",
+      "Suy ra ${a=1400};$ ${b=725};$ ${c=14{,}5}.$",
+      "Vậy $T=1400-725+{2\\cdot14{,}5}=704.$"
+     ],
+     "cham": [
+      0,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 704,
+     "donVi": null
+    }
+   ],
+   "hint": "Quãng đường $MN$ bay trong $30$ phút, quãng đường $MQ$ bay trong bao nhiêu phút?",
+   "alt": "$10$ phút là thời gian bay từ $N$ đến $Q,$ không phải từ $M$ đến $Q.$ Lấy nhầm tỉ số $\\dfrac{30}{10}$ thì $\\overrightarrow{MN}=3\\overrightarrow{MQ},$ điểm $N$ sẽ nằm xa hơn $Q.$"
+  }
+ ],
+ "luuY": "Đề có $16$ câu trắc nghiệm (4 điểm), $3$ câu đúng sai (3 điểm), $2$ câu trả lời ngắn (1 điểm) và $2$ câu tự luận (2 điểm). Câu 16 trắc nghiệm: đề gốc đặt tên cả hai điểm cực trị là $M,$ ở đây đổi tên điểm thứ hai thành $N$ và bỏ cụm “làm tròn đến một chữ số thập phân” vì kết quả là số nguyên."
+}
