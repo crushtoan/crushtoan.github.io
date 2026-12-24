@@ -1,7 +1,7 @@
 // Giúp "Thi Điểm Cao" cài được như app và mở được khi mất mạng.
 // Sửa đề trong index.html thì KHÔNG cần đụng tệp này: có mạng là app luôn lấy bản mới nhất.
 // Chỉ tăng số VERSION khi thêm/bớt tệp trong danh sách ASSETS.
-const VERSION = 'v18';
+const VERSION = 'v19';
 const CACHE = 'tdc-' + VERSION;
 const PAGE = '/';
 const ASSETS = [
@@ -149,7 +149,7 @@ function page(ev) {
   })());
 }
 
-// Bộ nhận diện khuôn mặt của Photobook (14 MB): chỉ lưu khi có em dùng tới, và không tải lại khi web đổi bản.
+// Bộ nhận diện khuôn mặt của Photobook (30 MB): chỉ lưu khi có em dùng tới, và không tải lại khi web đổi bản.
 // Thay tệp trong vendor/mediapipe thì đổi tên kho này.
 function may(ev) {
   ev.respondWith((async () => {

@@ -229,8 +229,9 @@ Học sinh mở camera ngay trên web, máy đếm ngược và chụp liên t�
 - Link mở thẳng: `https://crushtoan.github.io/?photobook`.
 - Ảnh chỉ nằm trên máy của em, không gửi lên máy chủ. Đóng web là ảnh chưa lưu sẽ mất.
 - Máy không cho web mở camera (thường gặp khi mở trong Zalo, Messenger) thì em chụp từng tấm bằng camera của máy.
-- Lúc chụp và lúc chọn khung, em gắn được phụ kiện bám theo khuôn mặt, đổi phông nền sau lưng (có thể lấy ảnh của em), chọn màu ảnh. Màn hình chọn khung có thêm thanh chỉnh màu, mịn da, môi và má hồng. Cố ý không có bóp mặt, phóng to mắt.
-- Đổi phông nền: khi máy đặt yên, web nhớ dần cảnh phía sau để không bỏ sót bàn tay đang cử động. Máy cầm trên tay bị rung thì web tự bỏ phần nhớ này, vì lệch vài điểm ảnh là lọt vệt nền thật. Sửa `photobook-them.js` thì tăng số sau dấu `?` ở chỗ nạp tệp này trong `index.html`.
+- Em chụp ảnh thường trước. Chụp xong mới gắn phụ kiện bám theo khuôn mặt, đổi phông nền sau lưng (có thể lấy ảnh của em), chọn màu ảnh, kéo thanh chỉnh màu, mịn da, môi và má hồng. Cố ý không có bóp mặt, phóng to mắt.
+- Mỗi lần chụp, web lấy 5 khung hình sát nhau rồi giữ khung nét nhất để tay đỡ nhoè.
+- Sửa `photobook-them.js` thì tăng số sau dấu `?` ở chỗ nạp tệp này trong `index.html`.
 - Phụ kiện nằm ở `PHU_KIEN`, phông nền ở `PHONG` trong `photobook-them.js`; món có `noel:1` là món Noel, đang xếp lên đầu.
-- Khuôn mặt được nhận diện ngay trên máy của em bằng MediaPipe 0.10.21 (thư mục `vendor/mediapipe`). Lần đầu tải khoảng 7 MB. Đừng nâng lên bản 1.5.0 vì bản đó gửi nhật ký về Google. Thay tệp trong thư mục này thì đổi tên kho `photobook-may-1` trong `sw.js`.
+- Khuôn mặt được nhận diện ngay trên máy của em bằng MediaPipe 0.10.21 (thư mục `vendor/mediapipe`). Lần đầu gắn phụ kiện tải khoảng 7 MB, lần đầu đổi phông nền tải khoảng 22 MB (hai bộ tách người, ghép lại cho bàn tay ít bị sót). Đừng nâng lên bản 1.5.0 vì bản đó gửi nhật ký về Google. Thay tệp trong thư mục này thì đổi tên kho `photobook-may-1` trong `sw.js`.
 - Bố cục nằm ở `PB_KIEU`, khung ở `PB_KHUNG`, màu ảnh ở `PB_MAU` trong `index.html`. Hết Noel muốn bỏ khung Giáng sinh thì xoá 4 mục `nhay`, `dem`, `gung`, `noel` trong `PB_KHUNG`.
