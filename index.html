@@ -132,6 +132,13 @@ h2{font-size:19px;margin:0 0 8px;line-height:1.25}
 .loi .card{margin:0;text-align:left;display:flex;flex-direction:column;align-items:flex-start;padding:14px}
 .loi .bt{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--pri);display:grid;place-items:center;margin-bottom:10px}
 .loi .bt svg{width:24px;height:24px}.loi .nm{font-size:17px}
+.lienhe{display:none;margin:24px 4px 0;padding:16px 0 12px;border-top:1px solid var(--line);font-size:14.5px;text-align:center}
+#v-feed.on~.lienhe,#v-exams.on~.lienhe,#v-me.on~.lienhe{display:block}
+.lienhe h2{margin:0}.lienhe p{margin:2px 0 0;color:var(--mut)}
+.lienhe ul{list-style:none;margin:14px auto 0;padding:0;display:grid;gap:10px;max-width:360px;text-align:left}
+.lienhe a{display:flex;align-items:center;gap:12px;height:100%;padding:10px 14px;border-radius:14px;background:var(--card);box-shadow:var(--sh);color:var(--ink);text-decoration:none}
+.lienhe .bt{width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--pri);display:grid;place-items:center;flex:none}
+.lienhe .bt svg{width:22px;height:22px}.lienhe .meta,.lienhe .nm{display:block}
 .post p{margin:10px 0}
 .post .acts{display:flex;border-top:1px solid var(--line);margin:10px -6px -6px;padding-top:4px}
 .post .acts button{flex:1;min-height:42px;border-radius:8px;font-weight:600;font-size:14px;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:6px}
@@ -445,11 +452,12 @@ body.exam-mode main{padding-top:20px}
 .pc-me{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 .pc-col{display:grid;gap:20px}
 .pc-col>:empty{display:none}
+.lienhe ul{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 }
 @media (min-width:1000px) and (hover:hover){
 .btn:not(:disabled):hover{filter:brightness(1.07)}
 .btn.plain:hover,.ib:hover,.chip[aria-pressed=false]:hover,.post .acts button:hover{background:var(--soft)}
-.opt:not(:disabled):hover,.fold:hover,.loi .card:hover,.qnav button:hover{box-shadow:0 0 0 2px var(--pri)}
+.opt:not(:disabled):hover,.fold:hover,.loi .card:hover,.lienhe a:hover,.qnav button:hover{box-shadow:0 0 0 2px var(--pri)}
 nav.tabs button:hover{color:var(--pri)}.rq[data-ask]:hover .q,.st:hover .nm{color:var(--pri)}
 }
 </style>
@@ -472,6 +480,16 @@ nav.tabs button:hover{color:var(--pri)}.rq[data-ask]:hover .q,.st:hover .nm{colo
 <section class="view" id="v-chat" aria-label="Crush"></section>
 <section class="view" id="v-me" aria-label="Hồ sơ"></section>
 <section class="view" id="v-class" aria-label="Danh sách học sinh"></section>
+<!-- Thông tin lớp học: hiện ở cuối Bảng tin, Kỳ thi, Hồ sơ; ẩn khi làm bài, chat, đấu toán, photobook. -->
+<footer class="lienhe">
+  <h2>Lớp học Minh Hoàng</h2>
+  <p>Toán 10 + 11 + 12 và luyện thi THPT + Đại học</p>
+  <ul>
+    <li><a href="tel:0777999669"><span class="bt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><span class="meta">Điện thoại</span><span class="nm">0777999669</span></span></a></li>
+    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=K249%2F83%2F14+H%C3%A0+Huy+T%E1%BA%ADp%2C+%C4%90%C3%A0+N%E1%BA%B5ng" target="_blank" rel="noopener"><span class="bt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5c4.5-4.6 7-8.3 7-11.5a7 7 0 0 0-14 0c0 3.2 2.5 6.9 7 11.5z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span><span class="meta">Học trực tiếp tại</span><span class="nm">K249/83/14 Hà Huy Tập, Đà Nẵng</span></span></a></li>
+    <li><a href="https://www.facebook.com/minhhoang215/" target="_blank" rel="noopener"><span class="bt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 22v-8.5h2.9l.5-3.5H14V7.8c0-1 .5-1.9 2-1.9h1.6V2.9S16.2 2.6 14.8 2.6c-2.9 0-4.7 1.7-4.7 4.9V10H7v3.5h3.1V22z"/></svg></span><span><span class="meta">Facebook</span><span class="nm">Thầy Minh Hoàng</span></span></a></li>
+  </ul>
+</footer>
 </main>
 </div>
 
