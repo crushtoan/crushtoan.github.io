@@ -1,6 +1,6 @@
 import { cors } from './_cors.js';
 import { loiDanKienThuc } from './_kien-thuc.js';
-import { MAX_IMAGES, anhDung, chuanCongThuc, coChat, coGroq, hoiAI, tooMany, whoIs } from './_ai.js';
+import { MAU_THU, MAX_IMAGES, anhDung, chuanCongThuc, coChat, coGroq, hoiAI, tooMany, whoIs } from './_ai.js';
 // Chatbot "Crush": nhận hội thoại từ trình duyệt, gọi AI miễn phí (Cloudflare, và Groq nếu có khoá) ở phía máy chủ.
 // Các khoá chỉ nằm trong biến môi trường của Vercel, không bao giờ gửi xuống trình duyệt.
 // Không dùng Gemini API: điều khoản của Gemini cấm ứng dụng mà người dưới 18 tuổi có thể dùng.
@@ -57,6 +57,12 @@ export default async function handler(req, res) {
     return { role: m.role, content: m.image ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: m.image } }] : text };
   });
   const opt = { chat: true, nghi: canNghi(msgs[msgs.length - 1], ganDay(msgs).slice(0, -1)) }, detail = [];
+  // Thử một mẫu AI mới trên máy chủ thật: trả lời bằng đúng mẫu đó, kèm thời gian và số token.
+  if (typeof body.thu === 'string' && Object.hasOwn(MAU_THU, body.thu)) {
+    const t0 = Date.now();
+    const t = await hoiAI([{ role: 'system', content: system }, ...messages], { chat: true, nghi: true, thu: body.thu, oidc: req.headers['x-vercel-oidc-token'] });
+    return res.status(t.error ? t.status : 200).json({ text: t.text && chuanCongThuc(t.text), error: t.error, model: t.model, detail: t.detail, usage: t.usage, ms: Date.now() - t0 });
+  }
   // Bài có ảnh thì hoiAI tự hỏi Qwen trước. Không xin được nháp thì để Gemma tự suy nghĩ.
   if (opt.nghi && coGroq() && !messages.some(m => typeof m.content !== 'string')) {
     const q = await hoiAI([{ role: 'system', content: system }, ...messages], { chat: true, qwen: true });
