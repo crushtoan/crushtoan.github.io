@@ -1,7 +1,7 @@
 // Giúp "Thi Điểm Cao" cài được như app và mở được khi mất mạng.
 // Sửa đề trong index.html thì KHÔNG cần đụng tệp này: có mạng là app luôn lấy bản mới nhất.
 // Chỉ tăng số VERSION khi thêm/bớt tệp trong danh sách ASSETS.
-const VERSION = 'v16';
+const VERSION = 'v17';
 const CACHE = 'tdc-' + VERSION;
 const PAGE = '/';
 const ASSETS = [
@@ -168,7 +168,7 @@ function asset(ev) {
     return r;
   });
   ev.waitUntil(net.catch(() => {}));
-  ev.respondWith(caches.match(ev.request).then(saved => saved || net));
+  ev.respondWith(caches.open(CACHE).then(c => c.match(ev.request, {ignoreSearch: true})).then(saved => saved || net));
 }
 
 // Nhắc ôn bài: máy chủ (api/remind-send.js) gửi tới, hiện thành thông báo trên điện thoại.

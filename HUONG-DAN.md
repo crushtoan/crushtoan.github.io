@@ -230,6 +230,7 @@ Học sinh mở camera ngay trên web, máy đếm ngược và chụp liên t�
 - Ảnh chỉ nằm trên máy của em, không gửi lên máy chủ. Đóng web là ảnh chưa lưu sẽ mất.
 - Máy không cho web mở camera (thường gặp khi mở trong Zalo, Messenger) thì em chụp từng tấm bằng camera của máy.
 - Lúc chụp và lúc chọn khung, em gắn được phụ kiện bám theo khuôn mặt, đổi phông nền sau lưng (có thể lấy ảnh của em), chọn màu ảnh. Màn hình chọn khung có thêm thanh chỉnh màu, mịn da, môi và má hồng. Cố ý không có bóp mặt, phóng to mắt.
+- Đổi phông nền rõ nhất khi máy đặt yên: web nhớ dần cảnh phía sau để không bỏ sót bàn tay đang cử động. Sửa `photobook-them.js` thì tăng số sau dấu `?` ở chỗ nạp tệp này trong `index.html`.
 - Phụ kiện nằm ở `PHU_KIEN`, phông nền ở `PHONG` trong `photobook-them.js`; món có `noel:1` là món Noel, đang xếp lên đầu.
 - Khuôn mặt được nhận diện ngay trên máy của em bằng MediaPipe 0.10.21 (thư mục `vendor/mediapipe`). Lần đầu tải khoảng 7 MB. Đừng nâng lên bản 1.5.0 vì bản đó gửi nhật ký về Google. Thay tệp trong thư mục này thì đổi tên kho `photobook-may-1` trong `sw.js`.
 - Bố cục nằm ở `PB_KIEU`, khung ở `PB_KHUNG`, màu ảnh ở `PB_MAU` trong `index.html`. Hết Noel muốn bỏ khung Giáng sinh thì xoá 4 mục `nhay`, `dem`, `gung`, `noel` trong `PB_KHUNG`.

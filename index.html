@@ -1700,7 +1700,7 @@ function toMau(c){
   x.putImageData(im,0,0);
 }
 const pbKep = v => v<0?0:v>255?255:v;
-const pb = {buoc:'dau', kieu:'dai4', khung:'xanh', mauRieng:'#f7a8c4', mau:'goc', giay:3, chu:'', anh:[], truoc:true, luot:0, cam:null, tay:false, loi:'', chay:false, file:null, tab:'pk', pk:{}, phong:'goc', mauPhong:'#ffc6d5', anhPhong:null, hoaTiet:'tron', chinh:{sang:0,tp:0,am:0,dam:0,min:0,moi:0}};
+const pb = {buoc:'dau', kieu:'dai4', khung:'xanh', mauRieng:'#f7a8c4', mau:'goc', giay:3, chu:'', anh:[], truoc:true, luot:0, cam:null, tay:false, loi:'', chay:false, file:null, tab:'pk', pk:{}, phong:'goc', mauPhong:'#ffc6d5', anhPhong:null, canh:null, khungNho:[], hoaTiet:'tron', chinh:{sang:0,tp:0,am:0,dam:0,min:0,moi:0}};
 const pbK = () => PB_KIEU[pb.kieu];
 const pbThieu = () => [...Array(pbK().n).keys()].filter(i=>!pb.anh[i]);
 const pbXuong = (w,h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -1710,7 +1710,7 @@ function tatCam(){ if(pb.cam){ pb.cam.getTracks().forEach(t=>t.stop()); pb.cam =
 function stopPhoto(){ pb.luot++; pb.chay = false; tatCam(); if(pb.buoc==='chup') pb.buoc = 'dau'; }
 // Phụ kiện và phông nền nằm trong tệp riêng, chỉ tải khi mở Photobook. Tải hỏng thì phần chụp vẫn dùng bình thường.
 let THEM = null;
-const taiThem = () => taiThem.p = taiThem.p || new Promise((ok,hong)=>{ const e = document.createElement('script'); e.src = '/photobook-them.js'; e.onload = ok; e.onerror = () => { taiThem.p = null; e.remove(); hong(); }; document.head.append(e); }).then(()=>{ THEM = window.PBThem({dat:pbDat, tron:pbTron, net:pbNet, to:pbTo2, no:pbNo, oRo:pbORo, bongTuyet:pbBongTuyet, sao4:pbSao4, chau:pbChau, nhan:pbNhan, thongTuyet:pbThongTuyet, gay:pbGay, den:pbDen}); });
+const taiThem = () => taiThem.p = taiThem.p || new Promise((ok,hong)=>{ const e = document.createElement('script'); e.src = '/photobook-them.js?2'; e.onload = ok; e.onerror = () => { taiThem.p = null; e.remove(); hong(); }; document.head.append(e); }).then(()=>{ THEM = window.PBThem({dat:pbDat, tron:pbTron, net:pbNet, to:pbTo2, no:pbNo, oRo:pbORo, bongTuyet:pbBongTuyet, sao4:pbSao4, chau:pbChau, nhan:pbNhan, thongTuyet:pbThongTuyet, gay:pbGay, den:pbDen}); });
 const pbPK = () => Object.values(pb.pk).filter(Boolean);
 const pbNen = () => pb.phong==='goc' ? null : {k:pb.phong, mau:pb.mauPhong, anh:pb.anhPhong};
 const pbCan = () => ({mat:pbPK().length>0 || pb.chinh.moi>0, nguoi:pb.phong!=='goc'});
@@ -1763,7 +1763,7 @@ async function moCam(){
   let s;
   try{
     if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('khong ho tro');
-    s = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:pb.truoc?'user':'environment', width:{ideal:1920}, height:{ideal:1440}}});
+    s = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:pb.truoc?'user':'environment', width:{ideal:1920}, height:{ideal:1440}, frameRate:{ideal:30}}});
   }catch(e){
     if(luot!==pb.luot) return;
     pb.tay = true;
@@ -1783,12 +1783,13 @@ async function moCam(){
 }
 // Xem trước phụ kiện, phông, màu ngay trên hình camera. Không chọn gì thì hiện thẳng video cho nhẹ máy.
 async function xemTruoc(luot){
-  const v = $('#pbCam'), cv = $('#pbXem'), k = pbK(), W = Math.min(560,Math.round(560*k.w/k.h)), H = Math.round(W*k.h/k.w), n = pbXuong(W,H), x = n.getContext('2d'), t0 = {}; cv.width = W; cv.height = H; const y = cv.getContext('2d',{willReadFrequently:true});
+  pb.canh = null; const ds = pb.khungNho = []; let luc = 0; const v = $('#pbCam'), cv = $('#pbXem'), k = pbK(), W = Math.min(560,Math.round(560*k.w/k.h)), H = Math.round(W*k.h/k.w), n = pbXuong(W,H), x = n.getContext('2d'), t0 = {}; cv.width = W; cv.height = H; const y = cv.getContext('2d',{willReadFrequently:true});
   while(luot===pb.luot){
     await new Promise(requestAnimationFrame); if(luot!==pb.luot) return;
-    const can = pbCan(), ai = THEM && (can.mat || can.nguoi); if(!ai && !pbDoiMau()){ cv.hidden = true; continue; }
+    const can = pbCan(), ai = THEM && (can.mat || can.nguoi); const giu = !pb.canh && performance.now()-luc>450; if(!ai && !pbDoiMau()) cv.hidden = true; if(cv.hidden && !ai && !pbDoiMau() && !giu) continue;
     const w = v.videoWidth, h = v.videoHeight, t = Math.max(W/w,H/h); x.setTransform(pb.truoc?-1:1,0,0,1,pb.truoc?W:0,0); x.drawImage(v,(W-w*t)/2,(H-h*t)/2,w*t,h*t);
-    let kq = null; if(ai){ if(!t0.xong) trangThai('Đang tải bộ nhận diện (khoảng 7 MB, chỉ lần đầu)…'); try{ kq = await THEM.tim(n,can.mat,can.nguoi,true); if(luot!==pb.luot) return; trangThai(can.mat && !kq.mat.length ? 'Chưa thấy mặt. Cậu nhìn vào camera nhé.' : ''); t0.xong = 1; }catch(e){ console.warn(e); if(luot!==pb.luot) return; hongMay(); continue; } }
+    if(giu){ luc = performance.now(); const c = ds.length>21 ? ds.splice(11,1)[0] : pbXuong(256,Math.round(256*H/W)); c.getContext('2d').drawImage(n,0,0,c.width,c.height); ds.push(c); } if(!ai && !pbDoiMau()) continue;
+    let kq = null; if(ai){ if(!t0.xong) trangThai('Đang tải bộ nhận diện (khoảng 7 MB, chỉ lần đầu)…'); try{ if(can.nguoi && !pb.canh) pb.canh = THEM.taoCanh(W,H); kq = await THEM.tim(n,can.mat,can.nguoi,true,pb.canh); if(luot!==pb.luot) return; trangThai(can.mat && !kq.mat.length ? 'Chưa thấy mặt. Cậu nhìn vào camera nhé.' : ''); t0.xong = 1; }catch(e){ console.warn(e); if(luot!==pb.luot) return; hongMay(); continue; } }
     if(ai) THEM.ghep(y,n,W,H,kq,{pk:pbPK(), phong:pbNen()}); else y.drawImage(n,0,0); if(pbDoiMau()) toMau(cv); cv.hidden = false;
   }
 }
@@ -1798,7 +1799,7 @@ function catAnh(nguon, w, h, guong){
   if(guong){ x.translate(k.w,0); x.scale(-1,1); }
   x.drawImage(nguon, (k.w-w*t)/2, (k.h-h*t)/2, w*t, h*t);
   const n = pbXuong(136,136), m = Math.min(k.w,k.h); n.getContext('2d').drawImage(c,(k.w-m)/2,(k.h-m)/2,m,m,0,0,136,136);
-  return {goc:c, nho:n.toDataURL('image/jpeg',.8), kq:{}};
+  return {goc:c, canh:pb.canh && THEM && !pb.tay ? THEM.chepCanh(pb.canh) : null, khung:pb.tay ? [] : pb.khungNho, nho:n.toDataURL('image/jpeg',.8), kq:{}};
 }
 async function chupHet(){
   if(pb.chay || !pb.cam) return;
@@ -1826,7 +1827,7 @@ async function nhanTep(inp){
 async function lamAnh(a){
   const can = pbCan(), pk = pbPK(), phong = pbNen(), {min,moi} = pb.chinh, khoa = JSON.stringify([pk,phong&&[phong.k,phong.mau,phong.anh&&phong.anh.ma],pb.mau,pb.chinh]);
   if(a.khoa===khoa) return; let c = a.goc;
-  if(THEM && (can.mat && !a.kq.mat || can.nguoi && !a.kq.nen)) Object.assign(a.kq, await THEM.tim(a.goc, can.mat && !a.kq.mat, can.nguoi && !a.kq.nen, false));
+  if(THEM && (can.mat && !a.kq.mat || can.nguoi && !a.kq.nen)){ if(can.nguoi && !a.kq.nen && !a.canh && a.khung && a.khung.length>3) a.canh = await THEM.hocCanh(a.khung); Object.assign(a.kq, await THEM.tim(a.goc, can.mat && !a.kq.mat, can.nguoi && !a.kq.nen, false, a.canh)); }
   if(THEM && (min || moi)) c = THEM.lamDep(c,a.kq,min,moi);
   if(THEM && (pk.length || phong) || pbDoiMau()){ const d = pbXuong(c.width,c.height), x = d.getContext('2d',{willReadFrequently:true}); if(THEM) THEM.ghep(x,c,c.width,c.height,a.kq,{pk,phong}); else x.drawImage(c,0,0); if(pbDoiMau()) toMau(d); c = d; }
   a.cuoi = c; a.khoa = khoa;
