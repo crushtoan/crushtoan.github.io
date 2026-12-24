@@ -75,6 +75,17 @@ window.PBThem = h => {
   /* ---------- Nhận diện (MediaPipe, chạy trên máy) ---------- */
   let mat = null, nguoi = null, ki = null, tai = null, hang = Promise.resolve();
   const G = '/vendor/mediapipe/';
+  /* MODNet chạy bằng onnxruntime-web, trong luồng riêng để trang không bị đứng. Trả về null thì chỉ dùng hai bộ kia.
+     Tải hỏng thì lần sau thử lại; máy chạy không nổi (lỗi hoặc quá 45 giây) thì thôi hẳn cho tới khi mở lại trang. */
+  let mayNet = null;
+  const cho = p => Promise.race([p,new Promise((_,hong)=>setTimeout(()=>hong(new Error('Quá 45 giây')),45000))]);
+  const boNet = e => { console.warn(e); mayNet = Promise.resolve(null); return null; };
+  function taiNet(){
+    const N = new URL('/vendor/tachnen/',location.href).href, lay = t => fetch(N+t).then(r=>{ if(!r.ok) throw new Error(t+' '+r.status); return r.arrayBuffer(); });
+    return mayNet = mayNet || Promise.all([import(N+'ort.wasm.min.mjs'),lay('modnet.onnx'),lay('ort-wasm-simd-threaded.wasm')]).then(([O,m,w])=>{
+      Object.assign(O.env.wasm,{wasmPaths:N, wasmBinary:w, numThreads:1, proxy:true}); return cho(O.InferenceSession.create(new Uint8Array(m),{executionProviders:['wasm']})).then(may=>({O,may})).catch(boNet);
+    }, e=>{ console.warn(e); mayNet = null; return null; });
+  }
   async function taiMay(canMat, canNguoi){
     if(!tai) tai = import(G+'vision_bundle.mjs').catch(e=>{ tai = null; throw e; });
     const V = await tai, tep = {wasmLoaderPath:G+'vision_wasm_internal.js', wasmBinaryPath:G+'vision_wasm_internal.wasm'};
@@ -83,7 +94,7 @@ window.PBThem = h => {
     if(canNguoi && !nguoi) nguoi = tach('selfie_segmenter.tflite').catch(e=>{ nguoi = null; throw e; });
     // Bộ kĩ nặng 16 MB: tải hỏng thì vẫn tách được bằng bộ nhỏ, lần sau thử lại
     if(canNguoi && !ki) ki = tach('selfie_multiclass_256x256.tflite').catch(e=>{ console.warn(e); ki = null; return null; });
-    if(canMat) await mat; if(canNguoi) await Promise.all([nguoi,ki]);
+    if(canMat) await mat; if(canNguoi) await Promise.all([nguoi,ki,taiNet()]);
   }
   const MOI_NGOAI = [61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146], MOI_TRONG = [78,191,80,81,82,13,312,311,310,415,308,324,318,402,317,14,87,178,88,95];
   const VIEN_MAT = [10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
@@ -100,21 +111,29 @@ window.PBThem = h => {
   async function timMot(cv, canMat, canNguoi){
     await taiMay(canMat,canNguoi); const kq = {};
     if(canMat) kq.mat = timKy(await mat,cv);
-    if(canNguoi) kq.nen = matNa(tachNguoi(await nguoi,await ki,cv),cv);
+    if(canNguoi){ const m = await taiNet(), n = m && await cho(chayNet(m,cv)).catch(boNet); kq.nen = matNa(tachNguoi(await nguoi,await ki,cv,!n),cv,n); }
     return kq;
   }
-  /* Ảnh đứng yên nên tách kĩ: bộ nhỏ xem toàn ảnh (cả bản lật gương) rồi xem từng phần phóng to, bộ lớn xem toàn ảnh;
-     bộ nào nhận ra người thì lấy. Nhờ vậy bàn tay và áo ít bị sót hơn nhiều so với dùng một bộ. */
-  function tachNguoi(nho, lon, cv){
+  // MODNet: mép tóc, ngón tay, khe giữa tay và đầu rất sắc, nhưng đôi khi nhầm đồ vật phía sau là người
+  async function chayNet({O,may}, cv){
+    const k = 512/Math.min(cv.width,cv.height), w = Math.max(32,Math.round(Math.min(1024,cv.width*k)/32)*32), h2 = Math.max(32,Math.round(Math.min(1024,cv.height*k)/32)*32), n = w*h2;
+    const c = xuong(w,h2), x = c.getContext('2d',{willReadFrequently:true}); x.imageSmoothingQuality = 'high'; x.drawImage(cv,0,0,w,h2); const d = x.getImageData(0,0,w,h2).data, v = new Float32Array(3*n);
+    for(let i=0;i<n;i++) for(let q=0;q<3;q++) v[q*n+i] = d[i*4+q]/127.5-1;
+    const r = await may.run({[may.inputNames[0]]:new O.Tensor('float32',v,[1,3,h2,w])}); return {a:Float32Array.from(r[may.outputNames[0]].data), w, h:h2};
+  }
+  const lay = (m,u,v) => { u = Math.min(m.w-1.001,Math.max(0,u*m.w-.5)); v = Math.min(m.h-1.001,Math.max(0,v*m.h-.5)); const x = u|0, y = v|0, s = u-x, t = v-y, o = y*m.w+x; return (m.a[o]*(1-s)+m.a[o+1]*s)*(1-t)+(m.a[o+m.w]*(1-s)+m.a[o+m.w+1]*s)*t; };
+  const muot = (x,a,b) => { const t = Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); };
+  /* Ảnh đứng yên nên tách kĩ: bộ nhỏ xem toàn ảnh (cả bản lật gương) rồi xem từng phần phóng to, bộ lớn xem toàn ảnh.
+     Có MODNet thì lấy trung bình hai bộ (matNa sẽ hỏi MODNet ở chỗ còn lưỡng lự); không có thì bộ nào nhận ra người cũng lấy. */
+  function tachNguoi(nho, lon, cv, rong){
     const W = cv.width, H = cv.height, k = 400/Math.max(W,H), w = Math.round(W*k), h2 = Math.round(H*k), a = Math.min(W,H), dai = Math.max(W,H)-a, ngang = W>=H;
     const chay = (may, c, dao) => { const r = may.segment(c), b = r.confidenceMasks[0], m = {a:Float32Array.from(b.getAsFloat32Array()), w:b.width, h:b.height}; r.close(); if(dao) for(let i=0;i<m.a.length;i++) m.a[i] = 1-m.a[i]; return m; };
-    const lay = (m,u,v) => { u = Math.min(m.w-1.001,Math.max(0,u*m.w-.5)); v = Math.min(m.h-1.001,Math.max(0,v*m.h-.5)); const x = u|0, y = v|0, s = u-x, t = v-y, o = y*m.w+x; return (m.a[o]*(1-s)+m.a[o+1]*s)*(1-t)+(m.a[o+m.w]*(1-s)+m.a[o+m.w+1]*s)*t; };
     const cat = (x0,y0,b,c,lat) => { const o = xuong(b,c), x = o.getContext('2d'); if(lat){ x.translate(b,0); x.scale(-1,1); } x.drawImage(cv,-x0,-y0); return o; };
     const toan = chay(nho,cv), guong = chay(nho,cat(0,0,W,H,true)), ky = lon && chay(lon,cv,true), o = dai>a*.1 ? [0,dai/2,dai].map(d=>[d,chay(nho,cat(ngang?d:0,ngang?0:d,a,a))]) : [], ra = new Float32Array(w*h2);
     for(let y=0;y<h2;y++) for(let i=0;i<w;i++){ const u = (i+.5)/w, v = (y+.5)/h2; let p = (lay(toan,u,v)+lay(guong,1-u,v))/2, s = 0, n = 0;
       for(const [d,m] of o){ const q = ((ngang?u*W:v*H)-d)/a; if(q<=0 || q>=1) continue; const g = Math.min(q,1-q,.25)+.001; s += g*lay(m,ngang?q:u,ngang?v:q); n += g; }
-      if(n) p = .4*p+.6*s/n; ra[y*w+i] = ky ? Math.max(p,lay(ky,u,v)) : p; }
-    return {a:boVun(ra,w,h2), w, h:h2};
+      if(n) p = .4*p+.6*s/n; const l = ky ? lay(ky,u,v) : p; ra[y*w+i] = rong ? Math.max(p,l) : (p+l)/2; }
+    return {a:rong ? boVun(ra,w,h2) : ra, w, h:h2};
   }
   // Bỏ các mảng vụn nằm rời, quá nhỏ để là người hay bàn tay
   function boVun(a, W, H){
@@ -131,10 +150,14 @@ window.PBThem = h => {
     return ds.slice(0,8);
   }
   // Mặt nạ người, gọt mép theo ảnh thật (guided filter) cho tóc và vai gọn hơn
-  function matNa({a:p, w:W, h:H}, anh){
+  function matNa(chung, anh, mn){
+    if(mn){ // hai bộ kia chắc chắn (gần 0 hoặc gần 1) thì theo, còn lưỡng lự thì theo MODNet
+      const {a:m, w, h:h2} = mn, ra = new Float32Array(w*h2); for(let y=0,i=0;y<h2;y++) for(let x=0;x<w;x++,i++){ const q = lay(chung,(x+.5)/w,(y+.5)/h2), chac = Math.min(1,Math.max(0,(Math.abs(q-.5)-.25)/.2)); ra[i] = m[i]*(1-chac)+muot(q,.3,.7)*chac; }
+      boVun(ra,w,h2); const c = xuong(w,h2), x = c.getContext('2d'), im = x.createImageData(w,h2); for(let i=0;i<w*h2;i++) im.data[i*4+3] = 255*muot(ra[i],.04,.96); x.putImageData(im,0,0); return c; }
+    const {a:p, w:W, h:H} = chung;
     const c = xuong(W,H), x = c.getContext('2d',{willReadFrequently:true}); x.drawImage(anh,0,0,W,H); const d = x.getImageData(0,0,W,H).data, I = new Float32Array(W*H); for(let i=0;i<W*H;i++) I[i] = (.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2])/255;
     const a = locMep(I,p,W,H,Math.max(3,Math.round(W/60)),.0008), im = x.createImageData(W,H), lo = .32, hi = .72;
-    for(let i=0;i<W*H;i++){ const t = Math.min(1,Math.max(0,(a[i]-lo)/(hi-lo))); im.data[i*4+3] = 255*t*t*(3-2*t); } x.putImageData(im,0,0); return c;
+    for(let i=0;i<W*H;i++)im.data[i*4+3] = 255*muot(a[i],lo,hi); x.putImageData(im,0,0); return c;
   }
   function xuong(w,h2){ const c = document.createElement('canvas'); c.width = w; c.height = h2; return c; }
   function hop(a, W, H, r){ const t = new Float32Array(W*H), o = new Float32Array(W*H);
@@ -163,11 +186,22 @@ window.PBThem = h => {
     if(kho.size>24) kho.clear(); kho.set(khoa,c); return c;
   }
   const lop = xuong(1,1);
+  // Người đã tách, đã khử màu nền thật còn ám ở mép (viền sáng quanh má, tóc): đoán màu người và màu nền quanh mỗi điểm mép rồi trừ phần nền ra
+  function nguoiSach(nguon, nen, W, H){
+    if(lop.width!==W || lop.height!==H){ lop.width = W; lop.height = H; } const y = lop.getContext('2d',{willReadFrequently:true}); y.globalCompositeOperation = 'copy'; y.imageSmoothingQuality = 'high';
+    y.drawImage(nen,0,0,W,H); const m = y.getImageData(0,0,W,H).data; y.drawImage(nguon,0,0,W,H); y.globalCompositeOperation = 'source-over'; const im = y.getImageData(0,0,W,H), d = im.data;
+    const w = Math.round(W/2), h2 = Math.round(H/2), n = w*h2, r = Math.max(3,Math.round(Math.max(w,h2)/70)), F = [], B = [], a = new Float32Array(n), b = new Float32Array(n), t = new Float32Array(n), v = new Float32Array(n), o = new Int32Array(n);
+    for(let j=0,i=0;j<h2;j++) for(let u=0;u<w;u++,i++){ o[i] = (Math.min(H-1,j*2)*W+Math.min(W-1,u*2))*4; const p = m[o[i]+3]/255; a[i] = p*p*p+1e-4; b[i] = (1-p)**3+1e-4; }
+    const ma = hop(a,w,h2,r), mb = hop(b,w,h2,r);
+    for(let q=0;q<3;q++){ for(let i=0;i<n;i++){ t[i] = a[i]*d[o[i]+q]; v[i] = b[i]*d[o[i]+q]; } F[q] = hop(t,w,h2,r); B[q] = hop(v,w,h2,r); for(let i=0;i<n;i++){ F[q][i] /= ma[i]; B[q][i] /= mb[i]; } }
+    for(let j=0,i=0;j<H;j++) for(let u=0;u<W;u++,i+=4){ const p = m[i+3]/255; d[i+3] = m[i+3]; if(p<=.01 || p>=.99) continue; const g = Math.min(h2-1,j>>1)*w+Math.min(w-1,u>>1); for(let q=0;q<3;q++){ const f = F[q][g]; d[i+q] = f+p*(d[i+q]-p*f-(1-p)*B[q][g]); } }
+    y.putImageData(im,0,0); return lop;
+  }
   // Vẽ trọn một ảnh lên x: phông, người, phụ kiện. chon: {pk:[tên…], phong:{k,mau,anh}|null}
   function ghep(x, nguon, W, H, kq, chon){
     if(chon.phong && kq && kq.nen){
       x.drawImage(vePhong(chon.phong,W,H),0,0);
-      if(lop.width!==W || lop.height!==H){ lop.width = W; lop.height = H; } const y = lop.getContext('2d'); y.globalCompositeOperation = 'copy'; y.drawImage(nguon,0,0,W,H); y.globalCompositeOperation = 'destination-in'; y.imageSmoothingQuality = 'high'; y.drawImage(kq.nen,0,0,W,H); y.globalCompositeOperation = 'source-over'; x.drawImage(lop,0,0);
+      x.drawImage(nguoiSach(nguon,kq.nen,W,H),0,0);
     } else x.drawImage(nguon,0,0,W,H);
     if(kq && kq.mat) for(const f of kq.mat) for(const k of chon.pk) dat(x,f.o.x,f.o.y,f.co,f.g,y=>PHU_KIEN[k].ve(y,f.m));
   }

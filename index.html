@@ -1709,7 +1709,7 @@ function tatCam(){ if(pb.cam){ pb.cam.getTracks().forEach(t=>t.stop()); pb.cam =
 function stopPhoto(){ pb.luot++; pb.chay = false; tatCam(); if(pb.buoc==='chup') pb.buoc = 'dau'; }
 // Phụ kiện và phông nền nằm trong tệp riêng, chỉ tải khi mở Photobook. Tải hỏng thì phần chụp vẫn dùng bình thường.
 let THEM = null;
-const taiThem = () => taiThem.p = taiThem.p || new Promise((ok,hong)=>{ const e = document.createElement('script'); e.src = '/photobook-them.js?4'; e.onload = ok; e.onerror = () => { taiThem.p = null; e.remove(); hong(); }; document.head.append(e); }).then(()=>{ THEM = window.PBThem({dat:pbDat, tron:pbTron, net:pbNet, to:pbTo2, no:pbNo, oRo:pbORo, bongTuyet:pbBongTuyet, sao4:pbSao4, chau:pbChau, nhan:pbNhan, thongTuyet:pbThongTuyet, gay:pbGay, den:pbDen}); });
+const taiThem = () => taiThem.p = taiThem.p || new Promise((ok,hong)=>{ const e = document.createElement('script'); e.src = '/photobook-them.js?5'; e.onload = ok; e.onerror = () => { taiThem.p = null; e.remove(); hong(); }; document.head.append(e); }).then(()=>{ THEM = window.PBThem({dat:pbDat, tron:pbTron, net:pbNet, to:pbTo2, no:pbNo, oRo:pbORo, bongTuyet:pbBongTuyet, sao4:pbSao4, chau:pbChau, nhan:pbNhan, thongTuyet:pbThongTuyet, gay:pbGay, den:pbDen}); });
 const pbPK = () => Object.values(pb.pk).filter(Boolean);
 const pbNen = () => pb.phong==='goc' ? null : {k:pb.phong, mau:pb.mauPhong, anh:pb.anhPhong};
 const pbCan = () => ({mat:pbPK().length>0 || pb.chinh.moi>0, nguoi:pb.phong!=='goc'});
@@ -1862,7 +1862,7 @@ async function veKhung(){
   if(cv.width!==W || cv.height!==H){ cv.width = W; cv.height = H; cv.dataset.co = ''; }
   let lauHon = 0; const can = pbCan(), cho = setTimeout(()=>lan===veKhung.lan && trangThai('Đang xử lý ảnh, cậu chờ chút…'),300);
   try{ if((can.mat || can.nguoi || pb.chinh.min) && !THEM) await taiThem(); if(!cv.dataset.co) veTam(cv.getContext('2d'),k,kh,pb.anh,pbChu(kh)); if((can.nguoi && pb.anh.some(a=>!a.kq.nen)) || (can.mat && pb.anh.some(a=>!a.kq.mat))) lauHon = 1;
-    for(const [i,a] of pb.anh.entries()){ if(lauHon) trangThai((!can.mat || taiThem.mat) && (!can.nguoi || taiThem.nguoi) ? `Đang xử lý tấm ${i+1}/${pb.anh.length}…` : `Đang tải bộ nhận diện (khoảng ${can.nguoi?22:7} MB, chỉ lần đầu), cậu chờ chút…`); await lamAnh(a); if(can.mat) taiThem.mat = 1; if(can.nguoi) taiThem.nguoi = 1; await pbCho(0); if(lan!==veKhung.lan || !cv.isConnected) return; } }
+    for(const [i,a] of pb.anh.entries()){ if(lauHon) trangThai((!can.mat || taiThem.mat) && (!can.nguoi || taiThem.nguoi) ? `Đang xử lý tấm ${i+1}/${pb.anh.length}…` : `Đang tải bộ nhận diện (khoảng ${can.nguoi?40:7} MB, chỉ lần đầu), cậu chờ chút…`); await lamAnh(a); if(can.mat) taiThem.mat = 1; if(can.nguoi) taiThem.nguoi = 1; await pbCho(0); if(lan!==veKhung.lan || !cv.isConnected) return; } }
   catch(e){ console.warn(e); if(lan===veKhung.lan && cv.isConnected){ hongMay(); veKhung(); } return; } finally{ clearTimeout(cho); }
   if(lan!==veKhung.lan || !cv.isConnected) return;
   const thieu = pbPK().length ? pb.anh.map((a,i)=>a.kq.mat && !a.kq.mat.length ? i+1 : 0).filter(Boolean) : []; trangThai(thieu.length ? `Tấm ${thieu.join(', ')} không thấy rõ mặt nên chưa gắn được phụ kiện.` : '');
