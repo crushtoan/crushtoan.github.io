@@ -1,7 +1,7 @@
 // Giúp "Thi Điểm Cao" cài được như app và mở được khi mất mạng.
 // Sửa đề trong index.html thì KHÔNG cần đụng tệp này: có mạng là app luôn lấy bản mới nhất.
 // Chỉ tăng số VERSION khi thêm/bớt tệp trong danh sách ASSETS.
-const VERSION = 'v21';
+const VERSION = 'v22';
 const CACHE = 'tdc-' + VERSION;
 const PAGE = '/';
 const ASSETS = [
@@ -44,7 +44,7 @@ const ASSETS = [
   '/vendor/katex/katex.min.js',
   '/vendor/supabase/supabase.js',
   '/manifest.webmanifest',
-  '/photobook-them.js',
+  '/photobook/them.js',
   '/de/tsa-1.json',
   '/de/tsa-2.json',
   '/de/tsa-3.json',
@@ -162,13 +162,20 @@ function may(ev) {
 }
 
 // Phông chữ, bộ gõ công thức, biểu tượng: dùng bản đã lưu cho nhanh, đồng thời cập nhật ngầm.
+// Địa chỉ có số bản (?7) mà chưa lưu đúng số đó thì phải lấy từ mạng, kẻo trang mới chạy với tệp cũ; mất mạng mới dùng tạm bản đang có.
 function asset(ev) {
   const net = fetch(ev.request).then(async r => {
     if (r.ok) await (await caches.open(CACHE)).put(ev.request, r.clone());
     return r;
   });
   ev.waitUntil(net.catch(() => {}));
-  ev.respondWith(caches.open(CACHE).then(c => c.match(ev.request, {ignoreSearch: true})).then(saved => saved || net));
+  ev.respondWith((async () => {
+    const c = await caches.open(CACHE), saved = await c.match(ev.request);
+    if (saved) return saved;
+    const gan = await c.match(ev.request, {ignoreSearch: true});
+    if (!new URL(ev.request.url).search) return gan || net;
+    return net.then(r => r.ok ? r : gan || r, e => { if (gan) return gan; throw e; });
+  })());
 }
 
 // Nhắc ôn bài: máy chủ (api/remind-send.js) gửi tới, hiện thành thông báo trên điện thoại.
