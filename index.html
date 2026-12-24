@@ -277,7 +277,7 @@ html:has(body.exam-mode){overscroll-behavior-y:contain}
 .loi .rong .bt{margin:0;grid-row:1/3}.loi .rong .nm{align-self:end}.loi .rong .meta{align-self:start}
 .pb-kieu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .pb-kieu button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:14px 6px 10px;border-radius:12px;border:2px solid var(--line);font-weight:600;font-size:13.5px;white-space:nowrap}
-#pbRieng[hidden]{display:none}
+#pbRieng[hidden],[data-pb=sua][hidden]{display:none}
 .pb-kieu button[aria-pressed=true],.pb-khung button[aria-pressed=true]{border-color:var(--pri);background:var(--soft)}
 .pb-kieu svg{height:76px;max-width:100%;color:var(--pri)}
 .pb-may{position:relative;margin:0 auto 12px;border-radius:16px;overflow:hidden;background:#10131b;color:#fff}
@@ -303,6 +303,7 @@ html:has(body.exam-mode){overscroll-behavior-y:contain}
 .pb-mon>[aria-pressed=true]{border-color:var(--pri);background:var(--soft)}
 .pb-mon canvas,.pb-mon i,.pb-mon input[type=color]{display:grid;place-items:center;width:60px;height:60px;min-height:0;margin:0 auto 3px;border-radius:9px;padding:0;border:0;font-style:normal;font-size:24px;color:var(--mut);background:var(--bg)}
 .pb-mon span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pb-mon .an{position:absolute;width:1px;height:1px;opacity:0}
+.pb-sua{display:block;margin:0 auto;max-width:100%;max-height:46dvh;border-radius:12px;touch-action:none;cursor:crosshair}.pb-sua2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pb-chinh{display:grid;gap:2px;margin:8px 0}.pb-chinh label{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:10px;min-height:40px;font-size:14px;font-weight:600}.pb-chinh input{width:100%;accent-color:var(--pri);min-height:32px}
 #pbIn{display:none}
 @media print{body.in-anh{background:none}body.in-anh>*{display:none!important}body.in-anh>#pbIn{display:block!important;margin:0 auto;max-width:100%;max-height:98vh}}
@@ -1709,7 +1710,7 @@ function tatCam(){ if(pb.cam){ pb.cam.getTracks().forEach(t=>t.stop()); pb.cam =
 function stopPhoto(){ pb.luot++; pb.chay = false; tatCam(); if(pb.buoc==='chup') pb.buoc = 'dau'; }
 // Phụ kiện và phông nền nằm trong tệp riêng, chỉ tải khi mở Photobook. Tải hỏng thì phần chụp vẫn dùng bình thường.
 let THEM = null;
-const taiThem = () => taiThem.p = taiThem.p || new Promise((ok,hong)=>{ const e = document.createElement('script'); e.src = '/photobook-them.js?5'; e.onload = ok; e.onerror = () => { taiThem.p = null; e.remove(); hong(); }; document.head.append(e); }).then(()=>{ THEM = window.PBThem({dat:pbDat, tron:pbTron, net:pbNet, to:pbTo2, no:pbNo, oRo:pbORo, bongTuyet:pbBongTuyet, sao4:pbSao4, chau:pbChau, nhan:pbNhan, thongTuyet:pbThongTuyet, gay:pbGay, den:pbDen}); });
+const taiThem = () => taiThem.p = taiThem.p || new Promise((ok,hong)=>{ const e = document.createElement('script'); e.src = '/photobook-them.js?6'; e.onload = ok; e.onerror = () => { taiThem.p = null; e.remove(); hong(); }; document.head.append(e); }).then(()=>{ THEM = window.PBThem({dat:pbDat, tron:pbTron, net:pbNet, to:pbTo2, no:pbNo, oRo:pbORo, bongTuyet:pbBongTuyet, sao4:pbSao4, chau:pbChau, nhan:pbNhan, thongTuyet:pbThongTuyet, gay:pbGay, den:pbDen}); });
 const pbPK = () => Object.values(pb.pk).filter(Boolean);
 const pbNen = () => pb.phong==='goc' ? null : {k:pb.phong, mau:pb.mauPhong, anh:pb.anhPhong};
 const pbCan = () => ({mat:pbPK().length>0 || pb.chinh.moi>0, nguoi:pb.phong!=='goc'});
@@ -1723,12 +1724,12 @@ function khayHTML(){
   else if(!THEM) ds = '<p class="muted small" style="margin:0">Đang tải…</p>';
   else if(pb.tab==='pk') ds = `<div class="pb-mon" data-cuon>${nut('pk','','Bỏ hết',!pbPK().length,khong)}${noel1(THEM.PHU_KIEN).map(([k,v])=>nut('pk',k,v.t,pb.pk[v.loai]===k,`<canvas width="144" height="144" data-pk="${k}" aria-hidden="true"></canvas>`)).join('')}</div>`;
   else ds = `<div class="pb-mon" data-cuon>${nut('phong','goc','Nền thật',pb.phong==='goc',khong)}${noel1(THEM.PHONG).map(([k,v])=>nut('phong',k,v.t,pb.phong===k,`<canvas width="144" height="144" data-ph="${k}" aria-hidden="true"></canvas>`)).join('')}
-    <label class="o" data-sang="mau" aria-pressed="${pb.phong==='mau'}"><input type="color" id="pbMauPhong" value="${pb.mauPhong}"><span>Màu khác</span></label><label class="o" data-sang="anh" aria-pressed="${pb.phong==='anh'}"><input type="file" id="pbAnhPhong" accept="image/*" class="an"><i aria-hidden="true">+</i><span>Ảnh của cậu</span></label></div>`;
+    <label class="o" data-sang="mau" aria-pressed="${pb.phong==='mau'}"><input type="color" id="pbMauPhong" value="${pb.mauPhong}"><span>Màu khác</span></label><label class="o" data-sang="anh" aria-pressed="${pb.phong==='anh'}"><input type="file" id="pbAnhPhong" accept="image/*" class="an"><i aria-hidden="true">+</i><span>Ảnh của cậu</span></label></div><button class="btn ghost block" data-pb="sua" style="margin-top:10px" ${pb.phong==='goc'?'hidden':''}>Sửa chỗ cắt chưa đẹp</button>`;
   return `<div class="pb-tab">${Object.entries(T).map(([k,t])=>`<button data-pb="tab" data-v="${k}" aria-pressed="${k===pb.tab}">${t}</button>`).join('')}</div>${ds}<p class="small muted" id="pbTT" role="status" hidden style="margin:8px 0 0"></p>`;
 }
 function veKhay(){ const e = $('#pbKhay'); if(!e) return; e.innerHTML = khayHTML(); if(!THEM) taiThem().then(veKhay,()=>{ const p = $('#pbKhay p'); if(p) p.textContent = 'Chưa tải được phần này. Cậu kiểm tra mạng rồi mở lại nhé.'; });
   else { e.querySelectorAll('[data-pk]').forEach(c=>THEM.nutPK(c,c.dataset.pk)); e.querySelectorAll('[data-ph]').forEach(c=>THEM.nutPhong(c,{k:c.dataset.ph})); } }
-function danhDau(){ document.querySelectorAll('#pbKhay [aria-pressed]').forEach(b=>{ const {pb:a,v,sang} = b.dataset; b.setAttribute('aria-pressed', sang ? pb.phong===sang : a==='pk' ? (v?pbPK().includes(v):!pbPK().length) : a==='phong' ? pb.phong===v : a==='mau' ? pb.mau===v : pb.tab===v); }); }
+function danhDau(){ document.querySelectorAll('#pbKhay [aria-pressed]').forEach(b=>{ const {pb:a,v,sang} = b.dataset; b.setAttribute('aria-pressed', sang ? pb.phong===sang : a==='pk' ? (v?pbPK().includes(v):!pbPK().length) : a==='phong' ? pb.phong===v : a==='mau' ? pb.mau===v : pb.tab===v); }); const s = $('#pbKhay [data-pb=sua]'); if(s) s.hidden = pb.phong==='goc'; }
 function doiHieuUng(){ danhDau(); if(pb.buoc==='xong') veKhung(); }
 function openPhoto(){ go('photo'); renderPhoto(); taiThem().catch(()=>{}); }
 function renderPhoto(){
@@ -1755,7 +1756,7 @@ function veChup(){
       <div class="cho" id="pbChoCam">Đang mở camera. Máy hỏi thì cậu bấm Cho phép nhé.</div><div class="pb-dem" id="pbDem" aria-live="assertive"></div><div class="nhay" id="pbNhay"></div></div>`}
   <div id="pbNho">${pbNho()}</div>
   ${pb.tay?'<button class="btn plain block" data-pb="mo" style="background:var(--card)">Thử mở lại camera</button>':`<div class="pb-nut"><button class="btn plain" id="pbDoi" data-pb="doi" style="background:var(--card);display:none">Đổi camera</button><button class="btn" id="pbChay" data-pb="chay" disabled>${thieu.length===1?'Chụp':`Chụp ${thieu.length} tấm`}</button></div>`}
-  <p class="small muted" style="text-align:center;margin:10px 8px 0">Chụp xong cậu chọn phụ kiện, phông nền và màu ảnh.</p>`;
+  <p class="small muted" style="text-align:center;margin:10px 8px 0">Chụp xong cậu chọn phụ kiện, phông nền và màu ảnh. Đứng trước tường trơn thì đổi phông đẹp nhất.</p>`;
 }
 async function moCam(){
   tatCam(); const luot = ++pb.luot; pb.chay = false; pb.tay = false; pb.buoc = 'chup'; renderPhoto(); window.scrollTo(0,0);
@@ -1910,9 +1911,37 @@ function photoClick(a, v){
   else if(a==='mau'){ pb.mau = v; doiHieuUng(); }
   else if(a==='dep' || a==='boChinh'){ Object.assign(pb.chinh, {sang:0,tp:0,am:0,dam:0,min:0,moi:0}, a==='dep'?{sang:8,min:55,moi:35}:{}); if(a==='boChinh') pb.mau = 'goc'; document.querySelectorAll('[data-chinh]').forEach(i=>{ i.value = pb.chinh[i.dataset.chinh]; }); doiHieuUng(); }
   else if(a==='khung' || a==='hoaTiet'){ pb[a] = v; if(a==='hoaTiet') veHinhNho('rieng'); document.querySelectorAll(`#v-photo [data-pb="${a}"]`).forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v)); $('#pbRieng').hidden = pb.khung!=='rieng'; veKhung(); }
+  else if(a==='sua'){ if(pb.anh.some(t=>!t.kq.nen)) toast('Cậu chờ ảnh xử lý xong đã nhé.'); else moSua(); }
+  else if(a==='suaTam'){ sua.i = Number(v); veSua(); }
+  else if(a==='suaKieu'){ sua.lay = v==='lay'; veSua(); }
+  else if(a==='suaLui'){ const l = sua.lui.pop(); if(l){ l.a.kq.nen.getContext('2d').putImageData(l.d,0,0); sua.i = Math.max(0,pb.anh.indexOf(l.a)); veSua(); suaXong(l.a); } }
   else if(a==='in') inPhoto();
   else if(a==='luu' || a==='gui') luuPhoto(a==='gui');
 }
+/* Tô tay sửa vết cắt: sửa thẳng lên mặt nạ người (kq.nen) của từng tấm, nên đổi phông khác vẫn giữ nét đã sửa */
+const sua = {i:0, lay:false, co:7, lui:[], net:null};
+function moSua(){
+  sua.i = 0; sua.lay = false; sua.lui = []; sua.net = null;
+  modal(`<h2>Sửa chỗ cắt chưa đẹp</h2><div class="pb-tab pb-sua2">${[['xoa','Xoá nền thừa'],['lay','Lấy lại phần mất']].map(([k,t])=>`<button data-pb="suaKieu" data-v="${k}">${t}</button>`).join('')}</div>
+    <canvas id="pbSua" class="pb-sua" role="img" aria-label="Ảnh đang sửa"></canvas><p class="small muted" id="pbSuaTT" style="margin:8px 0 0;text-align:center"></p>
+    <div class="pb-chinh"><label>Cỡ bút<input type="range" id="pbCo" min="2" max="20" value="${sua.co}"></label></div>
+    <div class="chips">${pb.anh.map((_,i)=>`<button class="chip" data-pb="suaTam" data-v="${i}">Tấm ${i+1}</button>`).join('')}</div>
+    <div class="row"><button class="btn plain" data-pb="suaLui">Hoàn tác</button><button class="btn" data-close>Xong</button></div>`);
+  const c = $('#pbSua'), cho = ev => { const r = c.getBoundingClientRect(); return {x:(ev.clientX-r.left)/r.width, y:(ev.clientY-r.top)/r.height}; };
+  c.onpointerdown = ev => { if(sua.net || ev.button>0) return; ev.preventDefault(); try{ c.setPointerCapture(ev.pointerId); }catch(e){} const a = pb.anh[sua.i], n = a.kq.nen, p = cho(ev); if(sua.lui.push({a, d:n.getContext('2d').getImageData(0,0,n.width,n.height)})>20) sua.lui.shift(); sua.net = {id:ev.pointerId, a, p}; toSua(p); };
+  c.onpointermove = ev => { if(sua.net && sua.net.id===ev.pointerId) toSua(cho(ev)); };
+  c.onpointerup = c.onpointercancel = ev => { if(!sua.net || sua.net.id!==ev.pointerId) return; const {a} = sua.net; sua.net = null; veSua(); suaXong(a); };
+  veSua();
+}
+function toSua(p){ const s = sua.net; THEM.toNen(s.a.kq.nen,s.p,p,sua.co/100,sua.lay); s.p = p; if(!sua.cho) sua.cho = requestAnimationFrame(()=>{ sua.cho = 0; veSua(p); }); }
+function veSua(but){
+  const c = $('#pbSua'), a = pb.anh[sua.i]; if(!c || !a) return; const W = a.goc.width, H = a.goc.height; if(c.width!==W || c.height!==H){ c.width = W; c.height = H; }
+  const x = c.getContext('2d'); THEM.xemSua(x,a.goc,a.kq.nen,pbNen(),sua.lay?.4:0);
+  if(but && sua.net){ x.strokeStyle = '#fff'; x.lineWidth = W/160; x.shadowColor = '#000'; x.shadowBlur = W/100; x.beginPath(); x.arc(but.x*W,but.y*H,sua.co/200*W,0,7); x.stroke(); x.shadowBlur = 0; x.shadowColor = 'transparent'; }
+  $('#pbSuaTT').textContent = sua.lay ? 'Tô lên phần người đang mờ để hiện lại.' : 'Tô lên chỗ nền còn sót để xoá.';
+  document.querySelectorAll('#sheet [data-pb]').forEach(b=>{ const d = b.dataset; if(d.pb==='suaTam') b.setAttribute('aria-pressed',Number(d.v)===sua.i); if(d.pb==='suaKieu') b.setAttribute('aria-pressed',(d.v==='lay')===sua.lay); if(d.pb==='suaLui') b.disabled = !sua.lui.length; });
+}
+function suaXong(a){ a.khoa = ''; pb.file = null; clearTimeout(pb.h); pb.h = setTimeout(veKhung,300); }
 document.addEventListener('change', ev => { if(ev.target.id==='pbTep') nhanTep(ev.target); if(ev.target.id==='pbAnhPhong') nhanPhong(ev.target); });
 async function nhanPhong(inp){
   const f = inp.files[0]; if(!f) return; const url = URL.createObjectURL(f), im = new Image();
@@ -1920,6 +1949,7 @@ async function nhanPhong(inp){
   catch(e){ toast('Máy không đọc được ảnh này.'); } URL.revokeObjectURL(url);
 }
 document.addEventListener('input', ev => { if(ev.target.id==='pbChu'){ pb.chu = ev.target.value; veKhung(); }
+  if(ev.target.id==='pbCo') sua.co = Number(ev.target.value);
   if(ev.target.id==='pbMauPhong'){ pb.mauPhong = ev.target.value; pb.phong = 'mau'; clearTimeout(pb.h); pb.h = setTimeout(doiHieuUng,120); }
   if(ev.target.dataset && ev.target.dataset.chinh){ pb.chinh[ev.target.dataset.chinh] = Number(ev.target.value); clearTimeout(pb.h); pb.h = setTimeout(doiHieuUng,160); }
   if(ev.target.id==='pbMauRieng'){ pb.mauRieng = ev.target.value; veHinhNho('rieng'); veKhung(); } });
