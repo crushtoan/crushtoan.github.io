@@ -93,7 +93,7 @@ async function main() {
     { regex: '^/(index\\.html|sw\\.js)?$', headers: { 'Cache-Control': 'no-cache' } },
     // Trang ở địa chỉ cũ hỏi tệp này để biết địa chỉ mới có đang chạy không
     { regex: '^/doi-nha\\.json$', headers: { 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': 'https://crushtoan.github.io' } },
-    { regex: '^/vendor/', headers: { 'Cache-Control': 'public, max-age=604800' } },
+    { regex: '^/vendor/.*$', headers: { 'Cache-Control': 'public, max-age=604800' } },
   ];
   const { name } = await goi('POST', `${API}/sites/${SITE}/versions`, JSON.stringify({ config: { headers } }));
   const { uploadRequiredHashes: can = [], uploadUrl } = await goi('POST', `${API}/${name}:populateFiles`, JSON.stringify({ files }));

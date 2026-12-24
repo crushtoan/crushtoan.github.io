@@ -96,7 +96,7 @@ Có khoá này thì gặp bài phải tính toán, Crush hỏi các mẫu AI l�
 5. Bấm **Deploy**. Xong, mở **Settings → Domains** của dự án xem địa chỉ có đúng là `crushtoangithubio.vercel.app` không.
    ⚠️ Nếu Vercel đặt tên khác (ví dụ `crushtoan-abc.vercel.app` vì tên bị trùng), báo Claude để sửa một dòng trong `index.html`.
 
-> Web cũng chạy đầy đủ ở `crushtoangithubio.vercel.app`, nhưng địa chỉ chính để gửi học sinh là `crushtoan.github.io`.
+> Web cũng chạy đầy đủ ở `crushtoangithubio.vercel.app`, nhưng địa chỉ chính để gửi học sinh là `crushtoan.web.app`.
 
 ## Bước 5. Thử ngay
 
@@ -134,7 +134,7 @@ Cùng một địa chỉ, web tự chọn theo bề rộng cửa sổ: từ 1000
 
 ## Cài như app trên điện thoại
 
-Học sinh mở `https://crushtoan.github.io`, bấm **Cài** ở thẻ "Cài app vào điện thoại" (Bảng tin hoặc Hồ sơ).
+Học sinh mở `https://crushtoan.web.app`, bấm **Cài** ở thẻ "Cài app vào điện thoại" (Bảng tin hoặc Hồ sơ).
 
 - **Android (Chrome)**: hiện hộp cài đặt, bấm đồng ý là xong.
 - **iPhone (Safari)**: Apple không cho cài bằng một nút, nên trang hiện 3 bước: **Chia sẻ → Thêm vào MH chính → Thêm**.
@@ -213,7 +213,7 @@ Làm một lần, xong thì mỗi lần sửa web là địa chỉ này tự c�
 4. Vào **Actions → Đưa web lên crushtoan.web.app → Run workflow**.
 
 - **Hạn mức:** 10 GB tải mỗi tháng, vượt thì địa chỉ này tắt tới đầu tháng sau. Máy mới tốn khoảng 0,6 MB, mỗi lần mở lại khoảng 0,1 MB. Đề, phông chữ và bộ tách nền của Photobook được tải từ `crushtoan.github.io` cho đỡ tốn, nên **đừng xoá địa chỉ cũ**.
-- **Chuyển học sinh sang địa chỉ mới:** đổi `CHUYEN:false` thành `CHUYEN:true` ở đầu `index.html`, chỉ làm sau khi đã mở thử địa chỉ mới. Khi đó link cũ mở bằng trình duyệt tự sang địa chỉ mới, mang theo điểm trên máy. Em đã đăng nhập thì đăng nhập lại một lần. App đã cài vẫn chạy ở địa chỉ cũ. Địa chỉ mới bị tắt thì học sinh ở lại địa chỉ cũ.
+- **Chuyển học sinh sang địa chỉ mới:** đang bật (`CHUYEN:true` ở đầu `index.html`, đổi thành `false` là tắt). Link cũ mở bằng trình duyệt tự sang địa chỉ mới, mang theo điểm trên máy. Em đã đăng nhập thì đăng nhập lại một lần. App đã cài vẫn chạy ở địa chỉ cũ. Địa chỉ mới bị tắt thì học sinh ở lại địa chỉ cũ.
 
 ## Giới hạn của các gói miễn phí (nên biết)
 
@@ -225,7 +225,7 @@ Làm một lần, xong thì mỗi lần sửa web là địa chỉ này tự c�
 - **Quy tắc riêng của SGK** (quy tròn số gần đúng, tứ phân vị, phương sai, kí hiệu…): nằm ở `QUY_UOC` trong `api/_kien-thuc.js`. Crush làm khác SGK ở dạng nào thì thêm một dòng ở đó.
 - **Bài tính toán**: hỏi mẫu Qwen của Groq trước. Qwen hết lượt thì mẫu gpt-oss của Groq giải nháp, rồi AI của Cloudflare viết lại thành lời giảng.
 - **Khi nào Crush suy nghĩ kĩ**: tin nhắn có ảnh, có số hoặc có chữ như "giải", "tính", "tìm" (`RE_TINH` trong `api/chat.js`). Câu khác thì trả lời nhanh để đỡ tốn lượt.
-- **Tên miền**: miễn phí là `crushtoan.github.io`. Muốn tên riêng như `crushtoan.vn` thì phải mua (khoảng vài trăm nghìn/năm) rồi gắn vào Vercel.
+- **Tên miền**: miễn phí là `crushtoan.web.app`. Muốn tên riêng như `crushtoan.vn` thì phải mua (khoảng vài trăm nghìn/năm) rồi gắn vào Vercel.
 
 ## Đấu Toán 60 giây và chia sẻ
 
@@ -239,7 +239,7 @@ Làm một lần, xong thì mỗi lần sửa web là địa chỉ này tự c�
 
 Học sinh mở camera ngay trên web, máy đếm ngược và chụp liên tục, rồi tự ghép thành một tấm để lưu, gửi hoặc in.
 
-- Link mở thẳng: `https://crushtoan.github.io/?photobook`.
+- Link mở thẳng: `https://crushtoan.web.app/?photobook`.
 - Ảnh chỉ nằm trên máy của em, không gửi lên máy chủ. Đóng web là ảnh chưa lưu sẽ mất.
 - Máy không cho web mở camera (thường gặp khi mở trong Zalo, Messenger) thì em chụp từng tấm bằng camera của máy.
 - Em chụp ảnh thường trước. Chụp xong mới gắn phụ kiện bám theo khuôn mặt, đổi phông nền sau lưng (có thể lấy ảnh của em), chọn màu ảnh, kéo thanh chỉnh màu, mịn da, môi và má hồng. Cố ý không có bóp mặt, phóng to mắt.
