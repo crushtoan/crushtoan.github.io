@@ -97,11 +97,11 @@ window.PBThem = h => {
   }
   // Mỗi lúc chỉ nhận diện một ảnh; truc = đang xem trực tiếp từ camera
   const tim = (...a) => hang = hang.catch(()=>{}).then(()=>timMot(...a));
-  async function timMot(cv, canMat, canNguoi, truc){
+  async function timMot(cv, canMat, canNguoi, truc, canh){
     const kieuMoi = truc?'VIDEO':'IMAGE'; await taiMay(canMat,canNguoi,kieuMoi); await doiKieu(kieuMoi);
     const kq = {}, t = performance.now();
-    if(canMat){ const f = await mat; kq.mat = truc ? f.detectForVideo(cv,t).faceLandmarks.map(p=>khungMat(p,cv.width,cv.height)) : timKy(f,cv); }
-    if(canNguoi){ const s = await nguoi, r = truc?s.segmentForVideo(cv,t):s.segment(cv), k = r.confidenceMasks[0]; kq.nen = matNa(k.getAsFloat32Array(),k.width,k.height,truc?null:cv); r.close(); }
+    if(canMat){ const f = await mat; kq.mat = truc ? giuMat(f.detectForVideo(cv,t).faceLandmarks.map(p=>khungMat(p,cv.width,cv.height)),t) : timKy(f,cv); }
+    if(canNguoi){ const s = await nguoi, r = truc?s.segmentForVideo(cv,t):s.segment(cv), k = r.confidenceMasks[0], a = k.getAsFloat32Array(), n = canh && doiCanh(canh,cv,a,k.width,k.height,truc,t); kq.nen = n ? matNa(n,canh.W,canh.H,truc?null:cv) : matNa(a,k.width,k.height,truc?null:cv); r.close(); }
     return kq;
   }
   // Ảnh chụp xong: tìm thêm trong từng phần ảnh phóng to, vì chụp nhóm thì mặt nhỏ dễ bị sót
@@ -112,12 +112,61 @@ window.PBThem = h => {
     for(const v of [0,H-a]) for(const u of [0,(W-a)/2,W-a]){ x.drawImage(cv,u,v,a,a,0,0,a,a); gom(f.detect(o).faceLandmarks,u,v,[a,a]); }
     return ds.slice(0,8);
   }
+  // Mặt bị tay che hay cử động nhanh thì có khung hình không nhận ra: giữ chỗ cũ thêm chốc lát cho phụ kiện khỏi nháy
+  let matCu = [];
+  function giuMat(ds, t){
+    const con = matCu.filter(m=>t-m.luc<350 && !ds.some(n=>Math.hypot(n.o.x-m.o.x,n.o.y-m.o.y)<140*Math.max(n.co,m.co)));
+    ds.forEach(m=>{ m.luc = t; }); return matCu = [...ds,...con];
+  }
+
+  /* Bộ tách người hay bỏ sót bàn tay đang đưa lên hoặc đang cử động. Camera thường đứng yên, nên máy nhớ dần cảnh phía sau:
+     chỗ nào khác hẳn cảnh đã nhớ và dính liền với người thì cũng là người. Camera bị xê dịch thì bỏ phần nhớ, học lại từ đầu. */
+  const taoCanh = (w,h2) => { const W = 256, H = Math.round(256*h2/w), n = W*H; return {W, H, mau:new Float32Array(n*3), dem:new Uint8Array(n), khac:new Float32Array(n), truoc:null, luc:0, cv:xuong(W,H)}; };
+  const chepCanh = c => ({...c, mau:c.mau.slice(), dem:c.dem.slice(), khac:c.khac.slice(), cv:xuong(c.W,c.H)});
+  // Em chọn phông sau khi chụp: học cảnh nền từ các khung hình nhỏ đã giữ trong lúc mở camera
+  const hocCanh = ds => ds.canh = ds.canh || (hang = hang.catch(()=>{}).then(async()=>{ await taiMay(false,true,'IMAGE'); await doiKieu('IMAGE'); const s = await nguoi, C = taoCanh(ds[0].width,ds[0].height); let t = 1;
+    for(let v=0;v<Math.ceil(26/ds.length);v++) for(const c of ds){ const r = s.segment(c), k = r.confidenceMasks[0]; doiCanh(C,c,k.getAsFloat32Array(),k.width,k.height,true,t+=100); r.close(); } return C; }));
+  function doiCanh(C, anh, f, fw, fh, hoc, luc){
+    const {W,H,mau,dem} = C, n = W*H, x = C.cv.getContext('2d',{willReadFrequently:true}); x.drawImage(anh,0,0,W,H);
+    const d = x.getImageData(0,0,W,H).data, a = new Float32Array(n), ro = 12;
+    for(let y=0;y<H;y++){ const v = Math.min(fh-1,Math.max(0,(y+.5)*fh/H-.5)), v0 = v|0, v1 = Math.min(fh-1,v0+1), t = v-v0; for(let i=0;i<W;i++){ const u = Math.min(fw-1,Math.max(0,(i+.5)*fw/W-.5)), u0 = u|0, u1 = Math.min(fw-1,u0+1), s = u-u0; a[y*W+i] = (f[v0*fw+u0]*(1-s)+f[v0*fw+u1]*s)*(1-t)+(f[v1*fw+u0]*(1-s)+f[v1*fw+u1]*s)*t; } }
+    // Camera tự chỉnh sáng: cân lại độ sáng theo phần nền trước khi so
+    const S = [0,0,0], M = [0,0,0]; let biet = 0;
+    for(let i=0;i<n;i++) if(dem[i]>=ro && a[i]<.1){ biet++; for(let k=0;k<3;k++){ S[k] += d[i*4+k]; M[k] += mau[i*3+k]; } }
+    const dt = C.luc ? Math.min(.2,(luc-C.luc)/1000) : 0, dung = biet>n*.08, g = [0,1,2].map(k=>dung?Math.min(1.7,Math.max(.6,(M[k]+n*.05)/(S[k]+n*.05))):1), k2 = new Float32Array(n);
+    if(dung) for(let y=0;y<H;y++) for(let i=0;i<W;i++){ const j = y*W+i; if(dem[j]<ro) continue; const R = d[j*4]*g[0], G = d[j*4+1]*g[1], B = d[j*4+2]*g[2]; let be = 1e9;
+      for(let q=0;q<5;q++){ const u = i+(q===1?1:q===2?-1:0), v = y+(q===3?1:q===4?-1:0), o = v*W+u; if(u<0||v<0||u>=W||v>=H||dem[o]<ro) continue; const r = R-mau[o*3], e = G-mau[o*3+1], b = B-mau[o*3+2], l = (r+e+b)/3, c = Math.abs(r-l)+Math.abs(e-l)+Math.abs(b-l), z = Math.abs(l)*(l<0?.7:1)+c*1.3; if(z<be) be = z; } k2[j] = be; }
+    const kh = dung ? hop(k2,W,H,1) : k2, O = new Uint8Array(24), T = new Uint16Array(24), D = new Uint16Array(24);
+    if(dung){ for(let y=0;y<H;y++) for(let i=0;i<W;i++){ const j = y*W+i, o = (y*4/H|0)*6+(i*6/W|0); if(dem[j]>=ro && a[j]<.1){ T[o]++; if(kh[j]>26) D[o]++; } }
+      let co = 0, doi = 0; for(let o=0;o<24;o++) if(T[o]>40){ co++; if(D[o]>T[o]*.1) doi++; } O[0] = co>3 && doi>co*.55; }
+    if(O[0]){ if(hoc){ C.lech = (C.lech||0)+dt; if(C.lech>.35){ dem.fill(0); C.khac.fill(0); C.lech = 0; } C.luc = luc; } return a; }
+    C.lech = 0;
+    // Lan từ người ra những chỗ khác cảnh nền
+    const noi = new Uint8Array(n), hang2 = new Int32Array(n); let dau = 0, cuoi = 0;
+    if(dung){ for(let i=0;i<n;i++) if(a[i]>.5){ noi[i] = 1; hang2[cuoi++] = i; }
+      while(dau<cuoi){ const j = hang2[dau++], i = j%W; for(const o of [i?j-1:-1,i<W-1?j+1:-1,j-W,j+W]) if(o>=0 && o<n && !noi[o] && (kh[o]>20 || a[o]>.3)){ noi[o] = 1; hang2[cuoi++] = o; } }
+      // Bàn tay rời khỏi thân trong khung hình (cánh tay nằm ngoài khung): nhận cả mảng khác nền đủ lớn và khác rõ
+      const qua = new Uint8Array(n); for(let i=0;i<n;i++) if(kh[i]>30 && !noi[i] && !qua[i]){ dau = 0; cuoi = 1; hang2[0] = i; qua[i] = 1; let tong = 0;
+        while(dau<cuoi){ const j = hang2[dau++], u = j%W; tong += kh[j]; for(const o of [u?j-1:-1,u<W-1?j+1:-1,j-W,j+W]) if(o>=0 && o<n && !noi[o] && !qua[o] && kh[o]>22){ qua[o] = 1; hang2[cuoi++] = o; } }
+        if(cuoi>n*.008 && tong/cuoi>38) for(let q=0;q<cuoi;q++) noi[hang2[q]] = 1; } }
+    const ra = new Float32Array(n);
+    for(let i=0;i<n;i++){ let v = a[i]; if(dung && dem[i]>=ro){ if(noi[i]) v = Math.max(v,Math.min(1,(kh[i]-12)/22)); if(kh[i]<9 && a[i]<.85) v *= kh[i]/9; } ra[i] = v; }
+    if(dung){ const tb = hop(ra,W,H,2); for(let i=0;i<n;i++) if(tb[i]>.5) ra[i] = Math.max(ra[i],Math.min(1,(tb[i]-.5)/.2)); }   // lấp các vết nứt nhỏ trong bàn tay
+    if(hoc){ const gan = hop(a,W,H,3);
+      for(let i=0;i<n;i++){ const p = i*4, q = i*3; if(a[i]<.12 && gan[i]<.12 && !(noi[i] && kh[i]>20)){
+          const l = Math.abs(d[p]*g[0]-mau[q])+Math.abs(d[p+1]*g[1]-mau[q+1])+Math.abs(d[p+2]*g[2]-mau[q+2]);
+          if(!dem[i] || (dem[i]<ro && l>60)){ mau[q] = d[p]*g[0]; mau[q+1] = d[p+1]*g[1]; mau[q+2] = d[p+2]*g[2]; dem[i] = 1; } else { const e = dem[i]<ro?.25:.05; for(let k=0;k<3;k++) mau[q+k] += (d[p+k]*g[k]-mau[q+k])*e; if(dem[i]<ro) dem[i]++; } C.khac[i] = 0; }
+        else if(dem[i]>=ro && a[i]<.25 && kh[i]>20 && C.truoc && Math.abs(d[p]-C.truoc[p])+Math.abs(d[p+1]-C.truoc[p+1])+Math.abs(d[p+2]-C.truoc[p+2])<24){ C.khac[i] += dt; if(C.khac[i]>3){ dem[i] = 0; C.khac[i] = 0; } } else C.khac[i] = Math.max(0,C.khac[i]-dt); }
+      C.truoc = d; C.luc = luc; }
+    return ra;
+  }
+
   // Mặt nạ người. Ảnh chụp xong thì gọt mép theo ảnh thật (guided filter) cho tóc và vai gọn hơn.
   function matNa(f, w, h2, anh){
     let a = f, W = w, H = h2;
     if(anh){ const k = Math.min(1,400/Math.max(w,h2)); W = Math.round(w*k); H = Math.round(h2*k); const c = xuong(W,H), x = c.getContext('2d',{willReadFrequently:true}); x.drawImage(anh,0,0,W,H); const d = x.getImageData(0,0,W,H).data, I = new Float32Array(W*H), p = new Float32Array(W*H);
       for(let y=0;y<H;y++) for(let i=0;i<W;i++){ const j = y*W+i; I[j] = (.3*d[j*4]+.59*d[j*4+1]+.11*d[j*4+2])/255; p[j] = f[Math.min(h2-1,Math.round((y+.5)/k-.5))*w+Math.min(w-1,Math.round((i+.5)/k-.5))]; } a = locMep(I,p,W,H,Math.max(3,Math.round(W/60)),.0008); }
-    const c = xuong(W,H), x = c.getContext('2d'), im = x.createImageData(W,H), [lo,hi] = anh?[.32,.72]:[.35,.75];
+    const c = xuong(W,H), x = c.getContext('2d'), im = x.createImageData(W,H), [lo,hi] = anh?[.35,.72]:[.3,.68];
     for(let i=0;i<W*H;i++){ const t = Math.min(1,Math.max(0,(a[i]-lo)/(hi-lo))); im.data[i*4+3] = 255*t*t*(3-2*t); } x.putImageData(im,0,0); return c;
   }
   function xuong(w,h2){ const c = document.createElement('canvas'); c.width = w; c.height = h2; return c; }
@@ -159,5 +208,5 @@ window.PBThem = h => {
   function nutPK(cv, k){ const x = cv.getContext('2d'), v = PHU_KIEN[k]; x.clearRect(0,0,cv.width,cv.height); x.save(); x.translate(cv.width/2,cv.height*(v.loai==='dau'?.66:.47)); const c = cv.width/(v.loai==='dau'?345:270); x.scale(c,c);
     x.fillStyle = '#f8d9c0'; x.beginPath(); x.ellipse(0,20,100,125,0,0,7); x.fill(); if(v.loai!=='mat') for(const a of [-44,44]) tron(x,a,2,8,'#4a3a35'); net(x,'M-20 78Q0 94 20 78','#b8605a',6); v.ve(x,{tren:-98, lech:0, mui:{x:0,y:42}, ma:[{x:-60,y:46},{x:60,y:46}]}); x.restore(); }
   function nutPhong(cv, chon){ cv.getContext('2d').drawImage(vePhong(chon,cv.width,cv.height),0,0); }
-  return {PHU_KIEN, PHONG, tim, lamDep, ghep, nutPK, nutPhong};
+  return {PHU_KIEN, PHONG, tim, taoCanh, chepCanh, hocCanh, lamDep, ghep, nutPK, nutPhong};
 };
