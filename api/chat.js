@@ -18,7 +18,7 @@ const RE_TINH = /\d|[=<>√∫^+]|(?<!\p{L})(?:giải(?! thích| lao| trí)|tín
 const RE_VAN = /(?<!\p{L})(?:sao|vậy|thế nào|lớn hơn|nhỏ hơn|đúng|sai|phải không|nếu|còn)(?!\p{L})/iu;
 const laTinh = m => Boolean(m && (m.image || RE_TINH.test(m.content)));
 export const canNghi = (m, truoc = []) => laTinh(m) || Boolean(m && RE_VAN.test(m.content) && truoc.some(x => x.role === 'user' && laTinh(x)));
-// Bài tính toán hỏi Qwen trước. Qwen hết lượt thì gpt-oss giải nháp, rồi Gemma đọc nháp và giảng lại (gpt-oss giảng khô, Gemma tự tính hay sai).
+// Bài tính toán hỏi Qwen trước. Qwen hết lượt thì gpt-oss (ở Groq, rồi ở Cloudflare) giải nháp, rồi Gemma đọc nháp và giảng lại (gpt-oss giảng khô, Gemma tự tính hay sai).
 const DAN_NHAP = 'Bạn giải Toán THPT Việt Nam, viết nháp cho một gia sư dùng. Giải thật chính xác điều học sinh hỏi ở tin nhắn cuối (học sinh đưa bài làm hoặc đáp số thì kiểm tra xem đúng hay sai, sai ở đâu; xin bài tương tự thì ra một bài kèm đáp số). Tự kiểm tra lại đáp số. Chỉ ghi các bước, phép tính và đáp số, ngắn gọn, không chào hỏi.';
 const dungNhap = nhap => `LỜI GIẢI NHÁP (đáp số đã được kiểm tra; học sinh không nhìn thấy)
 ${nhap}
@@ -56,7 +56,8 @@ export default async function handler(req, res) {
     const text = m.content || 'Giải giúp tớ bài trong ảnh này.';
     return { role: m.role, content: m.image ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: m.image } }] : text };
   });
-  const opt = { chat: true, nghi: canNghi(msgs[msgs.length - 1], ganDay(msgs).slice(0, -1)) }, detail = [];
+  const chung = { chat: true, han: Date.now() + 140000, tatGroq: body.thu === 'khong-groq' };
+  const opt = { ...chung, nghi: canNghi(msgs[msgs.length - 1], ganDay(msgs).slice(0, -1)) }, detail = [];
   // Thử một mẫu AI mới trên máy chủ thật: trả lời bằng đúng mẫu đó, kèm thời gian và số token.
   if (typeof body.thu === 'string' && Object.hasOwn(MAU_THU, body.thu)) {
     const t0 = Date.now();
@@ -65,11 +66,11 @@ export default async function handler(req, res) {
   }
   // Bài có ảnh thì hoiAI tự hỏi Qwen trước. Không xin được nháp thì để Gemma tự suy nghĩ.
   if (opt.nghi && coGroq() && !messages.some(m => typeof m.content !== 'string')) {
-    const q = await hoiAI([{ role: 'system', content: system }, ...messages], { chat: true, qwen: true });
+    const q = await hoiAI([{ role: 'system', content: system }, ...messages], { ...chung, qwen: true });
     if (q.text) return res.status(200).json({ text: chuanCongThuc(q.text), model: q.model, detail: q.detail });
     detail.push(...(q.detail || []));
     // Đang xem lại một câu trong đề thì nháp cần cả đề và đáp án nằm trong lời dặn của trang.
-    const n = await hoiAI([{ role: 'system', content: DAN_NHAP + '\n\n' + (body.hoc?.de ? system : kienThuc) }, ...messages], { chat: true, nhap: true, temperature: 0.2 });
+    const n = await hoiAI([{ role: 'system', content: DAN_NHAP + '\n\n' + (body.hoc?.de ? system : kienThuc) }, ...messages], { ...chung, nhap: true, temperature: 0.2 });
     detail.push(...(n.detail || []));
     if (n.text) { system += '\n\n' + dungNhap(chuanCongThuc(n.text)); opt.nghi = false; opt.temperature = 0.2; detail.push('nháp ' + n.model); }
     else opt.boGroq = true;
