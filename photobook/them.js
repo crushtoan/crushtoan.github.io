@@ -74,14 +74,16 @@ window.PBThem = h => {
 
   /* ---------- Nhận diện (MediaPipe, chạy trên máy) ---------- */
   let mat = null, nguoi = null, ki = null, tai = null, hang = Promise.resolve();
-  const G = '/vendor/mediapipe/';
+  // Ở crushtoan.web.app thì tải các bộ nặng này từ địa chỉ cũ, vì chỗ mới chỉ cho tải 10 GB mỗi tháng
+  const KHO = /\.web\.app$/.test(location.hostname) ? 'https://crushtoan.github.io' : location.origin;
+  const G = KHO+'/vendor/mediapipe/';
   /* MODNet chạy bằng onnxruntime-web, trong luồng riêng để trang không bị đứng. Trả về null thì chỉ dùng hai bộ kia.
      Tải hỏng thì lần sau thử lại; máy chạy không nổi (lỗi hoặc quá 45 giây) thì thôi hẳn cho tới khi mở lại trang. */
   let mayNet = null;
   const cho = p => Promise.race([p,new Promise((_,hong)=>setTimeout(()=>hong(new Error('Quá 45 giây')),45000))]);
   const boNet = e => { console.warn(e); mayNet = Promise.resolve(null); return null; };
   function taiNet(){
-    const N = new URL('/vendor/tachnen/',location.href).href, lay = t => fetch(N+t).then(r=>{ if(!r.ok) throw new Error(t+' '+r.status); return r.arrayBuffer(); });
+    const N = KHO+'/vendor/tachnen/', lay = t => fetch(N+t).then(r=>{ if(!r.ok) throw new Error(t+' '+r.status); return r.arrayBuffer(); });
     return mayNet = mayNet || Promise.all([import(N+'ort.wasm.min.mjs'),lay('modnet.onnx'),lay('ort-wasm-simd-threaded.wasm')]).then(([O,m,w])=>{
       Object.assign(O.env.wasm,{wasmPaths:N, wasmBinary:w, numThreads:1, proxy:true}); return cho(O.InferenceSession.create(new Uint8Array(m),{executionProviders:['wasm']})).then(may=>({O,may})).catch(boNet);
     }, e=>{ console.warn(e); mayNet = null; return null; });
