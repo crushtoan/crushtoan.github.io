@@ -83,8 +83,26 @@ function askGroq(b, messages, opt, ms) {
   });
 }
 
+// Các mẫu đang được thử nghiệm (xem mục "Thử mẫu AI mới" trong HUONG-DAN.md): chỉ chạy khi câu hỏi gửi kèm đúng tên, học sinh không gặp.
+// cong: gọi qua Vercel AI Gateway, dùng tiền tặng miễn phí hằng tháng, xác nhận bằng mã OIDC mà Vercel tự gửi kèm mỗi lần chạy.
+export const MAU_THU = {
+  'cf-glm': { model: '@cf/zai-org/glm-4.7-flash', ms: 100000, nghi: true },
+  'cf-oss': { model: '@cf/openai/gpt-oss-120b', ms: 60000, nghi: true },
+  'cong-qwen4': { cong: true, model: 'alibaba/qwen4-35b-a3b', ms: 100000, nghi: true },
+  'cong-deepseek': { cong: true, model: 'deepseek/deepseek-v4.1-flash', ms: 100000, nghi: true },
+};
+function askCong(b, messages, opt, ms) {
+  return fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (opt.oidc || '') },
+    body: JSON.stringify({ model: b.model, messages, max_tokens: 8192, temperature: opt.temperature ?? 0.4, providerOptions: { gateway: { disallowPromptTraining: true } } }),
+    signal: AbortSignal.timeout(ms),
+  });
+}
+
 // Thứ tự thử các mẫu AI.
 function cacBuoc(messages, opt) {
+  if (opt.thu) return [{ ...MAU_THU[opt.thu] }];
   const cf = coAI() ? [...MODELS, MODELS[0]].map((model, i, ds) => ({ model, ms: TIMEOUT_MS, doi: i === ds.length - 1 })) : [];
   if (!opt.chat) return cf;
   let groq = [];
@@ -136,11 +154,11 @@ export async function hoiAI(messages, opt = {}) {
     if (left < MIN_TRY_MS) break;
     const ten = b.model + (b.nghi ? ' (nghĩ)' : '');
     try {
-      const r = await (b.groq ? askGroq : askCF)(b, messages, opt, Math.min(b.ms, left));
+      const r = await (b.cong ? askCong : b.groq ? askGroq : askCF)(b, messages, opt, Math.min(b.ms, left));
       if (!r.ok) {
         const t = (await r.text()).slice(0, 500);
         console.error('AI', ten, r.status, t);
-        const ma = /"code"\s*:\s*"?([\w-]{1,40})/.exec(t);
+        const ma = /"code"\s*:\s*"?([\w-]{1,40})/.exec(t) || /"type"\s*:\s*"([\w-]{1,40})/.exec(t);
         errs.push(ten + ' ' + r.status + (ma ? ' ' + ma[1] : ''));
         if (b.groq) {
           // Groq tính cả phần trả lời xin trước vào hạn mức phút. Xin quá phần còn lại thì xin ít đi rồi hỏi lại ngay (lần bị từ chối không tốn lượt).
@@ -163,7 +181,7 @@ export async function hoiAI(messages, opt = {}) {
       // Suy nghĩ quá dài nên lời giải bị cắt giữa chừng: bỏ, hỏi mẫu khác.
       if (suyNghi && text && (choice?.finish_reason === 'length' || nghiDoDang(text))) { errs.push(ten + ' cut'); continue; }
       const doc = text && (opt.doc ? opt.doc(text) : true);
-      if (doc) return { text, model: b.model, doc, detail: errs };
+      if (doc) return { text, model: b.model, doc, detail: errs, usage: data.usage };
       if (text && ++khongDung === 2) return { status: 422, error: 'unreadable', detail: errs };
       errs.push(ten + (text ? ' unreadable ' : ' empty ') + (choice?.finish_reason || ''));
     } catch (e) { console.error('AI', ten, e.message); errs.push(ten + ' ' + e.name); }
