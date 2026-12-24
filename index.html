@@ -14,6 +14,61 @@
 <meta property="og:image" content="https://crushtoan.github.io/icons/og-trang-chu.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+/* Đổi nhà: crushtoan.github.io → crushtoan.web.app.
+   Bật CHUYEN thì ai mở địa chỉ cũ bằng trình duyệt được đưa sang địa chỉ mới, điểm trên máy đi theo (nằm sau dấu #, không gửi lên máy chủ nào).
+   App đã cài từ địa chỉ cũ ở lại chạy bình thường. Địa chỉ mới không trả lời (hết hạn mức tháng, mất mạng) thì cũng ở lại địa chỉ cũ. */
+const NHA = {CHUYEN:false, moi:'https://crushtoan.web.app', cu:'https://crushtoan.github.io'};
+NHA.oCu = location.origin===NHA.cu; NHA.oMoi = location.origin===NHA.moi; NHA.ten = NHA.oMoi ? 'crushtoan.web.app' : 'crushtoan.github.io';
+NHA.app = matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+NHA.song = () => fetch(NHA.moi+'/doi-nha.json',{cache:'no-store', signal:AbortSignal.timeout(2500)}).then(r=>r.ok);
+NHA.gz = (kieu, b) => new Response(new Blob([b]).stream().pipeThrough(kieu));
+// Gói điểm, chuỗi ngày, lựa chọn trên máy. Em đã đăng nhập thì điểm có sẵn trong tài khoản, chỉ mang theo bài chưa gửi lên.
+NHA.goi = async () => {
+  try{
+    const o = {}, ls = localStorage, vao = Object.keys(ls).some(k=>/^sb-.*-auth-token$/.test(k));
+    for(const k of ['hist','tl','may','lop','nick','liked','asked','duelBest','duelDone','duelGrade','insHide']){ const v = ls.getItem('ocb_'+k); if(v && v!=='null') o['ocb_'+k] = JSON.parse(v); }
+    for(const k of ['tdc_seen','tdc_day']){ const v = ls.getItem(k); if(v) o[k] = v; }
+    if(vao){ delete o.ocb_may; if(o.ocb_hist) o.ocb_hist = o.ocb_hist.filter(h=>!h.sync); }
+    if(!Object.keys(o).length) return '';
+    const b = new Uint8Array(await NHA.gz(new CompressionStream('deflate-raw'), JSON.stringify(o)).arrayBuffer());
+    let s = ''; for(let i=0;i<b.length;i+=8192) s += String.fromCharCode(...b.subarray(i,i+8192));
+    return '#chuyen='+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }catch(e){ return ''; }
+};
+// Nhận ở địa chỉ mới. Chỉ nhận khi đúng là từ địa chỉ cũ sang, để link lạ không nhét được dữ liệu vào máy học sinh.
+NHA.nhan = async s => {
+  const b = Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')), c=>c.charCodeAt(0));
+  const o = JSON.parse(await NHA.gz(new DecompressionStream('deflate-raw'), b).text()), ls = localStorage;
+  const co = k => { try{ return JSON.parse(ls.getItem(k)); }catch(e){ return null; } };
+  for(const k in o){
+    if(k==='tdc_seen' || k==='tdc_day'){ if(!ls.getItem(k)) ls.setItem(k, o[k]); continue; }
+    if(!/^ocb_[a-zA-Z]+$/.test(k)) continue;
+    let v = o[k]; const m = co(k);
+    if(k==='ocb_hist' && Array.isArray(m)){ const da = new Set(m.map(h=>h.id+'|'+h.at)); v = [...m, ...v.filter(h=>!da.has(h.id+'|'+h.at))].sort((x,y)=>y.at-x.at).slice(0,200); }
+    else if(k==='ocb_tl' && m) v = {...v, ...m};
+    else if(m!==null) continue;
+    ls.setItem(k, JSON.stringify(v));
+  }
+};
+(async () => {
+  const veDau = location.pathname + location.search;
+  if(NHA.oMoi && location.hash.startsWith('#chuyen=')){
+    const s = location.hash.slice(8), dung = document.referrer.startsWith(NHA.cu+'/');
+    history.replaceState(null, '', veDau);
+    if(dung){ try{ await NHA.nhan(s); location.reload(); }catch(e){ console.warn(e); } }
+  }
+  if(NHA.CHUYEN && NHA.oCu && !NHA.app){
+    let cham = false; addEventListener('pointerdown', ()=>{ cham = true; }, {once:true, capture:true});
+    try{
+      if(!await NHA.song()) return;
+      let goi = ''; if(!localStorage.getItem('tdc_chuyen')) goi = await NHA.goi();
+      if(cham) return;   // em đã bấm vào trang rồi thì thôi, lần mở sau mới chuyển
+      localStorage.setItem('tdc_chuyen','1'); location.replace(NHA.moi + veDau + goi);
+    }catch(e){}
+  }
+})();
+</script>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1f2b" media="(prefers-color-scheme: dark)">
@@ -1514,7 +1569,7 @@ async function drawCard(c){
   ls.forEach((l,i)=>text(l,y0+i*lh,heavy(size),'#141a27'));
   if(c.big) text(c.big,900,heavy(220),'#2453d8');
   text(c.unit,c.big?985:1010,semi(40),'#5b6272');
-  text(c.foot,1190,heavy(46),'#fff'); text('crushtoan.github.io',1255,semi(38),'rgba(255,255,255,.85)');
+  text(c.foot,1190,heavy(46),'#fff'); text(NHA.ten,1255,semi(38),'rgba(255,255,255,.85)');
   return new Promise(ok=>cv.toBlob(ok,'image/png'));
 }
 function examCard(show){
@@ -1710,7 +1765,7 @@ function tatCam(){ if(pb.cam){ pb.cam.getTracks().forEach(t=>t.stop()); pb.cam =
 function stopPhoto(){ pb.luot++; pb.chay = false; tatCam(); if(pb.buoc==='chup') pb.buoc = 'dau'; }
 // Phụ kiện và phông nền nằm trong tệp riêng, chỉ tải khi mở Photobook. Tải hỏng thì phần chụp vẫn dùng bình thường.
 let THEM = null;
-const taiThem = () => taiThem.p = taiThem.p || new Promise((ok,hong)=>{ const e = document.createElement('script'); e.src = '/photobook/them.js?7'; e.onload = ok; e.onerror = () => { taiThem.p = null; e.remove(); hong(); }; document.head.append(e); }).then(()=>{ THEM = window.PBThem({dat:pbDat, tron:pbTron, net:pbNet, to:pbTo2, no:pbNo, oRo:pbORo, bongTuyet:pbBongTuyet, sao4:pbSao4, chau:pbChau, nhan:pbNhan, thongTuyet:pbThongTuyet, gay:pbGay, den:pbDen}); });
+const taiThem = () => taiThem.p = taiThem.p || new Promise((ok,hong)=>{ const e = document.createElement('script'); e.src = '/photobook/them.js?8'; e.onload = ok; e.onerror = () => { taiThem.p = null; e.remove(); hong(); }; document.head.append(e); }).then(()=>{ THEM = window.PBThem({dat:pbDat, tron:pbTron, net:pbNet, to:pbTo2, no:pbNo, oRo:pbORo, bongTuyet:pbBongTuyet, sao4:pbSao4, chau:pbChau, nhan:pbNhan, thongTuyet:pbThongTuyet, gay:pbGay, den:pbDen}); });
 const pbPK = () => Object.values(pb.pk).filter(Boolean);
 const pbNen = () => pb.phong==='goc' ? null : {k:pb.phong, mau:pb.mauPhong, anh:pb.anhPhong};
 const pbCan = () => ({mat:pbPK().length>0 || pb.chinh.moi>0, nguoi:pb.phong!=='goc'});
@@ -1847,7 +1902,7 @@ function veTam(x, k, kh, anh, chu){
   let s = kh.tay ? 84 : 60; const rong = W-(kh.tay?400:PB_LE*2);
   x.textAlign = 'center'; x.fillStyle = kh.chu; x.font = P(s); while(x.measureText(chu).width>rong && s>24) x.font = P(--s);
   x.fillText(chu,W/2,H-(kh.tay?134:110));
-  x.globalAlpha = .85; x.font = F(600,kh.tay?26:30); x.fillText(`${new Date().toLocaleDateString('vi-VN')} · crushtoan.github.io`,W/2,H-(kh.tay?86:56)); x.globalAlpha = 1;
+  x.globalAlpha = .85; x.font = F(600,kh.tay?26:30); x.fillText(`${new Date().toLocaleDateString('vi-VN')} · ${NHA.ten}`,W/2,H-(kh.tay?86:56)); x.globalAlpha = 1;
 }
 const pbPhong = () => Promise.all([document.fonts.load('800 60px "Be Vietnam Pro"','Điểm ậế 10'), document.fonts.load('600 30px "Be Vietnam Pro"','Điểm'), document.fonts.load('700 120px KaTeX_Main','Δ√π'), document.fonts.load(pbTay(90),'Merry đỉnh ậế')]).catch(()=>{});
 const pbChu = kh => pb.chu.trim() || kh.loi || 'Học Toán cùng Crush';
@@ -2419,7 +2474,20 @@ const inChatApp = /FBAN|FBAV|FB_IAB|Instagram|Zalo|TikTok|musical_ly|BytedanceWe
 let installEv = null, installed = false;
 window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); installEv = ev; paintInstall(); });
 window.addEventListener('appinstalled', () => { installEv = null; installed = true; paintInstall(); toast('Đã cài app. Tìm biểu tượng Thi Điểm Cao trên máy nhé!'); });
+// App cài từ địa chỉ cũ vẫn chạy; chỉ mời cài bản ở địa chỉ mới. iPhone không cài được từ cửa sổ mở trong app nên không mời.
+let moiApp = false;
+if(NHA.CHUYEN && NHA.oCu && NHA.app && !isIOS) NHA.song().then(ok => { moiApp = ok; paintInstall(); }).catch(()=>{});
+async function sangNha(){ const w = window.open(NHA.moi+'/'+await NHA.goi(), '_blank'); if(!w) toast('Cậu mở crushtoan.web.app bằng Chrome nhé.'); }
 function paintInstall(){
+  if(moiApp){
+    document.querySelectorAll('[data-ins]').forEach(el => {
+      const feed = el.dataset.ins==='feed';
+      el.innerHTML = feed && Date.now()-store.get('insHide',0) < 14*864e5 ? '' : `<div class="card ins"><img src="/icons/icon-192.png" alt="" width="52" height="52">
+      <div class="tx"><div class="nm">Có app ở địa chỉ mới</div><div class="meta">crushtoan.web.app. App này vẫn dùng được bình thường</div></div>
+      <button class="btn" data-sangnha>Mở</button>${feed?'<button class="x" data-inshide aria-label="Để sau">×</button>':''}</div>`;
+    });
+    return;
+  }
   const can = !isApp && !installed && (installEv || isIOS || isAndroid);
   document.querySelectorAll('[data-ins]').forEach(el => {
     const feed = el.dataset.ins==='feed';
@@ -2472,7 +2540,7 @@ function remindModal(){
   if(inChatApp) return say(`Trang đang mở bên trong một ứng dụng khác nên chưa bật nhắc được. Cậu mở bằng ${isIOS?'Safari':'Chrome'} nhé.`, setup);
   if(isIOS && !isApp) return say('Trên iPhone, cậu cài app vào màn hình chính trước (cần iOS 16.4 trở lên), rồi mở app đó và bật nhắc ở đây.', setup);
   if(!canPush) return say(`Trình duyệt này chưa hỗ trợ thông báo. Cậu thử mở bằng Chrome hoặc cập nhật ${isPC?'trình duyệt':'điện thoại'} nhé.`);
-  if(Notification.permission==='denied') return say(`Cậu đang chặn thông báo của Thi Điểm Cao. ${isPC?'Vào Cài đặt của trình duyệt':'Vào Cài đặt của điện thoại'}, mục Thông báo, tìm ${isPC?'crushtoan.github.io':isApp?'Thi Điểm Cao':'trình duyệt đang dùng'} rồi cho phép, sau đó quay lại đây.`);
+  if(Notification.permission==='denied') return say(`Cậu đang chặn thông báo của Thi Điểm Cao. ${isPC?'Vào Cài đặt của trình duyệt':'Vào Cài đặt của điện thoại'}, mục Thông báo, tìm ${isPC?location.host:isApp?'Thi Điểm Cao':'trình duyệt đang dùng'} rồi cho phép, sau đó quay lại đây.`);
   const on = remindLive();
   modal(`<h2>Nhắc ôn bài mỗi ngày</h2><p class="muted" style="margin:0">Chọn giờ cậu thường rảnh. Thông báo có thể đến trễ khoảng 15 phút. Hôm nào đã làm đề rồi thì tớ không nhắc nữa.</p>
     <label class="meta" for="remindTime">Giờ nhắc (giờ Việt Nam)<input class="time" type="time" id="remindTime" value="${esc(remind?remind.time:'19:30')}" required></label>
@@ -2557,6 +2625,7 @@ document.addEventListener('click', ev => {
   if(d.auth){ authMode=d.auth; authErr=''; renderMe(); return; }
   if(accountClick(b)) return;
   if(d.install!==undefined){ installApp(); return; }
+  if(d.sangnha!==undefined){ sangNha(); return; }
   if(d.inshide!==undefined){ store.set('insHide', Date.now()); paintInstall(); return; }
   if(d.remind){ if(d.remind==='open') remindModal(); else if(d.remind==='on') remindOn(b); else remindOff(); return; }
   if(d.copyurl!==undefined){ copyUrl(); return; }
@@ -2596,10 +2665,10 @@ renderFeed(); openFromLink();
 window.addEventListener('load', ()=>{ if(document.querySelector('.view.on')) math(document.querySelector('.view.on')); });
 
 /* ---------- Kết nối máy chủ: đăng nhập, lưu điểm, AI ---------- */
-// Khi trang chạy trên GitHub Pages (chỉ có trang tĩnh), phần máy chủ (api/) nằm ở Vercel.
+// Khi trang chạy trên crushtoan.web.app hoặc GitHub Pages (chỉ có trang tĩnh), phần máy chủ (api/) nằm ở Vercel.
 // Nếu địa chỉ Vercel của bạn khác, sửa dòng dưới đây.
 // Thử lần lượt các địa chỉ Vercel có thể có (tên dự án "crushtoan" hoặc "crushtoan.github.io").
-const API_LIST = location.hostname.endsWith('github.io') ? ['https://crushtoangithubio.vercel.app','https://crushtoan.vercel.app'] : [''];
+const API_LIST = /\.(github\.io|web\.app)$/.test(location.hostname) ? ['https://crushtoangithubio.vercel.app','https://crushtoan.vercel.app'] : [''];
 let API = API_LIST[0];
 // Gói miễn phí của Supabase không gửi thư cho học sinh, nên không xác nhận email; quên mật khẩu thì thầy cô đặt lại trong Danh sách học sinh.
 const AUTH_ERR = {
@@ -2779,7 +2848,7 @@ document.addEventListener('visibilitychange', ()=>{ if(document.hidden && sb && 
 let counted = false;
 function countVisit(){
   if(counted) return; counted = true;
-  if(!/github\.io$|vercel\.app$/.test(location.hostname)) return;
+  if(!/github\.io$|vercel\.app$|\.web\.app$/.test(location.hostname)) return;
   try{
     const today = new Date(Date.now()+7*3600e3).toISOString().slice(0,10);
     const isNew = !localStorage.getItem('tdc_seen');

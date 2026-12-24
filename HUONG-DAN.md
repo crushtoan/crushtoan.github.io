@@ -23,7 +23,8 @@ Trong thư mục này có:
 | `the-phuong-phap/` | Thẻ phương pháp: cách giải từng dạng theo khối, kì |
 | `api/config.js` | Báo cho trang web biết đã bật đăng nhập và AI chưa |
 | `api/_supabase.js` | Địa chỉ và khoá công khai của kho Supabase |
-| `api/_cors.js` | Cho phép trang ở crushtoan.github.io gọi máy chủ Vercel |
+| `api/_cors.js` | Cho phép trang ở crushtoan.web.app và crushtoan.github.io gọi máy chủ Vercel |
+| `scripts/dua-len-web-app.mjs`, `.github/workflows/web-app.yml` | Tự chép trang web sang crushtoan.web.app mỗi lần sửa |
 | `supabase-setup.sql` | Đoạn lệnh tạo bảng hồ sơ, bảng điểm và quyền xem, dán vào Supabase một lần |
 | `manifest.webmanifest`, `sw.js`, `icons/`, `vendor/` | Giúp cài web như app và mở được khi mất mạng (biểu tượng, phông chữ, bộ hiện công thức). Để nguyên |
 | `api/remind.js`, `api/remind-send.js`, `api/_push.js`, `vercel.json` | Thông báo nhắc ôn bài mỗi ngày |
@@ -201,6 +202,18 @@ Cách giải từng dạng nằm trong thư mục `the-phuong-phap/`, tệp `.md
 - **Muốn sửa đề chính thức cuối kì 1** → mỗi đề là một tệp `de/ct….json`; `a` là đáp án đúng (câu trắc nghiệm tính từ 0: 0 là A, 1 là B…). Phần `tuLuan` là câu tự luận, học sinh tự chấm sau khi nộp bài. Mỗi ý có `steps` (các bước giải) và `cham` (điểm của từng bước, viết theo đúng thứ tự). Ví dụ `"cham": [0.25, 0, 0.25]` là hai ô tích 0,25 điểm: ô đầu là bước 1, ô sau gộp bước 2 và 3. Số cuối phải lớn hơn 0. Sửa xong cũng phải tăng `VERSION` trong `sw.js`.
 - **Muốn sửa đề tốt nghiệp THPT chính thức** → câu hỏi nằm trong `de/tn2025.json`, `de/tn2026.json`, `de/tn2026-l2.json`. Trong câu Đúng/Sai, `s` là bốn ý, mỗi ý có `a` (đúng hay sai) và `why` (vì sao). Sửa xong cũng phải tăng `VERSION` trong `sw.js`.
 - **Muốn sửa đề TSA, V-ACT, HSA** → câu hỏi nằm trong `de/tsa-1.json` … `de/tsa-5.json`, `de/vact-1.json` … `de/vact-6.json` và `de/hsa-1.json` … `de/hsa-5.json`. Sửa xong phải tăng số `VERSION` trong `sw.js` lên 1, để máy đã lưu bản cũ nhận đề mới.
+
+## Địa chỉ crushtoan.web.app (Firebase, miễn phí)
+
+Làm một lần, xong thì mỗi lần sửa web là địa chỉ này tự cập nhật theo:
+
+1. Vào `console.firebase.google.com`, đăng nhập Google, bấm **Create a project**, đặt tên `crushtoan`. Không cần bật Google Analytics, giữ gói **Spark** (miễn phí).
+2. Bấm bánh răng → **Project settings** → **Service accounts** → **Generate new private key** → **Generate key**. Máy tải về một tệp `.json`. Tệp này là khoá bí mật, đừng gửi cho ai.
+3. Mở `github.com/crushtoan/crushtoan.github.io/settings/secrets/actions/new`. Ô *Name* gõ `FIREBASE_KEY`, ô *Secret* dán toàn bộ nội dung tệp `.json`, bấm **Add secret**.
+4. Vào **Actions → Đưa web lên crushtoan.web.app → Run workflow**.
+
+- **Hạn mức:** 10 GB tải mỗi tháng, vượt thì địa chỉ này tắt tới đầu tháng sau. Máy mới tốn khoảng 0,6 MB, mỗi lần mở lại khoảng 0,1 MB. Đề, phông chữ và bộ tách nền của Photobook được tải từ `crushtoan.github.io` cho đỡ tốn, nên **đừng xoá địa chỉ cũ**.
+- **Chuyển học sinh sang địa chỉ mới:** đổi `CHUYEN:false` thành `CHUYEN:true` ở đầu `index.html`, chỉ làm sau khi đã mở thử địa chỉ mới. Khi đó link cũ mở bằng trình duyệt tự sang địa chỉ mới, mang theo điểm trên máy. Em đã đăng nhập thì đăng nhập lại một lần. App đã cài vẫn chạy ở địa chỉ cũ. Địa chỉ mới bị tắt thì học sinh ở lại địa chỉ cũ.
 
 ## Giới hạn của các gói miễn phí (nên biết)
 

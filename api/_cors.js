@@ -1,6 +1,6 @@
-// Cho phép trang trên GitHub Pages (crushtoan.github.io) gọi máy chủ trên Vercel.
+// Cho phép trang ở crushtoan.web.app và GitHub Pages (crushtoan.github.io) gọi máy chủ trên Vercel.
 // Thêm địa chỉ khác bằng biến môi trường ALLOWED_ORIGINS (cách nhau bởi dấu phẩy).
-const ALLOWED = ['https://crushtoan.github.io', ...(process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean)];
+const ALLOWED = ['https://crushtoan.web.app', 'https://crushtoan.github.io', ...(process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean)];
 export function cors(req, res) {
   const o = req.headers.origin;
   if (o && ALLOWED.includes(o)) {

@@ -1,0 +1,23 @@
+# Mỗi lần nhánh main đổi, chép trang web sang crushtoan.web.app (Firebase Hosting, gói miễn phí).
+# Cần một khoá trong Settings → Secrets and variables → Actions, tên FIREBASE_KEY. Chưa có khoá thì bỏ qua, không báo lỗi.
+name: Đưa web lên crushtoan.web.app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: web-app
+  cancel-in-progress: true
+jobs:
+  dua-len:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node scripts/dua-len-web-app.mjs

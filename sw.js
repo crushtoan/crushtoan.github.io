@@ -1,9 +1,19 @@
 // Giúp "Thi Điểm Cao" cài được như app và mở được khi mất mạng.
 // Sửa đề trong index.html thì KHÔNG cần đụng tệp này: có mạng là app luôn lấy bản mới nhất.
 // Chỉ tăng số VERSION khi thêm/bớt tệp trong danh sách ASSETS.
-const VERSION = 'v22';
+const VERSION = 'v23';
 const CACHE = 'tdc-' + VERSION;
 const PAGE = '/';
+// Ở crushtoan.web.app thì lấy đề, phông chữ… từ địa chỉ cũ, vì chỗ mới chỉ cho tải 10 GB mỗi tháng. Địa chỉ cũ hỏng thì lấy tại chỗ.
+const KHO = location.hostname.endsWith('.web.app') ? 'https://crushtoan.github.io' : '';
+async function lay(duong, opt) {
+  if (KHO) try {
+    const r = await fetch(KHO + duong, {...opt, mode: 'cors', credentials: 'omit'});
+    // Gói lại để trình duyệt coi như tệp của chính trang này (đường dẫn phông trong tệp CSS mới đúng)
+    if (r.ok) return new Response(r.body, {headers: {'Content-Type': r.headers.get('Content-Type') || ''}});
+  } catch (e) {}
+  return fetch(duong, opt);
+}
 const ASSETS = [
   '/vendor/fonts/be-vietnam-pro-latin-400-normal.woff2',
   '/vendor/fonts/be-vietnam-pro-latin-500-normal.woff2',
@@ -112,7 +122,12 @@ const ASSETS = [
 self.addEventListener('install', ev => {
   ev.waitUntil((async () => {
     const c = await caches.open(CACHE);
-    await c.addAll([PAGE, ...ASSETS].map(u => new Request(u, {cache: 'reload'})));
+    await c.add(new Request(PAGE, {cache: 'reload'}));
+    await Promise.all(ASSETS.map(async u => {
+      const r = await lay(u, {cache: 'reload'});
+      if (!r.ok) throw new Error(u + ' ' + r.status);
+      await c.put(u, r);
+    }));
     await self.skipWaiting();
   })());
 });
@@ -130,7 +145,7 @@ self.addEventListener('fetch', ev => {
   const own = url.origin === location.origin;
   if (own && req.mode === 'navigate' && (url.pathname === '/' || url.pathname === '/index.html')) return page(ev);
   if (own && ASSETS.includes(url.pathname)) return asset(ev);
-  if (own && /^\/vendor\/(mediapipe|tachnen)\//.test(url.pathname)) return may(ev);
+  if ((own || url.origin === KHO) && /^\/vendor\/(mediapipe|tachnen)\//.test(url.pathname)) return may(ev);
   // Còn lại (api/, chatbot, đăng nhập…) đi thẳng ra mạng, không lưu lại.
 });
 
@@ -164,7 +179,8 @@ function may(ev) {
 // Phông chữ, bộ gõ công thức, biểu tượng: dùng bản đã lưu cho nhanh, đồng thời cập nhật ngầm.
 // Địa chỉ có số bản (?7) mà chưa lưu đúng số đó thì phải lấy từ mạng, kẻo trang mới chạy với tệp cũ; mất mạng mới dùng tạm bản đang có.
 function asset(ev) {
-  const net = fetch(ev.request).then(async r => {
+  const u = new URL(ev.request.url);
+  const net = (KHO ? lay(u.pathname + u.search) : fetch(ev.request)).then(async r => {
     if (r.ok) await (await caches.open(CACHE)).put(ev.request, r.clone());
     return r;
   });
