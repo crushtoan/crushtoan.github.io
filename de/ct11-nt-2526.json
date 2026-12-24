@@ -136,8 +136,8 @@
    "figAlt": "Tam giác ABC, điểm M nằm trên đường thẳng BC, ở ngoài đoạn BC về phía C.",
    "o": [
     "$M\\in(ABC).$",
-    "$M\\not\\in(ABC).$",
-    "$M\\not\\in BC.$",
+    "$M\\notin(ABC).$",
+    "$M\\notin BC.$",
     "$M\\subset(ABC).$"
    ],
    "a": 0,
@@ -244,7 +244,7 @@
    "hint": "$MN$ là đường trung bình của tam giác $ABC$ nên song song với cạnh nào?",
    "steps": [
     "$MN$ là đường trung bình của tam giác $ABC$ nên $MN\\parallel AC.$",
-    "$AC\\subset(ACD)$ và $MN\\not\\subset(ACD)$ nên $MN\\parallel(ACD).$ Chọn **C**."
+    "$AC\\subset(ACD)$ và $MN\\mathrel{\\not\\subset}(ACD)$ nên $MN\\parallel(ACD).$ Chọn **C**."
    ],
    "alt": "$N\\in(BCD),$ $M\\in(BAD)$ và $MN\\subset(ABC)$ nên ba phương án còn lại đều bị loại."
   },
@@ -559,7 +559,7 @@
      "steps": [
       "Gọi $E$ là trung điểm của $BC.$ $M,$ $N$ là trọng tâm của các tam giác $ABC,$ $SBC$ nên $\\dfrac{EM}{EA}=\\dfrac{EN}{ES}=\\dfrac13.$",
       "Trong tam giác $EAS,$ theo định lí Thalès đảo: $MN\\parallel SA.$",
-      "$SA\\subset(SAB)$ và $MN\\not\\subset(SAB)$ nên $MN\\parallel(SAB).$"
+      "$SA\\subset(SAB)$ và $MN\\mathrel{\\not\\subset}(SAB)$ nên $MN\\parallel(SAB).$"
      ],
      "cham": [
       0,

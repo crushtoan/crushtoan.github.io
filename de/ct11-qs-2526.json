@@ -214,7 +214,7 @@
    "hint": "$MN$ song song với cạnh nào của tứ diện? Cạnh đó có quan hệ gì với $CD?$",
    "steps": [
     "$MN$ là đường trung bình của tam giác $ABC$ nên $MN\\parallel BC$ và $MN\\subset(ABC).$",
-    "$CD$ cắt $(ABC)$ tại $C,$ mà $C\\not\\in MN$ nên $MN$ và $CD$ chéo nhau. Chọn **B**."
+    "$CD$ cắt $(ABC)$ tại $C,$ mà $C\\notin MN$ nên $MN$ và $CD$ chéo nhau. Chọn **B**."
    ],
    "alt": "A và C đều kéo theo D (song song hay cắt nhau thì đồng phẳng). Vì chỉ có một đáp án đúng nên loại được cả A và C."
   },
@@ -551,7 +551,7 @@
      "dapAn": "Chứng minh $MN\\parallel CD.$",
      "steps": [
       "$MN$ là đường trung bình của tam giác $SAB$ nên $MN\\parallel AB.$ Mà $AB\\parallel CD$ nên $MN\\parallel CD.$",
-      "$CD\\subset(SCD)$ và $MN\\not\\subset(SCD)$ nên $MN\\parallel(SCD).$"
+      "$CD\\subset(SCD)$ và $MN\\mathrel{\\not\\subset}(SCD)$ nên $MN\\parallel(SCD).$"
      ],
      "cham": [
       0.25,
@@ -560,15 +560,15 @@
     }
    ],
    "hint": "Hai mặt phẳng chứa hai đường thẳng song song thì giao tuyến song song với hai đường đó.",
-   "alt": "Vẽ hình chóp đúng được $0{,}25$ điểm. Ở ý b) nhớ ghi điều kiện $MN\\not\\subset(SCD).$"
+   "alt": "Vẽ hình chóp đúng được $0{,}25$ điểm. Ở ý b) nhớ ghi điều kiện $MN\\mathrel{\\not\\subset}(SCD).$"
   },
   {
    "id": "ct11-qs-2526-tl3",
    "t": "tl",
-   "topic": "Dãy số – cấp số",
-   "dang": "11B7",
+   "topic": "Giới hạn",
+   "dang": "11B15",
    "tenDang": "Tổng cấp số nhân lùi vô hạn trong bài toán bóng nảy",
-   "mang": "Đại số",
+   "mang": "Giải tích",
    "muc": 3,
    "thucTe": true,
    "diem": 0.5,
