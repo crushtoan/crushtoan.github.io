@@ -132,6 +132,10 @@ h2{font-size:19px;margin:0 0 8px;line-height:1.25}
 .loi .card{margin:0;text-align:left;display:flex;flex-direction:column;align-items:flex-start;padding:14px}
 .loi .bt{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--pri);display:grid;place-items:center;margin-bottom:10px}
 .loi .bt svg{width:24px;height:24px}.loi .nm{font-size:17px}
+.lienhe{display:none;margin:24px 4px 0;padding:16px 0 12px;border-top:1px solid var(--line);font-size:14.5px;text-align:center}
+#v-feed.on~.lienhe,#v-exams.on~.lienhe,#v-me.on~.lienhe{display:block}
+.lienhe p{margin:0;color:var(--mut)}.lienhe .nm{font-size:17px;color:var(--ink)}
+.lienhe a{display:inline-block;padding:8px 4px;color:var(--pri);font-weight:600}
 .post p{margin:10px 0}
 .post .acts{display:flex;border-top:1px solid var(--line);margin:10px -6px -6px;padding-top:4px}
 .post .acts button{flex:1;min-height:42px;border-radius:8px;font-weight:600;font-size:14px;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:6px}
@@ -472,6 +476,13 @@ nav.tabs button:hover{color:var(--pri)}.rq[data-ask]:hover .q,.st:hover .nm{colo
 <section class="view" id="v-chat" aria-label="Crush"></section>
 <section class="view" id="v-me" aria-label="Hồ sơ"></section>
 <section class="view" id="v-class" aria-label="Danh sách học sinh"></section>
+<!-- Thông tin lớp học: hiện ở cuối Bảng tin, Kỳ thi, Hồ sơ; ẩn khi làm bài, chat, đấu toán, photobook. -->
+<footer class="lienhe">
+  <p class="nm">Lớp học Minh Hoàng</p>
+  <p>Toán 10 + 11 + 12 và luyện thi THPT + Đại học</p>
+  <p><a href="tel:0777999669" aria-label="Gọi 0777999669">0777999669</a></p>
+  <p>Học trực tiếp tại <a href="https://www.google.com/maps/search/?api=1&amp;query=K249%2F83%2F14+H%C3%A0+Huy+T%E1%BA%ADp%2C+%C4%90%C3%A0+N%E1%BA%B5ng" target="_blank" rel="noopener">K249/83/14 Hà Huy Tập, Đà Nẵng</a></p>
+</footer>
 </main>
 </div>
 
