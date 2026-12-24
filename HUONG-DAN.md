@@ -223,8 +223,8 @@ Làm một lần, xong thì mỗi lần sửa web là địa chỉ này tự c�
 - **Groq Free** (nếu có khoá): mỗi mẫu AI 100 câu và 200.000 token mỗi ngày, 8.000 token mỗi phút. Crush dùng lần lượt 3 mẫu, hết thì quay về Cloudflare.
 - **Câu nào không tốn lượt AI**: lời mở đầu khi bấm vào câu sai, và nút "Xem lời giải từng bước" đều dùng lời giảng soạn sẵn trong đề.
 - **Quy tắc riêng của SGK** (quy tròn số gần đúng, tứ phân vị, phương sai, kí hiệu…): nằm ở `QUY_UOC` trong `api/_kien-thuc.js`. Crush làm khác SGK ở dạng nào thì thêm một dòng ở đó.
-- **Bài tính toán**: hỏi mẫu Qwen của Groq trước. Qwen hết lượt thì mẫu gpt-oss của Groq giải nháp, rồi AI của Cloudflare viết lại thành lời giảng.
-- **Thử mẫu AI mới**: thêm mẫu vào `MAU_THU` trong `api/_ai.js`, đưa lên web, rồi gửi `POST /api/chat` kèm `"thu": "tên mẫu"`. Câu trả lời có thêm thời gian và số token. Học sinh không gặp các mẫu này.
+- **Bài tính toán**: hỏi mẫu Qwen của Groq trước. Qwen hết lượt thì mẫu gpt-oss (ở Groq, Groq hết lượt thì ở Cloudflare) giải nháp, rồi AI của Cloudflare viết lại thành lời giảng.
+- **Thử mẫu AI mới**: thêm mẫu vào `MAU_THU` trong `api/_ai.js`, đưa lên web, rồi gửi `POST /api/chat` kèm `"thu": "tên mẫu"`. Câu trả lời có thêm thời gian và số token. Học sinh không gặp các mẫu này. Gửi `"thu": "khong-groq"` để xem Crush trả lời ra sao khi Groq hết lượt.
 - **Khi nào Crush suy nghĩ kĩ**: tin nhắn có ảnh, có số hoặc có chữ như "giải", "tính", "tìm" (`RE_TINH` trong `api/chat.js`). Câu khác thì trả lời nhanh để đỡ tốn lượt.
 - **Tên miền**: miễn phí là `crushtoan.web.app`. Muốn tên riêng như `crushtoan.vn` thì phải mua (khoảng vài trăm nghìn/năm) rồi gắn vào Vercel.
 

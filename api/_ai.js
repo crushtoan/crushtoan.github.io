@@ -41,6 +41,7 @@ export async function whoIs(req) {
 // Chỉ dùng cho chat, không dùng để chấm bài. Groq không huấn luyện bằng nội dung hỏi.
 const GROQ_CHU = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
 const GROQ_NHAP = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'];   // tính giỏi nhưng giảng khô: chỉ cho giải nháp
+const CF_NHAP = '@cf/openai/gpt-oss-120b';     // cùng mẫu gpt-oss nhưng chạy ở Cloudflare: chậm hơn (18-36 giây), dùng khi Groq hết lượt
 const GROQ_ANH = ['qwen/qwen3.8-27b'];   // đọc được ảnh, vừa tính giỏi vừa giảng tự nhiên
 const GROQ_TOKEN_PHUT = 7500;            // gói miễn phí cho 8.000 token mỗi phút, tính cả câu hỏi lẫn phần trả lời
 const CHO_IT_NHAT = 1500;                // phần trả lời ngắn hơn chừng này token thì dễ bị cắt giữa chừng
@@ -86,8 +87,8 @@ function askGroq(b, messages, opt, ms) {
 // Các mẫu đang được thử nghiệm (xem mục "Thử mẫu AI mới" trong HUONG-DAN.md): chỉ chạy khi câu hỏi gửi kèm đúng tên, học sinh không gặp.
 // cong: gọi qua Vercel AI Gateway, dùng tiền tặng miễn phí hằng tháng, xác nhận bằng mã OIDC mà Vercel tự gửi kèm mỗi lần chạy.
 export const MAU_THU = {
-  'cf-glm': { model: '@cf/zai-org/glm-4.7-flash', ms: 100000, nghi: true },
-  'cf-oss': { model: '@cf/openai/gpt-oss-120b', ms: 60000, nghi: true },
+  'cf-gemma': { model: '@cf/google/gemma-4-26b-a4b-it', ms: 100000, nghi: true },
+  'cf-oss': { model: CF_NHAP, ms: 60000, nghi: true },
   'cong-qwen4': { cong: true, model: 'alibaba/qwen4-35b-a3b', ms: 100000, nghi: true },
   'cong-deepseek': { cong: true, model: 'deepseek/deepseek-v4.1-flash', ms: 100000, nghi: true },
 };
@@ -106,10 +107,11 @@ function cacBuoc(messages, opt) {
   const cf = coAI() ? [...MODELS, MODELS[0]].map((model, i, ds) => ({ model, ms: TIMEOUT_MS, doi: i === ds.length - 1 })) : [];
   if (!opt.chat) return cf;
   let groq = [];
-  if (groqKey()) {
+  if (groqKey() && !opt.tatGroq) {
     const cho = Math.min(4500, Math.floor(GROQ_TOKEN_PHUT - uocToken(messages)));
     if (cho >= CHO_IT_NHAT) groq = (opt.nhap ? GROQ_NHAP : opt.qwen || coAnh(messages) ? GROQ_ANH : GROQ_CHU).map(model => ({ groq: true, model, ms: GROQ_MS, cho }));
   }
+  if (opt.nhap && coAI()) return [...groq, { model: CF_NHAP, ms: 45000, nghi: true }];
   if (opt.nhap || opt.qwen) return groq;    // chỉ hỏi Groq, không được thì để api/chat.js chọn cách khác
   if (!opt.nghi) return [...cf, ...groq];   // trò chuyện, gợi ý: Gemma trả lời nhanh là đủ, để dành Groq cho bài toán
   const nghi = cf.length && MODELS[0].includes('gemma-4') ? [{ model: MODELS[0], ms: NGHI_MS, nghi: true }] : [];
@@ -140,12 +142,13 @@ const nghiDoDang = s => /<think>|<\|channel>/.test(s);
 
 // Trả về { text, model } khi được, { status, error, detail } khi không.
 // opt.chat: câu hỏi của Crush, được dùng cả Groq; opt.nghi: bài cần tính toán, cho AI suy nghĩ kĩ trước.
+// opt.han: phải trả lời trước lúc này; opt.tatGroq: thử xem Crush ra sao khi Groq hết lượt.
 // opt.doc: hàm đọc câu trả lời, trả null nếu câu trả lời không dùng được (sẽ thử mẫu khác).
 export async function hoiAI(messages, opt = {}) {
   const errs = [];
   let khongDung = 0;         // số câu trả lời không đúng khuôn; hai lần thì dừng để đỡ tốn lượt
   let hetCF = false, saiCF = false, saiGroq = false, groqBan = false;
-  const t0 = Date.now(), tong = opt.nghi ? TOTAL_NGHI_MS : TOTAL_MS;
+  const t0 = Date.now(), tong = Math.min(opt.nghi ? TOTAL_NGHI_MS : TOTAL_MS, (opt.han || Infinity) - t0);
   const buoc = cacBuoc(messages, opt);
   for (const b of buoc) {
     if (b.groq ? saiGroq : hetCF || saiCF) continue;
