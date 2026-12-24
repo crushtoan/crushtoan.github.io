@@ -231,7 +231,7 @@ Học sinh mở camera ngay trên web, máy đếm ngược và chụp liên t�
 - Máy không cho web mở camera (thường gặp khi mở trong Zalo, Messenger) thì em chụp từng tấm bằng camera của máy.
 - Em chụp ảnh thường trước. Chụp xong mới gắn phụ kiện bám theo khuôn mặt, đổi phông nền sau lưng (có thể lấy ảnh của em), chọn màu ảnh, kéo thanh chỉnh màu, mịn da, môi và má hồng. Cố ý không có bóp mặt, phóng to mắt.
 - Mỗi lần chụp, web lấy 5 khung hình sát nhau rồi giữ khung nét nhất để tay đỡ nhoè.
-- Sửa `photobook-them.js` thì tăng số sau dấu `?` ở chỗ nạp tệp này trong `index.html`.
-- Phụ kiện nằm ở `PHU_KIEN`, phông nền ở `PHONG` trong `photobook-them.js`; món có `noel:1` là món Noel, đang xếp lên đầu.
+- Sửa `photobook/them.js` thì tăng số sau dấu `?` ở chỗ nạp tệp này trong `index.html`.
+- Phụ kiện nằm ở `PHU_KIEN`, phông nền ở `PHONG` trong `photobook/them.js`; món có `noel:1` là món Noel, đang xếp lên đầu.
 - Khuôn mặt được nhận diện ngay trên máy của em bằng MediaPipe 0.10.21 (thư mục `vendor/mediapipe`). Lần đầu gắn phụ kiện tải khoảng 7 MB, lần đầu đổi phông nền tải khoảng 40 MB (ba bộ tách người). Bộ thứ ba là MODNet (Apache 2.0) chạy bằng onnxruntime-web 1.31.1 (MIT), nằm trong `vendor/tachnen`: hai bộ của MediaPipe quyết định chỗ nào chắc chắn là người hay nền, chỗ còn lưỡng lự như mép tóc, ngón tay, khe giữa tay và đầu thì theo MODNet. MODNet lệch hẳn hai bộ kia (thường do nền rối, gối chăn hoa văn) thì được tin ít đi. Máy không chạy được MODNet thì vẫn tách bằng hai bộ kia. Chỗ nào còn sai, em bấm "Sửa chỗ cắt chưa đẹp" ở thẻ Phông nền để tô xoá nền thừa hoặc lấy lại phần bị mất. Đừng nâng lên bản 1.5.0 vì bản đó gửi nhật ký về Google. Thay tệp trong thư mục này thì đổi tên kho `photobook-may-1` trong `sw.js`.
 - Bố cục nằm ở `PB_KIEU`, khung ở `PB_KHUNG`, màu ảnh ở `PB_MAU` trong `index.html`. Hết Noel muốn bỏ khung Giáng sinh thì xoá 4 mục `nhay`, `dem`, `gung`, `noel` trong `PB_KHUNG`.
