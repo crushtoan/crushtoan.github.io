@@ -1,0 +1,586 @@
+{
+ "id": "tn2025",
+ "kind": "qg",
+ "grade": 12,
+ "ki": 2,
+ "color": "#1d4ed8",
+ "title": "Đề chính thức TN THPT 2025",
+ "sub": "Đề của Bộ GD&ĐT, mã 0101",
+ "min": 90,
+ "n": 22,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "kyThi": "Kỳ thi tốt nghiệp THPT năm 2025",
+ "maDe": "0101",
+ "dapAn": {
+  "nguon": "bo",
+  "ghiChu": "Khớp bảng đáp án của Bộ GD&ĐT. Lời giải do dự án tự soạn."
+ },
+ "qs": [
+  {
+   "id": "tn2025-tn1",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "12B6",
+   "tenDang": "Cộng vectơ trong hình lăng trụ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình lăng trụ $ABC.A'B'C'$ (xem hình dưới). Phát biểu nào sau đây là đúng?",
+   "fig": "<svg viewBox=\"0 0 270 196\" width=\"270\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"118.0\" y1=\"148.0\" x2=\"48.0\" y2=\"180.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"118.0\" y1=\"148.0\" x2=\"190.0\" y2=\"180.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"118.0\" y1=\"148.0\" x2=\"154.0\" y2=\"20.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"48.0\" y1=\"180.0\" x2=\"190.0\" y2=\"180.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"48.0\" y1=\"180.0\" x2=\"84.0\" y2=\"52.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"190.0\" y1=\"180.0\" x2=\"226.0\" y2=\"52.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"84.0\" y1=\"52.0\" x2=\"226.0\" y2=\"52.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"154.0\" y1=\"20.0\" x2=\"84.0\" y2=\"52.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"154.0\" y1=\"20.0\" x2=\"226.0\" y2=\"52.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"36.0\" y=\"188.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><text x=\"203.0\" y=\"188.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><text x=\"130.0\" y=\"142.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><text x=\"70.0\" y=\"56.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B′</text><text x=\"242.0\" y=\"56.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C′</text><text x=\"154.0\" y=\"13.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text></svg>",
+   "figAlt": "Hình lăng trụ tam giác ABC.A′B′C′, đáy dưới ABC, đáy trên A′B′C′, các cạnh AB, AC, AA′ bị khuất.",
+   "o": [
+    "$\\overrightarrow{BA}+\\overrightarrow{A'C'}=\\overrightarrow{BC'}.$",
+    "$\\overrightarrow{BA}+\\overrightarrow{A'C'}=\\overrightarrow{C'B'}.$",
+    "$\\overrightarrow{BA}+\\overrightarrow{A'C'}=\\overrightarrow{BC}.$",
+    "$\\overrightarrow{BA}+\\overrightarrow{A'C'}=\\overrightarrow{A'A}.$"
+   ],
+   "a": 2,
+   "steps": [
+    "$ACC'A'$ là hình bình hành nên $\\overrightarrow{A'C'}=\\overrightarrow{AC}.$",
+    "$\\overrightarrow{BA}+\\overrightarrow{A'C'}=\\overrightarrow{BA}+\\overrightarrow{AC}=\\overrightarrow{BC}$ (quy tắc ba điểm). Chọn **C**."
+   ],
+   "hint": "Trong hình lăng trụ, vectơ nào nối hai đỉnh của đáy $ABC$ mà bằng $\\overrightarrow{A'C'}?$",
+   "alt": "Muốn dùng quy tắc ba điểm thì điểm cuối của vectơ trước phải là điểm đầu của vectơ sau, nên ta đổi $\\overrightarrow{A'C'}$ thành $\\overrightarrow{AC}$ trước khi cộng."
+  },
+  {
+   "id": "tn2025-tn2",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B12",
+   "tenDang": "Đường thẳng song song với mặt phẳng trong hình hộp",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình hộp $ABCD.A'B'C'D'$ (xem hình dưới). Đường thẳng $AB$ song song với mặt phẳng nào sau đây?",
+   "fig": "<svg viewBox=\"0 0 300 206\" width=\"300\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"88.0\" y1=\"146.0\" x2=\"46.0\" y2=\"184.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"88.0\" y1=\"146.0\" x2=\"238.0\" y2=\"146.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"88.0\" y1=\"146.0\" x2=\"108.0\" y2=\"34.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"46.0\" y1=\"184.0\" x2=\"196.0\" y2=\"184.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"196.0\" y1=\"184.0\" x2=\"238.0\" y2=\"146.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"46.0\" y1=\"184.0\" x2=\"66.0\" y2=\"72.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"196.0\" y1=\"184.0\" x2=\"216.0\" y2=\"72.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"238.0\" y1=\"146.0\" x2=\"258.0\" y2=\"34.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"66.0\" y1=\"72.0\" x2=\"216.0\" y2=\"72.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"216.0\" y1=\"72.0\" x2=\"258.0\" y2=\"34.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"108.0\" y1=\"34.0\" x2=\"258.0\" y2=\"34.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"108.0\" y1=\"34.0\" x2=\"66.0\" y2=\"72.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"34.0\" y=\"192.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><text x=\"202.0\" y=\"201.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><text x=\"251.0\" y=\"152.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><text x=\"78.0\" y=\"142.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><text x=\"52.0\" y=\"74.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B′</text><text x=\"202.0\" y=\"67.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C′</text><text x=\"272.0\" y=\"34.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D′</text><text x=\"102.0\" y=\"26.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text></svg>",
+   "figAlt": "Hình hộp ABCD.A′B′C′D′, đáy dưới ABCD, đáy trên A′B′C′D′, các cạnh AB, AD, AA′ bị khuất.",
+   "o": [
+    "$(CC'A'A).$",
+    "$(BB'C'C).$",
+    "$(A'B'C'D').$",
+    "$(AA'D'D).$"
+   ],
+   "a": 2,
+   "steps": [
+    "$AB\\parallel A'B',$ mà $A'B'$ nằm trong $(A'B'C'D')$ và $AB$ không nằm trong $(A'B'C'D').$",
+    "Suy ra $AB\\parallel(A'B'C'D').$ Chọn **C**."
+   ],
+   "hint": "Tìm mặt phẳng không chứa $A,$ $B$ nhưng chứa một đường thẳng song song với $AB.$",
+   "alt": "Ba mặt phẳng còn lại đều cắt $AB$: $(CC'A'A)$ và $(AA'D'D)$ cắt $AB$ tại $A,$ còn $(BB'C'C)$ cắt $AB$ tại $B.$"
+  },
+  {
+   "id": "tn2025-tn3",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "12B9",
+   "tenDang": "Tứ phân vị của mẫu số liệu ghép nhóm",
+   "mang": "Thống kê – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một người chia thời lượng (đơn vị: giây) thực hiện các cuộc gọi điện thoại của mình trong một tuần thành sáu nhóm và lập bảng tần số ghép nhóm như dưới đây. Tứ phân vị thứ ba $Q_3$ (đơn vị: giây) của mẫu số liệu ghép nhóm trên bằng",
+   "fig": "<table class=\"qtb\"><tr><th>Nhóm</th><th>Tần số</th></tr><tr><th>[0; 40)</th><td>11</td></tr><tr><th>[40; 80)</th><td>10</td></tr><tr><th>[80; 120)</th><td>6</td></tr><tr><th>[120; 160)</th><td>8</td></tr><tr><th>[160; 200)</th><td>4</td></tr><tr><th>[200; 240)</th><td>1</td></tr></table>",
+   "figAlt": "Bảng tần số ghép nhóm. Nhóm: [0; 40), [40; 80), [80; 120), [120; 160), [160; 200), [200; 240). Tần số: 11, 10, 6, 8, 4, 1.",
+   "o": [
+    "145.",
+    "140.",
+    "135.",
+    "130."
+   ],
+   "a": 2,
+   "steps": [
+    "$n=11+10+6+8+4+1=40,$ $\\dfrac{3n}4=30.$",
+    "Tần số tích luỹ: $11;$ $21;$ $27;$ $35;$ $39;$ $40.$ Nhóm đầu tiên có tần số tích luỹ không nhỏ hơn $30$ là $[120;160),$ nên $Q_3$ thuộc nhóm này.",
+    "$Q_3=120+\\dfrac{30-27}8\\cdot40=135$ (giây). Chọn **C**."
+   ],
+   "hint": "Cỡ mẫu $n=40$ thì $\\dfrac{3n}4$ bằng bao nhiêu? Cộng dồn tần số để biết $Q_3$ nằm trong nhóm nào.",
+   "alt": "Số $27$ trong công thức là tổng tần số của các nhóm **đứng trước** nhóm chứa $Q_3,$ còn $8$ là tần số của chính nhóm đó."
+  },
+  {
+   "id": "tn2025-tn4",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Vectơ chỉ phương của đường thẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian với hệ tọa độ $Oxyz,$ cho đường thẳng $(d):\\dfrac{x-3}4=\\dfrac{y+2}{-5}=\\dfrac{z-1}2.$ Vectơ nào sau đây là một vectơ chỉ phương của đường thẳng $(d)?$",
+   "o": [
+    "$\\overrightarrow{v_3}=(4;5;2).$",
+    "$\\overrightarrow{v_1}=(3;-2;1).$",
+    "$\\overrightarrow{v_4}=(3;2;1).$",
+    "$\\overrightarrow{v_2}=(4;-5;2).$"
+   ],
+   "a": 3,
+   "steps": [
+    "Đường thẳng $\\dfrac{x-x_0}a=\\dfrac{y-y_0}b=\\dfrac{z-z_0}c$ có một vectơ chỉ phương là $(a;b;c).$",
+    "Ba mẫu số là $4;$ $-5;$ $2$ nên $\\overrightarrow{v_2}=(4;-5;2)$ là một vectơ chỉ phương của $(d).$ Chọn **D**."
+   ],
+   "hint": "Trong phương trình chính tắc, toạ độ vectơ chỉ phương nằm ở tử hay ở mẫu?",
+   "alt": "Bộ số $(3;-2;1)$ lấy từ các tử số là toạ độ một điểm thuộc $(d),$ không phải vectơ chỉ phương."
+  },
+  {
+   "id": "tn2025-tn5",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của hàm luỹ thừa",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Họ nguyên hàm của hàm số $f(x)=x^2$ là",
+   "o": [
+    "$\\dfrac13x^3+C.$",
+    "$2x^3+C.$",
+    "$3x^3+C.$",
+    "$\\dfrac12x^3+C.$"
+   ],
+   "a": 0,
+   "steps": [
+    "$\\displaystyle\\int x^2\\,dx=\\dfrac{x^{2+1}}{2+1}+C=\\dfrac13x^3+C.$ Chọn **A**."
+   ],
+   "hint": "Dùng công thức $\\displaystyle\\int x^n\\,dx=\\dfrac{x^{n+1}}{n+1}+C.$",
+   "alt": "Thử lại bằng đạo hàm: $\\left(\\dfrac13x^3\\right)'=x^2.$ Đạo hàm ra đúng $f(x)$ là nguyên hàm đúng."
+  },
+  {
+   "id": "tn2025-tn6",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B6",
+   "tenDang": "Số hạng của cấp số cộng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho cấp số cộng $(u_n)$ có $u_1=4$ và công sai $d=-3.$ Giá trị của $u_5$ bằng",
+   "o": [
+    "16.",
+    "19.",
+    "$-8.$",
+    "$-11.$"
+   ],
+   "a": 2,
+   "steps": [
+    "$u_5=u_1+4d=4+4\\cdot(-3)=-8.$ Chọn **C**."
+   ],
+   "hint": "Từ $u_1$ đến $u_5$ phải cộng công sai mấy lần?",
+   "alt": "Công thức là $u_n=u_1+(n-1)d,$ nên $u_5$ chỉ có $4d.$ Nhân nhầm $5d$ sẽ ra $-11.$"
+  },
+  {
+   "id": "tn2025-tn7",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B4",
+   "tenDang": "Phương trình lượng giác cơ bản",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tập nghiệm của phương trình $\\sin x=0$ là",
+   "o": [
+    "$S=\\left\\{\\dfrac\\pi2+k\\pi\\mid k\\in\\mathbb Z\\right\\}.$",
+    "$S=\\{k2\\pi\\mid k\\in\\mathbb Z\\}.$",
+    "$S=\\left\\{\\dfrac\\pi2+k2\\pi\\mid k\\in\\mathbb Z\\right\\}.$",
+    "$S=\\{k\\pi\\mid k\\in\\mathbb Z\\}.$"
+   ],
+   "a": 3,
+   "steps": [
+    "$\\sin x=0$ khi điểm biểu diễn góc $x$ nằm trên trục hoành, tức là $x=0,$ $x=\\pi,$ $x=2\\pi,$ …",
+    "Các góc này cách nhau $\\pi$ nên $x=k\\pi$ $(k\\in\\mathbb Z).$ Chọn **D**."
+   ],
+   "hint": "Trên đường tròn lượng giác, những điểm nào có tung độ bằng 0?",
+   "alt": "Tập $\\{k2\\pi\\}$ thiếu các nghiệm $\\pi,$ $3\\pi,$ … Còn $\\dfrac\\pi2+k\\pi$ là nghiệm của $\\cos x=0.$"
+  },
+  {
+   "id": "tn2025-tn8",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Diện tích hình phẳng",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng với hệ tọa độ $Oxy,$ diện tích $S$ của hình phẳng giới hạn bởi đồ thị của hàm số $y=2x-3,$ trục hoành và hai đường thẳng $x=1,$ $x=2$ được xác định bằng công thức",
+   "o": [
+    "$S=\\pi\\displaystyle\\int_1^2|2x-3|\\,dx.$",
+    "$S=\\displaystyle\\int_1^2|2x-3|\\,dx.$",
+    "$S=\\pi\\displaystyle\\int_1^2(2x-3)^2\\,dx.$",
+    "$S=\\left|\\displaystyle\\int_1^2(2x-3)\\,dx\\right|.$"
+   ],
+   "a": 1,
+   "steps": [
+    "Diện tích hình phẳng giới hạn bởi đồ thị $y=f(x),$ trục hoành và $x=a,$ $x=b$ là $S=\\displaystyle\\int_a^b|f(x)|\\,dx.$",
+    "Với $f(x)=2x-3,$ $a=1,$ $b=2$ ta có $S=\\displaystyle\\int_1^2|2x-3|\\,dx.$ Chọn **B**."
+   ],
+   "hint": "Trên đoạn $[1;2],$ biểu thức $2x-3$ có đổi dấu không?",
+   "alt": "Đưa dấu giá trị tuyệt đối ra ngoài tích phân là sai, vì $2x-3$ đổi dấu tại $x=\\dfrac32:$ hai phần diện tích triệt tiêu nhau, tích phân đó bằng 0. Có $\\pi$ là công thức thể tích."
+  },
+  {
+   "id": "tn2025-tn9",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Viết phương trình mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian với hệ tọa độ $Oxyz,$ mặt phẳng đi qua điểm $A(2;1;-4)$ nhận $\\vec n=(3;2;-1)$ làm một vectơ pháp tuyến có phương trình là",
+   "o": [
+    "$3(x-2)+2(y-1)-(z+4)=0.$",
+    "$2(x+3)+(y+2)-4(z-1)=0.$",
+    "$3(x+2)+2(y+1)-(z-4)=0.$",
+    "$2(x-3)+(y-2)-4(z+1)=0.$"
+   ],
+   "a": 0,
+   "steps": [
+    "Mặt phẳng qua $A(2;1;-4)$ có vectơ pháp tuyến $\\vec n=(3;2;-1):$ $3(x-2)+2(y-1)-1\\cdot(z-(-4))=0.$",
+    "Rút gọn: $3(x-2)+2(y-1)-(z+4)=0.$ Chọn **A**."
+   ],
+   "hint": "Phương trình là $a(x-x_0)+b(y-y_0)+c(z-z_0)=0.$ Bộ $(a;b;c)$ và $(x_0;y_0;z_0)$ là gì?",
+   "alt": "Hệ số đứng trước ngoặc lấy từ $\\vec n,$ số trừ trong ngoặc lấy từ điểm $A.$ Cao độ $-4$ thành $z+4.$"
+  },
+  {
+   "id": "tn2025-tn10",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "11B21",
+   "tenDang": "Phương trình lôgarit cơ bản",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Nghiệm của phương trình $\\log_3(2x-1)=2$ là",
+   "o": [
+    "$x=\\dfrac72.$",
+    "$x=\\dfrac52.$",
+    "$x=5.$",
+    "$x=4.$"
+   ],
+   "a": 2,
+   "steps": [
+    "$\\log_3(2x-1)=2\\Leftrightarrow2x-1=3^2=9.$",
+    "$2x=10\\Leftrightarrow x=5.$ Chọn **C**."
+   ],
+   "hint": "$\\log_3b=2$ nghĩa là $b$ bằng bao nhiêu?",
+   "alt": "Lấy nhầm $2x-1=3\\cdot2=6$ sẽ ra $\\dfrac72.$ Phải lấy cơ số 3 mũ 2, tức là $3^2=9.$"
+  },
+  {
+   "id": "tn2025-tn11",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B3",
+   "tenDang": "Đọc tiệm cận từ đồ thị",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $y=\\dfrac{ax+b}{cx+d}$ $(ac\\ne0,\\ ad-bc\\ne0)$ có đồ thị như hình dưới. Đường tiệm cận đứng của đồ thị hàm số đã cho có phương trình là",
+   "fig": "<svg viewBox=\"0 0 300 260\" width=\"300\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"18.0\" y1=\"178.0\" x2=\"286.0\" y2=\"178.0\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M286.0 178.0 L277.6 174.8 L277.6 181.2Z\" fill=\"currentColor\"/><line x1=\"130.0\" y1=\"250.0\" x2=\"130.0\" y2=\"14.0\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M130.0 14.0 L126.8 22.4 L133.2 22.4Z\" fill=\"currentColor\"/><line x1=\"18.0\" y1=\"94.0\" x2=\"282.0\" y2=\"94.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"88.0\" y1=\"14.0\" x2=\"88.0\" y2=\"250.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><path d=\"M20.8 67.8 L21.0 67.7 L21.1 67.6 L21.3 67.6 L21.5 67.5 L21.6 67.4 L21.8 67.4 L22.0 67.3 L22.1 67.2 L22.3 67.1 L22.5 67.1 L22.6 67.0 L22.8 66.9 L23.0 66.9 L23.2 66.8 L23.3 66.7 L23.5 66.7 L23.7 66.6 L23.8 66.5 L24.0 66.4 L24.2 66.4 L24.3 66.3 L24.5 66.2 L24.7 66.1 L24.8 66.1 L25.0 66.0 L25.2 65.9 L25.3 65.9 L25.5 65.8 L25.7 65.7 L25.8 65.6 L26.0 65.5 L26.2 65.5 L26.3 65.4 L26.5 65.3 L26.7 65.2 L26.8 65.2 L27.0 65.1 L27.2 65.0 L27.3 64.9 L27.5 64.8 L27.7 64.8 L27.9 64.7 L28.0 64.6 L28.2 64.5 L28.4 64.4 L28.5 64.3 L28.7 64.3 L28.9 64.2 L29.0 64.1 L29.2 64.0 L29.4 63.9 L29.5 63.8 L29.7 63.7 L29.9 63.7 L30.0 63.6 L30.2 63.5 L30.4 63.4 L30.5 63.3 L30.7 63.2 L30.9 63.1 L31.0 63.0 L31.2 62.9 L31.4 62.8 L31.5 62.8 L31.7 62.7 L31.9 62.6 L32.0 62.5 L32.2 62.4 L32.4 62.3 L32.6 62.2 L32.7 62.1 L32.9 62.0 L33.1 61.9 L33.2 61.8 L33.4 61.7 L33.6 61.6 L33.7 61.5 L33.9 61.4 L34.1 61.3 L34.2 61.2 L34.4 61.1 L34.6 61.0 L34.7 60.9 L34.9 60.8 L35.1 60.7 L35.2 60.6 L35.4 60.5 L35.6 60.4 L35.7 60.2 L35.9 60.1 L36.1 60.0 L36.2 59.9 L36.4 59.8 L36.6 59.7 L36.8 59.6 L36.9 59.5 L37.1 59.4 L37.3 59.2 L37.4 59.1 L37.6 59.0 L37.8 58.9 L37.9 58.8 L38.1 58.7 L38.3 58.5 L38.4 58.4 L38.6 58.3 L38.8 58.2 L38.9 58.0 L39.1 57.9 L39.3 57.8 L39.4 57.7 L39.6 57.6 L39.8 57.4 L39.9 57.3 L40.1 57.2 L40.3 57.0 L40.4 56.9 L40.6 56.8 L40.8 56.6 L40.9 56.5 L41.1 56.4 L41.3 56.2 L41.5 56.1 L41.6 56.0 L41.8 55.8 L42.0 55.7 L42.1 55.5 L42.3 55.4 L42.5 55.3 L42.6 55.1 L42.8 55.0 L43.0 54.8 L43.1 54.7 L43.3 54.5 L43.5 54.4 L43.6 54.2 L43.8 54.1 L44.0 53.9 L44.1 53.8 L44.3 53.6 L44.5 53.5 L44.6 53.3 L44.8 53.2 L45.0 53.0 L45.1 52.8 L45.3 52.7 L45.5 52.5 L45.6 52.3 L45.8 52.2 L46.0 52.0 L46.2 51.8 L46.3 51.7 L46.5 51.5 L46.7 51.3 L46.8 51.2 L47.0 51.0 L47.2 50.8 L47.3 50.6 L47.5 50.4 L47.7 50.3 L47.8 50.1 L48.0 49.9 L48.2 49.7 L48.3 49.5 L48.5 49.3 L48.7 49.1 L48.8 49.0 L49.0 48.8 L49.2 48.6 L49.3 48.4 L49.5 48.2 L49.7 48.0 L49.8 47.8 L50.0 47.6 L50.2 47.4 L50.3 47.1 L50.5 46.9 L50.7 46.7 L50.9 46.5 L51.0 46.3 L51.2 46.1 L51.4 45.9 L51.5 45.6 L51.7 45.4 L51.9 45.2 L52.0 45.0 L52.2 44.7 L52.4 44.5 L52.5 44.3 L52.7 44.0 L52.9 43.8 L53.0 43.5 L53.2 43.3 L53.4 43.1 L53.5 42.8 L53.7 42.6 L53.9 42.3 L54.0 42.1 L54.2 41.8 L54.4 41.5 L54.5 41.3 L54.7 41.0 L54.9 40.7 L55.1 40.5 L55.2 40.2 L55.4 39.9 L55.6 39.6 L55.7 39.3 L55.9 39.1 L56.1 38.8 L56.2 38.5 L56.4 38.2 L56.6 37.9 L56.7 37.6 L56.9 37.3 L57.1 37.0 L57.2 36.7 L57.4 36.4 L57.6 36.0 L57.7 35.7 L57.9 35.4 L58.1 35.1 L58.2 34.7 L58.4 34.4 L58.6 34.0 L58.7 33.7 L58.9 33.4 L59.1 33.0 L59.2 32.6 L59.4 32.3 L59.6 31.9 L59.8 31.6 L59.9 31.2 L60.1 30.8 L60.3 30.4 L60.4 30.0 L60.6 29.6 L60.8 29.2 L60.9 28.8 L61.1 28.4 L61.3 28.0 L61.4 27.6 L61.6 27.2 L61.8 26.8 L61.9 26.3 L62.1 25.9 L62.3 25.4 L62.4 25.0 L62.6 24.5 L62.8 24.1 L62.9 23.6 L63.1 23.1 L63.3 22.6 L63.4 22.2 L63.6 21.7 L63.8 21.2 L63.9 20.7 L64.1 20.1 L64.3 19.6 L64.5 19.1 L64.6 18.5 L64.8 18.0 L65.0 17.4 L65.1 16.9 L65.3 16.3\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M99.6 245.7 L100.1 239.6 L100.6 234.0 L101.1 228.9 L101.6 224.1 L102.0 219.6 L102.5 215.4 L103.0 211.5 L103.5 207.8 L104.0 204.4 L104.5 201.2 L104.9 198.1 L105.4 195.2 L105.9 192.5 L106.4 189.9 L106.9 187.5 L107.4 185.1 L107.8 182.9 L108.3 180.8 L108.8 178.8 L109.3 176.9 L109.8 175.0 L110.3 173.3 L110.7 171.6 L111.2 170.0 L111.7 168.4 L112.2 166.9 L112.7 165.5 L113.2 164.1 L113.6 162.8 L114.1 161.5 L114.6 160.3 L115.1 159.1 L115.6 158.0 L116.0 156.9 L116.5 155.8 L117.0 154.8 L117.5 153.8 L118.0 152.8 L118.5 151.9 L118.9 151.0 L119.4 150.1 L119.9 149.3 L120.4 148.5 L120.9 147.7 L121.4 146.9 L121.8 146.1 L122.3 145.4 L122.8 144.7 L123.3 144.0 L123.8 143.3 L124.3 142.6 L124.7 142.0 L125.2 141.4 L125.7 140.8 L126.2 140.2 L126.7 139.6 L127.2 139.0 L127.6 138.5 L128.1 138.0 L128.6 137.4 L129.1 136.9 L129.6 136.4 L130.1 135.9 L130.5 135.5 L131.0 135.0 L131.5 134.5 L132.0 134.1 L132.5 133.7 L133.0 133.2 L133.4 132.8 L133.9 132.4 L134.4 132.0 L134.9 131.6 L135.4 131.2 L135.8 130.9 L136.3 130.5 L136.8 130.1 L137.3 129.8 L137.8 129.4 L138.3 129.1 L138.7 128.8 L139.2 128.4 L139.7 128.1 L140.2 127.8 L140.7 127.5 L141.2 127.2 L141.6 126.9 L142.1 126.6 L142.6 126.3 L143.1 126.0 L143.6 125.7 L144.1 125.5 L144.5 125.2 L145.0 124.9 L145.5 124.7 L146.0 124.4 L146.5 124.2 L147.0 123.9 L147.4 123.7 L147.9 123.4 L148.4 123.2 L148.9 123.0 L149.4 122.7 L149.9 122.5 L150.3 122.3 L150.8 122.1 L151.3 121.9 L151.8 121.7 L152.3 121.4 L152.7 121.2 L153.2 121.0 L153.7 120.8 L154.2 120.6 L154.7 120.5 L155.2 120.3 L155.6 120.1 L156.1 119.9 L156.6 119.7 L157.1 119.5 L157.6 119.4 L158.1 119.2 L158.5 119.0 L159.0 118.8 L159.5 118.7 L160.0 118.5 L160.5 118.3 L161.0 118.2 L161.4 118.0 L161.9 117.9 L162.4 117.7 L162.9 117.6 L163.4 117.4 L163.9 117.3 L164.3 117.1 L164.8 117.0 L165.3 116.8 L165.8 116.7 L166.3 116.5 L166.8 116.4 L167.2 116.3 L167.7 116.1 L168.2 116.0 L168.7 115.9 L169.2 115.7 L169.7 115.6 L170.1 115.5 L170.6 115.4 L171.1 115.2 L171.6 115.1 L172.1 115.0 L172.5 114.9 L173.0 114.7 L173.5 114.6 L174.0 114.5 L174.5 114.4 L175.0 114.3 L175.4 114.2 L175.9 114.1 L176.4 114.0 L176.9 113.8 L177.4 113.7 L177.9 113.6 L178.3 113.5 L178.8 113.4 L179.3 113.3 L179.8 113.2 L180.3 113.1 L180.8 113.0 L181.2 112.9 L181.7 112.8 L182.2 112.7 L182.7 112.6 L183.2 112.5 L183.7 112.4 L184.1 112.3 L184.6 112.3 L185.1 112.2 L185.6 112.1 L186.1 112.0 L186.6 111.9 L187.0 111.8 L187.5 111.7 L188.0 111.6 L188.5 111.6 L189.0 111.5 L189.4 111.4 L189.9 111.3 L190.4 111.2 L190.9 111.1 L191.4 111.1 L191.9 111.0 L192.3 110.9 L192.8 110.8 L193.3 110.8 L193.8 110.7 L194.3 110.6 L194.8 110.5 L195.2 110.4 L195.7 110.4 L196.2 110.3 L196.7 110.2 L197.2 110.2 L197.7 110.1 L198.1 110.0 L198.6 109.9 L199.1 109.9 L199.6 109.8 L200.1 109.7 L200.6 109.7 L201.0 109.6 L201.5 109.5 L202.0 109.5 L202.5 109.4 L203.0 109.3 L203.5 109.3 L203.9 109.2 L204.4 109.2 L204.9 109.1 L205.4 109.0 L205.9 109.0 L206.4 108.9 L206.8 108.8 L207.3 108.8 L207.8 108.7 L208.3 108.7 L208.8 108.6 L209.2 108.5 L209.7 108.5 L210.2 108.4 L210.7 108.4 L211.2 108.3 L211.7 108.3 L212.1 108.2 L212.6 108.2 L213.1 108.1 L213.6 108.0 L214.1 108.0 L214.6 107.9 L215.0 107.9 L215.5 107.8 L216.0 107.8 L216.5 107.7 L217.0 107.7 L217.5 107.6 L217.9 107.6 L218.4 107.5 L218.9 107.5 L219.4 107.4 L219.9 107.4 L220.4 107.3 L220.8 107.3 L221.3 107.2 L221.8 107.2 L222.3 107.1 L222.8 107.1 L223.3 107.0 L223.7 107.0 L224.2 106.9 L224.7 106.9 L225.2 106.9 L225.7 106.8 L226.1 106.8 L226.6 106.7 L227.1 106.7 L227.6 106.6 L228.1 106.6 L228.6 106.5 L229.0 106.5 L229.5 106.5 L230.0 106.4 L230.5 106.4 L231.0 106.3 L231.5 106.3 L231.9 106.3 L232.4 106.2 L232.9 106.2 L233.4 106.1 L233.9 106.1 L234.4 106.1 L234.8 106.0 L235.3 106.0 L235.8 105.9 L236.3 105.9 L236.8 105.9 L237.3 105.8 L237.7 105.8 L238.2 105.7 L238.7 105.7 L239.2 105.7 L239.7 105.6 L240.2 105.6 L240.6 105.6 L241.1 105.5 L241.6 105.5 L242.1 105.4 L242.6 105.4 L243.1 105.4 L243.5 105.3 L244.0 105.3 L244.5 105.3 L245.0 105.2 L245.5 105.2 L245.9 105.2 L246.4 105.1 L246.9 105.1 L247.4 105.1 L247.9 105.0 L248.4 105.0 L248.8 105.0 L249.3 104.9 L249.8 104.9 L250.3 104.9 L250.8 104.8 L251.3 104.8 L251.7 104.8 L252.2 104.7 L252.7 104.7 L253.2 104.7 L253.7 104.6 L254.2 104.6 L254.6 104.6 L255.1 104.6 L255.6 104.5 L256.1 104.5 L256.6 104.5 L257.1 104.4 L257.5 104.4 L258.0 104.4 L258.5 104.3 L259.0 104.3 L259.5 104.3 L260.0 104.3 L260.4 104.2 L260.9 104.2 L261.4 104.2 L261.9 104.1 L262.4 104.1 L262.8 104.1 L263.3 104.1 L263.8 104.0 L264.3 104.0 L264.8 104.0 L265.3 104.0 L265.7 103.9 L266.2 103.9 L266.7 103.9 L267.2 103.8 L267.7 103.8 L268.2 103.8 L268.6 103.8 L269.1 103.7 L269.6 103.7 L270.1 103.7 L270.6 103.7 L271.1 103.6 L271.5 103.6 L272.0 103.6 L272.5 103.6 L273.0 103.5 L273.5 103.5 L274.0 103.5 L274.4 103.5 L274.9 103.4 L275.4 103.4 L275.9 103.4 L276.4 103.4 L276.9 103.3 L277.3 103.3 L277.8 103.3 L278.3 103.3 L278.8 103.2 L279.3 103.2 L279.8 103.2 L280.2 103.2 L280.7 103.2 L281.2 103.1\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><text x=\"278.0\" y=\"195.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"118.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"141.0\" y=\"194.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><text x=\"75.0\" y=\"195.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"140.0\" y=\"87.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text></svg>",
+   "figAlt": "Đồ thị hàm phân thức gồm hai nhánh, đường thẳng đứng qua −1 trên trục hoành và đường nằm ngang qua 2 trên trục tung.",
+   "o": [
+    "$y=2.$",
+    "$x=-1.$",
+    "$y=-1.$",
+    "$x=2.$"
+   ],
+   "a": 1,
+   "steps": [
+    "Hai nhánh đồ thị đi lên, đi xuống vô hạn khi $x$ tiến tới $-1.$",
+    "Vậy tiệm cận đứng là đường thẳng $x=-1.$ Chọn **B**."
+   ],
+   "hint": "Tiệm cận đứng là đường thẳng đứng mà hai nhánh đồ thị áp sát. Nó cắt trục nào?",
+   "alt": "Đường nằm ngang $y=2$ là tiệm cận ngang. Tiệm cận đứng luôn có dạng $x=x_0.$"
+  },
+  {
+   "id": "tn2025-tn12",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B27",
+   "tenDang": "Thể tích khối chóp",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABC$ có $SA$ vuông góc với mặt phẳng $(ABC),$ tam giác $ABC$ vuông tại $A$ và $SA=3,$ $AB=4,$ $AC=5.$ Thể tích của khối chóp $S.ABC$ bằng",
+   "o": [
+    "30.",
+    "20.",
+    "60.",
+    "10."
+   ],
+   "a": 3,
+   "steps": [
+    "Diện tích đáy: $S_{ABC}=\\dfrac12AB\\cdot AC=\\dfrac12\\cdot4\\cdot5=10.$",
+    "$SA\\perp(ABC)$ nên $V=\\dfrac13S_{ABC}\\cdot SA=\\dfrac13\\cdot10\\cdot3=10.$ Chọn **D**."
+   ],
+   "hint": "Đáy là tam giác vuông tại $A$ nên hai cạnh góc vuông là hai cạnh nào?",
+   "alt": "Quên $\\dfrac13$ sẽ ra 30, quên $\\dfrac12$ sẽ ra 20. Tam giác vuông tại $A$ nên $AC=5$ là cạnh góc vuông, không phải cạnh huyền."
+  },
+  {
+   "id": "tn2025-ds1",
+   "t": "tf",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B2",
+   "tenDang": "Giá trị lớn nhất của hàm bậc ba trên đoạn",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)=x^3-12x-8.$",
+   "s": [
+    {
+     "x": "Hàm số đã cho có đạo hàm là $f'(x)=3x^2-12.$",
+     "a": true,
+     "why": "$(x^3)'=3x^2,$ $(12x)'=12,$ $(8)'=0$ nên $f'(x)=3x^2-12.$"
+    },
+    {
+     "x": "Phương trình $f'(x)=0$ có tập nghiệm là $S=\\{2\\}.$",
+     "a": false,
+     "why": "$3x^2-12=0\\Leftrightarrow x^2=4\\Leftrightarrow x=2$ hoặc $x=-2.$ Tập nghiệm là $S=\\{-2;2\\}.$"
+    },
+    {
+     "x": "$f(2)=24.$",
+     "a": false,
+     "why": "$f(2)=2^3-12\\cdot2-8=8-24-8=-24.$"
+    },
+    {
+     "x": "Giá trị lớn nhất của hàm số $f(x)$ trên đoạn $[-3;3]$ bằng $24.$",
+     "a": false,
+     "why": "$f(-3)=1;$ $f(-2)=8;$ $f(2)=-24;$ $f(3)=-17.$ Giá trị lớn nhất trên $[-3;3]$ là $8,$ đạt tại $x=-2.$"
+    }
+   ],
+   "hint": "Giải $f'(x)=0,$ nhớ lấy đủ hai nghiệm. Sau đó so sánh giá trị tại hai đầu mút và tại các nghiệm đó.",
+   "alt": "Ý b) thiếu nghiệm $x=-2,$ và chính nghiệm này cho giá trị lớn nhất ở ý d). Ý c) sai dấu."
+  },
+  {
+   "id": "tn2025-ds2",
+   "t": "tf",
+   "topic": "Mũ – logarit",
+   "dang": "12B11",
+   "tenDang": "Mô hình y′ = ky (nồng độ thuốc)",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Đối với ngành nuôi trồng thủy sản, việc kiểm soát lượng thuốc tồn dư trong nước là một nhiệm vụ quan trọng nhằm đáp ứng các tiêu chuẩn an toàn về môi trường. Khi nghiên cứu một loại thuốc trị bệnh trong nuôi trồng thủy sản, người ta sử dụng thuốc đó một lần và theo dõi nồng độ thuốc tồn dư trong nước kể từ lúc sử dụng thuốc. Kết quả cho thấy nồng độ thuốc $y(t)$ (đơn vị: mg/lít) tồn dư trong nước tại thời điểm $t$ ngày $(t\\ge0)$ kể từ lúc sử dụng thuốc, thỏa mãn $y(t)\\gt 0$ và $y'(t)=k\\cdot y(t)$ $(t\\ge0),$ trong đó $k$ là hằng số khác không. Đo nồng độ thuốc tồn dư trong nước tại các thời điểm $t=6$ (ngày); $t=12$ (ngày) nhận được kết quả lần lượt là 2 mg/lít; 1 mg/lít. Cho biết $y(t)=e^{g(t)}$ $(t\\ge0).$",
+   "s": [
+    {
+     "x": "$g(t)=kt+C$ $(t\\ge0)$ với $C$ là một hằng số xác định.",
+     "a": true,
+     "why": "$y'(t)=g'(t)\\cdot e^{g(t)}=g'(t)\\cdot y(t).$ So với $y'(t)=k\\cdot y(t)$ và $y(t)\\gt 0$ ta được $g'(t)=k,$ nên $g(t)=\\displaystyle\\int k\\,dt=kt+C.$"
+    },
+    {
+     "x": "$k=\\dfrac{\\ln2}6.$",
+     "a": false,
+     "why": "$y(6)=e^{6k+C}=2$ và $y(12)=e^{12k+C}=1.$ Chia hai đẳng thức: $e^{6k}=\\dfrac12\\Leftrightarrow k=-\\dfrac{\\ln2}6.$"
+    },
+    {
+     "x": "$C=2\\ln2.$",
+     "a": true,
+     "why": "Từ $6k+C=\\ln2$ và $6k=-\\ln2$ suy ra $C=\\ln2+\\ln2=2\\ln2.$"
+    },
+    {
+     "x": "Nồng độ thuốc tồn dư trong nước tại thời điểm $t=25$ (ngày) kể từ lúc sử dụng thuốc lớn hơn 0,25 mg/lít.",
+     "a": false,
+     "why": "$y(t)=e^{2\\ln2-\\frac{\\ln2}6t}=4\\cdot2^{-\\frac t6}.$ $y(25)=4\\cdot2^{-\\frac{25}6}\\approx0{,}22\\lt0{,}25$ (mg/lít)."
+    }
+   ],
+   "hint": "Lấy đạo hàm $e^{g(t)}$ rồi so với $k\\cdot y(t).$ Hai số liệu đo cho hai phương trình để tìm $k$ và $C.$",
+   "alt": "Nồng độ giảm dần nên $k$ phải âm, nhìn là thấy ý b) sai. Từ ngày 6 đến ngày 12 nồng độ giảm một nửa, tức cứ 6 ngày giảm một nửa: ngày 24 còn đúng 0,25 mg/lít nên ngày 25 phải nhỏ hơn."
+  },
+  {
+   "id": "tn2025-ds3",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Chuyển động thẳng trong không gian (thực tế)",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Mô hình toán học sau đây được sử dụng trong quan sát chuyển động của một vật. Trong không gian cho hệ tọa độ $Oxyz$ có $\\vec i,$ $\\vec j,$ $\\vec k$ lần lượt là các vectơ đơn vị trên các trục $Ox,$ $Oy,$ $Oz$ và độ dài của mỗi vectơ đơn vị đó bằng 1 mét. Cho hai điểm $A$ và $B,$ trong đó điểm $A$ có tọa độ là $(5;5;0).$ Một vật (coi như là một hạt) chuyển động thẳng với tốc độ phụ thuộc thời gian $t$ (giây) theo công thức $v(t)=\\beta t+300$ (m/giây), trong đó $\\beta$ là hằng số dương và $0\\le t\\le6.$ Ở thời điểm ban đầu $(t=0),$ vật đi qua $A$ với tốc độ 300 m/giây và hướng tới $B.$ Sau 2 giây kể từ thời điểm ban đầu, vật đi được quãng đường 604 m. Gọi $\\vec u=(a;b;c)$ là vectơ cùng hướng với vectơ $\\overrightarrow{AB}.$ Biết rằng $|\\vec u|=1$ và góc giữa vectơ $\\vec u$ lần lượt với các vectơ $\\vec i,$ $\\vec j,$ $\\vec k$ có số đo tương ứng bằng $60^\\circ,$ $60^\\circ,$ $45^\\circ.$",
+   "s": [
+    {
+     "x": "$a=\\cos60^\\circ.$",
+     "a": true,
+     "why": "$\\vec u\\cdot\\vec i=a.$ Mặt khác $\\vec u\\cdot\\vec i=|\\vec u|\\cdot|\\vec i|\\cdot\\cos60^\\circ=\\cos60^\\circ.$ Vậy $a=\\cos60^\\circ=\\dfrac12.$"
+    },
+    {
+     "x": "Phương trình đường thẳng $AB$ là $\\dfrac{x-5}1=\\dfrac{y-5}1=\\dfrac z2.$",
+     "a": false,
+     "why": "$\\vec u=(\\cos60^\\circ;\\cos60^\\circ;\\cos45^\\circ)=\\left(\\dfrac12;\\dfrac12;\\dfrac{\\sqrt2}2\\right)$ cùng phương với $(1;1;\\sqrt2).$ Phương trình $AB$ là $\\dfrac{x-5}1=\\dfrac{y-5}1=\\dfrac z{\\sqrt2}.$"
+    },
+    {
+     "x": "$\\beta=2.$",
+     "a": true,
+     "why": "Quãng đường sau 2 giây: $\\displaystyle\\int_0^2(\\beta t+300)\\,dt=2\\beta+600=604\\Leftrightarrow\\beta=2.$"
+    },
+    {
+     "x": "Giả sử sau 5 giây kể từ thời điểm ban đầu, vật đến điểm $B(x_B;y_B;z_B).$ Khi đó $x_B\\gt 768.$",
+     "a": false,
+     "why": "$AB=\\displaystyle\\int_0^5(2t+300)\\,dt=25+1500=1525$ (m). $\\overrightarrow{AB}=1525\\vec u$ nên $x_B=5+1525\\cdot\\dfrac12=767{,}5\\lt768.$"
+    }
+   ],
+   "hint": "Toạ độ của vectơ đơn vị $\\vec u$ chính là côsin của góc giữa $\\vec u$ và ba trục. Quãng đường là tích phân của tốc độ.",
+   "alt": "Ý b) sai ở mẫu cuối: $\\cos45^\\circ=\\dfrac{\\sqrt2}2$ nên tỉ lệ là $1:1:\\sqrt2.$ Ý d) dễ quên cộng hoành độ 5 của điểm $A.$"
+  },
+  {
+   "id": "tn2025-ds4",
+   "t": "tf",
+   "topic": "Xác suất",
+   "dang": "12B19",
+   "tenDang": "Xác suất toàn phần, Bayes (thực tế)",
+   "mang": "Thống kê – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một phần mềm nhận dạng tin nhắn quảng cáo trên điện thoại bằng cách dựa theo từ khóa để đánh dấu một số tin nhắn được gửi đến. Qua một thời gian dài sử dụng, người ta thấy rằng trong số tất cả các tin nhắn gửi đến, có 15% số tin nhắn bị đánh dấu. Trong số các tin nhắn bị đánh dấu, có 10% số tin nhắn không phải là quảng cáo. Trong số các tin nhắn không bị đánh dấu, có 5% số tin nhắn là quảng cáo.<br>Chọn ngẫu nhiên một tin nhắn được gửi đến điện thoại.",
+   "s": [
+    {
+     "x": "Xác suất để tin nhắn đó không bị đánh dấu bằng 0,85.",
+     "a": true,
+     "why": "Gọi $A$ là biến cố tin nhắn bị đánh dấu, $B$ là biến cố tin nhắn là quảng cáo. $P(\\overline A)=1-0{,}15=0{,}85.$"
+    },
+    {
+     "x": "Xác suất để tin nhắn đó không phải là quảng cáo, biết rằng nó không bị đánh dấu, bằng 0,95.",
+     "a": true,
+     "why": "$P(\\overline B\\mid\\overline A)=1-P(B\\mid\\overline A)=1-0{,}05=0{,}95.$"
+    },
+    {
+     "x": "Xác suất để tin nhắn đó không phải là quảng cáo bằng 0,85.",
+     "a": false,
+     "why": "$P(\\overline B)=P(A)\\cdot P(\\overline B\\mid A)+P(\\overline A)\\cdot P(\\overline B\\mid\\overline A)=0{,}15\\cdot0{,}1+0{,}85\\cdot0{,}95=0{,}8225.$"
+    },
+    {
+     "x": "Xác suất để tin nhắn đó không bị đánh dấu, biết rằng nó không phải là quảng cáo, lớn hơn 0,95.",
+     "a": true,
+     "why": "$P(\\overline A\\mid\\overline B)=\\dfrac{P(\\overline A)\\cdot P(\\overline B\\mid\\overline A)}{P(\\overline B)}=\\dfrac{0{,}85\\cdot0{,}95}{0{,}8225}\\approx0{,}982\\gt0{,}95.$"
+    }
+   ],
+   "hint": "Đặt $A$ là biến cố bị đánh dấu, $B$ là biến cố là quảng cáo, rồi vẽ sơ đồ cây hai tầng.",
+   "alt": "Ý b) và d) hỏi hai xác suất có điều kiện ngược chiều nhau. Ý d) cần kết quả $P(\\overline B)=0{,}8225$ của ý c)."
+  },
+  {
+   "id": "tn2025-tln1",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "11B7",
+   "tenDang": "Xác suất cổ điển, cấp số cộng (giải mật thư)",
+   "mang": "Thống kê – xác suất",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Bạn Nam tham gia cuộc thi giải một mật thư. Theo quy tắc của cuộc thi, người chơi cần chọn ra sáu số từ tập $S=\\{11;12;13;14;15;16;17;18;19\\}$ và xếp mỗi số vào đúng một vị trí trong sáu vị trí $A,B,C,M,N,P$ như hình bên dưới sao cho mỗi vị trí chỉ được xếp một số. Mật thư sẽ được giải nếu các bộ ba số xuất hiện ở những bộ ba vị trí $(A,M,B);$ $(B,N,C);$ $(C,P,A)$ tạo thành các cấp số cộng theo thứ tự đó. Bạn Nam chọn ngẫu nhiên sáu số trong tập $S$ và xếp ngẫu nhiên vào các vị trí được yêu cầu. Gọi xác suất để bạn Nam giải được mật thư ở lần chọn và xếp đó là $a.$ Giá trị của $\\dfrac1a$ bằng bao nhiêu?",
+   "fig": "<svg viewBox=\"0 0 280 210\" width=\"280\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"140.0\" y1=\"28.0\" x2=\"40.0\" y2=\"182.0\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"140.0\" y1=\"28.0\" x2=\"240.0\" y2=\"182.0\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"40.0\" y1=\"182.0\" x2=\"240.0\" y2=\"182.0\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"140\" cy=\"28\" r=\"19\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.8\"/><text x=\"140.0\" y=\"34.0\" text-anchor=\"middle\" font-size=\"17\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"90\" cy=\"105\" r=\"19\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.8\"/><text x=\"90.0\" y=\"111.0\" text-anchor=\"middle\" font-size=\"17\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><circle cx=\"190\" cy=\"105\" r=\"19\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.8\"/><text x=\"190.0\" y=\"111.0\" text-anchor=\"middle\" font-size=\"17\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">P</text><circle cx=\"40\" cy=\"182\" r=\"19\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.8\"/><text x=\"40.0\" y=\"188.0\" text-anchor=\"middle\" font-size=\"17\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"140\" cy=\"182\" r=\"19\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.8\"/><text x=\"140.0\" y=\"188.0\" text-anchor=\"middle\" font-size=\"17\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">N</text><circle cx=\"240\" cy=\"182\" r=\"19\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.8\"/><text x=\"240.0\" y=\"188.0\" text-anchor=\"middle\" font-size=\"17\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text></svg>",
+   "figAlt": "Tam giác có ba đỉnh là các vị trí A, B, C; M nằm giữa A và B, N nằm giữa B và C, P nằm giữa C và A.",
+   "a": 1260,
+   "steps": [
+    "Số cách chọn sáu số rồi xếp vào sáu vị trí: $n(\\Omega)=A_9^6=60480.$",
+    "Mật thư được giải khi $M=\\dfrac{A+B}2,$ $N=\\dfrac{B+C}2,$ $P=\\dfrac{C+A}2.$ Các số này nguyên nên $A,$ $B,$ $C$ cùng chẵn hoặc cùng lẻ. Chọn xong $A,$ $B,$ $C$ thì $M,$ $N,$ $P$ xác định duy nhất.",
+    "Sáu số phải khác nhau. $M,$ $N,$ $P$ luôn khác nhau vì $A,$ $B,$ $C$ khác nhau. Chỉ cần thêm điều kiện: trong ba số $A,$ $B,$ $C$ không có số nào bằng trung bình cộng của hai số kia.",
+    "Ba số lẻ lấy từ $\\{11;13;15;17;19\\}:$ có $C_5^3=10$ bộ, bỏ 4 bộ $\\{11;13;15\\},$ $\\{13;15;17\\},$ $\\{15;17;19\\},$ $\\{11;15;19\\}$ còn 6 bộ.",
+    "Ba số chẵn lấy từ $\\{12;14;16;18\\}:$ có $C_4^3=4$ bộ, bỏ 2 bộ $\\{12;14;16\\},$ $\\{14;16;18\\}$ còn 2 bộ.",
+    "Mỗi bộ xếp vào $A,$ $B,$ $C$ được $3!$ cách nên có $(6+2)\\cdot3!=48$ cách thuận lợi.",
+    "$a=\\dfrac{48}{60480}=\\dfrac1{1260}$ nên $\\dfrac1a=1260.$ Đáp án: **1260**."
+   ],
+   "hint": "$(A,M,B)$ là cấp số cộng nghĩa là $M=\\dfrac{A+B}2.$ Vậy ba số ở $A,$ $B,$ $C$ phải có tính chẵn lẻ thế nào?",
+   "alt": "Lỗi hay gặp là quên bỏ các bộ như $\\{11;13;15\\}:$ khi đó trung bình cộng của 11 và 15 là 13, trùng với số đã dùng."
+  },
+  {
+   "id": "tn2025-tln2",
+   "t": "sa",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "10B17",
+   "tenDang": "Lợi nhuận, bất phương trình bậc hai (thực tế)",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Nếu một doanh nghiệp sản xuất $x$ sản phẩm trong một tháng $(x\\in\\mathbb N^*;\\ 1\\le x\\le4500)$ thì doanh thu nhận được khi bán hết số sản phẩm đó là $F(x)=-0{,}01x^2+300x$ (nghìn đồng), trong khi chi phí sản xuất bình quân cho mỗi sản phẩm là $G(x)=\\dfrac{30000}x+200$ (nghìn đồng). Giả sử số sản phẩm sản xuất ra luôn được bán hết. Trong một tháng, doanh nghiệp đó cần sản xuất ít nhất bao nhiêu sản phẩm để lợi nhuận thu được lớn hơn 100 triệu đồng?",
+   "a": 1536,
+   "steps": [
+    "Tổng chi phí: $x\\cdot G(x)=30000+200x$ (nghìn đồng).",
+    "Lợi nhuận: $L(x)=F(x)-x\\cdot G(x)=-0{,}01x^2+100x-30000$ (nghìn đồng).",
+    "100 triệu đồng bằng $100000$ nghìn đồng. $L(x)\\gt100000\\Leftrightarrow-0{,}01x^2+100x-130000\\gt0\\Leftrightarrow x^2-10000x+13000000\\lt0.$",
+    "$\\Leftrightarrow5000-2000\\sqrt3\\lt x\\lt5000+2000\\sqrt3,$ tức khoảng $1535{,}9\\lt x\\lt8464{,}1.$",
+    "Kết hợp $1\\le x\\le4500$ và $x$ nguyên, số sản phẩm ít nhất là $1536.$ Đáp án: **1536**."
+   ],
+   "hint": "$G(x)$ là chi phí cho **một** sản phẩm. Tổng chi phí cho $x$ sản phẩm là bao nhiêu? Nhớ đổi 100 triệu đồng ra nghìn đồng.",
+   "alt": "Hai lỗi hay gặp: lấy $F(x)-G(x)$ (quên nhân $x$ với chi phí bình quân) và để nguyên số 100 mà không đổi triệu đồng sang nghìn đồng."
+  },
+  {
+   "id": "tn2025-tln3",
+   "t": "sa",
+   "topic": "Quy hoạch tuyến tính",
+   "dang": "10B4",
+   "tenDang": "Quy hoạch tuyến tính (thực tế)",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Để gây quỹ từ thiện, câu lạc bộ thiện nguyện của một trường THPT tổ chức hoạt động bán hàng với hai mặt hàng là nước chanh và khoai chiên. Câu lạc bộ thiết kế hai thực đơn. Thực đơn 1 có giá 30 nghìn đồng, bao gồm hai cốc nước chanh và một túi khoai chiên. Thực đơn 2 có giá 50 nghìn đồng, bao gồm ba cốc nước chanh và hai túi khoai chiên. Biết rằng câu lạc bộ chỉ làm được không quá 165 cốc nước chanh và 100 túi khoai chiên. Số tiền lớn nhất mà câu lạc bộ có thể nhận được sau khi bán hết hàng bằng bao nhiêu nghìn đồng?",
+   "a": 2650,
+   "steps": [
+    "Gọi $x,$ $y$ $(x,y\\in\\mathbb N)$ là số suất thực đơn 1 và thực đơn 2 bán được. Số tiền thu được: $T=30x+50y$ (nghìn đồng).",
+    "Ràng buộc: $\\begin{cases}2x+3y\\le165\\\\x+2y\\le100\\\\x\\ge0,\\ y\\ge0.\\end{cases}$",
+    "Miền nghiệm là tứ giác $OABC$ với $O(0;0),$ $A(82{,}5;0),$ $B(30;35),$ $C(0;50),$ trong đó $B$ là giao điểm của $2x+3y=165$ và $x+2y=100.$",
+    "$T(O)=0;$ $T(A)=2475;$ $T(B)=30\\cdot30+50\\cdot35=2650;$ $T(C)=2500.$",
+    "$T$ lớn nhất bằng $2650$ khi bán 30 suất thực đơn 1 và 35 suất thực đơn 2 (đều là số tự nhiên). Đáp án: **2650**."
+   ],
+   "hint": "Gọi $x,$ $y$ là số suất thực đơn 1 và thực đơn 2. Viết hai bất phương trình theo số cốc nước chanh và số túi khoai.",
+   "alt": "Thử lại: 30 suất loại 1 và 35 suất loại 2 dùng $60+105=165$ cốc nước chanh và $30+70=100$ túi khoai, vừa hết hàng."
+  },
+  {
+   "id": "tn2025-tln4",
+   "t": "sa",
+   "topic": "Hình học không gian",
+   "dang": "11B26",
+   "tenDang": "Khoảng cách giữa hai đường thẳng chéo nhau",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi với $\\widehat{ABC}=60^\\circ$ và $AB=2.$ Biết rằng hình chiếu vuông góc của $S$ trên mặt phẳng $(ABCD)$ là trọng tâm $H$ của tam giác $ABC$ và $SH=\\sqrt3.$ Khoảng cách giữa hai đường thẳng $AC$ và $SD$ bằng bao nhiêu (không làm tròn kết quả các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần trăm)?",
+   "a": 1.04,
+   "steps": [
+    "Gọi $O=AC\\cap BD.$ $H$ là trọng tâm tam giác $ABC$ nên $H$ thuộc đoạn $BO.$ Ta có $AC\\perp BD$ và $AC\\perp SH$ nên $AC\\perp(SBD).$",
+    "Trong $(SBD)$ kẻ $OK\\perp SD$ tại $K.$ Vì $OK\\subset(SBD)$ nên $OK\\perp AC.$ Vậy $OK$ là đoạn vuông góc chung của $AC$ và $SD.$",
+    "Tam giác $ABC$ cân tại $B$ có góc $60^\\circ$ nên đều, cạnh 2. Do đó $BO=OD=\\sqrt3,$ $HO=\\dfrac13BO=\\dfrac{\\sqrt3}3,$ $HD=HO+OD=\\dfrac{4\\sqrt3}3.$",
+    "$SD=\\sqrt{SH^2+HD^2}=\\sqrt{3+\\dfrac{16}3}=\\dfrac5{\\sqrt3}.$",
+    "Hai tam giác vuông $OKD$ và $SHD$ có chung góc $D$ nên đồng dạng: $OK=\\dfrac{SH\\cdot OD}{SD}=\\dfrac{\\sqrt3\\cdot\\sqrt3}{\\frac5{\\sqrt3}}=\\dfrac{3\\sqrt3}5\\approx1{,}04.$ Đáp án: **1,04**."
+   ],
+   "hint": "Chứng minh $AC\\perp(SBD).$ Khi đó khoảng cách cần tìm là khoảng cách từ tâm $O$ của hình thoi đến $SD.$",
+   "alt": "Có $AC\\perp(SBD)$ rồi thì không cần dựng mặt phẳng song song. Chỉ còn tính một đường cao trong tam giác $SBD.$ Đừng nhầm khoảng cách từ $H$ với khoảng cách từ $O$ đến $SD.$"
+  },
+  {
+   "id": "tn2025-tln5",
+   "t": "sa",
+   "topic": "Tổ hợp – nhị thức",
+   "dang": "10B24",
+   "tenDang": "Đếm số cách xếp vào các ngăn (thực tế)",
+   "mang": "Thống kê – xác suất",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Có bốn ngăn (trong một giá để sách) được đánh số thứ tự $1,2,3,4$ và bảy quyển sách khác nhau. Bạn An xếp hết bảy quyển sách nói trên vào bốn ngăn đó sao cho mỗi ngăn có ít nhất một quyển sách và các quyển sách được xếp thẳng đứng thành một hàng ngang với gáy sách quay ra ngoài ở mỗi ngăn. Khi đã xếp xong bảy quyển sách, hai cách xếp của bạn An được gọi là giống nhau nếu chúng thỏa mãn đồng thời hai điều kiện sau đây:<br>+ Với từng ngăn, số lượng quyển sách ở ngăn đó là như nhau trong cả hai cách xếp;<br>+ Với từng ngăn, thứ tự từ trái sang phải của các quyển sách được xếp là như nhau trong cả hai cách xếp.<br>Gọi $T$ là số cách xếp đôi một khác nhau của bạn An. Giá trị của $\\dfrac T{100}$ bằng bao nhiêu?",
+   "a": 1008,
+   "steps": [
+    "Hình dung nối bốn ngăn thành một hàng ngang. Xếp bảy quyển sách khác nhau thành hàng đó: $7!=5040$ cách.",
+    "Chia hàng thành bốn ngăn, mỗi ngăn có ít nhất một quyển: đặt 3 vách ngăn vào 6 khe giữa các quyển, mỗi khe nhiều nhất một vách: $C_6^3=20$ cách.",
+    "Mỗi cách xếp của An ứng với đúng một cặp (thứ tự hàng, vị trí vách) nên $T=5040\\cdot20=100800.$",
+    "$\\dfrac T{100}=1008.$ Đáp án: **1008**."
+   ],
+   "hint": "Tưởng tượng xếp bảy quyển thành một hàng, rồi đặt ba vách ngăn vào các khe giữa hai quyển liền nhau.",
+   "alt": "Thứ tự sách trong mỗi ngăn có tính, nên không dùng cách đếm chia bảy đồ vật vào bốn hộp (chỉ quan tâm quyển nào ở ngăn nào). Phải nhân cả $7!.$"
+  },
+  {
+   "id": "tn2025-tln6",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Thể tích khối chóp cụt và chỏm cầu (thực tế)",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Để đặt được một vật trang trí trên mặt bàn, người ta thiết kế một chân đế như sau. Lấy một khối gỗ có dạng khối chóp cụt tứ giác đều với độ dài hai cạnh đáy lần lượt bằng 7,4 cm và 10,4 cm, bề dày của khối gỗ bằng 1,5 cm. Sau đó khoét bỏ đi một phần của khối gỗ sao cho phần đó có dạng vật thể $H,$ ở đó $H$ nhận được bằng cách cắt khối cầu bán kính 5,8 cm bởi một mặt phẳng cắt mà mặt cắt là hình tròn bán kính 3,5 cm (xem hình dưới). Thể tích của khối chân đế bằng bao nhiêu centimét khối (không làm tròn kết quả các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần mười)?",
+   "fig": "<svg viewBox=\"0 0 390 186\" width=\"390\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"20.0\" y1=\"140.0\" x2=\"160.0\" y2=\"140.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"160.0\" y1=\"140.0\" x2=\"204.0\" y2=\"98.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"20.0\" y1=\"140.0\" x2=\"52.0\" y2=\"78.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"160.0\" y1=\"140.0\" x2=\"144.0\" y2=\"78.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"204.0\" y1=\"98.0\" x2=\"172.0\" y2=\"50.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"52.0\" y1=\"78.0\" x2=\"144.0\" y2=\"78.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"144.0\" y1=\"78.0\" x2=\"172.0\" y2=\"50.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"172.0\" y1=\"50.0\" x2=\"80.0\" y2=\"50.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"80.0\" y1=\"50.0\" x2=\"52.0\" y2=\"78.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"20.0\" y1=\"140.0\" x2=\"64.0\" y2=\"98.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"64.0\" y1=\"98.0\" x2=\"204.0\" y2=\"98.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"64.0\" y1=\"98.0\" x2=\"80.0\" y2=\"50.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"112.0\" y1=\"152.0\" x2=\"20.0\" y2=\"152.0\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M20.0 152.0 L28.4 155.2 L28.4 148.8Z\" fill=\"currentColor\"/><line x1=\"68.0\" y1=\"152.0\" x2=\"160.0\" y2=\"152.0\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M160.0 152.0 L151.6 148.8 L151.6 155.2Z\" fill=\"currentColor\"/><text x=\"90.0\" y=\"170.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">10,4 cm</text><line x1=\"130.0\" y1=\"36.0\" x2=\"80.0\" y2=\"36.0\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M80.0 36.0 L88.4 39.2 L88.4 32.8Z\" fill=\"currentColor\"/><line x1=\"122.0\" y1=\"36.0\" x2=\"172.0\" y2=\"36.0\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M172.0 36.0 L163.6 32.8 L163.6 39.2Z\" fill=\"currentColor\"/><text x=\"126.0\" y=\"27.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">7,4 cm</text><line x1=\"88.0\" y1=\"95.0\" x2=\"88.0\" y2=\"66.0\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M88.0 66.0 L84.8 74.4 L91.2 74.4Z\" fill=\"currentColor\"/><line x1=\"88.0\" y1=\"92.0\" x2=\"88.0\" y2=\"118.0\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M88.0 118.0 L91.2 109.6 L84.8 109.6Z\" fill=\"currentColor\"/><text x=\"93.0\" y=\"91.0\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1,5 cm</text><path d=\"M343.4 155.4 L346.9 152.6 L350.3 149.6 L353.4 146.3 L356.3 142.9 L359.0 139.3 L361.4 135.6 L363.6 131.7 L365.6 127.6 L367.3 123.5 L368.8 119.2 L370.0 114.9 L370.9 110.5 L371.5 106.1 L371.9 101.6 L372.0 97.1 L371.8 92.6 L371.3 88.2 L370.6 83.8 L369.6 79.4 L368.3 75.1 L366.7 70.9 L364.9 66.8 L362.8 62.8 L360.5 58.9 L357.9 55.3 L355.2 51.7 L352.2 48.4 L349.0 45.2 L345.6 42.3 L342.0 39.5 L338.3 37.0 L334.4 34.8 L330.4 32.7 L326.3 31.0 L322.1 29.5 L317.8 28.2 L313.4 27.3 L309.0 26.6 L304.5 26.1 L300.0 26.0 L295.5 26.1 L291.0 26.6 L286.6 27.3 L282.2 28.2 L277.9 29.5 L273.7 31.0 L269.6 32.7 L265.6 34.8 L261.7 37.0 L258.0 39.5 L254.4 42.3 L251.0 45.2 L247.8 48.4 L244.8 51.7 L242.1 55.3 L239.5 58.9 L237.2 62.8 L235.1 66.8 L233.3 70.9 L231.7 75.1 L230.4 79.4 L229.4 83.8 L228.7 88.2 L228.2 92.6 L228.0 97.1 L228.1 101.6 L228.5 106.1 L229.1 110.5 L230.0 114.9 L231.2 119.2 L232.7 123.5 L234.4 127.6 L236.4 131.7 L238.6 135.6 L241.0 139.3 L243.7 142.9 L246.6 146.3 L249.7 149.6 L253.1 152.6 L256.6 155.4\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><path d=\"M372.0 98.0 L371.8 96.9 L371.1 95.8 L370.0 94.7 L368.5 93.7 L366.5 92.6 L364.2 91.6 L361.4 90.7 L358.2 89.8 L354.7 88.9 L350.9 88.1 L346.8 87.4 L342.3 86.7 L337.6 86.1 L332.7 85.5 L327.6 85.1 L322.2 84.7 L316.8 84.4 L311.3 84.2 L305.6 84.0 L300.0 84.0 L294.4 84.0 L288.7 84.2 L283.2 84.4 L277.8 84.7 L272.4 85.1 L267.3 85.5 L262.4 86.1 L257.7 86.7 L253.2 87.4 L249.1 88.1 L245.3 88.9 L241.8 89.8 L238.6 90.7 L235.8 91.6 L233.5 92.6 L231.5 93.7 L230.0 94.7 L228.9 95.8 L228.2 96.9 L228.0 98.0 L228.2 99.1 L228.9 100.2 L230.0 101.3 L231.5 102.3 L233.5 103.4 L235.8 104.4 L238.6 105.3 L241.8 106.2 L245.3 107.1 L249.1 107.9 L253.2 108.6 L257.7 109.3 L262.4 109.9 L267.3 110.5 L272.4 110.9 L277.8 111.3 L283.2 111.6 L288.7 111.8 L294.4 112.0 L300.0 112.0 L305.6 112.0 L311.3 111.8 L316.8 111.6 L322.2 111.3 L327.6 110.9 L332.7 110.5 L337.6 109.9 L342.3 109.3 L346.8 108.6 L350.9 107.9 L354.7 107.1 L358.2 106.2 L361.4 105.3 L364.2 104.4 L366.5 103.4 L368.5 102.3 L370.0 101.3 L371.1 100.2 L371.8 99.1 L372.0 98.0\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><path d=\"M256.6 155.4 L258.4 156.8 L260.4 158.1 L262.3 159.4 L264.3 160.5 L266.4 161.7 L268.5 162.7 L270.6 163.7 L272.7 164.6 L274.9 165.5 L277.1 166.3 L279.3 167.0 L281.6 167.6 L283.8 168.2 L286.1 168.6 L288.4 169.1 L290.7 169.4 L293.0 169.7 L295.3 169.8 L297.7 170.0 L300.0 170.0 L302.3 170.0 L304.7 169.8 L307.0 169.7 L309.3 169.4 L311.6 169.1 L313.9 168.6 L316.2 168.2 L318.4 167.6 L320.7 167.0 L322.9 166.3 L325.1 165.5 L327.3 164.6 L329.4 163.7 L331.5 162.7 L333.6 161.7 L335.7 160.5 L337.7 159.4 L339.6 158.1 L341.6 156.8 L343.4 155.4Z\" fill=\"rgba(36,83,216,.22)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M343.4 155.4 L343.3 154.9 L342.9 154.3 L342.2 153.8 L341.3 153.2 L340.1 152.7 L338.7 152.2 L337.0 151.8 L335.2 151.3 L333.0 150.9 L330.7 150.5 L328.2 150.1 L325.5 149.7 L322.7 149.4 L319.7 149.2 L316.6 148.9 L313.4 148.8 L310.1 148.6 L306.8 148.5 L303.4 148.4 L300.0 148.4 L296.6 148.4 L293.2 148.5 L289.9 148.6 L286.6 148.8 L283.4 148.9 L280.3 149.2 L277.3 149.4 L274.5 149.7 L271.8 150.1 L269.3 150.5 L267.0 150.9 L264.8 151.3 L263.0 151.8 L261.3 152.2 L259.9 152.7 L258.7 153.2 L257.8 153.8 L257.1 154.3 L256.7 154.9 L256.6 155.4 L256.7 156.0 L257.1 156.5 L257.8 157.0 L258.7 157.6 L259.9 158.1 L261.3 158.6 L263.0 159.1 L264.8 159.5 L267.0 160.0 L269.3 160.4 L271.8 160.7 L274.5 161.1 L277.3 161.4 L280.3 161.6 L283.4 161.9 L286.6 162.1 L289.9 162.2 L293.2 162.3 L296.6 162.4 L300.0 162.4 L303.4 162.4 L306.8 162.3 L310.1 162.2 L313.4 162.1 L316.6 161.9 L319.7 161.6 L322.7 161.4 L325.5 161.1 L328.2 160.7 L330.7 160.4 L333.0 160.0 L335.2 159.5 L337.0 159.1 L338.7 158.6 L340.1 158.1 L341.3 157.6 L342.2 157.0 L342.9 156.5 L343.3 156.0 L343.4 155.4\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"248.0\" y=\"178.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">H</text><line x1=\"256.0\" y1=\"172.0\" x2=\"280.0\" y2=\"163.4\" stroke=\"currentColor\" stroke-width=\"1\"/></svg><br><svg viewBox=\"0 0 280 250\" width=\"280\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M201.4 183.5 L203.1 181.1 L204.8 178.7 L206.4 176.1 L207.9 173.6 L209.4 171.0 L210.7 168.3 L212.0 165.6 L213.1 162.9 L214.2 160.1 L215.2 157.3 L216.1 154.4 L216.9 151.6 L217.6 148.7 L218.3 145.8 L218.8 142.8 L219.2 139.9 L219.6 136.9 L219.8 134.0 L220.0 131.0 L220.0 128.0 L220.0 125.0 L219.8 122.0 L219.6 119.1 L219.2 116.1 L218.8 113.2 L218.3 110.2 L217.6 107.3 L216.9 104.4 L216.1 101.6 L215.2 98.7 L214.2 95.9 L213.1 93.1 L212.0 90.4 L210.7 87.7 L209.4 85.0 L207.9 82.4 L206.4 79.9 L204.8 77.3 L203.1 74.9 L201.4 72.5Z\" fill=\"rgba(36,83,216,.22)\" stroke=\"none\" stroke-width=\"0\"/><line x1=\"14.0\" y1=\"128.0\" x2=\"266.0\" y2=\"128.0\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M266.0 128.0 L257.6 124.8 L257.6 131.2Z\" fill=\"currentColor\"/><line x1=\"128.0\" y1=\"238.0\" x2=\"128.0\" y2=\"12.0\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M128.0 12.0 L124.8 20.4 L131.2 20.4Z\" fill=\"currentColor\"/><path d=\"M220.0 128.0 L219.7 120.8 L218.9 113.6 L217.5 106.5 L215.5 99.6 L213.0 92.8 L210.0 86.2 L206.4 79.9 L202.4 73.9 L198.0 68.3 L193.1 62.9 L187.7 58.0 L182.1 53.6 L176.1 49.6 L169.8 46.0 L163.2 43.0 L156.4 40.5 L149.5 38.5 L142.4 37.1 L135.2 36.3 L128.0 36.0 L120.8 36.3 L113.6 37.1 L106.5 38.5 L99.6 40.5 L92.8 43.0 L86.2 46.0 L79.9 49.6 L73.9 53.6 L68.3 58.0 L62.9 62.9 L58.0 68.3 L53.6 73.9 L49.6 79.9 L46.0 86.2 L43.0 92.8 L40.5 99.6 L38.5 106.5 L37.1 113.6 L36.3 120.8 L36.0 128.0 L36.3 135.2 L37.1 142.4 L38.5 149.5 L40.5 156.4 L43.0 163.2 L46.0 169.8 L49.6 176.1 L53.6 182.1 L58.0 187.7 L62.9 193.1 L68.3 198.0 L73.9 202.4 L79.9 206.4 L86.2 210.0 L92.8 213.0 L99.6 215.5 L106.5 217.5 L113.6 218.9 L120.8 219.7 L128.0 220.0 L135.2 219.7 L142.4 218.9 L149.5 217.5 L156.4 215.5 L163.2 213.0 L169.8 210.0 L176.1 206.4 L182.1 202.4 L187.7 198.0 L193.1 193.1 L198.0 187.7 L202.4 182.1 L206.4 176.1 L210.0 169.8 L213.0 163.2 L215.5 156.4 L217.5 149.5 L218.9 142.4 L219.7 135.2 L220.0 128.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><path d=\"M208.4 128.0 L208.3 123.6 L208.3 119.3 L208.2 115.0 L208.0 110.8 L207.8 106.8 L207.6 102.8 L207.3 99.0 L207.0 95.4 L206.7 91.9 L206.3 88.7 L205.9 85.8 L205.5 83.1 L205.0 80.7 L204.5 78.5 L204.0 76.7 L203.5 75.2 L203.0 74.0 L202.5 73.2 L201.9 72.7 L201.4 72.5 L200.8 72.7 L200.3 73.2 L199.7 74.0 L199.2 75.2 L198.7 76.7 L198.2 78.5 L197.7 80.7 L197.2 83.1 L196.8 85.8 L196.4 88.7 L196.0 91.9 L195.7 95.4 L195.4 99.0 L195.1 102.8 L194.9 106.8 L194.7 110.8 L194.6 115.0 L194.4 119.3 L194.4 123.6 L194.4 128.0 L194.4 132.4 L194.4 136.7 L194.6 141.0 L194.7 145.2 L194.9 149.2 L195.1 153.2 L195.4 157.0 L195.7 160.6 L196.0 164.1 L196.4 167.3 L196.8 170.2 L197.2 172.9 L197.7 175.3 L198.2 177.5 L198.7 179.3 L199.2 180.8 L199.7 182.0 L200.3 182.8 L200.8 183.3 L201.4 183.5 L201.9 183.3 L202.5 182.8 L203.0 182.0 L203.5 180.8 L204.0 179.3 L204.5 177.5 L205.0 175.3 L205.5 172.9 L205.9 170.2 L206.3 167.3 L206.7 164.1 L207.0 160.6 L207.3 157.0 L207.6 153.2 L207.8 149.2 L208.0 145.2 L208.2 141.0 L208.3 136.7 L208.3 132.4 L208.4 128.0\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"128.0\" y1=\"72.5\" x2=\"201.4\" y2=\"72.5\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><text x=\"262.0\" y=\"145.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"141.0\" y=\"20.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"117.0\" y=\"144.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><text x=\"122.0\" y=\"31.0\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">5,8</text><text x=\"122.0\" y=\"77.5\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3,5</text><text x=\"238.0\" y=\"172.0\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">H</text><line x1=\"230.0\" y1=\"164.0\" x2=\"211.4\" y2=\"146.0\" stroke=\"currentColor\" stroke-width=\"1\"/></svg>",
+   "figAlt": "Hình 1: khối chóp cụt tứ giác đều, cạnh đáy trên 7,4 cm, cạnh đáy dưới 10,4 cm, bề dày 1,5 cm. Hình 2: khối cầu bị mặt phẳng cắt ra chỏm cầu H ở phía dưới. Hình 3: mặt cắt đi qua tâm cầu trong hệ trục Oxy, bán kính cầu 5,8, bán kính mặt cắt 3,5, phần tô đậm bên phải là H.",
+   "a": 96.5,
+   "steps": [
+    "Khối chóp cụt có diện tích hai đáy $7{,}4^2$ và $10{,}4^2,$ chiều cao 1,5 cm: $V_1=\\dfrac13\\cdot1{,}5\\cdot\\left(7{,}4^2+10{,}4^2+7{,}4\\cdot10{,}4\\right)=119{,}94$ (cm³).",
+    "Đặt tâm khối cầu tại gốc $O,$ trục $Ox$ vuông góc với mặt cắt. Mặt cắt cách tâm một khoảng $d=\\sqrt{5{,}8^2-3{,}5^2}=\\sqrt{21{,}39}\\approx4{,}62$ (cm).",
+    "$H$ là khối tròn xoay sinh bởi phần hình tròn $x^2+y^2\\le5{,}8^2$ với $x$ từ $\\sqrt{21{,}39}$ đến $5{,}8$ quay quanh $Ox:$ $V_2=\\pi\\displaystyle\\int_{\\sqrt{21{,}39}}^{5{,}8}\\left(5{,}8^2-x^2\\right)dx\\approx23{,}46$ (cm³).",
+    "$V=V_1-V_2\\approx119{,}94-23{,}46\\approx96{,}5$ (cm³). Đáp án: **96,5**."
+   ],
+   "hint": "Thể tích chân đế bằng thể tích khối chóp cụt trừ thể tích phần khoét $H.$ Tính $H$ bằng tích phân: quay phần hình tròn từ mặt cắt đến mép ngoài quanh trục $Ox.$",
+   "alt": "Có thể tính nhanh $V_2$ bằng công thức chỏm cầu $V=\\pi h^2\\left(R-\\dfrac h3\\right)$ với $h=5{,}8-\\sqrt{21{,}39}\\approx1{,}175$ (cm). Khoét ra vật thể $H$ nhỏ, không phải phần lớn của khối cầu."
+  }
+ ]
+}

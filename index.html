@@ -702,6 +702,11 @@ for(const [id, grade, color, title, sub, diemTL, n=18] of [
  ['ct12-hva-2425', 12, '#7c3aed', 'CK1 Toán 12 – THPT Hòa Vang 2024–2025', 'Đề chính thức, đề gốc mã 000 · THPT Hòa Vang, Đà Nẵng', 3],
  ['ct12-nth-2425', 12, '#a21caf', 'CK1 Toán 12 – THPT Núi Thành 2024–2025', 'Đề chính thức, mã 101 · THPT Núi Thành, Đà Nẵng', 2],
 ]) EXAMS.push({id, kind:'ck', grade, ki:1, color, title, sub, min:90, n, bo:'ct', diemTL, file:`/de/${id}.json`, qs:[]});
+/* 3 đề tốt nghiệp THPT chính thức của Bộ: 12 câu Phần I, 4 câu Phần II, 6 câu Phần III, chấm theo thang của Bộ. */
+[['tn2026-l2','#b45309','Đề chính thức TN THPT 2026 – Lần 2','Đề của Bộ GD&ĐT, mã 0110, thi lại tại điểm thi THPT chuyên Tuyên Quang'],
+ ['tn2026','#0f766e','Đề chính thức TN THPT 2026','Đề của Bộ GD&ĐT, mã 0101'],
+ ['tn2025','#1d4ed8','Đề chính thức TN THPT 2025','Đề của Bộ GD&ĐT, mã 0101']
+].forEach(([id,color,title,sub])=>EXAMS.push({id, kind:'qg', grade:12, ki:2, color, title, sub, min:90, n:22, file:`/de/${id}.json`, qs:[]}));
 /* Đề vào 10 chính thức: tự luận cả đề, học sinh nộp ảnh bài làm để AI chấm (xem "Đề vào 10" bên dưới). */
 [['2627','2026–2027','#0f766e'],['2526','2025–2026','#7c3aed']].forEach(([nam,ten,color])=>EXAMS.push({id:`ts10-dn-${nam}`, kind:'ts10', grade:10, color, title:`Tuyển sinh 10 Đà Nẵng chính thức năm học ${ten}`, sub:'Đề chính thức môn Toán, tự luận, nộp ảnh cho AI chấm', min:120, n:6, file:`/de/ts10-dn-${nam}.json`, qs:[]}));
 const soCau = e => e.qs.length || e.n;
@@ -850,7 +855,7 @@ const streak = () => { const days = new Set(history.map(h=>new Date(h.at).toDate
 const CATS = [
  {k:'thpt', icon:'🎓', t:'THPT', s:'Luyện đề thi tốt nghiệp THPT', subs:[
    {t:'Đề luyện theo cấu trúc BGD', s:'Đủ 3 phần: trắc nghiệm, đúng/sai, trả lời ngắn', items:[{exam:'tn25'},{t:'THPT QG – Đề luyện số 2', m:'22 câu · 90 phút'}]},
-   {t:'Đề thi chính thức các năm', s:'Đề tốt nghiệp THPT các năm trước', items:[{t:'Đề chính thức năm trước', m:'90 phút'},{t:'Đề minh họa của Bộ', m:'90 phút'}]},
+   {t:'Đề thi chính thức các năm', s:'Đề tốt nghiệp THPT các năm trước', items:[{exam:'tn2026-l2'},{exam:'tn2026'},{exam:'tn2025'},{t:'Đề minh họa của Bộ', m:'90 phút'}]},
    {t:'Luyện theo chuyên đề', s:'Ôn từng phần hay gặp trong đề thi', items:[{t:'Ứng dụng đạo hàm, khảo sát hàm số'},{t:'Nguyên hàm – tích phân'},{t:'Hình học Oxyz'},{t:'Xác suất – thống kê'}]}
  ]},
  {k:'dgnl', icon:'🧠', t:'ĐGNL', s:'Luyện đề Đánh giá năng lực', subs:[
