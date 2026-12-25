@@ -19,7 +19,7 @@
    Bật CHUYEN thì ai mở địa chỉ cũ bằng trình duyệt được đưa sang địa chỉ mới, điểm trên máy đi theo (nằm sau dấu #, không gửi lên máy chủ nào).
    App đã cài từ địa chỉ cũ ở lại chạy bình thường. Địa chỉ mới không trả lời (hết hạn mức tháng, mất mạng) thì cũng ở lại địa chỉ cũ. */
 const NHA = {CHUYEN:true, moi:'https://crushtoan.web.app', cu:'https://crushtoan.github.io'};
-NHA.oCu = location.origin===NHA.cu; NHA.oMoi = location.origin===NHA.moi; NHA.ten = NHA.oMoi ? 'crushtoan.web.app' : 'crushtoan.github.io';
+NHA.oCu = location.origin===NHA.cu; NHA.oMoi = location.origin===NHA.moi; NHA.ten = 'crushtoan.web.app';
 NHA.app = matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
 NHA.song = () => fetch(NHA.moi+'/doi-nha.json',{cache:'no-store', signal:AbortSignal.timeout(2500)}).then(r=>r.ok);
 NHA.gz = (kieu, b) => new Response(new Blob([b]).stream().pipeThrough(kieu));
