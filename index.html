@@ -2369,11 +2369,11 @@ async function loadClass(){
     klass = all; classErr = '';
     const kh = [];
     for(let i=0;i<5000;i+=1000){
-      const {data, error} = await sb.from('guest_results').select('may,exam_id,score,tl,tl_max,taken_at').order('taken_at',{ascending:false}).order('may').order('exam_id').range(i,i+999);
+      const {data, error} = await sb.from('guest_results').select('may,exam_id,score,tl,tl_max,taken_at,created_at').order('taken_at',{ascending:false}).order('may').order('exam_id').range(i,i+999);
       if(error){ if(!thieuCot(error)) throw error; khach = null; kh.push(null); break; }
       kh.push(...data); if(data.length<1000) break;
     }
-    if(!kh.includes(null)){ const m = new Map(); kh.forEach(x=>{ if(!m.has(x.may)) m.set(x.may, []); m.get(x.may).push(x); }); khach = [...m].map(([id,bai])=>({id, bai})); }
+    if(!kh.includes(null)){ const m = new Map(); kh.forEach(x=>{ if(!m.has(x.may)) m.set(x.may, []); m.get(x.may).push(x); }); khach = [...m].map(([id,bai])=>({id, bai})); danhSoKhach(); }
   }catch(e){ classErr = 'Chưa tải được danh sách. Kiểm tra mạng rồi mở lại nhé.'; }
   if($('#v-class').classList.contains('on')) renderClass();
 }
@@ -2397,7 +2397,12 @@ function renderClass(){
   ${list.length?'<button class="btn ghost block" data-acc="excel">Tải danh sách về Excel</button>':''}
   ${khachHtml()}`}`;
 }
-const tenKhach = id => 'Khách '+id.slice(0,4).toUpperCase();
+// Khách 1 là máy gửi bài về sớm nhất, nên có khách mới thì số của khách cũ không đổi.
+function danhSoKhach(){
+  const dau = k => k.bai.reduce((t,r)=>Math.min(t, Date.parse(r.created_at)), Infinity);
+  khach.map(k=>[dau(k), k]).sort((a,b)=>a[0]-b[0] || (a[1].id<b[1].id?-1:1)).forEach(([,k],i)=>{ k.so = i+1; });
+}
+const tenKhach = id => { const k = khach && khach.find(x=>x.id===id); return 'Khách '+(k?k.so:''); };
 const tlCua = r => r.tl!=null ? `<br>Tự luận ${fmt(Number(r.tl))}${r.tl_max?'/'+fmt(Number(r.tl_max)):''} (em tự chấm)` : '';
 const dongBai = (ten, r) => `<div class="hist"><span>${esc(ten)}<br><span class="meta">${when(r.taken_at)}${tlCua(r)}</span></span><b style="font-size:20px">${fmt(Number(r.score))}</b></div>`;
 function khachHtml(){
