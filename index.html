@@ -27,7 +27,7 @@ NHA.gz = (kieu, b) => new Response(new Blob([b]).stream().pipeThrough(kieu));
 NHA.goi = async () => {
   try{
     const o = {}, ls = localStorage, vao = Object.keys(ls).some(k=>/^sb-.*-auth-token$/.test(k));
-    for(const k of ['hist','tl','may','lop','nick','liked','asked','duelBest','duelDone','duelGrade','insHide']){ const v = ls.getItem('ocb_'+k); if(v && v!=='null') o['ocb_'+k] = JSON.parse(v); }
+    for(const k of ['hist','tl','bai','may','lop','nick','liked','asked','duelBest','duelDone','duelGrade','insHide']){ const v = ls.getItem('ocb_'+k); if(v && v!=='null') o['ocb_'+k] = JSON.parse(v); }
     for(const k of ['tdc_seen','tdc_day']){ const v = ls.getItem(k); if(v) o[k] = v; }
     if(vao){ delete o.ocb_may; if(o.ocb_hist) o.ocb_hist = o.ocb_hist.filter(h=>!h.sync); }
     if(!Object.keys(o).length) return '';
@@ -46,7 +46,7 @@ NHA.nhan = async s => {
     if(!/^ocb_[a-zA-Z]+$/.test(k)) continue;
     let v = o[k]; const m = co(k);
     if(k==='ocb_hist' && Array.isArray(m)){ const da = new Set(m.map(h=>h.id+'|'+h.at)); v = [...m, ...v.filter(h=>!da.has(h.id+'|'+h.at))].sort((x,y)=>y.at-x.at).slice(0,200); }
-    else if(k==='ocb_tl' && m) v = {...v, ...m};
+    else if((k==='ocb_tl' || k==='ocb_bai') && m) v = {...v, ...m};
     else if(m!==null) continue;
     ls.setItem(k, JSON.stringify(v));
   }
@@ -228,6 +228,8 @@ input.sa:focus{border-color:var(--pri);outline:none}
 .field textarea,.chep{display:block;width:100%;min-height:104px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:400;margin-top:4px;resize:vertical}
 .chon{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .bl+.bl{border-top:1px dashed var(--line)}.bl{padding:10px 0;overflow-wrap:anywhere}.bl p{margin:2px 0}
+.xl{margin:0 0 10px 46px;font-size:14.5px;overflow-wrap:anywhere}.xl p{margin:4px 0}.xl summary{cursor:pointer;font-weight:700;color:var(--pri);padding:9px 0}.xl details>div{overflow-x:auto}.xl .pa{padding:7px 10px;border-radius:10px;border:1px solid var(--line)}.xl .pa.dung{border-color:var(--ok);background:var(--oksoft)}.xl .pa.sai{border-color:var(--bad)}.xl .pa i{font-style:normal;font-weight:700;font-size:13px;white-space:nowrap}.xl .pa.dung i{color:var(--ok)}.xl .pa.sai i{color:var(--bad)}
+button.hist{width:100%;text-align:left}.hist>span{flex:1;min-width:0}.hist>b{flex:none}#diemBai .big{margin-top:8px}button.hist .xem{color:var(--pri);font-weight:700}
 .nhacdau{background:var(--accsoft);border-radius:10px;padding:10px 12px;margin:10px 0 0}.cham details{border-top:1px solid var(--line);margin-top:8px}.cham summary{cursor:pointer;font-weight:700;color:var(--pri);padding:12px 0}.cham .tly .qfig{text-align:left}
 /* chat */
 .chat-wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 140px)}
@@ -1050,12 +1052,11 @@ function renderKT(cat){
       <div class="pc-box pc-grid3">${[10,11,12].map(g=>dong(`kt/${g}`, 'Toán '+g, 'Học kì 1 • Học kì 2', tong(g,KY))).join('')}</div>`);
 }
 function renderCat(cat, k){
-  const best = id => { const h=history.filter(x=>x.id===id); return h.length?Math.max(...h.map(x=>x.score)):null; };
   $('#v-exams').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-cat="${catCha(k)||''}" style="padding:0 12px">‹ Quay lại</button></div>
   <h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>
   <div class="pc-box pc-grid2">${cat.subs.map(s=>`<div class="card sub"><h2 style="margin-bottom:2px">${s.t}</h2><div class="meta">${s.s}</div>
     ${s.items.map(it=>{ const e = it.exam && EXAMS.find(x=>x.id===it.exam);
-      if(e){ const b=best(e.id); return `<div class="it"><div><div class="nm">${e.title}</div><div class="meta">${soCau(e)} câu · ${e.min} phút${b!==null?` · Cao nhất ${fmt(b)}`:''}</div></div><button class="btn" data-exam="${e.id}">${b!==null?'Làm lại':'Làm bài'}</button></div>`; }
+      if(e){ const b=caoNhatDe(e.id); return `<div class="it"><div><div class="nm">${e.title}</div><div class="meta">${soCau(e)} câu · ${e.min} phút${b!==null?` · Cao nhất ${ghiD(b)}`:''}</div></div><button class="btn" data-exam="${e.id}">${b!==null?'Làm lại':'Làm bài'}</button></div>`; }
       return `<div class="it off"><div><div class="nm">${it.t}</div>${it.m?`<div class="meta">${it.m}</div>`:''}</div><span class="tag">Sắp có</span></div>`; }).join('')}
   </div>`).join('')}</div>`;
 }
@@ -1070,7 +1071,6 @@ function renderExams(){
   diaChi();
   const cat = homeCat && CATS.find(c=>c.k===homeCat.split('/')[0]);
   if(cat){ cat.k==='kt' ? renderKT(cat) : renderCat(cat); return; }
-  const best = id => { const h=history.filter(x=>x.id===id); return h.length?Math.max(...h.map(x=>x.score)):null; };
   const done = []; const seen = new Set();
   history.forEach(h=>{ if(!seen.has(h.id)){ seen.add(h.id); done.push(h); } });
   $('#v-exams').innerHTML = `
@@ -1082,8 +1082,9 @@ function renderExams(){
     <div class="ic" style="background:${e?e.color:'var(--mut)'}">${e?`${e.grade}<small>Lớp</small>`:'✓'}</div>
     <div><div class="nm" style="font-size:17px">${e?e.title:h.title}</div>
       <div class="meta">Lần gần nhất ${new Date(h.at).toLocaleDateString('vi-VN')} · ${n} lần làm</div>
-      <div class="tags"><span class="tag">Gần nhất ${fmt(h.score)}</span><span class="tag" style="background:var(--oksoft);color:var(--ok)">Cao nhất ${fmt(best(h.id))}</span>${tagTL(h,e)?`<span class="tag">${tagTL(h,e)}</span>`:''}</div>
-      ${e&&e.diemTL?`<div style="height:10px"></div><button class="btn ghost block" data-opentl="${e.id}">Tự chấm phần tự luận</button>`:''}
+      <div class="tags"><span class="tag">Gần nhất ${ghiD(diemCua(h))}</span><span class="tag" style="background:var(--oksoft);color:var(--ok)">Cao nhất ${ghiD(caoNhatDe(h.id))}</span>${chuTL(diemCua(h))?`<span class="tag">${chuTL(diemCua(h))}</span>`:''}</div>
+      ${e&&!diemCua(h).du?`<div style="height:10px"></div><button class="btn ghost block" data-opentl="${esc(keyTL(h))}">Tự chấm phần tự luận</button>`:''}
+      ${e?`<div style="height:10px"></div><button class="btn ghost block" data-chonlan="${e.id}">Xem lại bài làm</button>`:''}
       ${e?`<div style="height:10px"></div><button class="btn block" data-exam="${e.id}">Làm lại</button>`:''}</div>
   </div>`;}).join('')
   :`<div class="card" style="text-align:center"><p class="muted" style="margin:6px 0">Em chưa làm đề nào. Chọn một kỳ thi ở trên để bắt đầu nhé!</p></div>`}</div>`;
@@ -1113,8 +1114,7 @@ function hoiTiep(t, lai){
 }
 async function lamTiep(t){
   const e = EXAMS.find(x=>x.id===t.id); if(!e || !await loadExam(e)) return false;
-  const dung = (q,a) => q.t==='tf' ? a && a.length===q.s.length : q.t==='dd' ? a && a.length===q.a.length : q.t==='ms' ? Array.isArray(a) : !Array.isArray(a);
-  if(t.ans.length!==e.qs.length || !e.qs.every((q,k)=>dung(q,t.ans[k]))){ store.set('thi', null); toast('Đề này vừa được sửa, em làm lại từ đầu nhé.'); return false; }
+  if(!hopDe(e, t.ans)){ store.set('thi', null); toast('Đề này vừa được sửa, em làm lại từ đầu nhé.'); return false; }
   take = {e, i:t.i, ans:t.ans, bd:t.bd, het:t.het, left:conLai(t)};
   if(take.left) vaoThi(); else submit(true);
   return true;
@@ -1135,7 +1135,7 @@ async function startExam(id, moi){
 }
 /* Phần tự luận của đề chính thức: học sinh làm ra giấy, mở lời giải rồi tự tích các bước làm đúng.
    y.cham trong tệp đề có một số cho mỗi bước của y.steps: số lớn hơn 0 là điểm của ô tích, số 0 là bước gộp chung với bước sau.
-   Điểm tự chấm để riêng, không cộng vào điểm máy chấm. */
+   Em bấm Chấm xong thì điểm này mới cộng với điểm máy chấm thành điểm tổng. */
 const coTL = e => !!(e.tuLuan && e.tuLuan.length);
 const diemTL = e => String(e.diem.tl).replace('.',',');
 const coCham = e => coTL(e) && e.tuLuan.every(q=>q.y.every(y=>y.cham));   // máy còn giữ tệp đề cũ thì chưa có thang điểm
@@ -1144,14 +1144,28 @@ const dam = s => String(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const diemCau = q => q.y.reduce((t,y)=>t+y.cham.reduce((a,b)=>a+b,0),0);
 // Các ô tích của một ý: mỗi ô gồm điểm và những bước đi kèm
 const oCham = y => { const o = []; let b = []; y.steps.forEach((t,k)=>{ b.push(t); if(y.cham[k]>0){ o.push({d:y.cham[k], b}); b = []; } }); return o; };
-let tuCham = store.get('tl', {});   // {'mã đề|lúc nộp': {o:['câu.ý.ô'], d:điểm, s:1 nếu đã gửi lên kho}}
+let tuCham = store.get('tl', {});   // {'mã đề|lúc nộp': {o:['câu.ý.ô'], d:điểm, c:1 nếu em chưa bấm Chấm xong, s:1 nếu đã gửi lên kho}}
 let tlKey = null;                   // bài đang mở phần tự luận
 const keyTL = h => h.id+'|'+h.at;
-function luuTL(key, o, d){
-  tuCham[key] = {o, d};
-  const con = new Set(history.map(keyTL)); con.add(key);
-  Object.keys(tuCham).forEach(k=>{ if(!con.has(k)) delete tuCham[k]; });
-  store.set('tl', tuCham);
+let baiLam = store.get('bai', {});  // bài làm để xem lại, {'mã đề|lúc nộp': {a:các câu trả lời, u:số giây làm, t:1 nếu hết giờ tự nộp, m:điểm phần máy chấm theo thang của đề, s:1 nếu đã gửi lên kho}}
+// Bỏ phần đi kèm của những bài không còn trong lịch sử
+const donKho = o => { const con = new Set(history.map(keyTL)); Object.keys(o).forEach(k=>{ if(!con.has(k)) delete o[k]; }); return o; };
+/* Điểm để hiện của một bài. Kho lưu score là điểm phần máy chấm quy về thang 10. Đề có tự luận thì đổi lại theo thang của đề (ví dụ 5,5/7),
+   học sinh tự chấm xong tự luận (có tl) mới có điểm tổng. du là đã đủ điểm trên thang 10. */
+function tinhDiem(id, score, tl, may){
+  const t = (EXAMS.find(x=>x.id===id)||{}).diemTL || 0, max = 10-t, m = may!=null ? Number(may) : Number(score)*max/10;
+  if(!t) return {d:Number(score), max:10, du:true};
+  return tl==null ? {d:m, max, t} : {d:m+Number(tl), max:10, du:true, t, may:m, tl:Number(tl)};
+}
+const xongTL = h => { const t = tuCham[keyTL(h)]; return t && !t.c ? t : null; };
+const diemCua = h => tinhDiem(h.id, h.score, (xongTL(h)||{}).d, (baiLam[keyTL(h)]||{}).m);
+const ghiD = r => r.du ? fmt(r.d) : `${fmt(r.d)}/${fmt(r.max)}`;
+const chuTL = r => !r.t ? '' : r.du ? `Trắc nghiệm ${fmt(r.may)}/${fmt(10-r.t)}, tự luận ${fmt(r.tl)}/${fmt(r.t)} (em tự chấm)` : 'Điểm trắc nghiệm, chưa tự chấm tự luận';
+const caoNhat = ds => { const du = ds.filter(r=>r.du), x = du.length ? du : ds; return x.length ? x.reduce((a,b)=>b.d>a.d?b:a) : null; };
+const caoNhatDe = id => caoNhat(history.filter(h=>h.id===id).map(diemCua));
+function luuTL(key, o, d, c){
+  tuCham[key] = {o, d, ...(c?{c:1}:{})};
+  store.set('tl', donKho(tuCham));
 }
 const tlHtml = e => { if(!coTL(e)) return '';
   const ch = coCham(e), da = new Set(ch && tuCham[tlKey] ? tuCham[tlKey].o : []);
@@ -1160,14 +1174,14 @@ const tlHtml = e => { if(!coTL(e)) return '';
     : y.steps.map(t=>`<p>${dam(t)}</p>`).join('');
   return `<div class="card" id="tuluan">
     <h2>Phần tự luận (${diemTL(e)} điểm)</h2>
-    <p class="small muted" style="margin:0 0 4px">Em làm phần này ra giấy trước, rồi mở lời giải${ch?' và tích những bước em làm đúng. Làm cách khác mà đúng thì vẫn tích bước tương ứng':' để tự đối chiếu'}. Điểm phần này để riêng, không cộng vào điểm máy chấm.</p>
+    <p class="small muted" style="margin:0 0 4px">Em làm phần này ra giấy trước, rồi mở lời giải${ch?' và tích những bước em làm đúng. Làm cách khác mà đúng thì vẫn tích bước tương ứng':' để tự đối chiếu'}${ch?'. Chấm xong em bấm nút ở cuối phần này để có điểm tổng':''}.</p>
     ${ch?`<p class="small muted" style="margin:0 0 8px">${e.tuLuan.every(q=>q.diem)?'Điểm từng câu theo đề':'Đề không ghi điểm từng câu nên web tự chia'}, ${e.dapAn&&e.dapAn.nguon==='truong'&&!e.dapAn.chamWeb?'điểm từng bước theo hướng dẫn chấm của trường':'điểm từng bước do web chia, không phải thang chấm của trường'}.</p>`:''}
     ${e.tuLuan.map((q,k)=>`<div class="tl"><div class="nm">Câu ${k+1}${ch||q.diem?` <span class="meta">(${fmt(ch?diemCau(q):q.diem)} điểm)</span>`:''}</div>
       <p class="qtext">${q.q}</p>${figHtml(q)}
       ${q.y.filter(y=>y.x).map(y=>`<p class="qtext">${y.nhan?`<b>${y.nhan})</b> `:''}${y.x}</p>`).join('')}
       <details><summary>${ch?`Mở lời giải và tự chấm <span class="tag" style="display:inline-block" data-tlc="${k}"></span>`:'Xem lời giải'}</summary>${q.y.map((y,m)=>`<div class="tly">${y.nhan?`<b>${y.nhan})</b>`:''}${giai(q,k,y,m)}<p><b>Đáp án:</b> ${dam(y.dapAn)}</p></div>`).join('')}
       ${ch?`<button class="btn ghost block" data-tlall="${k}"></button>`:''}</details>${nutBao(e,'tl'+(k+1))}</div>`).join('')}
-    ${ch?`<div class="tltong" role="status"><span>Điểm tự luận em tự chấm</span><b id="tlTong"></b></div><p class="meta" style="margin:8px 0 0">${user?'Điểm tự chấm lưu vào tài khoản của em, thầy Hoàng xem được.':sb?'Điểm tự chấm lưu trên máy này và gửi cho thầy Hoàng, không kèm tên.':'Điểm tự chấm lưu trên máy này.'} Muốn chấm tiếp sau, em vào Kỳ thi, mục Đề thi em đã làm.</p>`:''}
+    ${ch?`<div class="tltong" role="status"><span>Điểm tự luận em tự chấm</span><b id="tlTong"></b></div><div id="tlCuoi"></div><p class="meta" style="margin:8px 0 0">${user?'Điểm tự chấm lưu vào tài khoản của em, thầy Hoàng xem được.':sb?'Điểm tự chấm lưu trên máy này và gửi cho thầy Hoàng, không kèm tên.':'Điểm tự chấm lưu trên máy này.'} Muốn chấm tiếp hoặc xem lại sau, em vào Kỳ thi, mục Đề thi em đã làm.</p>`:''}
   </div>`; };
 // Cộng lại điểm từ các ô đang tích và ghi lên trang
 function tinhTL(e){
@@ -1179,24 +1193,74 @@ function tinhTL(e){
     $(`[data-tlall="${k}"]`).textContent = o.every(x=>x.checked) ? 'Bỏ tích cả câu' : 'Em làm đúng cả câu này';
   });
   $('#tlTong').textContent = `${fmt(tong)}/${diemTL(e)}`;
+  $('#tlCuoi').innerHTML = tuCham[tlKey] && !tuCham[tlKey].c ? '' : '<button class="btn block" style="margin-top:10px" data-chottl>Chấm xong, xem điểm tổng</button>';
   return tong;
 }
 function chamTL(){
   const e = tlKey && EXAMS.find(x=>x.id===tlKey.split('|')[0]); if(!e) return;
-  luuTL(tlKey, [...document.querySelectorAll('#tuluan [data-tl]:checked')].map(x=>x.dataset.tl), tinhTL(e));
-  clearTimeout(chamTL.h); chamTL.h = setTimeout(guiDiem, 1500);
+  const cu = tuCham[tlKey], c = !cu || cu.c;   // đã bấm Chấm xong rồi mà tích lại thì điểm tổng đổi theo luôn
+  luuTL(tlKey, [...document.querySelectorAll('#tuluan [data-tl]:checked')].map(x=>x.dataset.tl), tinhTL(e), c);
+  if(c) return;
+  veDiem(); clearTimeout(chamTL.h); chamTL.h = setTimeout(guiDiem, 1500);
 }
-const tagTL = (h,e) => tuCham[keyTL(h)] && e && e.diemTL ? `Tự luận ${fmt(tuCham[keyTL(h)].d)}/${fmt(e.diemTL)} (tự chấm)` : '';
-// Mở lại phần tự luận của một bài đã nộp để chấm tiếp
-async function openTL(id){
-  const e = EXAMS.find(x=>x.id===id), h = history.find(x=>x.id===id); if(!e || !h || !await loadExam(e)) return;
-  tlKey = keyTL(h);
-  ghiMan({v:'tl', id}); go('result');
-  $('#v-result').innerHTML = `<div class="pc-box pc-res"><div class="card"><h2>${e.title}</h2>
-  <p class="muted small" style="margin:0">Bài nộp ngày ${new Date(h.at).toLocaleDateString('vi-VN')}, máy chấm ${fmt(h.score)} điểm.</p></div></div>
-  <div class="pc-box pc-rv">${tlHtml(e)}${theBao(e)}</div><div class="exfoot"><button class="btn plain" data-go="exams">Về Kỳ thi</button></div>`;
-  tinhTL(e); math($('#v-result'));
+function chotTL(chac){
+  const t = tuCham[tlKey] || {o:[], d:0};
+  if(!t.o.length && !chac){ modal('<h2>Tự luận được 0 điểm?</h2><p class="muted" style="margin:0">Em chưa tích bước nào. Em mở lời giải từng câu rồi tích những bước làm đúng nha. Nếu em bỏ phần này thì bấm Đúng, 0 điểm.</p><div class="row"><button class="btn plain" data-chottl="0">Đúng, 0 điểm</button><button class="btn" data-close>Để em chấm</button></div>'); return; }
+  closeModal(); luuTL(tlKey, t.o, t.d); tinhTL(EXAMS.find(x=>x.id===tlKey.split('|')[0])); veDiem(); guiDiem();
+  $('#diemBai').scrollIntoView({block:'center'});
 }
+// Ghi điểm của bài đang mở lên đầu trang kết quả. Gọi lại khi em tự chấm xong hoặc sửa phần tự chấm.
+function veDiem(){
+  const h = history.find(x=>keyTL(x)===tlKey) || lastRes.h, r = diemCua(h), gio = Math.max(0, r.d/r.max*10);
+  const msg = !r.du ? `Em tự chấm xong phần tự luận (${fmt(r.t)} điểm) thì mới có điểm tổng.` : gio>=8?'Xuất sắc! Bạn nắm bài rất chắc.':gio>=6.5?'Khá lắm! Gỡ thêm vài câu sai là lên điểm giỏi.':gio>=5?'Ổn rồi, mình cùng xem lại các câu sai nhé.':'Đừng nản nha, mỗi câu sai là một bài học. Mình giúp bạn từng câu!';
+  $('#diemBai').innerHTML = `<div class="big">${ghiD(r)}</div><div class="muted">${r.du?`${r.t?'điểm tổng':'điểm'} / 10`:'điểm phần trắc nghiệm'}</div>
+    ${r.du&&r.t?`<p class="small" style="margin:8px 0 0">${chuTL(r)}</p>`:''}<p style="margin:12px 0 0;font-weight:600">${msg}</p>
+    ${r.du?'':'<button class="btn" style="margin-top:12px" data-toitl>Tự chấm phần tự luận</button>'}`;
+  const hh = $('#huyHieu'); if(hh) hh.innerHTML = r.du && r.d>=8 ? `<div class="card badge-new">${badgeSvg('#2453d8','8+')}<div><b>Huy hiệu mới: Điểm 8+</b><div class="meta">Đã thêm vào hồ sơ của bạn.</div></div></div>` : '';
+}
+/* ---------- Xem lại bài đã nộp ---------- */
+const lucNop = h => new Date(h.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'});
+// Đề có thể được sửa sau khi em làm: câu trả lời đã lưu phải còn khớp số câu, số ý
+const hopDe = (e, ans) => ans.length===e.qs.length && e.qs.every((q,k)=>{ const a = ans[k]; return q.t==='tf' ? a && a.length===q.s.length : q.t==='dd' ? a && a.length===q.a.length : q.t==='ms' ? Array.isArray(a) : !Array.isArray(a); });
+// Đề làm nhiều lần thì cho chọn lần muốn xem
+function chonLan(id){
+  const ds = history.filter(h=>h.id===id); if(ds.length<2){ if(ds[0]) xemBai(keyTL(ds[0])); return; }
+  modal(`<h2>Xem lại lần nào?</h2><div class="meta">${esc(ds[0].title)}</div><div style="margin-top:8px;max-height:55vh;overflow:auto">${ds.map(dongLS).join('')}</div><div class="row"><button class="btn plain" data-close>Đóng</button></div>`);
+}
+const dongLS = h => { const e = EXAMS.find(x=>x.id===h.id), r = diemCua(h), t = chuTL(r); return `<${e?`button data-xembai="${esc(keyTL(h))}"`:'div'} class="hist"><span>${esc(h.title)}<br><span class="meta">${lucNop(h)}${t?`<br>${t}`:''}</span>${e?'<br><span class="xem small">Xem lại bài làm</span>':''}</span><b style="font-size:20px;white-space:nowrap">${ghiD(r)}</b></${e?'button':'div'}>`; };
+async function xemBai(key, toiTL){
+  const h = history.find(x=>keyTL(x)===key), e = h && EXAMS.find(x=>x.id===h.id); if(!e || !await loadExam(e)) return false;
+  closeModal();
+  const cu = () => { modal('<h2>Không xem lại được bài này</h2><p class="muted" style="margin:0">Bài này nộp trước khi web biết lưu bài làm, hoặc làm trên máy khác, nên chỉ còn điểm.</p><div class="row"><button class="btn" data-close>Đóng</button></div>'); return false; };
+  if(e.cau){ const b = await khoBai.lay(e.id); if(!b || !b.nop || b.at!==h.at) return cu(); await moBai(e, false); return true; }
+  const b = baiLam[key], co = b && hopDe(e, b.a);
+  if(!co && !coTL(e)) return cu();
+  tlKey = key;
+  if(co){
+    lastRes = {...tinhKq(e, b.a), used:b.u, auto:b.t, h, xem:true};
+    ghiMan({v:'kq', id:e.id, ans:b.a, used:b.u, auto:b.t, at:h.at, xem:1}); go('result'); renderResult();
+  } else {   // chỉ còn điểm: vẫn mở phần tự luận để chấm tiếp
+    lastRes = {e, h};
+    ghiMan({v:'tl', id:e.id, at:h.at}); go('result');
+    $('#v-result').innerHTML = `<div class="pc-box pc-res"><div class="card res-hero"><div class="meta">${e.title}<br>Nộp lúc ${lucNop(h)}</div><div id="diemBai" role="status"></div>
+    <p class="muted small" style="margin:10px 0 0">Web không còn giữ các câu trả lời của bài này nên chỉ xem lại được phần tự luận.</p></div></div>
+    <div class="pc-box pc-rv">${tlHtml(e)}${theBao(e)}</div><div class="exfoot"><button class="btn plain" data-go="exams">Về Kỳ thi</button></div>`;
+    veDiem(); tinhTL(e); math($('#v-result'));
+  }
+  if(toiTL && $('#tuluan')) $('#tuluan').scrollIntoView();
+  return true;
+}
+// Câu trả lời của em cạnh đáp án. Dựng khi em mở ra, vì vẽ công thức cho cả đề một lúc thì máy yếu bị chậm.
+function xemCauHtml(q, a){
+  const pa = (dung, chon, chu, nhan) => `<p class="pa ${dung?'dung':chon?'sai':''}">${chu}${nhan?` <i>${nhan}</i>`:''}</p>`;
+  let t = '';
+  if(q.o) t = q.o.map((o,k)=>{ const d = q.t==='ms'?q.a.includes(k):q.a===k, c = q.t==='ms'?a.includes(k):a===k; return pa(d, c, `<b>${L[k]}.</b> ${o}`, c?(d?'✓ em chọn đúng':'✗ em chọn'):d?'đáp án':''); }).join('');
+  else if(q.t==='tf') t = q.s.map((x,k)=>{ const ok = a[k]===x.a, v = b => b?'Đúng':'Sai'; return pa(ok, true, `${'abcd'[k]}) ${x.x}`, `${ok?'✓':'✗'} em ${a[k]===null?'bỏ trống':'chọn '+v(a[k])}${ok?'':', đáp án '+v(x.a)}`); }).join('');
+  else if(q.t==='dd') t = `<p>${ddFill(q,k=>`<b>(${k+1}) ${a[k]===null?'……':q.tok[a[k]]}</b>`)}</p><p><b>Đáp án:</b> ${rightLabel(q)}</p>`;
+  else t = `<p><b>Đáp án:</b> ${rightLabel(q)}</p>`;
+  return `${chungHtml(q)}<p>${q.q}</p>${figHtml(q)}${t}<div style="margin-top:8px">${fmtText(solution(q))}</div>`;
+}
+document.addEventListener('toggle', ev => { const d = ev.target; if(!d.open || !d.dataset || d.dataset.xl===undefined || d.children.length>1) return; const k = Number(d.dataset.xl), o = document.createElement('div'); o.innerHTML = xemCauHtml(lastRes.e.qs[k], lastRes.ans[k]); d.append(o); math(o); }, true);
 function answered(q,a){ return q.t==='tf'||q.t==='dd' ? a.every(v=>v!==null) : q.t==='ms' ? a.length>0 : (a!==null && a!==''); }
 const figHtml = q => q.fig ? `<div class="qfig" role="group" aria-label="${esc(q.figAlt||'Hình vẽ')}">${q.fig}</div>` : '';
 const nhomTxt = q => { const [d,c] = q.nhom; return c-d===1 ? `câu ${d} và ${c}` : `câu ${d} đến ${c}`; };
@@ -1280,27 +1344,26 @@ function tinhKq(e, ans){
   const score = Math.round(raw/max*10*100)/100;
   const topics = {};
   e.qs.forEach((q,k)=>{ const t=topics[q.topic]||(topics[q.topic]={p:0,m:0}); t.p+=g[k].pts; t.m+=g[k].max; });
-  return {e, ans, g, score, topics};
+  return {e, ans, g, score, topics, may:Math.round(raw/max*(10-(e.diemTL||0))*1e4)/1e4};
 }
-// Điểm từng phần theo thang của đề chính thức, chưa quy về thang 10
+// Điểm từng phần máy chấm theo thang của đề chính thức
 function theoThang(e,g){
   if(!coTL(e)) return '';
   const cong = t => e.qs.reduce((o,q,k)=>!t||q.t===t?[o[0]+g[k].pts,o[1]+g[k].max]:o,[0,0]), ghi = ([p,m]) => `${fmt(p)}/${fmt(m)}`;
-  const phan = [['mc','trắc nghiệm'],['tf','đúng sai'],['sa','trả lời ngắn']].filter(([t])=>e.qs.some(q=>q.t===t)).map(([t,ten])=>`${ten} ${ghi(cong(t))}`).join(', ');
-  return `<p class="small muted" style="margin:8px 0 0">Theo thang điểm của đề: ${phan}. Cộng lại được <b style="color:var(--ink)">${ghi(cong())} điểm</b>. Số điểm ở trên là số này quy về thang 10.</p>`;
+  const phan = [['mc','nhiều lựa chọn'],['tf','đúng sai'],['sa','trả lời ngắn']].filter(([t])=>e.qs.some(q=>q.t===t)).map(([t,ten])=>`${ten} ${ghi(cong(t))}`).join(', ');
+  return `<p class="small muted" style="margin:8px 0 0">Phần trắc nghiệm theo thang điểm của đề: ${phan}.</p>`;
 }
 function submit(auto){
   closeModal(); clearInterval(tick);
   const {e} = take, ans = take.ans.slice(), used = e.min*60 - take.left, kq = tinhKq(e, ans), {score, topics} = kq;
-  const before = history.find(h=>h.id===e.id), prev = before ? before.score : null;
-  lastRes = {...kq, used, auto, prev};
   history.unshift({id:e.id, title:e.title, score, at:Date.now(), ...(user?{}:{k:1}), topics:Object.fromEntries(Object.entries(topics).map(([k,v])=>[k,v.p/v.m]))});
   history = history.slice(0,200); store.set('hist', history);
-  tlKey = keyTL(history[0]);
+  tlKey = keyTL(history[0]); lastRes = {...kq, used, auto, h:history[0]};
+  baiLam[tlKey] = {a:ans, u:used, ...(auto?{t:1}:{}), ...(e.diemTL?{m:kq.may}:{})}; store.set('bai', donKho(baiLam));
   guiDiem();
   if(remind) remindSave(remind.time).catch(()=>{});
   boThi(); take = null;
-  ghiMan({v:'kq', id:e.id, ans, used, auto, prev, at:history[0].at});
+  ghiMan({v:'kq', id:e.id, ans, used, auto, at:history[0].at});
   go('result'); renderResult();
 }
 function ansLabel(q,a){
@@ -1318,22 +1381,21 @@ function rightLabel(q){
   return q.s.map((s,k)=>'abcd'[k]+') '+(s.a?'Đúng':'Sai')).join(', ');
 }
 function renderResult(){
-  const {e,g,score,used,topics,auto} = lastRes;
+  const {e,g,ans,score,used,topics,auto,h,xem} = lastRes;
   const wrong = g.filter(x=>!x.ok).length;
   const weak = Object.entries(topics).sort((a,b)=>a[1].p/a[1].m-b[1].p/b[1].m);
-  const msg = score>=8?'Xuất sắc! Bạn nắm bài rất chắc.':score>=6.5?'Khá lắm! Gỡ thêm vài câu sai là lên điểm giỏi.':score>=5?'Ổn rồi, mình cùng xem lại các câu sai nhé.':'Đừng nản nha, mỗi câu sai là một bài học. Mình giúp bạn từng câu!';
   const mm = Math.floor(used/60), ss = used%60;
   $('#v-result').innerHTML = `
   <div class="pc-box pc-res"><div class="card res-hero">
-    <div class="meta">${e.title}${auto?' · Hết giờ, đã tự nộp':''}</div>
-    <div class="big">${fmt(score)}</div>
-    <div class="muted">điểm / 10${tronCau(e)?` · đúng ${g.filter(x=>x.ok).length}/${g.length} câu`:''} · ${mm} phút ${ss} giây</div>
-    <p style="margin:12px 0 0;font-weight:600">${msg}</p>
+    <div class="meta">${e.title}${auto?' · Hết giờ, đã tự nộp':''}${xem?`<br>Nộp lúc ${lucNop(h)}`:''}</div>
+    <div id="diemBai" role="status"></div>
+    <p class="small muted" style="margin:8px 0 0">${tronCau(e)?`Đúng ${g.filter(x=>x.ok).length}/${g.length} câu · `:''}Làm trong ${mm} phút ${ss} giây</p>
     ${theoThang(e,g)}
-    ${coTL(e)?`<p class="small muted" style="margin:8px 0 0">${tlNhac(e)}, <a href="#tuluan">xem ở cuối trang</a>.${e.dapAn&&e.dapAn.nguon==='tu-giai'?' Đáp án do web tự giải, không phải đáp án công bố của trường.':''}</p>`:''}
+    ${Math.abs(score-h.score)>0.011?'<p class="small muted" style="margin:8px 0 0">Đề được sửa sau khi em nộp nên có câu chấm khác lúc trước. Điểm ở trên là điểm lúc em nộp.</p>':''}
+    ${coTL(e)&&e.dapAn&&e.dapAn.nguon==='tu-giai'?'<p class="small muted" style="margin:8px 0 0">Đáp án do web tự giải, không phải đáp án công bố của trường.</p>':''}
     <button class="btn" style="margin-top:14px" data-card="exam">${ICON.share}Chia sẻ kết quả</button>
   </div>
-  ${score>=8?`<div class="card badge-new">${badgeSvg('#2453d8','8+')}<div><b>Huy hiệu mới: Điểm 8+</b><div class="meta">Đã thêm vào hồ sơ của bạn.</div></div></div>`:''}
+  <div id="huyHieu" style="display:contents"></div>
   ${sb&&!user?`<div class="card"><div class="nm">Lưu điểm này vào tài khoản?</div><p class="muted small" style="margin:2px 0 10px">Không bắt buộc. Điểm bài này gửi cho thầy Hoàng nhưng không kèm tên. Có tài khoản thì thầy biết là cậu, và đổi máy vẫn còn điểm.</p><button class="btn ghost block" data-acc="signup">Tạo tài khoản miễn phí</button></div>`:''}
   <div class="card">
     <h2>Theo chủ đề</h2>
@@ -1348,11 +1410,11 @@ function renderResult(){
         <span class="q">${q.q}</span>
         <span class="meta" style="display:block;margin-top:3px">${nY?`Đúng ${x.nRight}/${nY} ${q.t==='dd'?'ô':'ý'} · `:''}${tronCau(e)?(x.ok?'Đúng':'Chưa đúng'):`+${fmt(x.pts)} điểm`}${x.blank?' · bỏ trống':''}</span>
         ${x.ok?'':`<span class="ask">${BUDDY.replace('<svg','<svg width="18" height="18"')}Hỏi Crush</span>`}
-      </span></button>${nutBao(e,k+1)}`; }).join('')}
+      </span></button><div class="xl"><p>Em trả lời: <b>${ansLabel(q,ans[k])}</b></p><details data-xl="${k}"><summary>Xem đáp án và lời giải</summary></details></div>${nutBao(e,k+1)}`; }).join('')}
   </div>
   ${tlHtml(e)}${theBao(e)}</div>
   <div class="exfoot"><button class="btn plain" data-go2="exams">Đề khác</button><button class="btn" data-exam="${e.id}">Làm lại</button></div>`;
-  if(coTL(e)) tinhTL(e);
+  veDiem(); if(coTL(e)) tinhTL(e);
   math($('#v-result'));
 }
 
@@ -1771,15 +1833,19 @@ async function drawCard(c){
   while((ls.length>(c.big?2:4) || ls.some(l=>x.measureText(l).width>800)) && size>44){ size-=4; x.font=heavy(size); ls=wrap(c.head,800); }
   const lh = size*1.2, h = ls.length*lh, y0 = (c.big?600:760)-h/2+size*.85;
   ls.forEach((l,i)=>text(l,y0+i*lh,heavy(size),'#141a27'));
-  if(c.big) text(c.big,900,heavy(220),'#2453d8');
+  let cb = 220; x.font = heavy(cb); while(x.measureText(c.big).width>820) x.font = heavy(cb -= 10);
+  if(c.big) text(c.big,900,heavy(cb),'#2453d8');
   text(c.unit,c.big?985:1010,semi(40),'#5b6272');
   text(c.foot,1190,heavy(46),'#fff'); text(NHA.ten,1255,semi(38),'rgba(255,255,255,.85)');
   return new Promise(ok=>cv.toBlob(ok,'image/png'));
 }
+const diemThe = () => lastRes.h ? diemCua(lastRes.h) : {d:lastRes.score, max:10, du:true};   // đề nộp ảnh thì điểm nằm ngay trong lastRes
+const theCao = () => { const r = diemThe(); return r.d/r.max>=0.8; };
 function examCard(show){
-  const {e,score,prev,topics} = lastRes, top = Object.entries(topics).filter(([,v])=>v.p/v.m>=0.8).sort((a,b)=>b[1].p/b[1].m-a[1].p/a[1].m)[0];
-  return {tag:e.title, head:prev!==null&&score>prev?`Tiến bộ ${fmt(score-prev)} điểm`:score>=8?'Nắm bài rất chắc':top?`Vững phần ${top[0]}`:'Làm xong trọn một đề',
-    big:show?fmt(score):'', unit:show?'điểm / 10':'Crush khen cậu!', foot:'Cậu thử đề này không?'};
+  const {e,h,topics} = lastRes, r = diemThe(), cu = h && history.slice(history.findIndex(x=>keyTL(x)===keyTL(h))+1).find(x=>x.id===e.id), rc = cu && diemCua(cu);
+  const score = r.d, prev = h ? (rc && rc.max===r.max ? rc.d : null) : lastRes.prev, top = Object.entries(topics).filter(([,v])=>v.p/v.m>=0.8).sort((a,b)=>b[1].p/b[1].m-a[1].p/a[1].m)[0];
+  return {tag:e.title, head:prev!==null&&score>prev?`Tiến bộ ${fmt(score-prev)} điểm`:theCao()?'Nắm bài rất chắc':top?`Vững phần ${top[0]}`:'Làm xong trọn một đề',
+    big:show?ghiD(r):'', unit:show?(r.du?'điểm / 10':'điểm phần trắc nghiệm'):'Crush khen cậu!', foot:'Cậu thử đề này không?'};
 }
 const duelCard = () => ({tag:`Đấu Toán 60 giây · Toán ${duel.grade}`, head:duel.foe&&beats(duel,duel.foe)>0?'Thắng rồi!':duel.d===DUEL_N?'Đúng hết luôn!':'Ai vượt được tớ?', big:`${duel.d}/${DUEL_N}`, unit:`câu đúng trong ${sec(duel.t)} giây`, foot:'Dám đấu không?'});
 async function openCard(kind, show){
@@ -1807,9 +1873,10 @@ async function moLai(e, m){
   if(m.v==='take') return lamTiep(m);
   if(!await loadExam(e)) return false;
   if(m.v==='bai'){ await moBai(e, false); return true; }
-  if(m.v==='tl'){ await openTL(e.id); return $('#v-result').classList.contains('on'); }
-  if(m.ans.length!==e.qs.length) return false;
-  lastRes = {...tinhKq(e, m.ans), used:m.used, auto:m.auto, prev:m.prev}; tlKey = keyTL(m);
+  if(m.v==='tl'){ const h = history.find(x=>x.id===e.id && (!m.at || x.at===m.at)); return !!h && xemBai(keyTL(h)); }
+  if(!hopDe(e, m.ans)) return false;
+  const kq = tinhKq(e, m.ans); tlKey = keyTL(m);
+  lastRes = {...kq, used:m.used, auto:m.auto, xem:m.xem, h:history.find(x=>keyTL(x)===tlKey) || {id:e.id, at:m.at, score:kq.score}};
   ghiMan(m); go('result'); renderResult(); return true;
 }
 // Mở từ link bạn gửi: /?k=…&s=… là lời thách đấu, /?de=… là một đề, /?muc=… là một mục (xem MUC).
@@ -2469,11 +2536,12 @@ document.addEventListener('change', async ev => {
 
 /* ---------- Hồ sơ ---------- */
 function badgeSvg(c,t){ return `<svg viewBox="0 0 64 64" aria-hidden="true" width="56" height="56"><path d="M32 3l7 6 9-1 3 9 8 4-3 9 3 9-8 4-3 9-9-1-7 6-7-6-9 1-3-9-8-4 3-9-3-9 8-4 3-9 9 1z" fill="${c}"/><circle cx="32" cy="32" r="17" fill="#fff" opacity=".95"/><text x="32" y="38" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="${t.length>2?13:17}" fill="${c}">${t}</text></svg>`; }
+let lsN = 8;   // số bài hiện trong Lịch sử làm bài
 function renderMe(){
   const st = streak();
   const base = {};
   history.slice().reverse().forEach(h=>Object.entries(h.topics||{}).forEach(([t,v])=>{ base[t] = base[t]===undefined? v : base[t]*0.4+v*0.6; }));
-  const best = history.length?Math.max(...history.map(h=>h.score)):0;
+  const cao = history.map(diemCua).filter(r=>r.du), best = cao.length?Math.max(...cao.map(r=>r.d)):0;
   const badges = [['#f2522e','7','Chuỗi 7 ngày',st>=7],['#2453d8','8+','Điểm 8+ đầu tiên',best>=8],['#178a52','?','Hỏi đáp chăm chỉ',store.get('asked',0)>=10],['#8a4fd8','10','Điểm 10 tuyệt đối',best>=10],['#141a27','30','Chuỗi 30 ngày',st>=30],['#d4313a','QG','Hoàn thành đề THPT QG',history.some(h=>h.id==='tn25')]];
   const days = ['T2','T3','T4','T5','T6','T7','CN'];
   const mon = new Date(); mon.setHours(0,0,0,0); mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
@@ -2485,7 +2553,7 @@ function renderMe(){
     <span class="av" style="background:#f2522e">${esc(initials(name))}</span>
     <h1 style="margin-top:8px">${user?esc(name):'Khách'}</h1>
     <div class="muted">${user?esc([prof&&prof.cls&&'Lớp '+prof.cls, prof&&prof.school, prof&&prof.province, prof&&prof.email].filter(Boolean).join(' · ')):'Chưa đăng nhập'}</div>
-    <div class="kpis"><div><b>${st}</b><span>ngày liên tục</span></div><div><b>${history.length}</b><span>đề đã làm</span></div><div><b>${history.length?fmt(best):'–'}</b><span>điểm cao nhất</span></div></div>
+    <div class="kpis"><div><b>${st}</b><span>ngày liên tục</span></div><div><b>${history.length}</b><span>đề đã làm</span></div><div><b>${cao.length?fmt(best):'–'}</b><span>điểm cao nhất</span></div></div>
   </div>
   <div class="pc-box pc-me"><div class="pc-box pc-col">${authCard()}
   <div data-ins="me"></div>
@@ -2496,7 +2564,7 @@ function renderMe(){
     ${Object.keys(base).length?`<div class="bars">${Object.entries(base).sort((a,b)=>a[1]-b[1]).map(([t,v])=>{ const p=Math.round(v*100); return `<div class="r"><span>${esc(t)}</span><span class="tr"><i style="width:${p}%;background:${p<60?'var(--bad)':p<80?'var(--acc)':'var(--ok)'}"></i></span><span>${p}%</span></div>`; }).join('')}</div>`:'<p class="muted small" style="margin:0">Làm một đề là bạn sẽ thấy mình mạnh, yếu phần nào ở đây.</p>'}
     <button class="btn ghost block" style="margin-top:10px" data-go2="chat">Ôn phần yếu với Crush</button></div>
   <div class="card"><h2>Lịch sử làm bài</h2>
-    ${history.length?history.slice(0,8).map(h=>`<div class="hist"><span>${esc(h.title)}<br><span class="meta">${new Date(h.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}${(t=>t?`<br>${t}`:'')(tagTL(h,EXAMS.find(x=>x.id===h.id)))}</span></span><b style="font-size:20px">${fmt(h.score)}</b></div>`).join(''):'<p class="muted small" style="margin:0">Bạn chưa làm đề nào. Làm một đề để thấy điểm ở đây nhé.</p>'}
+    ${history.length?history.slice(0,lsN).map(dongLS).join('')+(history.length>lsN?'<button class="btn ghost block" style="margin-top:10px" data-lsthem>Xem thêm bài cũ hơn</button>':''):'<p class="muted small" style="margin:0">Bạn chưa làm đề nào. Làm một đề để thấy điểm ở đây nhé.</p>'}
   </div></div></div>
   <p class="sample">${user?'Điểm được lưu vào tài khoản, đổi máy vẫn còn.':sb?'Cậu chưa đăng nhập: điểm lưu trên máy này và gửi cho thầy Hoàng, không kèm tên.':'Điểm được lưu trên máy này.'}</p>`;
   paintInstall(); paintRemind();
@@ -2573,6 +2641,9 @@ function accountClick(b){
 function showAuth(){ const el = $('#authBox'); if(el) el.scrollIntoView({block:'center'}); }
 
 /* ---------- Danh sách học sinh (chỉ giáo viên) ---------- */
+// Cột thêm khi đọc điểm. Kho chưa chạy đoạn SQL mới thì lùi về bản ít cột hơn.
+const COT_DIEM = ['', ',tl,tl_max', ',tl,tl_max,m:bai->>m'];
+const diemKho = r => tinhDiem(r.exam_id, r.score, r.tl, r.m);
 let khach = null;     // điểm của các em không đăng nhập, gom theo mã máy; null là chưa tải được hoặc kho chưa có
 let klass = null, classPick = '', provPick = '', classErr = '';
 const when = t => t ? new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}) : '';
@@ -2585,6 +2656,16 @@ async function loadClass(){
       if(error) throw error;
       all.push(...data); if(data.length<1000) break;
     }
+    // Đọc điểm từng bài để tính theo thang của đề: đề có tự luận chỉ tính vào cao nhất, trung bình khi em đã tự chấm xong
+    const theo = new Map();
+    for(let i=0, cot=COT_DIEM.length-1;;){
+      const {data, error} = await sb.from('results').select('user_id,exam_id,score,taken_at'+COT_DIEM[cot]).order('taken_at',{ascending:false}).order('id').range(i,i+999);
+      if(thieuCot(error) && cot){ cot--; continue; }
+      if(error) throw error;
+      data.forEach(x=>{ if(!theo.has(x.user_id)) theo.set(x.user_id, []); theo.get(x.user_id).push(diemKho(x)); });
+      if(data.length<1000) break; i += 1000;
+    }
+    all.forEach(s=>{ const ds = theo.get(s.id)||[], du = ds.filter(r=>r.du); s.gan = ds[0]||null; s.cao = du.length?caoNhat(du).d:null; s.tb = du.length?du.reduce((t,r)=>t+r.d,0)/du.length:null; });
     klass = all; classErr = '';
     const kh = [];
     for(let i=0;i<5000;i+=1000){
@@ -2611,8 +2692,8 @@ function renderClass(){
   ${names.length>1?`<div class="chips">${['',...names].map(n=>`<button class="chip" data-cls="${esc(n)}" aria-pressed="${n===classPick}">${n?esc(n):'Tất cả'}</button>`).join('')}</div>`:''}
   ${provs.length>1?`<select id="provPick" class="sel" aria-label="Lọc theo tỉnh, thành phố"><option value="">Mọi tỉnh, thành phố</option>${provs.map(t=>`<option ${t===provPick?'selected':''}>${esc(t)}</option>`).join('')}</select>`:''}
   <div class="card"><div class="kpis" style="margin-top:0"><div><b>${list.length}</b><span>học sinh</span></div><div><b>${week}</b><span>vào trong 7 ngày</span></div><div><b>${list.reduce((n,s)=>n+s.so_bai,0)}</b><span>bài đã nộp</span></div></div></div>
-  <div class="card">${list.length?list.map(s=>`<button class="st" data-st="${esc(s.id)}"><span class="nm">${esc(s.name)}</span><b>${s.gan_nhat===null?'–':fmt(Number(s.gan_nhat))}</b>
-      <span class="meta">${esc([s.cls,s.school,s.province].filter(Boolean).join(' · ')||'Chưa ghi lớp')}<br>Vào ${when(s.last_seen)}</span><span class="meta r">${s.so_bai?'điểm gần nhất<br>'+s.so_bai+' bài':'chưa làm bài'}</span></button>`).join(''):`<p class="muted" style="margin:0">${klass.length?'Không có em nào khớp với lớp và tỉnh đang chọn.':'Chưa có học sinh nào tạo tài khoản.'}</p>`}</div>
+  <div class="card">${list.length?list.map(s=>`<button class="st" data-st="${esc(s.id)}"><span class="nm">${esc(s.name)}</span><b>${s.gan?ghiD(s.gan):'–'}</b>
+      <span class="meta">${esc([s.cls,s.school,s.province].filter(Boolean).join(' · ')||'Chưa ghi lớp')}<br>Vào ${when(s.last_seen)}</span><span class="meta r">${s.so_bai?(s.gan&&!s.gan.du?'trắc nghiệm, gần nhất<br>':'điểm gần nhất<br>')+s.so_bai+' bài':'chưa làm bài'}</span></button>`).join(''):`<p class="muted" style="margin:0">${klass.length?'Không có em nào khớp với lớp và tỉnh đang chọn.':'Chưa có học sinh nào tạo tài khoản.'}</p>`}</div>
   ${list.length?'<button class="btn ghost block" data-acc="excel">Tải danh sách về Excel</button>':''}
   ${khachHtml()}`}`;
 }
@@ -2622,13 +2703,12 @@ function danhSoKhach(){
   khach.map(k=>[dau(k), k]).sort((a,b)=>a[0]-b[0] || (a[1].id<b[1].id?-1:1)).forEach(([,k],i)=>{ k.so = i+1; });
 }
 const tenKhach = id => { const k = khach && khach.find(x=>x.id===id); return 'Khách '+(k?k.so:''); };
-const tlCua = r => r.tl!=null ? `<br>Tự luận ${fmt(Number(r.tl))}${r.tl_max?'/'+fmt(Number(r.tl_max)):''} (em tự chấm)` : '';
-const dongBai = (ten, r) => `<div class="hist"><span>${esc(ten)}<br><span class="meta">${when(r.taken_at)}${tlCua(r)}</span></span><b style="font-size:20px">${fmt(Number(r.score))}</b></div>`;
+const dongBai = (ten, r) => { const x = diemKho(r), t = chuTL(x); return `<div class="hist"><span>${esc(ten)}<br><span class="meta">${when(r.taken_at)}${t?`<br>${t}`:''}</span></span><b style="font-size:20px;white-space:nowrap">${ghiD(x)}</b></div>`; };
 function khachHtml(){
   if(!khach) return '<p class="sample">Điểm của em không đăng nhập chưa hiện ở đây vì Supabase chưa chạy đoạn SQL mới.</p>';
   return `<h2 style="margin:18px 4px 10px">Khách không đăng nhập</h2>
   <div class="card">${khach.length?`<p class="muted small" style="margin:0 0 6px">${khach.length} máy, ${khach.reduce((n,k)=>n+k.bai.length,0)} bài đã nộp. Mỗi máy là một khách: một em dùng hai máy thì thành hai khách.</p>
-    ${khach.slice(0,khachN).map(k=>`<button class="st" data-khach="${esc(k.id)}"><span class="nm">${tenKhach(k.id)}</span><b>${fmt(Number(k.bai[0].score))}</b><span class="meta">Làm bài ${when(k.bai[0].taken_at)}</span><span class="meta r">điểm gần nhất<br>${k.bai.length} bài</span></button>`).join('')}
+    ${khach.slice(0,khachN).map(k=>`<button class="st" data-khach="${esc(k.id)}"><span class="nm">${tenKhach(k.id)}</span><b>${ghiD(diemKho(k.bai[0]))}</b><span class="meta">Làm bài ${when(k.bai[0].taken_at)}</span><span class="meta r">${diemKho(k.bai[0]).du?'điểm gần nhất':'trắc nghiệm, gần nhất'}<br>${k.bai.length} bài</span></button>`).join('')}
     ${khach.length>khachN?`<button class="btn ghost block" data-acc="khthem" style="margin-top:10px">Xem thêm ${khach.length-khachN} khách</button>`:''}`:'<p class="muted" style="margin:0">Chưa có bài nào làm mà không đăng nhập.</p>'}</div>`;
 }
 let khachN = 30;
@@ -2653,7 +2733,7 @@ async function openStudent(id){
   const seq = openStudent.n = (openStudent.n||0)+1;
   draw('<p class="muted" id="stLoad">Đang tải điểm…</p>');
   let rows = null;
-  try{ const r = await docDiem('title,score,topics,taken_at', id, 100); if(!r.error) rows = r.data; }catch(e){}
+  try{ const r = await docDiem('exam_id,title,score,topics,taken_at', id, 100, ',m:bai->>m'); if(!r.error) rows = r.data; }catch(e){}
   if(seq!==openStudent.n || !$('#stLoad') || !$('#modal').classList.contains('on')) return;
   if(!rows) return draw('<p class="err">Chưa tải được điểm, thử mở lại nhé.</p>');
   const agg = {};
@@ -2702,9 +2782,9 @@ function xlsx(rows){
   return new Blob([...out, ...dir, le([4,0x06054b50],[2,0],[2,0],[2,k],[2,k],[4,dl],[4,at],[2,0])],{type:M+'sheet'});
 }
 function classExcel(){
-  const num = v => v==null?null:Number(v), day = t => t?new Date(t).toLocaleString('vi-VN'):'';
+  const num = v => v==null?null:Math.round(v*100)/100, day = t => t?new Date(t).toLocaleString('vi-VN'):'';
   const rows = [['Họ tên','Lớp','Trường','Tỉnh/Thành phố','Email','Số bài','Điểm gần nhất','Cao nhất','Trung bình','Làm bài lúc','Vào gần nhất','Ngày tạo'],
-    ...inClass().map(s=>[s.name,s.cls,s.school,s.province,s.email,s.so_bai,num(s.gan_nhat),num(s.cao_nhat),num(s.trung_binh),day(s.lam_luc),day(s.last_seen),day(s.created_at)])];
+    ...inClass().map(s=>[s.name,s.cls,s.school,s.province,s.email,s.so_bai,s.gan&&!s.gan.du?ghiD(s.gan):num(s.gan&&s.gan.d),num(s.cao),num(s.tb),day(s.lam_luc),day(s.last_seen),day(s.created_at)])];
   const a = document.createElement('a'); a.href = URL.createObjectURL(xlsx(rows));
   a.download = `hoc-sinh${classPick?'-'+classPick.replace(/[^\p{L}\p{N}]+/gu,'-'):''}-${new Date().toISOString().slice(0,10)}.xlsx`; a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
@@ -2855,7 +2935,12 @@ document.addEventListener('click', ev => {
   const d = b.dataset;
   if(d.go){ if(d.go==='exams') homeCat=null; go(d.go); return; }
   if(d.go2){ if(d.go2==='duel'){ openDuel(null); return; } if(d.go2==='photo'){ openPhoto(); return; } if(d.go2==='chat') chat=null; go(d.go2); return; }
-  if(d.opentl){ openTL(d.opentl); return; }
+  if(d.opentl){ xemBai(d.opentl, true); return; }
+  if(d.xembai){ xemBai(d.xembai); return; }
+  if(d.chonlan){ chonLan(d.chonlan); return; }
+  if(d.chottl!==undefined){ chotTL(d.chottl==='0'); return; }
+  if(d.toitl!==undefined){ $('#tuluan').scrollIntoView(); return; }
+  if(d.lsthem!==undefined){ lsN += 20; renderMe(); return; }
   if(d.tlall){ const o=[...document.querySelectorAll(`#tuluan [data-tl^="${d.tlall}."]`)], on=!o.every(x=>x.checked); o.forEach(x=>{ x.checked=on; }); chamTL(); return; }
   if(d.exam){ if(d.exam==='chat'){ chat=null; go('chat'); } else startExam(d.exam); return; }
   if(d.do){ const t = baiDo(); closeModal(); if(d.do==='tiep'){ if(t) lamTiep(t); } else { store.set('thi', null); if(d.do==='lai' && t) startExam(t.id, true); } return; }
@@ -2869,7 +2954,7 @@ document.addEventListener('click', ev => {
   if(d.duelgrade){ duelGrade=Number(d.duelgrade); store.set('duelGrade',duelGrade); renderDuelHome(); return; }
   if(d.duelopt){ answerDuel(Number(d.duelopt)); return; }
   if(d.duel){ if(d.duel==='start') startDuel(); else if(d.duel==='send') sendDuel(); else if(d.duel==='card') openCard('duel'); else { stopDuel(); openDuel(null); } return; }
-  if(d.card){ if(d.card==='exam') openCard('exam', lastRes.score>=8); else cardAct(d.card); return; }
+  if(d.card){ if(d.card==='exam') openCard('exam', theCao()); else cardAct(d.card); return; }
   if(d.auth){ authMode=d.auth; authErr=''; renderMe(); return; }
   if(accountClick(b)) return;
   if(d.install!==undefined){ installApp(); return; }
@@ -2976,15 +3061,18 @@ async function pushResults(){
   }catch(e){ console.warn(e.message); return false; }
 }
 const thieuCot = e => ['42703','PGRST204','PGRST202','PGRST205','42P01'].includes(e && e.code);   // kho chưa chạy đoạn SQL mới
-// Đọc điểm kèm phần tự chấm; kho chưa có cột tự chấm thì đọc như cũ
-async function docDiem(cot, id, n){
-  const q = c => sb.from('results').select(c).eq('user_id',id).order('taken_at',{ascending:false}).limit(n);
-  const x = await q(cot+',tl,tl_max,tl_o');
-  return thieuCot(x.error) ? q(cot) : x;
+// Đọc điểm kèm phần tự chấm và cột thêm (bài làm); kho chưa có cột nào thì đọc không có cột đó
+async function docDiem(cot, id, n, them){
+  let x;
+  for(const c of [cot+',tl,tl_max,tl_o'+them, cot+',tl,tl_max,tl_o', cot]){
+    x = await sb.from('results').select(c).eq('user_id',id).order('taken_at',{ascending:false}).limit(n);
+    if(!thieuCot(x.error)) break;
+  }
+  return x;
 }
 async function syncResults(){
   if(!await pushResults()) return false;   // chưa gửi được thì giữ nguyên điểm trên máy
-  const {data, error} = await docDiem('exam_id,title,score,topics,taken_at', user.id, 200);
+  const {data, error} = await docDiem('exam_id,title,score,topics,taken_at', user.id, 200, ',bai');
   if(error){ console.warn(error.message); return false; }
   const extra = history.filter(h=>!h.sync);   // bài vừa nộp trong lúc đang tải
   history = [...extra, ...data.map(r=>({id:r.exam_id, title:r.title, score:Number(r.score), topics:r.topics, at:Date.parse(r.taken_at), sync:true}))];
@@ -2992,11 +3080,12 @@ async function syncResults(){
   data.forEach(r=>{   // phần tự chấm: bản trên máy chưa gửi thì giữ, còn lại lấy từ tài khoản
     const k = keyTL({id:r.exam_id, at:Date.parse(r.taken_at)});
     if(r.tl!=null && (!tuCham[k] || tuCham[k].s)) tuCham[k] = {o:Array.isArray(r.tl_o)?r.tl_o:[], d:Number(r.tl), s:1};
+    if(r.bai && Array.isArray(r.bai.a)) baiLam[k] = {...r.bai, s:1};
   });
-  store.set('tl', tuCham);
+  store.set('tl', tuCham); store.set('bai', donKho(baiLam));
   return true;
 }
-const chuaGuiTL = h => tuCham[keyTL(h)] && !tuCham[keyTL(h)].s;
+const chuaGuiTL = h => xongTL(h) && !xongTL(h).s;
 const maxTL = h => (EXAMS.find(e=>e.id===h.id)||{}).diemTL || null;
 // Điểm tự chấm của em đã đăng nhập: ghi thêm vào bài đã lưu
 async function pushTL(){
@@ -3008,6 +3097,15 @@ async function pushTL(){
   }
   store.set('tl', tuCham);
 }
+// Bài làm của em đã đăng nhập, để đổi máy vẫn xem lại được. Khách thì bài làm chỉ nằm trên máy.
+async function pushBai(){
+  for(const h of history.filter(h=>h.sync && baiLam[keyTL(h)] && !baiLam[keyTL(h)].s)){
+    const b = baiLam[keyTL(h)];
+    const {error} = await sb.from('results').update({bai:b}).eq('user_id',user.id).eq('exam_id',h.id).eq('taken_at',new Date(h.at).toISOString());
+    if(error && !/^2[23]/.test(error.code||'')){ if(!thieuCot(error)) console.warn(error.message); return; }
+    b.s = 1; store.set('bai', baiLam);
+  }
+}
 /* Khách (không đăng nhập): gửi điểm kèm một mã máy ngẫu nhiên, không có tên. h.k là bài làm lúc chưa đăng nhập, h.g là đã gửi. */
 let authReady = false;
 const laKhach = () => !!sb && authReady && !user;
@@ -3015,7 +3113,7 @@ function maMay(){ let m = store.get('may', null); if(!m){ m = [...crypto.getRand
 async function pushKhach(){
   const wait = history.filter(h=>h.k && (!h.g || chuaGuiTL(h)));
   for(let i=0;i<wait.length;i+=20){
-    const lo = wait.slice(i,i+20), tl = lo.map(h=>tuCham[keyTL(h)]);
+    const lo = wait.slice(i,i+20), tl = lo.map(xongTL);
     const {error} = await sb.rpc('ghi_diem_khach', {ma:maMay(), bai:lo.map((h,n)=>({e:h.id, d:h.score, t:new Date(h.at).toISOString(), ...(tl[n]?{tl:tl[n].d, m:maxTL(h)}:{})}))});
     if(error && !/^2[23]/.test(error.code||'')){ console.warn(error.message); return; }   // mã 22, 23 là dữ liệu hỏng, gửi lại cũng vô ích
     lo.forEach((h,n)=>{ h.g = 1; if(tl[n]) tl[n].s = 1; });
@@ -3025,7 +3123,7 @@ async function pushKhach(){
 // Mọi lần gửi điểm xếp hàng qua đây, để hai lần gửi không chồng lên nhau
 let hangGui = Promise.resolve();
 function guiDiem(){
-  return hangGui = hangGui.then(async()=>{ if(user){ if(await pushResults()) await pushTL(); } else if(laKhach()) await pushKhach(); }).catch(e=>console.warn(e.message));
+  return hangGui = hangGui.then(async()=>{ if(user){ if(await pushResults()){ await pushTL(); await pushBai(); } } else if(laKhach()) await pushKhach(); }).catch(e=>console.warn(e.message));
 }
 async function logout(){
   clearTimeout(chamTL.h); await guiDiem();
@@ -3056,13 +3154,13 @@ async function setUser(s){
       const khach = history.filter(h=>h.k); khach.forEach(h=>{ if(tuCham[keyTL(h)]) delete tuCham[keyTL(h)].s; });
       await hangGui;
       if(await syncResults()){
-        await pushTL();
+        await pushTL(); await pushBai();
         if(store.get('may',null)){ const {error} = await sb.rpc('xoa_diem_khach',{ma:maMay()}); if(!error) store.set('may', null); }
       }
     }catch(e){}
   }
   if(!now && !was) guiDiem();
-  if(!now && was){ history = []; store.set('hist', []); tuCham = {}; store.set('tl', {}); store.set('lop', null); store.set('thi', null); chat = null; phien.set('chat', null); prof = null; isTeacher = false; klass = null; khach = null; dsBao = null; soBao = 0; if($('#v-class').classList.contains('on') || $('#v-bao').classList.contains('on')) go('me'); }
+  if(!now && was){ history = []; store.set('hist', []); tuCham = {}; store.set('tl', {}); baiLam = {}; store.set('bai', {}); store.set('lop', null); store.set('thi', null); chat = null; phien.set('chat', null); prof = null; isTeacher = false; klass = null; khach = null; dsBao = null; soBao = 0; if($('#v-class').classList.contains('on') || $('#v-bao').classList.contains('on')) go('me'); }
   if((now && now.id)!==was) refresh();   // chỉ vẽ lại khi đổi người, để không xoá chữ đang gõ
 }
 async function callAI(hist, opt={}){
