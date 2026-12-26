@@ -236,6 +236,18 @@ Làm một lần, xong thì mỗi lần sửa web là địa chỉ này tự c�
 - Ảnh xem trước khi gửi link: `icons/og-trang-chu.png` và `icons/og-dau-toan.png`, cỡ 1200×630.
 - `/?de=c12` mở thẳng một đề (đổi `c12` thành mã đề khác).
 
+## Địa chỉ từng mục và tải lại trang
+
+Bấm vào mục nào thì địa chỉ trên trình duyệt đổi theo mục đó, chép gửi học sinh được:
+
+- `/?muc=ky-thi`, `/?muc=thpt`, `/?muc=danh-gia-nang-luc`, `/?muc=tuyen-sinh-10`, `/?muc=kiem-tra`
+- `/?muc=kiem-tra/toan-10`, `/?muc=kiem-tra/toan-10/cuoi-ki-1` (đổi lớp, đổi `giua`/`cuoi`, đổi kì)
+- `/?muc=hoi-crush`, `/?muc=ho-so`, `/?muc=danh-sach-hoc-sinh` (chỉ thầy vào được)
+
+Danh sách này là `const MUC` trong `index.html`. Link đã gửi đi rồi thì đừng đổi chữ.
+
+Tải lại trang thì vẫn ở mục đang xem. Đang thi thì quay lại đúng câu, giữ các câu đã chọn. Đồng hồ tính theo mốc hết giờ nên không dừng khi tải lại, đóng web hay tắt màn hình. Lỡ đóng web thì lần sau mở, web hỏi có làm tiếp bài dở không.
+
 ## Photobook
 
 Học sinh mở camera ngay trên web, máy đếm ngược và chụp liên tục, rồi tự ghép thành một tấm để lưu, gửi hoặc in.
