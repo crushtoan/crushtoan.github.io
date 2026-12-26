@@ -541,13 +541,13 @@
    "mang": "Đại số",
    "muc": 2,
    "thucTe": false,
-   "diem": 1.0,
+   "diem": null,
    "q": "Cho cấp số nhân $(u_n)$ thoả mãn $u_1=4$ và $u_4=32.$ Tìm công bội $q$ và tổng $10$ số hạng đầu tiên của cấp số nhân đó.",
    "y": [
     {
      "nhan": null,
      "x": null,
-     "diem": 1.0,
+     "diem": null,
      "dapAn": "$q=2$ và $S_{10}=4092.$",
      "steps": [
       "$u_4=u_1\\cdot q^3$ nên $4q^3=32\\Leftrightarrow q^3=8.$",
@@ -575,13 +575,13 @@
    "mang": "Hình học",
    "muc": 3,
    "thucTe": false,
-   "diem": 1.0,
+   "diem": null,
    "q": "Cho hình chóp $S.ABCD$ có diện tích đáy bằng 24 cm². Điểm $M$ nằm trên cạnh $SA,$ thoả mãn $\\dfrac{SM}{SA}=\\dfrac34.$ Mặt phẳng $(\\alpha)$ đi qua $M$ và song song với mặt phẳng $(ABCD).$",
    "y": [
     {
      "nhan": "a",
      "x": "Xác định giao điểm $N$ của cạnh $SB$ với mặt phẳng $(\\alpha).$",
-     "diem": 0.5,
+     "diem": null,
      "dapAn": "$N$ là giao điểm của $SB$ và đường thẳng qua $M,$ song song với $AB.$",
      "steps": [
       "$(\\alpha)\\parallel(ABCD)$ và $(SAB)\\cap(ABCD)=AB$ nên $(\\alpha)$ cắt $(SAB)$ theo giao tuyến đi qua $M$ và song song với $AB.$",
@@ -595,7 +595,7 @@
     {
      "nhan": "b",
      "x": "Gọi $P$ và $Q$ lần lượt là giao điểm của $SC$ và $SD$ với mặt phẳng $(\\alpha).$ Tính diện tích của tứ giác $MNPQ.$",
-     "diem": 0.5,
+     "diem": null,
      "dapAn": "$S_{MNPQ}=13{,}5\\ \\mathrm{cm}^2.$",
      "steps": [
       "Tương tự ý a), ta có ${NP\\parallel BC}$ và ${MP\\parallel AC}.$ Theo định lí Thalès: $\\dfrac{MN}{AB}=\\dfrac{NP}{BC}=\\dfrac{MP}{AC}=\\dfrac{SM}{SA}=\\dfrac34.$",
@@ -623,7 +623,7 @@
    "mang": "Giải tích",
    "muc": 3,
    "thucTe": true,
-   "diem": 1.0,
+   "diem": null,
    "q": "Giá cước của một hãng taxi được niêm yết như bảng sau. Gọi $T(x)$ (đơn vị: nghìn đồng) là giá cước phải trả khi đi $x$ (đơn vị: km, ${x\\gt0})$ cho loại xe taxi 4 chỗ nói trên. Xác định công thức tính $T(x)$ và xét tính liên tục của hàm số $T(x)$ tại điểm $x_0=30.$",
    "fig": "<table class=\"qtb\"><tr><th>Loại xe</th><th>Taxi 4 chỗ</th></tr><tr><th>Giá mở cửa</th><td>8.000 đồng</td></tr><tr><th>Giá cước 30 km đầu tiên</th><td>11.000 đồng/km</td></tr><tr><th>Giá cước từ km thứ 31</th><td>9.000 đồng/km</td></tr></table>",
    "figAlt": "Bảng số liệu. Loại xe: Giá mở cửa; Giá cước 30 km đầu tiên; Giá cước từ km thứ 31. Taxi 4 chỗ: 8.000 đồng; 11.000 đồng/km; 9.000 đồng/km.",
@@ -631,7 +631,7 @@
     {
      "nhan": null,
      "x": null,
-     "diem": 1.0,
+     "diem": null,
      "dapAn": "$T(x)=11x+8$ khi ${0\\lt x\\le30},$ $T(x)=9x+68$ khi ${x\\gt30}.$ Hàm số $T(x)$ liên tục tại $x_0=30.$",
      "steps": [
       "Khi ${0\\lt x\\le30}{:}$ $T(x)=8+11x$ (nghìn đồng).",
