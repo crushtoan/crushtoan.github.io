@@ -58,7 +58,9 @@ NHA.nhan = async s => {
     history.replaceState(null, '', veDau);
     if(dung){ try{ await NHA.nhan(s); location.reload(); }catch(e){ console.warn(e); } }
   }
-  if(NHA.CHUYEN && NHA.oCu && !NHA.app){
+  let dangDo = false;   // còn bài thi dở thì ở lại, vì bài dở chỉ nằm trên địa chỉ này
+  try{ const t = localStorage.getItem('ocb_thi'); dangDo = !!sessionStorage.getItem('ocb_man') || (!!t && t!=='null'); }catch(e){}
+  if(NHA.CHUYEN && NHA.oCu && !NHA.app && !dangDo){
     let cham = false; addEventListener('pointerdown', ()=>{ cham = true; }, {once:true, capture:true});
     try{
       if(!await NHA.song()) return;
@@ -904,7 +906,24 @@ const myName = () => (prof && prof.name) || (user && user.user_metadata && user.
 const initials = n => n==='bạn' ? '?' : n.trim().split(/\s+/).slice(-2).map(w=>w[0]).join('').toUpperCase();
 
 /* ---------- Điều hướng ---------- */
+/* Mỗi mục có địa chỉ riêng (/?muc=…), nên tải lại trang vẫn ở đúng mục và chép địa chỉ gửi đi được.
+   Màn hình làm bài và kết quả thì địa chỉ là /?de=mã đề, còn nội dung giữ trong man (sessionStorage, riêng từng tab):
+   tải lại thì mở tiếp, người khác bấm cùng địa chỉ thì chỉ thấy lời mời làm đề. */
+const phien = { get(k){ try{ return JSON.parse(sessionStorage.getItem('ocb_'+k)); }catch(e){ return null; } }, set(k,v){ try{ v ? sessionStorage.setItem('ocb_'+k, JSON.stringify(v)) : sessionStorage.removeItem('ocb_'+k); }catch(e){} } };
+let man = null;       // {v:'take'|'kq'|'tl'|'bai', id, …}: đang làm bài, xem kết quả, tự chấm tự luận, đề nộp ảnh
+function ghiMan(m){ man = m; phien.set('man', m); }
+let choLop = false;   // mở thẳng Danh sách học sinh: đợi biết là tài khoản giáo viên rồi mới vào
+function diaChi(){
+  const v = document.querySelector('section.view.on').id.slice(2);
+  let u = '/';
+  if(v==='take' || v==='result'){ if(man) u = '/?de='+man.id; }
+  else if(v==='photo') u = '/?photobook';
+  else if(v==='duel'){ if(duel && duel.foe && readDuelLink(new URLSearchParams(location.search))) return; u = '/?dau'; }   // giữ nguyên lời thách của bạn
+  else if(v!=='feed'){ const m = MUC.find(x=>x[1]===v && (v!=='exams' || x[2]===homeCat)); if(m) u = '/?muc='+m[0]; }
+  if(location.pathname+location.search+location.hash!==u) try{ window.history.replaceState(window.history.state, '', u); }catch(e){}
+}
 function go(v){
+  if(v!=='take' && v!=='result') ghiMan(null);
   if(v!=='duel') stopDuel();
   if(v!=='photo') stopPhoto();
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
@@ -916,6 +935,7 @@ function go(v){
   if(v==='class') loadClass();
   if(v==='chat' && !chat) openChat(null);
   if(v==='chat') reconnect();
+  diaChi();
   if(v!=='feed') holdBack();
   window.scrollTo(0,0);
 }
@@ -970,6 +990,10 @@ const mucKy = (g,p) => { const ds = deKy(g,p), it = l => l.length ? l.map(e=>({e
     {t:'Các đề thi chính thức', s:'Đề '+p.t.toLowerCase()+' các trường đã thi', items:it(ds.filter(e=>e.bo==='ct'))}]; };
 const catCha = k => k && k.includes('/') ? k.slice(0,k.lastIndexOf('/')) : null;   // lùi một cấp thư mục: 'kt/10/ck1' → 'kt/10'
 let homeCat = null;   // 'thpt', 'kt', 'kt/10', 'kt/10/ck1'…
+// Địa chỉ từng mục: [chữ sau /?muc=, màn hình, thư mục đề]. Đã gửi link cho học sinh thì đừng đổi chữ. Thêm mục vào CATS thì thêm một dòng.
+const MUC = [['ky-thi','exams',null], ['thpt','exams','thpt'], ['danh-gia-nang-luc','exams','dgnl'], ['tuyen-sinh-10','exams','ts10'], ['kiem-tra','exams','kt'],
+  ...[10,11,12].flatMap(g=>[[`kiem-tra/toan-${g}`,'exams',`kt/${g}`], ...KY.map(p=>[`kiem-tra/toan-${g}/${p.kind==='gk'?'giua':'cuoi'}-ki-${p.ki}`,'exams',`kt/${g}/${p.k}`])]),
+  ['hoi-crush','chat'], ['ho-so','me'], ['danh-sach-hoc-sinh','class']];
 const POSTS = [
  {id:'p1', n:'Thầy Minh Hoàng', c:'#2453d8', t:'2 giờ', x:'Mỗi ngày em chỉ cần nỗ lực hơn một ít, thì ngày em chạm tay đến thành công đang rất gần', l:128, m:14},
  {id:'p2', n:'Lan Anh · 12/5', c:'#f2522e', t:'5 giờ', x:'Hôm nay mình làm đề THPT QG luyện số 1 được 8,25 điểm 🎉 Phần trả lời ngắn vẫn còn sai 1 câu tích phân, ai có mẹo không?', l:86, m:21},
@@ -1033,6 +1057,7 @@ function structBar(e){
   <div class="legend">${c.mc?`<span><i style="background:${PCOL.mc}"></i>${c.mc} trắc nghiệm</span>`:''}${c.tf?`<span><i style="background:${PCOL.tf}"></i>${c.tf} đúng/sai</span>`:''}${c.sa?`<span><i style="background:${PCOL.sa}"></i>${c.sa} trả lời ngắn</span>`:''}</div>`;
 }
 function renderExams(){
+  diaChi();
   const cat = homeCat && CATS.find(c=>c.k===homeCat.split('/')[0]);
   if(cat){ cat.k==='kt' ? renderKT(cat) : renderCat(cat); return; }
   const best = id => { const h=history.filter(x=>x.id===id); return h.length?Math.max(...h.map(x=>x.score)):null; };
@@ -1061,15 +1086,42 @@ async function loadExam(e){
   try{ const r = await fetch(e.file); if(!r.ok) throw 0; const d = await r.json(); Object.assign(e, d.cau ? {cau:d.cau} : {qs:d.qs, tuLuan:d.tuLuan, diem:d.diem, dapAn:d.dapAn}); $('#toast').classList.remove('on'); return true; }
   catch(x){ toast('Chưa tải được đề, cậu kiểm tra mạng rồi thử lại nhé.'); return false; }
 }
-async function startExam(id){
+/* Bài đang làm ghi lại sau mỗi lần chọn: trong man để tải lại trang là làm tiếp ngay, và trong kho 'thi' của máy để lỡ đóng web vẫn còn.
+   Giờ tính theo mốc hết giờ, nên lúc tải lại hay đóng web đồng hồ vẫn chạy. */
+function luuThi(){ const {e,i,ans,bd,het} = take, m = {v:'take', id:e.id, i, ans, bd, het}; ghiMan(m); store.set('thi', m); }
+function boThi(){ const t = store.get('thi',null); if(take && t && t.bd===take.bd) store.set('thi', null); }
+const coLam = a => Array.isArray(a) ? a.some(v=>v!==null) : a!==null && a!=='';
+function baiDo(){
+  const t = store.get('thi',null); if(!t) return null;
+  if(EXAMS.some(e=>e.id===t.id) && t.ans.some(coLam)) return t;
+  store.set('thi', null); return null;
+}
+function hoiTiep(t, lai){
+  const e = EXAMS.find(x=>x.id===t.id), c = conLai(t);
+  modal(`<h2>Làm tiếp bài đang dở?</h2><p class="muted" style="margin:0"><b>${e.title}</b>. ${c?`Còn ${Math.ceil(c/60)} phút, các câu đã làm vẫn còn.`:'Đã hết giờ làm bài. Nộp để xem điểm những câu đã làm.'}</p>
+   <div class="row"><button class="btn plain" data-do="${lai?'lai':'bo'}">${lai?'Làm lại':'Bỏ bài này'}</button><button class="btn" data-do="tiep">${c?'Làm tiếp':'Nộp bài'}</button></div>`);
+}
+async function lamTiep(t){
+  const e = EXAMS.find(x=>x.id===t.id); if(!e || !await loadExam(e)) return false;
+  const dung = (q,a) => q.t==='tf' ? a && a.length===q.s.length : q.t==='dd' ? a && a.length===q.a.length : q.t==='ms' ? Array.isArray(a) : !Array.isArray(a);
+  if(t.ans.length!==e.qs.length || !e.qs.every((q,k)=>dung(q,t.ans[k]))){ store.set('thi', null); toast('Đề này vừa được sửa, em làm lại từ đầu nhé.'); return false; }
+  take = {e, i:t.i, ans:t.ans, bd:t.bd, het:t.het, left:conLai(t)};
+  if(take.left) vaoThi(); else submit(true);
+  return true;
+}
+function vaoThi(){
+  clearInterval(tick);
+  tick = setInterval(()=>{ if(!take) return clearInterval(tick); take.left = conLai(take); paintTimer(); if(!take.left){ clearInterval(tick); submit(true); } },1000);
+  luuThi(); go('take'); renderTake();
+}
+async function startExam(id, moi){
   const e = EXAMS.find(x=>x.id===id); if(!e) return;
   closeModal();
+  const cu = !moi && baiDo(); if(cu && cu.id===id){ hoiTiep(cu, true); return; }
   if(!await loadExam(e)) return;
   if(e.cau){ moBai(e); return; }
-  take = {e, i:0, ans:e.qs.map(q=>q.t==='tf'?q.s.map(()=>null):q.t==='dd'?q.a.map(()=>null):q.t==='ms'?[]:null), left:e.min*60};
-  clearInterval(tick);
-  tick = setInterval(()=>{ if(!take) return clearInterval(tick); take.left--; paintTimer(); if(take.left<=0){ clearInterval(tick); submit(true); } },1000);
-  go('take'); renderTake();
+  take = {e, i:0, ans:e.qs.map(q=>q.t==='tf'?q.s.map(()=>null):q.t==='dd'?q.a.map(()=>null):q.t==='ms'?[]:null), bd:Date.now(), het:Date.now()+e.min*60000, left:e.min*60};
+  vaoThi();
 }
 /* Phần tự luận của đề chính thức: học sinh làm ra giấy, mở lời giải rồi tự tích các bước làm đúng.
    y.cham trong tệp đề có một số cho mỗi bước của y.steps: số lớn hơn 0 là điểm của ô tích, số 0 là bước gộp chung với bước sau.
@@ -1129,7 +1181,7 @@ const tagTL = (h,e) => tuCham[keyTL(h)] && e && e.diemTL ? `Tự luận ${fmt(tu
 async function openTL(id){
   const e = EXAMS.find(x=>x.id===id), h = history.find(x=>x.id===id); if(!e || !h || !await loadExam(e)) return;
   tlKey = keyTL(h);
-  go('result');
+  ghiMan({v:'tl', id}); go('result');
   $('#v-result').innerHTML = `<div class="pc-box pc-res"><div class="card"><h2>${e.title}</h2>
   <p class="muted small" style="margin:0">Bài nộp ngày ${new Date(h.at).toLocaleDateString('vi-VN')}, máy chấm ${fmt(h.score)} điểm.</p></div></div>
   <div class="pc-box pc-rv">${tlHtml(e)}</div><div class="exfoot"><button class="btn plain" data-go="exams">Về Kỳ thi</button></div>`;
@@ -1149,6 +1201,7 @@ function ddPut(tok, blank){
 function paintTimer(){ const el=$('#timer'); if(!el||!take) return; const m=Math.floor(take.left/60), s=take.left%60; el.lastChild.textContent=` ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; el.classList.toggle('low', take.left<=120); }
 function renderTake(){
   const {e,i,ans} = take, q = e.qs[i], a = ans[i];
+  luuThi();
   const prevT = i>0 ? e.qs[i-1].t : null;
   let body = '';
   if(q.t==='mc') body = q.o.map((o,k)=>`<button class="opt" data-opt="${k}" aria-pressed="${a===k}"><b>${L[k]}</b><span>${o}</span></button>`).join('');
@@ -1207,23 +1260,26 @@ function grade(q,a,tron){
   const n = q.s.filter((s,k)=>a[k]===s.a).length;
   return {pts:TFPTS[n], max:1, ok:n===4, nRight:n, blank:a.every(v=>v===null)};
 }
-function submit(auto){
-  closeModal(); clearInterval(tick);
-  const {e,ans} = take;
+function tinhKq(e, ans){
   const g = e.qs.map((q,k)=>grade(q,ans[k],tronCau(e)));
   const raw = g.reduce((s,x)=>s+x.pts,0), max = g.reduce((s,x)=>s+x.max,0);
   const score = Math.round(raw/max*10*100)/100;
-  const used = e.min*60 - take.left;
   const topics = {};
   e.qs.forEach((q,k)=>{ const t=topics[q.topic]||(topics[q.topic]={p:0,m:0}); t.p+=g[k].pts; t.m+=g[k].max; });
-  const before = history.find(h=>h.id===e.id);
-  lastRes = {e, ans:ans.slice(), g, score, used, topics, auto, prev:before?before.score:null};
+  return {e, ans, g, score, topics};
+}
+function submit(auto){
+  closeModal(); clearInterval(tick);
+  const {e} = take, ans = take.ans.slice(), used = e.min*60 - take.left, kq = tinhKq(e, ans), {score, topics} = kq;
+  const before = history.find(h=>h.id===e.id), prev = before ? before.score : null;
+  lastRes = {...kq, used, auto, prev};
   history.unshift({id:e.id, title:e.title, score, at:Date.now(), ...(user?{}:{k:1}), topics:Object.fromEntries(Object.entries(topics).map(([k,v])=>[k,v.p/v.m]))});
   history = history.slice(0,200); store.set('hist', history);
   tlKey = keyTL(history[0]);
   guiDiem();
   if(remind) remindSave(remind.time).catch(()=>{});
-  take = null;
+  boThi(); take = null;
+  ghiMan({v:'kq', id:e.id, ans, used, auto, prev, at:history[0].at});
   go('result'); renderResult();
 }
 function ansLabel(q,a){
@@ -1304,7 +1360,7 @@ async function moBai(e, moi){
     $('#sheet').dataset.de = e.id; return;
   }
   if(!b){ b = {id:e.id, bd:Date.now(), het:Date.now()+e.min*60000, nop:false, dung:0, anh:e.cau.map(()=>[]), kq:e.cau.map(()=>null), at:0}; khoBai.luu(b); }
-  bai = b; clearInterval(tick);
+  bai = b; clearInterval(tick); ghiMan({v:'bai', id:e.id});
   if(b.nop){ take = null; go('result'); renderCham(); return; }
   take = {e, left:conLai(b), bai:true};
   tick = setInterval(()=>{ if(!take||!take.bai) return clearInterval(tick); const c = take.left; take.left = conLai(b); paintTimer(); if(c>0 && !take.left){ clearInterval(tick); renderBai(); modal('<h2>Hết giờ làm bài</h2><p class="muted" style="margin:0">Em dừng bút, chụp ảnh từng câu rồi nộp để AI chấm nhé.</p><div class="row"><button class="btn" data-close>Chụp bài</button></div>'); } },1000);
@@ -1533,7 +1589,7 @@ function endDuel(t){
   duel.rec = duel.d>0 && (!old || beats(mine,old)>0);
   if(duel.rec){ best[duel.grade] = {d:duel.d, t}; store.set('duelBest', best); }
   document.body.classList.remove('exam-mode');
-  window.history.replaceState(window.history.state, '', '/');   // xong ván thì bỏ lời thách khỏi địa chỉ
+  window.history.replaceState(window.history.state, '', '/?dau');   // xong ván thì bỏ lời thách khỏi địa chỉ
   renderDuelResult(); window.scrollTo(0,0);
 }
 function renderDuelResult(){
@@ -1620,14 +1676,37 @@ async function cardAct(act){
   if(act==='img'){ try{ await navigator.share({files:[card.file]}); return; }catch(e){ if(e.name==='AbortError') return; } }
   const a = document.createElement('a'); a.href = card.src; a.download = 'the-diem.png'; a.click();
 }
-// Mở từ link bạn gửi: /?k=…&s=… là lời thách đấu, /?de=… là một đề.
-function openFromLink(){
+// Tải lại trang giữa lúc làm bài hoặc xem kết quả: dựng lại đúng màn hình đó
+async function moLai(e, m){
+  if(m.v==='take') return lamTiep(m);
+  if(!await loadExam(e)) return false;
+  if(m.v==='bai'){ await moBai(e, false); return true; }
+  if(m.v==='tl'){ await openTL(e.id); return $('#v-result').classList.contains('on'); }
+  if(m.ans.length!==e.qs.length) return false;
+  lastRes = {...tinhKq(e, m.ans), used:m.used, auto:m.auto, prev:m.prev}; tlKey = keyTL(m);
+  ghiMan(m); go('result'); renderResult(); return true;
+}
+// Mở từ link bạn gửi: /?k=…&s=… là lời thách đấu, /?de=… là một đề, /?muc=… là một mục (xem MUC).
+async function openFromLink(){
   const q = new URLSearchParams(location.search), ch = readDuelLink(q), e = EXAMS.find(x=>x.id===q.get('de'));
+  const m = phien.get('man'), muc = MUC.find(x=>x[0]===q.get('muc'));
+  if(e && m && m.id===e.id && await moLai(e, m)) return;
   if(ch==='old'){ openDuel(null); toast('Lời thách này không còn dùng được. Cậu chơi ván mới nhé!'); }
   else if(ch) openDuel(ch);
   else if(q.has('dau')) openDuel(null);
   else if(q.has('photobook')) openPhoto();
-  else if(e) modal(`<h2>${e.title}</h2><p class="muted" style="margin:0">${e.sub}. ${soCau(e)} câu, ${e.min} phút, chấm điểm ngay.</p><div class="row"><button class="btn plain" data-close>Để sau</button><button class="btn" data-exam="${e.id}">Làm bài</button></div>`);
+  else {
+    if(muc){
+      if(muc[1]==='class'){ choLop = true; go('me'); }
+      else if(muc[1]!=='chat' || !await moLaiChat()){ if(muc[1]==='exams') homeCat = muc[2]; go(muc[1]); }
+    }
+    const t = baiDo();
+    if(t && (!e || e.id===t.id)) hoiTiep(t);
+    else if(e) moiLam(e);
+  }
+}
+function moiLam(e){
+  modal(`<h2>${e.title}</h2><p class="muted" style="margin:0">${e.sub}. ${soCau(e)} câu, ${e.min} phút, chấm điểm ngay.</p><div class="row"><button class="btn plain" data-close>Để sau</button><button class="btn" data-exam="${e.id}">Làm bài</button></div>`);
 }
 
 /* ---------- Photobook: tự chụp, ghép khung, lưu về máy ----------
@@ -2079,8 +2158,21 @@ function quick(){
   if(!chat.ctx) return ai?[`Giải thích lại ${({10:'vectơ',11:'cấp số cộng'})[lopCuaToi()]||'đạo hàm'} giúp tớ`,'Mẹo làm phần Đúng/Sai','Tớ hay sai dấu, làm sao?']:['Làm đề Cuối kì lớp 10','Làm đề Cuối kì lớp 12'];
   return ['Gợi ý thêm','Tớ chưa hiểu','Xem lời giải từng bước','Cho tớ bài tương tự'];
 }
+// Giữ cuộc trò chuyện trong phiên của tab để tải lại trang không mất. Ảnh nặng nên không giữ.
+function luuChat(){
+  if(chat.busy) return;
+  const {ctx:c, msgs, hist, step, altN, simQ, sys, daGiai} = chat;
+  phien.set('chat', {step, altN, simQ, sys, daGiai, ctx:c && {id:c.e.id, k:c.k, a:c.a, g:c.g}, msgs:msgs.map(m=>({r:m.r, t:m.t||'(ảnh đề bài)'})), hist:hist.map(({role,content})=>({role,content}))});
+}
+async function moLaiChat(){
+  const d = phien.get('chat'); if(!d) return false;
+  let ctx = null;
+  if(d.ctx){ const e = EXAMS.find(x=>x.id===d.ctx.id); if(!e || !await loadExam(e) || !e.qs[d.ctx.k]) return false; ctx = {...d.ctx, e, q:e.qs[d.ctx.k]}; }
+  chat = {...d, ctx, busy:false, img:null}; go('chat'); renderChat(); return true;
+}
 function renderChat(){
   const c = chat.ctx;
+  luuChat();
   $('#v-chat').innerHTML = `<div class="chat-wrap">
    ${c?`<div class="ctx"><div class="meta">${esc(c.e.title)} · Câu ${c.k+1} · ${esc(c.q.topic)}</div>${c.q.chung?`<div style="margin-top:6px">${chungHtml(c.q)}</div>`:''}<div style="margin-top:4px">${c.q.q}</div>${figHtml(c.q)}
      ${c.q.t==='dd'?`<div class="small" style="margin-top:6px">${ddFill(c.q,k=>`<b>(${k+1}) ……</b>`)}</div><div class="small muted" style="margin-top:6px">${c.q.tok.join('&emsp;')}</div>`:''}
@@ -2618,6 +2710,7 @@ async function remindSync(){
 function holdBack(){ if(isApp && !(window.history.state && window.history.state.hold)) window.history.pushState({hold:1}, ''); }
 window.addEventListener('popstate', () => {
   if(!isApp) return;
+  diaChi();   // lùi một bước thì địa chỉ cũng lùi, ghi lại cho đúng màn hình đang xem
   const v = document.querySelector('section.view.on').id.slice(2);
   if($('#modal').classList.contains('on')){ closeModal(); if(v!=='feed') holdBack(); return; }
   if(take){ askQuit(); return; }
@@ -2638,6 +2731,7 @@ document.addEventListener('click', ev => {
   if(d.opentl){ openTL(d.opentl); return; }
   if(d.tlall){ const o=[...document.querySelectorAll(`#tuluan [data-tl^="${d.tlall}."]`)], on=!o.every(x=>x.checked); o.forEach(x=>{ x.checked=on; }); chamTL(); return; }
   if(d.exam){ if(d.exam==='chat'){ chat=null; go('chat'); } else startExam(d.exam); return; }
+  if(d.do){ const t = baiDo(); closeModal(); if(d.do==='tiep'){ if(t) lamTiep(t); } else { store.set('thi', null); if(d.do==='lai' && t) startExam(t.id, true); } return; }
   if(d.cat!==undefined){ homeCat=d.cat||null; renderExams(); window.scrollTo(0,0); return; }
   if(d.filter){ filter=d.filter; renderExams(); return; }
   if(d.like){ liked[d.like]=!liked[d.like]; store.set('liked',liked); renderFeed(); return; }
@@ -2681,14 +2775,14 @@ document.addEventListener('change', ev => { if(ev.target.dataset && ev.target.da
 document.addEventListener('dragstart', ev => { const t=ev.target.closest&&ev.target.closest('.tok'); if(t) ev.dataTransfer.setData('text/plain', 'tok'+t.dataset.tok); });
 document.addEventListener('dragover', ev => { const t=ev.target.closest&&ev.target.closest('.blank'); if(t) ev.preventDefault(); });
 document.addEventListener('drop', ev => { const t=ev.target.closest&&ev.target.closest('.blank'), m=/^tok(\d+)$/.exec(ev.dataTransfer.getData('text/plain')); if(t&&m&&take){ ev.preventDefault(); ddPut(Number(m[1]), Number(t.dataset.blank)); } });
-document.addEventListener('click', ev => { if(ev.target.closest('#doQuit')){ closeModal(); clearInterval(tick); take=null; go('exams'); } });
-document.addEventListener('input', ev => { if(take && ev.target.classList.contains('sa')){ take.ans[take.i]=ev.target.value; const nb=document.querySelector(`.qnav [data-jump="${take.i}"]`); if(nb) nb.classList.toggle('done', ev.target.value.trim()!==''); } });
+document.addEventListener('click', ev => { if(ev.target.closest('#doQuit')){ closeModal(); clearInterval(tick); boThi(); take=null; go('exams'); } });
+document.addEventListener('input', ev => { if(take && ev.target.classList.contains('sa')){ take.ans[take.i]=ev.target.value; luuThi(); const nb=document.querySelector(`.qnav [data-jump="${take.i}"]`); if(nb) nb.classList.toggle('done', ev.target.value.trim()!==''); } });
 document.addEventListener('submit', ev => { if(ev.target.id==='authForm'){ ev.preventDefault(); doAuth(ev.target); return; } if(ev.target.id==='profForm'){ ev.preventDefault(); saveProfile(ev.target); return; } if(ev.target.id==='composer'){ ev.preventDefault(); const i=$('#chatIn'); const v=i.value; i.value=''; userSays(v); } });
 document.addEventListener('input', ev => { if(ev.target.id==='nick') store.set('nick', cleanNick(ev.target.value)); });
 document.addEventListener('change', ev => { if(ev.target.id==='provPick'){ provPick = ev.target.value; renderClass(); } if(ev.target.id==='cardScore') openCard('exam', ev.target.checked); });
 document.addEventListener('keydown', ev => { if(ev.key==='Escape') closeModal(); });
 
-renderFeed(); openFromLink();
+renderFeed();
 window.addEventListener('load', ()=>{ if(document.querySelector('.view.on')) math(document.querySelector('.view.on')); });
 
 /* ---------- Kết nối máy chủ: đăng nhập, lưu điểm, AI ---------- */
@@ -2821,6 +2915,8 @@ async function setUser(s){
       const [p, t] = await Promise.all([sb.from('profiles').select('email,name,cls,school,province').eq('id',now.id).maybeSingle(), sb.rpc('is_teacher'), sb.rpc('ghi_lan_vao')]);
       if(!user || user.id!==now.id) return;
       prof = p.data; isTeacher = t.data===true;
+      if(choLop && isTeacher && $('#v-me').classList.contains('on')) go('class');
+      choLop = false;
       const k = prof && /^1[0-2]/.exec(prof.cls); // lớp 12A1 thì Crush tự biết là khối 12
       if(k && !store.get('lop',null)) store.set('lop',{k:Number(k[0]), n:namHoc()});
       // Bài làm lúc chưa đăng nhập được chuyển vào tài khoản, rồi xoá bản khách để thầy không thấy hai lần
@@ -2833,7 +2929,7 @@ async function setUser(s){
     }catch(e){}
   }
   if(!now && !was) guiDiem();
-  if(!now && was){ history = []; store.set('hist', []); tuCham = {}; store.set('tl', {}); store.set('lop', null); chat = null; prof = null; isTeacher = false; klass = null; khach = null; if($('#v-class').classList.contains('on')) go('me'); }
+  if(!now && was){ history = []; store.set('hist', []); tuCham = {}; store.set('tl', {}); store.set('lop', null); store.set('thi', null); chat = null; phien.set('chat', null); prof = null; isTeacher = false; klass = null; khach = null; if($('#v-class').classList.contains('on')) go('me'); }
   if((now && now.id)!==was) refresh();   // chỉ vẽ lại khi đổi người, để không xoá chữ đang gõ
 }
 async function callAI(hist, opt={}){
@@ -2884,6 +2980,7 @@ function countVisit(){
     fetch(API+'/api/stats',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({n:isNew?1:0,d:firstToday?1:0}),keepalive:true}).catch(()=>{});
   }catch(e){}
 }
+openFromLink();   // để cuối cùng, vì mở lại một mục có thể cần mọi thứ ở trên
 
 }
 </script>
