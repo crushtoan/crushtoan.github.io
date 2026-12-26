@@ -197,3 +197,51 @@ $$;
 revoke execute on function public.ghi_diem_khach(uuid, jsonb), public.xoa_diem_khach(uuid) from public, anon, authenticated;
 grant execute on function public.ghi_diem_khach(uuid, jsonb), public.xoa_diem_khach(uuid) to anon, authenticated;
 notify pgrst, 'reload schema';
+
+
+/* ---------- Học sinh báo lỗi đề ----------
+   Kho đã tạo từ trước chỉ cần chạy từ đây đến hết tệp. Chạy lại nhiều lần không mất dữ liệu. */
+create table if not exists public.bao_loi (
+  id         bigint generated always as identity primary key,
+  user_id    uuid references public.profiles(id) on delete set null,   -- khách không đăng nhập thì để trống
+  may        uuid,                                                     -- mã máy ngẫu nhiên của khách
+  exam_id    text not null check (exam_id ~ '^[a-z0-9-]{1,40}$'),
+  cau        text not null default '' check (cau ~ '^((tl)?[1-9][0-9]?)?$'),   -- '5' là câu 5, 'tl2' là câu 2 tự luận, trống là cả đề
+  loai       text not null check (loai in ('dapan','de','loigiai','hinh','khac')),
+  noi_dung   text not null default '' check (char_length(noi_dung) <= 1000),
+  boi_canh   text not null default '' check (char_length(boi_canh) <= 300),   -- em trả lời gì, web chấm gì
+  xong       boolean not null default false,
+  created_at timestamptz not null default now()
+);
+create index if not exists bao_loi_created_idx on public.bao_loi (created_at desc);
+create index if not exists bao_loi_user_idx on public.bao_loi (user_id);
+
+alter table public.bao_loi enable row level security;
+revoke all on public.bao_loi from anon, authenticated;
+grant select, update (xong) on public.bao_loi to authenticated;
+drop policy if exists "giao vien xem bao loi" on public.bao_loi;
+create policy "giao vien xem bao loi" on public.bao_loi for select to authenticated using ((select public.is_teacher()));
+drop policy if exists "giao vien danh dau bao loi" on public.bao_loi;
+create policy "giao vien danh dau bao loi" on public.bao_loi for update to authenticated
+  using ((select public.is_teacher())) with check ((select public.is_teacher()));
+
+-- Học sinh và khách chỉ gửi qua hàm này, không đọc được gì. Mỗi người tối đa 30 lần/ngày, cả web tối đa 500 lần/ngày.
+-- Trả về số lần báo trong 24 giờ qua của cả web, để máy chủ biết khi nào thôi gửi thư.
+create or replace function public.gui_bao_loi(ma uuid, b jsonb) returns int
+language plpgsql security definer set search_path = '' as $$
+declare ai uuid := (select id from public.profiles where id = (select auth.uid())); n int;
+begin
+  if b is null or (ai is null and ma is null) then raise exception 'du_lieu_sai' using errcode = '22023'; end if;
+  select count(*) into n from public.bao_loi where created_at > now() - interval '1 day';
+  if n >= 500 or (select count(*) from public.bao_loi where created_at > now() - interval '1 day'
+      and case when ai is null then may = ma else user_id = ai end) >= 30 then
+    raise exception 'qua_nhieu';
+  end if;
+  insert into public.bao_loi (user_id, may, exam_id, cau, loai, noi_dung, boi_canh) values (
+    ai, case when ai is null then ma end, b->>'de', coalesce(b->>'cau', ''), b->>'loai',
+    coalesce(b->>'noi_dung', ''), coalesce(b->>'boi_canh', ''));
+  return n + 1;
+end $$;
+revoke execute on function public.gui_bao_loi(uuid, jsonb) from public, anon, authenticated;
+grant execute on function public.gui_bao_loi(uuid, jsonb) to anon, authenticated;
+notify pgrst, 'reload schema';

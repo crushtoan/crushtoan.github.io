@@ -224,6 +224,10 @@ input.sa:focus{border-color:var(--pri);outline:none}
 .themanh{width:84px;height:84px;border-radius:10px;border:2px dashed var(--pri);color:var(--pri);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:600;cursor:pointer;position:relative}.themanh svg{width:26px;height:26px}
 .themanh input,.chuplai input{position:absolute;opacity:0;width:1px;height:1px}.themanh:focus-within,.chuplai:focus-within{outline:3px solid var(--pri);outline-offset:2px}.chuplai{position:relative;cursor:pointer;margin-top:8px}.chuplai svg{width:20px;height:20px}
 .dcau{font-size:20px;color:var(--pri)}.ycham{font-weight:700;margin:12px 0 2px}.bcham{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px dashed var(--line);font-size:15px;overflow-wrap:anywhere}.bcham b{font-variant-numeric:tabular-nums}.bcham.ok b{color:var(--ok)}.bcham.no b{color:var(--bad)}.bcham.nua b{color:var(--acc)}
+.bao{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:0 0 4px 46px;padding:0;color:var(--mut);font-size:13.5px;font-weight:600}.bao svg{width:16px;height:16px;flex:none}.bao.da{color:var(--ok)}.ctx .bao,.cham>.bao,.tl>.bao{margin:4px 0 0}
+.field textarea,.chep{display:block;width:100%;min-height:104px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:400;margin-top:4px;resize:vertical}
+.chon{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bl+.bl{border-top:1px dashed var(--line)}.bl{padding:10px 0;overflow-wrap:anywhere}.bl p{margin:2px 0}
 .nhacdau{background:var(--accsoft);border-radius:10px;padding:10px 12px;margin:10px 0 0}.cham details{border-top:1px solid var(--line);margin-top:8px}.cham summary{cursor:pointer;font-weight:700;color:var(--pri);padding:12px 0}.cham .tly .qfig{text-align:left}
 /* chat */
 .chat-wrap{display:flex;flex-direction:column;min-height:calc(100dvh - 140px)}
@@ -435,8 +439,8 @@ body.exam-mode main{padding-top:20px}
 /* đấu toán, danh sách học sinh */
 #v-photo{max-width:720px;margin:0 auto}#v-photo .card{margin-bottom:16px}
 #v-photo:has(.pb-xong){max-width:940px}.pb-xong{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.pb-ra{max-height:calc(100dvh - 130px)}.pb-khung,.pb-xong .pb-mon{flex-wrap:wrap}.pb-doi{display:contents}.pb-giu{grid-row:1/span 2;top:calc(var(--top) + 20px);padding:0}.pb-giu .pb-ra{max-height:calc(100dvh - 130px)}.pb-xong{grid-template-rows:auto 1fr;row-gap:0!important}
-#v-duel,#v-class{max-width:720px;margin:0 auto}#v-class{max-width:900px}
-#v-duel .card,#v-class .card,#v-class .chips{margin-bottom:16px}
+#v-duel,#v-class,#v-bao{max-width:720px;margin:0 auto}#v-class,#v-bao{max-width:900px}
+#v-duel .card,#v-class .card,#v-bao .card,#v-class .chips{margin-bottom:16px}
 #v-take .detl{grid-column:1;grid-row:1/3}#v-result .detl{grid-column:1/-1;width:100%;max-width:820px;margin:0 auto}.detl .card{margin-bottom:16px}
 .qnav .toinop{grid-column:1/-1}
 #v-duel .ex-top{border-radius:14px;border:0;box-shadow:var(--sh)}
@@ -483,6 +487,7 @@ nav.tabs button:hover{color:var(--pri)}.rq[data-ask]:hover .q,.st:hover .nm{colo
 <section class="view" id="v-chat" aria-label="Crush"></section>
 <section class="view" id="v-me" aria-label="Hồ sơ"></section>
 <section class="view" id="v-class" aria-label="Danh sách học sinh"></section>
+<section class="view" id="v-bao" aria-label="Học sinh báo lỗi đề"></section>
 <!-- Thông tin lớp học: hiện ở cuối Bảng tin, Kỳ thi, Hồ sơ; ẩn khi làm bài, chat, đấu toán, photobook. -->
 <footer class="lienhe">
   <h2>Lớp học Minh Hoàng</h2>
@@ -915,7 +920,7 @@ const initials = n => n==='bạn' ? '?' : n.trim().split(/\s+/).slice(-2).map(w=
 const phien = { get(k){ try{ return JSON.parse(sessionStorage.getItem('ocb_'+k)); }catch(e){ return null; } }, set(k,v){ try{ v ? sessionStorage.setItem('ocb_'+k, JSON.stringify(v)) : sessionStorage.removeItem('ocb_'+k); }catch(e){} } };
 let man = null;       // {v:'take'|'kq'|'tl'|'bai', id, …}: đang làm bài, xem kết quả, tự chấm tự luận, đề nộp ảnh
 function ghiMan(m){ man = m; phien.set('man', m); }
-let choLop = false;   // mở thẳng Danh sách học sinh: đợi biết là tài khoản giáo viên rồi mới vào
+let choLop = '';      // mở thẳng Danh sách học sinh ('class') hoặc Báo lỗi đề ('bao'): đợi biết là tài khoản giáo viên rồi mới vào
 function diaChi(){
   const v = document.querySelector('section.view.on').id.slice(2);
   let u = '/';
@@ -936,6 +941,7 @@ function go(v){
   if(v==='exams') renderExams();
   if(v==='me') renderMe();
   if(v==='class') loadClass();
+  if(v==='bao') loadBao();
   if(v==='chat' && !chat) openChat(null);
   if(v==='chat') reconnect();
   diaChi();
@@ -952,6 +958,7 @@ const ICON = {
  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 4l7 7-7 7v-4c-6 0-9 2-11 6 0-7 3-11 11-12z"/></svg>',
  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',
  cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+ co:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 21V4h13l-3 4.5 3 4.5H5"/></svg>',
  send:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20 21 12 3 4v6l12 2-12 2z"/></svg>'
 };
 const BUDDY = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f2522e"/><path d="M9 21a11 11 0 0 0 22 0" fill="#fff"/><circle cx="14.5" cy="15.5" r="2.6" fill="#fff"/><circle cx="25.5" cy="15.5" r="2.6" fill="#fff"/><path d="M15 25q5 4 10 0" stroke="#f2522e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
@@ -996,7 +1003,7 @@ let homeCat = null;   // 'thpt', 'kt', 'kt/10', 'kt/10/ck1'…
 // Địa chỉ từng mục: [chữ sau /?muc=, màn hình, thư mục đề]. Đã gửi link cho học sinh thì đừng đổi chữ. Thêm mục vào CATS thì thêm một dòng.
 const MUC = [['ky-thi','exams',null], ['thpt','exams','thpt'], ['danh-gia-nang-luc','exams','dgnl'], ['tuyen-sinh-10','exams','ts10'], ['kiem-tra','exams','kt'],
   ...[10,11,12].flatMap(g=>[[`kiem-tra/toan-${g}`,'exams',`kt/${g}`], ...KY.map(p=>[`kiem-tra/toan-${g}/${p.kind==='gk'?'giua':'cuoi'}-ki-${p.ki}`,'exams',`kt/${g}/${p.k}`])]),
-  ['hoi-crush','chat'], ['ho-so','me'], ['danh-sach-hoc-sinh','class']];
+  ['hoi-crush','chat'], ['ho-so','me'], ['danh-sach-hoc-sinh','class'], ['bao-loi','bao']];
 const POSTS = [
  {id:'p1', n:'Thầy Minh Hoàng', c:'#2453d8', t:'2 giờ', x:'Mỗi ngày em chỉ cần nỗ lực hơn một ít, thì ngày em chạm tay đến thành công đang rất gần', l:128, m:14},
  {id:'p2', n:'Lan Anh · 12/5', c:'#f2522e', t:'5 giờ', x:'Hôm nay mình làm đề THPT QG luyện số 1 được 8,25 điểm 🎉 Phần trả lời ngắn vẫn còn sai 1 câu tích phân, ai có mẹo không?', l:86, m:21},
@@ -1159,7 +1166,7 @@ const tlHtml = e => { if(!coTL(e)) return '';
       <p class="qtext">${q.q}</p>${figHtml(q)}
       ${q.y.filter(y=>y.x).map(y=>`<p class="qtext">${y.nhan?`<b>${y.nhan})</b> `:''}${y.x}</p>`).join('')}
       <details><summary>${ch?`Mở lời giải và tự chấm <span class="tag" style="display:inline-block" data-tlc="${k}"></span>`:'Xem lời giải'}</summary>${q.y.map((y,m)=>`<div class="tly">${y.nhan?`<b>${y.nhan})</b>`:''}${giai(q,k,y,m)}<p><b>Đáp án:</b> ${dam(y.dapAn)}</p></div>`).join('')}
-      ${ch?`<button class="btn ghost block" data-tlall="${k}"></button>`:''}</details></div>`).join('')}
+      ${ch?`<button class="btn ghost block" data-tlall="${k}"></button>`:''}</details>${nutBao(e,'tl'+(k+1))}</div>`).join('')}
     ${ch?`<div class="tltong" role="status"><span>Điểm tự luận em tự chấm</span><b id="tlTong"></b></div><p class="meta" style="margin:8px 0 0">${user?'Điểm tự chấm lưu vào tài khoản của em, thầy Hoàng xem được.':sb?'Điểm tự chấm lưu trên máy này và gửi cho thầy Hoàng, không kèm tên.':'Điểm tự chấm lưu trên máy này.'} Muốn chấm tiếp sau, em vào Kỳ thi, mục Đề thi em đã làm.</p>`:''}
   </div>`; };
 // Cộng lại điểm từ các ô đang tích và ghi lên trang
@@ -1187,7 +1194,7 @@ async function openTL(id){
   ghiMan({v:'tl', id}); go('result');
   $('#v-result').innerHTML = `<div class="pc-box pc-res"><div class="card"><h2>${e.title}</h2>
   <p class="muted small" style="margin:0">Bài nộp ngày ${new Date(h.at).toLocaleDateString('vi-VN')}, máy chấm ${fmt(h.score)} điểm.</p></div></div>
-  <div class="pc-box pc-rv">${tlHtml(e)}</div><div class="exfoot"><button class="btn plain" data-go="exams">Về Kỳ thi</button></div>`;
+  <div class="pc-box pc-rv">${tlHtml(e)}${theBao(e)}</div><div class="exfoot"><button class="btn plain" data-go="exams">Về Kỳ thi</button></div>`;
   tinhTL(e); math($('#v-result'));
 }
 function answered(q,a){ return q.t==='tf'||q.t==='dd' ? a.every(v=>v!==null) : q.t==='ms' ? a.length>0 : (a!==null && a!==''); }
@@ -1341,12 +1348,116 @@ function renderResult(){
         <span class="q">${q.q}</span>
         <span class="meta" style="display:block;margin-top:3px">${nY?`Đúng ${x.nRight}/${nY} ${q.t==='dd'?'ô':'ý'} · `:''}${tronCau(e)?(x.ok?'Đúng':'Chưa đúng'):`+${fmt(x.pts)} điểm`}${x.blank?' · bỏ trống':''}</span>
         ${x.ok?'':`<span class="ask">${BUDDY.replace('<svg','<svg width="18" height="18"')}Hỏi Crush</span>`}
-      </span></button>`; }).join('')}
+      </span></button>${nutBao(e,k+1)}`; }).join('')}
   </div>
-  ${tlHtml(e)}</div>
+  ${tlHtml(e)}${theBao(e)}</div>
   <div class="exfoot"><button class="btn plain" data-go2="exams">Đề khác</button><button class="btn" data-exam="${e.id}">Làm lại</button></div>`;
   if(coTL(e)) tinhTL(e);
   math($('#v-result'));
+}
+
+/* ---------- Báo lỗi đề ----------
+   Học sinh gửi sau khi nộp bài, không cần đăng nhập. api/bao-loi.js lưu vào kho và gửi thư cho thầy.
+   Số câu: '5' là câu 5, 'tl2' là câu 2 tự luận, để trống là cả đề. Đừng ghi địa chỉ thư của thầy ở đây: mã trang này ai cũng xem được. */
+const LOAI_BAO = {dapan:'Đáp án sai', de:'Đề gõ sai', loigiai:'Lời giải sai', hinh:'Hình vẽ sai', khac:'Lỗi khác'};
+const daBao = new Set();   // câu đã báo từ lúc mở trang
+let nhapBao = {};          // chữ đang gõ dở, lỡ đóng bảng thì mở lại vẫn còn
+const tenCau = c => !c ? 'Cả đề' : String(c).startsWith('tl') ? `Câu ${c.slice(2)} tự luận` : `Câu ${c}`;
+const nutBao = (e,c) => { const da = daBao.has(e.id+'|'+c); return `<button class="bao ${da?'da':''}" data-de="${e.id}" data-bao="${c}" aria-label="Báo lỗi ${tenCau(c).toLowerCase()}">${ICON.co}<span>${da?'Đã báo cho thầy':'Báo lỗi câu này'}</span></button>`; };
+const theBao = e => `<div class="card"><h2>Em thấy đề có chỗ sai?</h2><p class="small muted" style="margin:0 0 10px">Đề do web gõ lại nên có thể còn lỗi ở đề, đáp án hoặc lời giải. Em báo để thầy Hoàng xem lại nha, không cần đăng nhập.</p><button class="btn ghost block" data-de="${e.id}" data-bao="">${ICON.co}Báo lỗi cho thầy</button></div>`;
+// Kèm câu trả lời của em và đáp án của web để thầy đối chiếu ngay
+function boiCanh(e, c){
+  if(!/^\d+$/.test(c) || !lastRes || lastRes.e!==e || !lastRes.ans) return '';
+  const q = e.qs[c-1]; return q ? `Em trả lời: ${ansLabel(q,lastRes.ans[c-1])}. Đáp án của web: ${rightLabel(q)}.`.slice(0,300) : '';
+}
+function moBao(id, c){
+  const e = EXAMS.find(x=>x.id===id); if(!e) return;
+  const n = nhapBao.k===id+'|'+c ? nhapBao : {}, cau = [...(e.cau||e.qs).map((_,k)=>String(k+1)), ...(e.tuLuan||[]).map((_,k)=>'tl'+(k+1))];
+  modal(`<h2 style="margin-bottom:2px">Báo lỗi${c?' '+tenCau(c).toLowerCase():''}</h2><div class="meta">${e.title}</div>
+  <form id="baoForm" data-de="${id}" data-cau="${c}">
+    ${c?'':`<label class="field">Câu nào?<select name="cau"><option value="">Cả đề hoặc không rõ câu</option>${cau.map(x=>`<option value="${x}" ${n.cau===x?'selected':''}>${tenCau(x)}</option>`).join('')}</select></label>`}
+    <div class="chon" role="group" aria-label="Loại lỗi">${Object.entries(LOAI_BAO).map(([k,t])=>`<button type="button" class="chip" data-loai="${k}" aria-pressed="${n.loai===k}">${t}</button>`).join('')}</div>
+    <label class="field">Em ghi rõ chỗ sai<textarea name="nd" maxlength="1000" placeholder="Ví dụ: em tính ra 3, chọn B, nhưng web ghi C">${esc(n.nd||'')}</textarea></label>
+    <p class="small muted" style="margin:8px 0 0">${user?'Thầy Hoàng thấy tên em để hỏi lại khi cần.':'Em chưa đăng nhập nên lời báo không kèm tên.'}</p>
+    <div id="baoErr" role="alert"></div>
+    <div class="row"><button type="button" class="btn plain" data-close>Đóng</button><button class="btn">Gửi cho thầy</button></div>
+  </form>`);
+}
+const docForm = f => { const on = f.querySelector('[data-loai][aria-pressed=true]'); return {k:f.dataset.de+'|'+f.dataset.cau, cau:f.dataset.cau || (f.elements.cau ? f.elements.cau.value : ''), loai:on?on.dataset.loai:'', nd:f.elements.nd.value.trim()}; };
+document.addEventListener('input', ev => { const f = ev.target.closest && ev.target.closest('#baoForm'); if(f) nhapBao = docForm(f); });
+async function guiBao(f){
+  const n = nhapBao = docForm(f), e = EXAMS.find(x=>x.id===f.dataset.de), nut = f.querySelector('.btn:not(.plain)'), loi = t => { const o = f.querySelector('#baoErr'); o.innerHTML = t ? `<p class="err">${t}</p>` : ''; o.scrollIntoView({block:'nearest'}); };
+  if(!n.loai) return loi('Em chọn loại lỗi trước nha.');
+  if(!n.nd && (n.loai==='khac' || !n.cau)) return loi('Em ghi vài chữ để thầy biết sai ở đâu nha.');
+  loi(''); nut.disabled = true; nut.textContent = 'Đang gửi…';
+  let ma = '';
+  try{
+    const headers = {'Content-Type':'application/json'};
+    if(user){ const {data} = await sb.auth.getSession(); if(data.session) headers.Authorization = 'Bearer '+data.session.access_token; }
+    const r = await fetch(API+'/api/bao-loi', {method:'POST', headers, body:JSON.stringify({de:e.id, ten:e.title, cau:n.cau, loai:n.loai, noi_dung:n.nd, boi_canh:boiCanh(e,n.cau), ...(user?{}:{may:maMay()})})});
+    if(!r.ok) ma = r.status===429 ? 'nhieu' : 'hong';
+  }catch(x){ ma = 'hong'; }
+  if(!ma){
+    daBao.add(e.id+'|'+n.cau); nhapBao = {};
+    document.querySelectorAll(`.bao[data-de="${e.id}"][data-bao="${n.cau}"]`).forEach(b=>{ if(n.cau) b.outerHTML = nutBao(e,n.cau); });
+    if(f.isConnected) modal('<h2>Đã gửi cho thầy</h2><p class="muted" style="margin:0">Cảm ơn em nha. Thầy Hoàng xem lại rồi sửa nếu đề sai.</p><div class="row"><button class="btn" data-close>Xong</button></div>'); else toast('Đã gửi lời báo lỗi cho thầy.');
+    return;
+  }
+  if(!f.isConnected){ toast('Lời báo lỗi chưa gửi được, em mở lại để gửi nha.'); return; }
+  nut.disabled = false; nut.textContent = 'Gửi lại';
+  loi(ma==='nhieu' ? 'Em gửi nhiều quá rồi, đợi một lúc rồi gửi tiếp nha.' : 'Chưa gửi được. Em kiểm tra mạng rồi gửi lại, hoặc <button type="button" class="linkbtn" data-nhanfb>nhắn thầy qua Facebook</button>.');
+}
+// Máy chủ hỏng thì chép sẵn lời báo để em dán vào tin nhắn Facebook
+async function nhanFb(){
+  const f = $('#baoForm'); if(!f) return;
+  const n = docForm(f), e = EXAMS.find(x=>x.id===f.dataset.de), t = `Em báo lỗi đề: ${e.title}, ${tenCau(n.cau).toLowerCase()}. ${LOAI_BAO[n.loai]||''}. ${n.nd} ${boiCanh(e,n.cau)}`.trim();
+  let chep = true; try{ await navigator.clipboard.writeText(t); }catch(x){ chep = false; }
+  modal(`<h2>Nhắn thầy qua Facebook</h2><p class="muted" style="margin:0">${chep?'Lời báo đã được chép sẵn. Em mở Facebook của thầy, bấm Nhắn tin rồi dán vào.':'Em chép đoạn dưới đây rồi dán vào tin nhắn cho thầy.'}</p><textarea class="chep" style="margin-top:10px" readonly>${esc(t)}</textarea><div class="row"><button class="btn plain" data-close>Đóng</button><a class="btn" style="text-decoration:none" href="https://www.facebook.com/minhhoang215/" target="_blank" rel="noopener">Mở Facebook</a></div>`);
+}
+/* Trang thầy xem lời báo lỗi (chỉ giáo viên), gom theo từng câu */
+let dsBao = null, soBao = 0, loiBao = '';
+async function demBao(){
+  try{ const {count, error} = await sb.from('bao_loi').select('id',{count:'exact', head:true}).eq('xong',false); if(!error && count!==soBao){ soBao = count||0; if($('#v-me').classList.contains('on')) renderMe(); } }catch(e){}
+}
+async function loadBao(){
+  renderBao();
+  try{
+    const {data, error} = await sb.from('bao_loi').select('id,exam_id,cau,loai,noi_dung,boi_canh,xong,created_at,profiles(name,cls)').order('xong').order('created_at',{ascending:false}).limit(500);
+    if(error) throw error;
+    dsBao = data; loiBao = ''; soBao = data.filter(x=>!x.xong).length;
+  }catch(e){ loiBao = thieuCot(e) ? 'Kho Supabase chưa chạy đoạn SQL của phần báo lỗi nên chưa có gì để xem.' : 'Chưa tải được. Kiểm tra mạng rồi mở lại nhé.'; }
+  if($('#v-bao').classList.contains('on')) renderBao();
+}
+const nhomBao = xong => { const m = new Map(); (dsBao||[]).filter(x=>x.xong===xong).forEach(x=>{ const k = x.exam_id+'|'+x.cau; if(!m.has(k)) m.set(k,[]); m.get(k).push(x); }); return [...m]; };
+function renderBao(){
+  if(!isTeacher){ $('#v-bao').innerHTML = ''; return; }
+  const the = ([k,ds]) => { const [id,c] = k.split('|'), e = EXAMS.find(x=>x.id===id), xong = ds[0].xong; return `<div class="card"><h2 style="margin-bottom:0">${tenCau(c)}${ds.length>1?` <span class="meta">(${ds.length} lời báo)</span>`:''}</h2><div class="meta">${e?e.title:esc(id)}</div>
+    ${ds.map(x=>`<div class="bl"><b>${LOAI_BAO[x.loai]}</b>${x.noi_dung?`<p style="white-space:pre-line">${esc(x.noi_dung)}</p>`:''}${x.boi_canh?`<p class="small">${esc(x.boi_canh)}</p>`:''}<div class="meta">${x.profiles?esc([x.profiles.name,x.profiles.cls].filter(Boolean).join(' · ')):'Khách không đăng nhập'} · ${when(x.created_at)}</div></div>`).join('')}
+    <div class="row" style="gap:8px;margin-top:8px">${c&&e?`<button class="btn ghost" style="flex:1" data-xemcau="${esc(k)}">Xem câu này</button>`:''}<button class="btn ${xong?'plain':''}" style="flex:1" data-xongbao="${esc(k)}|${xong?0:1}">${xong?'Mở lại':'Đã xử lí'}</button></div></div>`; };
+  const moi = nhomBao(false), cu = nhomBao(true);
+  $('#v-bao').innerHTML = `<div class="row" style="margin:2px 0 10px"><button class="btn plain" data-go="me" style="padding:0 12px">‹ Quay lại</button></div>
+  <h1 style="margin:0 4px 10px">Học sinh báo lỗi đề</h1>
+  ${loiBao?`<p class="err" role="alert" style="margin:0 4px 10px">${loiBao}</p>`:''}
+  ${!dsBao?(loiBao?'':'<p class="muted" style="margin:0 4px">Đang tải…</p>'):`${moi.length?moi.map(the).join(''):'<div class="card"><p class="muted" style="margin:0">Không có lời báo nào đang chờ.</p></div>'}
+  ${cu.length?`<h2 style="margin:18px 4px 10px">Đã xử lí</h2>${cu.map(the).join('')}`:''}`}`;
+  math($('#v-bao'));
+}
+async function xongBao(k, b){
+  const [id,c,v] = k.split('|'), xong = v==='1', ids = (dsBao||[]).filter(x=>x.exam_id===id && x.cau===c && x.xong!==xong).map(x=>x.id);
+  b.disabled = true;
+  let r; try{ r = await sb.from('bao_loi').update({xong}).in('id',ids).select('id'); }catch(e){ r = {error:e}; }
+  if(r.error || !r.data.length){ toast('Chưa lưu được, thử lại nhé.'); b.disabled = false; return; }
+  dsBao.forEach(x=>{ if(ids.includes(x.id)) x.xong = xong; }); soBao = dsBao.filter(x=>!x.xong).length; renderBao();
+}
+async function xemCau(id, c){
+  const e = EXAMS.find(x=>x.id===id); if(!e || !await loadExam(e)) return;
+  const tl = c.startsWith('tl'), n = Number(c.replace('tl',''))-1, q = tl ? (e.tuLuan||[])[n] : (e.cau||e.qs)[n];
+  if(!q){ toast('Đề này không còn câu đó.'); return; }
+  const than = e.cau ? deCau(q)+'<p class="small muted">Lời giải và thang điểm của đề này hiện sau khi nộp bài.</p>'
+    : tl ? `<p class="qtext">${q.q}</p>${figHtml(q)}${q.y.map(y=>`<div class="tly">${y.nhan?`<b>${y.nhan})</b> `:''}${y.x||''}${y.steps.map(t=>`<p>${dam(t)}</p>`).join('')}<p><b>Đáp án:</b> ${dam(y.dapAn)}</p></div>`).join('')}`
+    : `${chungHtml(q)}<p class="qtext">${q.q}</p>${figHtml(q)}${q.o?q.o.map((o,i)=>`<p><b>${L[i]}.</b> ${o}</p>`).join(''):''}${q.t==='tf'?q.s.map((x,i)=>`<p>${'abcd'[i]}) ${x.x}</p>`).join(''):''}${q.t==='dd'?`<p>${ddFill(q,k=>`<b>(${k+1}) ……</b>`)}</p>`:''}
+      <p><b>Đáp án của web:</b> ${rightLabel(q)}</p><div>${fmtText(solution(q))}</div>`;
+  modal(`<h2 style="margin-bottom:2px">${tenCau(c)}</h2><div class="meta" style="margin-bottom:8px">${e.title}</div>${than}<div class="row"><button class="btn" data-close>Đóng</button></div>`);
 }
 
 /* ---------- Đề vào 10: hiện cả đề, nộp ảnh bài làm, AI chấm ----------
@@ -1476,7 +1587,7 @@ function renderCham(){
       ${q.doc?`<details id="doc${k}"><summary>AI đọc được gì trong ảnh</summary><div class="tly">${fmtText(q.doc)}</div><p class="small muted" style="margin:0 0 8px">So với bài của em. Nếu AI đọc nhầm, chụp lại rõ hơn rồi chấm lại câu này.</p></details>`:''}`}
       <details id="giai${k}"><summary>Lời giải và thang điểm</summary>${g.buoc.map(s=>`<div class="tly"><b class="meta">${s.y==='Hình'?'Hình vẽ':`Ý ${s.y})`} · ${fmt(s.d)} điểm</b>${giaiCau(s.nd)}</div>`).join('')}
         <p class="small" style="margin:10px 0 4px"><b>Lưu ý để không mất điểm</b></p><ul class="small" style="margin:0;padding-left:20px">${g.luuY.map(t=>`<li>${t}</li>`).join('')}</ul></details>
-      ${xong?`<label class="btn ghost block chuplai">${ICON.cam}${q.trong?'Thêm ảnh và chấm câu này':'Chụp lại và chấm lại câu này'}<input type="file" accept="image/*" multiple data-chamlai="${k}"></label>`:''}</div>`; };
+      ${xong?`<label class="btn ghost block chuplai">${ICON.cam}${q.trong?'Thêm ảnh và chấm câu này':'Chụp lại và chấm lại câu này'}<input type="file" accept="image/*" multiple data-chamlai="${k}"></label>`:''}${nutBao(e,k+1)}</div>`; };
   $('#v-result').innerHTML = `<div class="detl" id="chamtl">
   <div class="card res-hero"><div class="meta">${e.title}</div>
     ${xong?`<div class="big">${fmt(tong)}</div><div class="muted">điểm / 10 · ${Math.max(1,Math.round(b.dung/60000))} phút</div>`
@@ -1484,7 +1595,7 @@ function renderCham(){
     <p class="small muted" style="margin:10px 0 0">AI có thể đọc nhầm chữ viết tay hoặc chấm chưa đúng, em xem lại từng câu. Điểm từng câu theo đề, điểm từng bước là mức đề xuất, không phải hướng dẫn chấm của Sở.</p>
     ${xong?`<button class="btn" style="margin-top:14px" data-card="exam">${ICON.share}Chia sẻ kết quả</button>`:''}</div>
   ${xong&&sb&&!user?`<div class="card"><div class="nm">Lưu điểm này vào tài khoản?</div><p class="muted small" style="margin:2px 0 10px">Không bắt buộc. Điểm bài này gửi cho thầy Hoàng nhưng không kèm tên. Có tài khoản thì thầy biết là cậu, và đổi máy vẫn còn điểm.</p><button class="btn ghost block" data-acc="signup">Tạo tài khoản miễn phí</button></div>`:''}
-  ${e.cau.map(cau).join('')}
+  ${e.cau.map(cau).join('')}${xong?theBao(e):''}
   <div class="exfoot"><button class="btn plain" data-go="exams">Về Kỳ thi</button></div></div>`;
   mo.forEach(id=>{ const d = document.getElementById(id); if(d) d.open = true; });
   math($('#v-result'));
@@ -1712,7 +1823,7 @@ async function openFromLink(){
   else if(q.has('photobook')) openPhoto();
   else {
     if(muc){
-      if(muc[1]==='class'){ choLop = true; go('me'); }
+      if(muc[1]==='class' || muc[1]==='bao'){ choLop = muc[1]; go('me'); }
       else if(muc[1]!=='chat' || !await moLaiChat()){ if(muc[1]==='exams') homeCat = muc[2]; go(muc[1]); }
     }
     const t = baiDo();
@@ -2192,7 +2303,7 @@ function renderChat(){
    ${c?`<div class="ctx"><div class="meta">${esc(c.e.title)} · Câu ${c.k+1} · ${esc(c.q.topic)}</div>${c.q.chung?`<div style="margin-top:6px">${chungHtml(c.q)}</div>`:''}<div style="margin-top:4px">${c.q.q}</div>${figHtml(c.q)}
      ${c.q.t==='dd'?`<div class="small" style="margin-top:6px">${ddFill(c.q,k=>`<b>(${k+1}) ……</b>`)}</div><div class="small muted" style="margin-top:6px">${c.q.tok.join('&emsp;')}</div>`:''}
      ${c.q.t==='mc'||c.q.t==='ms'?`<div class="small muted" style="margin-top:6px">${c.q.o.map((o,i)=>`<b>${L[i]}.</b> ${o}`).join('&emsp;')}</div>`:''}
-     ${c.q.t==='tf'?`<div class="small" style="margin-top:6px">${c.q.s.map((s,i)=>`<div>${'abcd'[i]}) ${s.x}</div>`).join('')}</div>`:''}</div>`:''}
+     ${c.q.t==='tf'?`<div class="small" style="margin-top:6px">${c.q.s.map((s,i)=>`<div>${'abcd'[i]}) ${s.x}</div>`).join('')}</div>`:''}${nutBao(c.e,c.k+1)}</div>`:''}
    <div class="pc-box pc-chat"><div class="mode">${ai?'Crush dùng AI để trả lời, đôi khi có thể nhầm, cậu kiểm tra lại nhé.':'Crush đang dùng lời giảng soạn sẵn.'}</div>
    ${ai&&!c?`<div class="lop" role="group" aria-label="Cậu học lớp mấy"><span>${lopCuaToi()?'Tớ học lớp':'Cậu học lớp mấy?'}</span>${[10,11,12].map(k=>`<button data-lop="${k}" aria-pressed="${k===lopCuaToi()}" ${chat.busy?'disabled':''}>${k}</button>`).join('')}</div>`:''}
    <div class="msgs" id="msgs">${chat.msgs.map(m=> m.r==='bot'
@@ -2395,7 +2506,7 @@ const TINH = 'Đà Nẵng,An Giang,Bắc Ninh,Cà Mau,Cao Bằng,Cần Thơ,Đ�
 const tinhSel = v => `<select name="province" required><option value="">Chọn tỉnh, thành phố</option>${TINH.map(t=>`<option ${t===v?'selected':''}>${t}</option>`).join('')}</select>`;
 function authCard(){
   if(!sb) return '';
-  if(user) return `${isTeacher?`<div class="card"><h2>Dành cho thầy cô</h2><p class="muted small" style="margin:0 0 10px">Xem em nào vào học, làm đề nào, được bao nhiêu điểm.</p><button class="btn block" data-acc="class">Danh sách học sinh</button></div>`:''}
+  if(user) return `${isTeacher?`<div class="card"><h2>Dành cho thầy cô</h2><p class="muted small" style="margin:0 0 10px">Xem em nào vào học, làm đề nào, được bao nhiêu điểm.</p><button class="btn block" data-acc="class">Danh sách học sinh</button><button class="btn ghost block" style="margin-top:8px" data-acc="bao">Học sinh báo lỗi đề${soBao?` (${soBao} mới)`:''}</button></div>`:''}
   <div class="card"><div class="row" style="gap:8px"><button class="btn ghost" style="flex:1" data-acc="edit">Sửa thông tin</button><button class="btn plain" style="flex:1" data-acc="logout">Đăng xuất</button></div></div>`;
   const up = authMode==='signup', d = authDraft, v = k => esc(d[k]||'');
   return `<div class="card auth" id="authBox"><h2>${up?'Tạo tài khoản':'Đăng nhập'}</h2>
@@ -2445,6 +2556,7 @@ function accountClick(b){
     case 'logout': logout(); break;
     case 'logout!': closeModal(); sb.auth.signOut({scope:'local'}); break;
     case 'class': go('class'); break;
+    case 'bao': go('bao'); break;
     case 'excel': classExcel(); break;
     case 'khthem': khachN += 100; renderClass(); break;
     case 'khxoa': modal(`<h2>Xoá điểm của ${tenKhach(d.id)}?</h2><p class="muted" style="margin:0">Các bài của khách này bị xoá hẳn khỏi danh sách, không lấy lại được.</p><div class="row"><button class="btn plain" data-khach="${esc(d.id)}">Giữ lại</button><button class="btn" style="background:var(--bad);color:#fff" data-acc="khxoa!" data-id="${esc(d.id)}">Xoá hẳn</button></div>`); break;
@@ -2769,6 +2881,11 @@ document.addEventListener('click', ev => {
   if(b.id==='doSub'){ submit(false); return; }
   if(b.id==='btnChatTop'){ chat=null; go('chat'); return; }
   if(b.id==='btnBell'){ remindModal(); return; }
+  if(d.bao!==undefined){ moBao(d.de, d.bao); return; }
+  if(d.loai){ b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===b)); $('#baoErr').innerHTML = ''; nhapBao = docForm($('#baoForm')); return; }
+  if(d.nhanfb!==undefined){ nhanFb(); return; }
+  if(d.xemcau){ xemCau(...d.xemcau.split('|')); return; }
+  if(d.xongbao){ xongBao(d.xongbao, b); return; }
   if(d.ask){ openChat(Number(d.ask)); return; }
   if(d.qr){ userSays(d.qr); return; }
   if(!take) return;
@@ -2792,7 +2909,7 @@ document.addEventListener('dragover', ev => { const t=ev.target.closest&&ev.targ
 document.addEventListener('drop', ev => { const t=ev.target.closest&&ev.target.closest('.blank'), m=/^tok(\d+)$/.exec(ev.dataTransfer.getData('text/plain')); if(t&&m&&take){ ev.preventDefault(); ddPut(Number(m[1]), Number(t.dataset.blank)); } });
 document.addEventListener('click', ev => { if(ev.target.closest('#doQuit')){ closeModal(); clearInterval(tick); boThi(); take=null; go('exams'); } });
 document.addEventListener('input', ev => { if(take && ev.target.classList.contains('sa')){ take.ans[take.i]=ev.target.value; luuThi(); const nb=document.querySelector(`.qnav [data-jump="${take.i}"]`); if(nb) nb.classList.toggle('done', ev.target.value.trim()!==''); } });
-document.addEventListener('submit', ev => { if(ev.target.id==='authForm'){ ev.preventDefault(); doAuth(ev.target); return; } if(ev.target.id==='profForm'){ ev.preventDefault(); saveProfile(ev.target); return; } if(ev.target.id==='composer'){ ev.preventDefault(); const i=$('#chatIn'); const v=i.value; i.value=''; userSays(v); } });
+document.addEventListener('submit', ev => { if(ev.target.id==='authForm'){ ev.preventDefault(); doAuth(ev.target); return; } if(ev.target.id==='baoForm'){ ev.preventDefault(); guiBao(ev.target); return; } if(ev.target.id==='profForm'){ ev.preventDefault(); saveProfile(ev.target); return; } if(ev.target.id==='composer'){ ev.preventDefault(); const i=$('#chatIn'); const v=i.value; i.value=''; userSays(v); } });
 document.addEventListener('input', ev => { if(ev.target.id==='nick') store.set('nick', cleanNick(ev.target.value)); });
 document.addEventListener('change', ev => { if(ev.target.id==='provPick'){ provPick = ev.target.value; renderClass(); } if(ev.target.id==='cardScore') openCard('exam', ev.target.checked); });
 document.addEventListener('keydown', ev => { if(ev.key==='Escape') closeModal(); });
@@ -2930,8 +3047,9 @@ async function setUser(s){
       const [p, t] = await Promise.all([sb.from('profiles').select('email,name,cls,school,province').eq('id',now.id).maybeSingle(), sb.rpc('is_teacher'), sb.rpc('ghi_lan_vao')]);
       if(!user || user.id!==now.id) return;
       prof = p.data; isTeacher = t.data===true;
-      if(choLop && isTeacher && $('#v-me').classList.contains('on')) go('class');
-      choLop = false;
+      if(isTeacher) demBao();
+      if(choLop && isTeacher && $('#v-me').classList.contains('on')) go(choLop);
+      choLop = '';
       const k = prof && /^1[0-2]/.exec(prof.cls); // lớp 12A1 thì Crush tự biết là khối 12
       if(k && !store.get('lop',null)) store.set('lop',{k:Number(k[0]), n:namHoc()});
       // Bài làm lúc chưa đăng nhập được chuyển vào tài khoản, rồi xoá bản khách để thầy không thấy hai lần
@@ -2944,7 +3062,7 @@ async function setUser(s){
     }catch(e){}
   }
   if(!now && !was) guiDiem();
-  if(!now && was){ history = []; store.set('hist', []); tuCham = {}; store.set('tl', {}); store.set('lop', null); store.set('thi', null); chat = null; phien.set('chat', null); prof = null; isTeacher = false; klass = null; khach = null; if($('#v-class').classList.contains('on')) go('me'); }
+  if(!now && was){ history = []; store.set('hist', []); tuCham = {}; store.set('tl', {}); store.set('lop', null); store.set('thi', null); chat = null; phien.set('chat', null); prof = null; isTeacher = false; klass = null; khach = null; dsBao = null; soBao = 0; if($('#v-class').classList.contains('on') || $('#v-bao').classList.contains('on')) go('me'); }
   if((now && now.id)!==was) refresh();   // chỉ vẽ lại khi đổi người, để không xoá chữ đang gõ
 }
 async function callAI(hist, opt={}){
