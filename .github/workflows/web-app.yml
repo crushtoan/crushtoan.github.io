@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: web-app
+  group: giu-ten
   cancel-in-progress: true
 jobs:
   dua-len:
@@ -20,4 +20,4 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: node scripts/dua-len-web-app.mjs
+      - run: node scripts/giu-ten.mjs
