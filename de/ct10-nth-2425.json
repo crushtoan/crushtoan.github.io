@@ -1,0 +1,558 @@
+{
+ "id": "ct10-nth-2425",
+ "kind": "ck",
+ "grade": 10,
+ "ki": 1,
+ "color": "#15803d",
+ "title": "CK1 Toán 10 – THPT Núi Thành 2024–2025",
+ "sub": "Đề chính thức, mã 101 · THPT Núi Thành, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Núi Thành, Đà Nẵng",
+ "namHoc": "2024–2025",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án và điểm từng bước theo hướng dẫn chấm của trường, đã tự giải lại và khớp hết."
+ },
+ "diem": {
+  "tn": 4,
+  "ds": 2,
+  "tln": 2,
+  "tl": 2
+ },
+ "qs": [
+  {
+   "id": "ct10-nth-2425-tn1",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B11",
+   "tenDang": "Tích vô hướng của hai vectơ cùng hướng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hai vectơ $\\vec a$ và $\\vec b$ cùng hướng, mệnh đề nào sau đây đúng?",
+   "o": [
+    "${\\vec a\\cdot\\vec b=-|\\vec a||\\vec b|}.$",
+    "${\\vec a\\cdot\\vec b=0}.$",
+    "$\\vec a\\cdot\\vec b=|\\vec a||\\vec b|\\cdot(\\vec a,\\vec b).$",
+    "${\\vec a\\cdot\\vec b=|\\vec a||\\vec b|}.$"
+   ],
+   "a": 3,
+   "hint": "Hai vectơ cùng hướng thì góc giữa chúng bằng bao nhiêu độ?",
+   "steps": [
+    "$\\vec a$ và $\\vec b$ cùng hướng nên ${(\\vec a,\\vec b)=0^\\circ}.$",
+    "$\\vec a\\cdot\\vec b=|\\vec a||\\vec b|\\cos0^\\circ=|\\vec a||\\vec b|.$ Chọn **D**."
+   ],
+   "alt": "Phương án A ứng với hai vectơ ngược hướng, phương án B ứng với hai vectơ vuông góc. Phương án C nhân với góc mà quên lấy côsin."
+  },
+  {
+   "id": "ct10-nth-2425-tn2",
+   "t": "mc",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Kí hiệu phần tử thuộc tập hợp",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cách viết nào sau đây để chỉ $a$ là một phần tử của tập $X?$",
+   "o": [
+    "${X\\in a}.$",
+    "${a\\in X}.$",
+    "${X\\subset a}.$",
+    "${a\\subset X}.$"
+   ],
+   "a": 1,
+   "hint": "Kí hiệu “thuộc” nối một phần tử với một tập hợp.",
+   "steps": [
+    "$a$ là một phần tử của tập $X$ thì viết ${a\\in X},$ đọc là $\\text{“}a$ thuộc $X\\text{”}.$ Chọn **B**."
+   ],
+   "alt": "Kí hiệu ${\\subset}$ dùng giữa hai tập hợp. Muốn dùng ${\\subset}$ thì phải viết ${\\{a\\}\\subset X}.$"
+  },
+  {
+   "id": "ct10-nth-2425-tn3",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B10",
+   "tenDang": "Toạ độ của điểm khi biết vectơ theo hai vectơ đơn vị",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng toạ độ $Oxy,$ cho ${\\overrightarrow{OA}=2\\vec i-\\vec j}.$ Toạ độ điểm $A$ là",
+   "o": [
+    "$(-1;2).$",
+    "$(2;0).$",
+    "$(2;-1).$",
+    "$(2;1).$"
+   ],
+   "a": 2,
+   "hint": "Toạ độ của điểm $A$ chính là toạ độ của vectơ $\\overrightarrow{OA}.$",
+   "steps": [
+    "$\\overrightarrow{OA}=2\\vec i+(-1)\\vec j$ nên ${\\overrightarrow{OA}=(2;-1)}.$ Vậy $A(2;-1).$ Chọn **C**."
+   ],
+   "alt": "Hệ số của $\\vec i$ là hoành độ, hệ số của $\\vec j$ là tung độ. Phương án A viết ngược thứ tự, phương án D quên dấu trừ."
+  },
+  {
+   "id": "ct10-nth-2425-tn4",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B8",
+   "tenDang": "Quy tắc hiệu hai vectơ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho ba điểm $M,$ $N,$ $P$ tuỳ ý. Mệnh đề nào sau đây đúng?",
+   "o": [
+    "${\\overrightarrow{MP}-\\overrightarrow{MN}=\\overrightarrow{NP}}.$",
+    "${\\overrightarrow{MP}-\\overrightarrow{MN}=\\overrightarrow{PM}}.$",
+    "${\\overrightarrow{MP}-\\overrightarrow{MN}=\\overrightarrow{NM}}.$",
+    "${\\overrightarrow{MP}-\\overrightarrow{MN}=\\overrightarrow{PN}}.$"
+   ],
+   "a": 0,
+   "hint": "Hai vectơ $\\overrightarrow{MP}$ và $\\overrightarrow{MN}$ chung gốc $M$ nên dùng quy tắc hiệu.",
+   "steps": [
+    "Theo quy tắc hiệu: ${\\overrightarrow{MP}-\\overrightarrow{MN}=\\overrightarrow{NP}}.$ Chọn **A**."
+   ],
+   "alt": "Kiểm tra lại bằng phép cộng: ${\\overrightarrow{MN}+\\overrightarrow{NP}=\\overrightarrow{MP}}.$ Phương án D bị ngược chiều."
+  },
+  {
+   "id": "ct10-nth-2425-tn5",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "10B13",
+   "tenDang": "Cách tìm tứ phân vị thứ nhất",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Gọi $Q_2$ là trung vị của một mẫu số liệu. Nhận định nào sau đây về các số tứ phân vị của mẫu số liệu đó là đúng?",
+   "o": [
+    "Tứ phân vị thứ nhất $Q_1$ là trung vị của nửa số liệu bên trái $Q_2.$",
+    "Tứ phân vị thứ nhất $Q_1$ là trung vị của nửa số liệu bên trái $Q_2$ sau khi đã sắp xếp mẫu số liệu theo thứ tự tăng dần.",
+    "Tứ phân vị thứ nhất $Q_1$ là trung vị của nửa số liệu bên trái $Q_2$ sau khi đã sắp xếp mẫu số liệu theo thứ tự không giảm.",
+    "Tứ phân vị thứ nhất $Q_1$ là giá trị trung bình của nửa số liệu bên trái $Q_2$ sau khi đã sắp xếp mẫu số liệu theo thứ tự không giảm."
+   ],
+   "a": 2,
+   "hint": "Trước khi tìm trung vị và tứ phân vị, phải làm gì với mẫu số liệu?",
+   "steps": [
+    "Đầu tiên, sắp xếp mẫu số liệu theo thứ tự không giảm rồi tìm trung vị $Q_2.$",
+    "$Q_1$ là trung vị của nửa số liệu bên trái $Q_2$ (không kể $Q_2$ nếu cỡ mẫu là số lẻ). Vậy C đúng. Chọn **C**."
+   ],
+   "alt": "A thiếu bước sắp xếp. B nói “tăng dần” là chưa chính xác, vì mẫu số liệu có thể có những số bằng nhau. D nhầm trung vị với số trung bình."
+  },
+  {
+   "id": "ct10-nth-2425-tn6",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B3",
+   "tenDang": "Nghiệm của bất phương trình bậc nhất hai ẩn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cặp số nào sau đây <b>không phải</b> là một nghiệm của bất phương trình ${2x-3y\\ge4}?$",
+   "o": [
+    "$(4;1).$",
+    "$(0;-1).$",
+    "$(2;0).$",
+    "$(1;-1).$"
+   ],
+   "a": 1,
+   "hint": "Thay từng cặp số vào vế trái rồi so sánh với $4.$",
+   "steps": [
+    "Cặp $(0;-1){:}$ $2\\cdot0-3\\cdot(-1)=3\\lt4$ nên không phải là nghiệm.",
+    "Thay $(4;1),$ $(2;0),$ $(1;-1)$ thì vế trái lần lượt bằng $5,$ $4,$ $5,$ đều thoả mãn. Chọn **B**."
+   ],
+   "alt": "Cặp $(2;0)$ cho vế trái đúng bằng $4.$ Dấu của bất phương trình là ${\\ge}$ nên cặp này vẫn là nghiệm."
+  },
+  {
+   "id": "ct10-nth-2425-tn7",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B7",
+   "tenDang": "Vectơ bằng nhau, vectơ đối nhau trong hình bình hành",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình bình hành $ABCD$ (hình dưới). Mệnh đề nào sau đây <b>không đúng</b>?",
+   "fig": "<svg viewBox=\"0 0 250 152\" width=\"250\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"58\" y1=\"30\" x2=\"216\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"216\" y1=\"30\" x2=\"192\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"192\" y1=\"122\" x2=\"34\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"122\" x2=\"58\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"58\" cy=\"30\" r=\"2.6\" fill=\"currentColor\"/><text x=\"45\" y=\"30.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"216\" cy=\"30\" r=\"2.6\" fill=\"currentColor\"/><text x=\"229\" y=\"30.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"34\" cy=\"122\" r=\"2.6\" fill=\"currentColor\"/><text x=\"22\" y=\"136.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"192\" cy=\"122\" r=\"2.6\" fill=\"currentColor\"/><text x=\"204\" y=\"136.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text></svg>",
+   "figAlt": "Hình bình hành ABCD, A và B ở trên, D và C ở dưới.",
+   "o": [
+    "${\\overrightarrow{AB}=\\overrightarrow{DC}}.$",
+    "${\\overrightarrow{AC}=-\\overrightarrow{CA}}.$",
+    "${\\overrightarrow{AC}=\\overrightarrow{DB}}.$",
+    "${\\overrightarrow{AD}=\\overrightarrow{BC}}.$"
+   ],
+   "a": 2,
+   "hint": "Hai vectơ bằng nhau phải cùng hướng và cùng độ dài.",
+   "steps": [
+    "Hai đường chéo $AC$ và $DB$ cắt nhau nên $\\overrightarrow{AC}$ và $\\overrightarrow{DB}$ không cùng phương. Vậy C không đúng.",
+    "$ABCD$ là hình bình hành nên ${\\overrightarrow{AB}=\\overrightarrow{DC}},$ ${\\overrightarrow{AD}=\\overrightarrow{BC}}.$ Hai vectơ $\\overrightarrow{AC}$ và $\\overrightarrow{CA}$ đối nhau nên ${\\overrightarrow{AC}=-\\overrightarrow{CA}}.$ Vậy A, B, D đúng. Chọn **C**."
+   ],
+   "alt": "Ngay cả khi $ABCD$ là hình chữ nhật, ${AC=DB}$ nhưng $\\overrightarrow{AC}$ và $\\overrightarrow{DB}$ vẫn khác hướng nên không bằng nhau."
+  },
+  {
+   "id": "ct10-nth-2425-tn8",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Giá trị lượng giác của hai góc bù nhau",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các mệnh đề sau, mệnh đề nào <b>sai</b>?",
+   "o": [
+    "$\\sin x=-\\sin(180^\\circ-x).$",
+    "$\\cot x=-\\cot(180^\\circ-x).$",
+    "$\\cos x=-\\cos(180^\\circ-x).$",
+    "$\\tan x=-\\tan(180^\\circ-x).$"
+   ],
+   "a": 0,
+   "hint": "Hai góc bù nhau có sin bằng nhau, ba giá trị lượng giác còn lại đối nhau.",
+   "steps": [
+    "$\\sin(180^\\circ-x)=\\sin x,$ không có dấu trừ, nên A sai.",
+    "$\\cos(180^\\circ-x)=-\\cos x;$ $\\tan(180^\\circ-x)=-\\tan x;$ $\\cot(180^\\circ-x)=-\\cot x$ nên B, C, D đúng. Chọn **A**."
+   ],
+   "alt": "Quên công thức thì thử ${x=60^\\circ}{:}$ $\\sin60^\\circ$ và $\\sin120^\\circ$ cùng bằng $\\dfrac{\\sqrt3}2,$ không đối nhau."
+  },
+  {
+   "id": "ct10-nth-2425-tn9",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "10B12",
+   "tenDang": "Quy tròn số gần đúng khi biết độ chính xác",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho số gần đúng ${a=1543256}$ với độ chính xác ${d=100}.$ Số quy tròn của số gần đúng $a$ là",
+   "o": [
+    "$1543200.$",
+    "$1544000.$",
+    "$1543.$",
+    "$1543000.$"
+   ],
+   "a": 3,
+   "hint": "Độ chính xác đến hàng trăm thì phải quy tròn đến hàng nào?",
+   "steps": [
+    "${d=100}$ đến hàng trăm nên quy tròn $a$ đến hàng nghìn.",
+    "Chữ số hàng trăm của $a$ là ${2\\lt5}$ nên làm tròn xuống, được $1543000.$ Chọn **D**."
+   ],
+   "alt": "Phương án A mới bỏ hai chữ số cuối, chưa quy tròn đến hàng nghìn. Phương án C nhỏ hơn $a$ khoảng $1000$ lần nên loại ngay."
+  },
+  {
+   "id": "ct10-nth-2425-tn10",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B9",
+   "tenDang": "Hệ thức vectơ về trọng tâm tam giác",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $G$ là trọng tâm tam giác $ABC,$ $M$ là một điểm tuỳ ý. Đẳng thức nào sau đây đúng?",
+   "o": [
+    "$\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}=\\overrightarrow{GM}.$",
+    "$\\overrightarrow{MA}+\\overrightarrow{MB}+\\overrightarrow{MC}=3\\overrightarrow{MG}.$",
+    "$\\overrightarrow{GA}+\\overrightarrow{GB}-\\overrightarrow{GC}=\\vec0.$",
+    "$\\overrightarrow{MA}+\\overrightarrow{MB}+\\overrightarrow{MC}=\\vec0.$"
+   ],
+   "a": 1,
+   "hint": "Chèn điểm $G$ vào từng vectơ $\\overrightarrow{MA},$ $\\overrightarrow{MB},$ $\\overrightarrow{MC}.$",
+   "steps": [
+    "$\\overrightarrow{MA}+\\overrightarrow{MB}+\\overrightarrow{MC}=3\\overrightarrow{MG}+\\left(\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}\\right)\\!.$",
+    "$G$ là trọng tâm tam giác $ABC$ nên $\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}=\\vec0.$ Vậy $\\overrightarrow{MA}+\\overrightarrow{MB}+\\overrightarrow{MC}=3\\overrightarrow{MG}.$ Chọn **B**."
+   ],
+   "alt": "Phương án A và D chỉ đúng khi $M$ trùng với $G.$ Phương án C sai dấu của $\\overrightarrow{GC}.$"
+  },
+  {
+   "id": "ct10-nth-2425-tn11",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Định lí sin",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ có ${BC=a},$ ${AB=c},$ ${AC=b},$ $R$ là bán kính đường tròn ngoại tiếp của tam giác. Công thức nào sau đây <b>sai</b>?",
+   "o": [
+    "${\\dfrac b{\\sin B}=2R}.$",
+    "${b=2R\\sin B}.$",
+    "${\\dfrac b{2R}=\\sin B}.$",
+    "${\\dfrac b{\\sin B}=R}.$"
+   ],
+   "a": 3,
+   "hint": "Định lí sin: $\\dfrac a{\\sin A}=\\dfrac b{\\sin B}=\\dfrac c{\\sin C}=2R.$",
+   "steps": [
+    "Theo định lí sin, $\\dfrac b{\\sin B}=2R$ nên A đúng và D sai.",
+    "Từ $\\dfrac b{\\sin B}=2R$ suy ra ${b=2R\\sin B}$ và ${\\dfrac b{2R}=\\sin B}$ nên B, C đúng. Chọn **D**."
+   ],
+   "alt": "A, B, C là ba cách viết của cùng một công thức nên phương án sai chỉ có thể là D."
+  },
+  {
+   "id": "ct10-nth-2425-tn12",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Nhận dạng hệ bất phương trình bậc nhất hai ẩn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các hệ bất phương trình cho dưới đây, hệ nào là hệ bất phương trình bậc nhất hai ẩn $x,$ $y?$",
+   "o": [
+    "$\\begin{cases}\\sqrt3x+2xy\\gt-1\\\\2x-3y\\lt2.\\end{cases}$",
+    "$\\begin{cases}\\sqrt3x+2y\\gt1\\\\x-3y\\lt0.\\end{cases}$",
+    "$\\begin{cases}x^2-y\\ge3\\\\x+2y\\lt0.\\end{cases}$",
+    "$\\begin{cases}x+y\\gt1\\\\x-\\dfrac1y\\le10.\\end{cases}$"
+   ],
+   "a": 1,
+   "hint": "Mỗi bất phương trình trong hệ phải có dạng ${ax+by\\gt c}$ (hoặc ${\\lt},$ ${\\ge},$ ${\\le}).$",
+   "steps": [
+    "Hệ ở B gồm hai bất phương trình bậc nhất hai ẩn.",
+    "Ba hệ còn lại có số hạng không phải bậc nhất: $2xy$ ở A, $x^2$ ở C, $\\dfrac1y$ ở D. Chọn **B**."
+   ],
+   "alt": "$\\sqrt3$ chỉ là hệ số của $x,$ không có ẩn nào nằm trong dấu căn nên hệ ở B vẫn là hệ bậc nhất."
+  },
+  {
+   "id": "ct10-nth-2425-ds1",
+   "t": "tf",
+   "topic": "Vectơ",
+   "dang": "10B8",
+   "tenDang": "Góc, tổng, hiệu, tích vô hướng trong hình vuông",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình vuông $ABCD$ tâm $O,$ có cạnh bằng 2 cm (hình dưới).",
+   "fig": "<svg viewBox=\"0 0 218 210\" width=\"218\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"34\" y1=\"30\" x2=\"184\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"184\" y1=\"30\" x2=\"184\" y2=\"180\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"184\" y1=\"180\" x2=\"34\" y2=\"180\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"180\" x2=\"34\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"30\" x2=\"184\" y2=\"180\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"184\" y1=\"30\" x2=\"34\" y2=\"180\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"34\" cy=\"30\" r=\"2.6\" fill=\"currentColor\"/><text x=\"21\" y=\"29.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"184\" cy=\"30\" r=\"2.6\" fill=\"currentColor\"/><text x=\"197\" y=\"29.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"184\" cy=\"180\" r=\"2.6\" fill=\"currentColor\"/><text x=\"197\" y=\"194.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"34\" cy=\"180\" r=\"2.6\" fill=\"currentColor\"/><text x=\"21\" y=\"194.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"109\" cy=\"105\" r=\"2.6\" fill=\"currentColor\"/><text x=\"126\" y=\"111.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text></svg>",
+   "figAlt": "Hình vuông ABCD, A và B ở trên, D và C ở dưới; hai đường chéo cắt nhau tại O.",
+   "s": [
+    {
+     "x": "$\\left(\\overrightarrow{BD},\\overrightarrow{DC}\\right)=45^\\circ.$",
+     "a": false,
+     "why": "Vẽ ${\\overrightarrow{BE}=\\overrightarrow{DC}}$ thì $E$ nằm trên tia đối của tia $BA$ nên góc giữa hai vectơ là $\\widehat{DBE}=180^\\circ-45^\\circ=135^\\circ.$"
+    },
+    {
+     "x": "${\\overrightarrow{BA}+\\overrightarrow{DO}=\\overrightarrow{OA}}.$",
+     "a": true,
+     "why": "$O$ là trung điểm của $BD$ nên ${\\overrightarrow{DO}=\\overrightarrow{OB}}.$ Do đó $\\overrightarrow{BA}+\\overrightarrow{DO}=\\overrightarrow{OB}+\\overrightarrow{BA}=\\overrightarrow{OA}.$"
+    },
+    {
+     "x": "${\\overrightarrow{AB}\\cdot\\overrightarrow{AO}=4\\sqrt2}.$",
+     "a": false,
+     "why": "${AO=\\sqrt2},$ ${\\widehat{BAO}=45^\\circ}$ nên $\\overrightarrow{AB}\\cdot\\overrightarrow{AO}=2\\cdot\\sqrt2\\cdot\\cos45^\\circ=2.$"
+    },
+    {
+     "x": "Gọi $M$ là trung điểm $BC,$ $\\left|\\overrightarrow{CD}-\\overrightarrow{BM}\\right|=\\sqrt5$ (cm).",
+     "a": true,
+     "why": "$-\\overrightarrow{BM}=\\overrightarrow{MB}=\\overrightarrow{CM}$ nên $\\overrightarrow{CD}-\\overrightarrow{BM}=\\overrightarrow{CD}+\\overrightarrow{CM}.$ Vì ${CD\\perp CM}$ nên độ dài bằng $\\sqrt{CD^2+CM^2}=\\sqrt{2^2+1^2}=\\sqrt5$ (cm)."
+    }
+   ],
+   "hint": "Thay vectơ bằng vectơ bằng nó để chúng chung gốc (ý a, c, d) hoặc nối đuôi nhau (ý b).",
+   "alt": "Cách khác: gắn toạ độ $D(0;0),$ $C(2;0),$ $B(2;2),$ $A(0;2),$ $O(1;1)$ rồi tính cả bốn ý bằng toạ độ. Ý a) hay sai vì lấy luôn góc $\\widehat{BDC}$ của tam giác, trong khi $\\overrightarrow{BD}$ và $\\overrightarrow{DC}$ không chung gốc."
+  },
+  {
+   "id": "ct10-nth-2425-ds2",
+   "t": "tf",
+   "topic": "Vectơ",
+   "dang": "10B11",
+   "tenDang": "Biểu thức toạ độ của các phép toán vectơ, góc giữa hai vectơ",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng toạ độ $Oxy,$ cho hai vectơ ${\\vec a=(2;-1)},$ ${\\vec b=(3;5)}.$",
+   "s": [
+    {
+     "x": "${\\vec a\\cdot\\vec b=11}.$",
+     "a": false,
+     "why": "$\\vec a\\cdot\\vec b={2\\cdot3}+{(-1)\\cdot5}=1.$"
+    },
+    {
+     "x": "${2\\vec a+\\vec b=(7;3)}.$",
+     "a": true,
+     "why": "${2\\vec a=(4;-2)}$ nên $2\\vec a+\\vec b=(4+3;\\ -2+5)=(7;3).$"
+    },
+    {
+     "x": "$\\left|\\vec b-\\vec a\\right|=\\sqrt{37}.$",
+     "a": true,
+     "why": "${\\vec b-\\vec a=(1;6)}$ nên $\\left|\\vec b-\\vec a\\right|=\\sqrt{1^2+6^2}=\\sqrt{37}.$"
+    },
+    {
+     "x": "${85^\\circ\\lt(\\vec a,\\vec b)\\lt86^\\circ}.$",
+     "a": true,
+     "why": "$\\cos(\\vec a,\\vec b)=\\dfrac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}=\\dfrac1{\\sqrt5\\cdot\\sqrt{34}}\\approx0{,}0767$ nên góc giữa hai vectơ khoảng $85{,}6^\\circ.$"
+    }
+   ],
+   "hint": "Tính $\\vec a\\cdot\\vec b$ ở ý a) cho đúng dấu, kết quả này dùng lại ở ý d).",
+   "alt": "Ý a) hay sai vì quên dấu trừ của tung độ $-1{:}$ khi đó $2\\cdot3+1\\cdot5=11.$"
+  },
+  {
+   "id": "ct10-nth-2425-tln1",
+   "t": "sa",
+   "topic": "Thống kê",
+   "dang": "10B14",
+   "tenDang": "Phương sai của mẫu số liệu",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Điểm bài kiểm tra Toán của 10 học sinh lớp 10 được thống kê trong bảng dưới. Tính phương sai của mẫu số liệu (làm tròn đến hàng phần trăm).",
+   "fig": "<table class=\"qtb\"><tr><th>Học sinh</th><th>Điểm</th></tr><tr><th>A</th><td>6,2</td></tr><tr><th>B</th><td>9,1</td></tr><tr><th>C</th><td>4,3</td></tr><tr><th>D</th><td>3,1</td></tr><tr><th>E</th><td>5,7</td></tr><tr><th>F</th><td>6,3</td></tr><tr><th>G</th><td>8,0</td></tr><tr><th>H</th><td>3,7</td></tr><tr><th>I</th><td>4,3</td></tr><tr><th>J</th><td>5,0</td></tr></table>",
+   "figAlt": "Bảng số liệu. Học sinh: A; B; C; D; E; F; G; H; I; J. Điểm: 6,2; 9,1; 4,3; 3,1; 5,7; 6,3; 8,0; 3,7; 4,3; 5,0.",
+   "a": 3.25,
+   "hint": "Phương sai bằng trung bình cộng của các bình phương trừ đi bình phương của số trung bình.",
+   "steps": [
+    "Tổng các điểm bằng $55{,}7$ nên $\\overline x=\\dfrac{55{,}7}{10}=5{,}57.$",
+    "Tổng bình phương các điểm bằng $342{,}71.$",
+    "$s^2=\\dfrac{342{,}71}{10}-5{,}57^2=3{,}2461\\approx3{,}25.$"
+   ],
+   "alt": "Bấm máy tính thì lấy $\\sigma^2,$ không lấy $s^2$ của máy: máy tính $s^2$ bằng cách chia cho $9$ nên ra $3{,}61.$"
+  },
+  {
+   "id": "ct10-nth-2425-tln2",
+   "t": "sa",
+   "topic": "Vectơ",
+   "dang": "10B11",
+   "tenDang": "Tính góc của tam giác bằng toạ độ",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng toạ độ $Oxy,$ cho tam giác $ABC$ với $A(-1;-3),$ $B(2;-1),$ $C(3;4).$ Tam giác $ABC$ có ${\\widehat{BAC}=a^\\circ}$ (làm tròn đến hàng đơn vị của độ). Tìm $a.$",
+   "a": 27,
+   "hint": "Góc $A$ của tam giác là góc giữa hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}.$",
+   "steps": [
+    "${\\overrightarrow{AB}=(3;2)},$ ${\\overrightarrow{AC}=(4;7)}.$",
+    "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=3\\cdot4+2\\cdot7=26,$ ${AB=\\sqrt{13}},$ ${AC=\\sqrt{65}}.$",
+    "$\\cos\\widehat{BAC}=\\dfrac{26}{\\sqrt{13}\\cdot\\sqrt{65}}\\approx0{,}894$ nên ${\\widehat{BAC}\\approx27^\\circ}.$ Vậy ${a=27}.$"
+   ],
+   "alt": "Hai vectơ phải cùng gốc $A.$ Lấy nhầm $\\overrightarrow{BA}$ và $\\overrightarrow{AC}$ sẽ ra góc bù với nó, khoảng $153^\\circ.$"
+  },
+  {
+   "id": "ct10-nth-2425-tln3",
+   "t": "sa",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Diện tích tam giác khi biết hai cạnh và góc xen giữa",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ có ${BC=4};$ ${AC=7},$ ${\\widehat{ACB}=96^\\circ}.$ Tính diện tích tam giác $ABC$ (làm tròn đến hàng phần mười).",
+   "a": 13.9,
+   "hint": "Góc $\\widehat{ACB}$ xen giữa hai cạnh $BC$ và $AC.$",
+   "steps": [
+    "$S=\\dfrac12\\cdot BC\\cdot AC\\cdot\\sin\\widehat{ACB}=\\dfrac12\\cdot4\\cdot7\\cdot\\sin96^\\circ\\approx13{,}9.$"
+   ],
+   "alt": "$\\sin96^\\circ$ xấp xỉ $1$ nên diện tích chỉ nhỏ hơn $\\dfrac12\\cdot4\\cdot7=14$ một chút. Ra số khác xa $14$ thì xem lại máy tính đang để độ hay radian."
+  },
+  {
+   "id": "ct10-nth-2425-tln4",
+   "t": "sa",
+   "topic": "Vectơ",
+   "dang": "10B8",
+   "tenDang": "Ba lực cân bằng tại một chất điểm (thực tế)",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Chất điểm $M$ chịu tác động của ba lực $\\vec{F_1},$ $\\vec{F_2},$ $\\vec{F_3}$ như hình dưới và ở trạng thái cân bằng (tức là ${\\vec{F_1}+\\vec{F_2}+\\vec{F_3}=\\vec0}).$ $\\vec{F_2}$ có độ lớn bằng bao nhiêu niutơn (làm tròn đến hàng phần mười), biết $\\vec{F_1}$ có độ lớn bằng 50 N?",
+   "fig": "<svg viewBox=\"0 0 300 194\" width=\"300\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 98 L41 94.6 L41 101.4Z\" fill=\"var(--pri,#2453d8)\"/><line x1=\"152\" y1=\"98\" x2=\"41\" y2=\"98\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2\"/><path d=\"M199.6 37.1 L196.7 46.3 L191.4 42.1Z\" fill=\"var(--pri,#2453d8)\"/><line x1=\"152\" y1=\"98\" x2=\"194\" y2=\"44.2\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2\"/><path d=\"M224.4 158.8 L215.4 155.6 L219.7 150.4Z\" fill=\"var(--pri,#2453d8)\"/><line x1=\"152\" y1=\"98\" x2=\"217.5\" y2=\"153\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2\"/><path d=\"M164.9 81.5 A21 21 0 0 0 131 98\" fill=\"none\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.3\"/><path d=\"M131 98 A21 21 0 0 0 168.1 111.5\" fill=\"none\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.3\"/><path d=\"M127 98 A25 25 0 0 0 171.2 114.1\" fill=\"none\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.3\"/><circle cx=\"152\" cy=\"98\" r=\"2.6\" fill=\"currentColor\"/><text x=\"173\" y=\"102.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><text x=\"121\" y=\"73\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">128°</text><text x=\"125\" y=\"141\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">140°</text><text x=\"41\" y=\"84.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"var(--pri,#2453d8)\">F<tspan font-size=\"70%\" dy=\"4\">1</tspan><tspan dy=\"-4\">&#8203;</tspan></text><line x1=\"31.1\" y1=\"70.7\" x2=\"51.9\" y2=\"70.7\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1\"/><path d=\"M47.9 68.3 L51.9 70.7 L47.9 73.1\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1\"/><text x=\"218.6\" y=\"45.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"var(--pri,#2453d8)\">F<tspan font-size=\"70%\" dy=\"4\">2</tspan><tspan dy=\"-4\">&#8203;</tspan></text><line x1=\"208.7\" y1=\"31.8\" x2=\"229.5\" y2=\"31.8\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1\"/><path d=\"M225.5 29.4 L229.5 31.8 L225.5 34.2\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1\"/><text x=\"244.4\" y=\"163.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"var(--pri,#2453d8)\">F<tspan font-size=\"70%\" dy=\"4\">3</tspan><tspan dy=\"-4\">&#8203;</tspan></text><line x1=\"234.5\" y1=\"149.5\" x2=\"255.4\" y2=\"149.5\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1\"/><path d=\"M251.4 147.1 L255.4 149.5 L251.4 151.9\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1\"/></svg>",
+   "figAlt": "Ba lực đặt tại M: F1 hướng sang trái, F2 hướng lên phía bên phải, F3 hướng xuống phía bên phải. Góc giữa F1 và F2 bằng 128°, góc giữa F1 và F3 bằng 140°.",
+   "a": 32.2,
+   "hint": "Dựng hình bình hành có hai cạnh là $\\vec{F_2}$ và $\\vec{F_3}.$ Đường chéo kẻ từ $M$ là vectơ đối của $\\vec{F_1}.$",
+   "steps": [
+    "${\\vec{F_2}+\\vec{F_3}=-\\vec{F_1}}.$ Dựng hình bình hành $MAEB$ có ${\\overrightarrow{MA}=\\vec{F_2}},$ ${\\overrightarrow{MB}=\\vec{F_3}}$ thì ${\\overrightarrow{ME}=-\\vec{F_1}},$ suy ra ${ME=50}.$",
+    "$\\widehat{AME}=180^\\circ-128^\\circ=52^\\circ$ và $\\widehat{BME}=180^\\circ-140^\\circ=40^\\circ.$",
+    "${MB\\parallel AE}$ nên $\\widehat{AEM}=\\widehat{BME}=40^\\circ$ (so le trong). Do đó $\\widehat{MAE}=180^\\circ-52^\\circ-40^\\circ=88^\\circ.$",
+    "Định lí sin trong tam giác $MAE{:}$ $MA=\\dfrac{ME\\cdot\\sin\\widehat{AEM}}{\\sin\\widehat{MAE}}=\\dfrac{50\\cdot\\sin40^\\circ}{\\sin88^\\circ}\\approx32{,}2.$",
+    "Vậy $\\vec{F_2}$ có độ lớn khoảng 32,2 N."
+   ],
+   "alt": "Kiểm tra: tính thêm $MB=\\dfrac{50\\cdot\\sin52^\\circ}{\\sin88^\\circ}\\approx39{,}4.$ Theo phương của $\\vec{F_1}$ có $32{,}2\\cdot\\cos52^\\circ+39{,}4\\cdot\\cos40^\\circ\\approx50,$ đúng bằng độ lớn của $\\vec{F_1}.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ct10-nth-2425-tl1",
+   "t": "tl",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Giá trị lớn nhất của biểu thức trên miền nghiệm",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Biết cặp số $(x;y)$ là nghiệm của hệ bất phương trình $\\begin{cases}x\\ge0\\\\y\\ge-2\\\\x-y\\le3\\\\2x+3y\\le12.\\end{cases}$<br>Tìm giá trị lớn nhất của biểu thức ${F(x;y)=7x-2y}.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$27,$ đạt được khi $x=\\dfrac{21}5,$ $y=\\dfrac65.$",
+     "steps": [
+      "Vẽ bốn đường thẳng ${x=0},$ ${y=-2},$ ${x-y=3},$ ${2x+3y=12}$ rồi gạch bỏ các phần không thoả mãn, được miền nghiệm của hệ.",
+      "Miền nghiệm là miền tứ giác $ABCD$ với $A(0;-2),$ $B(0;4),$ $C\\left(\\dfrac{21}5;\\dfrac65\\right)\\!,$ $D(1;-2).$",
+      "${F(0;-2)=4};$ ${F(0;4)=-8};$ $F\\left(\\dfrac{21}5;\\dfrac65\\right)=27;$ ${F(1;-2)=11}.$",
+      "Giá trị lớn nhất của $F$ bằng $27,$ đạt được khi $x=\\dfrac{21}5,$ $y=\\dfrac65.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 27,
+     "donVi": null
+    }
+   ],
+   "hint": "$F$ đạt giá trị lớn nhất tại một đỉnh của miền nghiệm. Tìm toạ độ các đỉnh bằng cách giải hệ hai phương trình.",
+   "alt": "Tìm đỉnh $C{:}$ ${x-y=3}$ và ${2x+3y=12}$ cho ${5x=21}.$ Hay quên dòng ${y\\ge-2}$ nên bỏ sót đỉnh $D.$"
+  },
+  {
+   "id": "ct10-nth-2425-tl2",
+   "t": "tl",
+   "topic": "Vectơ",
+   "dang": "10B10",
+   "tenDang": "Điểm trên đường thẳng thoả mãn điều kiện vuông góc; phân tích vectơ",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Câu này gồm hai ý độc lập.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Trong mặt phẳng toạ độ $Oxy,$ cho ba điểm $A(1;3),$ $B(2;1),$ $C(-7;4).$ Tìm toạ độ điểm $M$ nằm trên đường thẳng $BC$ sao cho tam giác $AMB$ vuông tại $A.$",
+     "diem": 0.5,
+     "dapAn": "$M(-1;2).$",
+     "steps": [
+      "${\\overrightarrow{BC}=(-9;3)}.$ $M$ nằm trên đường thẳng $BC$ nên ${\\overrightarrow{BM}=t\\overrightarrow{BC}},$ suy ra $M(2-9t;\\ 1+3t).$",
+      "$\\overrightarrow{AM}=(1-9t;\\ -2+3t),$ ${\\overrightarrow{AB}=(1;-2)}.$ Tam giác $AMB$ vuông tại $A$ nên ${\\overrightarrow{AM}\\cdot\\overrightarrow{AB}=0}.$",
+      "${(1-9t)}-2(-2+3t)=0\\Leftrightarrow5-15t=0\\Leftrightarrow t=\\dfrac13.$",
+      "Vậy $M(-1;2).$"
+     ],
+     "cham": [
+      0,
+      0.25,
+      0,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Cho hình bình hành $ABCD$ có tâm là $O,$ $M$ là một điểm trên cạnh $BC$ sao cho ${3MB=4MC}.$ Hãy phân tích vectơ $\\overrightarrow{OM}$ theo hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AD}.$",
+     "diem": 0.5,
+     "dapAn": "$\\overrightarrow{OM}=\\dfrac12\\overrightarrow{AB}+\\dfrac1{14}\\overrightarrow{AD}.$",
+     "steps": [
+      "$M$ thuộc cạnh $BC$ và ${3MB=4MC}$ nên $\\overrightarrow{BM}=\\dfrac47\\overrightarrow{BC}=\\dfrac47\\overrightarrow{AD}.$",
+      "$\\overrightarrow{AM}=\\overrightarrow{AB}+\\overrightarrow{BM}=\\overrightarrow{AB}+\\dfrac47\\overrightarrow{AD}.$",
+      "$O$ là trung điểm của $AC$ nên $\\overrightarrow{AO}=\\dfrac12\\overrightarrow{AC}=\\dfrac12\\overrightarrow{AB}+\\dfrac12\\overrightarrow{AD}.$",
+      "$\\overrightarrow{OM}=\\overrightarrow{AM}-\\overrightarrow{AO}=\\dfrac12\\overrightarrow{AB}+\\dfrac1{14}\\overrightarrow{AD}.$"
+     ],
+     "cham": [
+      0,
+      0.25,
+      0,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý a): đặt ${\\overrightarrow{BM}=t\\overrightarrow{BC}}$ rồi dùng điều kiện ${\\overrightarrow{AM}\\cdot\\overrightarrow{AB}=0}.$ Ý b): ${\\overrightarrow{OM}=\\overrightarrow{AM}-\\overrightarrow{AO}},$ trong đó $\\overrightarrow{AO}$ bằng nửa $\\overrightarrow{AC}.$",
+   "alt": "Ý a), cách khác: gọi $M(x;y)$ thì $M$ thuộc $BC$ cho ${x+3y=5},$ vuông tại $A$ cho ${x-2y=-5}.$ Ý b): đoạn $BC$ chia thành $7$ phần bằng nhau, $BM$ chiếm $4$ phần, nên $\\overrightarrow{BM}=\\dfrac47\\overrightarrow{BC}$ chứ không phải $\\dfrac43\\overrightarrow{BC}.$"
+  }
+ ],
+ "luuY": "Tờ đề ghi Sở GD-ĐT Quảng Nam vì thi trước khi Quảng Nam sáp nhập vào Đà Nẵng. Đề chỉ ghi điểm phần tự luận (2 điểm). Phần trắc nghiệm nhiều lựa chọn lấy 4 điểm như đề Toán 11 và Toán 12 cùng đợt thi của trường, tức là mỗi câu một phần ba điểm; web tính mỗi câu 0,25 điểm rồi quy về thang 10 nên điểm máy chấm có thể lệch nhẹ. Câu 12 trắc nghiệm: đề gốc hỏi “bất phương trình nào là bất phương trình bậc nhất hai ẩn” nhưng bốn phương án là bốn hệ, ở đây sửa thành “hệ bất phương trình”. Câu 2 tự luận trường chia điểm theo bước 0,125, ở đây gộp thành bước 0,25 để tự chấm."
+}

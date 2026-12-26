@@ -756,7 +756,7 @@ const LOCKED = [
 ['#1d4ed8','#0f766e','#b45309','#7c3aed','#be123c','#0369a1'].forEach((color,k)=>EXAMS.push({id:`vact${k+1}`, kind:'vact', grade:12, ki:2, color, title:`V-ACT – Đề luyện số ${k+1}`, sub:'Phần Toán học', min:40, n:30, file:`/de/vact-${k+1}.json`, qs:[]}));
 /* Đề HSA: 35 câu trắc nghiệm, 15 câu điền đáp án là số nguyên hoặc phân số tối giản (q.ps là phân số viết dạng 'a/b'); câu 45–50 là hai chùm ba câu. */
 ['#178a52','#1d4ed8','#b45309','#7c3aed','#be123c'].forEach((color,k)=>EXAMS.push({id:`hsa-de${k+1}`, kind:'hsa', grade:12, ki:2, color, title:`HSA – Đề luyện số ${k+1}`, sub:'Toán học và xử lí số liệu', min:75, n:50, file:`/de/hsa-${k+1}.json`, qs:[]}));
-/* 33 đề cuối kì 1 chính thức. Đề gốc còn phần tự luận (tuLuan trong tệp đề): máy không chấm, sau khi nộp bài học sinh xem lời giải rồi tự chấm. Cuối mỗi dòng là điểm tự luận của đề, rồi đến số câu máy chấm nếu khác 18. */
+/* 35 đề cuối kì 1 chính thức. Đề gốc còn phần tự luận (tuLuan trong tệp đề): máy không chấm, sau khi nộp bài học sinh xem lời giải rồi tự chấm. Cuối mỗi dòng là điểm tự luận của đề, rồi đến số câu máy chấm nếu khác 18. */
 for(const [id, grade, color, title, sub, diemTL, n=18] of [
  ['ct10-lqd-2627', 10, '#1d4ed8', 'CK1 Toán 10 – Chuyên Lê Quý Đôn 2026–2027', 'Đề chính thức, mã 102 · THPT chuyên Lê Quý Đôn, Đà Nẵng', 3],
  ['ct10-hva-2627', 10, '#a21caf', 'CK1 Toán 10 – THPT Hòa Vang 2026–2027', 'Đề chính thức, mã 357 · THPT Hòa Vang, Đà Nẵng', 3],
@@ -769,6 +769,7 @@ for(const [id, grade, color, title, sub, diemTL, n=18] of [
  ['ct10-nt-2526', 10, '#0369a1', 'CK1 Toán 10 – THPT Nguyễn Trãi (Hội An) 2025–2026', 'Đề chính thức, mã 1001 · THPT Nguyễn Trãi – Hội An, Đà Nẵng', 3],
  ['ct10-qs-2526', 10, '#4d7c0f', 'CK1 Toán 10 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 3],
  ['ct10-qs-2425', 10, '#4338ca', 'CK1 Toán 10 – THPT Quế Sơn 2024–2025', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 2, 29],
+ ['ct10-nth-2425', 10, '#15803d', 'CK1 Toán 10 – THPT Núi Thành 2024–2025', 'Đề chính thức, mã 101 · THPT Núi Thành, Đà Nẵng', 2],
  ['ct11-lqd-2627', 11, '#4338ca', 'CK1 Toán 11 – Chuyên Lê Quý Đôn 2026–2027', 'Đề chính thức, mã 111 · THPT chuyên Lê Quý Đôn, Đà Nẵng', 3],
  ['ct11-tp-2627', 11, '#0f766e', 'CK1 Toán 11 – THPT Trần Phú 2026–2027', 'Đề chính thức, mã 238 · THPT Trần Phú, Đà Nẵng', 3],
  ['ct11-pct-2526', 11, '#1d4ed8', 'CK1 Toán 11 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 2.5],
@@ -781,6 +782,7 @@ for(const [id, grade, color, title, sub, diemTL, n=18] of [
  ['ct11-hva-2425', 11, '#b45309', 'CK1 Toán 11 – THPT Hòa Vang 2024–2025', 'Đề chính thức, mã 101 · THPT Hòa Vang, Đà Nẵng', 3],
  ['ct11-ppt-2425', 11, '#4338ca', 'CK1 Toán 11 – THPT Phạm Phú Thứ 2024–2025', 'Đề chính thức, mã 101 · THPT Phạm Phú Thứ, Đà Nẵng', 3, 16],
  ['ct11-qs-2425', 11, '#15803d', 'CK1 Toán 11 – THPT Quế Sơn 2024–2025', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 2, 29],
+ ['ct11-nth-2425', 11, '#0e7490', 'CK1 Toán 11 – THPT Núi Thành 2024–2025', 'Đề chính thức, mã 101 · THPT Núi Thành, Đà Nẵng', 2],
  ['ct12-lqd-2627', 12, '#1d4ed8', 'CK1 Toán 12 – Chuyên Lê Quý Đôn 2026–2027', 'Đề chính thức, mã 124 · THPT chuyên Lê Quý Đôn, Đà Nẵng', 3],
  ['ct12-tp-2627', 12, '#b45309', 'CK1 Toán 12 – THPT Trần Phú 2026–2027', 'Đề chính thức, mã 223 · THPT Trần Phú, Đà Nẵng', 3],
  ['ct12-tp-2526', 12, '#0f766e', 'CK1 Toán 12 – THPT Trần Phú 2025–2026', 'Đề chính thức · THPT Trần Phú, Đà Nẵng', 3],
