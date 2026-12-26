@@ -761,7 +761,7 @@ const LOCKED = [
 ['#1d4ed8','#0f766e','#b45309','#7c3aed','#be123c','#0369a1'].forEach((color,k)=>EXAMS.push({id:`vact${k+1}`, kind:'vact', grade:12, ki:2, color, title:`V-ACT – Đề luyện số ${k+1}`, sub:'Phần Toán học', min:40, n:30, file:`/de/vact-${k+1}.json`, qs:[]}));
 /* Đề HSA: 35 câu trắc nghiệm, 15 câu điền đáp án là số nguyên hoặc phân số tối giản (q.ps là phân số viết dạng 'a/b'); câu 45–50 là hai chùm ba câu. */
 ['#178a52','#1d4ed8','#b45309','#7c3aed','#be123c'].forEach((color,k)=>EXAMS.push({id:`hsa-de${k+1}`, kind:'hsa', grade:12, ki:2, color, title:`HSA – Đề luyện số ${k+1}`, sub:'Toán học và xử lí số liệu', min:75, n:50, file:`/de/hsa-${k+1}.json`, qs:[]}));
-/* 35 đề cuối kì 1 chính thức. Đề gốc còn phần tự luận (tuLuan trong tệp đề): máy không chấm, sau khi nộp bài học sinh xem lời giải rồi tự chấm. Cuối mỗi dòng là điểm tự luận của đề, rồi đến số câu máy chấm nếu khác 18. */
+/* 36 đề cuối kì 1 chính thức. Đề gốc còn phần tự luận (tuLuan trong tệp đề): máy không chấm, sau khi nộp bài học sinh xem lời giải rồi tự chấm. Cuối mỗi dòng là điểm tự luận của đề, rồi đến số câu máy chấm nếu khác 18. */
 for(const [id, grade, color, title, sub, diemTL, n=18] of [
  ['ct10-lqd-2627', 10, '#1d4ed8', 'CK1 Toán 10 – Chuyên Lê Quý Đôn 2026–2027', 'Đề chính thức, mã 102 · THPT chuyên Lê Quý Đôn, Đà Nẵng', 3],
  ['ct10-hva-2627', 10, '#a21caf', 'CK1 Toán 10 – THPT Hòa Vang 2026–2027', 'Đề chính thức, mã 357 · THPT Hòa Vang, Đà Nẵng', 3],
@@ -790,6 +790,7 @@ for(const [id, grade, color, title, sub, diemTL, n=18] of [
  ['ct11-nth-2425', 11, '#0e7490', 'CK1 Toán 11 – THPT Núi Thành 2024–2025', 'Đề chính thức, mã 101 · THPT Núi Thành, Đà Nẵng', 2],
  ['ct12-lqd-2627', 12, '#1d4ed8', 'CK1 Toán 12 – Chuyên Lê Quý Đôn 2026–2027', 'Đề chính thức, mã 124 · THPT chuyên Lê Quý Đôn, Đà Nẵng', 3],
  ['ct12-tp-2627', 12, '#b45309', 'CK1 Toán 12 – THPT Trần Phú 2026–2027', 'Đề chính thức, mã 223 · THPT Trần Phú, Đà Nẵng', 3],
+ ['ct12-nthien-2627', 12, '#0e7490', 'CK1 Toán 12 – THPT Nguyễn Thượng Hiền 2026–2027', 'Đề chính thức, mã 102 · THPT Nguyễn Thượng Hiền, Đà Nẵng', 3],
  ['ct12-tp-2526', 12, '#0f766e', 'CK1 Toán 12 – THPT Trần Phú 2025–2026', 'Đề chính thức · THPT Trần Phú, Đà Nẵng', 3],
  ['ct12-hva-2526', 12, '#f2522e', 'CK1 Toán 12 – THPT Hòa Vang 2025–2026', 'Đề chính thức, mã 0101 · THPT Hòa Vang, Đà Nẵng', 3],
  ['ct12-nt-2526', 12, '#0369a1', 'CK1 Toán 12 – THPT Nguyễn Trãi (Hội An) 2025–2026', 'Đề chính thức, mã 0101 · THPT Nguyễn Trãi – Hội An, Đà Nẵng', 3],
@@ -1252,9 +1253,13 @@ function confirmSubmit(){
 }
 
 /* ---------- Chấm điểm theo cấu trúc BGD ---------- */
-const TFPTS = [0,0.1,0.25,0.5,1];
+const TFPTS = [0,0.1,0.25,0.5,1];   // phần điểm của câu đúng sai khi đúng 0, 1, 2, 3, 4 ý
+/* Điểm tối đa của một câu. Đề có khoá diem {tn, ds, tln} thì lấy điểm cả phần chia đều cho số câu của phần đó, ví dụ 12 câu 4 điểm là 1/3 điểm mỗi câu.
+   Câu nào có điểm riêng thì ghi diem ngay ở câu đó. Đề không khai báo thì theo thang của Bộ: 0,25; 1; 0,5. */
+const PHAN = {mc:'tn', tf:'ds', sa:'tln'};
+const diemToiDa = (e,q) => q.diem || (e.diem && e.diem[PHAN[q.t]] ? e.diem[PHAN[q.t]]/e.qs.filter(x=>x.t===q.t).length : {mc:0.25, tf:1, sa:0.5}[q.t]);
 const num = s => { if(s===null||s===undefined) return NaN; const t=String(s).trim().replace(/\s/g,'').replace('−','-').replace(/,/g,'.'), p=t.split('/'); if(p.length===2 && p[0]!=='' && p[1]!=='') return Number(p[0])/Number(p[1]); return t===''?NaN:Number(t); };
-function grade(q,a,tron){
+function grade(q,a,tron,max,tyLe=TFPTS){
   if(tron){   // TSA, V-ACT, HSA: mỗi câu 1 điểm, phải đúng trọn vẹn cả câu
     const x = {max:1, blank:Array.isArray(a) ? a.every(v=>v===null) : a===null||a===''};
     if(q.t==='mc') x.ok = a===q.a;
@@ -1264,18 +1269,25 @@ function grade(q,a,tron){
     else { x.nRight = q.s.filter((s,k)=>a[k]===s.a).length; x.ok = x.nRight===q.s.length; }
     x.pts = x.ok?1:0; return x;
   }
-  if(q.t==='mc') return {pts:a===q.a?0.25:0, max:0.25, ok:a===q.a, blank:a===null};
-  if(q.t==='sa') { const ok = Math.abs(num(a)-q.a)<1e-9; return {pts:ok?0.5:0, max:0.5, ok, blank:a===null||a===''}; }
+  if(q.t==='mc') return {pts:a===q.a?max:0, max, ok:a===q.a, blank:a===null};
+  if(q.t==='sa') { const ok = Math.abs(num(a)-q.a)<1e-9; return {pts:ok?max:0, max, ok, blank:a===null||a===''}; }
   const n = q.s.filter((s,k)=>a[k]===s.a).length;
-  return {pts:TFPTS[n], max:1, ok:n===4, nRight:n, blank:a.every(v=>v===null)};
+  return {pts:tyLe[n]*max, max, ok:n===4, nRight:n, blank:a.every(v=>v===null)};
 }
 function tinhKq(e, ans){
-  const g = e.qs.map((q,k)=>grade(q,ans[k],tronCau(e)));
+  const g = e.qs.map((q,k)=>grade(q,ans[k],tronCau(e),diemToiDa(e,q),e.diem&&e.diem.dsTyLe));
   const raw = g.reduce((s,x)=>s+x.pts,0), max = g.reduce((s,x)=>s+x.max,0);
   const score = Math.round(raw/max*10*100)/100;
   const topics = {};
   e.qs.forEach((q,k)=>{ const t=topics[q.topic]||(topics[q.topic]={p:0,m:0}); t.p+=g[k].pts; t.m+=g[k].max; });
   return {e, ans, g, score, topics};
+}
+// Điểm từng phần theo thang của đề chính thức, chưa quy về thang 10
+function theoThang(e,g){
+  if(!coTL(e)) return '';
+  const cong = t => e.qs.reduce((o,q,k)=>!t||q.t===t?[o[0]+g[k].pts,o[1]+g[k].max]:o,[0,0]), ghi = ([p,m]) => `${fmt(p)}/${fmt(m)}`;
+  const phan = [['mc','trắc nghiệm'],['tf','đúng sai'],['sa','trả lời ngắn']].filter(([t])=>e.qs.some(q=>q.t===t)).map(([t,ten])=>`${ten} ${ghi(cong(t))}`).join(', ');
+  return `<p class="small muted" style="margin:8px 0 0">Theo thang điểm của đề: ${phan}. Cộng lại được <b style="color:var(--ink)">${ghi(cong())} điểm</b>. Số điểm ở trên là số này quy về thang 10.</p>`;
 }
 function submit(auto){
   closeModal(); clearInterval(tick);
@@ -1317,6 +1329,7 @@ function renderResult(){
     <div class="big">${fmt(score)}</div>
     <div class="muted">điểm / 10${tronCau(e)?` · đúng ${g.filter(x=>x.ok).length}/${g.length} câu`:''} · ${mm} phút ${ss} giây</div>
     <p style="margin:12px 0 0;font-weight:600">${msg}</p>
+    ${theoThang(e,g)}
     ${coTL(e)?`<p class="small muted" style="margin:8px 0 0">${tlNhac(e)}, <a href="#tuluan">xem ở cuối trang</a>.${e.dapAn&&e.dapAn.nguon==='tu-giai'?' Đáp án do web tự giải, không phải đáp án công bố của trường.':''}</p>`:''}
     <button class="btn" style="margin-top:14px" data-card="exam">${ICON.share}Chia sẻ kết quả</button>
   </div>
