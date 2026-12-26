@@ -21,6 +21,7 @@ Trong thư mục này có:
 | `api/chat.js` | Máy chủ nhỏ gọi AI trên Cloudflare. Khoá AI nằm ở đây, trình duyệt không thấy được |
 | `api/_kien-thuc.js` | Tự nhận kì 1, kì 2 theo ngày và chọn thẻ phương pháp cho Crush |
 | `the-phuong-phap/` | Thẻ phương pháp: cách giải từng dạng theo khối, kì |
+| `api/bao-loi.js` | Nhận lời báo lỗi đề của học sinh, lưu vào Supabase và gửi thư cho thầy |
 | `api/config.js` | Báo cho trang web biết đã bật đăng nhập và AI chưa |
 | `api/_supabase.js` | Địa chỉ và khoá công khai của kho Supabase |
 | `api/_cors.js` | Cho phép trang ở crushtoan.web.app và crushtoan.github.io gọi máy chủ Vercel |
@@ -127,6 +128,19 @@ Kho đã tạo từ trước phải chạy thêm phần cuối của `supabase-s
 - **Bỏ quyền giáo viên**: Supabase → **Table Editor → teachers**, xoá dòng đó.
 - **Sao lưu**: gói miễn phí không tự sao lưu, nên thỉnh thoảng bấm "Tải danh sách về Excel".
 - Điểm do máy học sinh chấm rồi gửi lên. Em rành kĩ thuật có thể gửi điểm giả, nên đừng dùng để lấy điểm chính thức.
+
+## Học sinh báo lỗi đề
+
+Sau khi nộp bài, dưới mỗi câu có nút **Báo lỗi câu này**, cuối trang có nút **Báo lỗi cho thầy**. Học sinh không cần đăng nhập. Lời báo đi hai đường:
+
+- **Trên web**: **Hồ sơ → Học sinh báo lỗi đề** (hoặc `/?muc=bao-loi`), gom theo từng câu, xem được đề, đáp án, lời giải rồi bấm **Đã xử lí**. Kho đã tạo từ trước phải chạy thêm phần cuối của `supabase-setup.sql`, từ dòng "Học sinh báo lỗi đề".
+- **Qua email** (không bắt buộc), nhờ Resend miễn phí:
+  1. Vào **resend.com**, tạo tài khoản bằng **chính email muốn nhận thư**. Chưa có tên miền riêng thì Resend chỉ gửi được tới email này.
+  2. Mở **API Keys → Create API Key**, quyền **Sending access**, chép khoá.
+  3. Vercel → **Settings → Environment Variables**, thêm `RESEND_API_KEY` (khoá vừa chép) và `MAIL_BAO_LOI` (email nhận thư), rồi **Deployments → … → Redeploy**.
+  4. Thư đầu tiên có thể rơi vào Spam, bấm "Không phải thư rác".
+
+Địa chỉ email chỉ nằm trong biến trên Vercel, học sinh không thấy. **Đừng ghi email vào mã**, vì kho này ai cũng xem được. Thư không ghi tên học sinh, xem tên trên web. Mỗi người gửi tối đa 30 lời báo mỗi ngày; quá 80 lời báo một ngày thì web thôi gửi thư, chỉ lưu vào kho.
 
 ## Bản điện thoại và bản máy tính
 
@@ -242,7 +256,7 @@ Bấm vào mục nào thì địa chỉ trên trình duyệt đổi theo mục �
 
 - `/?muc=ky-thi`, `/?muc=thpt`, `/?muc=danh-gia-nang-luc`, `/?muc=tuyen-sinh-10`, `/?muc=kiem-tra`
 - `/?muc=kiem-tra/toan-10`, `/?muc=kiem-tra/toan-10/cuoi-ki-1` (đổi lớp, đổi `giua`/`cuoi`, đổi kì)
-- `/?muc=hoi-crush`, `/?muc=ho-so`, `/?muc=danh-sach-hoc-sinh` (chỉ thầy vào được)
+- `/?muc=hoi-crush`, `/?muc=ho-so`, `/?muc=danh-sach-hoc-sinh`, `/?muc=bao-loi` (hai mục cuối chỉ thầy vào được)
 
 Danh sách này là `const MUC` trong `index.html`. Link đã gửi đi rồi thì đừng đổi chữ.
 
