@@ -245,3 +245,10 @@ end $$;
 revoke execute on function public.gui_bao_loi(uuid, jsonb) from public, anon, authenticated;
 grant execute on function public.gui_bao_loi(uuid, jsonb) to anon, authenticated;
 notify pgrst, 'reload schema';
+
+/* ---------- Bài làm để học sinh xem lại ----------
+   Kho đã tạo từ trước chỉ cần chạy từ đây đến hết tệp. Chạy lại nhiều lần không mất dữ liệu.
+   Chỉ là các câu trả lời em đã chọn, không có ảnh. Khách không đăng nhập thì bài làm chỉ nằm trên máy của em. */
+alter table public.results add column if not exists bai jsonb check (pg_column_size(bai) <= 4000);
+grant update (bai) on public.results to authenticated;
+notify pgrst, 'reload schema';

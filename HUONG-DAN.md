@@ -123,7 +123,7 @@ Có khoá này thì gặp bài phải tính toán, Crush hỏi các mẫu AI l�
 
 Kho đã tạo từ trước phải chạy thêm phần cuối của `supabase-setup.sql` (từ dòng "Điểm tự luận tự chấm và điểm của khách không đăng nhập") thì mới có hai loại điểm này. Chưa chạy thì web vẫn dùng bình thường.
 
-- **Lưu những gì**: họ tên, lớp, trường (nếu ghi), tỉnh hoặc thành phố, email, lần vào gần nhất, điểm. Không lưu số điện thoại, địa chỉ nhà. Khi đăng kí, em phải xác nhận mình và bố mẹ đồng ý.
+- **Lưu những gì**: họ tên, lớp, trường (nếu ghi), tỉnh hoặc thành phố, email, lần vào gần nhất, điểm, các câu trả lời trong bài đã nộp. Không lưu số điện thoại, địa chỉ nhà. Khi đăng kí, em phải xác nhận mình và bố mẹ đồng ý.
 - **Em quên mật khẩu**: web chưa gửi thư lấy lại được, thầy cô bấm tên em → **Đặt lại mật khẩu** rồi gửi mật khẩu mới cho em.
 - **Bỏ quyền giáo viên**: Supabase → **Table Editor → teachers**, xoá dòng đó.
 - **Sao lưu**: gói miễn phí không tự sao lưu, nên thỉnh thoảng bấm "Tải danh sách về Excel".
@@ -141,6 +141,14 @@ Sau khi nộp bài, dưới mỗi câu có nút **Báo lỗi câu này**, cuối
   4. Thư đầu tiên có thể rơi vào Spam, bấm "Không phải thư rác".
 
 Địa chỉ email chỉ nằm trong biến trên Vercel, học sinh không thấy. **Đừng ghi email vào mã**, vì kho này ai cũng xem được. Thư không ghi tên học sinh, xem tên trên web. Mỗi người gửi tối đa 30 lời báo mỗi ngày; quá 80 lời báo một ngày thì web thôi gửi thư, chỉ lưu vào kho.
+
+## Điểm của đề có tự luận và xem lại bài làm
+
+- **Nộp bài xong** chỉ có điểm trắc nghiệm theo thang của đề, ví dụ 5,5/7, không quy về thang 10. Em tự chấm tự luận rồi bấm **Chấm xong, xem điểm tổng** thì mới có điểm trên thang 10. Danh sách học sinh và tệp Excel cũng tính như vậy: bài chưa tự chấm xong không tính vào cao nhất, trung bình.
+- Trong kho, cột `score` vẫn là điểm máy chấm quy về thang 10 (để bài cũ và bài mới giống nhau); web đổi lại theo thang của đề khi hiện. Đừng đọc thẳng cột này làm điểm của em.
+- **Xem lại bài làm**: ở Kỳ thi, mục Đề thi em đã làm, và ở Hồ sơ, mục Lịch sử làm bài. Có câu trả lời của em, đáp án, lời giải và phần tự luận đã tích. Bài nộp trước ngày có tính năng này không lưu câu trả lời nên chỉ còn điểm và phần tự luận.
+- Em có tài khoản đổi máy vẫn xem lại được, sau khi kho chạy đoạn cuối của `supabase-setup.sql` (từ dòng "Bài làm để học sinh xem lại"). Chưa chạy thì bài làm chỉ nằm trên máy đã làm; chạy xong thì web tự gửi nốt lên.
+- Đề vào 10 nộp ảnh: chỉ giữ lần làm gần nhất, trên máy của em.
 
 ## Bản điện thoại và bản máy tính
 
