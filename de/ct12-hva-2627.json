@@ -1,0 +1,580 @@
+{
+ "id": "ct12-hva-2627",
+ "kind": "ck",
+ "grade": 12,
+ "ki": 1,
+ "color": "#f2522e",
+ "title": "CK1 Toán 12 – THPT Hòa Vang 2026–2027",
+ "sub": "Đề chính thức, mã 485 · THPT Hòa Vang, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Hòa Vang, Đà Nẵng",
+ "namHoc": "2026–2027",
+ "maDe": "485",
+ "dapAn": {
+  "nguon": "tu-giai",
+  "ghiChu": "Đáp án và lời giải tự giải, không phải đáp án công bố của trường."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ct12-hva-2627-tn1",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B3",
+   "tenDang": "Tiệm cận ngang của đồ thị hàm phân thức",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Đồ thị hàm số ${y=\\dfrac{2x-1}{x+1}}$ có đường tiệm cận ngang là đường thẳng",
+   "o": [
+    "${x=2}.$",
+    "${y=2}.$",
+    "${x=-1}.$",
+    "${y=1}.$"
+   ],
+   "a": 1,
+   "hint": "Tiệm cận ngang có dạng ${y=y_0},$ với $y_0$ là giới hạn của hàm số khi ${x\\to±\\infty}.$",
+   "steps": [
+    "${\\displaystyle\\lim_{x\\to±\\infty}\\dfrac{2x-1}{x+1}=2}$ nên tiệm cận ngang là đường thẳng ${y=2}.$ Chọn **B**."
+   ],
+   "alt": "Phương án C là tiệm cận đứng. Phương án A có đúng số $2$ nhưng ${x=2}$ là đường thẳng đứng."
+  },
+  {
+   "id": "ct12-hva-2627-tn2",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "12B9",
+   "tenDang": "Giá trị đại diện của nhóm",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Giá trị đại diện $c_i$ của nhóm ${[a_i;a_{i+1})}$ trong mẫu số liệu ghép nhóm được tính bằng công thức nào dưới đây?",
+   "o": [
+    "$c_i=\\sqrt{a_i\\cdot a_{i+1}}.$",
+    "${c_i=\\dfrac{a_i+a_{i+1}}2}.$",
+    "${c_i=a_i+a_{i+1}}.$",
+    "${c_i=a_{i+1}-a_i}.$"
+   ],
+   "a": 1,
+   "hint": "Giá trị đại diện là số nằm chính giữa nhóm.",
+   "steps": [
+    "Giá trị đại diện là trung bình cộng của hai đầu mút: ${c_i=\\dfrac{a_i+a_{i+1}}2}.$ Chọn **B**."
+   ],
+   "alt": "Phương án D là độ dài của nhóm. Thử với nhóm $[20;40){:}$ số ở giữa là $30,$ còn ${40-20=20}.$"
+  },
+  {
+   "id": "ct12-hva-2627-tn3",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Toạ độ của hiệu hai vectơ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho hai vectơ ${\\vec a=(1;2;3)}$ và ${\\vec b=(-1;0;2)}.$ Toạ độ của vectơ ${\\vec a-\\vec b}$ là",
+   "o": [
+    "$(-2;-2;-1).$",
+    "$(2;2;5).$",
+    "$(2;2;1).$",
+    "$(0;2;5).$"
+   ],
+   "a": 2,
+   "hint": "Trừ từng toạ độ tương ứng, chú ý dấu trừ đứng trước số âm.",
+   "steps": [
+    "$\\vec a-\\vec b=(1+1;\\ 2-0;\\ 3-2)=(2;2;1).$ Chọn **C**."
+   ],
+   "alt": "Phương án D là ${\\vec a+\\vec b},$ phương án A là ${\\vec b-\\vec a}.$"
+  },
+  {
+   "id": "ct12-hva-2627-tn4",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Tích vô hướng theo toạ độ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho ${\\vec u=(2;-1;0)}$ và ${\\vec v=(1;3;-2)}.$ Tích vô hướng $\\vec u\\cdot\\vec v$ bằng",
+   "o": [
+    "$-5.$",
+    "$-1.$",
+    "$1.$",
+    "$5.$"
+   ],
+   "a": 1,
+   "hint": "Nhân từng cặp toạ độ tương ứng rồi cộng lại.",
+   "steps": [
+    "$\\vec u\\cdot\\vec v={2\\cdot1}+{(-1)\\cdot3}+{0\\cdot(-2)}={2-3}=-1.$ Chọn **B**."
+   ],
+   "alt": "Quên dấu trừ của $-1$ sẽ ra $5,$ là phương án D."
+  },
+  {
+   "id": "ct12-hva-2627-tn5",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "12B9",
+   "tenDang": "Khoảng biến thiên của mẫu số liệu ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Cho mẫu số liệu ghép nhóm về thời gian tự học ở nhà (phút) của một nhóm học sinh như bảng dưới. Khoảng biến thiên $R$ của mẫu số liệu trên là",
+   "fig": "<table class=\"qtb\"><tr><th>Thời gian (phút)</th><th>Số học sinh</th></tr><tr><th>[0; 20)</th><td>5</td></tr><tr><th>[20; 40)</th><td>15</td></tr><tr><th>[40; 60)</th><td>20</td></tr><tr><th>[60; 80)</th><td>10</td></tr></table>",
+   "figAlt": "Bảng số liệu. Thời gian (phút): [0; 20); [20; 40); [40; 60); [60; 80). Số học sinh: 5; 15; 20; 10.",
+   "o": [
+    "$80.$",
+    "$60.$",
+    "$20.$",
+    "$40.$"
+   ],
+   "a": 0,
+   "hint": "Lấy đầu mút phải của nhóm cuối trừ đầu mút trái của nhóm đầu.",
+   "steps": [
+    "${R=80-0=80}$ (phút). Chọn **A**."
+   ],
+   "alt": "Phương án B lấy nhầm đầu mút trái $60$ của nhóm cuối. Phương án C là độ dài của một nhóm."
+  },
+  {
+   "id": "ct12-hva-2627-tn6",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "12B6",
+   "tenDang": "Quy tắc trung điểm trong hình chóp có đáy là hình bình hành",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O.$ Mệnh đề nào sau đây là đúng?",
+   "o": [
+    "$\\overrightarrow{SA}+\\overrightarrow{SD}=\\overrightarrow{SB}+\\overrightarrow{SC}.$",
+    "$\\overrightarrow{OA}+\\overrightarrow{OB}=\\overrightarrow{OC}+\\overrightarrow{OD}.$",
+    "$\\overrightarrow{SA}+\\overrightarrow{SB}=\\overrightarrow{SC}+\\overrightarrow{SD}.$",
+    "${\\overrightarrow{SA}+\\overrightarrow{SC}=2\\overrightarrow{SO}}.$"
+   ],
+   "a": 3,
+   "hint": "$O$ là trung điểm của hai đường chéo $AC$ và $BD.$ Áp dụng quy tắc trung điểm cho đỉnh $S.$",
+   "steps": [
+    "$O$ là trung điểm của $AC$ nên ${\\overrightarrow{SA}+\\overrightarrow{SC}=2\\overrightarrow{SO}}.$ Chọn **D**."
+   ],
+   "alt": "Đẳng thức đúng phải ghép hai đỉnh đối diện: $\\overrightarrow{SA}+\\overrightarrow{SC}=\\overrightarrow{SB}+\\overrightarrow{SD}$ ${(=2\\overrightarrow{SO})}.$ Phương án A và C ghép hai đỉnh kề nhau nên sai."
+  },
+  {
+   "id": "ct12-hva-2627-tn7",
+   "t": "mc",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "12B2",
+   "tenDang": "Giá trị lớn nhất đọc từ bảng biến thiên",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ liên tục trên đoạn $[-1;3]$ và có bảng biến thiên như hình dưới. Giá trị lớn nhất của hàm số trên đoạn $[-1;3]$ bằng",
+   "fig": "<svg viewBox=\"0 0 320 152\" width=\"320\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"1\" width=\"318\" height=\"150\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"1\" y1=\"30\" x2=\"319\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"1\" y1=\"58\" x2=\"319\" y2=\"58\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"46\" y1=\"1\" x2=\"46\" y2=\"151\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"23\" y=\"20\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"23\" y=\"49\" text-anchor=\"middle\" font-size=\"14\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">f′(x)</text><text x=\"23\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">f(x)</text><text x=\"70\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"182\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"296\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"126\" y=\"49\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">+</text><text x=\"182\" y=\"49\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">0</text><text x=\"239\" y=\"49\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">−</text><text x=\"70\" y=\"142\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">−2</text><text x=\"182\" y=\"77\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">4</text><text x=\"296\" y=\"142\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">0</text><path d=\"M170.9 77 L165.8 83.8 L162.5 78.8Z\" fill=\"currentColor\"/><line x1=\"85.2\" y1=\"132\" x2=\"164.2\" y2=\"81.3\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M284.9 132 L276.5 130.5 L279.6 125.3Z\" fill=\"currentColor\"/><line x1=\"193.1\" y1=\"77\" x2=\"278\" y2=\"127.9\" stroke=\"currentColor\" stroke-width=\"1.4\"/></svg>",
+   "figAlt": "Bảng biến thiên. x: −1; 1; 3. f'(x) dương trên (−1;1), bằng 0 tại 1, âm trên (1;3). f(x): từ −2 tăng lên 4 tại x = 1 rồi giảm xuống 0 tại x = 3.",
+   "o": [
+    "$4.$",
+    "$0.$",
+    "$3.$",
+    "$-2.$"
+   ],
+   "a": 0,
+   "hint": "Tìm số lớn nhất ở hàng $f(x),$ không đọc ở hàng $x.$",
+   "steps": [
+    "Trên đoạn $[-1;3],$ $f(x)$ lớn nhất bằng $4,$ đạt tại ${x=1}.$ Chọn **A**."
+   ],
+   "alt": "Số $3$ ở phương án C nằm ở hàng $x,$ không phải là giá trị của hàm số."
+  },
+  {
+   "id": "ct12-hva-2627-tn8",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Độ dài đoạn thẳng trong không gian",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho hai điểm $A(1;-1;2)$ và $B(3;1;1).$ Độ dài đoạn thẳng $AB$ bằng",
+   "o": [
+    "$9.$",
+    "$5.$",
+    "$\\sqrt5.$",
+    "$3.$"
+   ],
+   "a": 3,
+   "hint": "Tính $\\overrightarrow{AB}$ trước, rồi lấy căn bậc hai của tổng bình phương các toạ độ.",
+   "steps": [
+    "${\\overrightarrow{AB}=(2;2;-1)}$ nên $AB=\\sqrt{2^2+2^2+(-1)^2}=\\sqrt9=3.$ Chọn **D**."
+   ],
+   "alt": "Phương án A quên lấy căn. Phương án C do tính tung độ của $\\overrightarrow{AB}$ là ${1-1=0}$ thay vì ${1-(-1)=2}.$"
+  },
+  {
+   "id": "ct12-hva-2627-tn9",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B4",
+   "tenDang": "Tâm đối xứng của đồ thị hàm số bậc ba",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Toạ độ tâm đối xứng của đồ thị hàm số ${y=x^3-3x^2+2}$ là",
+   "o": [
+    "$(1;2).$",
+    "$(0;2).$",
+    "$(1;0).$",
+    "$(-1;-2).$"
+   ],
+   "a": 2,
+   "hint": "Tâm đối xứng của đồ thị hàm số bậc ba có hoành độ là nghiệm của ${y''=0}.$",
+   "steps": [
+    "${y'=3x^2-6x},$ ${y''=6x-6};$ ${y''=0\\Leftrightarrow x=1}.$",
+    "$y(1)=1-3+2=0.$ Tâm đối xứng là $(1;0).$ Chọn **C**."
+   ],
+   "alt": "$(0;2)$ là điểm cực đại. Cách khác: hai điểm cực trị là $(0;2)$ và $(2;-2),$ trung điểm của chúng là $(1;0).$"
+  },
+  {
+   "id": "ct12-hva-2627-tn10",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "12B6",
+   "tenDang": "Hệ thức vectơ của trọng tâm tứ diện",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tứ diện $ABCD$ có trọng tâm $G.$ Mệnh đề nào sau đây là đúng?",
+   "o": [
+    "$\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD}=3\\overrightarrow{AG}.$",
+    "$\\overrightarrow{GA}+\\overrightarrow{GB}=\\overrightarrow{GC}+\\overrightarrow{GD}.$",
+    "$\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}+\\overrightarrow{GD}=\\vec0.$",
+    "$\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}=\\overrightarrow{GD}.$"
+   ],
+   "a": 2,
+   "hint": "Tứ diện có bốn đỉnh. Tổng các vectơ nối trọng tâm với bốn đỉnh bằng gì?",
+   "steps": [
+    "$G$ là trọng tâm của tứ diện $ABCD$ khi và chỉ khi $\\overrightarrow{GA}+\\overrightarrow{GB}+\\overrightarrow{GC}+\\overrightarrow{GD}=\\vec0.$ Chọn **C**."
+   ],
+   "alt": "Phương án A là bẫy: hệ số đúng là $4,$ tức là $\\overrightarrow{AB}+\\overrightarrow{AC}+\\overrightarrow{AD}=4\\overrightarrow{AG}.$ Hệ số $3$ chỉ đúng khi $G$ là trọng tâm của tam giác $BCD.$"
+  },
+  {
+   "id": "ct12-hva-2627-tn11",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "12B6",
+   "tenDang": "Quy tắc hình hộp",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình hộp $ABCD.A'B'C'D'.$ Vectơ ${\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AA'}}$ bằng vectơ nào sau đây?",
+   "o": [
+    "$\\overrightarrow{AC}.$",
+    "$\\overrightarrow{A'C}.$",
+    "$\\overrightarrow{AD'}.$",
+    "$\\overrightarrow{AC'}.$"
+   ],
+   "a": 3,
+   "hint": "Ba vectơ chung gốc $A$ nằm trên ba cạnh của hình hộp. Cộng ${\\overrightarrow{AB}+\\overrightarrow{AD}}$ trước.",
+   "steps": [
+    "${\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}}$ và $\\overrightarrow{AC}+\\overrightarrow{AA'}=\\overrightarrow{AC}+\\overrightarrow{CC'}=\\overrightarrow{AC'}.$ Chọn **D**."
+   ],
+   "alt": "$\\overrightarrow{AC}$ mới là tổng của hai vectơ đầu, $\\overrightarrow{AD'}$ là tổng của hai vectơ sau."
+  },
+  {
+   "id": "ct12-hva-2627-tn12",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Đọc khoảng đơn điệu từ bảng xét dấu đạo hàm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ có bảng xét dấu đạo hàm như hình dưới. Hàm số đã cho đồng biến trên khoảng nào dưới đây?",
+   "fig": "<svg viewBox=\"0 0 330 62\" width=\"330\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"1\" width=\"328\" height=\"60\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"1\" y1=\"30\" x2=\"329\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"46\" y1=\"1\" x2=\"46\" y2=\"61\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"23\" y=\"20\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"23\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">f′(x)</text><text x=\"68\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">−∞</text><text x=\"150\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"230\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"306\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">+∞</text><text x=\"109\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">+</text><text x=\"150\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">0</text><text x=\"190\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">−</text><text x=\"230\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">0</text><text x=\"268\" y=\"50\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">+</text></svg>",
+   "figAlt": "Bảng xét dấu. x: −∞; −1; 2; +∞. f'(x) dương trên (−∞;−1), bằng 0 tại −1, âm trên (−1;2), bằng 0 tại 2, dương trên (2;+∞).",
+   "o": [
+    "$(2;+\\infty).$",
+    "$(-\\infty;2).$",
+    "$(-1;2).$",
+    "$(-1;+\\infty).$"
+   ],
+   "a": 0,
+   "hint": "Hàm số đồng biến trên khoảng mà ${f'(x)\\gt0}.$",
+   "steps": [
+    "${f'(x)\\gt0}$ trên các khoảng $(-\\infty;-1)$ và $(2;+\\infty)$ nên hàm số đồng biến trên mỗi khoảng này.",
+    "Trong bốn phương án chỉ có $(2;+\\infty)$ phù hợp. Chọn **A**."
+   ],
+   "alt": "Khoảng $(-\\infty;2)$ và $(-1;+\\infty)$ đều chứa khoảng $(-1;2),$ là nơi ${f'(x)\\lt0},$ nên sai."
+  },
+  {
+   "id": "ct12-hva-2627-ds1",
+   "t": "tf",
+   "topic": "Vectơ",
+   "dang": "12B6",
+   "tenDang": "Góc, độ dài và tích vô hướng của vectơ trong hình lập phương",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a.$",
+   "s": [
+    {
+     "x": "Góc giữa hai vectơ $\\overrightarrow{AC}$ và $\\overrightarrow{A'D}$ bằng $60^\\circ.$",
+     "a": true,
+     "why": "${\\overrightarrow{A'D}=\\overrightarrow{B'C}}$ và ${\\overrightarrow{AC}=\\overrightarrow{A'C'}}.$ Tính theo ba vectơ gốc $A{:}$ $\\overrightarrow{AC}\\cdot\\overrightarrow{A'D}=\\left(\\overrightarrow{AB}+\\overrightarrow{AD}\\right)\\cdot\\left(\\overrightarrow{AD}-\\overrightarrow{AA'}\\right)=a^2.$ Hai vectơ cùng có độ dài $a\\sqrt2$ nên côsin của góc bằng ${\\dfrac{a^2}{2a^2}=\\dfrac12},$ góc bằng $60^\\circ.$"
+    },
+    {
+     "x": "$\\left|\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AA'}\\right|=a\\sqrt3.$",
+     "a": true,
+     "why": "Tổng đó bằng $\\overrightarrow{AC'},$ mà $AC'$ là đường chéo của hình lập phương nên có độ dài $a\\sqrt3.$"
+    },
+    {
+     "x": "Tích vô hướng ${\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=a^2}.$",
+     "a": false,
+     "why": "${AB\\perp AD}$ nên ${\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=0}.$"
+    },
+    {
+     "x": "Hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{D'C'}$ là hai vectơ bằng nhau.",
+     "a": true,
+     "why": "$\\overrightarrow{AB}=\\overrightarrow{DC}=\\overrightarrow{D'C'}$ (cùng hướng và cùng độ dài)."
+    }
+   ],
+   "hint": "Viết các vectơ theo $\\overrightarrow{AB},$ $\\overrightarrow{AD},$ $\\overrightarrow{AA'}.$ Ba vectơ này đôi một vuông góc và cùng có độ dài $a.$",
+   "alt": "Cách khác cho ý a): ${\\overrightarrow{A'D}=\\overrightarrow{B'C}}$ nên góc cần tìm là góc giữa $\\overrightarrow{AC}$ và $\\overrightarrow{B'C},$ bằng $\\widehat{ACB'}.$ Tam giác $ACB'$ đều nên góc đó bằng $60^\\circ.$"
+  },
+  {
+   "id": "ct12-hva-2627-ds2",
+   "t": "tf",
+   "topic": "Thống kê",
+   "dang": "12B10",
+   "tenDang": "Phương sai, số trung bình, nhóm chứa tứ phân vị của mẫu số liệu ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Khảo sát thời gian tập thể dục mỗi ngày (phút) của một số người trưởng thành, ta thu được bảng phân bố tần số ghép nhóm sau:",
+   "fig": "<table class=\"qtb\"><tr><th>Thời gian (phút)</th><th>Số người</th></tr><tr><th>[0; 20)</th><td>5</td></tr><tr><th>[20; 40)</th><td>15</td></tr><tr><th>[40; 60)</th><td>15</td></tr><tr><th>[60; 80)</th><td>5</td></tr></table>",
+   "figAlt": "Bảng số liệu. Thời gian (phút): [0; 20); [20; 40); [40; 60); [60; 80). Số người: 5; 15; 15; 5.",
+   "s": [
+    {
+     "x": "Phương sai của mẫu số liệu ghép nhóm trên lớn hơn $300.$",
+     "a": false,
+     "why": "Giá trị đại diện: $10;$ $30;$ $50;$ $70,$ số trung bình là $40.$ Hai nhóm ngoài cùng có $10$ người, giá trị đại diện lệch $30$ so với số trung bình; hai nhóm giữa có $30$ người, lệch $10.$ Phương sai là $\\dfrac{10\\cdot30^2+30\\cdot10^2}{40}=300,$ không lớn hơn $300.$"
+    },
+    {
+     "x": "Số trung bình của mẫu số liệu ghép nhóm trên là $35$ phút.",
+     "a": false,
+     "why": "Các tần số đối xứng qua mốc $40$ nên ${\\overline x=40}$ (phút)."
+    },
+    {
+     "x": "Nhóm chứa tứ phân vị thứ nhất là nhóm $[20;40).$",
+     "a": true,
+     "why": "${\\dfrac n4=10}.$ Tần số tích luỹ: $5;$ $20;$ $35;$ $40.$ Vì ${5\\lt10\\le20}$ nên $Q_1$ thuộc nhóm $[20;40).$"
+    },
+    {
+     "x": "Cỡ mẫu của mẫu số liệu là ${n=40}.$",
+     "a": true,
+     "why": "$n=5+15+15+5=40.$"
+    }
+   ],
+   "hint": "Tính cỡ mẫu và số trung bình trước, sau đó mới tính phương sai.",
+   "alt": "Ý a) hỏi “lớn hơn $300\\text{”}.$ Phương sai đúng bằng $300$ nên mệnh đề sai, phải tính ra số cụ thể, không ước lượng."
+  },
+  {
+   "id": "ct12-hva-2627-tln1",
+   "t": "sa",
+   "topic": "Thống kê",
+   "dang": "12B9",
+   "tenDang": "Khoảng tứ phân vị của mẫu số liệu ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Cho mẫu số liệu ghép nhóm về thời gian hoàn thành một bài kiểm tra (phút) của $40$ học sinh như bảng dưới. Tìm khoảng tứ phân vị của mẫu số liệu trên (làm tròn kết quả đến hàng phần chục).",
+   "fig": "<table class=\"qtb\"><tr><th>Thời gian (phút)</th><th>Số học sinh</th></tr><tr><th>[0; 20)</th><td>5</td></tr><tr><th>[20; 40)</th><td>15</td></tr><tr><th>[40; 60)</th><td>10</td></tr><tr><th>[60; 80)</th><td>10</td></tr></table>",
+   "figAlt": "Bảng số liệu. Thời gian (phút): [0; 20); [20; 40); [40; 60); [60; 80). Số học sinh: 5; 15; 10; 10.",
+   "a": 33.3,
+   "hint": "Tính $\\dfrac n4$ và $\\dfrac{3n}4,$ dò tần số tích luỹ $5;$ $20;$ $30;$ $40$ để biết $Q_1,$ $Q_3$ thuộc nhóm nào.",
+   "steps": [
+    "${\\dfrac n4=10}$ nên $Q_1$ thuộc nhóm $[20;40){:}$ $Q_1=20+\\dfrac{10-5}{15}\\cdot20={\\dfrac{80}3}.$",
+    "${\\dfrac{3n}4=30}$ nên $Q_3$ thuộc nhóm $[40;60){:}$ $Q_3=40+\\dfrac{30-20}{10}\\cdot20=60.$",
+    "$\\Delta_Q=60-\\dfrac{80}3={\\dfrac{100}3}\\approx33{,}3$ (phút)."
+   ],
+   "alt": "$\\dfrac{3n}4=30$ đúng bằng tần số tích luỹ của nhóm $[40;60)$ nên $Q_3$ là đầu mút phải của nhóm này."
+  },
+  {
+   "id": "ct12-hva-2627-tln2",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B7",
+   "tenDang": "Toạ độ tâm của hình hộp",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình hộp $ABCD.A'B'C'D'$ có các đỉnh $A(0;0;0),$ $B(2;0;0),$ $D(0;4;0)$ và $A'(0;0;6).$ Gọi $I$ là tâm của hình hộp đó. Hãy tìm cao độ của điểm $I.$",
+   "a": 3,
+   "hint": "Tâm của hình hộp là trung điểm của đường chéo $AC'.$ Tìm toạ độ $C'$ bằng quy tắc hình hộp.",
+   "steps": [
+    "$\\overrightarrow{AC'}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AA'}=(2;4;6)$ nên $C'(2;4;6).$",
+    "$I$ là trung điểm của $AC'$ nên $I(1;2;3).$ Cao độ của $I$ là $3.$"
+   ],
+   "alt": "Cao độ là toạ độ thứ ba $(z).$ Tâm của hình hộp nằm giữa hai đáy nên cao độ bằng một nửa của $6.$"
+  },
+  {
+   "id": "ct12-hva-2627-tln3",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Tìm tham số để hai vectơ vuông góc",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho hai vectơ ${\\vec a=(1;2;m)}$ và ${\\vec b=(2;-1;3)}.$ Tìm giá trị thực của $m$ để hai vectơ $\\vec a$ và $\\vec b$ vuông góc với nhau.",
+   "a": 0,
+   "hint": "Hai vectơ vuông góc khi tích vô hướng của chúng bằng $0.$",
+   "steps": [
+    "$\\vec a\\cdot\\vec b={1\\cdot2}+{2\\cdot(-1)}+{m\\cdot3}=3m.$",
+    "$\\vec a\\perp\\vec b\\Leftrightarrow3m=0\\Leftrightarrow m=0.$"
+   ],
+   "alt": "Đáp số $0$ vẫn phải ghi vào ô trả lời, đừng bỏ trống."
+  },
+  {
+   "id": "ct12-hva-2627-tln4",
+   "t": "sa",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B4",
+   "tenDang": "Tâm đối xứng của đồ thị hàm phân thức",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Biết tâm đối xứng của đồ thị hàm số ${y=\\dfrac{2x-3}{x-2}}$ là điểm $I(a;b).$ Tính tổng ${S=a+b}.$",
+   "a": 4,
+   "hint": "Tâm đối xứng là giao điểm của hai đường tiệm cận.",
+   "steps": [
+    "Đồ thị có tiệm cận đứng ${x=2}$ và tiệm cận ngang ${y=2}$ nên $I(2;2).$",
+    "Vậy ${S=2+2=4}.$"
+   ],
+   "alt": "Mẫu ${x-2=0}$ khi ${x=2},$ không phải ${x=-2}.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ct12-hva-2627-tl1",
+   "t": "tl",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "12B2",
+   "tenDang": "Giá trị lớn nhất, nhỏ nhất trên một đoạn",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số ${y=x-2\\ln x}$ trên đoạn $[1;e].$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "Giá trị lớn nhất bằng $1$ (khi ${x=1});$ giá trị nhỏ nhất bằng ${2-2\\ln2}$ (khi ${x=2}).$",
+     "steps": [
+      "${y'=1-\\dfrac2x=\\dfrac{x-2}x}.$",
+      "${y'=0\\Leftrightarrow x=2}$ (thuộc khoảng $(1;e)).$",
+      "${y(1)=1};$ $y(2)=2-2\\ln2\\approx0{,}614;$ $y(e)=e-2\\approx0{,}718.$",
+      "Vậy ${\\displaystyle\\max_{[1;e]}y=1}$ khi ${x=1}$ và ${\\displaystyle\\min_{[1;e]}y=2-2\\ln2}$ khi ${x=2}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Tính $y',$ giải ${y'=0}$ trên khoảng $(1;e)$ rồi so sánh ba giá trị. Nhớ ${\\ln1=0}$ và ${\\ln e=1}.$",
+   "alt": "$y(2)$ và $y(e)$ khá gần nhau nên phải tính ra số thập phân để so sánh."
+  },
+  {
+   "id": "ct12-hva-2627-tl2",
+   "t": "tl",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "12B5",
+   "tenDang": "Tối ưu lợi nhuận của đợt bán hàng nhiều tuần (thực tế)",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Một cơ sở thủ công sắp bán ra một mẫu đèn trang trí trong một đợt kéo dài $4$ tuần. Giá vốn mỗi chiếc là $36$ nghìn đồng. Giá bán là $x$ nghìn đồng ${(36\\lt x\\lt100)},$ được giữ cố định trong cả đợt. Qua khảo sát, cơ sở dự báo: tuần đầu tiên bán được ${10(100-x)}$ chiếc; từ tuần thứ hai, số đèn bán được mỗi tuần bằng một nửa số đèn bán được ở tuần ngay trước đó. Hỏi cơ sở nên định giá mỗi chiếc đèn bao nhiêu nghìn đồng để tổng lợi nhuận của đợt bán lớn nhất? Lợi nhuận lớn nhất đó là bao nhiêu triệu đồng?",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "Định giá $68$ nghìn đồng mỗi chiếc; lợi nhuận lớn nhất là $19{,}2$ triệu đồng.",
+     "steps": [
+      "Số đèn bán được trong $4$ tuần: $10(100-x)\\cdot\\left(1+\\dfrac12+\\dfrac14+\\dfrac18\\right)$ $=18{,}75(100-x)$ (chiếc).",
+      "Mỗi chiếc lãi ${x-36}$ (nghìn đồng) nên tổng lợi nhuận (nghìn đồng) là $L(x)=18{,}75(100-x)(x-36)$ với ${36\\lt x\\lt100}.$",
+      "$L'(x)=18{,}75(136-2x);$ $L'(x)=0\\Leftrightarrow x=68.$ Qua ${x=68},$ $L'(x)$ đổi dấu từ dương sang âm nên $L(x)$ lớn nhất tại ${x=68}.$",
+      "$L(68)={18{,}75\\cdot32\\cdot32}=19200$ (nghìn đồng), tức là $19{,}2$ triệu đồng."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 19.2,
+     "donVi": "triệu đồng"
+    }
+   ],
+   "hint": "Số đèn bán được qua bốn tuần lập thành cấp số nhân với công bội $\\dfrac12.$ Tính tổng số đèn trước, rồi nhân với tiền lãi của mỗi chiếc.",
+   "alt": "Thử lại: với giá $68$ nghìn đồng, bốn tuần bán được $320,$ $160,$ $80,$ $40$ chiếc, tổng $600$ chiếc, mỗi chiếc lãi $32$ nghìn đồng. Đề hỏi hai ý: giá bán và lợi nhuận, trả lời đủ cả hai."
+  },
+  {
+   "id": "ct12-hva-2627-tl3",
+   "t": "tl",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Đường bay ngắn nhất chạm mặt phẳng toạ độ (thực tế)",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Một toà nhà có bức tường phẳng thẳng đứng. Chọn hệ trục toạ độ $Oxyz$ (đơn vị trên mỗi trục là mét) sao cho bức tường nằm trong mặt phẳng $(Oyz),$ mặt đất là mặt phẳng $(Oxy),$ trục $Oz$ hướng thẳng đứng lên trên. Một thiết bị bay không người lái (drone) xuất phát từ vị trí $A(2;1;3),$ bay thẳng đến một điểm $M$ trên tường để gắn cảm biến đo độ rung, rồi bay thẳng đến trạm sạc đặt trên đỉnh một cột thẳng đứng cao 6 m, tại vị trí $B(4;7;6)$ (hình dưới). Để tiết kiệm pin, kĩ sư cần chọn điểm $M$ sao cho tổng quãng đường bay là ngắn nhất. Giả thiết: xem drone là một chất điểm; drone chuyển động thẳng đều trên mỗi đoạn $AM$ và $MB;$ bỏ qua thời gian tăng tốc, giảm tốc, ảnh hưởng của gió và không có vật cản trên đường bay.",
+   "fig": "<svg viewBox=\"0 0 372 318\" width=\"372\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M42 214 L274 214 L274 21.3 L42 21.3Z\" fill=\"currentColor\" fill-opacity=\"0.08\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M62.3 70.5 L88.4 70.5 L88.4 43.8 L62.3 43.8Z\" fill=\"currentColor\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M221.8 70.5 L247.9 70.5 L247.9 43.8 L221.8 43.8Z\" fill=\"currentColor\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"158\" y=\"37.7\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">Bức tường (Oyz)</text><path d=\"M337.8 214 L328.8 217.4 L328.8 210.6Z\" fill=\"currentColor\"/><line x1=\"42\" y1=\"214\" x2=\"328.8\" y2=\"214\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M42 4.9 L45.4 13.9 L38.6 13.9Z\" fill=\"currentColor\"/><line x1=\"42\" y1=\"214\" x2=\"42\" y2=\"13.9\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M143.6 301.1 L134.6 297.8 L139 292.7Z\" fill=\"currentColor\"/><line x1=\"42\" y1=\"214\" x2=\"136.8\" y2=\"295.3\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"71\" y1=\"214\" x2=\"101.8\" y2=\"240.4\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"72.8\" y1=\"240.4\" x2=\"101.8\" y2=\"240.4\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"245\" y1=\"214\" x2=\"306.6\" y2=\"266.8\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"103.6\" y1=\"266.8\" x2=\"306.6\" y2=\"266.8\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"101.8\" y1=\"240.4\" x2=\"101.8\" y2=\"178.9\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M291.6 260.2 L306.1 260.2 L321.6 273.4 L307.1 273.4Z\" fill=\"currentColor\" fill-opacity=\"0.5\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"306.6\" y1=\"266.8\" x2=\"306.6\" y2=\"143.8\" stroke=\"currentColor\" stroke-width=\"3.4\"/><line x1=\"101.8\" y1=\"178.9\" x2=\"129\" y2=\"132\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.1\"/><line x1=\"129\" y1=\"132\" x2=\"306.6\" y2=\"143.8\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.1\"/><line x1=\"88.8\" y1=\"175.9\" x2=\"114.8\" y2=\"175.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><ellipse cx=\"88.8\" cy=\"172.9\" rx=\"9\" ry=\"2.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><ellipse cx=\"114.8\" cy=\"172.9\" rx=\"9\" ry=\"2.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><ellipse cx=\"101.8\" cy=\"178.9\" rx=\"8\" ry=\"4.5\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"297.6\" y=\"135.8\" width=\"18\" height=\"16\" rx=\"2\" fill=\"var(--acc,#f2522e)\"/><circle cx=\"129\" cy=\"132\" r=\"3.6\" fill=\"currentColor\"/><text x=\"127\" y=\"123.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><text x=\"114.8\" y=\"196.9\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">A(2; 1; 3)</text><text x=\"320.6\" y=\"112.8\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">B(4; 7; 6)</text><text x=\"320.6\" y=\"128.8\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">trạm sạc</text><text x=\"29\" y=\"223.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><text x=\"73\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"245\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">7</text><text x=\"63.8\" y=\"248.4\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"94.6\" y=\"274.8\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">4</text><text x=\"334.8\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"29\" y=\"13.9\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">z</text><text x=\"126.6\" y=\"305.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text></svg>",
+   "figAlt": "Hệ trục Oxyz, bức tường nằm trong mặt phẳng Oyz, mặt đất là mặt phẳng Oxy. Drone ở A(2;1;3) bay thẳng đến điểm M trên tường rồi bay thẳng đến trạm sạc B(4;7;6) trên đỉnh cột.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Tìm toạ độ điểm $M.$",
+     "diem": null,
+     "dapAn": "$M(0;3;4).$",
+     "steps": [
+      "$A$ và $B$ có hoành độ dương nên nằm cùng phía đối với tường. Lấy $A'(-2;1;3)$ đối xứng với $A$ qua mặt phẳng $(Oyz)$ thì ${MA=MA'},$ do đó ${AM+MB}$ ${=A'M+MB}$ ${\\ge A'B}.$ Dấu bằng xảy ra khi $M$ là giao điểm của đoạn thẳng $A'B$ với $(Oyz).$",
+      "${\\overrightarrow{A'B}=(6;6;3)}.$ $M$ thuộc $A'B$ và ${x_M=0}$ nên ${\\overrightarrow{A'M}=\\dfrac26\\overrightarrow{A'B}}=(2;2;1).$ Vậy $M(0;3;4).$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Biết tốc độ của drone trên cả hai đoạn đường là $1{,}5$ m/s và dừng $20$ giây tại $M$ để gắn cảm biến. Tính thời gian ngắn nhất để drone hoàn thành nhiệm vụ (tính từ lúc rời $A$ đến khi tới $B).$",
+     "diem": null,
+     "dapAn": "$26$ giây.",
+     "steps": [
+      "Quãng đường bay ngắn nhất là $A'B=\\sqrt{6^2+6^2+3^2}=9$ (m).",
+      "Thời gian bay là ${9:1{,}5=6}$ (giây). Kể cả $20$ giây dừng tại $M,$ thời gian ngắn nhất là ${6+20=26}$ (giây)."
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 26,
+     "donVi": "giây"
+    }
+   ],
+   "hint": "Hai điểm $A,$ $B$ ở cùng phía với bức tường. Lấy điểm đối xứng của $A$ qua tường để biến đường gấp khúc thành đoạn thẳng.",
+   "alt": "Thử lại: $AM=\\sqrt{4+4+1}=3$ và $MB=\\sqrt{16+16+4}=6,$ tổng đúng bằng $9.$ Đừng quên cộng $20$ giây dừng ở ý b)."
+  }
+ ],
+ "luuY": "Đọc từ ảnh chụp đề có nét bút của học sinh. Phần tự luận đề chỉ ghi điểm của cả câu ($1{,}0),$ điểm từng ý và từng bước là chia tạm."
+}
