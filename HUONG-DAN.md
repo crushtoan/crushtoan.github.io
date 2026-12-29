@@ -273,10 +273,10 @@ Tải lại trang thì vẫn ở mục đang xem. Đang thi thì quay lại đú
 
 ## Tính điểm trung bình các môn
 
-Học sinh chọn lớp (6 đến 12), cấp 3 chọn thêm 4 môn, rồi nhập điểm đã có và điểm dự đoán. Web tính điểm trung bình từng môn, phẩy trung bình chung, mức học tập và cho biết các cột còn lại cần bao nhiêu điểm.
+Học sinh chọn lớp (6 đến 12), cấp 3 chọn thêm 4 môn, rồi nhập điểm đã có và điểm dự đoán. Web tính điểm trung bình từng môn, điểm trung bình các môn, mức học tập và cho biết các cột còn lại cần bao nhiêu điểm.
 
 - Công thức, số cột và các mức lấy theo Thông tư 22/2021/TT-BGDĐT. Bộ đổi quy định thì sửa `phKy`, `phNam`, `phMucGoc`; đổi danh sách môn thì sửa `PH_MON`, `PH_CHUNG`, `PH_CHON` trong `index.html`.
-- Phẩy trung bình chung chỉ để tham khảo. Danh hiệu Giỏi, Xuất sắc xét theo số môn từ 8,0 hoặc 9,0.
+- Điểm trung bình chung các môn chỉ để tham khảo. Danh hiệu Giỏi, Xuất sắc xét theo số môn từ 8,0 hoặc 9,0.
 - Điểm chỉ nằm trên máy học sinh, không gửi lên kho, thầy không xem được. Đăng xuất thì xoá.
 
 ## Photobook

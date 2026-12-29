@@ -378,37 +378,54 @@ html:has(body.exam-mode){overscroll-behavior-y:contain}
 #pbIn{display:none}
 @media print{body.in-anh{background:none}body.in-anh>*{display:none!important}body.in-anh>#pbIn{display:block!important;margin:0 auto;max-width:100%;max-height:98vh}}
 .pb-khung canvas{display:block;height:108px;max-width:100%;margin:0 auto 6px;box-shadow:0 0 0 1px var(--line)}
-/* tính điểm trung bình */
-.ph-lop{display:flex;flex-wrap:wrap;gap:8px}
-.ph-khay{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px}
-.ph-m{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border-radius:12px;background:var(--bg);border:2px solid transparent;position:relative}
-.ph-m .nm{font-size:14.5px}.ph-i{font-size:24px;line-height:1.2;flex:none}
-button.ph-m{border-color:var(--line);background:var(--card)}
-button.ph-m[aria-pressed=true]{border-color:var(--pri);background:var(--soft)}
-button.ph-m[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;font-weight:800;font-size:14px}
-.ph-dau{display:flex;align-items:center;justify-content:space-between;gap:10px}.ph-dau h1,.ph-dau h2{flex:1}
-.ph-dem{font-size:19px;padding:2px 12px;border-radius:99px;background:var(--accsoft);color:var(--acc)}.ph-dem.du{background:var(--oksoft);color:var(--ok)}
-#v-phay summary,.sheet summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}#v-phay summary::before,.sheet summary::before{content:"›";margin-right:8px;font-size:20px;line-height:1;color:var(--mut)}#v-phay [open]>summary::before,.sheet [open]>summary::before{transform:rotate(90deg)}
-.ph-tab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}
-.ph-tong{text-align:center;padding:20px 16px}
-.ph-vong{width:124px;height:124px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-size:46px;font-weight:800;letter-spacing:-.03em}
-.ph-tron{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:700}
-.m3{background:var(--ok);color:var(--card)}.m2{background:var(--pri);color:var(--pri-ink)}.m1{background:light-dark(#b8431f,#ff9a7f);color:var(--card)}.m0{background:var(--bad);color:var(--card)}.trong{background:var(--bg);color:var(--mut)}
-.ph-muc{margin-top:4px}
-.ph-r{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 0;min-height:74px}.ph-r+.ph-r{border-top:1px solid var(--line)}
-.ph-g{flex:1}.ph-g .nm{display:block}
-.ph-s{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:4px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
-.ph-s i{font-style:normal;font-weight:600;color:var(--ink)}.ph-s .ph-gk{padding:0 6px;border:1.5px solid var(--mut);border-radius:6px}.ph-s .ph-ck{padding:1px 7px;border-radius:6px;background:var(--ink);color:var(--bg)}
-.ph-s .ph-dd{text-decoration:underline dashed;text-underline-offset:3px;font-weight:500}
-.ph-mt{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
-.ph-tb{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px}
-.ph-in{width:72px;min-height:44px;text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:17px;font-weight:700;padding:0 4px}.ph-in.sai{border-color:var(--bad)}
-.ph-dk{list-style:none;margin:12px 0 8px;padding:0;display:grid;gap:8px;font-size:15px}.ph-dk li{display:flex;gap:8px}.ph-dk li>span:first-child{flex:none;width:16px;font-weight:800;color:var(--mut)}.ph-dk .ok>span:first-child{color:var(--ok)}.ph-dk .chua>span:first-child{color:var(--bad)}
-.ph-n{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;font-size:15px}.ph-n .chip{min-width:96px}.ph-n .tot{color:var(--ok)}.ph-n .xau{color:var(--bad)}
-.ph-bang{display:grid;grid-template-columns:minmax(0,1fr) 78px 78px;gap:8px;align-items:center;font-size:15px}.ph-bang>span:nth-child(-n+3){font-size:13px;font-weight:600;color:var(--mut);text-align:center}.ph-bang .ph-in{width:100%}.ph-bang small{color:var(--mut)}
-.ph-bang .ph-in:nth-child(3n){border-style:dashed;font-weight:500}
-.ph-cot{display:flex;align-items:center;gap:8px;margin:10px 0 2px}.ph-cot .meta{flex:1}.ph-cot .chip{min-width:44px;min-height:44px;padding:0;font-size:20px}.ph-cot .chip:disabled{opacity:.4}
-.ph-loi{margin:8px 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px}
+/* tính điểm trung bình: trình bày như sổ điểm điện tử */
+.ph-bia{background:light-dark(#1d4fd0,#22387f);color:#fff;border-radius:16px;padding:18px;margin-bottom:12px}
+.ph-bia h1{font-size:21px;margin:0;line-height:1.2}.ph-bia p{margin:4px 0 0;font-size:14.5px;opacity:.92}
+.ph-dau{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ph-doi{flex:none;min-height:40px;padding:0 14px;border-radius:10px;background:rgb(255 255 255/.16);color:#fff;font-weight:600;font-size:14px}
+.ph-the{background:var(--card);border-radius:14px;box-shadow:var(--sh);margin-bottom:12px;overflow:hidden}
+.ph-tt{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:8px 16px;background:var(--soft);color:var(--pri)}.ph-tt h2{margin:0;font-size:16.5px}
+.ph-nd{padding:14px 16px}
+.ph-dem{flex:none;font-size:14px}
+.ph-seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--bg)}
+.ph-seg button{min-height:40px;border-radius:9px;font-weight:600;font-size:15px;color:var(--mut);padding:0 8px}.ph-seg button[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
+.ph-tab{margin-top:16px;background:rgb(255 255 255/.16)}.ph-tab button{color:#fff}.ph-tab button[aria-pressed=true]{background:#fff;color:#1d4fd0}
+.ph-hang{display:grid;gap:4px}.ph-hang+.ph-hang{margin-top:12px}
+.ph-khay{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 24px}
+.ph-m{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 0;text-align:left;border-bottom:1px solid var(--line)}.ph-m:last-child{border-bottom:0}
+.ph-g{flex:1}.ph-g .nm,.ph-g .meta{display:block}.ph-m .nm{font-size:15px}
+.ph-i{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--pri)}.ph-i svg{width:22px;height:22px}
+.ph-tick{flex:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--mut);display:grid;place-items:center;font-weight:800;font-size:15px;color:transparent}
+.ph-m[aria-pressed=true] .ph-tick{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}.ph-m[aria-pressed=true] .ph-i{background:var(--pri);color:var(--pri-ink)}
+.ph-tiep{min-height:50px;margin:4px 0 12px}
+#v-phay summary,.sheet summary{cursor:pointer;font-weight:600;font-size:14.5px;min-height:40px;display:flex;align-items:center}#v-phay summary::before,.sheet summary::before{content:"›";margin-right:8px;font-size:20px;line-height:1;color:var(--mut)}#v-phay [open]>summary::before,.sheet [open]>summary::before{transform:rotate(90deg)}
+.ph-kq{display:grid;grid-template-columns:116px minmax(0,1fr);gap:8px 18px;align-items:center}.ph-kq>p{grid-column:1/-1;margin:0}
+.ph-vong{position:relative;width:116px;height:116px;display:flex;flex-direction:column;align-items:center;justify-content:center}.ph-vong svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ph-vong circle{fill:none;stroke:var(--bg);stroke-width:10}.ph-vong circle+circle{stroke:currentColor;stroke-linecap:round}.ph-vong.trong circle+circle{stroke:none}
+.ph-vong b{font-size:34px;line-height:1.05;letter-spacing:-.02em}.ph-vong span{font-size:13px;color:var(--mut)}
+.m3{color:var(--ok)}.m2{color:var(--pri)}.m1{color:light-dark(#a8590a,#f0ad55)}.m0{color:var(--bad)}.trong{color:var(--mut)}
+.ph-kq dl{margin:0}.ph-kq dl div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14.5px}.ph-kq dl div+div{border-top:1px solid var(--line)}.ph-kq dt{color:var(--mut)}.ph-kq dd{margin:0;text-align:right;font-weight:600}
+.ph-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) 40px 40px 46px;align-items:center;width:100%;min-height:50px;padding:0 6px 0 14px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+.ph-nam .ph-r{grid-template-columns:minmax(0,1fr) 56px 56px 72px}
+.ph-r:nth-child(odd){background:color-mix(in srgb,var(--bg) 55%,var(--card))}
+.ph-dc,.ph-r.ph-dc{min-height:44px;background:light-dark(#1d4fd0,#22387f);color:#fff;font-size:13px;font-weight:600;line-height:1.2}
+.ph-ten{text-align:left;font-weight:600;font-size:14.5px;line-height:1.3;padding:6px 6px 6px 0}.ph-dc .ph-ten{font-size:13px}
+.ph-tx{display:flex;flex-wrap:wrap;justify-content:center;gap:0 7px}.ph-r i,.ph-ghi i{font-style:normal}.ph-gop{grid-column:2/5;color:var(--mut);font-size:13.5px}
+.ph-dd{color:light-dark(#b3400f,#ff9f7f);text-decoration:underline dashed 1px;text-underline-offset:4px}
+.ph-tb{font-size:16px;font-weight:800}
+.ph-ghi{margin:0;padding:10px 14px 12px;border-top:1px solid var(--line)}
+.ph-n{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;font-size:15px}.ph-n+.ph-n{border-top:1px solid var(--line)}
+.ph-nho{flex:none;width:176px}.ph-nho button{min-height:36px;font-size:14px}
+.ph-in{flex:none;width:72px;min-height:44px;text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:17px;font-weight:700;padding:0 4px}.ph-in.sai{border-color:var(--bad)}
+.ph-dk{list-style:none;margin:4px 0 0;padding:0;font-size:14.5px}.ph-dk li{display:grid;grid-template-columns:minmax(0,1fr) auto 76px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.ph-dk b{text-align:right}
+.ph-tr{font-size:12.5px;font-weight:700;line-height:1.2;text-align:center;padding:5px 4px;border-radius:8px;background:var(--bg);color:var(--mut)}.ph-dk .ok .ph-tr{background:var(--oksoft);color:light-dark(#0f6b3e,#4fd18e)}.ph-dk .chua .ph-tr{background:var(--badsoft);color:var(--bad)}
+.ph-goi{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:14px}
+.ph-mh{display:flex;align-items:center;gap:12px;margin-bottom:12px}.ph-mh h2{margin:0}.ph-mt{text-align:center;min-width:56px}.ph-mt .meta{display:block;line-height:1.1}.ph-mt .ph-tb{font-size:26px;line-height:1.2}
+.ph-bang{display:grid;grid-template-columns:minmax(0,1fr) 44px 70px 70px;gap:6px 8px;align-items:center;font-size:15px}.ph-bang>span:nth-child(-n+4){font-size:13px;font-weight:600;color:var(--mut)}.ph-bang>span:nth-child(4n+2),.ph-bang>span:nth-child(-n+4):not(:first-child){text-align:center}.ph-bang .ph-in{width:100%}
+@media (max-width:359px){.ph-bang{grid-template-columns:minmax(0,1fr) 62px 62px;font-size:14px}.ph-bang>span:nth-child(4n+2){display:none}}
+.ph-bang .ph-in:nth-child(4n){border-style:dashed;color:light-dark(#b3400f,#ff9f7f)}
+.ph-cot{display:flex;align-items:center;gap:12px}.ph-cot button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);font-size:20px;font-weight:700;color:var(--pri)}.ph-cot button:disabled{opacity:.4}
+.ph-loi{margin:4px 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px}
 .ph-xoa{color:var(--bad);text-decoration:underline;font-size:inherit;min-height:32px;padding:0 4px}
 /* Màn hình lớn (máy tính, máy tính bảng xoay ngang). Dưới 1000px là bản điện thoại, không đổi gì.
    Các khung .pc-* chỉ có tác dụng trong mục này; trên điện thoại chúng coi như không tồn tại. */
@@ -473,8 +490,8 @@ body.exam-mode main{padding-top:20px}
 /* đấu toán, danh sách học sinh */
 #v-photo{max-width:720px;margin:0 auto}#v-photo .card{margin-bottom:16px}
 #v-photo:has(.pb-xong){max-width:940px}.pb-xong{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.pb-ra{max-height:calc(100dvh - 130px)}.pb-khung,.pb-xong .pb-mon{flex-wrap:wrap}.pb-doi{display:contents}.pb-giu{grid-row:1/span 2;top:calc(var(--top) + 20px);padding:0}.pb-giu .pb-ra{max-height:calc(100dvh - 130px)}.pb-xong{grid-template-rows:auto 1fr;row-gap:0!important}
-#v-phay{max-width:760px;margin:0 auto}#v-phay .card{margin-bottom:16px}#v-phay:has(.ph-luoi){max-width:none}
-.ph-luoi{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;align-items:start}.ph-trai{position:sticky;top:calc(var(--top) + 20px)}.ph-tab{max-width:400px}
+#v-phay{max-width:760px;margin:0 auto}#v-phay .ph-the{margin-bottom:16px}#v-phay .ph-bia{padding:24px 28px}#v-phay .ph-bia h1{font-size:28px}.ph-bd{display:flex;align-items:center;justify-content:space-between;gap:24px}.ph-bd .ph-dau{flex:1;justify-content:flex-start;gap:28px}#v-phay:has(.ph-luoi){max-width:none}
+.ph-luoi{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;align-items:start}.ph-trai{position:sticky;top:calc(var(--top) + 20px)}.ph-bd .ph-tab{margin:0;width:400px}.ph-r{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 84px 84px 84px;padding:0 8px 0 20px}.ph-nam .ph-r{grid-template-columns:minmax(0,1fr) 110px 110px 110px}.ph-dc br{display:none}
 #v-duel,#v-class,#v-bao{max-width:720px;margin:0 auto}#v-class,#v-bao{max-width:900px}
 #v-duel .card,#v-class .card,#v-bao .card,#v-class .chips{margin-bottom:16px}
 #v-take .detl{grid-column:1;grid-row:1/3}#v-result .detl{grid-column:1/-1;width:100%;max-width:820px;margin:0 auto}.detl .card{margin-bottom:16px}
@@ -1054,7 +1071,7 @@ const LOI = [
  {go:'data-go2="chat"', icon:()=>navIcon('chat'), t:'Hỏi Crush', s:'Giảng từng bước'},
  {go:'data-go2="duel"', icon:()=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>', t:'Đấu Toán', s:'5 câu trong 60 giây'},
  {go:'data-go="me"', icon:()=>navIcon('me'), t:'Hồ sơ', s:'Điểm và tiến bộ'},
- {go:'data-go2="phay"', icon:()=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8v3H8zM8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01M16 17.5h.01"/></svg>', t:'Tính điểm', s:'Phẩy trung bình các môn'},
+ {go:'data-go2="phay"', icon:()=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8v3H8zM8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01M16 17.5h.01"/></svg>', t:'Tính điểm', s:'Điểm trung bình môn'},
  {go:'data-go2="photo"', icon:()=>ICON.cam, t:'Photobook', s:'Tự chụp, chọn khung rồi lưu ảnh về máy'}
 ];
 function renderFeed(){
@@ -2349,20 +2366,20 @@ document.addEventListener('visibilitychange', () => {
    Theo Quy định kèm Thông tư 22/2021/TT-BGDĐT (Thông tư 89/2026 sửa đổi không đụng tới cách tính):
    Điều 6: số điểm thường xuyên; Điều 9: công thức và bốn mức Tốt, Khá, Đạt, Chưa đạt; Điều 15: Học sinh Giỏi, Xuất sắc.
    Mọi điểm giữ bằng số nguyên phần mười (8,5 là 85) để làm tròn không lệch. Điểm chỉ lưu trên máy học sinh. */
-const PH_MON = {   // mã: [hình, tên, loại 'd' tính điểm | 'n' nhận xét, số điểm thường xuyên mỗi kì]
- van:['📖','Ngữ văn','d',4], toan:['📐','Toán','d',4], nn1:['💬','Ngoại ngữ 1','d',4],
- gdcd:['🤝','Giáo dục công dân','d',2], lsdl:['🗺️','Lịch sử và Địa lí','d',4], khtn:['🔬','Khoa học tự nhiên','d',4],
- su:['🏛️','Lịch sử','d',3], qp:['🎖️','Giáo dục quốc phòng và an ninh','d',2],
- dia:['🌏','Địa lí','d',3], ktpl:['⚖️','Giáo dục kinh tế và pháp luật','d',3], li:['🧲','Vật lí','d',3], hoa:['🧪','Hoá học','d',3],
- sinh:['🌱','Sinh học','d',3], cn:['⚙️','Công nghệ','d',3], tin:['💻','Tin học','d',3], nhac:['🎵','Âm nhạc','n'], mt:['🎨','Mĩ thuật','n'],
- nn2:['🗣️','Ngoại ngữ 2','d',4], dt:['🪘','Tiếng dân tộc thiểu số','d',4],
- td:['🏃','Giáo dục thể chất','n'], nt:['🎨','Nghệ thuật','n'], dp:['🏡','Giáo dục địa phương','n'], tn:['🧭','Hoạt động trải nghiệm, hướng nghiệp','n']
+const PH_MON = {   // mã: [tên, loại 'd' tính điểm | 'n' nhận xét, số điểm thường xuyên mỗi kì, tên gọn trong bảng]; hình ở PH_HINH
+ van:['Ngữ văn','d',4], toan:['Toán','d',4], nn1:['Ngoại ngữ 1','d',4],
+ gdcd:['Giáo dục công dân','d',2], lsdl:['Lịch sử và Địa lí','d',4], khtn:['Khoa học tự nhiên','d',4],
+ su:['Lịch sử','d',3], qp:['Giáo dục quốc phòng và an ninh','d',2,'GDQP và an ninh'],
+ dia:['Địa lí','d',3], ktpl:['Giáo dục kinh tế và pháp luật','d',3,'GD kinh tế và pháp luật'], li:['Vật lí','d',3], hoa:['Hoá học','d',3],
+ sinh:['Sinh học','d',3], cn:['Công nghệ','d',3], tin:['Tin học','d',3], nhac:['Âm nhạc','n'], mt:['Mĩ thuật','n'],
+ nn2:['Ngoại ngữ 2','d',4], dt:['Tiếng dân tộc thiểu số','d',4],
+ td:['Giáo dục thể chất','n'], nt:['Nghệ thuật','n'], dp:['Giáo dục địa phương','n'], tn:['Hoạt động trải nghiệm, hướng nghiệp','n']
 };
 const PH_CHUNG = {2:['van','toan','nn1','gdcd','lsdl','khtn','cn','tin','td','nt','dp','tn'], 3:['van','toan','nn1','su','qp','td','dp','tn']};
 const PH_CHON = ['li','hoa','sinh','tin','cn','dia','ktpl','nhac','mt'];   // cấp 3 chọn 4 môn
 const PH_THEM = ['nn2','dt'];
 const phCap = l => l<10 ? 2 : 3;
-const phTX = (id,l) => l<10 && id==='tin' ? 2 : l<8 && id==='cn' ? 2 : PH_MON[id][3];   // Tin học cấp 2 và Công nghệ 6, 7: 35 tiết/năm
+const phTX = (id,l) => l<10 && id==='tin' ? 2 : l<8 && id==='cn' ? 2 : PH_MON[id][2];   // Tin học cấp 2 và Công nghệ 6, 7: 35 tiết/năm
 
 const phDoc = t => { t = String(t).trim().replace(',','.'); if(!/^\d+(\.\d*)?$|^\.\d+$/.test(t)) return null; let n = Number(t);
   if(n>=20 && n<100 && Number.isInteger(n)) n /= 10;   // gõ nhanh 85 là 8,5
@@ -2407,8 +2424,8 @@ let ph = Object.assign({lop:null, ds:{}}, store.get('phay', {}));   // ds[lớp]
 let phTab = null, phSua = false, phMo = null;
 const phLuu = () => store.set('phay', ph);
 const phL = () => ph.ds[ph.lop] = Object.assign({chon:[], k:{1:{},2:{}}, nx:{1:{},2:{}}, rl:'Tốt', muc:3, tb:80, g:{}}, ph.ds[ph.lop]);
-const phDsMon = () => { const l = phL(), c = phCap(ph.lop), t = PH_CHUNG[c]; return [...t.filter(x=>PH_MON[x][2]==='d'), ...PH_CHON.concat(PH_THEM).filter(x=>l.chon.includes(x)), ...t.filter(x=>PH_MON[x][2]==='n')]; };
-const phDiem = () => phDsMon().filter(x=>PH_MON[x][2]==='d'), phNX = () => phDsMon().filter(x=>PH_MON[x][2]==='n');
+const phDsMon = () => { const l = phL(), c = phCap(ph.lop), t = PH_CHUNG[c]; return [...t.filter(x=>PH_MON[x][1]==='d'), ...PH_CHON.concat(PH_THEM).filter(x=>l.chon.includes(x)), ...t.filter(x=>PH_MON[x][1]==='n')]; };
+const phDiem = () => phDsMon().filter(x=>PH_MON[x][1]==='d'), phNX = () => phDsMon().filter(x=>PH_MON[x][1]==='n');
 const phO = (ki,id) => phL().k[ki][id] || {};
 const phN = (ki,id) => phO(ki,id).n || phTX(id, ph.lop);
 const PH_NGUONG = {2:65, 3:80, 4:90};   // điểm cần ở 6 môn cho mục tiêu Khá, Giỏi, Xuất sắc
@@ -2428,40 +2445,58 @@ function openPhay(){
   go('phay');
 }
 function renderPhay(){ if(!ph.lop || phSua || !phL().xong) phVeChon(); else phVeBang(); }
+const phI = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const PH_HINH = {
+ van:'M12 6C10 4.5 7 4 3 4v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14', toan:'M5 5h6M8 2v6M14 5h6M5.5 14.5l5 5M10.5 14.5l-5 5M14 15h6M14 19h6', nn1:'M4 5h16v11H9l-5 4zM8 9h8M8 12h5',
+ gdcd:'M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z', lsdl:'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14', khtn:'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9',
+ su:'M3 21h18M4 9h16L12 3zM6 9v9M10 9v9M14 9v9M18 9v9M4 18h16', qp:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8l1.2 2.5 2.8.4-2 1.9.5 2.7L12 14.2 9.5 15.5l.5-2.7-2-1.9 2.8-.4z',
+ dia:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3.5 6 3.5 9s-.5 6-3.5 9c-3-3-3.5-6-3.5-9s.5-6 3.5-9z', ktpl:'M12 4v17M7 21h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z',
+ li:'M12 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM12 8c6 0 10 1.8 10 4s-4 4-10 4-10-1.8-10-4 4-4 10-4zM15.5 10c3 5.2 3.4 9.5 1.5 10.6S11.5 19.2 8.5 14 5.1 4.5 7 3.4 12.5 4.8 15.5 10z', hoa:'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9',
+ sinh:'M12 21V11M12 13C12 8 8 6 4 6c0 5 3 7 8 7zM12 10c0-4 3-6 8-6 0 5-3 7-8 7', cn:'M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', tin:'M4 5h16v11H4zM2 20h20', nhac:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+ mt:'M12 3a9 9 0 0 0 0 18c1.5 0 2-1 1.5-2-.7-1.5.3-3 2-3H18c2 0 3-1.5 3-4 0-5-4-9-9-9zM7.5 11h.01M10.5 7h.01M15 7.5h.01', nn2:'M4 5h16v11H9l-5 4zM8 9h8M8 12h5', dt:'M4 5h16v11H9l-5 4zM8 9h8M8 12h5',
+ td:'M14 5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM6 10l4-3 4 2 1 3 4 1M12 9l-2 5 4 3v5M10 14l-2 4H4', dp:'M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6', tn:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z'
+};
+PH_HINH.nt = PH_HINH.mt;
+const phHinh = id => `<span class="ph-i">${phI(PH_HINH[id])}</span>`;
+const phNamHoc = () => { const n = namHoc(); return `${n}–${n+1}`; };
+const phCap3 = () => phCap(ph.lop)===3;
 function phVeChon(){
-  const l = ph.lop, L0 = l && phL(), c = l && phCap(l), n = l ? PH_CHON.filter(x=>L0.chon.includes(x)).length : 0, them = l ? PH_THEM.filter(x=>L0.chon.includes(x)) : [];
-  const mon = (id,kieu) => { const m = PH_MON[id], on = kieu==='chinh' || L0.chon.includes(id);
-    const chu = `<span class="ph-i" aria-hidden="true">${m[0]}</span><span class="nm">${m[1]}</span><span class="meta">${m[2]==='n'?'Nhận xét':'Tính điểm'}</span>`;
-    return kieu==='chinh' ? `<div class="ph-m">${chu}</div>` : `<button class="ph-m" data-ph="mon" data-v="${id}" aria-pressed="${on}">${chu}</button>`; };
-  $('#v-phay').innerHTML = `${phSua?'<div class="row" style="margin:2px 0 10px"><button class="btn plain" data-ph="thoi" style="padding:0 12px">‹ Quay lại</button></div>':''}
-  <h1 style="margin:4px 4px 2px">Tính điểm trung bình</h1><p class="muted" style="margin:0 4px 12px">Nhập điểm em đã có, thêm điểm em dự đoán, web tính trước để em biết cần cố gắng tới đâu.</p>
-  <div class="card"><h2>Em học lớp mấy?</h2><div class="ph-lop">${[6,7,8,9,10,11,12].map(k=>`<button class="chip" data-ph="lop" data-v="${k}" aria-pressed="${k===l}">Lớp ${k}</button>`).join('')}</div></div>
-  ${!l?'':`<div class="card"><h2>${c===3?'Món chính, bạn nào cũng có':'Các môn cấp 2'}</h2><div class="ph-khay">${PH_CHUNG[c].map(x=>mon(x,'chinh')).join('')}</div></div>
-  ${c===3?`<div class="card"><div class="ph-dau"><h2>Món tự chọn: lấy 4 môn</h2><b class="ph-dem${n===4?' du':''}" role="status">${n}/4</b></div><p class="muted small" style="margin:0 0 10px">Như đi ăn buffet, em chọn đúng 4 môn mình đang học ở trường nha.</p><div class="ph-khay">${PH_CHON.map(x=>mon(x)).join('')}</div></div>`:''}
-  <details class="card"${them.length?' open':''}><summary>Môn học thêm ở một số trường</summary><p class="muted small" style="margin:8px 0 10px">Chỉ chọn khi trường em có dạy và có tính điểm môn này.</p><div class="ph-khay">${PH_THEM.map(x=>mon(x)).join('')}</div></details>
-  <button class="btn block" data-ph="xong" ${c===3&&n!==4?'disabled':''}>${c===3&&n<4?`Chọn thêm ${4-n} môn nữa`:'Xong, nhập điểm thôi'}</button>`}`;
+  const l = ph.lop, L0 = l && phL(), n = l ? PH_CHON.filter(x=>L0.chon.includes(x)).length : 0, ba = l && phCap3();
+  const mon = (id,co) => { const m = PH_MON[id], t = `${phHinh(id)}<span class="ph-g"><span class="nm">${m[0]}</span><span class="meta">${m[1]==='n'?'Đánh giá bằng nhận xét':'Đánh giá bằng điểm số'}</span></span>`;
+    return co ? `<div class="ph-m">${t}</div>` : `<button class="ph-m" data-ph="mon" data-v="${id}" aria-pressed="${L0.chon.includes(id)}">${t}<span class="ph-tick" aria-hidden="true">✓</span></button>`; };
+  const lop = (t,ds) => `<div class="ph-hang"><span class="meta">${t}</span><div class="ph-seg">${ds.map(k=>`<button data-ph="lop" data-v="${k}" aria-pressed="${k===l}" aria-label="Lớp ${k}">${k}</button>`).join('')}</div></div>`;
+  const the = (so,t,phu,nd) => `<section class="ph-the"><div class="ph-tt"><h2>${so}. ${t}</h2>${phu}</div><div class="ph-nd">${nd}</div></section>`;
+  $('#v-phay').innerHTML = `${phSua?'<div class="row" style="margin:2px 0 10px"><button class="btn plain" data-ph="thoi" style="padding:0 12px">‹ Quay lại bảng điểm</button></div>':''}
+  <div class="ph-bia"><h1>Tính điểm trung bình môn</h1><p>Năm học ${phNamHoc()}. Nhập điểm đã có và điểm dự đoán để biết kết quả học tập dự kiến, cùng số điểm cần đạt cho mục tiêu.</p></div>
+  ${the(1,'Chọn lớp','',lop('Trung học cơ sở',[6,7,8,9])+lop('Trung học phổ thông',[10,11,12]))}
+  ${!l?'':`${the(2,ba?'Môn học bắt buộc':'Môn học','',`<div class="ph-khay">${PH_CHUNG[phCap(l)].map(x=>mon(x,1)).join('')}</div>`)}
+  ${ba?the(3,'Môn học lựa chọn',`<b class="ph-dem" role="status">Đã chọn ${n}/4</b>`,`<p class="meta" style="margin:0 0 10px">Chọn đúng 4 môn em đang học tại trường.</p><div class="ph-khay">${PH_CHON.map(x=>mon(x)).join('')}</div>`):''}
+  ${the(ba?4:3,'Môn học tự chọn (nếu có)','',`<p class="meta" style="margin:0 0 10px">Chỉ chọn khi nhà trường có tổ chức dạy và tính điểm môn này.</p><div class="ph-khay">${PH_THEM.map(x=>mon(x)).join('')}</div>`)}
+  <button class="btn block ph-tiep" data-ph="xong" ${ba&&n!==4?'disabled':''}>${ba&&n<4?`Cần chọn thêm ${4-n} môn lựa chọn`:'Tiếp tục nhập điểm'}</button>`}`;
 }
-// Dòng điểm của một môn: thường xuyên, giữa kì (viền), cuối kì (đậm); gạch chân đứt là dự đoán
-function phDong(id){
-  const m = PH_MON[id];
-  if(phTab===3){ const x = phMon(id,3); return `<span class="ph-s"><span>Kì 1: <b>${phViet(x.a)}</b></span><span>Kì 2: <b>${phViet(x.b)}</b></span></span>`; }
-  const o = phO(phTab,id); if(o.tb!==null && o.tb!==undefined) return '<span class="ph-s">Nhập thẳng điểm trung bình</span>';
-  const c = phCot(o, phN(phTab,id)).filter(x=>x.r!==null || x.d!==null);
-  return c.length ? `<span class="ph-s">${c.map(x=>`<i class="${x.h===3?'ph-ck':x.h===2?'ph-gk':''}${x.r===null?' ph-dd':''}" aria-label="${x.t}: ${phGon(x.r??x.d)}${x.r===null?', dự đoán':''}">${phGon(x.r??x.d)}</i>`).join('')}</span>` : '<span class="ph-s">Bấm để nhập điểm</span>';
+// Một ô điểm; điểm dự đoán có màu cam và gạch chân đứt
+const phSo = c => `<i${c.r===null&&c.d!==null?' class="ph-dd"':''}>${phGon(c.r??c.d)}</i>`;
+function phHang(id){
+  const x = phMon(id,phTab), ten = PH_MON[id][3] || PH_MON[id][0], o = phTab<3 && phO(phTab,id), tbs = `<b class="ph-tb ${phMau(x.v)}">${phViet(x.v)}</b>`;
+  let o2;
+  if(phTab===3) o2 = `<span>${phViet(x.a)}</span><span>${phViet(x.b)}</span>`;
+  else if(o.tb!==null && o.tb!==undefined) o2 = '<span class="ph-gop">Nhập trực tiếp</span>';
+  else { const c = phCot(o,phN(phTab,id)), tx = c.slice(0,-2).filter(k=>k.r!==null||k.d!==null), gk = c[c.length-2], ck = c[c.length-1]; o2 = `<span class="ph-tx">${tx.map(phSo).join('')}</span><span>${phSo(gk)}</span><span>${phSo(ck)}</span>`; }
+  return `<button class="ph-r" data-ph="nhap" data-v="${id}" aria-label="${PH_MON[id][0]}, trung bình ${phViet(x.v)}, bấm để nhập điểm"><span class="ph-ten">${ten}</span>${o2}${tbs}</button>`;
 }
 function phMucTieu(){
   const l = phL(), ds = phDiem().map(id=>({id, v:phMon(id,phTab).v})), co = ds.filter(x=>x.v!==null), ng = PH_NGUONG[l.muc], san = l.muc===2 ? 50 : 65;
   const cd = phCD(), dat = co.filter(x=>x.v>=ng), duoi = co.filter(x=>x.v<san), tb = phTbc(co.map(x=>x.v));
-  const y = (ok,t) => `<li class="${ok===null?'':ok?'ok':'chua'}"><span aria-hidden="true">${ok===null?'•':ok?'✓':'✗'}</span><span>${t}</span></li>`;
-  const ten = a => a.map(x=>`${PH_MON[x.id][1]} ${phViet(x.v)}`).join(', ');
+  const y = (ok,t,nay) => `<li class="${ok===null?'':ok?'ok':'chua'}"><span>${t}</span><b>${nay}</b><span class="ph-tr">${ok===null?'Chưa đủ dữ liệu':ok?'Đạt':'Chưa đạt'}</span></li>`;
+  const ten = a => a.map(x=>`${PH_MON[x.id][0]} (${phViet(x.v)})`).join(', ');
   const gan = co.filter(x=>x.v<ng).sort((a,b)=>b.v-a.v).slice(0, Math.max(0,6-dat.length));
   return `<ul class="ph-dk">
-    ${y(co.length?dat.length>=6:null, `Ít nhất 6 môn từ ${phViet(ng)} trở lên: em có <b>${dat.length} môn</b>${gan.length?`. Gần tới nhất: ${ten(gan)}`:''}`)}
-    ${y(duoi.length?false:co.length===ds.length?true:null, duoi.length?`Môn còn dưới ${phViet(san)}: <b>${ten(duoi)}</b>`:`Không môn nào dưới ${phViet(san)}`)}
-    ${y(!cd, cd?`Còn ${cd} môn nhận xét Chưa đạt`:'Các môn nhận xét đều Đạt')}
-    ${l.muc>2&&phTab===3?y(l.rl==='Tốt', `Rèn luyện cả năm: ${l.rl}`):''}
-    ${y(tb===null?null:tb>=l.tb, `Phẩy trung bình ${phViet(l.tb)}${tb===null?'':tb>=l.tb?`: em đang được ${phViet(tb)}`:`: em đang ${phViet(tb)}, còn thiếu ${phViet(l.tb-tb)}`}`)}
-  </ul>`;
+    ${y(co.length?dat.length>=6:null, `Ít nhất 6 môn từ ${phViet(ng)}`, `${dat.length} môn`)}
+    ${y(duoi.length?false:co.length===ds.length?true:null, `Tất cả các môn từ ${phViet(san)}`, duoi.length?`${duoi.length} môn dưới mức`:`${co.length}/${ds.length} môn`)}
+    ${y(!cd, 'Các môn nhận xét đều Đạt', cd?`${cd} môn chưa đạt`:'Đạt')}
+    ${l.muc>2&&phTab===3?y(l.rl==='Tốt', 'Kết quả rèn luyện cả năm Tốt', l.rl):''}
+    ${y(tb===null?null:tb>=l.tb, `Điểm trung bình các môn từ ${phViet(l.tb)}`, phViet(tb))}
+  </ul>${gan.length||duoi.length?`<p class="ph-goi">${[duoi.length?`Môn cần cải thiện: <b>${ten(duoi)}</b>.`:'', gan.length?`Môn gần mốc ${phViet(ng)} nhất: <b>${ten(gan)}</b>.`:''].filter(Boolean).join('<br>')}</p>`:''}`;
 }
 const phCD = () => { const nx = phL().nx[phTab===3?2:phTab]; return phNX().filter(id=>nx[id]).length; };   // cả năm lấy theo kì 2
 function phTongKet(){
@@ -2471,48 +2506,55 @@ function phTongKet(){
   return {tb, dd, du, m, thieu:ds.length-co.length, that:phTbc(that), nThat:that.length, tam:ds.some(x=>!x.du), danh:xs?'Học sinh Xuất sắc':gioi?'Học sinh Giỏi':''};
 }
 function phVeBang(){
-  const l = phL(), t = phTongKet(), nx = phNX(), nk = phTab===3 ? 2 : phTab, tenK = phTab===3?'Cả năm':'Học kì '+phTab;
-  $('#v-phay').innerHTML = `<div class="ph-dau" style="margin:2px 4px 10px"><h1 style="margin:0">Điểm lớp ${ph.lop}</h1><button class="btn plain" data-ph="sua" style="padding:0 14px;background:var(--card);box-shadow:var(--sh)">Đổi lớp, môn</button></div>
-  <div class="chips ph-tab" role="group" aria-label="Chọn kì">${[[1,'Kì 1'],[2,'Kì 2'],[3,'Cả năm']].map(([k,x])=>`<button class="chip" data-ph="tab" data-v="${k}" aria-pressed="${k===phTab}">${x}</button>`).join('')}</div>
+  const l = phL(), t = phTongKet(), nx = phNX(), nk = phTab===3 ? 2 : phTab, tenK = phTab===3?'cả năm':'học kì '+phTab, C = 2*Math.PI*52;
+  const dong = (a,b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`;
+  $('#v-phay').innerHTML = `<div class="ph-bia ph-bd"><div class="ph-dau"><div><h1>Bảng điểm lớp ${ph.lop}</h1><p>Năm học ${phNamHoc()}</p></div><button class="ph-doi" data-ph="sua">Đổi lớp, môn</button></div>
+    <div class="ph-seg ph-tab" role="group" aria-label="Chọn học kì">${[[1,'Học kì 1'],[2,'Học kì 2'],[3,'Cả năm']].map(([k,x])=>`<button data-ph="tab" data-v="${k}" aria-pressed="${k===phTab}">${x}</button>`).join('')}</div></div>
   <div class="ph-luoi"><div class="ph-trai">
-  <div class="card ph-tong"><div class="ph-vong ${phMau(t.tb)}">${phViet(t.tb)}</div><div class="nm" style="margin-top:10px">Phẩy trung bình ${tenK.toLowerCase()}</div>
-    ${t.m?`<div class="ph-muc">Kết quả học tập: <b>${PH_MUC[t.m.m]}</b>${t.danh?` · <b>${t.danh}</b>`:''}</div>`:`<div class="meta">${t.tb===null?(phTab===3?'Cần điểm cả hai kì để tính':'Bấm vào từng môn bên dưới để nhập điểm'):`Còn ${t.thieu} môn chưa có điểm nên chưa xếp mức`}</div>`}
-    ${t.m&&t.m.nang?'<p class="small muted" style="margin:6px 0 0">Chỉ vì một môn mà tụt từ hai mức trở lên nên được nâng lên một mức (Điều 9 khoản 3).</p>':''}
-    ${t.tb!==null&&(t.dd||t.tam)?`<div class="meta" style="margin-top:4px">${[t.dd?`Đang tính cả ${t.dd} điểm dự đoán`:'', t.tam?'còn cột trống nên là tạm tính':''].filter(Boolean).join(', ').replace(/^c/,'C')}${t.dd&&t.that!==null?`. Riêng điểm đã có: <b>${phViet(t.that)}</b>${t.nThat<phDiem().length?` (${t.nThat} môn)`:''}`:''}</div>`:''}</div>
-  <div class="card"><h2>Mục tiêu của em</h2><div class="ph-mt"><div class="ph-lop" role="group" aria-label="Danh hiệu muốn đạt">${[2,3,4].map(k=>`<button class="chip" data-ph="muc" data-v="${k}" aria-pressed="${k===l.muc}">${PH_TEN[k]}</button>`).join('')}</div>
-    <label class="ph-tb">Phẩy trung bình <input class="ph-in" inputmode="decimal" maxlength="4" autocomplete="off" data-phtb value="${phGon(l.tb)}"></label></div><div id="phDk">${phMucTieu()}</div>
-    <details class="small"><summary>Bao nhiêu điểm thì được Giỏi?</summary><p style="margin:8px 0 0">Theo Thông tư 22, danh hiệu <b>không xét bằng phẩy trung bình chung</b>, nên 8,0 chung vẫn có thể chưa Giỏi. <b>Giỏi</b> cần: ít nhất 6 môn từ 8,0, mọi môn còn lại từ 6,5, các môn nhận xét đều Đạt, rèn luyện cả năm Tốt. <b>Xuất sắc</b>: như Giỏi và có ít nhất 6 môn từ 9,0. <b>Khá</b>: ít nhất 6 môn từ 6,5, mọi môn từ 5,0 (là mức học tập, không có giấy khen riêng). Danh hiệu xét vào cuối năm, còn phẩy trung bình chung là để em tự theo dõi.</p></details></div>
+  <section class="ph-the"><div class="ph-tt"><h2>Kết quả học tập ${tenK}</h2></div><div class="ph-nd ph-kq">
+    <div class="ph-vong ${phMau(t.tb)}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-(t.tb||0)/100)}"/></svg><b>${phViet(t.tb)}</b><span>Điểm TB</span></div>
+    <dl>${dong('Kết quả học tập', t.m?`<b>${PH_MUC[t.m.m]}</b>`:'Chưa xếp mức')}${phTab===3?dong('Danh hiệu dự kiến', t.danh||'Chưa có')+dong('Rèn luyện', l.rl):''}${dong('Môn đã có điểm', `${phDiem().length-t.thieu}/${phDiem().length}`)}${dong('Điểm dự đoán đang dùng', t.dd)}${t.dd&&t.that!==null?dong('Điểm TB chỉ tính điểm đã có', phViet(t.that)):''}</dl>
+    ${t.m&&t.tam?'<p class="meta">Kết quả tạm tính vì còn cột điểm trống.</p>':t.thieu?`<p class="meta">${phTab===3?'Cần điểm trung bình cả hai học kì của tất cả các môn để xếp mức.':'Cần điểm của tất cả các môn để xếp mức.'}</p>`:''}
+    ${t.m&&t.m.nang?'<p class="meta">Được điều chỉnh lên một mức vì chỉ một môn làm kết quả thấp xuống từ hai mức trở lên (Điều 9, khoản 3).</p>':''}</div></section>
+  <section class="ph-the"><div class="ph-tt"><h2>Mục tiêu học tập</h2></div><div class="ph-nd">
+    <div class="ph-seg" role="group" aria-label="Mục tiêu">${[2,3,4].map(k=>`<button data-ph="muc" data-v="${k}" aria-pressed="${k===l.muc}">${PH_TEN[k]}</button>`).join('')}</div>
+    <label class="ph-n"><span>Điểm trung bình các môn mong muốn</span><input class="ph-in" inputmode="decimal" maxlength="4" autocomplete="off" data-phtb value="${phGon(l.tb)}"></label><div id="phDk">${phMucTieu()}</div>
+    <details class="small"><summary>Tiêu chuẩn xét danh hiệu</summary><p style="margin:8px 0 0">Theo Thông tư 22/2021/TT-BGDĐT, danh hiệu <b>không xét theo điểm trung bình chung các môn</b>.<br><b>Học sinh Giỏi:</b> kết quả rèn luyện và học tập cả năm đều đạt mức Tốt, tức là có ít nhất 6 môn từ 8,0, tất cả các môn từ 6,5 và các môn nhận xét đều Đạt.<br><b>Học sinh Xuất sắc:</b> đạt các tiêu chuẩn trên và có ít nhất 6 môn từ 9,0.<br><b>Mức Khá:</b> có ít nhất 6 môn từ 6,5, tất cả các môn từ 5,0 và các môn nhận xét đều Đạt. Mức này không có danh hiệu khen thưởng.<br>Điểm trung bình chung các môn chỉ dùng để tham khảo.</p></details></div></section>
   </div><div class="ph-phai">
-  <div class="card ph-ds"><h2>Môn tính điểm</h2>${phDiem().map(id=>{ const x = phMon(id,phTab), m = PH_MON[id]; return `<button class="ph-r" data-ph="nhap" data-v="${id}"><span class="ph-i" aria-hidden="true">${m[0]}</span><span class="ph-g"><span class="nm">${m[1]}</span>${phDong(id)}</span><b class="ph-tron ${phMau(x.v)}">${phViet(x.v)}</b></button>`; }).join('')}
-    ${phTab<3?'<p class="meta" style="margin:10px 0 0">Số có viền là giữa kì (hệ số 2), số nền đậm là cuối kì (hệ số 3), gạch chân đứt là điểm dự đoán.</p>':'<p class="meta" style="margin:10px 0 0">Cả năm = (kì 1 + 2 × kì 2) : 3</p>'}</div>
-  <div class="card"><h2>Môn nhận xét</h2>${phTab===3?'<p class="meta" style="margin:-4px 0 6px">Cả năm lấy theo kết quả kì 2.</p>':''}${nx.map(id=>`<div class="ph-n"><span>${PH_MON[id][0]} ${PH_MON[id][1]}</span><button class="chip" data-ph="nx" data-v="${id}" aria-label="${PH_MON[id][1]}: ${l.nx[nk][id]?'Chưa đạt':'Đạt'}, bấm để đổi"><b class="${l.nx[nk][id]?'xau':'tot'}">${l.nx[nk][id]?'Chưa đạt':'Đạt'}</b></button></div>`).join('')}
-    ${phTab===3?`<label class="ph-n"><span>Rèn luyện cả năm</span><select class="sel" data-phrl style="width:auto;margin:0">${['Tốt','Khá','Đạt','Chưa đạt'].map(x=>`<option${x===l.rl?' selected':''}>${x}</option>`).join('')}</select></label>`:''}</div>
-  <p class="sample">Tính theo Thông tư 22/2021/TT-BGDĐT. Điểm chỉ lưu trên máy này, không gửi đi đâu. Kết quả chính thức là ở học bạ của trường. <button class="ph-xoa" data-ph="xoa">Xoá hết điểm lớp ${ph.lop}</button></p></div></div>`;
+  <section class="ph-the ph-so${phTab===3?' ph-nam':''}"><div class="ph-tt"><h2>Bảng điểm các môn ${tenK}</h2></div>
+    <div class="ph-r ph-dc" aria-hidden="true"><span class="ph-ten">Môn học</span>${phTab===3?'<span>HK1</span><span>HK2</span><span>Cả năm</span>':'<span class="ph-tx">Thường xuyên</span><span>Giữa <br>kì</span><span>Cuối <br>kì</span><span>TBM</span>'}</div>
+    ${phDiem().map(phHang).join('')}
+    <p class="meta ph-ghi">${phTab===3?'Cả năm = (HK1 + 2 × HK2) : 3.':'Hệ số: thường xuyên 1, giữa kì 2, cuối kì 3. <i class="ph-dd">Màu cam</i> là điểm dự đoán.'} Bấm vào môn để nhập điểm.</p></section>
+  <section class="ph-the"><div class="ph-tt"><h2>Môn đánh giá bằng nhận xét</h2></div><div class="ph-nd">${phTab===3?'<p class="meta" style="margin:0">Kết quả cả năm lấy theo học kì 2.</p>':''}${nx.map(id=>`<div class="ph-n"><span>${PH_MON[id][0]}</span><span class="ph-seg ph-nho" role="group" aria-label="${PH_MON[id][0]}">${[['Đạt',0],['Chưa đạt',1]].map(([x,k])=>`<button data-ph="nx" data-v="${id}|${k}" aria-pressed="${!!l.nx[nk][id]===!!k}">${x}</button>`).join('')}</span></div>`).join('')}
+    ${phTab===3?`<label class="ph-n"><span>Kết quả rèn luyện cả năm</span><select class="sel" data-phrl style="width:auto;margin:0">${['Tốt','Khá','Đạt','Chưa đạt'].map(x=>`<option${x===l.rl?' selected':''}>${x}</option>`).join('')}</select></label>`:''}</div></section>
+  <p class="sample">Cách tính theo Thông tư 22/2021/TT-BGDĐT. Điểm chỉ lưu trên thiết bị này. Kết quả chính thức căn cứ vào học bạ của nhà trường. <button class="ph-xoa" data-ph="xoa">Xoá điểm lớp ${ph.lop}</button></p></div></div>`;
 }
 /* Bảng nhập điểm của một môn */
 function phLoi(){
-  const {id,ki} = phMo, o = phO(ki,id), n = phN(ki,id), g = phG(id), x = phKy(o,n), c = phCan(o,n,g), m = PH_MON[id][1];
+  const {id,ki} = phMo, o = phO(ki,id), n = phN(ki,id), g = phG(id), x = phKy(o,n), c = phCan(o,n,g);
   let t = '', nut = '';
   if(c){
-    const ten = c.con.length===1 ? `điểm ${c.con[0].t.toLowerCase()} cần` : `${c.con.length} cột chưa có điểm cần trung bình`;
-    if(c.x>100) t = `Dù các cột còn lại đều 10 thì ${m} cũng chỉ được <b>${phViet(c.max)}</b>. Em đặt lại mục tiêu cho vừa sức nha.`;
-    else if(c.x===0) t = `Em chắc chắn đạt <b>${phViet(g)}</b> môn ${m} rồi.`;
-    else { t = `Để được <b>${phViet(g)}</b>: ${ten} <b>${phViet(c.x)}</b>${c.con.length===1?' trở lên':''}.`; nut = `<button class="btn ghost block" data-ph="dien" data-v="${c.x}" style="margin-top:8px">Điền thử ${phGon(c.x)} vào cột dự đoán</button>`; }
-  } else if(x.v!==null) t = x.v>=g ? `Đã đạt mục tiêu <b>${phViet(g)}</b>. Giỏi lắm!` : `Còn thiếu <b>${phViet(g-x.v)}</b> so với mục tiêu ${phViet(g)}.`;
-  if(ki===2){ const a = phMon(id,1).v; if(a!==null){ const k = phCanK2(a,g); t += `<br>Kì 1 em được ${phViet(a)}, muốn <b>cả năm</b> ${phViet(g)} thì kì 2 cần ${k>100?'hơn 10, không kịp nữa':`<b>${phViet(k)}</b>`}.`; } }
-  $('#phTb').className = 'ph-tron '+phMau(x.v); $('#phTb').textContent = phViet(x.v);
+    const ten = c.con.length===1 ? `điểm ${c.con[0].t.toLowerCase()} cần từ` : `${c.con.length} cột chưa có điểm cần đạt trung bình`;
+    if(c.x>100) t = `Mục tiêu ${phViet(g)} không còn khả thi: nếu các cột còn lại đều đạt 10 thì điểm trung bình môn là <b>${phViet(c.max)}</b>. Em nên điều chỉnh mục tiêu.`;
+    else if(c.x===0) t = `Em chắc chắn đạt mục tiêu <b>${phViet(g)}</b>.`;
+    else { t = `Để đạt <b>${phViet(g)}</b>, ${ten} <b>${phViet(c.x)}</b>${c.con.length===1?' trở lên':''}.`; nut = `<button class="btn block" data-ph="dien" data-v="${c.x}" style="margin-top:10px">Điền ${phGon(c.x)} vào cột dự đoán</button>`; }
+  } else if(x.v!==null) t = x.v>=g ? `Đã đạt mục tiêu <b>${phViet(g)}</b>.` : `Còn thiếu <b>${phViet(g-x.v)}</b> điểm so với mục tiêu ${phViet(g)}.`;
+  if(ki===2){ const a = phMon(id,1).v; if(a!==null) t += `<br>${phCaNam(a,g)}`; }
+  $('#phTb').className = 'ph-tb '+phMau(x.v); $('#phTb').textContent = phViet(x.v);
   $('#phLoi').innerHTML = t+nut; $('#phLoi').hidden = !t;
 }
+const phCaNam = (a,g) => { const k = phCanK2(a,g); return k>100 ? `Học kì 1 đạt ${phViet(a)} nên cả năm không thể đạt ${phViet(g)}.` : `Học kì 1 đạt ${phViet(a)}. Để cả năm đạt ${phViet(g)}, học kì 2 cần từ <b>${phViet(k)}</b>.`; };
 function phNhap(id, ki){
   phMo = {id,ki}; const o = phO(ki,id), n = phN(ki,id), m = PH_MON[id], coTB = o.tb!==null && o.tb!==undefined;
   const oN = (k,v,l) => `<input class="ph-in" inputmode="decimal" maxlength="4" autocomplete="off" data-pho="${k}" aria-label="${l}" value="${phGon(v)}">`;
-  modal(`<div class="ph-dau"><h2 style="margin:0">${m[0]} ${m[1]}</h2><b id="phTb" class="ph-tron"></b></div><p class="meta" style="margin:0 0 8px">Học kì ${ki}. Có điểm thật thì web dùng điểm thật thay cho điểm dự đoán.</p>
-  <div class="ph-bang"><span></span><span>Đã có</span><span>Dự đoán</span>${phCot(o,n).map(c=>`<span>${c.t}${c.h>1?` <small>×${c.h}</small>`:''}</span>${oN(c.k,c.r,c.t+', điểm đã có')}${oN('d'+c.k,c.d,c.t+', điểm dự đoán')}`).join('')}</div>
-  <div class="ph-cot"><span class="meta">Số cột thường xuyên: ${n}</span><button class="chip" data-ph="cot" data-v="-1" ${n<=1?'disabled':''} aria-label="Bớt một cột">−</button><button class="chip" data-ph="cot" data-v="1" ${n>=8?'disabled':''} aria-label="Thêm một cột">+</button></div>
-  <label class="ph-n"><span>Mục tiêu môn này</span>${oN('g',phG(id),'Mục tiêu môn này')}</label>
+  modal(`<div class="ph-mh">${phHinh(id)}<div class="ph-g"><h2>${m[0]}</h2><span class="meta">Học kì ${ki}</span></div><div class="ph-mt"><span class="meta">TBM</span><b id="phTb"></b></div></div>
+  <div class="ph-bang"><span>Cột điểm</span><span>Hệ số</span><span>Đã có</span><span>Dự đoán</span>${phCot(o,n).map(c=>`<span>${c.t}</span><span>${c.h}</span>${oN(c.k,c.r,c.t+', điểm đã có')}${oN('d'+c.k,c.d,c.t+', điểm dự đoán')}`).join('')}</div>
+  <p class="meta" style="margin:8px 0 0">Khi đã có điểm thật, điểm dự đoán của cột đó không còn được tính.</p>
+  <div class="ph-n"><span>Số cột thường xuyên</span><span class="ph-cot"><button data-ph="cot" data-v="-1" ${n<=1?'disabled':''} aria-label="Bớt một cột">−</button><b>${n}</b><button data-ph="cot" data-v="1" ${n>=8?'disabled':''} aria-label="Thêm một cột">+</button></span></div>
+  <label class="ph-n"><span>Mục tiêu điểm trung bình môn</span>${oN('g',phG(id),'Mục tiêu điểm trung bình môn')}</label>
   <div class="ph-loi" id="phLoi" aria-live="polite"></div>
-  <details${coTB?' open':''}><summary>Chỉ nhớ điểm trung bình môn kì ${ki}?</summary><label class="ph-n"><span>Nhập thẳng điểm trung bình</span>${oN('tb',o.tb,'Điểm trung bình môn')}</label></details>
-  <div class="row"><button class="btn" data-close>Xong</button></div>`);
+  <details${coTB?' open':''}><summary>Nhập trực tiếp điểm trung bình môn</summary><label class="ph-n"><span>Điểm trung bình học kì ${ki}</span>${oN('tb',o.tb,'Điểm trung bình môn')}</label></details>
+  <div class="row"><button class="btn" data-close>Hoàn tất</button></div>`);
   phLoi();
 }
 function phGhi(k, v){   // ghi một ô; v là số phần mười hoặc null
@@ -2531,30 +2573,30 @@ function phLam(a, v){
   if(a==='lop'){ ph.lop = Number(v); phLuu(); renderPhay(); return; }
   if(a==='mon'){
     if(l.chon.includes(v)) l.chon = l.chon.filter(x=>x!==v);
-    else if(PH_CHON.includes(v) && PH_CHON.filter(x=>l.chon.includes(x)).length>=4){ toast('Khay đủ 4 môn rồi. Em bỏ bớt một môn rồi chọn lại nha.'); return; }
+    else if(PH_CHON.includes(v) && PH_CHON.filter(x=>l.chon.includes(x)).length>=4){ toast('Đã chọn đủ 4 môn. Em bỏ một môn trước khi chọn môn khác.'); return; }
     else l.chon = [...l.chon, v];
     phLuu(); renderPhay(); return;
   }
   if(a==='xong'){ l.xong = 1; phSua = false; phLuu(); renderPhay(); window.scrollTo(0,0); return; }
   if(a==='sua'){ phSua = true; renderPhay(); window.scrollTo(0,0); return; }
-  if(a==='thoi'){ if(phCap(ph.lop)===3 && PH_CHON.filter(x=>l.chon.includes(x)).length!==4){ toast('Em chọn đủ 4 môn đã nha.'); return; } l.xong = 1; phSua = false; phLuu(); renderPhay(); return; }
+  if(a==='thoi'){ if(phCap(ph.lop)===3 && PH_CHON.filter(x=>l.chon.includes(x)).length!==4){ toast('Em cần chọn đủ 4 môn học lựa chọn.'); return; } l.xong = 1; phSua = false; phLuu(); renderPhay(); return; }
   if(a==='tab'){ phTab = Number(v); renderPhay(); return; }
   if(a==='muc'){ l.muc = Number(v); phLuu(); renderPhay(); return; }
-  if(a==='nx'){ const nx = l.nx[phTab===3?2:phTab]; if(nx[v]) delete nx[v]; else nx[v] = 1; phLuu(); renderPhay(); return; }
+  if(a==='nx'){ const nx = l.nx[phTab===3?2:phTab], [id,k] = v.split('|'); if(k==='0') delete nx[id]; else nx[id] = 1; phLuu(); renderPhay(); return; }
   if(a==='nhap'){
     if(phTab<3){ phNhap(v, phTab); return; }
     const x = phMon(v,3), g = phG(v);
-    modal(`<h2>${PH_MON[v][0]} ${PH_MON[v][1]}, cả năm</h2><p style="margin:0">Kì 1: <b>${phViet(x.a)}</b>, kì 2: <b>${phViet(x.b)}</b>, cả năm: <b>${phViet(x.v)}</b>.</p>${x.a!==null?`<p style="margin:8px 0 0">Muốn cả năm được ${phViet(g)} thì kì 2 cần ${phCanK2(x.a,g)>100?'hơn 10, không kịp nữa':`<b>${phViet(phCanK2(x.a,g))}</b>`}.</p>`:''}<div class="row"><button class="btn ghost" data-ph="ki" data-v="1|${v}">Điểm kì 1</button><button class="btn ghost" data-ph="ki" data-v="2|${v}">Điểm kì 2</button></div>`);
+    modal(`<div class="ph-mh">${phHinh(v)}<div class="ph-g"><h2>${PH_MON[v][0]}</h2><span class="meta">Cả năm</span></div></div><div class="ph-kq" style="display:block"><dl>${[['Học kì 1',x.a],['Học kì 2',x.b],['Cả năm',x.v]].map(([t,k])=>`<div><dt>${t}</dt><dd>${phViet(k)}</dd></div>`).join('')}</dl></div>${x.a!==null?`<div class="ph-loi">${phCaNam(x.a,g)}</div>`:''}<div class="row"><button class="btn ghost" data-ph="ki" data-v="1|${v}">Điểm học kì 1</button><button class="btn ghost" data-ph="ki" data-v="2|${v}">Điểm học kì 2</button></div>`);
     return;
   }
   if(a==='ki'){ const [k,id] = v.split('|'); phNhap(id, Number(k)); return; }
   if(a==='cot'){
     const {id,ki} = phMo, n = phN(ki,id)+Number(v), cu = phO(ki,id);
-    if(['tx','dtx'].some(k=>(cu[k]||[]).slice(n).some(x=>x!==null))){ toast('Cột cuối đang có điểm. Em xoá điểm cột đó trước nha.'); return; }
+    if(['tx','dtx'].some(k=>(cu[k]||[]).slice(n).some(x=>x!==null))){ toast('Cột cuối đang có điểm. Em cần xoá điểm cột đó trước.'); return; }
     l.k[ki][id] = {...cu, n, tx:(cu.tx||[]).slice(0,n), dtx:(cu.dtx||[]).slice(0,n)}; phLuu(); phNhap(id,ki); renderPhay(); return;
   }
   if(a==='dien'){ const {id,ki} = phMo; phCot(phO(ki,id), phN(ki,id)).filter(c=>c.r===null).forEach(c=>phGhi('d'+c.k, Number(v))); phNhap(id,ki); renderPhay(); return; }
-  if(a==='xoa'){ modal(`<h2>Xoá hết điểm lớp ${ph.lop}?</h2><p class="muted" style="margin:0">Điểm đã nhập và dự đoán của cả hai kì sẽ mất, không lấy lại được. Các môn em chọn vẫn giữ.</p><div class="row"><button class="btn plain" data-close>Giữ lại</button><button class="btn" data-ph="xoa!" style="background:var(--bad);color:#fff">Xoá</button></div>`); return; }
+  if(a==='xoa'){ modal(`<h2>Xoá điểm lớp ${ph.lop}?</h2><p class="muted" style="margin:0">Điểm đã nhập và dự đoán của cả hai kì sẽ bị xoá và không khôi phục được. Danh sách môn học vẫn giữ nguyên.</p><div class="row"><button class="btn plain" data-close>Huỷ</button><button class="btn" data-ph="xoa!" style="background:var(--bad);color:#fff">Xoá</button></div>`); return; }
   if(a==='xoa!'){ ph.ds[ph.lop] = {chon:l.chon, xong:1, muc:l.muc, tb:l.tb}; phLuu(); closeModal(); renderPhay(); }
 }
 document.addEventListener('input', ev => { const e = ev.target, d = e.dataset || {};
