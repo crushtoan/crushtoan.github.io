@@ -1,0 +1,650 @@
+{
+ "id": "ct10-pct-2627",
+ "kind": "ck",
+ "grade": 10,
+ "ki": 1,
+ "color": "#7c3aed",
+ "title": "CK1 Toán 10 – THPT Phan Châu Trinh 2026–2027",
+ "sub": "Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Phan Châu Trinh, Đà Nẵng",
+ "namHoc": "2026–2027",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "tu-giai",
+  "ghiChu": "Đáp án và lời giải tự giải, không phải đáp án công bố của trường."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 3,
+  "tln": 1.5,
+  "tl": 2.5
+ },
+ "qs": [
+  {
+   "id": "ct10-pct-2627-tn1",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Nhận biết mệnh đề",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phát biểu nào sau đây <b>không phải</b> là một mệnh đề?",
+   "o": [
+    "Tích của hai số tự nhiên liên tiếp luôn chia hết cho $2.$",
+    "$25$ không chia hết cho $5.$",
+    "Châu Á là một châu lục có diện tích lớn nhất thế giới.",
+    "Có phải đồ thị hàm số $y=x+1$ là một đường thẳng không?"
+   ],
+   "a": 3,
+   "hint": "Mệnh đề là câu khẳng định đúng hoặc sai. Câu hỏi có phải mệnh đề không?",
+   "steps": [
+    "Câu D là câu hỏi, không khẳng định điều gì nên không phải mệnh đề.",
+    "Câu A và câu C là mệnh đề đúng. Câu B là mệnh đề sai vì $25=5\\cdot5$ chia hết cho $5.$ Chọn **D**."
+   ],
+   "alt": "Câu sai như câu B vẫn là mệnh đề. Mệnh đề chỉ cần có tính đúng hoặc sai."
+  },
+  {
+   "id": "ct10-pct-2627-tn2",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Tính đúng sai của mệnh đề kéo theo chứa kí hiệu ∀",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Mệnh đề nào sau đây <b>đúng</b>?",
+   "o": [
+    "$\\forall x\\in\\mathbb{R},\\ x^2\\gt1\\Rightarrow x\\gt1.$",
+    "$\\forall x\\in\\mathbb{R},\\ x^2\\gt1\\Rightarrow x\\gt-1.$",
+    "$\\forall x\\in\\mathbb{R},\\ x\\gt-1\\Rightarrow x^2\\gt1.$",
+    "$\\forall x\\in\\mathbb{R},\\ x\\gt1\\Rightarrow x^2\\gt1.$"
+   ],
+   "a": 3,
+   "hint": "Muốn bác bỏ một mệnh đề “với mọi $x\\text{”},$ chỉ cần tìm một giá trị $x$ làm nó sai. Thử $x=-2$ và $x=0.$",
+   "steps": [
+    "Với $x=-2{:}$ $x^2=4\\gt1$ nhưng $x$ không lớn hơn $1$ và cũng không lớn hơn $-1,$ nên A và B sai.",
+    "Với $x=0{:}$ $x\\gt-1$ nhưng $x^2=0\\lt1,$ nên C sai.",
+    "Với $x\\gt1$ thì $x\\cdot x\\gt1\\cdot1,$ tức là $x^2\\gt1.$ Vậy D đúng. Chọn **D**."
+   ],
+   "alt": "$x^2\\gt1$ tương đương với $x\\gt1$ hoặc $x\\lt-1.$ Các phương án A, B quên trường hợp $x\\lt-1.$"
+  },
+  {
+   "id": "ct10-pct-2627-tn3",
+   "t": "mc",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Biểu đồ Ven và hiệu của hai tập hợp",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hai tập hợp $A,$ $B$ được minh hoạ bởi biểu đồ Ven như hình dưới. Phần tô đậm trong hình là biểu diễn của tập hợp",
+   "fig": "<svg viewBox=\"0 0 250 152\" width=\"250\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"116\" cy=\"80\" rx=\"104\" ry=\"62\" fill=\"currentColor\" fill-opacity=\"0.42\" stroke=\"currentColor\" stroke-width=\"2\"/><ellipse cx=\"116\" cy=\"80\" rx=\"62\" ry=\"37\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"116\" y=\"86\" text-anchor=\"middle\" font-size=\"18\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><text x=\"219\" y=\"38\" text-anchor=\"middle\" font-size=\"18\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text></svg>",
+   "figAlt": "Hình elip lớn là tập hợp A, hình elip nhỏ nằm trọn bên trong là tập hợp B. Phần nằm trong A và nằm ngoài B được tô đậm.",
+   "o": [
+    "$A\\cap B.$",
+    "$A\\setminus B.$",
+    "$C_BA.$",
+    "$A\\cup B.$"
+   ],
+   "a": 1,
+   "hint": "Phần tô đậm nằm trong $A$ hay trong $B?$ Có lấy phần của $B$ không?",
+   "steps": [
+    "Phần tô đậm gồm các phần tử thuộc $A$ mà không thuộc $B,$ đó là $A\\setminus B.$ Chọn **B**."
+   ],
+   "alt": "Vì $B\\subset A$ nên phần này cũng là phần bù của $B$ trong $A,$ kí hiệu $C_AB.$ Phương án C viết ngược thành $C_BA.$"
+  },
+  {
+   "id": "ct10-pct-2627-tn4",
+   "t": "mc",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Đọc tập hợp số trên trục số",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phần không bị gạch chéo trên trục số dưới đây biểu diễn tập hợp số nào?",
+   "fig": "<svg viewBox=\"0 0 344 66\" width=\"344\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M336 26 L327 29.4 L327 22.6Z\" fill=\"currentColor\"/><line x1=\"10\" y1=\"26\" x2=\"327\" y2=\"26\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"115\" y1=\"35\" x2=\"124\" y2=\"17\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"125\" y1=\"35\" x2=\"134\" y2=\"17\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"135\" y1=\"35\" x2=\"144\" y2=\"17\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"145\" y1=\"35\" x2=\"154\" y2=\"17\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"155\" y1=\"35\" x2=\"164\" y2=\"17\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"165\" y1=\"35\" x2=\"174\" y2=\"17\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"175\" y1=\"35\" x2=\"184\" y2=\"17\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"185\" y1=\"35\" x2=\"194\" y2=\"17\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"195\" y1=\"35\" x2=\"204\" y2=\"17\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"205\" y1=\"35\" x2=\"214\" y2=\"17\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"215\" y1=\"35\" x2=\"224\" y2=\"17\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"225\" y1=\"35\" x2=\"230\" y2=\"17\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M108 13 Q115 26 108 39\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"/><path d=\"M238 13 L232 13 L232 39 L238 39\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"/><text x=\"108\" y=\"58\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"233\" y=\"58\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">2</text></svg>",
+   "figAlt": "Trục số nằm ngang. Tại số âm 1 có dấu ngoặc tròn quay lưng về bên phải, tại số 2 có dấu ngoặc vuông mở về bên phải. Đoạn từ âm 1 đến 2 bị gạch chéo.",
+   "o": [
+    "$(-\\infty;-1)\\cup[2;+\\infty).$",
+    "$(-\\infty;-1]\\cup[2;+\\infty).$",
+    "$(-\\infty;-1)\\cup(2;+\\infty).$",
+    "$(-\\infty;-1]\\cup(2;+\\infty).$"
+   ],
+   "a": 0,
+   "hint": "Ngoặc tròn thì không lấy đầu mút, ngoặc vuông thì lấy đầu mút.",
+   "steps": [
+    "Phần bên trái không bị gạch kết thúc ở $-1$ bằng ngoặc tròn $\\text{“})\\text{”}$ nên là $(-\\infty;-1).$",
+    "Phần bên phải không bị gạch bắt đầu ở $2$ bằng ngoặc vuông $\\text{“}[\\text{”}$ nên là $[2;+\\infty).$",
+    "Vậy tập hợp cần tìm là $(-\\infty;-1)\\cup[2;+\\infty).$ Chọn **A**."
+   ],
+   "alt": "Phần bị gạch là $[-1;2){:}$ hai đầu mút ngược lại với phần được giữ."
+  },
+  {
+   "id": "ct10-pct-2627-tn5",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Giá trị lượng giác theo toạ độ điểm trên nửa đường tròn đơn vị",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng toạ độ $Oxy,$ cho một góc $\\alpha$ ${(0^\\circ\\le\\alpha\\le180^\\circ)}$ và $M\\left(-\\dfrac{\\sqrt3}2;\\dfrac12\\right)$ trên nửa đường tròn đơn vị tâm $O$ sao cho góc $xOM=\\alpha,$ khi đó:",
+   "o": [
+    "$\\cos\\alpha=-\\dfrac{\\sqrt3}2.$",
+    "$\\cos\\alpha=\\dfrac12.$",
+    "$\\sin\\alpha=-\\dfrac{\\sqrt3}2.$",
+    "$\\tan\\alpha=-\\sqrt3.$"
+   ],
+   "a": 0,
+   "hint": "Điểm $M(x_0;y_0)$ trên nửa đường tròn đơn vị cho biết $\\cos\\alpha$ và $\\sin\\alpha$ là những số nào?",
+   "steps": [
+    "$\\cos\\alpha$ là hoành độ, $\\sin\\alpha$ là tung độ của $M.$",
+    "Vậy $\\cos\\alpha=-\\dfrac{\\sqrt3}2$ và $\\sin\\alpha=\\dfrac12.$ Chọn **A**."
+   ],
+   "alt": "$\\tan\\alpha=\\dfrac{\\sin\\alpha}{\\cos\\alpha}=-\\dfrac{\\sqrt3}3,$ không phải $-\\sqrt3.$ Góc này là $\\alpha=150^\\circ.$"
+  },
+  {
+   "id": "ct10-pct-2627-tn6",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Giá trị lượng giác của hai góc bù nhau",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho góc $\\alpha$ thoả mãn $0^\\circ\\lt\\alpha\\lt180^\\circ.$ Trong các công thức sau, công thức nào <b>sai</b>?",
+   "o": [
+    "$\\sin(180^\\circ-\\alpha)=\\sin\\alpha.$",
+    "$\\cos(180^\\circ-\\alpha)=-\\cos\\alpha.$",
+    "$\\tan(180^\\circ-\\alpha)=-\\cot\\alpha,$ ${(\\alpha\\ne90^\\circ)}.$",
+    "$\\cot(180^\\circ-\\alpha)=-\\cot\\alpha.$"
+   ],
+   "a": 2,
+   "hint": "Hai góc bù nhau có sin bằng nhau, còn côsin, tang, côtang thì đối nhau.",
+   "steps": [
+    "Công thức đúng là $\\tan(180^\\circ-\\alpha)=-\\tan\\alpha$ ${(\\alpha\\ne90^\\circ)},$ nên công thức ở C sai.",
+    "Các công thức A, B, D đều đúng. Chọn **C**."
+   ],
+   "alt": "Tang đổi thành côtang là của hai góc phụ nhau: $\\tan(90^\\circ-\\alpha)=\\cot\\alpha.$"
+  },
+  {
+   "id": "ct10-pct-2627-tn7",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Tính côsin của góc khi biết ba cạnh",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ có $AB=21;$ $AC=20;$ $BC=13.$ Giá trị $\\cos A$ bằng",
+   "o": [
+    "$-0{,}8.$",
+    "$\\dfrac{16}{65}.$",
+    "$\\dfrac5{13}.$",
+    "$0{,}8.$"
+   ],
+   "a": 3,
+   "hint": "Dùng hệ quả của định lí côsin cho góc $A.$ Cạnh đối diện với góc $A$ là cạnh nào?",
+   "steps": [
+    "$\\cos A=\\dfrac{AB^2+AC^2-BC^2}{2\\cdot AB\\cdot AC}$ $=\\dfrac{21^2+20^2-13^2}{2\\cdot21\\cdot20}.$",
+    "$=\\dfrac{441+400-169}{840}=\\dfrac{672}{840}=0{,}8.$ Chọn **D**."
+   ],
+   "alt": "Phương án B và C là côsin của hai góc còn lại: $\\dfrac{16}{65}=\\cos C$ và $\\dfrac5{13}=\\cos B.$"
+  },
+  {
+   "id": "ct10-pct-2627-tn8",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Các công thức diện tích, định lí sin và định lí côsin",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ có ${BC=a};$ ${AC=b};$ ${AB=c}.$ Gọi $S$ là diện tích và $R,$ $r$ lần lượt là bán kính đường tròn ngoại tiếp, nội tiếp của tam giác $ABC.$ Khẳng định nào sau đây là <b>đúng</b>?",
+   "o": [
+    "$S=\\dfrac{a+b+c}2r.$",
+    "$\\dfrac a{\\sin A}=\\dfrac b{\\sin B}=R.$",
+    "$S=\\dfrac{abc}{4r}.$",
+    "$c^2=a^2+b^2-2ab\\cos A.$"
+   ],
+   "a": 0,
+   "hint": "$R$ là bán kính đường tròn ngoại tiếp, $r$ là bán kính đường tròn nội tiếp. Nửa chu vi của tam giác là $\\dfrac{a+b+c}2.$",
+   "steps": [
+    "$S=pr$ với $p=\\dfrac{a+b+c}2$ nên khẳng định A đúng.",
+    "B sai vì $\\dfrac a{\\sin A}=\\dfrac b{\\sin B}=2R.$ C sai vì $S=\\dfrac{abc}{4R}.$ D sai vì $c^2=a^2+b^2-2ab\\cos C.$ Chọn **A**."
+   ],
+   "alt": "Đọc kĩ chữ hoa, chữ thường: $R$ đi với $abc,$ còn $r$ đi với nửa chu vi."
+  },
+  {
+   "id": "ct10-pct-2627-tn9",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B10",
+   "tenDang": "Biểu thức toạ độ của các phép toán vectơ",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trên mặt phẳng toạ độ $Oxy,$ cho các vectơ $\\vec u=2\\vec j-\\vec i$ và $\\vec v=(4;-1).$ Khi đó $\\vec u-3\\vec v$ có toạ độ là",
+   "o": [
+    "$(-10;2).$",
+    "$(-13;5).$",
+    "$(11;-1).$",
+    "$(14;-4).$"
+   ],
+   "a": 1,
+   "hint": "Hoành độ đi với $\\vec i,$ tung độ đi với $\\vec j.$ Trong $\\vec u,$ vectơ nào được viết trước?",
+   "steps": [
+    "$\\vec u=-\\vec i+2\\vec j$ nên $\\vec u=(-1;2).$",
+    "$\\vec u-3\\vec v=(-1-3\\cdot4;\\ 2-3\\cdot(-1))$ $=(-13;5).$ Chọn **B**."
+   ],
+   "alt": "Đề viết $\\vec j$ trước $\\vec i.$ Đọc vội thành $\\vec u=(2;-1)$ sẽ ra $(-10;2),$ trùng phương án A."
+  },
+  {
+   "id": "ct10-pct-2627-tn10",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "10B12",
+   "tenDang": "Quy tròn số gần đúng theo độ chính xác",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho số gần đúng $a=851\\,678$ với độ chính xác $d=200.$ Số quy tròn của số gần đúng $a$ là",
+   "o": [
+    "$852\\,000.$",
+    "$851\\,000.$",
+    "$851\\,600.$",
+    "$851\\,700.$"
+   ],
+   "a": 0,
+   "hint": "Độ chính xác $d=200$ đến hàng nào? Quy tròn số gần đúng đến hàng cao hơn một bậc.",
+   "steps": [
+    "$d=200$ đến hàng trăm nên quy tròn $a$ đến hàng nghìn.",
+    "Chữ số hàng trăm của $a$ là $6\\ge5$ nên làm tròn lên: $851\\,678\\approx852\\,000.$ Chọn **A**."
+   ],
+   "alt": "Quy tròn đến chính hàng trăm sẽ ra $851\\,700$ (phương án D), chưa đạt yêu cầu."
+  },
+  {
+   "id": "ct10-pct-2627-tn11",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B10",
+   "tenDang": "Toạ độ trọng tâm khi biết đỉnh và trung điểm cạnh đối diện",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng toạ độ $Oxy,$ cho tam giác $ABC$ có $A(2;1)$ và $M(2;4)$ là trung điểm của $BC.$ Trọng tâm $G$ của tam giác $ABC$ có toạ độ là",
+   "o": [
+    "$G(0;3).$",
+    "$G(4;5).$",
+    "$G(2;3).$",
+    "$G(3;2).$"
+   ],
+   "a": 2,
+   "hint": "$AM$ là đường trung tuyến, $G$ nằm trên $AM$ và $\\overrightarrow{AG}=\\dfrac23\\overrightarrow{AM}.$",
+   "steps": [
+    "$\\overrightarrow{AM}=(0;3)$ nên $\\overrightarrow{AG}=\\dfrac23\\overrightarrow{AM}=(0;2).$",
+    "Vậy $G(2+0;\\ 1+2)=G(2;3).$ Chọn **C**."
+   ],
+   "alt": "Cách khác: $\\overrightarrow{MB}+\\overrightarrow{MC}=\\vec0$ nên $x_B+x_C=2x_M,$ $y_B+y_C=2y_M.$ Khi đó $G\\left(\\dfrac{x_A+2x_M}3;\\dfrac{y_A+2y_M}3\\right)=(2;3).$"
+  },
+  {
+   "id": "ct10-pct-2627-tn12",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "10B10",
+   "tenDang": "Điều kiện để ba điểm thẳng hàng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng toạ độ $Oxy,$ cho $A(5;-1),$ $B(1;-3),$ $M(x;1).$ Khi ba điểm $A,$ $B,$ $M$ thẳng hàng thì giá trị của $x$ bằng",
+   "o": [
+    "$9.$",
+    "$5.$",
+    "$-3.$",
+    "$6.$"
+   ],
+   "a": 0,
+   "hint": "Ba điểm $A,$ $B,$ $M$ thẳng hàng khi $\\overrightarrow{AB}$ và $\\overrightarrow{AM}$ cùng phương.",
+   "steps": [
+    "$\\overrightarrow{AB}=(-4;-2),$ $\\overrightarrow{AM}=(x-5;\\ 2).$",
+    "Hai vectơ cùng phương khi $\\dfrac{x-5}{-4}=\\dfrac2{-2}$ $\\Leftrightarrow x-5=4$ $\\Leftrightarrow x=9.$ Chọn **A**."
+   ],
+   "alt": "Kiểm tra: với $x=9$ thì $\\overrightarrow{AM}=(4;2)=-\\overrightarrow{AB},$ tức là $A$ là trung điểm của $BM.$"
+  },
+  {
+   "id": "ct10-pct-2627-ds1",
+   "t": "tf",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Hệ bất phương trình bậc nhất hai ẩn (thực tế)",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Trong lễ hội văn hoá dân gian sắp tới tại trường, lớp 12A dự định bán nước ngọt và nước chanh. Mỗi ly nước ngọt thu được $10\\,000$ đồng, mỗi ly nước chanh thu được $15\\,000$ đồng. Lớp dự định bán được nhiều nhất $100$ ly nước (vừa nước ngọt, vừa nước chanh). Gọi $x$ là số ly nước ngọt và $y$ là số ly nước chanh lớp 12A dự định làm ${(x,y\\in\\mathbb{N})}.$",
+   "s": [
+    {
+     "x": "Số tiền thu được khi bán nước của lớp 12A là ${2x+3y}$ (nghìn đồng).",
+     "a": false,
+     "why": "Số tiền thu được là $10x+15y$ (nghìn đồng). Biểu thức $2x+3y$ chỉ bằng $\\dfrac15$ số tiền đó."
+    },
+    {
+     "x": "Nếu lớp 12A bán được $70$ ly nước ngọt và $30$ ly nước chanh thì số tiền thu được lớn hơn $1$ triệu đồng.",
+     "a": true,
+     "why": "$10\\cdot70+15\\cdot30=1150$ (nghìn đồng), lớn hơn $1000$ nghìn đồng."
+    },
+    {
+     "x": "Nếu lớp 12A bán được $55$ ly nước ngọt thì số ly nước chanh nhiều nhất lớp có thể bán là $45$ ly.",
+     "a": true,
+     "why": "Với $x=55$ thì $y\\le100-55=45.$"
+    },
+    {
+     "x": "Hệ bất phương trình bậc nhất hai ẩn biểu thị tất cả các điều kiện bán nước của lớp 12A là: $\\begin{cases}0\\le x\\le100\\\\0\\le y\\le100\\\\x+y\\le100\\end{cases}$",
+     "a": true,
+     "why": "Điều kiện là $x\\ge0,$ $y\\ge0$ và $x+y\\le100.$ Từ đó suy ra $x\\le100,$ $y\\le100,$ nên hệ đã cho có cùng miền nghiệm với hệ gồm ba điều kiện này."
+    }
+   ],
+   "hint": "Một ly nước ngọt được $10$ nghìn đồng, một ly nước chanh được $15$ nghìn đồng. Tổng số ly không quá $100.$",
+   "alt": "Ở ý a), tỉ số $10:15=2:3$ dễ làm tưởng nhầm $2x+3y$ là số tiền. Ở ý d), hai điều kiện $x\\le100,$ $y\\le100$ tuy thừa nhưng không làm hệ sai."
+  },
+  {
+   "id": "ct10-pct-2627-ds2",
+   "t": "tf",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Định lí côsin, diện tích, bán kính đường tròn ngoại tiếp và nội tiếp",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Ba trạm cảm biến môi trường được đặt ở ba vị trí $A,$ $B,$ $C$ quanh một khu bảo tồn ngập mặn sao cho ${AB=6}\\ \\mathrm{km},$ ${AC=8}\\ \\mathrm{km},$ góc $\\widehat{BAC}=60^\\circ.$ Khi đó:",
+   "s": [
+    {
+     "x": "Khoảng cách giữa hai trạm $B$ và $C$ bằng $2\\sqrt{13}\\ \\mathrm{km}.$",
+     "a": true,
+     "why": "$BC^2=6^2+8^2-2\\cdot6\\cdot8\\cdot\\cos60^\\circ=52$ nên $BC=2\\sqrt{13}$ (km)."
+    },
+    {
+     "x": "Diện tích vùng tam giác giới hạn bởi ba trạm $A,$ $B,$ $C$ (tam giác $ABC)$ bằng $12\\sqrt3\\ \\mathrm{km}^2.$",
+     "a": true,
+     "why": "$S=\\dfrac12\\cdot6\\cdot8\\cdot\\sin60^\\circ=12\\sqrt3$ (km²)."
+    },
+    {
+     "x": "Vòng tròn giám sát chung đi qua ba trạm $A,$ $B,$ $C$ có bán kính lớn hơn 4,2 km.",
+     "a": false,
+     "why": "$R=\\dfrac{BC}{2\\sin A}=\\dfrac{2\\sqrt{13}}{2\\sin60^\\circ}=\\dfrac{2\\sqrt{39}}3\\approx4{,}16$ (km), nhỏ hơn 4,2 km."
+    },
+    {
+     "x": "Một vùng sinh thái khép kín có dạng hình tròn lớn nhất nằm gọn trong vùng tam giác $ABC$ có bán kính $\\dfrac{12\\sqrt3}{7+\\sqrt{13}}\\ \\mathrm{km}.$",
+     "a": true,
+     "why": "Hình tròn lớn nhất nằm trong tam giác là hình tròn nội tiếp. Nửa chu vi $p=\\dfrac{6+8+2\\sqrt{13}}2=7+\\sqrt{13}$ nên $r=\\dfrac Sp=\\dfrac{12\\sqrt3}{7+\\sqrt{13}}$ (km)."
+    }
+   ],
+   "hint": "Vòng tròn đi qua ba trạm là đường tròn ngoại tiếp. Hình tròn lớn nhất nằm trong tam giác là hình tròn nội tiếp.",
+   "alt": "Ở ý c), làm tròn $R\\approx4{,}2$ rồi mới so sánh thì dễ kết luận sai. Ở ý d), máy tính cho kết quả dạng $\\dfrac{7\\sqrt3-\\sqrt{39}}3,$ vẫn là số trong đề (đều khoảng $1{,}96).$"
+  },
+  {
+   "id": "ct10-pct-2627-ds3",
+   "t": "tf",
+   "topic": "Vectơ",
+   "dang": "10B11",
+   "tenDang": "Vectơ và tích vô hướng trong tam giác đều",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho tam giác đều $ABC$ cạnh $a,$ $M$ là trung điểm của $BC$ và $G$ là trọng tâm của tam giác $ABC$ (hình dưới). Các khẳng định sau <b>đúng</b> hay <b>sai</b>?",
+   "fig": "<svg viewBox=\"0 0 250 212\" width=\"250\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"125\" y1=\"16\" x2=\"28\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"28\" y1=\"184\" x2=\"222\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"222\" y1=\"184\" x2=\"125\" y2=\"16\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"125\" y1=\"16\" x2=\"125\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"125\" y1=\"128\" x2=\"28\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"125\" y1=\"128\" x2=\"222\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M125 175 L134 175 L134 184\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><circle cx=\"125\" cy=\"16\" r=\"2.6\" fill=\"currentColor\"/><text x=\"138\" y=\"19.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"28\" cy=\"184\" r=\"2.6\" fill=\"currentColor\"/><text x=\"17\" y=\"198.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"222\" cy=\"184\" r=\"2.6\" fill=\"currentColor\"/><text x=\"233\" y=\"198.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"125\" cy=\"184\" r=\"2.6\" fill=\"currentColor\"/><text x=\"125\" y=\"204.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><circle cx=\"125\" cy=\"128\" r=\"2.6\" fill=\"currentColor\"/><text x=\"137\" y=\"124.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">G</text></svg>",
+   "figAlt": "Tam giác đều ABC, A ở trên, cạnh BC nằm ngang, M là trung điểm của BC. Trọng tâm G nằm trên đoạn AM. Có vẽ các đoạn AM, GB, GC.",
+   "s": [
+    {
+     "x": "$\\overrightarrow{GA}=2\\overrightarrow{GM}.$",
+     "a": false,
+     "why": "$GA=2GM$ nhưng $\\overrightarrow{GA}$ và $\\overrightarrow{GM}$ ngược hướng nên $\\overrightarrow{GA}=-2\\overrightarrow{GM}.$"
+    },
+    {
+     "x": "$\\left|\\overrightarrow{GB}+\\overrightarrow{GC}\\right|=\\dfrac{\\sqrt3a}3.$",
+     "a": true,
+     "why": "$\\overrightarrow{GB}+\\overrightarrow{GC}=2\\overrightarrow{GM}$ và $GM=\\dfrac13AM=\\dfrac13\\cdot\\dfrac{a\\sqrt3}2=\\dfrac{a\\sqrt3}6,$ nên độ dài cần tìm là $2GM=\\dfrac{a\\sqrt3}3.$"
+    },
+    {
+     "x": "$\\left(\\overrightarrow{GM},\\overrightarrow{GC}\\right)=\\left(\\overrightarrow{AB},\\overrightarrow{BC}\\right)\\!.$",
+     "a": false,
+     "why": "$\\left(\\overrightarrow{GM},\\overrightarrow{GC}\\right)=\\widehat{MGC}=60^\\circ,$ còn $\\left(\\overrightarrow{AB},\\overrightarrow{BC}\\right)=180^\\circ-\\widehat{ABC}=120^\\circ.$"
+    },
+    {
+     "x": "$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=\\dfrac{a^2}2.$",
+     "a": false,
+     "why": "$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=a\\cdot a\\cdot\\cos120^\\circ=-\\dfrac{a^2}2.$"
+    }
+   ],
+   "hint": "$G$ nằm giữa $A$ và $M.$ Hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$ không chung điểm đầu nên góc giữa chúng không phải là góc $B.$",
+   "alt": "Muốn tìm góc giữa $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$ thì đưa về chung điểm đầu: $\\overrightarrow{AB}=-\\overrightarrow{BA},$ nên góc cần tìm bù với góc $\\widehat{ABC}.$"
+  },
+  {
+   "id": "ct10-pct-2627-tln1",
+   "t": "sa",
+   "topic": "Thống kê",
+   "dang": "10B13",
+   "tenDang": "Ý nghĩa của tứ phân vị trong bài toán tuyển chọn",
+   "mang": "Thống kê",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Để tuyển chọn $25\\%$ số học sinh có thành tích tốt nhất từ $12$ học sinh nam trong đội tuyển điền kinh của nhà trường tham gia giải điền kinh học sinh cấp thành phố sắp tới, nhà trường tổ chức kiểm tra thành tích chạy 100 m của $12$ học sinh trên, biết thời gian chạy của mỗi em là khác nhau và mẫu số liệu thu được có các tứ phân vị lần lượt là $Q_1=12{,}599;$ $Q_2=13{,}451;$ $Q_3=14{,}862$ (đơn vị: giây). Nếu sử dụng một trong ba tứ phân vị trên để làm mốc tuyển chọn thì nhà trường lấy mốc giá trị đó là bao nhiêu giây (kết quả làm tròn đến hàng phần chục)?",
+   "a": 12.6,
+   "hint": "Chạy 100 m thì thời gian càng ít, thành tích càng tốt. Vậy $25\\%$ học sinh tốt nhất nằm ở đầu nào của mẫu số liệu đã sắp xếp?",
+   "steps": [
+    "Thời gian chạy càng ít thì thành tích càng tốt, nên $25\\%$ học sinh tốt nhất ($3$ em) là $3$ em có thời gian nhỏ nhất.",
+    "Trong mẫu đã sắp xếp theo thứ tự không giảm, $25\\%$ số liệu nhỏ nhất nằm bên trái $Q_1.$",
+    "Vậy mốc tuyển chọn là $Q_1=12{,}599\\approx12{,}6$ (giây)."
+   ],
+   "alt": "Thấy chữ “tốt nhất” mà lấy ngay $Q_3$ thì ra $14{,}9,$ tức là chọn nhầm nhóm chạy chậm. Trước khi chọn, hãy hỏi: số liệu lớn là tốt hay số liệu nhỏ là tốt?"
+  },
+  {
+   "id": "ct10-pct-2627-tln2",
+   "t": "sa",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Định lí sin khi biết góc tù",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ có góc $B=30^\\circ,$ $BC=3\\sqrt2$ và $AC=3,$ biết $A$ là góc tù. Tính giá trị $\\cos A$ (kết quả làm tròn đến hàng phần chục).",
+   "a": -0.7,
+   "hint": "Dùng định lí sin để tính $\\sin A.$ Góc $A$ tù thì $\\cos A$ mang dấu gì?",
+   "steps": [
+    "Định lí sin: $\\dfrac{BC}{\\sin A}=\\dfrac{AC}{\\sin B}$ nên $\\sin A=\\dfrac{BC\\cdot\\sin B}{AC}=\\dfrac{3\\sqrt2\\cdot\\dfrac12}3=\\dfrac{\\sqrt2}2.$",
+    "$A$ là góc tù nên $A=135^\\circ.$",
+    "Vậy $\\cos A=-\\dfrac{\\sqrt2}2\\approx-0{,}7.$"
+   ],
+   "alt": "Bấm máy từ $\\sin A=\\dfrac{\\sqrt2}2$ chỉ được góc nhọn $45^\\circ.$ Góc $A$ tù nên phải lấy $180^\\circ-45^\\circ=135^\\circ,$ và kết quả mang dấu âm."
+  },
+  {
+   "id": "ct10-pct-2627-tln3",
+   "t": "sa",
+   "topic": "Vectơ",
+   "dang": "10B11",
+   "tenDang": "Tích vô hướng khi biết hai vectơ vuông góc",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng toạ độ $Oxy,$ cho hai vectơ $\\vec a,$ $\\vec b$ biết: $|\\vec a|=1;$ $|\\vec b|=2$ và $\\left(\\vec a+\\vec b\\right)\\perp\\left(\\vec a-2\\vec b\\right)\\!.$ Tính: $\\vec a\\cdot\\vec b.$",
+   "a": -7,
+   "hint": "Hai vectơ vuông góc khi tích vô hướng của chúng bằng $0.$ Khai triển $\\left(\\vec a+\\vec b\\right)\\cdot\\left(\\vec a-2\\vec b\\right)$ như nhân đa thức.",
+   "steps": [
+    "$\\left(\\vec a+\\vec b\\right)\\cdot\\left(\\vec a-2\\vec b\\right)=0$ $\\Leftrightarrow\\vec a^2-\\vec a\\cdot\\vec b-2\\vec b^2=0.$",
+    "Thay $\\vec a^2=|\\vec a|^2=1$ và $\\vec b^2=|\\vec b|^2=4{:}$ $1-\\vec a\\cdot\\vec b-8=0$ $\\Leftrightarrow\\vec a\\cdot\\vec b=-7.$",
+    "Lưu ý: số liệu của đề mâu thuẫn. Với ${|\\vec a|=1},$ ${|\\vec b|=2}$ thì $\\vec a\\cdot\\vec b$ chỉ nằm từ $-2$ đến $2,$ nên không có hai vectơ nào như vậy. Số $-7$ là kết quả biến đổi theo đúng chữ của đề."
+   ],
+   "alt": "Số liệu của đề không hợp lí: $|\\vec a|=1,$ $|\\vec b|=2$ thì $\\vec a\\cdot\\vec b=2\\cos\\left(\\vec a,\\vec b\\right)$ chỉ nằm từ $-2$ đến $2,$ nên không có hai vectơ nào như vậy. Số $-7$ là kết quả của phép biến đổi mà đề yêu cầu."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ct10-pct-2627-tl1",
+   "t": "tl",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Viết tập hợp dưới dạng khoảng, tìm giao với phần bù",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 0.5,
+   "q": "Cho tập hợp $A=\\{x\\in\\mathbb{R}\\mid x\\gt-1\\},$ $B=\\{x\\in\\mathbb{R}\\mid-3\\lt x\\le2\\}.$ Viết các tập hợp $A$ và $B$ dưới dạng khoảng (đoạn/nửa khoảng) và xác định tập hợp $B\\cap\\left(C_{\\mathbb{R}}A\\right)\\!.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "$A=(-1;+\\infty);$ $B=(-3;2];$ $B\\cap\\left(C_{\\mathbb{R}}A\\right)=(-3;-1].$",
+     "steps": [
+      "$A=(-1;+\\infty),$ $B=(-3;2].$",
+      "$C_{\\mathbb{R}}A=\\mathbb{R}\\setminus A=(-\\infty;-1].$",
+      "Vậy $B\\cap\\left(C_{\\mathbb{R}}A\\right)=(-3;2]\\cap(-\\infty;-1]=(-3;-1].$"
+     ],
+     "cham": [
+      0.25,
+      0,
+      0.25
+     ]
+    }
+   ],
+   "hint": "$C_{\\mathbb{R}}A$ gồm các số thực không thuộc $A.$ Số $-1$ có thuộc $A$ không?",
+   "alt": "$A$ không chứa $-1$ nên phần bù phải chứa $-1.$ Lấy phần bù thì đổi loại ngoặc ở đầu mút: ngoặc tròn thành ngoặc vuông."
+  },
+  {
+   "id": "ct10-pct-2627-tl2",
+   "t": "tl",
+   "topic": "Vectơ",
+   "dang": "10B11",
+   "tenDang": "Góc giữa hai hướng bay",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 0.5,
+   "q": "Trên màn hình định vị GPS gắn với hệ trục toạ độ $Oxy,$ một trạm kiểm soát không lưu theo dõi chuyển động của hai máy bay đang bay ngang qua khu vực, máy bay thứ nhất bay theo hướng của vectơ $\\vec u=(7;1).$ Máy bay thứ hai bay theo hướng của vectơ $\\vec v=(3;4).$ Hãy tính góc giữa hai hướng bay của hai máy bay trên.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "$45^\\circ.$",
+     "steps": [
+      "Góc giữa hai hướng bay là góc giữa hai vectơ $\\vec u$ và $\\vec v.$",
+      "$\\cos\\left(\\vec u,\\vec v\\right)=\\dfrac{\\vec u\\cdot\\vec v}{|\\vec u|\\cdot|\\vec v|}$ $=\\dfrac{7\\cdot3+1\\cdot4}{\\sqrt{7^2+1^2}\\cdot\\sqrt{3^2+4^2}}.$",
+      "$=\\dfrac{25}{5\\sqrt2\\cdot5}=\\dfrac{\\sqrt2}2.$ Vậy góc giữa hai hướng bay bằng $45^\\circ.$"
+     ],
+     "cham": [
+      0,
+      0.25,
+      0.25
+     ],
+     "dapSo": 45,
+     "donVi": "độ"
+    }
+   ],
+   "hint": "Dùng công thức $\\cos\\left(\\vec u,\\vec v\\right)=\\dfrac{\\vec u\\cdot\\vec v}{|\\vec u|\\cdot|\\vec v|}.$",
+   "alt": "Góc giữa hai vectơ nằm từ $0^\\circ$ đến $180^\\circ,$ tử số ở đây dương nên góc nhọn."
+  },
+  {
+   "id": "ct10-pct-2627-tl3",
+   "t": "tl",
+   "topic": "Vectơ",
+   "dang": "10B11",
+   "tenDang": "Tích vô hướng trong hình chữ nhật, tìm vị trí của điểm",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Cho hình chữ nhật $ABCD$ có ${AB=2}\\ \\mathrm{cm};$ ${BC=1}\\ \\mathrm{cm}.$",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Tính $\\left|\\overrightarrow{AB}+\\overrightarrow{AD}\\right|$ và $\\overrightarrow{AC}\\cdot\\overrightarrow{BD}.$",
+     "diem": null,
+     "dapAn": "$\\left|\\overrightarrow{AB}+\\overrightarrow{AD}\\right|=\\sqrt5$ (cm); $\\overrightarrow{AC}\\cdot\\overrightarrow{BD}=-3.$",
+     "steps": [
+      "$\\left|\\overrightarrow{AB}+\\overrightarrow{AD}\\right|=\\left|\\overrightarrow{AC}\\right|=AC$ $=\\sqrt{2^2+1^2}=\\sqrt5$ (cm).",
+      "$\\overrightarrow{AC}\\cdot\\overrightarrow{BD}=\\left(\\overrightarrow{AD}+\\overrightarrow{AB}\\right)\\cdot\\left(\\overrightarrow{AD}-\\overrightarrow{AB}\\right)$ $=AD^2-AB^2$ $=1-4=-3.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Gọi $I$ là trung điểm của cạnh $AB.$ Chứng minh với điểm $M$ bất kì ta luôn có: $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2+\\overrightarrow{IA}\\cdot\\overrightarrow{IB}.$ Từ đó, xác định vị trí điểm $M$ trên đường thẳng $AB$ để: $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=3.$",
+     "diem": null,
+     "dapAn": "$MI=2\\ \\mathrm{cm}{:}$ có hai điểm $M,$ nằm ngoài đoạn $AB,$ một điểm cách $A$ 1 cm, điểm kia cách $B$ 1 cm.",
+     "steps": [
+      "$\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=\\left(\\overrightarrow{MI}+\\overrightarrow{IA}\\right)\\cdot\\left(\\overrightarrow{MI}+\\overrightarrow{IB}\\right)$ $=MI^2+\\overrightarrow{MI}\\cdot\\left(\\overrightarrow{IA}+\\overrightarrow{IB}\\right)+\\overrightarrow{IA}\\cdot\\overrightarrow{IB}.$",
+      "$I$ là trung điểm của $AB$ nên $\\overrightarrow{IA}+\\overrightarrow{IB}=\\vec0.$ Vậy $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=MI^2+\\overrightarrow{IA}\\cdot\\overrightarrow{IB}.$",
+      "$\\overrightarrow{IA},$ $\\overrightarrow{IB}$ ngược hướng và $IA=IB=1$ nên $\\overrightarrow{IA}\\cdot\\overrightarrow{IB}=-1.$ Do đó $\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=3$ $\\Leftrightarrow MI^2-1=3$ $\\Leftrightarrow MI=2$ (cm).",
+      "Vậy có hai điểm $M$ trên đường thẳng $AB$ thoả mãn, đều cách $I$ là 2 cm: $M$ nằm ngoài đoạn $AB$ và cách đầu mút gần nhất ($A$ hoặc $B)$ 1 cm."
+     ],
+     "cham": [
+      0,
+      0.25,
+      0,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý a): $\\overrightarrow{AB}+\\overrightarrow{AD}$ là đường chéo của hình chữ nhật. Ý b): chèn điểm $I$ vào cả hai vectơ $\\overrightarrow{MA},$ $\\overrightarrow{MB}$ rồi khai triển.",
+   "alt": "$\\overrightarrow{IA}\\cdot\\overrightarrow{IB}$ bằng $-1$ chứ không phải $1,$ vì hai vectơ ngược hướng. Bài hỏi vị trí của $M$ trên đường thẳng $AB$ nên phải nêu đủ hai điểm."
+  },
+  {
+   "id": "ct10-pct-2627-tl4",
+   "t": "tl",
+   "topic": "Vectơ",
+   "dang": "10B9",
+   "tenDang": "Phân tích vectơ theo hai vectơ, tính diện tích tam giác",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 0.5,
+   "q": "Cho tam giác $ABC$ có diện tích bằng $36$ (đvdt). Gọi $N$ là điểm thoả mãn: $\\overrightarrow{NA}+2\\overrightarrow{NB}+3\\overrightarrow{NC}=\\vec0.$",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Phân tích vectơ $\\overrightarrow{AN}$ theo hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{AC}.$",
+     "diem": null,
+     "dapAn": "$\\overrightarrow{AN}=\\dfrac13\\overrightarrow{AB}+\\dfrac12\\overrightarrow{AC}.$",
+     "steps": [
+      "$\\overrightarrow{NA}+2\\left(\\overrightarrow{NA}+\\overrightarrow{AB}\\right)+3\\left(\\overrightarrow{NA}+\\overrightarrow{AC}\\right)=\\vec0$ $\\Leftrightarrow6\\overrightarrow{NA}+2\\overrightarrow{AB}+3\\overrightarrow{AC}=\\vec0.$",
+      "Vậy $\\overrightarrow{AN}=\\dfrac13\\overrightarrow{AB}+\\dfrac12\\overrightarrow{AC}.$"
+     ],
+     "cham": [
+      0,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Tính diện tích tam giác $ABN.$",
+     "diem": null,
+     "dapAn": "$S_{ABN}=18$ (đvdt).",
+     "steps": [
+      "Gọi $E$ là trung điểm của $AC$ thì $\\overrightarrow{AE}=\\dfrac12\\overrightarrow{AC},$ nên ${\\overrightarrow{EN}=\\overrightarrow{AN}-\\overrightarrow{AE}}$ $=\\dfrac13\\overrightarrow{AB}.$",
+      "Suy ra $EN\\parallel AB,$ hai điểm $N$ và $E$ cách đều đường thẳng $AB.$",
+      "Vậy $S_{ABN}=S_{ABE}=\\dfrac12S_{ABC}=18$ (đvdt)."
+     ],
+     "cham": [
+      0,
+      0,
+      0.25
+     ],
+     "dapSo": 18,
+     "donVi": "đvdt"
+    }
+   ],
+   "hint": "Ý a): viết $\\overrightarrow{NB}=\\overrightarrow{NA}+\\overrightarrow{AB},$ $\\overrightarrow{NC}=\\overrightarrow{NA}+\\overrightarrow{AC}.$ Ý b): so sánh khoảng cách từ $N$ và từ $C$ đến đường thẳng $AB.$",
+   "alt": "Cách nhanh: nếu $\\overrightarrow{AN}=x\\overrightarrow{AB}+y\\overrightarrow{AC}$ thì $S_{ABN}=|y|\\cdot S_{ABC}$ và $S_{ACN}=|x|\\cdot S_{ABC}.$ Ở đây $y=\\dfrac12$ nên $S_{ABN}=\\dfrac12\\cdot36=18.$"
+  }
+ ],
+ "luuY": "Đọc từ ảnh chụp đề. Đề có 3 câu đúng sai và 3 câu trả lời ngắn. Câu 3 trả lời ngắn giữ nguyên số liệu của đề dù dữ kiện mâu thuẫn, xem phần lưu ý của câu đó. Câu 3 và câu 4 tự luận đề chỉ ghi điểm của cả câu, điểm từng ý là chia tạm."
+}
