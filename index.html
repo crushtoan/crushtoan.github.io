@@ -1989,7 +1989,7 @@ const pbTo = m => (x,W,H) => { x.fillStyle = m; x.fillRect(0,0,W,H); };
 const pbKiHieu = (ds,mau) => (x,k) => { for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i), phai = k.cot===1 ? i%2===0 : i%2===1;
   x.save(); x.translate(phai?a+k.w-30:a+30, b+k.h-34); x.rotate(phai?.16:-.16); x.font = '700 120px KaTeX_Main,serif'; x.textAlign = 'center';
   x.lineWidth = 12; x.lineJoin = 'round'; x.strokeStyle = 'rgba(0,0,0,.35)'; x.strokeText(ds[i],0,0); x.fillStyle = mau; x.fillText(ds[i],0,0); x.restore(); } };
-/* Hình vẽ kiểu nhãn dán cho khung Noel. Mỗi hàm vẽ quanh gốc (0,0), pbDat lo vị trí, cỡ và độ nghiêng. */
+/* Hình vẽ kiểu nhãn dán cho các khung. Mỗi hàm vẽ quanh gốc (0,0), pbDat lo vị trí, cỡ và độ nghiêng. */
 const pbDat = (x,a,b,co,nghieng,ve,bong) => { x.save(); x.translate(a,b); x.rotate(nghieng||0); x.scale(co,Math.abs(co)); if(bong){ x.shadowColor='rgba(20,15,20,.32)'; x.shadowBlur=10; x.shadowOffsetY=4; } ve(x); x.restore(); };
 const pbTron = (x,a,b,r,m) => { x.fillStyle = m; x.beginPath(); x.arc(a,b,r,0,7); x.fill(); };
 const pbNet = (x,d,m,l) => { x.strokeStyle = m; x.lineWidth = l; x.lineCap = x.lineJoin = 'round'; x.stroke(new Path2D(d)); };
@@ -2035,6 +2035,40 @@ const pbTay = s => `700 ${s}px "Dancing Script","Be Vietnam Pro",cursive`;
 const pbBo = r => (a,b,w,h) => { const p = new Path2D(); p.roundRect(a,b,w,h,r); return p; };
 const pbNhan = (x,a,b,w,h,r,m,vien,l) => { x.fillStyle = m; x.beginPath(); x.roundRect(a,b,w,h,r); x.fill(); if(vien){ x.strokeStyle = vien; x.lineWidth = l; x.stroke(); } };
 const pbRai = (x,W,H,b,f) => { for(let r=0;r*b<H+b;r++) for(let c=0;c*b<W+b;c++){ x.save(); x.translate((c+(r%2?.5:0))*b,r*b); f(r+c); x.restore(); } };
+/* Hình cho khung Tết và khung khoe điểm */
+const pbMat = (x,a,b,c=1) => { for(const d of [-1,1]){ pbTron(x,a+d*13*c,b,4.6*c,'#3a2430'); pbTron(x,a+d*13*c+1.4*c,b-1.6*c,1.6*c,'#fff'); pbTron(x,a+d*24*c,b+9*c,5.5*c,'rgba(255,110,130,.5)'); } pbNet(x,`M${a-6*c} ${b+6*c}Q${a} ${b+14*c} ${a+6*c} ${b+6*c}`,'#3a2430',3.4*c); };
+const PB_MAI = ['#ffd63d','#f3a81c','#b8741a','#c2391f'], PB_DAO = ['#ffc0d2','#f27fa3','#b6436a','#d92f55'];
+const pbHoaMai = (x,m=PB_MAI) => { for(let i=0;i<5;i++){ pbTo2(x,'M0 -2C-30 -14 -28 -46 -7 -47Q0 -40 7 -47C28 -46 30 -14 0 -2Z',m[0],m[2],3.5); x.rotate(Math.PI*.4); } for(let i=0;i<5;i++){ pbTo2(x,'M0 -4C-9 -12 -7 -24 0 -28C7 -24 9 -12 0 -4Z',m[1]); x.rotate(Math.PI*.4); }
+  for(let i=0;i<10;i++){ pbNet(x,'M0 -4V-17',m[3],1.8); pbTron(x,0,-18,2.7,m[3]); x.rotate(Math.PI*.2); } pbTron(x,0,0,5.5,m[3]); };
+// Cành hoa mọc từ gốc (0,0) sang phải, dài khoảng 300
+const pbCanh = (x,m=PB_MAI) => { const c = '#7a4a2c'; pbNet(x,'M-20 8C50 -8 90 24 150 4S240 -30 296 -14','#5a3019',13); pbNet(x,'M80 10C104 40 128 52 160 60M150 4C172 -28 190 -44 218 -56M34 4C48 -20 62 -32 84 -40','#5a3019',9); pbNet(x,'M-20 8C50 -8 90 24 150 4S240 -30 296 -14',c,8); pbNet(x,'M80 10C104 40 128 52 160 60M150 4C172 -28 190 -44 218 -56M34 4C48 -20 62 -32 84 -40',c,5);
+  for(const [a,b,g] of [[60,4,.9],[118,46,.2],[190,-6,1],[205,-40,-1.2],[262,-22,.7],[70,-34,-.4]]) pbDat(x,a,b,1,g,z=>pbTo2(z,'M0 0C8 -14 26 -16 40 -4C26 8 10 10 0 0Z','#8cc152','#4d7f2c',3));
+  for(const [a,b,r] of [[296,-14,9],[222,-58,9],[164,62,9],[88,-42,8],[244,-24,8]]){ pbTron(x,a,b,r+2.5,m[2]); pbTron(x,a,b,r,m[0]); }
+  for(const [a,b,s,g] of [[18,2,1.05,.2],[104,20,.92,.9],[164,0,1.1,.4],[140,56,.66,.1],[200,-46,.74,1],[54,-22,.6,.5],[268,-18,.7,.3]]) pbDat(x,a,b,s,g,z=>pbHoaMai(z,m)); };
+const pbLong = (x,m=['#e5343f','#a5152a','#ff8a7d','#ffe9a8'],chu='Tết') => { pbNet(x,'M0 -118V-56M0 56V74','#c98a24',4); for(const a of [-12,-4,4,12]) pbNet(x,`M${a*.4} 74Q${a} 96 ${a} 124`,'#f3b93f',4); pbTron(x,0,74,7,'#e09a2a');
+  pbTo2(x,'M0 -48C78 -48 84 48 0 48C-84 48 -78 -48 0 -48Z',m[0],m[1],5); x.save(); x.clip(new Path2D('M0 -48C78 -48 84 48 0 48C-84 48 -78 -48 0 -48Z')); pbNet(x,'M-24 -50C-50 -20 -50 20 -24 50M24 -50C50 -20 50 20 24 50',m[1],3); pbNet(x,'M-48 -14Q-52 0 -48 14',m[2],7); x.restore();
+  for(const y of [-58,42]) pbNhan(x,-30,y,60,16,6,'#f6c544','#9a6512',4); if(chu){ x.fillStyle = m[3]; x.font = pbTay(46); x.textAlign = 'center'; x.fillText(chu,0,14); } };
+const pbLiXi = x => { pbNhan(x,-46,-66,92,132,10,'#e5343f','#8f1420',5); pbTo2(x,'M-44 -62H44V-34Q0 -2 -44 -34Z','#c4202f','#8f1420',3); pbNet(x,'M-34 54H34M-34 -20V54M34 -20V54','#f6c544',3); pbTron(x,0,-20,17,'#9a6512'); pbTron(x,0,-20,14,'#f6c544'); x.save(); x.translate(0,-20); x.scale(.22,.22); pbHoaMai(x,['#fff3c4','#f3a81c','#b8741a','#c2391f']); x.restore(); pbMat(x,0,20,1); };
+const pbChung = x => { pbNhan(x,-62,-62,124,124,14,'#4f9a4a','#245c2b',6); x.save(); x.beginPath(); x.roundRect(-59,-59,118,118,12); x.clip(); for(let i=-120;i<130;i+=17) pbNet(x,`M${i} 62L${i+60} -62`,'rgba(255,255,255,.14)',5); pbNet(x,'M-34 -64V64M34 -64V64M-64 -34H64M-64 34H64','#245c2b',9); pbNet(x,'M-34 -64V64M34 -64V64M-64 -34H64M-64 34H64','#ffe9b8',5); x.restore(); pbMat(x,0,-4,1); };
+const pbDua = x => { pbTo2(x,'M-84 -26H84C84 34 46 66 0 66S-84 34 -84 -26Z','#2f8a4b','#174a2a',6); pbTo2(x,'M-73 -26H73C73 26 40 54 0 54S-73 26 -73 -26Z','#eaf7c9'); pbTo2(x,'M-65 -26H65C65 20 36 46 0 46S-65 20 -65 -26Z','#f2495a'); for(const [a,b] of [[-46,-12],[46,-12],[-34,16],[34,16],[0,34]]) pbDat(x,a,b,1,a*.01,z=>pbTo2(z,'M0 -7C6 0 5 6 0 6S-6 0 0 -7Z','#3a1a20')); pbMat(x,0,-6,1); };
+const pbDe = (x,m='#e5343f') => { const L = [[-52,40,30],[-30,70,30],[4,78,32],[38,68,30],[56,38,30],[0,40,50],[-30,18,34],[32,16,34]];
+  for(const a of [-24,22]) pbNhan(x,a-9,92,20,34,8,'#6b4a3a','#4a2e24',4); for(const [a,b,r] of L) pbTron(x,a,b,r+4.5,'#b99a86'); x.shadowColor = 'transparent'; for(const [a,b,r] of L) pbTron(x,a,b,r,'#fffaf2'); pbNet(x,'M-44 56q10 12 20 0M24 62q10 12 20 0M-10 86q10 10 20 0','#ecd9c8',4);
+  for(const d of [-1,1]){ x.save(); x.scale(d,1); pbTo2(x,'M14 -78C16 -112 40 -128 62 -112C74 -102 70 -86 58 -86C60 -98 50 -104 42 -96C36 -90 36 -80 36 -70Z','#dba860','#84552a',4.5); pbNet(x,'M24 -92L34 -86M36 -108L42 -98','#84552a',3); pbTo2(x,'M42 -58C62 -72 88 -62 92 -42C74 -34 52 -36 42 -44Z','#fffaf2','#b99a86',4.5); pbTo2(x,'M52 -52C64 -60 78 -56 82 -46C70 -42 58 -44 52 -52Z','#f9b9c4'); x.restore(); }
+  pbTo2(x,'M-46 -46C-48 -84 48 -84 46 -46C46 -8 26 8 0 8S-46 -8 -46 -46Z','#fffaf2','#b99a86',4.5); for(const [a,b,r] of [[-18,-76,14],[2,-82,16],[20,-75,13]]) pbTron(x,a,b,r,'#fffaf2'); pbTo2(x,'M-10 6Q-8 26 0 32Q8 26 10 6Z','#fffaf2','#b99a86',3.5); pbTo2(x,'M-40 8Q0 30 40 8L44 26Q0 48 -44 26Z',m,'#7c1220',4); pbTron(x,0,34,11,'#9a6512'); pbTron(x,0,34,8.5,'#f6c544');
+  for(const d of [-1,1]){ pbTron(x,d*21,-42,6.5,'#3a2430'); pbTron(x,d*21+2,-44.5,2.4,'#fff'); pbTron(x,d*32,-27,8,'rgba(255,110,130,.45)'); } pbTo2(x,'M-8 -30Q0 -35 8 -30Q5 -22 0 -21Q-5 -22 -8 -30Z','#e98a98'); pbNet(x,'M0 -20Q-7 -8 -14 -14M0 -20Q7 -8 14 -14','#3a2430',3.4); };
+const pbPhao = (x,m=['#ffd45e','#ff7a9c'],n=14) => { for(let i=0;i<n;i++){ x.rotate(Math.PI*2/n); const d = i%2; pbNet(x,d?'M0 -24V-62':'M0 -30V-88',m[d],d?5:6.5); pbTron(x,0,d?-76:-106,d?4.5:6,m[1-d]); } pbTron(x,0,0,7,'#fff'); };
+const pbCau = x => { pbNet(x,'M0 -140V-58','#c9a6b8',3.5); const g = x.createRadialGradient(-20,-22,6,0,0,58); g.addColorStop(0,'#fff'); g.addColorStop(.45,'#e6cfe0'); g.addColorStop(1,'#a77d9b'); pbTron(x,0,0,57,'#80597a'); pbTron(x,0,0,53,g); x.shadowColor = 'transparent'; x.save(); x.beginPath(); x.arc(0,0,53,0,7); x.clip(); x.strokeStyle = 'rgba(110,70,105,.5)'; x.lineWidth = 2; for(const r of [12,30,46]){ x.beginPath(); x.ellipse(0,0,r,53,0,0,7); x.stroke(); } for(const y of [-36,-19,0,19,36]) pbNet(x,`M-56 ${y}Q0 ${y+7} 56 ${y}`,'rgba(110,70,105,.5)',2); for(const [a,b,c] of [[-30,-28,'#fff'],[-20,-10,'#ffe3f0'],[4,-30,'#fff'],[20,8,'#fff'],[-38,8,'#ffd0e2'],[6,26,'#ffd0e2'],[36,-12,'#c9e4ff']]) pbNhan(x,a-5,b-5,11,11,2,c); x.restore(); pbNhan(x,-10,-66,20,12,4,'#c9a6b8','#80597a',3); };
+const pbCup = x => { for(const d of [-1,1]){ x.save(); x.scale(d,1); pbNet(x,'M44 -56C92 -62 86 4 36 8','#9a6512',18); pbNet(x,'M44 -56C92 -62 86 4 36 8','#f6c544',10); x.restore(); } pbTo2(x,'M-12 36H12L16 66H-16Z','#e09a2a','#9a6512',5); pbNhan(x,-44,64,88,26,7,'#7a4a2c','#4a2a16',5); pbNhan(x,-20,70,40,13,4,'#ffe9a8');
+  const g = x.createLinearGradient(-56,0,56,0); g.addColorStop(0,'#ffe58a'); g.addColorStop(.45,'#fbcf4a'); g.addColorStop(1,'#e79f25'); pbTo2(x,'M-58 -78H58C58 -8 38 44 0 44S-58 -8 -58 -78Z',g,'#9a6512',6); pbNet(x,'M-42 -62C-42 -26 -34 -2 -22 14','rgba(255,255,255,.75)',7); pbMat(x,0,-32,1.15); };
+const pbHuy = (x,chu='10',m='#e5343f') => { pbTo2(x,'M-44 -92H-8L18 -22H-14ZM44 -92H8L-18 -22H14Z',m,'#7c1220',4); x.beginPath(); for(let i=0;i<32;i++){ const r = i%2?53:46, t = i*Math.PI/16; x.lineTo(r*Math.cos(t),22+r*Math.sin(t)); } x.closePath(); x.fillStyle = '#f6c544'; x.fill(); x.strokeStyle = '#9a6512'; x.lineWidth = 5; x.lineJoin = 'round'; x.stroke(); pbTron(x,0,22,36,'#fff6d6'); x.fillStyle = '#d4313a'; x.font = `800 ${chu.length>2?36:46}px "Be Vietnam Pro",sans-serif`; x.textAlign = 'center'; x.fillText(chu,0,chu.length>2?35:39); };
+const pbButChi = x => { pbTo2(x,'M-84 -14H52L88 0L52 14H-84Z','#ffd45e','#9a6512',5); pbTo2(x,'M52 -14L88 0L52 14Z','#ffe9cf','#9a6512',4); pbTo2(x,'M76 -5L88 0L76 5Z','#3a2430'); pbNet(x,'M-60 -4H48','#fff3c4',4); pbNhan(x,-96,-14,24,28,6,'#f79ab4','#a63d5d',4); pbNhan(x,-74,-14,12,28,0,'#c9d6e6','#7e8ea3',3); };
+// Số to kiểu bóng nhôm
+const pbBong = (x,chu,co,m=['#fffbe0','#f7c948','#c07f16','#7a4a0c'],nghieng=.05) => { x.save(); x.font = `800 ${co}px "Be Vietnam Pro",sans-serif`; x.textAlign = 'left'; x.lineJoin = 'round'; const r = [...chu].map(c=>x.measureText(c).width+co*.03); let a = -r.reduce((s,v)=>s+v,0)/2; [...chu].forEach((c,i)=>{ x.save(); x.translate(a+r[i]/2,0); x.rotate(i%2?nghieng:-nghieng); x.translate(-r[i]/2,(i%2?-1:1)*co*.03); a += r[i];
+  const g = x.createLinearGradient(0,-co*.75,0,co*.05); g.addColorStop(0,m[0]); g.addColorStop(.35,m[1]); g.addColorStop(1,m[2]); x.strokeStyle = m[3]; x.lineWidth = co*.16; x.strokeText(c,0,0); x.strokeStyle = g; x.lineWidth = co*.09; x.strokeText(c,0,0); x.fillStyle = g; x.fillText(c,0,0); x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = co*.018; x.strokeText(c,-co*.012,-co*.012); x.restore(); }); x.restore(); };
+const pbGiay = (x,W,H,n,M) => { for(let i=1;i<=n;i++) pbDat(x,(i*0.618034%1)*W,(i*0.754878%1)*H,1,i*1.7,z=>{ z.fillStyle = M[i%M.length]; if(i%3) z.fillRect(-9,-4,18,8); else { z.beginPath(); z.arc(0,0,6,0,7); z.fill(); } }); };
+// Dòng khoe điểm em tự gõ; để trống thì hiện câu mặc định của khung
+const pbKhoe = (x,W,y,co,mau,macDinh,tay) => { const t = pb.diem.trim() || macDinh, F = s => tay ? pbTay(s) : `800 ${s}px "Be Vietnam Pro",sans-serif`; x.textAlign = 'center'; x.font = F(co); while(x.measureText(t).width>W && co>26) x.font = F(--co); x.fillStyle = mau; x.fillText(t,0,y); return x.measureText(t).width; };
+const pbSaoVui = (x,m='#ffd45e',v='#b9821d') => { const p = new Path2D(); for(let i=0;i<10;i++){ const r = i%2?21:38, t = i*Math.PI/5-Math.PI/2; p.lineTo(r*Math.cos(t),r*Math.sin(t)); } p.closePath(); x.lineJoin = 'round'; x.strokeStyle = v; x.lineWidth = 15; x.stroke(p); x.shadowColor = 'transparent'; x.strokeStyle = m; x.lineWidth = 8; x.stroke(p); x.fillStyle = m; x.fill(p); pbMat(x,0,-2,.62); };
 const PB_HOA = {
  tron:{t:'Trơn', ve(){}},
  cham:{t:'Chấm bi', ve:(x,W,H) => pbRai(x,W,H,44,()=>{ x.beginPath(); x.arc(0,0,9,0,7); x.fill(); })},
@@ -2043,12 +2077,21 @@ const PB_HOA = {
  tim:{t:'Trái tim', ve:(x,W,H) => { const p = new Path2D('M0 14C-19 2 -18 -14 -7 -14Q-2 -14 0 -7Q2 -14 7 -14C18 -14 19 2 0 14Z'); pbRai(x,W,H,56,()=>x.fill(p)); }},
  sao:{t:'Ngôi sao', ve:(x,W,H) => pbRai(x,W,H,58,()=>pbSao4(x,'rgba(255,255,255,.6)'))}
 };
+/* Mẫu theo mùa: mục nào ghi mua:'noel' hay mua:'tet' thì chỉ hiện trong khoảng ngày dưới đây (tháng*100+ngày, giờ Việt Nam), năm nào cũng vậy.
+   nam:2027 là chỉ hiện khi đón đúng năm đó (khung con giáp). Hết mùa thì tự ẩn, đừng xoá mã. */
+const PB_MUA = {noel:[1201,1228], tet:[1229,228]};
+const pbLich = () => { const d = new Date(Date.now()+7*36e5); return [d.getUTCFullYear(), d.getUTCMonth()+1, d.getUTCDate()]; };
+const pbNam = () => { const [n,t] = pbLich(); return t===12 ? n+1 : n; };   // tháng 12 là đang đón năm sau
+const pbNamHoc = () => { const [n,t] = pbLich(); return t>=8 ? `${n}–${n+1}` : `${n-1}–${n}`; };
+const pbDung = v => { if(!v.mua) return true; if(v.nam && v.nam!==pbNam()) return false; const [,t,g] = pbLich(), n = t*100+g, [a,b] = PB_MUA[v.mua]; return a<=b ? n>=a && n<=b : n>=a || n<=b; };
+// Danh sách để chọn: món đúng mùa lên đầu; món em đang dùng vẫn giữ dù mùa vừa hết lúc nửa đêm
+const pbLoc = (o,dang=[]) => Object.entries(o).filter(([k,v])=>pbDung(v) || dang.includes(k)).sort((a,b)=>(b[0]==='goc')-(a[0]==='goc') || !!b[1].mua-!!a[1].mua);
 const PB_KHUNG = {
  xanh:{t:'Crush Toán', chu:'#fff', nen:pbTo('#2453d8'), trang:(x,k) => { const [a,b] = pbO(k,k.n-1);
    x.save(); x.translate(a+k.w-150,b+k.h-120); x.scale(4.6,4.6); x.fillStyle='#fff'; x.beginPath(); x.arc(20,20,21,0,7); x.fill();
    x.fillStyle='#f2522e'; x.beginPath(); x.arc(20,20,19,0,7); x.fill(); x.fillStyle='#fff'; x.fill(new Path2D('M9 21a11 11 0 0 0 22 0'));
    [14.5,25.5].forEach(c=>{ x.beginPath(); x.arc(c,15.5,2.6,0,7); x.fill(); }); x.strokeStyle='#f2522e'; x.lineWidth=2.4; x.lineCap='round'; x.stroke(new Path2D('M15 25q5 4 10 0')); x.restore(); }},
- nhay:{t:'Đèn nháy', loi:'Giáng sinh an lành', tay:1, chu:'#fff8ea', dau:290, le:116, ke:44, chan:270, o:pbBo(18),
+ nhay:{t:'Đèn nháy', mua:'noel', loi:'Giáng sinh an lành', tay:1, chu:'#fff8ea', dau:290, le:116, ke:44, chan:270, o:pbBo(18),
   nen:(x,W,H,k) => { pbTo('#fff8ea')(x,W,H); for(let r=0;r*46<H;r++) for(let c=0;c*92<W+92;c++) pbTron(x,c*92+(r%2?46:0),r*46,6,(r+c)%3?'#f0c9b8':'#b9d3bd');
    for(const a of [0,W-78]){ x.fillStyle = '#1f5a41'; x.fillRect(a,0,78,H); x.fillStyle = '#e3b85a'; x.fillRect(a?a:72,0,6,H); const M = ['#ff6b63','#ffd45e','#7fd0f0','#f79ac0','#8fdc8b']; let d = `M${a+39} -20`; for(let y=-20,i=0;y<H+60;y+=84,i++) d += `Q${a+(i%2?62:16)} ${y+42} ${a+39} ${y+84}`; pbNet(x,d,'#123d2a',5); for(let y=34,i=0;y<H;y+=84,i++) pbDat(x,a+39+(i%2?8:-8),y,.86,i%2?-.75:.75,z=>pbDen(z,M[(i+(a?2:0))%5])); }
    for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i); pbNhan(x,a-14,b-14,k.w+28,k.h+28,30,'#1f5a41'); pbNhan(x,a-7,b-7,k.w+14,k.h+14,24,'#fff8ea'); }
@@ -2057,7 +2100,7 @@ const PB_KHUNG = {
    pbDat(x,128,92,n,-.2,pbORo,1); pbDat(x,W-128,110,n,.1,pbHop,1);
    for(let h=1;h<k.n/k.cot;h++){ const y = pbO(k,h*k.cot)[1]-k.ke/2, d = h%2?1:-1; pbDat(x,W/2+d*(W/2-112),y+4,.95,0,z=>pbChau(z,h%2?undefined:['#fff2c4','#e9b43f','#9a6512']),1); pbDat(x,W/2+d*(W/2-172),y+22,.68,0,z=>pbChau(z,['#c9f0d6','#2f8a5b','#123d2a']),1); pbDat(x,W/2-d*(W/2-108),y,.8,d>0?.3:2.9,pbORo,1); if(k.cot===2) pbDat(x,W/2,y,1.5,0,z=>pbSao4(z,'#e3b85a')); }
    pbDat(x,W-132,H-206,n,2.9,pbORo,1); pbDat(x,126,H-196,n*.82,-.12,pbHop,1); }},
- dem:{t:'Đêm đông', loi:'Noel ấm áp', tay:1, chu:'#43356f', dau:270, le:80, ke:64, chan:300, o:pbBo(34),
+ dem:{t:'Đêm đông', mua:'noel', loi:'Noel ấm áp', tay:1, chu:'#43356f', dau:270, le:80, ke:64, chan:300, o:pbBo(34),
   nen:(x,W,H,k) => { const g = x.createLinearGradient(0,0,0,H); [[0,'#2a2459'],[.5,'#5b4a94'],[.85,'#b97fae'],[1,'#f0b7b9']].forEach(([v,m])=>g.addColorStop(v,m)); pbTo(g)(x,W,H);
    for(let i=0;i<Math.round(W*H/17000);i++) pbTron(x,(i*0.618034%1)*W,(i*0.754878%1)*H,2.5+i%4*1.4,i%4?'rgba(255,255,255,.6)':'#ffe7a8');
    x.fillStyle = '#d9d3f0'; x.beginPath(); x.moveTo(0,H-236); x.bezierCurveTo(W*.25,H-330,W*.45,H-190,W*.62,H-236); x.bezierCurveTo(W*.8,H-290,W*.92,H-250,W,H-262); x.lineTo(W,H); x.lineTo(0,H); x.fill();
@@ -2068,7 +2111,7 @@ const PB_KHUNG = {
    for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i), t = v => a+k.w*v; pbDat(x,0,0,1,0,z=>pbTo2(z,`M${a-14} ${b+30}C${a-22} ${b-22} ${a+30} ${b-32} ${t(.12)} ${b-24}Q${t(.3)} ${b-38} ${t(.5)} ${b-25}Q${t(.7)} ${b-38} ${t(.88)} ${b-24}C${a+k.w-30} ${b-32} ${a+k.w+22} ${b-22} ${a+k.w+14} ${b+30}Q${a+k.w-2} ${b+44} ${a+k.w-22} ${b+22}Q${t(.88)} ${b+40} ${t(.82)} ${b+10}Q${t(.6)} ${b+4} ${t(.5)} ${b+8}Q${t(.36)} ${b+4} ${t(.24)} ${b+12}Q${t(.17)} ${b+42} ${t(.1)} ${b+16}Q${a+14} ${b+46} ${a-14} ${b+30}Z`,'#fff'),1); }
    for(let h=1;h<k.n/k.cot;h++){ const y = pbO(k,h*k.cot)[1], d = h%2?1:-1; if(h%2) pbDat(x,104,y-96,.92,-.08,pbLy,1); else pbDat(x,W-98,y-104,.9,.06,pbNguoiTuyet,1); pbDat(x,W/2+d*(W/2-74),y-46,.8,.2,z=>pbBongTuyet(z,'#fff')); }
    pbDat(x,102,H-208,n*.95,0,pbNha,1); pbDat(x,W-190*n,H-206,n*.72,0,pbThongTuyet,1); pbDat(x,W-92*n,H-206,n,0,pbThongTuyet,1); if(k.n/k.cot<3) pbDat(x,280,H-112,.74,.05,pbNguoiTuyet,1); }},
- gung:{t:'Bánh gừng', loi:'Merry Christmas', tay:1, chu:'#fff8ec', dau:280, le:84, ke:56, chan:290, o:pbBo(44),
+ gung:{t:'Bánh gừng', mua:'noel', loi:'Merry Christmas', tay:1, chu:'#fff8ec', dau:280, le:84, ke:56, chan:290, o:pbBo(44),
   nen:(x,W,H,k) => { pbTo('#fbeeda')(x,W,H); x.fillStyle = 'rgba(214,69,72,.2)'; for(let i=0;i<W;i+=72) x.fillRect(i,0,36,H); for(let i=0;i<H;i+=72) x.fillRect(0,i,W,36);
    for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i); pbNhan(x,a-20,b-20,k.w+40,k.h+40,62,'#8a5020'); pbNhan(x,a-17,b-17,k.w+34,k.h+34,60,'#c07a3d'); x.save(); x.lineCap = 'round'; x.setLineDash([.1,23]); x.strokeStyle = '#fff8ec'; x.lineWidth = 17; x.beginPath(); x.roundRect(a-3,b-3,k.w+6,k.h+6,46); x.stroke(); x.restore(); }
    for(const [y,h] of [[44,180],[H-236,192]]){ pbNhan(x,96,y+7,W-192,h,60,'rgba(90,45,10,.3)'); pbNhan(x,96,y,W-192,h,60,'#b9713a','#8a5020',6); x.save(); x.lineCap = 'round'; x.setLineDash([.1,24]); x.strokeStyle = '#fff8ec'; x.lineWidth = 11; x.beginPath(); x.roundRect(116,y+20,W-232,h-40,44); x.stroke(); x.restore(); } },
@@ -2076,10 +2119,77 @@ const PB_KHUNG = {
    pbDat(x,104,130,.95,-.3,pbGay,1); pbDat(x,W-(k.cot===1?104:130),112,k.cot===1?.76:1,.16,pbNo,1);
    for(let h=1;h<k.n/k.cot;h++){ const y = pbO(k,h*k.cot)[1]; if(h%2){ pbDat(x,100,y-90,.98,-.14,pbGung,1); pbDat(x,W-84,y-26,.86,.4,pbKeo,1); } else { pbDat(x,W-104,y-84,.95,.14,pbGung,1); pbDat(x,92,y-24,.85,.3,pbORo,1); } if(k.cot===2) pbDat(x,W/2,y-28,.72,h%2?.2:-.3,h%2?pbORo:pbKeo,1); }
    pbDat(x,W-112,H-196,1,.14,pbGung,1); pbDat(x,112,H-218,.95,-.25,pbORo,1); }},
- noel:{t:'Giáng sinh', loi:'Merry Christmas', chu:'#fff', nen:(x,W,H) => {
+ noel:{t:'Giáng sinh', mua:'noel', loi:'Merry Christmas', chu:'#fff', nen:(x,W,H) => {
    pbTo('#a81e2c')(x,W,H); x.fillStyle='rgba(255,255,255,.85)'; for(let i=0;i<150;i++){ x.beginPath(); x.arc((i*0.618034%1)*W,(i*0.754878%1)*(H-PB_CHAN+30),3+i%4*2,0,7); x.fill(); } },
    trang:(x,k) => { for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i), phai = k.cot===1 ? i%2===0 : i%2===1; x.save(); x.translate(phai?a+k.w-20:a+20,b+24); x.lineCap='round';
      [['rgba(0,0,0,.3)',15],['#fff',8]].forEach(([m,l])=>{ x.strokeStyle=m; x.lineWidth=l; for(let j=0;j<6;j++){ x.save(); x.rotate(j*Math.PI/3+.2); x.stroke(new Path2D('M0 0V-62M0 -36l-15 -15M0 -36l15 -15')); x.restore(); } }); x.restore(); } }},
+ phao:{t:'Pháo hoa', mua:'tet', loi:'Năm mới rực rỡ nha', tay:1, chu:'#fff1c9', dau:380, le:84, ke:56, chan:310, o:pbBo(34),
+  nen:(x,W,H,k) => { const g = x.createLinearGradient(0,0,0,H); [[0,'#1b1145'],[.45,'#4a2180'],[.8,'#b2428a'],[1,'#ff9a76']].forEach(([v,m])=>g.addColorStop(v,m)); pbTo(g)(x,W,H); for(let i=0;i<Math.round(W*H/16000);i++) pbTron(x,(i*0.618034%1)*W,(i*0.754878%1)*H,2+i%4*1.2,i%3?'rgba(255,255,255,.55)':'#ffe7a8');
+   x.fillStyle = 'rgba(36,14,74,.92)'; x.beginPath(); x.moveTo(0,H); for(let a=0,i=0;a<W;i++){ const w = 46+i*37%40, h = (a>W*.2 && a<W*.76 ? 196 : 120)+(i*61%7)*(a>W*.2 && a<W*.76 ? 8 : 20); x.lineTo(a,H-h); x.lineTo(a+w,H-h); a += w; } x.lineTo(W,H); x.fill(); for(let i=0;i<W/15;i++){ const a = (i*0.618034%1)*W; if(a<W*.2 || a>W*.8) pbNhan(x,a,H-24-(i*0.754878%1)*100,9,12,2,'#ffd766'); }
+   for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i); x.save(); x.shadowColor = 'rgba(255,190,240,.8)'; x.shadowBlur = 26; pbNhan(x,a-9,b-9,k.w+18,k.h+18,42,'#fff3d6'); x.restore(); } },
+  trang:(x,k,W,H) => { const n = k.cot===1?.95:1.2; for(const [a,b,c,m] of [[120,130,1,['#ffd45e','#ff7a9c']],[W-120,150,1.05,['#7fe0ff','#fff3a8']],[W-250*n,76,.5,['#ff9ad0','#ffd45e']],[262*n,300,.42,['#9dffcf','#7fe0ff']]]) pbDat(x,a,b,c*n,.2,z=>pbPhao(z,m));
+   x.save(); x.translate(W/2,0); pbTieuDe(x,W-420,'Chào năm mới',134,k.cot===1?98:120,'#ffe9b0'); x.translate(0,k.cot===1?316:328); pbBong(x,String(pbNam()),k.cot===1?186:212); x.restore();
+   for(let h=1;h<k.n/k.cot;h++){ const y = pbO(k,h*k.cot)[1]-k.ke/2, d = h%2?1:-1; pbDat(x,W/2+d*(W/2-92),y,.72,.1,z=>pbPhao(z,h%2?['#ffd45e','#ff7a9c']:['#7fe0ff','#fff3a8']),1); pbDat(x,W/2-d*(W/2-70),y,1.1,0,z=>pbSao4(z,'#ffe9b0')); }
+   pbDat(x,118,H-176,n*.95,-.12,pbCau,1); pbDat(x,W-122,H-196,n*.8,-.2,z=>pbPhao(z,['#fff3a8','#ff7a9c'])); }},
+ nodo:{t:'Nơ đỏ', mua:'tet', loi:'Happy New Year', tay:1, chu:'#b3202f', dau:350, le:96, ke:60, chan:300, o:pbBo(30),
+  nen:(x,W,H,k) => { pbTo('#fff6ec')(x,W,H); x.fillStyle = 'rgba(216,48,63,.13)'; for(let i=0;i<W;i+=64) x.fillRect(i,0,32,H); for(let i=0;i<H;i+=64) x.fillRect(0,i,W,32);
+   const ren = (a,b,w,h,r) => { x.fillStyle = '#fff'; x.shadowColor = 'rgba(150,40,50,.35)'; x.shadowBlur = 10; const p = new Path2D(), nx = Math.round(w/44), ny = Math.round(h/44); for(let i=0;i<=nx;i++) for(const v of [b,b+h]){ p.moveTo(a+i*w/nx+r,v); p.arc(a+i*w/nx,v,r,0,7); } for(let i=1;i<ny;i++) for(const v of [a,a+w]){ p.moveTo(v+r,b+i*h/ny); p.arc(v,b+i*h/ny,r,0,7); } p.rect(a,b,w,h); x.fill(p); x.shadowColor = 'transparent'; };
+   for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i); x.save(); ren(a-6,b-6,k.w+12,k.h+12,23); x.restore(); x.strokeStyle = '#d8303f'; x.lineWidth = 5; x.beginPath(); x.roundRect(a-6,b-6,k.w+12,k.h+12,34); x.stroke(); }
+   x.save(); ren(130,H-228,W-260,166,20); x.restore(); },
+  trang:(x,k,W,H) => { const n = k.cot===1?.9:1.12; x.save(); x.translate(W/2,0); pbTieuDe(x,W-330,'Năm Mới Xinh Xinh',290,k.cot===1?96:126,'#c8232f','#fff'); x.restore();
+   pbDat(x,W/2,98,n*.86,0,pbNo,1); for(const d of [-1,1]){ pbDat(x,W/2+d*205*n,142,n*.92,0,z=>pbBong(z,String(pbNam()).slice(d<0?0:2,d<0?2:4),118,['#ffb0a8','#e5343f','#a5152a','#7c1220'])); }
+   pbDat(x,96,196,n*.8,0,pbCau,1); pbDat(x,W-88,210,n*1.05,.2,pbQua,1); pbDat(x,W-160,140,n*.8,0,z=>pbSao4(z,'#f3b93f'));
+   for(let h=1;h<k.n/k.cot;h++){ const y = pbO(k,h*k.cot)[1]-k.ke/2, d = h%2?1:-1; pbDat(x,W/2+d*(W/2-92),y,.78,d*.14,pbNo,1); pbDat(x,W/2-d*(W/2-84),y,1.25,-d*.2,z=>pbTo2(z,'M0 34C-46 6 -44 -34 -18 -34Q-4 -34 0 -18Q4 -34 18 -34C44 -34 46 6 0 34Z','#f2607f','#a5152a',5),1); if(k.cot===2) pbDat(x,W/2,y,1.2,.2,pbQua,1); }
+   pbDat(x,120,H-206,n*.72,-.2,pbNo,1); pbDat(x,W-116,H-156,n*.8,.1,pbCau,1); }},
+ tet:{t:'Tết sum vầy', mua:'tet', loi:'Chúc mừng năm mới', tay:1, chu:'#ffeab5', dau:330, le:100, ke:60, chan:310, o:pbBo(22),
+  nen:(x,W,H,k) => { const g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#cf2231'); g.addColorStop(1,'#a01424'); pbTo(g)(x,W,H); x.strokeStyle = 'rgba(255,205,120,.17)'; x.lineWidth = 4; for(let r=0,y=0;y<H+80;r++,y+=44) for(let a=(r%2?70:0);a<W+70;a+=140) for(const q of [66,46,26]){ x.beginPath(); x.arc(a,y,q,Math.PI,0); x.stroke(); }
+   x.strokeStyle = '#f3c14b'; x.lineWidth = 7; x.strokeRect(26,26,W-52,H-52); x.lineWidth = 2.5; x.strokeRect(40,40,W-80,H-80);
+   for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i); x.save(); x.shadowColor = 'rgba(70,0,10,.5)'; x.shadowBlur = 18; pbNhan(x,a-14,b-14,k.w+28,k.h+28,32,'#f3c14b'); x.restore(); pbNhan(x,a-8,b-8,k.w+16,k.h+16,27,'#a01424'); pbNhan(x,a-4,b-4,k.w+8,k.h+8,25,'#ffe9b0'); } },
+  trang:(x,k,W,H) => { const n = k.cot===1?.9:1.2; x.save(); x.translate(W/2,0); pbTieuDe(x,W-(k.cot===1?430:560),'Tết Sum Vầy',k.cot===1?238:246,k.cot===1?118:164,'#ffe9b0'); x.restore();
+   pbDat(x,18,70,n,.1,z=>pbCanh(z,PB_MAI),1); pbDat(x,W-18,70,-n,-.1,z=>pbCanh(z,PB_MAI),1); pbDat(x,k.cot===1?120:170,224,n*.82,.04,z=>pbLong(z,['#ffc93d','#b8741a','#fff0b8','#c4202f']),1); pbDat(x,W-(k.cot===1?120:170),224,n*.82,-.04,z=>pbLong(z,['#ffc93d','#b8741a','#fff0b8','#c4202f']),1);
+   for(let h=1;h<k.n/k.cot;h++){ const y = pbO(k,h*k.cot)[1]-k.ke/2, d = h%2?1:-1; pbDat(x,W/2+d*(W/2-94),y,.82,d*.16,pbLiXi,1); pbDat(x,W/2-d*(W/2-78),y+10,1.05,.3,z=>pbHoaMai(z),1); pbDat(x,W/2-d*(W/2-140),y-12,.62,.9,z=>pbHoaMai(z),1); if(k.cot===2) pbDat(x,W/2,y,1.1,0,z=>pbHoaMai(z),1); }
+   pbDat(x,k.cot===1?112:150,H-166,n*.88,-.12,pbChung,1); pbDat(x,W-(k.cot===1?112:150),H-166,n*.88,.14,pbLiXi,1); }},
+ de:{t:'Dê con', mua:'tet', nam:2027, loi:'Năm Mùi vui hết ý', tay:1, chu:'#a12f55', dau:330, le:92, ke:66, chan:310, o:pbBo(44),
+  nen:(x,W,H,k) => { const g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#ffd9e3'); g.addColorStop(.55,'#ffeede'); g.addColorStop(1,'#ffd0dc'); pbTo(g)(x,W,H); pbRai(x,W,H,118,i=>pbDat(x,0,0,.34,i,z=>pbTo2(z,'M0 34C-46 6 -44 -34 -18 -34Q-4 -34 0 -18Q4 -34 18 -34C44 -34 46 6 0 34Z',i%2?'rgba(255,255,255,.75)':'rgba(242,127,163,.28)')));
+   x.fillStyle = '#c9e8a8'; x.beginPath(); x.moveTo(0,H-150); x.bezierCurveTo(W*.25,H-216,W*.4,H-190,W*.55,H-196); x.bezierCurveTo(W*.75,H-206,W*.9,H-196,W,H-160); x.lineTo(W,H); x.lineTo(0,H); x.fill(); pbNhan(x,150,H-222,W-300,170,85,'#fffaf2','#f27fa3',6);
+   for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i); x.save(); x.shadowColor = 'rgba(200,80,120,.35)'; x.shadowBlur = 18; pbNhan(x,a-18,b-18,k.w+36,k.h+36,60,'#fff'); x.restore(); x.save(); x.setLineDash([16,14]); x.lineCap = 'round'; x.strokeStyle = '#f27fa3'; x.lineWidth = 5; x.beginPath(); x.roundRect(a-8,b-8,k.w+16,k.h+16,51); x.stroke(); x.restore(); } },
+  trang:(x,k,W,H) => { const n = k.cot===1?.9:1.15; pbDat(x,-6,60,n,.12,z=>pbCanh(z,PB_DAO),1); pbDat(x,W+6,60,-n,-.12,z=>pbCanh(z,PB_DAO),1);
+   x.save(); x.translate(W/2,0); pbTieuDe(x,W-300,'Xuân Đinh Mùi',238,k.cot===1?124:166,'#c2305c','#fff'); x.restore();
+   for(let h=1;h<k.n/k.cot;h++){ const y = pbO(k,h*k.cot)[1], d = h%2?1:-1; pbDat(x,W/2+d*(W/2-98),y-104,.92,0,z=>{ z.scale(-d,1); pbDe(z,h%2?'#e5343f':'#3f8fc0'); },1); pbDat(x,W/2-d*(W/2-74),y-32,1.05,.3,z=>pbHoaMai(z,PB_DAO),1); pbDat(x,W/2-d*(W/2-136),y-44,.6,.9,z=>pbHoaMai(z,PB_DAO),1); if(k.cot===2) pbDat(x,W/2,y-32,.72,0,z=>pbHoaMai(z,PB_DAO),1); }
+   pbDat(x,k.cot===1?112:150,H-196,n*1.02,0,pbDe,1); pbDat(x,W-(k.cot===1?104:146),H-150,n*.86,.14,pbLiXi,1); }},
+ cho:{t:'Chợ Tết', mua:'tet', loi:'Ăn Tết thôi cả nhà ơi', tay:1, chu:'#fff3d6', dau:320, le:92, ke:60, chan:300, o:pbBo(16),
+  nen:(x,W,H,k) => { pbTo('#f4e2b8')(x,W,H); const s = 38; for(let r=0;r*s<H;r++) for(let c=0;c*s<W;c++){ const d = (r+c)%2; pbNhan(x,c*s+1.5,r*s+1.5,s-3,s-3,5,d?'#ecd29a':'#f8ebcb'); x.fillStyle = 'rgba(150,100,40,.16)'; for(const q of [11,24]) d ? x.fillRect(c*s+q,r*s+3,2,s-6) : x.fillRect(c*s+3,r*s+q,s-6,2); }
+   for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i); x.save(); x.shadowColor = 'rgba(80,45,10,.45)'; x.shadowBlur = 16; pbNhan(x,a-18,b-18,k.w+36,k.h+36,28,'#2f7d43'); x.restore(); pbNhan(x,a-8,b-8,k.w+16,k.h+16,20,'#fff6dc'); }
+   for(const [y,h] of [[92,168],[H-226,164]]){ x.save(); x.shadowColor = 'rgba(80,20,10,.45)'; x.shadowBlur = 16; pbNhan(x,120,y,W-240,h,14,'#cf2a2f'); x.restore(); x.strokeStyle = '#f6c544'; x.lineWidth = 5; x.strokeRect(134,y+14,W-268,h-28); for(const a of [98,W-132]) pbNhan(x,a,y-12,34,h+24,15,'#8a5530','#4a2a16',5); } },
+  trang:(x,k,W,H) => { const n = k.cot===1?.86:1.12; x.save(); x.translate(W/2,0); pbTieuDe(x,W-(k.cot===1?430:560),'Tết Là Đây Nè',214,k.cot===1?96:146,'#ffeab5'); x.restore();
+   pbDat(x,k.cot===1?98:120,154,n*.95,-.12,pbDua,1); pbDat(x,W+8,54,-n*.86,-.1,z=>pbCanh(z),1);
+   for(let h=1;h<k.n/k.cot;h++){ const y = pbO(k,h*k.cot)[1]-k.ke/2, d = h%2?1:-1; pbDat(x,W/2+d*(W/2-92),y-14,.86,d*.12,h%2?pbChung:pbDua,1); pbDat(x,W/2-d*(W/2-80),y-6,.72,-d*.16,h%2?pbLiXi:pbChung,1); if(k.cot===2) pbDat(x,W/2,y,1.05,.2,z=>pbHoaMai(z),1); }
+   pbDat(x,k.cot===1?96:120,H-120,n*.95,-.1,pbChung,1); pbDat(x,W-(k.cot===1?96:120),H-140,n*.9,.12,pbLiXi,1); }},
+ so:{t:'Sổ điểm', diem:1, loi:'Cố gắng đã được đền đáp', tay:1, chu:'#2747a8', dau:300, le:110, ke:64, chan:500, o:pbBo(10),
+  nen:(x,W,H,k) => { pbTo('#fffdf6')(x,W,H); x.strokeStyle = '#cfe0f6'; x.lineWidth = 2; x.beginPath(); for(let i=36;i<W;i+=36){ x.moveTo(i,0); x.lineTo(i,H); } for(let i=36;i<H;i+=36){ x.moveTo(0,i); x.lineTo(W,i); } x.stroke(); x.fillStyle = 'rgba(226,60,70,.55)'; x.fillRect(66,0,4,H); for(let y=54;y<H;y+=110){ pbTron(x,32,y,15,'#d8dce6'); pbTron(x,32,y+2,12,'#aab1c0'); }
+   for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i); x.save(); x.shadowColor = 'rgba(30,40,80,.35)'; x.shadowBlur = 16; x.shadowOffsetY = 5; pbNhan(x,a-16,b-16,k.w+32,k.h+32,14,'#fff'); x.restore(); } },
+  trang:(x,k,W,H) => { const n = k.cot===1?.9:1.15; x.save(); x.translate(W/2,0); pbTieuDe(x,W-(k.cot===1?400:560),'Học Kì 1 Rực Rỡ',178,k.cot===1?110:156,'#2747a8'); pbNet(x,`M${-W*.27} 218Q0 196 ${W*.27} 214M${-W*.2} 234Q0 216 ${W*.21} 230`,'#ff9db4',8); x.restore();
+   for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i); for(const d of [0,1]) pbDat(x,a+(d?k.w-26:26),b-10,1,d?.6:-.6,z=>{ z.fillStyle = ['rgba(255,196,84,.86)','rgba(255,150,178,.86)','rgba(128,200,240,.86)'][(i+d)%3]; z.fillRect(-56,-17,112,34); z.fillStyle = 'rgba(255,255,255,.4)'; for(let q=-46;q<50;q+=24) z.fillRect(q,-17,9,34); }); }
+   pbDat(x,W-104,120,n*.95,.12,z=>pbHuy(z),1); pbDat(x,140,150,n*.72,-.8,pbButChi,1);
+   for(let h=1;h<k.n/k.cot;h++){ const y = pbO(k,h*k.cot)[1]-k.ke/2, d = h%2?1:-1; pbDat(x,W/2+d*(W/2-90),y,1.7,d*.15,z=>{ z.lineJoin = 'round'; pbSaoVui(z); },1); if(k.cot===2) pbDat(x,W/2,y+4,.85,.4,z=>pbSaoVui(z,'#ff9db4','#b6436a'),1); }
+   x.save(); x.translate(W/2,0); const w = Math.max(250,pbKhoe(x,W-420,H-312,k.cot===1?96:120,'#d4313a','Hết mình rồi nè',1)/2+92), y = H-342; x.translate(0,y); pbNet(x,`M${-w*.7} -62C${-w*1.25} -40 ${-w*1.15} 62 ${-w*.1} 72C${w*1.05} 78 ${w*1.25} -30 ${w*.62} -64C${w*.2} -84 ${-w*.5} -82 ${-w*.86} -44`,'#d4313a',7); x.restore();
+   pbDat(x,126,H-150,n*.8,-.08,pbCup,1); pbDat(x,W-116,H-150,n*1.7,.16,z=>pbSaoVui(z),1); }},
+ cup:{t:'Cúp vàng', diem:1, loi:'Học kì 1 hết mình', tay:1, chu:'#fff3d6', dau:330, le:92, ke:60, chan:530, o:pbBo(30),
+  nen:(x,W,H,k) => { const g = x.createRadialGradient(W/2,H*.4,80,W/2,H*.4,H*.75); g.addColorStop(0,'#3f7bff'); g.addColorStop(1,'#152a86'); pbTo(g)(x,W,H); x.save(); x.translate(W/2,H-330); x.fillStyle = 'rgba(255,255,255,.075)'; for(let i=0;i<24;i++){ x.beginPath(); x.moveTo(0,0); x.arc(0,0,H*1.2,i*Math.PI/12,(i+.5)*Math.PI/12); x.fill(); } x.restore(); pbGiay(x,W,H,Math.round(W*H/20000),['#ffd45e','#ff7a9c','#7fe0c0','#fff','#ffa94d']);
+   for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i); x.save(); x.shadowColor = 'rgba(5,10,60,.5)'; x.shadowBlur = 18; pbNhan(x,a-13,b-13,k.w+26,k.h+26,42,'#ffd45e'); x.restore(); pbNhan(x,a-6,b-6,k.w+12,k.h+12,36,'#fff'); }
+   const y = H-430; for(const d of [1,-1]){ x.save(); x.translate(W/2,0); x.scale(d,1); pbTo2(x,`M${W/2-210} ${y+34}H${W/2-34}L${W/2-78} ${y+101}L${W/2-34} ${y+168}H${W/2-210}Z`,'#d98a1c','#8a5510',5); x.restore(); } x.save(); x.shadowColor = 'rgba(5,10,60,.45)'; x.shadowBlur = 16; pbNhan(x,116,y,W-232,152,20,'#ffcf4a','#8a5510',6); x.restore(); x.strokeStyle = '#fff3c4'; x.lineWidth = 4; x.beginPath(); x.roundRect(132,y+15,W-264,122,12); x.stroke(); },
+  trang:(x,k,W,H) => { const n = k.cot===1?.9:1.2; x.save(); x.translate(W/2,0); pbTieuDe(x,W-(k.cot===1?420:600),'Đỉnh Của Chóp',206,k.cot===1?116:168,'#ffe27a','#12236e'); pbKhoe(x,W-320,H-332,k.cot===1?66:80,'#8a1f2b','Học kì 1 bùng nổ'); x.restore();
+   pbDat(x,116,166,n,-.1,pbCup,1); pbDat(x,W-112,150,n*1.02,.12,z=>pbHuy(z,'10','#ff5d7a'),1);
+   for(let h=1;h<k.n/k.cot;h++){ const y = pbO(k,h*k.cot)[1]-k.ke/2, d = h%2?1:-1; pbDat(x,W/2+d*(W/2-88),y,1.6,d*.2,z=>pbSaoVui(z),1); pbDat(x,W/2-d*(W/2-88),y-6,.78,-d*.14,h%2?z=>pbHuy(z,'10','#3aa676'):pbCup,1); if(k.cot===2) pbDat(x,W/2,y,1,0,z=>pbSaoVui(z,'#fff','#8aa4e8'),1); }
+   pbDat(x,132,H-150,n*1.05,-.08,pbCup,1); pbDat(x,W-128,H-156,n*1.02,.12,z=>pbHuy(z),1); }},
+ bia:{t:'Bìa tạp chí', diem:1, loi:'Gương mặt trang bìa', chu:'#1a1a22', dau:400, le:70, ke:40, chan:470,
+  nen:(x,W,H,k) => { pbTo('#fbeef2')(x,W,H); pbNhan(x,26,26,W-52,H-52,0,'#fffdfb','#1a1a22',4); for(let i=0;i<k.n;i++){ const [a,b] = pbO(k,i); pbNhan(x,a-5,b-5,k.w+10,k.h+10,0,'#1a1a22'); } },
+  trang:(x,k,W,H) => { const F = (d,s) => `${d} ${s}px "Be Vietnam Pro",sans-serif`, c1 = k.cot===1; x.fillStyle = '#1a1a22'; x.textAlign = 'left'; x.font = F(700,c1?24:28); x.fillText('SỐ ĐẶC BIỆT · HỌC KÌ 1',70,88); x.textAlign = 'right'; x.fillText(pbNamHoc(),W-70,88); x.fillRect(70,106,W-140,4);
+   x.textAlign = 'center'; let s = c1?236:208; x.font = F(800,s); while(x.measureText('HỌC BÁ').width>W-150) x.font = F(800,--s); x.fillStyle = '#ff4f7b'; x.fillText('HỌC BÁ',W/2,c1?330:332);
+   const [a,b] = pbO(k,k.n-1); pbDat(x,a+k.w-96,b+k.h-70,c1?1:.95,.16,z=>{ z.beginPath(); for(let i=0;i<40;i++){ const r = i%2?112:98, t = i*Math.PI/20; z.lineTo(r*Math.cos(t),r*Math.sin(t)); } z.closePath(); z.fillStyle = '#ffd83d'; z.fill(); z.shadowColor = 'transparent'; z.fillStyle = '#1a1a22'; z.textAlign = 'center'; z.font = F(800,34); z.fillText('ĐIỂM CAO',0,-8); z.fillText('QUÁ TRỜI',0,34); },1);
+   pbDat(x,78,pbO(k,0)[1]+30,c1?1:1.2,-.2,z=>pbSaoVui(z,'#ff4f7b','#fff'),1);
+   x.save(); x.translate(W/2,0); x.fillStyle = '#ff4f7b'; x.fillRect(-W/2+70,H-430,W-140,150); pbKhoe(x,W-200,H-328,c1?72:92,'#fff','CHĂM LÀ CÓ QUẢ'); x.restore();
+   x.fillStyle = '#1a1a22'; for(let i=0,a=W/2-112;i<26;i++){ const w = 2+i*7%4*2; x.fillRect(a,H-252,w,72); a += w+3+i*5%3; } }},
  vo:{t:'Giấy kẻ ô', chu:'#1f3f9c', nen:(x,W,H) => {
    pbTo('#fdfdf8')(x,W,H); x.strokeStyle='#c3d5f2'; x.lineWidth=2; x.beginPath();
    for(let i=30;i<W;i+=30){ x.moveTo(i,0); x.lineTo(i,H); } for(let i=30;i<H;i+=30){ x.moveTo(0,i); x.lineTo(W,i); } x.stroke(); }, trang:pbKiHieu(['π','√','∞','Δ','Σ','∫'],'#ffd166')},
@@ -2100,7 +2210,9 @@ const PB_MAU = {
  sua:{t:'Trà sữa', ga:.86, tp:.92, nang:.07, dam:.8, cong:[11,4,-9]},
  fuji:{t:'Phim Nhật', ga:.92, tp:1.02, nang:.06, dam:.92, cong:[3,3,-4], bong:[-10,8,6], hat:7},
  ccd:{t:'Máy ảnh 2000', ga:.88, tp:1.2, dam:1.18, cong:[2,0,9], bong:[0,0,10], vien:.32, hat:12},
- noel:{t:'Noel ấm', ga:.92, tp:1.08, dam:1.12, cong:[15,3,-17], vien:.22},
+ tet:{t:'Tết tươi', mua:'tet', ga:.84, tp:1.06, dam:1.16, cong:[9,2,-7]},
+ tiec:{t:'Đêm tiệc', mua:'tet', ga:.86, tp:1.14, dam:1.12, cong:[7,-2,8], bong:[8,0,18], vien:.24},
+ noel:{t:'Noel ấm', mua:'noel', ga:.92, tp:1.08, dam:1.12, cong:[15,3,-17], vien:.22},
  phim:{t:'Phim cũ', ga:.96, tp:.88, nang:.09, dam:.68, cong:[9,3,-6], bong:[6,0,12], vien:.2, hat:14},
  den:{t:'Đen trắng', ga:.92, tp:1.16, dam:0, hat:6}
 };
@@ -2117,7 +2229,7 @@ function toMau(c){
   x.putImageData(im,0,0);
 }
 const pbKep = v => v<0?0:v>255?255:v;
-const pb = {buoc:'dau', kieu:'dai4', khung:'xanh', mauRieng:'#f7a8c4', mau:'goc', giay:3, chu:'', anh:[], truoc:true, luot:0, cam:null, tay:false, loi:'', chay:false, file:null, tab:'pk', pk:{}, phong:'goc', mauPhong:'#ffc6d5', anhPhong:null, hoaTiet:'tron', chinh:{sang:0,tp:0,am:0,dam:0,min:0,moi:0}};
+const pb = {buoc:'dau', kieu:'dai4', khung:'xanh', mauRieng:'#f7a8c4', mau:'goc', giay:3, chu:'', diem:'', anh:[], truoc:true, luot:0, cam:null, tay:false, loi:'', chay:false, file:null, tab:'pk', pk:{}, phong:'goc', mauPhong:'#ffc6d5', anhPhong:null, hoaTiet:'tron', chinh:{sang:0,tp:0,am:0,dam:0,min:0,moi:0}};
 const pbK = () => PB_KIEU[pb.kieu];
 const pbThieu = () => [...Array(pbK().n).keys()].filter(i=>!pb.anh[i]);
 const pbXuong = (w,h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -2127,7 +2239,7 @@ function tatCam(){ if(pb.cam){ pb.cam.getTracks().forEach(t=>t.stop()); pb.cam =
 function stopPhoto(){ pb.luot++; pb.chay = false; tatCam(); if(pb.buoc==='chup') pb.buoc = 'dau'; }
 // Phụ kiện và phông nền nằm trong tệp riêng, chỉ tải khi mở Photobook. Tải hỏng thì phần chụp vẫn dùng bình thường.
 let THEM = null;
-const taiThem = () => taiThem.p = taiThem.p || new Promise((ok,hong)=>{ const e = document.createElement('script'); e.src = '/photobook/them.js?8'; e.onload = ok; e.onerror = () => { taiThem.p = null; e.remove(); hong(); }; document.head.append(e); }).then(()=>{ THEM = window.PBThem({dat:pbDat, tron:pbTron, net:pbNet, to:pbTo2, no:pbNo, oRo:pbORo, bongTuyet:pbBongTuyet, sao4:pbSao4, chau:pbChau, nhan:pbNhan, thongTuyet:pbThongTuyet, gay:pbGay, den:pbDen}); });
+const taiThem = () => taiThem.p = taiThem.p || new Promise((ok,hong)=>{ const e = document.createElement('script'); e.src = '/photobook/them.js?9'; e.onload = ok; e.onerror = () => { taiThem.p = null; e.remove(); hong(); }; document.head.append(e); }).then(()=>{ THEM = window.PBThem({dat:pbDat, tron:pbTron, net:pbNet, to:pbTo2, no:pbNo, oRo:pbORo, bongTuyet:pbBongTuyet, hoaMai:pbHoaMai, canh:pbCanh, long:pbLong, phao:pbPhao, huy:pbHuy, bong:pbBong, nam:pbNam, tay:pbTay, sao4:pbSao4, chau:pbChau, nhan:pbNhan, thongTuyet:pbThongTuyet, gay:pbGay, den:pbDen}); });
 const pbPK = () => Object.values(pb.pk).filter(Boolean);
 const pbNen = () => pb.phong==='goc' ? null : {k:pb.phong, mau:pb.mauPhong, anh:pb.anhPhong};
 const pbCan = () => ({mat:pbPK().length>0 || pb.chinh.moi>0, nguoi:pb.phong!=='goc'});
@@ -2135,12 +2247,12 @@ const trangThai = t => { const e = $('#pbTT'); if(e){ e.textContent = t; e.hidde
 function hongMay(){ pb.pk = {}; pb.phong = 'goc'; pb.chinh.moi = 0; danhDau(); trangThai(''); toast('Chưa tải được phụ kiện. Cậu kiểm tra mạng rồi chọn lại nhé.'); }
 // Khay chọn dùng chung cho lúc chụp và lúc chọn khung
 function khayHTML(){
-  const nut = (a,k,t,on,ve) => `<button data-pb="${a}" data-v="${k}" aria-pressed="${on}">${ve}<span>${t}</span></button>`, khong = '<i aria-hidden="true">✕</i>', noel1 = o => Object.entries(o).sort((a,b)=>(b[1].noel||0)-(a[1].noel||0));
+  const nut = (a,k,t,on,ve) => `<button data-pb="${a}" data-v="${k}" aria-pressed="${on}">${ve}<span>${t}</span></button>`, khong = '<i aria-hidden="true">✕</i>';
   const T = {pk:'Phụ kiện', phong:'Phông nền', mau:'Màu ảnh'}; let ds;
-  if(pb.tab==='mau') ds = `<div class="chips" data-cuon>${Object.entries(PB_MAU).map(([k,v])=>`<button class="chip" data-pb="mau" data-v="${k}" aria-pressed="${k===pb.mau}">${v.t}</button>`).join('')}</div>${pb.buoc==='xong'?`<button class="btn ghost block" data-pb="dep" style="margin:12px 0 4px">Tự làm đẹp nhẹ</button><div class="pb-chinh">${Object.entries(PB_CHINH).map(([k,[t,lo]])=>`<label>${t}<input type="range" data-chinh="${k}" min="${lo}" max="${lo?50:100}" value="${pb.chinh[k]}"></label>`).join('')}</div><button class="btn plain block" data-pb="boChinh">Về như ban đầu</button>`:''}`;
+  if(pb.tab==='mau') ds = `<div class="chips" data-cuon>${pbLoc(PB_MAU,[pb.mau]).map(([k,v])=>`<button class="chip" data-pb="mau" data-v="${k}" aria-pressed="${k===pb.mau}">${v.t}</button>`).join('')}</div>${pb.buoc==='xong'?`<button class="btn ghost block" data-pb="dep" style="margin:12px 0 4px">Tự làm đẹp nhẹ</button><div class="pb-chinh">${Object.entries(PB_CHINH).map(([k,[t,lo]])=>`<label>${t}<input type="range" data-chinh="${k}" min="${lo}" max="${lo?50:100}" value="${pb.chinh[k]}"></label>`).join('')}</div><button class="btn plain block" data-pb="boChinh">Về như ban đầu</button>`:''}`;
   else if(!THEM) ds = '<p class="muted small" style="margin:0">Đang tải…</p>';
-  else if(pb.tab==='pk') ds = `<div class="pb-mon" data-cuon>${nut('pk','','Bỏ hết',!pbPK().length,khong)}${noel1(THEM.PHU_KIEN).map(([k,v])=>nut('pk',k,v.t,pb.pk[v.loai]===k,`<canvas width="144" height="144" data-pk="${k}" aria-hidden="true"></canvas>`)).join('')}</div>`;
-  else ds = `<div class="pb-mon" data-cuon>${nut('phong','goc','Nền thật',pb.phong==='goc',khong)}${noel1(THEM.PHONG).map(([k,v])=>nut('phong',k,v.t,pb.phong===k,`<canvas width="144" height="144" data-ph="${k}" aria-hidden="true"></canvas>`)).join('')}
+  else if(pb.tab==='pk') ds = `<div class="pb-mon" data-cuon>${nut('pk','','Bỏ hết',!pbPK().length,khong)}${pbLoc(THEM.PHU_KIEN,pbPK()).map(([k,v])=>nut('pk',k,v.t,pb.pk[v.loai]===k,`<canvas width="144" height="144" data-pk="${k}" aria-hidden="true"></canvas>`)).join('')}</div>`;
+  else ds = `<div class="pb-mon" data-cuon>${nut('phong','goc','Nền thật',pb.phong==='goc',khong)}${pbLoc(THEM.PHONG,[pb.phong]).map(([k,v])=>nut('phong',k,v.t,pb.phong===k,`<canvas width="144" height="144" data-ph="${k}" aria-hidden="true"></canvas>`)).join('')}
     <label class="o" data-sang="mau" aria-pressed="${pb.phong==='mau'}"><input type="color" id="pbMauPhong" value="${pb.mauPhong}"><span>Màu khác</span></label><label class="o" data-sang="anh" aria-pressed="${pb.phong==='anh'}"><input type="file" id="pbAnhPhong" accept="image/*" class="an"><i aria-hidden="true">+</i><span>Ảnh của cậu</span></label></div><button class="btn ghost block" data-pb="sua" style="margin-top:10px" ${pb.phong==='goc'?'hidden':''}>Sửa chỗ cắt chưa đẹp</button>`;
   return `<div class="pb-tab">${Object.entries(T).map(([k,t])=>`<button data-pb="tab" data-v="${k}" aria-pressed="${k===pb.tab}">${t}</button>`).join('')}</div>${ds}<p class="small muted" id="pbTT" role="status" hidden style="margin:8px 0 0"></p>`;
 }
@@ -2247,8 +2359,9 @@ async function lamAnh(a){
 }
 function veXong(){
   $('#v-photo').innerHTML = `<div class="pb-xong"><div class="pb-doi"><div class="pb-giu"><canvas class="pb-ra" id="pbRa" role="img" aria-label="Photobook của cậu"></canvas></div><div class="card" id="pbKhay"></div></div><div>
-  <div class="card"><h2>Chọn khung</h2><div class="pb-khung">${Object.entries(PB_KHUNG).map(([k,v])=>`<button data-pb="khung" data-v="${k}" aria-pressed="${k===pb.khung}"><canvas data-k="${k}" aria-hidden="true"></canvas>${v.t}</button>`).join('')}</div>
+  <div class="card"><h2>Chọn khung</h2><div class="pb-khung">${pbLoc(PB_KHUNG,[pb.khung]).map(([k,v])=>`<button data-pb="khung" data-v="${k}" aria-pressed="${k===pb.khung}"><canvas data-k="${k}" aria-hidden="true"></canvas>${v.t}</button>`).join('')}</div>
     <div id="pbRieng" ${pb.khung==='rieng'?'':'hidden'}><label class="field">Màu khung<input type="color" id="pbMauRieng" value="${pb.mauRieng}" style="padding:4px"></label><div class="chips" style="margin-top:10px">${Object.entries(PB_HOA).map(([k,v])=>`<button class="chip" data-pb="hoaTiet" data-v="${k}" aria-pressed="${k===pb.hoaTiet}">${v.t}</button>`).join('')}</div></div>
+    <div id="pbKhoe" ${PB_KHUNG[pb.khung].diem?'':'hidden'}><label class="field">Điểm hoặc danh hiệu muốn khoe<input id="pbDiem" maxlength="28" placeholder="Ví dụ: Toán 9,5 hay Học sinh Giỏi" value="${esc(pb.diem)}"></label></div>
     <label class="field">Chữ dưới ảnh<input id="pbChu" maxlength="30" placeholder="Ví dụ: 12/5 mãi đỉnh" value="${esc(pb.chu)}"></label></div>
   <div class="pb-nut" style="margin-bottom:12px"><button class="btn" data-pb="luu">Lưu ảnh</button><button class="btn ghost" data-pb="gui" id="pbGui" style="display:none">Gửi bạn bè</button></div>
   <div class="card"><h2>Chưa ưng tấm nào?</h2><p class="muted small" style="margin:0 0 10px">Bấm vào tấm đó để chụp lại.</p>${pbNho()}</div>
@@ -2327,7 +2440,7 @@ function photoClick(a, v){
   else if(a==='phong'){ pb.phong = v; doiHieuUng(); }
   else if(a==='mau'){ pb.mau = v; doiHieuUng(); }
   else if(a==='dep' || a==='boChinh'){ Object.assign(pb.chinh, {sang:0,tp:0,am:0,dam:0,min:0,moi:0}, a==='dep'?{sang:8,min:55,moi:35}:{}); if(a==='boChinh') pb.mau = 'goc'; document.querySelectorAll('[data-chinh]').forEach(i=>{ i.value = pb.chinh[i.dataset.chinh]; }); doiHieuUng(); }
-  else if(a==='khung' || a==='hoaTiet'){ pb[a] = v; if(a==='hoaTiet') veHinhNho('rieng'); document.querySelectorAll(`#v-photo [data-pb="${a}"]`).forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v)); $('#pbRieng').hidden = pb.khung!=='rieng'; veKhung(); }
+  else if(a==='khung' || a==='hoaTiet'){ pb[a] = v; if(a==='hoaTiet') veHinhNho('rieng'); document.querySelectorAll(`#v-photo [data-pb="${a}"]`).forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v)); $('#pbRieng').hidden = pb.khung!=='rieng'; $('#pbKhoe').hidden = !PB_KHUNG[pb.khung].diem; veKhung(); }
   else if(a==='sua'){ if(pb.anh.some(t=>!t.kq.nen)) toast('Cậu chờ ảnh xử lý xong đã nhé.'); else moSua(); }
   else if(a==='suaTam'){ sua.i = Number(v); veSua(); }
   else if(a==='suaKieu'){ sua.lay = v==='lay'; veSua(); }
@@ -2366,6 +2479,7 @@ async function nhanPhong(inp){
   catch(e){ toast('Máy không đọc được ảnh này.'); } URL.revokeObjectURL(url);
 }
 document.addEventListener('input', ev => { if(ev.target.id==='pbChu'){ pb.chu = ev.target.value; veKhung(); }
+  if(ev.target.id==='pbDiem'){ pb.diem = ev.target.value; veKhung(); }
   if(ev.target.id==='pbCo') sua.co = Number(ev.target.value);
   if(ev.target.id==='pbMauPhong'){ pb.mauPhong = ev.target.value; pb.phong = 'mau'; clearTimeout(pb.h); pb.h = setTimeout(doiHieuUng,120); }
   if(ev.target.dataset && ev.target.dataset.chinh){ pb.chinh[ev.target.dataset.chinh] = Number(ev.target.value); clearTimeout(pb.h); pb.h = setTimeout(doiHieuUng,160); }
