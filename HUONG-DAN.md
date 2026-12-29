@@ -276,6 +276,7 @@ Tải lại trang thì vẫn ở mục đang xem. Đang thi thì quay lại đú
 Học sinh chọn lớp (6 đến 12), cấp 3 chọn thêm 4 môn, rồi nhập điểm đã có và điểm dự đoán. Web tính điểm trung bình từng môn, điểm trung bình các môn, mức học tập và cho biết các cột còn lại cần bao nhiêu điểm.
 
 - Công thức, số cột và các mức lấy theo Thông tư 22/2021/TT-BGDĐT. Bộ đổi quy định thì sửa `phKy`, `phNam`, `phMucGoc`; đổi danh sách môn thì sửa `PH_MON`, `PH_CHUNG`, `PH_CHON` trong `index.html`.
+- Lớp 12 có thêm mục Tốt nghiệp, tính điểm xét tốt nghiệp THPT (`tnTinh`, `tnKetQua`) theo Thông tư 24/2024 và Thông tư 13/2026. Quy chế cho kì thi 2027 mới là dự thảo, khi ban hành cần rà lại.
 - Điểm trung bình chung các môn chỉ để tham khảo. Danh hiệu Giỏi, Xuất sắc xét theo số môn từ 8,0 hoặc 9,0.
 - Điểm chỉ nằm trên máy học sinh, không gửi lên kho, thầy không xem được. Đăng xuất thì xoá.
 
