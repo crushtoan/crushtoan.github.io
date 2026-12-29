@@ -264,11 +264,21 @@ Bấm vào mục nào thì địa chỉ trên trình duyệt đổi theo mục �
 
 - `/?muc=ky-thi`, `/?muc=thpt`, `/?muc=danh-gia-nang-luc`, `/?muc=tuyen-sinh-10`, `/?muc=kiem-tra`
 - `/?muc=kiem-tra/toan-10`, `/?muc=kiem-tra/toan-10/cuoi-ki-1` (đổi lớp, đổi `giua`/`cuoi`, đổi kì)
+- `/?muc=tinh-diem`
 - `/?muc=hoi-crush`, `/?muc=ho-so`, `/?muc=danh-sach-hoc-sinh`, `/?muc=bao-loi` (hai mục cuối chỉ thầy vào được)
 
 Danh sách này là `const MUC` trong `index.html`. Link đã gửi đi rồi thì đừng đổi chữ.
 
 Tải lại trang thì vẫn ở mục đang xem. Đang thi thì quay lại đúng câu, giữ các câu đã chọn. Đồng hồ tính theo mốc hết giờ nên không dừng khi tải lại, đóng web hay tắt màn hình. Lỡ đóng web thì lần sau mở, web hỏi có làm tiếp bài dở không.
+
+## Tính điểm trung bình các môn
+
+Học sinh chọn lớp (6 đến 12), cấp 3 chọn thêm 4 môn, rồi nhập điểm đã có và điểm dự đoán. Web tính điểm trung bình từng môn, điểm trung bình các môn, mức học tập và cho biết các cột còn lại cần bao nhiêu điểm.
+
+- Công thức, số cột và các mức lấy theo Thông tư 22/2021/TT-BGDĐT. Bộ đổi quy định thì sửa `phKy`, `phNam`, `phMucGoc`; đổi danh sách môn thì sửa `PH_MON`, `PH_CHUNG`, `PH_CHON` trong `index.html`.
+- Lớp 12 có thêm mục Tốt nghiệp, tính điểm xét tốt nghiệp THPT (`tnTinh`, `tnKetQua`) theo Thông tư 24/2024 và Thông tư 13/2026. Quy chế cho kì thi 2027 mới là dự thảo, khi ban hành cần rà lại.
+- Điểm trung bình chung các môn chỉ để tham khảo. Danh hiệu Giỏi, Xuất sắc xét theo số môn từ 8,0 hoặc 9,0.
+- Điểm chỉ nằm trên máy học sinh, không gửi lên kho, thầy không xem được. Đăng xuất thì xoá.
 
 ## Photobook
 
