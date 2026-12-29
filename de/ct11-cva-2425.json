@@ -1,0 +1,591 @@
+{
+ "id": "ct11-cva-2425",
+ "kind": "ck",
+ "grade": 11,
+ "ki": 1,
+ "color": "#1d4ed8",
+ "title": "CK1 Toán 11 – THPT Chu Văn An 2024–2025",
+ "sub": "Đề chính thức, mã 111 · THPT Chu Văn An, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Chu Văn An, Đà Nẵng",
+ "namHoc": "2024–2025",
+ "maDe": "111",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án và điểm từng bước theo hướng dẫn chấm của trường, đã tự giải lại và khớp hết."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ct11-cva-2425-tn1",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "11B8",
+   "tenDang": "Cỡ mẫu của mẫu số liệu ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Mẫu số liệu dưới đây cho biết cân nặng của học sinh lớp 11 trong một lớp. Số học sinh của lớp đó là bao nhiêu?",
+   "fig": "<table class=\"qtb\"><tr><th>Cân nặng</th><th>Số học sinh</th></tr><tr><th>Dưới 55</th><td>20</td></tr><tr><th>Từ 55 đến 65</th><td>15</td></tr><tr><th>Trên 65</th><td>2</td></tr></table>",
+   "figAlt": "Bảng số liệu. Cân nặng: Dưới 55; Từ 55 đến 65; Trên 65. Số học sinh: 20; 15; 2.",
+   "o": [
+    "$33.$",
+    "$37.$",
+    "$35.$",
+    "$31.$"
+   ],
+   "a": 1,
+   "hint": "Cộng số học sinh của tất cả các nhóm.",
+   "steps": [
+    "Số học sinh của lớp là ${20+15+2=37}.$ Chọn **B**."
+   ],
+   "alt": "C là do quên nhóm “Trên 65” chỉ có $2$ học sinh."
+  },
+  {
+   "id": "ct11-cva-2425-tn2",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B6",
+   "tenDang": "Nhận dạng cấp số cộng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Dãy nào sau đây là cấp số cộng?",
+   "o": [
+    "$3,\\ 3,\\ 3,\\ 7,\\ 10.$",
+    "$2,\\ -1,\\ -4,\\ -7,\\ -10.$",
+    "$1,\\ 4,\\ 7,\\ 9,\\ 1.$",
+    "$1,\\ 3,\\ 5,\\ 7,\\ 11.$"
+   ],
+   "a": 1,
+   "hint": "Lấy số đứng sau trừ số đứng trước, các hiệu phải bằng nhau.",
+   "steps": [
+    "Ở B, các hiệu liên tiếp đều bằng $-3$ nên đây là cấp số cộng với công sai ${d=-3}.$",
+    "Ở A có ${7-3=4\\ne0},$ ở C có ${9-7=2\\ne3},$ ở D có ${11-7=4\\ne2}$ nên ba dãy này không phải cấp số cộng. Chọn **B**."
+   ],
+   "alt": "D đúng được bốn số đầu rồi mới sai ở số cuối, phải thử hết mọi cặp số liền nhau."
+  },
+  {
+   "id": "ct11-cva-2425-tn3",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B14",
+   "tenDang": "Hình chiếu song song của hình chữ nhật",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Hình chiếu song song của hình chữ nhật <b>không thể</b> là hình nào trong các hình sau?",
+   "o": [
+    "Hình bình hành.",
+    "Hình thang.",
+    "Hình chữ nhật.",
+    "Hình thoi."
+   ],
+   "a": 1,
+   "hint": "Phép chiếu song song có giữ tính song song của hai đường thẳng không?",
+   "steps": [
+    "Phép chiếu song song biến hai đường thẳng song song thành hai đường thẳng song song hoặc trùng nhau. Vì vậy hình chiếu của hình chữ nhật (khi không suy biến thành đoạn thẳng) có hai cặp cạnh đối song song, tức là hình bình hành.",
+    "Hình chữ nhật, hình thoi là các hình bình hành đặc biệt nên có thể xảy ra. Hình thang chỉ có một cặp cạnh song song thì không thể. Chọn **B**."
+   ],
+   "alt": "Phép chiếu song song không giữ số đo góc nên hình chiếu của hình chữ nhật chưa chắc là hình chữ nhật."
+  },
+  {
+   "id": "ct11-cva-2425-tn4",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "11B17",
+   "tenDang": "Điểm gián đoạn của hàm phân thức",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)=\\dfrac{x^2-6x}{x+2}.$ Hàm số $f(x)$ gián đoạn tại điểm nào dưới đây?",
+   "o": [
+    "${x=1}.$",
+    "${x=-2}.$",
+    "${x=2}.$",
+    "${x=-3}.$"
+   ],
+   "a": 1,
+   "hint": "Hàm phân thức chỉ gián đoạn tại điểm làm mẫu bằng $0.$",
+   "steps": [
+    "$x+2=0\\Leftrightarrow x=-2.$ Hàm số không xác định tại ${x=-2}$ nên gián đoạn tại điểm này.",
+    "Hàm số liên tục tại mọi điểm khác $-2$ nên A, C, D không phải điểm gián đoạn. Chọn **B**."
+   ],
+   "alt": "Nhìn mẫu ${x+2}$ mà chọn ngay ${x=2}$ là sai dấu."
+  },
+  {
+   "id": "ct11-cva-2425-tn5",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B5",
+   "tenDang": "Nhận dạng dãy số giảm",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các dãy số sau, dãy số nào là dãy số giảm?",
+   "o": [
+    "$-5,\\ -4,\\ -3,\\ -2,\\ -1.$",
+    "$0,\\ -1,\\ -3,\\ -5,\\ -7.$",
+    "$0,\\ 3,\\ 12,\\ 16,\\ 19.$",
+    "$24,\\ 15,\\ 14,\\ 16,\\ 19.$"
+   ],
+   "a": 1,
+   "hint": "Dãy số giảm thì số sau luôn nhỏ hơn số trước.",
+   "steps": [
+    "$0\\gt-1\\gt-3\\gt-5\\gt-7$ nên dãy ở B là dãy số giảm.",
+    "A và C là dãy số tăng. D giảm đến $14$ rồi lại tăng lên $16$ nên không phải dãy số giảm. Chọn **B**."
+   ],
+   "alt": "Với số âm, số có giá trị tuyệt đối lớn hơn thì nhỏ hơn: ${-5\\lt-4}$ nên A là dãy tăng."
+  },
+  {
+   "id": "ct11-cva-2425-tn6",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B13",
+   "tenDang": "Định nghĩa hai mặt phẳng song song",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Hai mặt phẳng được gọi là song song với nhau nếu",
+   "o": [
+    "chúng có một đường thẳng chung.",
+    "chúng có đúng một điểm chung.",
+    "chúng có ít nhất một điểm chung.",
+    "chúng không có điểm chung."
+   ],
+   "a": 3,
+   "hint": "Nhớ lại định nghĩa trong sách giáo khoa.",
+   "steps": [
+    "Theo định nghĩa, hai mặt phẳng song song với nhau nếu chúng không có điểm chung. Chọn **D**."
+   ],
+   "alt": "Hai mặt phẳng phân biệt có một điểm chung thì có cả một đường thẳng chung, nên trường hợp ở B không bao giờ xảy ra."
+  },
+  {
+   "id": "ct11-cva-2425-tn7",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B12",
+   "tenDang": "Định nghĩa đường thẳng song song với mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho đường thẳng $d$ song song với mặt phẳng $(P).$ Mệnh đề nào sau đây <b>đúng</b>?",
+   "o": [
+    "Đường thẳng $d$ có đúng hai điểm chung với mặt phẳng $(P).$",
+    "Đường thẳng $d$ không có điểm chung với mặt phẳng $(P).$",
+    "Đường thẳng $d$ có vô số điểm chung với mặt phẳng $(P).$",
+    "Đường thẳng $d$ có đúng một điểm chung với mặt phẳng $(P).$"
+   ],
+   "a": 1,
+   "hint": "Song song nghĩa là có mấy điểm chung?",
+   "steps": [
+    "Theo định nghĩa, đường thẳng song song với mặt phẳng nếu chúng không có điểm chung. Chọn **B**."
+   ],
+   "alt": "Có một điểm chung là cắt nhau. Có từ hai điểm chung trở lên thì $d$ nằm trong $(P),$ tức là có vô số điểm chung, nên trường hợp ở A không xảy ra."
+  },
+  {
+   "id": "ct11-cva-2425-tn8",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "11B16",
+   "tenDang": "Lí thuyết giới hạn của hàm số tại một điểm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ có giới hạn hữu hạn là $L$ khi $x$ dần tới $x_0.$ Mệnh đề nào sau đây <b>sai</b>?",
+   "o": [
+    "${\\displaystyle\\lim_{x\\to x_0}f(x)=L}.$",
+    "${\\displaystyle\\lim_{x\\to x_0}x=x_0}.$",
+    "${\\displaystyle\\lim_{x\\to x_0}c=c}$ (với $c$ là hằng số).",
+    "${\\displaystyle\\lim_{x\\to+\\infty}f(x)=L}.$"
+   ],
+   "a": 3,
+   "hint": "Đề cho giới hạn khi $x$ dần tới $x_0$ hay khi $x$ dần tới dương vô cực?",
+   "steps": [
+    "A là kí hiệu của điều đề đã cho. B và C là hai giới hạn cơ bản. Ba mệnh đề này đúng.",
+    "Giới hạn tại $x_0$ không cho biết gì về giới hạn khi ${x\\to+\\infty}$ nên D sai. Chọn **D**."
+   ],
+   "alt": "Ví dụ ${f(x)=x}$ có giới hạn bằng $x_0$ khi ${x\\to x_0},$ nhưng dần tới $+\\infty$ khi ${x\\to+\\infty}.$"
+  },
+  {
+   "id": "ct11-cva-2425-tn9",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "11B17",
+   "tenDang": "Định nghĩa hàm số liên tục tại một điểm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ xác định trên $(m;n),$ ${a\\in(m;n)}.$ Phát biểu nào sau đây là <b>đúng</b>?",
+   "o": [
+    "Hàm số ${y=f(x)}$ liên tục tại ${x=a}$ khi và chỉ khi ${\\displaystyle\\lim_{x\\to a}f(x)=f(a)}.$",
+    "Hàm số ${y=f(x)}$ liên tục tại ${x=a}$ khi và chỉ khi ${\\displaystyle\\lim_{x\\to a^-}f(x)=f(a)}.$",
+    "Hàm số ${y=f(x)}$ liên tục tại ${x=a}$ khi và chỉ khi ${\\displaystyle\\lim_{x\\to a^+}f(x)=f(a)}.$",
+    "Hàm số ${y=f(x)}$ liên tục tại ${x=a}$ khi và chỉ khi ${\\displaystyle\\lim_{x\\to a^+}f(x)}={\\displaystyle\\lim_{x\\to a^-}f(x)}.$"
+   ],
+   "a": 0,
+   "hint": "Giới hạn tại $a$ phải bằng giá trị của hàm số tại $a.$",
+   "steps": [
+    "Theo định nghĩa, hàm số liên tục tại ${x=a}$ khi và chỉ khi ${\\displaystyle\\lim_{x\\to a}f(x)=f(a)}.$",
+    "B và C chỉ xét một phía. D chỉ cho biết hàm số có giới hạn tại $a,$ giới hạn đó có thể khác $f(a).$ Chọn **A**."
+   ],
+   "alt": "Muốn dùng giới hạn một bên thì phải đủ cả hai phía và cả hai đều bằng $f(a).$"
+  },
+  {
+   "id": "ct11-cva-2425-tn10",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "11B8",
+   "tenDang": "Độ dài của nhóm",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho bảng khảo sát về tiền điện của một số hộ gia đình như dưới đây. Các nhóm số liệu ở bảng có độ dài là bao nhiêu?",
+   "fig": "<table class=\"qtb\"><tr><th>Số tiền (nghìn đồng)</th><th>Số hộ gia đình</th></tr><tr><th>[350; 400)</th><td>6</td></tr><tr><th>[400; 450)</th><td>14</td></tr><tr><th>[450; 500)</th><td>21</td></tr><tr><th>[500; 550)</th><td>17</td></tr><tr><th>[550; 600)</th><td>2</td></tr></table>",
+   "figAlt": "Bảng số liệu. Số tiền (nghìn đồng): [350; 400); [400; 450); [450; 500); [500; 550); [550; 600). Số hộ gia đình: 6; 14; 21; 17; 2.",
+   "o": [
+    "$45.$",
+    "$50.$",
+    "$48.$",
+    "$54.$"
+   ],
+   "a": 1,
+   "hint": "Lấy đầu mút phải trừ đầu mút trái của một nhóm.",
+   "steps": [
+    "Độ dài nhóm là ${400-350=50}.$ Các nhóm còn lại cũng có độ dài $50.$ Chọn **B**."
+   ],
+   "alt": "Độ dài nhóm không liên quan đến số hộ gia đình ở dòng dưới."
+  },
+  {
+   "id": "ct11-cva-2425-tn11",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B7",
+   "tenDang": "Nhận dạng cấp số nhân",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các dãy số $(u_n)$ có số hạng tổng quát sau, dãy số nào là cấp số nhân?",
+   "o": [
+    "$u_n=n^2-\\dfrac12.$",
+    "$u_n=\\dfrac1{2^n}-1.$",
+    "$u_n=n^2+\\dfrac12.$",
+    "$u_n=\\dfrac1{2^{n+1}}.$"
+   ],
+   "a": 3,
+   "hint": "Xét tỉ số $\\dfrac{u_{n+1}}{u_n},$ tỉ số này phải không đổi.",
+   "steps": [
+    "Với $u_n=\\dfrac1{2^{n+1}}$ thì $\\dfrac{u_{n+1}}{u_n}=\\dfrac{2^{n+1}}{2^{n+2}}=\\dfrac12$ không đổi, nên $(u_n)$ là cấp số nhân có $q=\\dfrac12.$",
+    "A có ba số hạng đầu $\\dfrac12;\\ \\dfrac72;\\ \\dfrac{17}2,$ B có $-\\dfrac12;\\ -\\dfrac34;\\ -\\dfrac78,$ C có $\\dfrac32;\\ \\dfrac92;\\ \\dfrac{19}2.$ Tỉ số hai số liền nhau ở mỗi dãy đều thay đổi. Chọn **D**."
+   ],
+   "alt": "Thử nhanh bằng ba số hạng đầu: cấp số nhân thì ${u_2^2=u_1\\cdot u_3}.$"
+  },
+  {
+   "id": "ct11-cva-2425-tn12",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "11B17",
+   "tenDang": "Hàm số liên tục trên ℝ",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các hàm số sau, hàm số nào liên tục trên $\\mathbb{R}?$",
+   "o": [
+    "${y=\\tan x}.$",
+    "${y=\\sqrt{2023+x}}.$",
+    "$y=\\dfrac{x+1}{x-3}.$",
+    "${y=x^3+2x^2-4}.$"
+   ],
+   "a": 3,
+   "hint": "Hàm số liên tục trên $\\mathbb{R}$ thì trước hết phải xác định trên $\\mathbb{R}.$",
+   "steps": [
+    "${y=x^3+2x^2-4}$ là hàm đa thức nên liên tục trên $\\mathbb{R}.$",
+    "${y=\\tan x}$ không xác định tại ${x=\\dfrac{\\pi}2+k\\pi},$ ${y=\\sqrt{2023+x}}$ chỉ xác định khi ${x\\ge-2023},$ $y=\\dfrac{x+1}{x-3}$ không xác định tại ${x=3}.$ Chọn **D**."
+   ],
+   "alt": "Hàm căn ở B xác định với mọi số dương nên dễ chọn nhầm, thử ${x=-2024}$ là thấy ngay."
+  },
+  {
+   "id": "ct11-cva-2425-ds1",
+   "t": "tf",
+   "topic": "Lượng giác",
+   "dang": "11B3",
+   "tenDang": "Tính chất của hàm số y = cos 2x",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${f(x)=\\cos2x}.$ Các mệnh đề sau đúng hay sai?",
+   "s": [
+    {
+     "x": "Hàm số đã cho là hàm số chẵn.",
+     "a": true,
+     "why": "Tập xác định là $\\mathbb{R}$ và $f(-x)=\\cos(-2x)=\\cos2x=f(x).$"
+    },
+    {
+     "x": "Đồ thị hàm số đối xứng qua trục $Ox.$",
+     "a": false,
+     "why": "Hàm số chẵn thì đồ thị đối xứng qua trục $Oy.$ Điểm $(0;1)$ thuộc đồ thị nhưng điểm $(0;-1)$ thì không, vì ${f(0)=1}.$"
+    },
+    {
+     "x": "Nghiệm của phương trình ${\\cos2x=1}$ là ${x=k\\pi},$ ${k\\in\\mathbb{Z}}.$",
+     "a": true,
+     "why": "$\\cos2x=1\\Leftrightarrow2x=k2\\pi\\Leftrightarrow x=k\\pi,$ ${k\\in\\mathbb{Z}}.$"
+    },
+    {
+     "x": "Công thức $\\cos2x=1-2\\cos^2x.$",
+     "a": false,
+     "why": "Công thức đúng là $\\cos2x=2\\cos^2x-1,$ hay $\\cos2x=1-2\\sin^2x.$ Thử ${x=0}{:}$ vế trái bằng $1,$ vế phải bằng $-1.$"
+    }
+   ],
+   "hint": "Thử giá trị ${x=0}$ là kiểm tra được ý b) và ý d).",
+   "alt": "Hai công thức nhân đôi hay bị lẫn: đi với $\\cos^2x$ thì trừ $1$ ở sau, đi với $\\sin^2x$ thì $1$ đứng trước."
+  },
+  {
+   "id": "ct11-cva-2425-ds2",
+   "t": "tf",
+   "topic": "Hình học không gian",
+   "dang": "11B13",
+   "tenDang": "Quan hệ song song trong hình chóp",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O.$ Gọi $M,$ $N$ lần lượt là trung điểm của $SA,$ $AD$ (hình vẽ). Các mệnh đề sau đúng hay sai?",
+   "fig": "<svg viewBox=\"0 0 340 262\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"168.2\" y1=\"28\" x2=\"109.4\" y2=\"155.7\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"308.5\" y1=\"155.7\" x2=\"109.4\" y2=\"155.7\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"109.4\" y1=\"155.7\" x2=\"30\" y2=\"235.1\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"308.5\" y1=\"155.7\" x2=\"30\" y2=\"235.1\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"109.4\" y1=\"155.7\" x2=\"228.7\" y2=\"235.1\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"169.2\" y1=\"195.4\" x2=\"238.3\" y2=\"91.8\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"169.2\" y1=\"195.4\" x2=\"268.6\" y2=\"195.4\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"168.2\" y1=\"28\" x2=\"30\" y2=\"235.1\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"168.2\" y1=\"28\" x2=\"228.7\" y2=\"235.1\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"168.2\" y1=\"28\" x2=\"308.5\" y2=\"155.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"30\" y1=\"235.1\" x2=\"228.7\" y2=\"235.1\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"228.7\" y1=\"235.1\" x2=\"308.5\" y2=\"155.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"238.3\" y1=\"91.8\" x2=\"268.6\" y2=\"195.4\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"168.2\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"168.2\" y=\"19.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"308.5\" cy=\"155.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"323.5\" y=\"161\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"109.4\" cy=\"155.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"96.4\" y=\"155\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"30\" cy=\"235.1\" r=\"2.6\" fill=\"currentColor\"/><text x=\"17\" y=\"248.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"228.7\" cy=\"235.1\" r=\"2.6\" fill=\"currentColor\"/><text x=\"237.7\" y=\"255.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"238.3\" cy=\"91.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"247.3\" y=\"86.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><circle cx=\"268.6\" cy=\"195.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"282.6\" y=\"209.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">N</text><circle cx=\"169.2\" cy=\"195.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"163.2\" y=\"217.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text></svg>",
+   "figAlt": "Hình chóp S.ABCD có đáy là hình bình hành tâm O, M là trung điểm của SA, N là trung điểm của AD, các đoạn MN, OM, ON.",
+   "s": [
+    {
+     "x": "$M$ thuộc mặt phẳng $(SAD).$",
+     "a": true,
+     "why": "${M\\in SA}$ mà ${SA\\subset(SAD)}$ nên ${M\\in(SAD)}.$"
+    },
+    {
+     "x": "${ON\\parallel AB}.$",
+     "a": true,
+     "why": "$O$ là trung điểm của $BD,$ $N$ là trung điểm của $AD$ nên $ON$ là đường trung bình của tam giác $ABD,$ suy ra ${ON\\parallel AB}.$"
+    },
+    {
+     "x": "$OM\\parallel SC\\Rightarrow{OM\\parallel(SAC)}.$",
+     "a": false,
+     "why": "$OM$ là đường trung bình của tam giác $SAC$ nên ${OM\\parallel SC}.$ Nhưng $O$ và $M$ đều thuộc $(SAC)$ nên $OM$ nằm trong $(SAC),$ không song song với $(SAC).$"
+    },
+    {
+     "x": "${(OMN)\\parallel(SCD)}.$",
+     "a": true,
+     "why": "${OM\\parallel SC},$ ${ON\\parallel AB\\parallel CD}$ nên ${OM\\parallel(SCD)},$ ${ON\\parallel(SCD)}.$ Hai đường thẳng $OM,$ $ON$ cắt nhau tại $O$ và cùng nằm trong $(OMN)$ nên ${(OMN)\\parallel(SCD)}.$"
+    }
+   ],
+   "hint": "Tìm các đường trung bình có trong hình.",
+   "alt": "Ý c): muốn kết luận đường thẳng song song với mặt phẳng thì đường thẳng đó phải không nằm trong mặt phẳng."
+  },
+  {
+   "id": "ct11-cva-2425-tln1",
+   "t": "sa",
+   "topic": "Lượng giác",
+   "dang": "11B2",
+   "tenDang": "Tính giá trị biểu thức bằng góc liên quan đặc biệt",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $x=\\dfrac{\\pi}3.$ Tính giá trị của biểu thức ${A=\\tan\\left(\\dfrac{17\\pi}2-x\\right)}$ (làm tròn đến hàng phần trăm).",
+   "a": 0.58,
+   "hint": "Tách $\\dfrac{17\\pi}2=8\\pi+\\dfrac{\\pi}2$ rồi dùng góc phụ nhau.",
+   "steps": [
+    "$\\dfrac{17\\pi}2-x=8\\pi+\\left(\\dfrac{\\pi}2-x\\right)$ nên $A=\\tan\\left(\\dfrac{\\pi}2-x\\right)=\\cot x.$",
+    "$A=\\cot\\dfrac{\\pi}3=\\dfrac{\\sqrt3}3\\approx0{,}58.$"
+   ],
+   "alt": "Bấm máy trực tiếp cũng được, nhớ để máy ở chế độ radian."
+  },
+  {
+   "id": "ct11-cva-2425-tln2",
+   "t": "sa",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B6",
+   "tenDang": "Tìm số hạng của cấp số cộng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho dãy số $(u_n)$ là một cấp số cộng có ${u_1=4},$ công sai ${d=-3}.$ Tìm $u_{10}.$",
+   "a": -23,
+   "hint": "Dùng công thức $u_n=u_1+(n-1)d.$",
+   "steps": [
+    "$u_{10}=u_1+9d=4+9\\cdot(-3)=-23.$"
+   ],
+   "alt": "Nhân với $9,$ không phải với $10{:}$ từ $u_1$ đến $u_{10}$ chỉ có $9$ lần cộng $d.$"
+  },
+  {
+   "id": "ct11-cva-2425-tln3",
+   "t": "sa",
+   "topic": "Hình học không gian",
+   "dang": "11B11",
+   "tenDang": "Vị trí tương đối của hai đường thẳng trong không gian",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian, cho hai đường thẳng phân biệt, có bao nhiêu vị trí tương đối giữa hai đường thẳng đó?",
+   "a": 3,
+   "hint": "Xét hai trường hợp: có mặt phẳng chứa cả hai đường thẳng, không có mặt phẳng nào như vậy.",
+   "steps": [
+    "Nếu hai đường thẳng cùng nằm trong một mặt phẳng thì chúng cắt nhau hoặc song song với nhau.",
+    "Nếu không có mặt phẳng nào chứa cả hai thì chúng chéo nhau.",
+    "Vậy có $3$ vị trí tương đối."
+   ],
+   "alt": "Đề ghi hai đường thẳng “phân biệt” nên không tính trường hợp trùng nhau. Nếu là hai đường thẳng bất kì thì có $4$ vị trí tương đối."
+  },
+  {
+   "id": "ct11-cva-2425-tln4",
+   "t": "sa",
+   "topic": "Giới hạn",
+   "dang": "11B15",
+   "tenDang": "Giới hạn của tổng hai dãy số",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hai dãy số $(u_n)$ và $(v_n)$ có ${u_n=1+\\dfrac{2024}{n^2}};$ ${v_n=\\dfrac1n+2024}.$ Đặt ${L=\\displaystyle\\lim_{n\\to+\\infty}(u_n+v_n)}.$ Tìm $L.$",
+   "a": 2025,
+   "hint": "Tính riêng giới hạn của từng dãy rồi cộng lại.",
+   "steps": [
+    "${\\displaystyle\\lim_{n\\to+\\infty}u_n}=1+0=1$ và ${\\displaystyle\\lim_{n\\to+\\infty}v_n}=0+2024=2024.$",
+    "$L=1+2024=2025.$"
+   ],
+   "alt": "$\\dfrac{2024}{n^2}$ dần về $0$ dù tử số lớn, vì tử số là hằng số."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ct11-cva-2425-tl1",
+   "t": "tl",
+   "topic": "Hình học không gian",
+   "dang": "11B12",
+   "tenDang": "Giao tuyến hai mặt phẳng, đường thẳng song song với mặt phẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Cho hình chóp $S.ABCD,$ đáy là hình bình hành tâm $O.$ Gọi $M,$ $N$ lần lượt là trung điểm của $AD,$ $AB.$",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Xác định giao tuyến của hai mặt phẳng $(SAC)$ và $(SBD).$",
+     "diem": 0.5,
+     "dapAn": "$(SAC)\\cap(SBD)=SO.$",
+     "steps": [
+      "$S$ là điểm chung thứ nhất của hai mặt phẳng $(SAC)$ và $(SBD).$",
+      "$AC$ cắt $BD$ tại $O,$ mà ${AC\\subset(SAC)},$ ${BD\\subset(SBD)}$ nên $O$ là điểm chung thứ hai. Vậy giao tuyến là $SO.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Gọi $I,$ $G$ lần lượt là trọng tâm tam giác $SAB$ và $SAD.$ Chứng minh rằng ${GI\\parallel(ABCD)}.$",
+     "diem": 0.5,
+     "dapAn": "${GI\\parallel MN}$ mà ${MN\\subset(ABCD)}$ nên ${GI\\parallel(ABCD)}.$",
+     "steps": [
+      "$I$ là trọng tâm tam giác $SAB$ nên ${I\\in SN}$ và $SI=\\dfrac23SN.$ $G$ là trọng tâm tam giác $SAD$ nên ${G\\in SM}$ và $SG=\\dfrac23SM.$",
+      "Trong tam giác $SMN$ có $\\dfrac{SI}{SN}=\\dfrac{SG}{SM}=\\dfrac23$ nên ${GI\\parallel MN}.$ Mà ${MN\\subset(ABCD)}$ và $GI\\mathrel{\\not\\subset}(ABCD)$ nên ${GI\\parallel(ABCD)}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý b): trọng tâm nằm trên trung tuyến kẻ từ $S$ của mỗi tam giác.",
+   "alt": "Đừng quên ghi $GI\\mathrel{\\not\\subset}(ABCD),$ thiếu điều kiện này thì chưa đủ để kết luận."
+  },
+  {
+   "id": "ct11-cva-2425-tl2",
+   "t": "tl",
+   "topic": "Giới hạn",
+   "dang": "11B16",
+   "tenDang": "Tính giới hạn của dãy số và của hàm số",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.5,
+   "q": "Tìm các giới hạn:",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "${\\displaystyle\\lim_{n\\to+\\infty}\\dfrac{5n^2-2n-3}{n^2}}$",
+     "diem": 0.75,
+     "dapAn": "$5$",
+     "steps": [
+      "Chia cả tử và mẫu cho $n^2{:}$ ${\\displaystyle\\lim_{n\\to+\\infty}\\dfrac{5n^2-2n-3}{n^2}}={\\displaystyle\\lim_{n\\to+\\infty}\\left(5-\\dfrac2n-\\dfrac3{n^2}\\right)}.$",
+      "Vì $\\dfrac2n\\to0$ và $\\dfrac3{n^2}\\to0$ nên giới hạn bằng $5.$"
+     ],
+     "cham": [
+      0.25,
+      0.5
+     ],
+     "dapSo": 5,
+     "donVi": null
+    },
+    {
+     "nhan": "b",
+     "x": "${\\displaystyle\\lim_{x\\to-5}\\dfrac{x^2-2x-35}{x+5}}$",
+     "diem": 0.75,
+     "dapAn": "$-12$",
+     "steps": [
+      "Phân tích tử thành nhân tử: ${x^2-2x-35}={(x+5)(x-7)}$ nên ${\\displaystyle\\lim_{x\\to-5}\\dfrac{x^2-2x-35}{x+5}}={\\displaystyle\\lim_{x\\to-5}\\dfrac{(x+5)(x-7)}{x+5}}.$",
+      "Rút gọn ${x+5}$ rồi thay số: ${\\displaystyle\\lim_{x\\to-5}(x-7)}=-5-7=-12.$"
+     ],
+     "cham": [
+      0.25,
+      0.5
+     ],
+     "dapSo": -12,
+     "donVi": null
+    }
+   ],
+   "hint": "Ý b) thay ${x=-5}$ vào được dạng $\\dfrac00$ nên phải phân tích tử thành nhân tử.",
+   "alt": "Trong lúc biến đổi vẫn phải viết chữ $\\lim,$ chỉ bỏ khi đã thay số."
+  },
+  {
+   "id": "ct11-cva-2425-tl3",
+   "t": "tl",
+   "topic": "Hình học không gian",
+   "dang": "11B13",
+   "tenDang": "Cắt khối gỗ, định lí Thalès trong không gian (thực tế)",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 0.5,
+   "q": "Một khối gỗ có các mặt đều là một phần của mặt phẳng với ${(ABCD)\\parallel(MNPQ)},$ ${CG\\parallel DQ}.$ Khối gỗ bị hỏng một góc (hình bên dưới). Bác thợ mộc muốn làm đẹp khối gỗ bằng cách cắt khối gỗ theo mặt phẳng $(\\alpha)$ đi qua $G$ và song song với mặt phẳng $(ABCD).$ Hãy giúp bác thợ mộc xác định giao tuyến của mặt phẳng $(\\alpha)$ với các mặt của khối gỗ để cắt được chính xác. Gọi $H,$ $F$ lần lượt là giao điểm của $DQ,$ $BN$ với mặt phẳng $(\\alpha).$ Biết ${BN=52}\\ \\mathrm{cm},$ ${DQ=78}\\ \\mathrm{cm},$ ${CG=48}\\ \\mathrm{cm}.$ Tính $NF.$",
+   "fig": "<svg viewBox=\"0 0 340 278\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M30 69.4 L78.8 30 L173.1 30 L185 36.1 L198.5 42.3 L203.4 50.9 L213.3 55.4 L217.8 59.9 L226.4 68.5 L231.7 76.3 L240.7 82.9 L248.9 91.1 L308 210 L259.6 248.9 L30 248.9Z\" fill=\"currentColor\" fill-opacity=\"0.08\" stroke=\"none\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"69.4\" x2=\"78.8\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"78.8\" y1=\"30\" x2=\"173.1\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"30\" y1=\"69.4\" x2=\"169\" y2=\"69.4\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"169\" y1=\"69.4\" x2=\"259.6\" y2=\"248.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"30\" y1=\"69.4\" x2=\"30\" y2=\"248.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"30\" y1=\"248.9\" x2=\"259.6\" y2=\"248.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"259.6\" y1=\"248.9\" x2=\"308\" y2=\"210\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"308\" y1=\"210\" x2=\"248.9\" y2=\"91.1\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"78.8\" y1=\"30\" x2=\"78.8\" y2=\"210\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"30\" y1=\"248.9\" x2=\"78.8\" y2=\"210\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"78.8\" y1=\"210\" x2=\"308\" y2=\"210\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><path d=\"M173.1 30 L166.5 35.3 L169.4 40.7 L163.7 45.2 L166.1 50.5 L162.8 54.6 L159.6 62 L169 69.4\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1.7\"/><path d=\"M169 69.4 L175.5 69.8 L179.2 72.6 L187 73.5 L197.3 78.8 L206.7 80.4 L213.7 84.1 L220.2 91.5 L235 89.9 L248.9 91.1\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1.7\"/><path d=\"M173.1 30 L185 36.1 L198.5 42.3 L203.4 50.9 L213.3 55.4 L217.8 59.9 L226.4 68.5 L231.7 76.3 L240.7 82.9 L248.9 91.1\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1.7\"/><text x=\"16\" y=\"70.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><text x=\"76.8\" y=\"21.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">N</text><text x=\"182.1\" y=\"22.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">P</text><text x=\"149\" y=\"61.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">Q</text><text x=\"263.9\" y=\"92.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">G</text><text x=\"323\" y=\"213.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><text x=\"268.6\" y=\"270.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><text x=\"22\" y=\"270.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><text x=\"64.8\" y=\"208.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"248.9\" cy=\"91.1\" r=\"2.6\" fill=\"currentColor\"/></svg>",
+   "figAlt": "Khối gỗ có đáy dưới ABCD, mặt trên MNPQ bị vỡ một góc ở phía P, đường vỡ nối P, Q với điểm G trên cạnh kẻ từ C.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "$(\\alpha)$ cắt các mặt của khối gỗ theo $GF,$ $FE,$ $EH,$ $HG$ và ${NF=20}\\ \\mathrm{cm}.$",
+     "steps": [
+      "${(\\alpha)\\parallel(ABCD)}$ nên $(\\alpha)$ cắt các mặt bên theo các giao tuyến song song với cạnh đáy. Từ $G$ kẻ ${GF\\parallel BC}$ ${(F\\in BN)},$ ${GH\\parallel CD}$ ${(H\\in DQ)}.$ Từ $F$ kẻ ${FE\\parallel AB}$ ${(E\\in AM)}$ rồi nối $EH,$ khi đó ${EH\\parallel AD}.$ Giao tuyến cần tìm là $GF,$ $FE,$ $EH,$ $HG.$",
+      "${CG\\parallel DH}$ và ${GH\\parallel CD}$ nên $CDHG$ là hình bình hành, suy ra ${DH=CG=48}\\ \\mathrm{cm}$ và ${QH=78-48=30}\\ \\mathrm{cm}.$",
+      "Ba mặt phẳng $(MNPQ),$ $(\\alpha),$ $(ABCD)$ đôi một song song, cắt $BN$ và $DQ.$ Theo định lí Thalès, $\\dfrac{NF}{NB}=\\dfrac{QH}{QD}=\\dfrac{30}{78}=\\dfrac5{13}$ nên $NF=\\dfrac5{13}\\cdot52=20$ (cm)."
+     ],
+     "cham": [
+      0.25,
+      0,
+      0.25
+     ],
+     "dapSo": 20,
+     "donVi": "cm"
+    }
+   ],
+   "hint": "Tính $QH$ trước, rồi dùng định lí Thalès cho hai đường thẳng $DQ$ và $BN.$",
+   "alt": "$BN$ không song song với $DQ$ nên $BF$ không bằng 48 cm: $BF=52-20=32\\ \\mathrm{cm}.$"
+  }
+ ],
+ "luuY": "Trường ở Đại Lộc, lúc thi còn thuộc tỉnh Quảng Nam. Trường không ghi điểm từng ý của câu đúng sai nên chấm theo thang của Bộ. Câu 8 đề gốc dùng $L$ mà không nói $L$ là gì, ở đây ghi rõ giới hạn đó là $L.$"
+}
