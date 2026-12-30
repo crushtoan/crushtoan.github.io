@@ -1,0 +1,396 @@
+{
+ "id": "nghi-le-3",
+ "kind": "qg",
+ "grade": 12,
+ "ki": 2,
+ "color": "#7c3aed",
+ "title": "Nghỉ lễ ngày 3 – Nguyên hàm",
+ "sub": "Nguyên hàm: đúng bảng, đúng dấu, đúng hằng số C",
+ "min": 60,
+ "n": 16,
+ "bo": "nghile",
+ "qs": [
+  {
+   "id": "nghi-le-3-tn1",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của đa thức sau khi khai triển",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "$\\displaystyle\\int(2x+1)^2\\,dx$ bằng",
+   "o": [
+    "$\\dfrac{4x^3}3+2x^2+x+C$",
+    "$\\dfrac{(2x+1)^3}3+C$",
+    "$\\dfrac{4x^3}3+x+C$",
+    "$4(2x+1)+C$"
+   ],
+   "a": 0,
+   "steps": [
+    "$(2x+1)^2=4x^2+4x+1.$",
+    "Nguyên hàm từng số hạng: $\\dfrac{4x^3}3+2x^2+x+C.$ Chọn **A**."
+   ],
+   "hint": "Bảng nguyên hàm chỉ có $x^\\alpha$, nên hãy khai triển hằng đẳng thức trước.",
+   "alt": "Thử đạo hàm: $\\left(\\dfrac{(2x+1)^3}3\\right)^\\prime=2(2x+1)^2$, thừa một thừa số 2 nên không đúng."
+  },
+  {
+   "id": "nghi-le-3-tn2",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của thương, chia đa thức trước",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trên khoảng $(0;+\\infty)$, $\\displaystyle\\int\\dfrac{x^2-3x+2}{x^2}\\,dx$ bằng",
+   "o": [
+    "$x-3\\ln x+\\dfrac2x+C$",
+    "$x+3\\ln x-\\dfrac2x+C$",
+    "$\\dfrac{\\frac{x^3}3-\\frac{3x^2}2+2x}{\\frac{x^3}3}+C$",
+    "$x-3\\ln x-\\dfrac2x+C$"
+   ],
+   "a": 3,
+   "steps": [
+    "$\\dfrac{x^2-3x+2}{x^2}=1-\\dfrac3x+2x^{-2}.$",
+    "$\\displaystyle\\int2x^{-2}\\,dx=2\\cdot\\dfrac{x^{-1}}{-1}+C=-\\dfrac2x+C.$",
+    "Vậy kết quả là $x-3\\ln x-\\dfrac2x+C.$ Chọn **D**."
+   ],
+   "hint": "Chia từng số hạng của tử cho $x^2$ rồi mới lấy nguyên hàm.",
+   "alt": "Nguyên hàm của một thương không bằng thương hai nguyên hàm. Chú ý dấu trừ khi lấy nguyên hàm của $x^{-2}.$"
+  },
+  {
+   "id": "nghi-le-3-tn3",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Hạ bậc rồi lấy nguyên hàm",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "$\\displaystyle\\int2\\sin^2\\dfrac x2\\,dx$ bằng",
+   "o": [
+    "$x+\\sin x+C$",
+    "$\\dfrac23\\sin^3\\dfrac x2+C$",
+    "$x-\\sin x+C$",
+    "$-2\\cos^2\\dfrac x2+C$"
+   ],
+   "a": 2,
+   "steps": [
+    "$2\\sin^2\\dfrac x2=1-\\cos x.$",
+    "$\\displaystyle\\int(1-\\cos x)\\,dx=x-\\sin x+C.$ Chọn **C**."
+   ],
+   "hint": "Nhớ công thức hạ bậc lớp 11: $2\\sin^2\\dfrac x2$ bằng gì?",
+   "alt": "Lũy thừa của $\\sin,$ $\\cos$ không dùng được công thức của $x^\\alpha$. Phải hạ bậc."
+  },
+  {
+   "id": "nghi-le-3-tn4",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Gộp cơ số rồi lấy nguyên hàm",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "$\\displaystyle\\int2^x\\cdot3^{x+1}\\,dx$ bằng",
+   "o": [
+    "$3\\cdot6^x\\ln6+C$",
+    "$\\dfrac{3\\cdot6^x}{\\ln6}+C$",
+    "$\\dfrac{6^{x+1}}{\\ln6}+C$",
+    "$\\dfrac{2^x}{\\ln2}\\cdot\\dfrac{3^{x+1}}{\\ln3}+C$"
+   ],
+   "a": 1,
+   "steps": [
+    "$2^x\\cdot3^{x+1}=3\\cdot6^x.$",
+    "$\\displaystyle\\int3\\cdot6^x\\,dx=\\dfrac{3\\cdot6^x}{\\ln6}+C.$ Chọn **B**."
+   ],
+   "hint": "Viết $3^{x+1}=3\\cdot3^x$ rồi gộp $2^x\\cdot3^x.$",
+   "alt": "$3\\cdot6^x$ khác $6^{x+1}$, vì $6^{x+1}=6\\cdot6^x.$"
+  },
+  {
+   "id": "nghi-le-3-tn5",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của 1/x trên khoảng âm",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $F(x)$ là một nguyên hàm của hàm số $f(x)=\\dfrac1x$ trên khoảng $(-\\infty;0)$ và $F(-1)=2.$ Giá trị của $F(-e)$ bằng",
+   "o": [
+    "$1$",
+    "$-1$",
+    "$3$",
+    "$2+e$"
+   ],
+   "a": 2,
+   "steps": [
+    "$F(x)=\\ln|x|+C=\\ln(-x)+C$ với $x\\lt0.$",
+    "$F(-1)=\\ln1+C=2$ nên $C=2.$",
+    "$F(-e)=\\ln e+2=3.$ Chọn **C**."
+   ],
+   "hint": "Trên khoảng $(-\\infty;0)$ thì $\\ln|x|$ bằng $\\ln(-x).$",
+   "alt": "Quên dấu giá trị tuyệt đối thì $\\ln(-e)$ không có nghĩa."
+  },
+  {
+   "id": "nghi-le-3-tn6",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Tìm nguyên hàm thỏa điều kiện",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $F(x)$ là một nguyên hàm của hàm số $f(x)=e^x+2x$ trên $\\mathbb R$ và $F(0)=3.$ Giá trị của $F(1)$ bằng",
+   "o": [
+    "$e+3$",
+    "$e+4$",
+    "$e+1$",
+    "$e+2$"
+   ],
+   "a": 0,
+   "steps": [
+    "$F(x)=e^x+x^2+C.$",
+    "$F(0)=1+C=3$ nên $C=2.$",
+    "$F(1)=e+1+2=e+3.$ Chọn **A**."
+   ],
+   "hint": "Tính $F(0)$ theo $C$, chú ý $e^0.$",
+   "alt": "Nhiều em lấy luôn $C=3$ vì quên $e^0=1$, ra $e+4.$"
+  },
+  {
+   "id": "nghi-le-3-tn7",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Đọc đồ thị f để xét tính đơn điệu, cực trị của nguyên hàm F",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $y=f(x)$ có đồ thị là đường parabol như hình vẽ và $F(x)$ là một nguyên hàm của $f(x)$ trên $\\mathbb R.$ Khẳng định nào dưới đây đúng?",
+   "o": [
+    "Hàm số $F(x)$ đạt cực đại tại $x=1.$",
+    "Hàm số $F(x)$ nghịch biến trên khoảng $(1;+\\infty).$",
+    "Hàm số $F(x)$ đạt cực đại tại $x=-1.$",
+    "Hàm số $F(x)$ đồng biến trên khoảng $(0;2).$"
+   ],
+   "a": 3,
+   "steps": [
+    "$f(x)\\gt0$ khi $-1\\lt x\\lt3$, nên $F(x)$ đồng biến trên $(-1;3)$, do đó đồng biến trên $(0;2).$",
+    "$F(x)$ đạt cực tiểu tại $x=-1$, cực đại tại $x=3$, nên ba phương án còn lại sai. Chọn **D**."
+   ],
+   "hint": "$F^\\prime(x)=f(x)$, nên hãy nhìn xem đồ thị nằm trên hay dưới trục hoành, đừng nhìn đồ thị đi lên hay đi xuống.",
+   "alt": "$x=1$ là điểm cực đại của $f$, không phải của $F.$",
+   "fig": "<svg viewBox=\"0 0 300 270\" width=\"300\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"22.0\" y1=\"139.7\" x2=\"278.0\" y2=\"139.7\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"114.4\" y1=\"248.0\" x2=\"114.4\" y2=\"22.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M271.0 135.7 L278.0 139.7 L271.0 143.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M110.4 29.0 L114.4 22.0 L118.4 29.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"276.0\" y=\"156.7\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">x</text><text x=\"102.4\" y=\"32.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">y</text><text x=\"105.4\" y=\"154.7\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">O</text><line x1=\"150.0\" y1=\"139.7\" x2=\"150.0\" y2=\"45.5\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"114.4\" y1=\"45.5\" x2=\"150.0\" y2=\"45.5\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M46.9 243.5 L48.6 237.0 L50.3 230.5 L52.0 224.2 L53.8 218.0 L55.5 211.9 L57.2 205.9 L58.9 200.0 L60.6 194.3 L62.4 188.6 L64.1 183.0 L65.8 177.6 L67.5 172.3 L69.2 167.0 L70.9 161.9 L72.7 156.9 L74.4 152.0 L76.1 147.2 L77.8 142.6 L79.5 138.0 L81.3 133.5 L83.0 129.2 L84.7 125.0 L86.4 120.8 L88.1 116.8 L89.9 112.9 L91.6 109.1 L93.3 105.4 L95.0 101.9 L96.7 98.4 L98.4 95.0 L100.2 91.8 L101.9 88.7 L103.6 85.6 L105.3 82.7 L107.0 79.9 L108.8 77.2 L110.5 74.6 L112.2 72.2 L113.9 69.8 L115.6 67.5 L117.3 65.4 L119.1 63.4 L120.8 61.4 L122.5 59.6 L124.2 57.9 L125.9 56.3 L127.7 54.8 L129.4 53.5 L131.1 52.2 L132.8 51.0 L134.5 50.0 L136.3 49.1 L138.0 48.2 L139.7 47.5 L141.4 46.9 L143.1 46.4 L144.8 46.0 L146.6 45.8 L148.3 45.6 L150.0 45.5 L151.7 45.6 L153.4 45.8 L155.2 46.0 L156.9 46.4 L158.6 46.9 L160.3 47.5 L162.0 48.2 L163.7 49.1 L165.5 50.0 L167.2 51.0 L168.9 52.2 L170.6 53.5 L172.3 54.8 L174.1 56.3 L175.8 57.9 L177.5 59.6 L179.2 61.4 L180.9 63.4 L182.7 65.4 L184.4 67.5 L186.1 69.8 L187.8 72.2 L189.5 74.6 L191.2 77.2 L193.0 79.9 L194.7 82.7 L196.4 85.6 L198.1 88.7 L199.8 91.8 L201.6 95.0 L203.3 98.4 L205.0 101.9 L206.7 105.4 L208.4 109.1 L210.1 112.9 L211.9 116.8 L213.6 120.8 L215.3 125.0 L217.0 129.2 L218.7 133.5 L220.5 138.0 L222.2 142.6 L223.9 147.2 L225.6 152.0 L227.3 156.9 L229.1 161.9 L230.8 167.0 L232.5 172.3 L234.2 177.6 L235.9 183.0 L237.6 188.6 L239.4 194.3 L241.1 200.0 L242.8 205.9 L244.5 211.9 L246.2 218.0 L248.0 224.2 L249.7 230.5 L251.4 237.0 L253.1 243.5\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"78.9\" y1=\"136.7\" x2=\"78.9\" y2=\"142.7\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"67.9\" y=\"134.7\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><line x1=\"150.0\" y1=\"136.7\" x2=\"150.0\" y2=\"142.7\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"150.0\" y=\"156.7\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"221.1\" y1=\"136.7\" x2=\"221.1\" y2=\"142.7\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"230.1\" y=\"134.7\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><line x1=\"111.4\" y1=\"45.5\" x2=\"117.4\" y2=\"45.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"107.4\" y=\"50.5\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text><text x=\"247.8\" y=\"102.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">y = f(x)</text></svg>",
+   "figAlt": "Parabol y = f(x) cắt trục hoành tại x = −1 và x = 3, đỉnh (1; 4)"
+  },
+  {
+   "id": "nghi-le-3-tn8",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Tìm hàm số khi biết đạo hàm cấp hai",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ có $f^{\\prime\\prime}(x)=6x-4$ với mọi $x\\in\\mathbb R,$ $f^\\prime(1)=1$ và $f(0)=2.$ Giá trị của $f(2)$ bằng",
+   "o": [
+    "$2$",
+    "$6$",
+    "$4$",
+    "$10$"
+   ],
+   "a": 1,
+   "steps": [
+    "$f^\\prime(x)=3x^2-4x+C_1$, $f^\\prime(1)=-1+C_1=1$ nên $C_1=2.$",
+    "$f(x)=x^3-2x^2+2x+C_2$, $f(0)=2$ nên $C_2=2.$",
+    "$f(2)=8-8+4+2=6.$ Chọn **B**."
+   ],
+   "hint": "Lấy nguyên hàm hai lần, mỗi lần dùng một điều kiện để tìm hằng số.",
+   "alt": "Mỗi lần lấy nguyên hàm là một hằng số mới. Quên $C_1$ sẽ ra 2, quên $C_2$ sẽ ra 4."
+  },
+  {
+   "id": "nghi-le-3-ds1",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Soi lỗi bài tìm nguyên hàm",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Bốn bạn lên bảng, mỗi bạn tìm một họ nguyên hàm (trên khoảng mà hàm số xác định). Em hãy soi lỗi giúp: kết quả của mỗi bạn đúng hay sai?",
+   "s": [
+    {
+     "x": "An: $\\displaystyle\\int x\\cos x\\,dx=\\dfrac{x^2}2\\cdot\\sin x+C.$",
+     "a": false,
+     "why": "Đạo hàm vế phải là $x\\sin x+\\dfrac{x^2}2\\cos x\\ne x\\cos x.$ Nguyên hàm của tích không bằng tích các nguyên hàm."
+    },
+    {
+     "x": "Bình: $\\displaystyle\\int\\dfrac1{\\sin^2x\\cos^2x}\\,dx=\\tan x-\\cot x+C.$",
+     "a": true,
+     "why": "$\\dfrac1{\\sin^2x\\cos^2x}=\\dfrac{\\sin^2x+\\cos^2x}{\\sin^2x\\cos^2x}=\\dfrac1{\\cos^2x}+\\dfrac1{\\sin^2x}$, có nguyên hàm $\\tan x-\\cot x+C.$"
+    },
+    {
+     "x": "Chi: $\\displaystyle\\int\\dfrac1{x^3}\\,dx=\\ln\\left|x^3\\right|+C.$",
+     "a": false,
+     "why": "$\\displaystyle\\int x^{-3}\\,dx=\\dfrac{x^{-2}}{-2}+C=-\\dfrac1{2x^2}+C.$ Chỉ riêng $\\dfrac1x$ mới cho $\\ln|x|.$"
+    },
+    {
+     "x": "Dũng: $\\displaystyle\\int\\left(\\sin\\dfrac x2+\\cos\\dfrac x2\\right)^2dx=x-\\cos x+C.$",
+     "a": true,
+     "why": "Khai triển được $1+2\\sin\\dfrac x2\\cos\\dfrac x2=1+\\sin x$, nguyên hàm là $x-\\cos x+C.$"
+    }
+   ],
+   "hint": "Không cần giải lại, cứ đạo hàm kết quả của từng bạn rồi so với hàm dưới dấu nguyên hàm.",
+   "alt": "Cách kiểm tra này dùng được cho mọi câu nguyên hàm trong phòng thi."
+  },
+  {
+   "id": "nghi-le-3-ds2",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Khảo sát nguyên hàm của hàm bậc hai",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $F(x)$ là một nguyên hàm của hàm số $f(x)=3x^2-6x$ trên $\\mathbb R$ và $F(0)=4.$",
+   "s": [
+    {
+     "x": "$F(x)=x^3-3x^2+4.$",
+     "a": true,
+     "why": "$F(x)=x^3-3x^2+C$ và $F(0)=C=4.$"
+    },
+    {
+     "x": "Hàm số $F(x)$ đồng biến trên khoảng $(0;2).$",
+     "a": false,
+     "why": "$F^\\prime(x)=3x(x-2)\\lt0$ với $x\\in(0;2)$ nên $F(x)$ nghịch biến trên khoảng này."
+    },
+    {
+     "x": "Đồ thị hàm số $y=F(x)$ cắt trục hoành tại ba điểm phân biệt.",
+     "a": false,
+     "why": "$F(x)=(x+1)(x-2)^2$ nên chỉ có hai điểm chung với trục hoành, tại $x=-1$ và $x=2$ (tiếp xúc)."
+    },
+    {
+     "x": "Với mọi nguyên hàm $G(x)$ của $f(x)$, giá trị cực đại của $G(x)$ lớn hơn giá trị cực tiểu đúng 4 đơn vị.",
+     "a": true,
+     "why": "$G(x)=x^3-3x^2+C$, giá trị cực đại $G(0)=C$, giá trị cực tiểu $G(2)=C-4.$ Hiệu luôn bằng 4."
+    }
+   ],
+   "hint": "Tìm $C$ trước. Phần còn lại là khảo sát hàm bậc ba quen thuộc của HK1.",
+   "alt": "Ở ý d), đổi $C$ chỉ kéo đồ thị lên hoặc xuống nên hiệu hai giá trị không đổi."
+  },
+  {
+   "id": "nghi-le-3-tln1",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của hàm chứa căn",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trên khoảng $(0;+\\infty)$, biết $\\displaystyle\\int\\left(3\\sqrt x-\\dfrac4{\\sqrt x}\\right)dx=ax\\sqrt x+b\\sqrt x+C$ với $a,$ $b$ là các số nguyên. Tính $a+b.$",
+   "a": -6,
+   "steps": [
+    "$\\displaystyle\\int3x^{\\frac12}\\,dx=3\\cdot\\dfrac{x^{\\frac32}}{\\frac32}+C=2x\\sqrt x+C.$",
+    "$\\displaystyle\\int4x^{-\\frac12}\\,dx=4\\cdot\\dfrac{x^{\\frac12}}{\\frac12}+C=8\\sqrt x+C.$",
+    "Vậy $a=2,$ $b=-8,$ $a+b=-6.$ Đáp án: **−6**."
+   ],
+   "hint": "Viết $\\sqrt x=x^{\\frac12}$ và $\\dfrac1{\\sqrt x}=x^{-\\frac12}.$",
+   "alt": "Chia cho $\\dfrac12$ là nhân với 2, nhiều em nhân nhầm với $\\dfrac12.$"
+  },
+  {
+   "id": "nghi-le-3-tln2",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Tìm hệ số của nguyên hàm dạng đa thức nhân e mũ x",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Biết $F(x)=\\left(ax^2+bx+c\\right)e^x$ là một nguyên hàm của hàm số $f(x)=\\left(2x^2+7x-1\\right)e^x$ trên $\\mathbb R.$ Tính $ab-c.$",
+   "a": 10,
+   "steps": [
+    "$F^\\prime(x)=\\left[ax^2+(2a+b)x+b+c\\right]e^x.$",
+    "Đồng nhất hệ số: $a=2;$ $2a+b=7;$ $b+c=-1.$",
+    "Suy ra $b=3,$ $c=-4$ và $ab-c=6+4=10.$ Đáp án: **10**."
+   ],
+   "hint": "Đạo hàm $F(x)$ theo quy tắc của tích rồi đồng nhất hệ số với $f(x).$",
+   "alt": "Không lấy luôn $a=2,$ $b=7,$ $c=-1$, vì $F$ và $f$ là hai hàm khác nhau."
+  },
+  {
+   "id": "nghi-le-3-tln3",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Hai nguyên hàm của cùng một hàm số",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho $F(x)$ và $G(x)$ là hai nguyên hàm của cùng một hàm số $f(x)$ trên $\\mathbb R.$ Biết $F(0)-G(0)=3$ và $F(2)+G(2)=11.$ Tính $F(2).$",
+   "a": 7,
+   "steps": [
+    "$F(x)-G(x)=C$ với mọi $x$, mà $F(0)-G(0)=3$ nên $F(2)-G(2)=3.$",
+    "Kết hợp $F(2)+G(2)=11$ được $F(2)=\\dfrac{11+3}2=7.$ Đáp án: **7**."
+   ],
+   "hint": "Hai nguyên hàm của cùng một hàm số trên $\\mathbb R$ khác nhau như thế nào?",
+   "alt": "Không cần biết $f(x)$ là hàm nào. Đi tìm $f(x)$ là sa bẫy của đề."
+  },
+  {
+   "id": "nghi-le-3-tln4",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Mỗi khoảng xác định có một hằng số C riêng",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hàm số $F(x)$ xác định trên $\\mathbb R\\setminus\\{0\\}$, thỏa mãn $F^\\prime(x)=\\dfrac1{x^2}$ với mọi $x\\ne0,$ $F(1)=0$ và $F(-1)=3.$ Tính $F(2)+F(-2).$",
+   "a": 3,
+   "steps": [
+    "Trên $(0;+\\infty)$: $F(x)=-\\dfrac1x+C_1$, $F(1)=0$ nên $C_1=1$, suy ra $F(2)=\\dfrac12.$",
+    "Trên $(-\\infty;0)$: $F(x)=-\\dfrac1x+C_2$, $F(-1)=1+C_2=3$ nên $C_2=2$, suy ra $F(-2)=\\dfrac52.$",
+    "$F(2)+F(-2)=3.$ Đáp án: **3**."
+   ],
+   "hint": "Tập xác định gồm hai khoảng rời nhau, có chắc hai khoảng dùng chung một hằng số $C$?",
+   "alt": "Dùng chung $C=1$ cho cả hai khoảng sẽ ra 2, đây là bẫy rất hay gặp."
+  },
+  {
+   "id": "nghi-le-3-tln5",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của hàm số cho bởi hai công thức",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ liên tục trên $\\mathbb R$, với $f(x)=3x^2$ khi $x\\lt1$ và $f(x)=2x+1$ khi $x\\ge1.$ Gọi $F(x)$ là nguyên hàm của $f(x)$ trên $\\mathbb R$ thỏa mãn $F(0)=2.$ Tính $F(3).$",
+   "a": 13,
+   "steps": [
+    "Với $x\\lt1$: $F(x)=x^3+C_1$, $F(0)=2$ nên $C_1=2.$",
+    "$F$ liên tục tại 1 nên $F(1)=1+2=3.$",
+    "Với $x\\ge1$: $F(x)=x^2+x+C_2$, $F(1)=2+C_2=3$ nên $C_2=1.$",
+    "$F(3)=9+3+1=13.$ Đáp án: **13**."
+   ],
+   "hint": "$F(x)$ có đạo hàm trên $\\mathbb R$ nên phải liên tục tại $x=1.$ Dùng $F(1)$ làm cầu nối.",
+   "alt": "Lấy $C_2=C_1=2$ sẽ ra 14."
+  },
+  {
+   "id": "nghi-le-3-tln6",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Giá trị nhỏ nhất của nguyên hàm",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho $F(x)$ là nguyên hàm của hàm số $f(x)=4x^3-4x$ trên $\\mathbb R$ sao cho giá trị nhỏ nhất của $F(x)$ trên $\\mathbb R$ bằng 2. Tính $F(2).$<br>Mật mã ngày 3: đổi đáp số của 6 câu trả lời ngắn thành chữ theo bảng sau, đúng thứ tự câu.<br><table class=\"qtb mm\"><tr><td>−6: B</td><td>2: T</td><td>3: G</td></tr><tr><td>4: H</td><td>7: O</td><td>9: M</td></tr><tr><td>10: A</td><td>11: O</td><td>12: E</td></tr><tr><td>13: I</td><td>14: N</td><td>15: K</td></tr></table>",
+   "a": 11,
+   "steps": [
+    "$F(x)=x^4-2x^2+C=\\left(x^2-1\\right)^2+C-1.$",
+    "Giá trị nhỏ nhất là $C-1=2$ nên $C=3.$",
+    "$F(2)=16-8+3=11.$ Đáp án: **11**."
+   ],
+   "hint": "Viết $F(x)=x^4-2x^2+C$ rồi tìm giá trị nhỏ nhất theo $C.$",
+   "alt": "Lấy luôn $C=2$ sẽ ra 10."
+  }
+ ]
+}
