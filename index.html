@@ -313,6 +313,9 @@ body.exam-mode .app{padding-bottom:20px}
 .sub .it:first-of-type{margin-top:10px}
 .sub .it.off .nm{color:var(--mut)}
 .sub .it .btn{flex:none}
+.sub .it[hidden],.loc [hidden]{display:none}
+.loc{margin:12px 0 2px}.loc input{display:block;width:100%;min-height:46px;margin-bottom:10px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font-size:16px}
+.loc .chips{flex-wrap:wrap}.loc .chip{min-height:44px;padding:0 14px}.loc .kq{margin:8px 0 0}.loc .btn{margin-top:8px}
 .fold{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:left;margin-bottom:10px}
 .fold .fi{font-size:26px;line-height:1;flex:none}.fold .ft{flex:1}.fold .ft span{display:block}
 .fold .tag{flex:none}.fold .fa{flex:none;font-size:22px;line-height:1;color:var(--mut)}
@@ -1078,7 +1081,7 @@ const deKy = (g,p) => EXAMS.filter(e=>e.grade===g && e.kind===p.kind && e.ki===p
 const mucKy = (g,p) => { const ds = deKy(g,p), it = l => l.length ? l.map(e=>({exam:e.id})) : [{t:'Chưa có đề'}];
   return p.kind==='gk' ? [{t:'Đề luyện '+p.t.toLowerCase(), s:'Toán '+g, items:it(ds)}] : [
     {t:'Bộ đề phủ dạng thi', s:'Đủ các dạng hay gặp trong đề '+p.t.toLowerCase(), items:it(ds.filter(e=>e.bo!=='ct'))},
-    {t:'Các đề thi chính thức', s:'Đề '+p.t.toLowerCase()+' các trường đã thi', items:it(ds.filter(e=>e.bo==='ct'))}]; };
+    {t:'Các đề thi chính thức', s:'Đề '+p.t.toLowerCase()+' các trường đã thi', items:it(ds.filter(e=>e.bo==='ct')), loc:true}]; };
 const catCha = k => k && k.includes('/') ? k.slice(0,k.lastIndexOf('/')) : null;   // lùi một cấp thư mục: 'kt/10/ck1' → 'kt/10'
 let homeCat = null;   // 'thpt', 'kt', 'kt/10', 'kt/10/ck1'…
 // Địa chỉ từng mục: [chữ sau /?muc=, màn hình, thư mục đề]. Đã gửi link cho học sinh thì đừng đổi chữ. Thêm mục vào CATS thì thêm một dòng.
@@ -1131,14 +1134,44 @@ function renderKT(cat){
     : `<h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>
       <div class="pc-box pc-grid3">${[10,11,12].map(g=>dong(`kt/${g}`, 'Toán '+g, 'Học kì 1 • Học kì 2', tong(g,KY))).join('')}</div>`);
 }
+/* Lọc đề chính thức theo năm học và tên trường. Năm học lấy từ cuối tên đề ("… 2026–2027") nên thêm đề năm mới là tự có nút.
+   Tìm không cần gõ dấu, nhận cả chữ viết tắt: "phan chau", "pct", "hoi an". Danh sách từ LOC_TU đề trở lên mới hiện phần lọc. */
+const LOC_TU = 6;
+let locNam = '', locTim = '';
+const khongDau = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d');
+const namDe = e => (e.title.match(/\d{4}–\d{4}$/)||[''])[0];
+const truongDe = e => e.sub.split(' · ').pop();
+const tuTim = s => khongDau(s).split(/[^a-z0-9]+/).filter(Boolean);
+const vietTat = e => tuTim(truongDe(e).split(',')[0].replace(/THCS và|THPT|chuyên/g,'')).map(w=>w[0]).join('');
+function khopTim(e){
+  const co = [...tuTim(e.title+' '+truongDe(e)), vietTat(e)];
+  return tuTim(locTim).filter(w=>w!=='truong').every(w=>co.some(x=>x.startsWith(w)));
+}
+const locHtml = ds => { const nam = [...new Set(ds.map(namDe).filter(Boolean))].sort().reverse();
+  if(!nam.includes(locNam)) locNam = '';
+  return `<div class="loc"><input type="search" id="locTim" value="${esc(locTim)}" placeholder="Tìm tên trường" aria-label="Tìm tên trường" autocomplete="off" enterkeyhint="search">
+    <div class="chips" role="group" aria-label="Năm học">${['',...nam].map(n=>`<button class="chip" data-locnam="${n}" aria-pressed="${n===locNam}">${n||'Tất cả'}</button>`).join('')}</div>
+    <p class="meta kq" id="locKq" role="status"></p><button class="btn ghost" id="locHet" data-lochet hidden>Xem ở tất cả các năm</button></div>`; };
+function locDe(){
+  const o = $('#locTim'); if(!o) return;
+  const ds = [...o.closest('.sub').querySelectorAll('.it')].map(el=>({el, e:EXAMS.find(x=>x.id===el.dataset.de)})), khop = ds.filter(x=>khopTim(x.e));
+  let n = 0;
+  ds.forEach(x=>{ const on = khop.includes(x) && (!locNam || namDe(x.e)===locNam); x.el.hidden = !on; if(on) n++; });
+  document.querySelectorAll('[data-locnam]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.locnam===locNam));
+  const khac = !n && locNam ? khop.length : 0;
+  $('#locKq').textContent = n ? `${n} đề` : khac ? `Năm học ${locNam} chưa có đề trường này, các năm khác có ${khac} đề.` : 'Chưa có đề của trường này. Em thử gõ ngắn hơn xem.';
+  $('#locHet').hidden = !khac;
+}
 function renderCat(cat, k){
+  if(renderCat.k!==k){ renderCat.k = k; locTim = ''; }   // sang thư mục khác thì bỏ chữ đang tìm, vẫn giữ năm học
   $('#v-exams').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-cat="${catCha(k)||''}" style="padding:0 12px">‹ Quay lại</button></div>
   <h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>
   <div class="pc-box pc-grid2">${cat.subs.map(s=>`<div class="card sub"><h2 style="margin-bottom:2px">${s.t}</h2><div class="meta">${s.s}</div>
-    ${s.items.map(it=>{ const e = it.exam && EXAMS.find(x=>x.id===it.exam);
-      if(e){ const b=caoNhatDe(e.id); return `<div class="it"><div><div class="nm">${e.title}</div><div class="meta">${soCau(e)} câu · ${e.min} phút${b!==null?` · Cao nhất ${ghiD(b)}`:''}</div></div><button class="btn" data-exam="${e.id}">${b!==null?'Làm lại':'Làm bài'}</button></div>`; }
+    ${s.loc && s.items.length>=LOC_TU ? locHtml(s.items.map(it=>EXAMS.find(x=>x.id===it.exam))) : ''}${s.items.map(it=>{ const e = it.exam && EXAMS.find(x=>x.id===it.exam);
+      if(e){ const b=caoNhatDe(e.id); return `<div class="it" data-de="${e.id}"><div><div class="nm">${e.title}</div><div class="meta">${soCau(e)} câu · ${e.min} phút${b!==null?` · Cao nhất ${ghiD(b)}`:''}</div></div><button class="btn" data-exam="${e.id}">${b!==null?'Làm lại':'Làm bài'}</button></div>`; }
       return `<div class="it off"><div><div class="nm">${it.t}</div>${it.m?`<div class="meta">${it.m}</div>`:''}</div><span class="tag">Sắp có</span></div>`; }).join('')}
   </div>`).join('')}</div>`;
+  locDe();
 }
 
 /* ---------- Danh sách đề ---------- */
@@ -3523,6 +3556,8 @@ document.addEventListener('click', ev => {
   if(d.vao){ batDau(d.vao, !!d.moi); return; }
   if(d.do){ const t = baiDo(); closeModal(); if(d.do==='tiep'){ if(t) lamTiep(t); } else if(d.do==='lai'){ if(t) startExam(t.id, true); } else store.set('thi', null); return; }
   if(d.cat!==undefined){ homeCat=d.cat||null; renderExams(); window.scrollTo(0,0); return; }
+  if(d.locnam!==undefined){ locNam = d.locnam; locDe(); return; }
+  if(d.lochet!==undefined){ locNam = ''; locDe(); $('#locTim').focus(); return; }
   if(d.filter){ filter=d.filter; renderExams(); return; }
   if(d.like){ liked[d.like]=!liked[d.like]; store.set('liked',liked); renderFeed(); return; }
   if(d.soon!==undefined){ toast('Tính năng này sắp có nhé.'); return; }
@@ -3574,6 +3609,7 @@ document.addEventListener('drop', ev => { const t=ev.target.closest&&ev.target.c
 document.addEventListener('click', ev => { if(ev.target.closest('#doQuit')){ closeModal(); clearInterval(tick); boThi(); take=null; go('exams'); } });
 document.addEventListener('input', ev => { if(take && ev.target.classList.contains('sa')){ take.ans[take.i]=ev.target.value; luuThi(); const nb=document.querySelector(`.qnav [data-jump="${take.i}"]`); if(nb) nb.classList.toggle('done', ev.target.value.trim()!==''); } });
 document.addEventListener('submit', ev => { if(ev.target.id==='authForm'){ ev.preventDefault(); doAuth(ev.target); return; } if(ev.target.id==='baoForm'){ ev.preventDefault(); guiBao(ev.target); return; } if(ev.target.id==='profForm'){ ev.preventDefault(); saveProfile(ev.target); return; } if(ev.target.id==='composer'){ ev.preventDefault(); const i=$('#chatIn'); const v=i.value; i.value=''; userSays(v); } });
+document.addEventListener('input', ev => { if(ev.target.id==='locTim'){ locTim = ev.target.value; locDe(); } });
 document.addEventListener('input', ev => { if(ev.target.id==='nick') store.set('nick', cleanNick(ev.target.value)); });
 document.addEventListener('change', ev => { if(ev.target.id==='provPick'){ provPick = ev.target.value; renderClass(); } if(ev.target.id==='cardScore') openCard('exam', ev.target.checked); });
 document.addEventListener('keydown', ev => { if(ev.key==='Escape') closeModal(); });
