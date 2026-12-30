@@ -281,6 +281,7 @@ button.hist{width:100%;text-align:left}.hist>span{flex:1;min-width:0}.hist>b{fle
 .modal{position:fixed;inset:0;z-index:60;background:rgb(10 14 25/.55);display:none;align-items:flex-end;justify-content:center;padding:12px}
 .modal.on{display:flex}
 .sheet{background:var(--card);border-radius:18px;padding:20px;max-width:440px;width:100%;margin-bottom:env(safe-area-inset-bottom,0px)}
+.luat{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:15px;line-height:1.5}.luat ul{margin:6px 0;padding-left:20px}
 .sheet .row{margin-top:14px}.sheet .btn{flex:1}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
@@ -1012,6 +1013,7 @@ function go(v){
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
   document.querySelectorAll('nav.tabs button').forEach(b=>{ if(b.dataset.go===v) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   document.body.classList.toggle('exam-mode', v==='take');
+  if(v==='take') giuSang(); else thaSang();
   if(v==='feed') renderFeed();
   if(v==='exams') renderExams();
   if(v==='me') renderMe();
@@ -1183,15 +1185,15 @@ function baiDo(){
   store.set('thi', null); return null;
 }
 function hoiTiep(t, lai){
-  const e = EXAMS.find(x=>x.id===t.id), c = conLai(t);
-  modal(`<h2>Làm tiếp bài đang dở?</h2><p class="muted" style="margin:0"><b>${e.title}</b>. ${c?`Còn ${Math.ceil(c/60)} phút, các câu đã làm vẫn còn.`:'Đã hết giờ làm bài. Nộp để xem điểm những câu đã làm.'}</p>
+  const e = EXAMS.find(x=>x.id===t.id), n = conLai(t) ? seRoi(t) : 0, c = n<ROI_TOI_DA && conLai(t);
+  modal(`<h2>${n<ROI_TOI_DA?'Làm tiếp bài đang dở?':'Bài này phải nộp rồi'}</h2><p class="muted" style="margin:0"><b>${e.title}</b>. ${n>=ROI_TOI_DA?`Em đã rời trang thi ${n} lần. Nộp để xem điểm những câu đã làm.`:c?`Còn ${Math.ceil(c/60)} phút, các câu đã làm vẫn còn. ${chuRoi1(n)}`:'Đã hết giờ làm bài. Nộp để xem điểm những câu đã làm.'}</p>
    <div class="row"><button class="btn plain" data-do="${lai?'lai':'bo'}">${lai?'Làm lại':'Bỏ bài này'}</button><button class="btn" data-do="tiep">${c?'Làm tiếp':'Nộp bài'}</button></div>`);
 }
-async function lamTiep(t){
+async function lamTiep(t, tai){
   const e = EXAMS.find(x=>x.id===t.id); if(!e || !await loadExam(e)) return false;
   if(!hopDe(e, t.ans)){ store.set('thi', null); toast('Đề này vừa được sửa, em làm lại từ đầu nhé.'); return false; }
   take = {e, i:t.i, ans:t.ans, bd:t.bd, het:t.het, left:conLai(t)};
-  if(take.left) vaoThi(); else submit(true);
+  if(take.left){ vaoThi(); vaoLai(tai); } else submit(true);
   return true;
 }
 function vaoThi(){
@@ -1204,10 +1206,66 @@ async function startExam(id, moi){
   closeModal();
   const cu = !moi && baiDo(); if(cu && cu.id===id){ hoiTiep(cu, true); return; }
   if(!await loadExam(e)) return;
-  if(e.cau){ moBai(e); return; }
+  if(e.cau) moBai(e); else moiLam(e);
+}
+// Em đã đọc luật và bấm Bắt đầu
+async function batDau(id, moi){
+  const e = EXAMS.find(x=>x.id===id); if(!e) return;
+  closeModal();
+  if(!await loadExam(e)) return;
+  if(e.cau){ moBai(e, moi||undefined, false, true); return; }
   take = {e, i:0, ans:e.qs.map(q=>q.t==='tf'?q.s.map(()=>null):q.t==='dd'?q.a.map(()=>null):q.t==='ms'?[]:null), bd:Date.now(), het:Date.now()+e.min*60000, left:e.min*60};
   vaoThi();
 }
+/* ---------- Rời trang khi đang thi ----------
+   Thầy chốt: rời lần 1 thì nhắc, lần 2 thì tự nộp, lí do nào cũng tính (chuyển tab, app khác, cuộc gọi, tắt màn hình).
+   Không tính: tải lại trang, và lúc em bấm Thêm ảnh ở đề vào 10 để chụp hoặc chọn ảnh.
+   Kho 'roi' ghi ngay lúc rời, vì máy có thể đóng trang bất cứ lúc nào: {mã đề:{bd, n:số lần rời, an:1 nếu lần rời đang diễn ra đã tính, 2 nếu là đang chọn ảnh}} */
+const ROI_TOI_DA = 2;
+let roiNho = {}, dongTrang = false, chonAnh = false;   // roiNho dùng khi máy chặn localStorage
+const layRoi = b => { const r = store.get('roi', roiNho)[b.id]; return r && r.bd===b.bd ? r : {n:0, an:0}; };
+function ghiRoi(b, n, an){ roiNho = {...store.get('roi', roiNho), [b.id]:{bd:b.bd, n, an}}; store.set('roi', roiNho); }
+const seRoi = b => { const r = layRoi(b); return r.n+(r.an?0:1); };   // số lần rời nếu bây giờ mở lại bài đang dở
+const chuRoi1 = n => n>=ROI_TOI_DA-1 ? 'Em đã rời trang thi 1 lần, rời lần nữa là bài tự nộp.' : '';
+const baiThi = () => take.bai ? bai : {id:take.e.id, bd:take.bd, het:take.het};
+function tinhRoi(){
+  const b = baiThi(), n = layRoi(b).n+1; ghiRoi(b, n, document.hidden?1:0);
+  if(n<ROI_TOI_DA) nhacRoi(); else nopVi();
+}
+function nhacRoi(){
+  modal(`<h2>Em vừa rời trang thi</h2><p style="margin:0">Đây là <b>lần 1</b>. Rời thêm lần nữa là bài <b>tự nộp</b> ${take.bai?'với những ảnh đã thêm':'với những câu đã làm'}.</p><p class="muted small" style="margin:10px 0 0">Chuyển tab, mở app khác, nghe điện thoại hay tắt màn hình đều tính.</p><div class="row"><button class="btn" data-close>Làm tiếp</button></div>`);
+}
+function nopVi(){
+  const anh = take.bai;
+  if(anh) nopBai(true); else submit(2);
+  modal(`<h2>Bài đã tự nộp</h2><p style="margin:0">Em rời trang thi lần thứ 2 nên web nộp bài luôn.${anh?' Câu nào chưa có ảnh thì được 0 điểm. Chấm xong, em bấm <b>Thêm ảnh và chấm câu này</b> để chấm lại.':''}</p><div class="row"><button class="btn" data-close>Xem kết quả</button></div>`);
+}
+// Mở lại bài đang dở: đóng web rồi vào lại cũng là một lần rời, trừ khi lần đó đã tính, là tải lại trang, hoặc trang bị đóng lúc đang chọn ảnh
+function vaoLai(tai){
+  const b = baiThi(), r = layRoi(b); if(!conLai(b)) return;
+  if(r.n>=ROI_TOI_DA) nopVi();
+  else if(r.an===2 || (tai && !r.an)) ghiRoi(b, r.n, 0);
+  else if(r.an){ ghiRoi(b, r.n, 0); nhacRoi(); }
+  else tinhRoi();
+}
+document.addEventListener('visibilitychange', () => {
+  if(dongTrang || !take) return;   // tải lại hay đóng trang cũng báo hidden, nhưng sau pagehide
+  const b = baiThi(), n = layRoi(b).n;
+  if(!document.hidden){ chonAnh = false; ghiRoi(b, n, 0); giuSang(); }
+  else if(conLai(b)){ if(chonAnh) ghiRoi(b, n, 2); else tinhRoi(); }
+});
+window.addEventListener('pagehide', () => { dongTrang = true; });
+window.addEventListener('pageshow', ev => { dongTrang = false; if(ev.persisted && take) vaoLai(false); });
+// Hộp chọn ảnh mở ra: bấm vào ô thêm ảnh thì bắt đầu, chọn xong, huỷ, hoặc chạm lại vào trang thì hết
+document.addEventListener('click', ev => { if(ev.target.dataset && ev.target.dataset.anh!==undefined) chonAnh = true; }, true);
+['change','cancel','pointerdown'].forEach(t => document.addEventListener(t, () => { chonAnh = false; }, true));
+// Giữ màn hình sáng khi thi, để máy không tự tắt màn hình rồi bị tính là rời trang
+let khoaSang = null;
+async function giuSang(){
+  if(!navigator.wakeLock || document.hidden || (khoaSang && !khoaSang.released)) return;
+  try{ khoaSang = await navigator.wakeLock.request('screen'); if(!take) thaSang(); }catch(e){}
+}
+function thaSang(){ if(khoaSang){ khoaSang.release().catch(()=>{}); khoaSang = null; } }
 /* Phần tự luận của đề chính thức: học sinh làm ra giấy, mở lời giải rồi tự tích các bước làm đúng.
    y.cham trong tệp đề có một số cho mỗi bước của y.steps: số lớn hơn 0 là điểm của ô tích, số 0 là bước gộp chung với bước sau.
    Em bấm Chấm xong thì điểm này mới cộng với điểm máy chấm thành điểm tổng. */
@@ -1222,7 +1280,7 @@ const oCham = y => { const o = []; let b = []; y.steps.forEach((t,k)=>{ b.push(t
 let tuCham = store.get('tl', {});   // {'mã đề|lúc nộp': {o:['câu.ý.ô'], d:điểm, c:1 nếu em chưa bấm Chấm xong, s:1 nếu đã gửi lên kho}}
 let tlKey = null;                   // bài đang mở phần tự luận
 const keyTL = h => h.id+'|'+h.at;
-let baiLam = store.get('bai', {});  // bài làm để xem lại, {'mã đề|lúc nộp': {a:các câu trả lời, u:số giây làm, t:1 nếu hết giờ tự nộp, m:điểm phần máy chấm theo thang của đề, s:1 nếu đã gửi lên kho}}
+let baiLam = store.get('bai', {});  // bài làm để xem lại, {'mã đề|lúc nộp': {a:các câu trả lời, u:số giây làm, t:1 nếu hết giờ tự nộp, 2 nếu tự nộp vì rời trang, m:điểm phần máy chấm theo thang của đề, s:1 nếu đã gửi lên kho}}
 // Bỏ phần đi kèm của những bài không còn trong lịch sử
 const donKho = o => { const con = new Set(history.map(keyTL)); Object.keys(o).forEach(k=>{ if(!con.has(k)) delete o[k]; }); return o; };
 /* Điểm để hiện của một bài. Kho lưu score là điểm phần máy chấm quy về thang 10. Đề có tự luận thì đổi lại theo thang của đề (ví dụ 5,5/7),
@@ -1434,7 +1492,7 @@ function submit(auto){
   history.unshift({id:e.id, title:e.title, score, at:Date.now(), ...(user?{}:{k:1}), topics:Object.fromEntries(Object.entries(topics).map(([k,v])=>[k,v.p/v.m]))});
   history = history.slice(0,200); store.set('hist', history);
   tlKey = keyTL(history[0]); lastRes = {...kq, used, auto, h:history[0]};
-  baiLam[tlKey] = {a:ans, u:used, ...(auto?{t:1}:{}), ...(e.diemTL?{m:kq.may}:{})}; store.set('bai', donKho(baiLam));
+  baiLam[tlKey] = {a:ans, u:used, ...(auto?{t:Number(auto)}:{}), ...(e.diemTL?{m:kq.may}:{})}; store.set('bai', donKho(baiLam));
   guiDiem();
   if(remind) remindSave(remind.time).catch(()=>{});
   boThi(); take = null;
@@ -1462,7 +1520,7 @@ function renderResult(){
   const mm = Math.floor(used/60), ss = used%60;
   $('#v-result').innerHTML = `
   <div class="pc-box pc-res"><div class="card res-hero">
-    <div class="meta">${e.title}${auto?' · Hết giờ, đã tự nộp':''}${xem?`<br>Nộp lúc ${lucNop(h)}`:''}</div>
+    <div class="meta">${e.title}${auto===2?' · Rời trang 2 lần, đã tự nộp':auto?' · Hết giờ, đã tự nộp':''}${xem?`<br>Nộp lúc ${lucNop(h)}`:''}</div>
     <div id="diemBai" role="status"></div>
     <p class="small muted" style="margin:8px 0 0">${tronCau(e)?`Đúng ${g.filter(x=>x.ok).length}/${g.length} câu · `:''}Làm trong ${mm} phút ${ss} giây</p>
     ${theoThang(e,g)}
@@ -1613,21 +1671,24 @@ const khoBai = (() => {
 let bai = null;   // {id, bd, het, nop, dung, anh:[[ảnh]×số câu], kq:[kết quả|null ×số câu], at}
 const chamXong = b => b.kq.every(Boolean);
 const conLai = b => Math.max(0, Math.round((b.het-Date.now())/1000));
-async function moBai(e, moi){
+async function moBai(e, moi, tai, ok){
   let b = moi ? null : await khoBai.lay(e.id);
   if(b && b.kq.length!==e.cau.length) b = null;
   if(b && moi===undefined){
+    const n = seRoi(b), het = !b.nop && conLai(b) && n>=ROI_TOI_DA;
     modal(b.nop
       ? `<h2>${e.title}</h2><p class="muted" style="margin:0">${chamXong(b)?'Em đã làm đề này. Xem lại bài đã chấm hay làm lại từ đầu?':'Bài này còn câu chưa chấm xong. Làm lại từ đầu thì ảnh cũ bị xoá.'}</p><div class="row"><button class="btn plain" data-bai="moi">Làm lại</button><button class="btn" data-bai="tiep">${chamXong(b)?'Xem bài chấm':'Chấm tiếp'}</button></div>`
-      : `<h2>Làm tiếp bài đang dở?</h2><p class="muted" style="margin:0">${conLai(b)?`Còn ${Math.ceil(conLai(b)/60)} phút.`:'Đã hết giờ làm bài.'} Ảnh đã thêm vẫn còn. Làm lại từ đầu thì ảnh cũ bị xoá.</p><div class="row"><button class="btn plain" data-bai="moi">Làm lại</button><button class="btn" data-bai="tiep">Làm tiếp</button></div>`);
+      : het ? `<h2>Bài này phải nộp rồi</h2><p class="muted" style="margin:0">Em đã rời trang thi ${n} lần nên bài được nộp với những ảnh đã thêm. Làm lại từ đầu thì ảnh cũ bị xoá.</p><div class="row"><button class="btn plain" data-bai="moi">Làm lại</button><button class="btn" data-bai="tiep">Nộp bài</button></div>`
+      : `<h2>Làm tiếp bài đang dở?</h2><p class="muted" style="margin:0">${conLai(b)?`Còn ${Math.ceil(conLai(b)/60)} phút. ${chuRoi1(n)}`:'Đã hết giờ làm bài.'} Ảnh đã thêm vẫn còn. Làm lại từ đầu thì ảnh cũ bị xoá.</p><div class="row"><button class="btn plain" data-bai="moi">Làm lại</button><button class="btn" data-bai="tiep">Làm tiếp</button></div>`);
     $('#sheet').dataset.de = e.id; return;
   }
+  if(!b && !ok){ moiLam(e, moi); return; }
   if(!b){ b = {id:e.id, bd:Date.now(), het:Date.now()+e.min*60000, nop:false, dung:0, anh:e.cau.map(()=>[]), kq:e.cau.map(()=>null), at:0}; khoBai.luu(b); }
   bai = b; clearInterval(tick); ghiMan({v:'bai', id:e.id});
   if(b.nop){ take = null; go('result'); renderCham(); return; }
   take = {e, left:conLai(b), bai:true};
   tick = setInterval(()=>{ if(!take||!take.bai) return clearInterval(tick); const c = take.left; take.left = conLai(b); paintTimer(); if(c>0 && !take.left){ clearInterval(tick); renderBai(); modal('<h2>Hết giờ làm bài</h2><p class="muted" style="margin:0">Em dừng bút, chụp ảnh từng câu rồi nộp để AI chấm nhé.</p><div class="row"><button class="btn" data-close>Chụp bài</button></div>'); } },1000);
-  go('take'); renderBai();
+  go('take'); renderBai(); vaoLai(tai || ok);
 }
 const deCau = c => c.de.map(t=>t.startsWith('<img')?`<div class="qfig anhde">${t}</div>`:`<p>${t}</p>`).join('');
 const giaiCau = nd => nd.map(t=>/^<(img|table)/.test(t)?`<div class="qfig anhde">${t}</div>`:`<p>${t}</p>`).join('');
@@ -1664,9 +1725,9 @@ function hoiNop(){
   modal(`<h2>Nộp bài nhé?</h2><p class="muted" style="margin:0">${thieu.length?`Câu <b>${thieu.join(', ')}</b> chưa có ảnh nên sẽ được 0 điểm.`:'Đủ ảnh cả đề rồi.'} AI chấm lần lượt từng câu, cả đề mất vài phút.</p>
    <div class="row"><button class="btn plain" data-close>Xem lại</button><button class="btn" id="doNop">Nộp bài</button></div>`);
 }
-async function nopBai(){
+async function nopBai(roi){
   closeModal(); clearInterval(tick);
-  bai.nop = true; bai.dung = Math.min(Date.now(), bai.het) - bai.bd; take = null;
+  bai.nop = true; if(roi) bai.roi = 1; bai.dung = Math.min(Date.now(), bai.het) - bai.bd; take = null;
   await khoBai.luu(bai); go('result'); renderCham(); chamHet();
 }
 async function guiCham(id, k, anh){
@@ -1726,7 +1787,7 @@ function renderCham(){
         <p class="small" style="margin:10px 0 4px"><b>Lưu ý để không mất điểm</b></p><ul class="small" style="margin:0;padding-left:20px">${g.luuY.map(t=>`<li>${t}</li>`).join('')}</ul></details>
       ${xong?`<label class="btn ghost block chuplai">${ICON.cam}${q.trong?'Thêm ảnh và chấm câu này':'Chụp lại và chấm lại câu này'}<input type="file" accept="image/*" multiple data-chamlai="${k}"></label>`:''}${nutBao(e,k+1)}</div>`; };
   $('#v-result').innerHTML = `<div class="detl" id="chamtl">
-  <div class="card res-hero"><div class="meta">${e.title}</div>
+  <div class="card res-hero"><div class="meta">${e.title}${b.roi?' · Rời trang 2 lần, đã tự nộp':''}</div>
     ${xong?`<div class="big">${fmt(tong)}</div><div class="muted">điểm / 10 · ${Math.max(1,Math.round(b.dung/60000))} phút</div>`
       :`<h2 style="margin:10px 0 4px">${dangCham!==null?`AI đang chấm câu ${dangCham+1}/${b.kq.length}`:'Chưa chấm xong'}</h2><p class="muted" style="margin:0">${dangCham!==null?'Em giữ trang này mở nhé.':loiCham||'Em bấm Chấm tiếp để chấm các câu còn lại.'}</p>${dangCham===null?'<button class="btn" style="margin-top:12px" id="chamTiep">Chấm tiếp</button>':''}`}
     <p class="small muted" style="margin:10px 0 0">AI có thể đọc nhầm chữ viết tay hoặc chấm chưa đúng, em xem lại từng câu. Điểm từng câu theo đề, điểm từng bước là mức đề xuất, không phải hướng dẫn chấm của Sở.</p>
@@ -1945,9 +2006,10 @@ async function cardAct(act){
 }
 // Tải lại trang giữa lúc làm bài hoặc xem kết quả: dựng lại đúng màn hình đó
 async function moLai(e, m){
-  if(m.v==='take') return lamTiep(m);
+  const tai = (performance.getEntriesByType('navigation')[0]||{}).type==='reload';
+  if(m.v==='take') return lamTiep(m, tai);
   if(!await loadExam(e)) return false;
-  if(m.v==='bai'){ await moBai(e, false); return true; }
+  if(m.v==='bai'){ await moBai(e, false, tai); return true; }
   if(m.v==='tl'){ const h = history.find(x=>x.id===e.id && (!m.at || x.at===m.at)); return !!h && xemBai(keyTL(h)); }
   if(!hopDe(e, m.ans)) return false;
   const kq = tinhKq(e, m.ans); tlKey = keyTL(m);
@@ -1973,8 +2035,11 @@ async function openFromLink(){
     else if(e) moiLam(e);
   }
 }
-function moiLam(e){
-  modal(`<h2>${e.title}</h2><p class="muted" style="margin:0">${e.sub}. ${soCau(e)} câu, ${e.min} phút, chấm điểm ngay.</p><div class="row"><button class="btn plain" data-close>Để sau</button><button class="btn" data-exam="${e.id}">Làm bài</button></div>`);
+// Lời mời trước khi thi, có luật rời trang. Đồng hồ chỉ chạy khi em bấm Bắt đầu.
+function moiLam(e, moi){
+  modal(`<h2>${e.title}</h2><p class="muted" style="margin:0">${e.sub}. ${soCau(e)} câu, ${e.min} phút.</p>
+   <div class="luat"><b>Đang thi thì đừng rời trang nha</b><ul><li>Lần 1: web nhắc em.</li><li>Lần 2: bài tự nộp với những ${e.kind==='ts10'?'ảnh đã thêm':'câu đã làm'}.</li></ul>Chuyển tab, mở app khác, nghe điện thoại hay tắt màn hình đều tính. Em bật Không làm phiền trước khi làm.${e.kind==='ts10'?' Lúc bấm Thêm ảnh để chụp hoặc chọn ảnh thì không tính.':''}</div>
+   <div class="row"><button class="btn plain" data-close>Để sau</button><button class="btn" data-vao="${e.id}" ${moi?'data-moi="1"':''}>Bắt đầu</button></div>`);
 }
 
 /* ---------- Photobook: tự chụp, ghép khung, lưu về máy ----------
@@ -3428,7 +3493,7 @@ window.addEventListener('popstate', () => {
   if(v==='exams' && homeCat){ homeCat = catCha(homeCat); renderExams(); window.scrollTo(0,0); holdBack(); return; }
   if(v!=='feed') go('feed');
 });
-function askQuit(){ modal(`<h2>Thoát bài thi?</h2><p class="muted" style="margin:0">${take.bai?'Ảnh đã thêm được giữ trên máy này, em vào lại làm tiếp được. Đồng hồ vẫn chạy.':'Bài làm sẽ không được lưu.'}</p><div class="row"><button class="btn plain" data-close>Ở lại</button><button class="btn" id="doQuit" style="background:var(--bad);color:#fff">Thoát</button></div>`); }
+function askQuit(){ modal(`<h2>Thoát bài thi?</h2><p class="muted" style="margin:0">${take.bai?'Ảnh đã thêm được giữ trên máy này, em vào lại làm tiếp được. Đồng hồ vẫn chạy.'+(!conLai(bai)?'':layRoi(bai).n ? ' Em đã rời trang 1 lần, thoát rồi vào lại là bài tự nộp.' : ' Thoát cũng tính là một lần rời trang.'):'Bài làm sẽ không được lưu.'}</p><div class="row"><button class="btn plain" data-close>Ở lại</button><button class="btn" id="doQuit" style="background:var(--bad);color:#fff">Thoát</button></div>`); }
 
 if('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 window.addEventListener('offline', () => toast('Mất mạng rồi. Cậu vẫn làm đề và xem lời giải được.'));
@@ -3447,7 +3512,8 @@ document.addEventListener('click', ev => {
   if(d.lsthem!==undefined){ lsN += 20; renderMe(); return; }
   if(d.tlall){ const o=[...document.querySelectorAll(`#tuluan [data-tl^="${d.tlall}."]`)], on=!o.every(x=>x.checked); o.forEach(x=>{ x.checked=on; }); chamTL(); return; }
   if(d.exam){ if(d.exam==='chat'){ chat=null; go('chat'); } else startExam(d.exam); return; }
-  if(d.do){ const t = baiDo(); closeModal(); if(d.do==='tiep'){ if(t) lamTiep(t); } else { store.set('thi', null); if(d.do==='lai' && t) startExam(t.id, true); } return; }
+  if(d.vao){ batDau(d.vao, !!d.moi); return; }
+  if(d.do){ const t = baiDo(); closeModal(); if(d.do==='tiep'){ if(t) lamTiep(t); } else if(d.do==='lai'){ if(t) startExam(t.id, true); } else store.set('thi', null); return; }
   if(d.cat!==undefined){ homeCat=d.cat||null; renderExams(); window.scrollTo(0,0); return; }
   if(d.filter){ filter=d.filter; renderExams(); return; }
   if(d.like){ liked[d.like]=!liked[d.like]; store.set('liked',liked); renderFeed(); return; }
