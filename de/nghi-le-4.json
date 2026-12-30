@@ -1,0 +1,278 @@
+{
+ "id": "nghi-le-4",
+ "kind": "qg",
+ "grade": 12,
+ "ki": 2,
+ "color": "#b45309",
+ "title": "Nghỉ lễ ngày 4 – Nguyên hàm thực tế",
+ "sub": "Nguyên hàm trong bài toán thực tế",
+ "min": 60,
+ "n": 11,
+ "bo": "nghile",
+ "qs": [
+  {
+   "id": "nghi-le-4-tn1",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Độ cao lớn nhất của vật ném lên",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một quả bóng được ném thẳng đứng lên cao từ độ cao 2 m, vận tốc sau $t$ giây là $v(t)=19{,}6-9{,}8t$ (m/s), bỏ qua sức cản không khí. Độ cao lớn nhất của quả bóng so với mặt đất là",
+   "o": [
+    "19,6 m",
+    "41,2 m",
+    "21,6 m",
+    "17,6 m"
+   ],
+   "a": 2,
+   "steps": [
+    "$h(t)=19{,}6t-4{,}9t^2+C$, $h(0)=2$ nên $C=2.$",
+    "Bóng lên cao nhất khi $v(t)=0$, tức là $t=2.$",
+    "$h(2)=39{,}2-19{,}6+2=21{,}6$ (m). Chọn **C**."
+   ],
+   "hint": "Độ cao là một nguyên hàm của vận tốc. Lúc $t=0$ độ cao bằng bao nhiêu?",
+   "alt": "Quên độ cao ban đầu 2 m sẽ ra 19,6 m."
+  },
+  {
+   "id": "nghi-le-4-tn2",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Quãng đường phanh xe",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một ô tô đang chạy với tốc độ 20 m/s thì người lái đạp phanh. Từ lúc đó, xe chuyển động chậm dần với vận tốc $v(t)=20-5t$ (m/s), $t$ là số giây kể từ lúc đạp phanh. Từ lúc đạp phanh đến khi dừng hẳn, xe đi được",
+   "o": [
+    "40 m",
+    "80 m",
+    "20 m",
+    "60 m"
+   ],
+   "a": 0,
+   "steps": [
+    "$v(t)=0$ khi $t=4.$",
+    "$s(t)=20t-\\dfrac52t^2$ (vì $s(0)=0$).",
+    "$s(4)=80-40=40$ (m). Chọn **A**."
+   ],
+   "hint": "Xe dừng khi $v(t)=0.$ Chọn mốc quãng đường $s(0)=0.$",
+   "alt": "Lấy $20\\cdot4=80$ là coi xe chạy đều, không đúng vì xe đang chậm dần."
+  },
+  {
+   "id": "nghi-le-4-tn3",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Quãng đường khác độ dời khi vật đổi chiều",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một vật chuyển động thẳng với vận tốc $v(t)=t^2-4t+3$ (m/s), $t$ tính bằng giây. Quãng đường vật đi được trong 3 giây đầu tiên là",
+   "o": [
+    "0 m",
+    "$\\dfrac83$ m",
+    "$\\dfrac43$ m",
+    "4 m"
+   ],
+   "a": 1,
+   "steps": [
+    "Chọn $s(0)=0$: $s(t)=\\dfrac{t^3}3-2t^2+3t.$ Vận tốc đổi dấu tại $t=1$, vật quay đầu.",
+    "$s(1)=\\dfrac43,$ $s(3)=0.$",
+    "Quãng đường: $\\left|s(1)-s(0)\\right|+\\left|s(3)-s(1)\\right|=\\dfrac43+\\dfrac43=\\dfrac83$ (m). Chọn **B**."
+   ],
+   "hint": "Trong 3 giây đầu, có lúc nào $v(t)\\lt0$ không?",
+   "alt": "$s(3)-s(0)=0$ là độ dời: vật trở lại chỗ cũ, nhưng đâu phải nó đứng yên."
+  },
+  {
+   "id": "nghi-le-4-tn4",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Tham số để nguyên hàm đồng biến trên tập số thực",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $F(x)$ là một nguyên hàm của hàm số $f(x)=x^2-2mx+9$ ($m$ là tham số). Có bao nhiêu giá trị nguyên của $m$ để hàm số $F(x)$ đồng biến trên $\\mathbb R?$",
+   "o": [
+    "$5$",
+    "$6$",
+    "Vô số",
+    "$7$"
+   ],
+   "a": 3,
+   "steps": [
+    "Cần $x^2-2mx+9\\ge0$ với mọi $x$, tức là $\\Delta^\\prime=m^2-9\\le0.$",
+    "$-3\\le m\\le3$, có 7 giá trị nguyên. Chọn **D**."
+   ],
+   "hint": "$F^\\prime(x)=f(x)$ được phép bằng 0 tại một điểm.",
+   "alt": "Bỏ sót $m=\\pm3$ sẽ ra 5. Khi đó $f(x)=(x\\mp3)^2$ vẫn không âm nên $F(x)$ vẫn đồng biến."
+  },
+  {
+   "id": "nghi-le-4-ds1",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Pháo hoa bay thẳng đứng",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Đêm giao thừa, một quả pháo hoa được bắn thẳng đứng lên từ mặt đất với vận tốc ban đầu 49 m/s. Sau khi rời ống phóng, quả pháo chỉ chịu tác dụng của trọng lực, có gia tốc $a(t)=-9{,}8$ (m/s²), $t$ là số giây kể từ lúc bắn. Quả pháo nổ đúng lúc lên đến điểm cao nhất.",
+   "s": [
+    {
+     "x": "Vận tốc của quả pháo là $v(t)=49-9{,}8t$ (m/s).",
+     "a": true,
+     "why": "$v(t)=-9{,}8t+C$ và $v(0)=49.$"
+    },
+    {
+     "x": "Độ cao của quả pháo là $h(t)=49t-9{,}8t^2$ (m).",
+     "a": false,
+     "why": "$h(t)=49t-9{,}8\\cdot\\dfrac{t^2}2=49t-4{,}9t^2.$"
+    },
+    {
+     "x": "Quả pháo nổ ở độ cao 122,5 m.",
+     "a": true,
+     "why": "$v(t)=0$ khi $t=5$, $h(5)=245-122{,}5=122{,}5$ (m)."
+    },
+    {
+     "x": "Nam đứng trên mặt đất, cách chỗ bắn 160 m. Biết tốc độ âm thanh là 340 m/s. Nam nghe tiếng nổ sau khi pháo nổ hơn 0,6 giây.",
+     "a": false,
+     "why": "Khoảng cách từ chỗ nổ đến Nam là $\\sqrt{160^2+122{,}5^2}\\approx201{,}5$ (m), âm thanh đi mất khoảng $201{,}5:340\\approx0{,}593$ giây, chưa đến 0,6 giây."
+    }
+   ],
+   "hint": "Đi từ gia tốc sang vận tốc, rồi từ vận tốc sang độ cao. Mỗi bước tìm một hằng số.",
+   "alt": "Ý d) phải dùng định lí Pythagore vì chỗ nổ ở trên cao, không ở ngay chỗ bắn."
+  },
+  {
+   "id": "nghi-le-4-ds2",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Ly trà nguội dần",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một ly trà nóng 85°C được đặt trong phòng. Sau $t$ phút, nhiệt độ $T(t)$ (°C) của ly trà thay đổi với tốc độ $T^\\prime(t)=60\\ln(0{,}9)\\cdot0{,}9^t$ (°C/phút).",
+   "s": [
+    {
+     "x": "$T^\\prime(t)\\lt0$ với mọi $t\\ge0$, nghĩa là ly trà nguội dần.",
+     "a": true,
+     "why": "$\\ln(0{,}9)\\lt0$ và $0{,}9^t\\gt0$ nên $T^\\prime(t)\\lt0.$"
+    },
+    {
+     "x": "$T(t)=60\\cdot0{,}9^t+85.$",
+     "a": false,
+     "why": "$T(t)=60\\cdot0{,}9^t+C$, $T(0)=60+C=85$ nên $C=25.$ Vậy $T(t)=60\\cdot0{,}9^t+25.$"
+    },
+    {
+     "x": "Để càng lâu, nhiệt độ ly trà càng gần 25°C.",
+     "a": true,
+     "why": "Khi $t\\to+\\infty$ thì $0{,}9^t\\to0$ nên $T(t)\\to25.$ Đó chính là nhiệt độ phòng."
+    },
+    {
+     "x": "Sau 10 phút, nhiệt độ ly trà đã xuống dưới 45°C.",
+     "a": false,
+     "why": "$T(10)=60\\cdot0{,}9^{10}+25\\approx45{,}9$ (°C), vẫn còn trên 45°C."
+    }
+   ],
+   "hint": "$\\left(a^x\\right)^\\prime=a^x\\ln a$, nên $60\\cdot0{,}9^t$ có đạo hàm đúng bằng $T^\\prime(t).$",
+   "alt": "Hằng số $C$ không phải lúc nào cũng bằng giá trị ban đầu. Phải thay $t=0$ rồi mới tính."
+  },
+  {
+   "id": "nghi-le-4-tln1",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Gia tốc thay đổi rồi chạy đều",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Đèn vừa chuyển xanh, một xe máy rời vạch dừng và chạy thẳng. Sau $t$ giây, xe có gia tốc $a(t)=3-0{,}6t$ (m/s²) cho đến khi gia tốc bằng 0, sau đó xe giữ nguyên tốc độ đã đạt được. Trong 15 giây đầu tiên, xe đi được bao nhiêu mét?",
+   "a": 100,
+   "steps": [
+    "$a(t)=0$ khi $t=5.$ Với $0\\le t\\le5$: $v(t)=3t-0{,}3t^2$ (vì $v(0)=0$), $v(5)=7{,}5$ (m/s).",
+    "$s(t)=1{,}5t^2-0{,}1t^3$, $s(5)=37{,}5-12{,}5=25$ (m).",
+    "10 giây sau xe chạy đều được $7{,}5\\cdot10=75$ (m). Tổng cộng 100 m. Đáp án: **100**."
+   ],
+   "hint": "Chia làm hai giai đoạn: tăng tốc trong 5 giây đầu, chạy đều trong 10 giây sau.",
+   "alt": "Nếu lấy $7{,}5\\cdot15=112{,}5$ là đã coi xe chạy đều ngay từ đầu."
+  },
+  {
+   "id": "nghi-le-4-tln2",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Lợi nhuận từ lợi nhuận biên",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một vườn quất bán Tết có lợi nhuận $P(x)$ (nghìn đồng) khi bán được $x$ chậu, $0\\le x\\le100.$ Biết $P^\\prime(x)=120-2x$, và nếu không bán được chậu nào thì vườn lỗ 600 nghìn đồng tiền thuê chỗ. Lợi nhuận lớn nhất của vườn là bao nhiêu triệu đồng?",
+   "a": 3,
+   "steps": [
+    "$P(x)=120x-x^2+C$, $P(0)=-600$ nên $C=-600.$",
+    "$P^\\prime(x)=0$ khi $x=60$, $P$ tăng trước 60 và giảm sau 60.",
+    "$P(60)=7200-3600-600=3000$ (nghìn đồng), tức là 3 triệu đồng. Đáp án: **3**."
+   ],
+   "hint": "Lỗ 600 nghìn khi chưa bán chậu nào nghĩa là $P(0)=-600.$",
+   "alt": "Quên tiền thuê chỗ sẽ ra 3,6 triệu đồng."
+  },
+  {
+   "id": "nghi-le-4-tln3",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Lượng nước trong bể",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Người ta mở van cho nước chảy vào một bể bơi đang cạn. Sau $t$ giờ, lượng nước trong bể là $V(t)$ (m³) và tốc độ nước chảy vào là $V^\\prime(t)=3at^2+2bt$ (m³/giờ), với $a,$ $b$ là hằng số. Biết sau 1 giờ bể có 5 m³ nước, sau 2 giờ bể có 28 m³ nước. Sau 3 giờ bể có bao nhiêu mét khối nước?",
+   "a": 81,
+   "steps": [
+    "$V(t)=at^3+bt^2$ (vì $V(0)=0$).",
+    "$a+b=5$ và $8a+4b=28$, giải được $a=2,$ $b=3.$",
+    "$V(3)=2\\cdot27+3\\cdot9=81$ (m³). Đáp án: **81**."
+   ],
+   "hint": "Tìm $V(t)$ theo $a,$ $b$ rồi lập hệ hai phương trình.",
+   "alt": "Đề cho lượng nước $V(1),$ $V(2)$, không phải tốc độ $V^\\prime(1),$ $V^\\prime(2).$"
+  },
+  {
+   "id": "nghi-le-4-tln4",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Hình dạng máng trượt từ độ dốc",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Nhìn ngang, một máng trượt nước là đồ thị hàm số $y=h(x)$ với $0\\le x\\le10$ (đơn vị trên hai trục là mét, trục hoành là mặt nước). Biết $h^\\prime(x)=0{,}03x^2-0{,}3x$ và đầu máng ($x=0$) cao 5 m so với mặt nước. Tại vị trí $x=4$, máng cao bao nhiêu mét so với mặt nước?",
+   "a": 3.24,
+   "steps": [
+    "$h(x)=0{,}01x^3-0{,}15x^2+5.$",
+    "$h(4)=0{,}64-2{,}4+5=3{,}24$ (m). Đáp án: **3,24**."
+   ],
+   "hint": "$h(x)$ là nguyên hàm của $h^\\prime(x)$ với $h(0)=5.$",
+   "alt": "Thử lại: $h(10)=10-15+5=0$, cuối máng vừa chạm mặt nước, hợp lí."
+  },
+  {
+   "id": "nghi-le-4-tln5",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Khoảng cách lớn nhất giữa hai xe",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Xe A chạy thẳng đều với tốc độ 12 m/s, vượt qua xe B đang đứng yên. Đúng lúc đó xe B bắt đầu chạy đuổi theo cùng chiều, sau $t$ giây xe B có tốc độ $v_B(t)=6\\sqrt t$ (m/s). Trước khi xe B đuổi kịp xe A, khoảng cách lớn nhất giữa hai xe là bao nhiêu mét?<br>Mật mã ngày 4: đổi đáp số của 5 câu trả lời ngắn thành chữ theo bảng sau, đúng thứ tự câu.<br><table class=\"qtb mm\"><tr><td>3: H</td><td>3,24: E</td><td>3,6: O</td></tr><tr><td>4: I</td><td>9: T</td><td>16: M</td></tr><tr><td>25: N</td><td>81: E</td><td>84: K</td></tr><tr><td>100: C</td><td>108: G</td><td>112,5: A</td></tr></table>",
+   "a": 16,
+   "steps": [
+    "$s_A(t)=12t$, $s_B(t)=4t\\sqrt t$ (vì $s_B(0)=0$).",
+    "Khoảng cách $d(t)=12t-4t\\sqrt t$, bằng 0 trở lại khi $\\sqrt t=3$, tức là $t=9.$",
+    "$d^\\prime(t)=12-6\\sqrt t=0$ khi $t=4$, đúng lúc hai xe có cùng tốc độ.",
+    "$d(4)=48-32=16$ (m). Đáp án: **16**."
+   ],
+   "hint": "Viết quãng đường của mỗi xe theo $t$ rồi lập hàm khoảng cách. Khoảng cách lớn nhất là bài toán của HK1.",
+   "alt": "108 m là quãng đường mỗi xe đã đi khi đuổi kịp, không phải khoảng cách lớn nhất."
+  }
+ ]
+}

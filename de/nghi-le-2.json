@@ -1,0 +1,370 @@
+{
+ "id": "nghi-le-2",
+ "kind": "qg",
+ "grade": 12,
+ "ki": 2,
+ "color": "#0f766e",
+ "title": "Nghỉ lễ ngày 2 – Oxyz và thống kê",
+ "sub": "Vectơ, tọa độ Oxyz và thống kê",
+ "min": 60,
+ "n": 15,
+ "bo": "nghile",
+ "qs": [
+  {
+   "id": "nghi-le-2-tn1",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "12B6",
+   "tenDang": "Cộng, trừ vectơ trong hình hộp",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình hộp $ABCD.A^\\prime B^\\prime C^\\prime D^\\prime.$ Vectơ $\\overrightarrow{AB}+\\overrightarrow{AD}-\\overrightarrow{AA^\\prime}$ bằng",
+   "o": [
+    "$\\overrightarrow{AC^\\prime}$",
+    "$\\overrightarrow{A^\\prime C}$",
+    "$\\overrightarrow{CA^\\prime}$",
+    "$\\overrightarrow{C^\\prime A}$"
+   ],
+   "a": 1,
+   "steps": [
+    "$\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}.$",
+    "$\\overrightarrow{AC}-\\overrightarrow{AA^\\prime}=\\overrightarrow{A^\\prime C}.$ Chọn **B**."
+   ],
+   "hint": "Cộng hai vectơ đầu trước, rồi dùng quy tắc hiệu.",
+   "alt": "Nhìn lướt tưởng quy tắc hình hộp, chọn $\\overrightarrow{AC^\\prime}.$ Đề có dấu trừ."
+  },
+  {
+   "id": "nghi-le-2-tn2",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "12B6",
+   "tenDang": "Tích vô hướng của hai vectơ không chung gốc",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tứ diện đều $ABCD$ có cạnh bằng $a.$ Tích vô hướng $\\overrightarrow{AB}\\cdot\\overrightarrow{BC}$ bằng",
+   "o": [
+    "$\\dfrac{a^2}2$",
+    "$a^2$",
+    "$-\\dfrac{a^2\\sqrt3}2$",
+    "$-\\dfrac{a^2}2$"
+   ],
+   "a": 3,
+   "steps": [
+    "$\\overrightarrow{AB}=-\\overrightarrow{BA}$ nên góc giữa $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$ là $120^\\circ.$",
+    "$\\overrightarrow{AB}\\cdot\\overrightarrow{BC}=a\\cdot a\\cdot\\cos120^\\circ=-\\dfrac{a^2}2.$ Chọn **D**."
+   ],
+   "hint": "Đưa hai vectơ về chung gốc $B.$",
+   "alt": "Góc giữa hai vectơ này là $120^\\circ$, không phải góc $\\widehat{ABC}=60^\\circ.$"
+  },
+  {
+   "id": "nghi-le-2-tn3",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Điểm đối xứng qua mặt phẳng tọa độ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, điểm đối xứng với $M(2;-3;5)$ qua mặt phẳng $(Oxz)$ có tọa độ là",
+   "o": [
+    "$(2;3;5)$",
+    "$(-2;-3;-5)$",
+    "$(2;-3;-5)$",
+    "$(-2;3;-5)$"
+   ],
+   "a": 0,
+   "steps": [
+    "Đối xứng qua $(Oxz)$ thì giữ nguyên hoành độ, cao độ và đổi dấu tung độ: $(2;3;5).$ Chọn **A**."
+   ],
+   "hint": "Mặt phẳng $(Oxz)$ thiếu chữ nào thì tọa độ đó đổi dấu.",
+   "alt": "$(-2;-3;-5)$ là điểm đối xứng qua trục $Oy$, rất dễ nhầm."
+  },
+  {
+   "id": "nghi-le-2-tn4",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Khoảng cách từ một điểm đến trục tọa độ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, khoảng cách từ điểm $M(3;-4;12)$ đến trục $Oz$ bằng",
+   "o": [
+    "$12$",
+    "$13$",
+    "$5$",
+    "$7$"
+   ],
+   "a": 2,
+   "steps": [
+    "Hình chiếu là $H(0;0;12).$",
+    "$MH=\\sqrt{3^2+(-4)^2}=5.$ Chọn **C**."
+   ],
+   "hint": "Hình chiếu của $M$ trên trục $Oz$ là điểm nào?",
+   "alt": "12 là khoảng cách đến mặt phẳng $(Oxy)$, 13 là khoảng cách đến gốc $O.$"
+  },
+  {
+   "id": "nghi-le-2-tn5",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Điều kiện để góc giữa hai vectơ là góc tù",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, cho $\\overrightarrow u=(1;2;m)$ và $\\overrightarrow v=(-1;-2;2).$ Có bao nhiêu số nguyên $m$ thuộc đoạn $[-5;5]$ để góc giữa $\\overrightarrow u$ và $\\overrightarrow v$ là góc tù?",
+   "o": [
+    "$8$",
+    "$7$",
+    "$6$",
+    "$3$"
+   ],
+   "a": 1,
+   "steps": [
+    "$\\overrightarrow u\\cdot\\overrightarrow v=-5+2m\\lt0\\Leftrightarrow m\\lt2{,}5$, có 8 số nguyên từ $-5$ đến 2.",
+    "Với $m=-2$ thì $\\overrightarrow u=-\\overrightarrow v$, góc bằng $180^\\circ$ là góc bẹt nên phải loại. Còn 7 số. Chọn **B**."
+   ],
+   "hint": "Tích vô hướng âm thì góc có chắc là góc tù không?",
+   "alt": "Tích vô hướng âm bao gồm cả góc bẹt. Quên loại $m=-2$ sẽ ra 8."
+  },
+  {
+   "id": "nghi-le-2-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Tìm đỉnh khi biết trọng tâm",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, tam giác $ABC$ có $A(1;2;3),$ $B(-1;0;1)$ và trọng tâm $G(2;1;0).$ Tọa độ điểm $C$ là",
+   "o": [
+    "$(6;5;4)$",
+    "$(2;-1;-4)$",
+    "$(-6;-1;4)$",
+    "$(6;1;-4)$"
+   ],
+   "a": 3,
+   "steps": [
+    "$C=3G-A-B$: $x=6-1+1=6;$ $y=3-2-0=1;$ $z=0-3-1=-4.$ Chọn **D**."
+   ],
+   "hint": "$\\overrightarrow{OA}+\\overrightarrow{OB}+\\overrightarrow{OC}=3\\overrightarrow{OG}.$",
+   "alt": "Quên nhân 3 sẽ ra $(2;-1;-4).$ Cẩn thận dấu của $x_B=-1.$"
+  },
+  {
+   "id": "nghi-le-2-tn7",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "12B10",
+   "tenDang": "Biến đổi mẫu số liệu và độ lệch chuẩn",
+   "mang": "Thống kê – xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Mẫu số liệu $x_1;x_2;\\ldots;x_n$ có phương sai bằng 4. Độ lệch chuẩn của mẫu số liệu $3x_1+1;$ $3x_2+1;$ $\\ldots;$ $3x_n+1$ bằng",
+   "o": [
+    "$6$",
+    "$7$",
+    "$12$",
+    "$36$"
+   ],
+   "a": 0,
+   "steps": [
+    "Độ lệch chuẩn ban đầu là $\\sqrt4=2.$",
+    "Nhân mỗi giá trị với 3 thì độ lệch chuẩn nhân 3, cộng thêm 1 thì không đổi: $3\\cdot2=6.$ Chọn **A**."
+   ],
+   "hint": "Đề cho phương sai nhưng hỏi độ lệch chuẩn.",
+   "alt": "36 là phương sai mới, 12 là lấy $3\\cdot4$, 7 là cộng nhầm thêm 1."
+  },
+  {
+   "id": "nghi-le-2-tn8",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "12B9",
+   "tenDang": "Khoảng biến thiên khi có nhóm tần số 0",
+   "mang": "Thống kê – xác suất",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Thời gian đi từ nhà đến trường của 20 học sinh được ghi lại trong bảng sau:<br><table class=\"qtb\"><tr><th>Thời gian (phút)</th><th>Số học sinh</th></tr><tr><th>[10; 15)</th><td>3</td></tr><tr><th>[15; 20)</th><td>7</td></tr><tr><th>[20; 25)</th><td>8</td></tr><tr><th>[25; 30)</th><td>2</td></tr><tr><th>[30; 35)</th><td>0</td></tr></table><br>Khoảng biến thiên của mẫu số liệu ghép nhóm này là",
+   "o": [
+    "25 phút",
+    "15 phút",
+    "20 phút",
+    "8 phút"
+   ],
+   "a": 2,
+   "steps": [
+    "Nhóm đầu tiên có số liệu là $[10;15)$, nhóm cuối cùng có số liệu là $[25;30).$",
+    "Khoảng biến thiên: $30-10=20$ (phút). Chọn **C**."
+   ],
+   "hint": "Nhóm cuối cùng có học sinh nào không?",
+   "alt": "Nhóm $[30;35)$ có tần số 0 nên không được tính. Lấy $35-10$ sẽ ra 25."
+  },
+  {
+   "id": "nghi-le-2-ds1",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Tam giác trong không gian",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, cho ba điểm $A(1;2;0),$ $B(3;3;2),$ $C(2;0;2).$",
+   "s": [
+    {
+     "x": "Tam giác $ABC$ cân tại $A.$",
+     "a": true,
+     "why": "$\\overrightarrow{AB}=(2;1;2),$ $\\overrightarrow{AC}=(1;-2;2)$ nên $AB=AC=3.$"
+    },
+    {
+     "x": "$\\cos\\widehat{BAC}=\\dfrac49.$",
+     "a": true,
+     "why": "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=2-2+4=4$, nên $\\cos\\widehat{BAC}=\\dfrac4{3\\cdot3}=\\dfrac49.$"
+    },
+    {
+     "x": "Góc giữa hai vectơ $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$ bằng góc $\\widehat{ABC}.$",
+     "a": false,
+     "why": "$\\widehat{ABC}$ là góc giữa $\\overrightarrow{BA}$ và $\\overrightarrow{BC}.$ Góc giữa $\\overrightarrow{AB}$ và $\\overrightarrow{BC}$ bù với góc này, và $\\widehat{ABC}\\ne90^\\circ$ nên hai góc không bằng nhau."
+    },
+    {
+     "x": "Tứ giác $ABCD$ là hình bình hành khi $D(0;-1;0).$",
+     "a": true,
+     "why": "$\\overrightarrow{BC}=(-1;-3;0)$ và $\\overrightarrow{AD}=(-1;-3;0)$, hai vectơ bằng nhau."
+    }
+   ],
+   "hint": "Tính sẵn ba vectơ $\\overrightarrow{AB},$ $\\overrightarrow{AC},$ $\\overrightarrow{BC}$ rồi làm lần lượt.",
+   "alt": "Góc giữa hai vectơ phải lấy khi chung gốc. Hình bình hành $ABCD$ thì $\\overrightarrow{AD}=\\overrightarrow{BC}$, không phải $\\overrightarrow{CB}.$"
+  },
+  {
+   "id": "nghi-le-2-ds2",
+   "t": "tf",
+   "topic": "Thống kê",
+   "dang": "12B10",
+   "tenDang": "So sánh độ phân tán của hai lớp",
+   "mang": "Thống kê – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Điểm kiểm tra của hai lớp, mỗi lớp 20 học sinh, được ghi lại trong bảng sau:<br><table class=\"qtb\"><tr><th>Điểm</th><th>Lớp A</th><th>Lớp B</th></tr><tr><th>[5; 6)</th><td>2</td><td>4</td></tr><tr><th>[6; 7)</th><td>4</td><td>4</td></tr><tr><th>[7; 8)</th><td>8</td><td>4</td></tr><tr><th>[8; 9)</th><td>4</td><td>4</td></tr><tr><th>[9; 10)</th><td>2</td><td>4</td></tr></table>",
+   "s": [
+    {
+     "x": "Điểm trung bình của hai mẫu số liệu ghép nhóm bằng nhau.",
+     "a": true,
+     "why": "Cả hai bảng đều đối xứng quanh nhóm $[7;8)$ nên cùng có số trung bình 7,5."
+    },
+    {
+     "x": "Phương sai của mẫu số liệu lớp A bằng 1,2.",
+     "a": true,
+     "why": "Tổng bình phương độ lệch: $2\\cdot4+4\\cdot1+8\\cdot0+4\\cdot1+2\\cdot4=24.$ Phương sai: $s_A^2=\\dfrac{24}{20}=1{,}2.$"
+    },
+    {
+     "x": "Xét theo độ lệch chuẩn, điểm của lớp B đồng đều hơn lớp A.",
+     "a": false,
+     "why": "$s_B^2=\\dfrac{4(4+1+0+1+4)}{20}=2\\gt1{,}2$ nên lớp B phân tán hơn, lớp A đồng đều hơn."
+    },
+    {
+     "x": "Khoảng biến thiên của mẫu số liệu lớp A nhỏ hơn của lớp B.",
+     "a": false,
+     "why": "Cả hai mẫu đều có khoảng biến thiên $10-5=5.$"
+    }
+   ],
+   "hint": "Giá trị đại diện là 5,5; 6,5; 7,5; 8,5; 9,5.",
+   "alt": "Bảng lớp B toàn số 4 nhìn rất “đều”, nhưng đó là tần số đều, không phải điểm đồng đều."
+  },
+  {
+   "id": "nghi-le-2-tln1",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Điểm trên trục cách đều hai điểm",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, điểm $M(0;0;c)$ nằm trên trục $Oz$ và cách đều hai điểm $A(1;2;3),$ $B(4;3;1).$ Tìm $c.$",
+   "a": -3,
+   "steps": [
+    "$MA^2=1+4+(c-3)^2=c^2-6c+14.$",
+    "$MB^2=16+9+(c-1)^2=c^2-2c+26.$",
+    "$-6c+14=-2c+26\\Leftrightarrow c=-3.$ Đáp án: **−3**."
+   ],
+   "hint": "Giải phương trình $MA^2=MB^2.$",
+   "alt": "Trung điểm của $AB$ không nằm trên trục $Oz$, đừng lấy cao độ trung điểm. Cẩn thận dấu khi chuyển vế."
+  },
+  {
+   "id": "nghi-le-2-tln2",
+   "t": "sa",
+   "topic": "Vectơ",
+   "dang": "12B6",
+   "tenDang": "Hợp lực của ba lực không vuông góc",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một chiếc đèn được treo bằng ba sợi dây. Lực căng của mỗi dây có độ lớn $5\\sqrt6$ N, và hai lực bất kì trong ba lực này tạo với nhau góc $60^\\circ.$ Đèn đứng yên. Trọng lượng của đèn là bao nhiêu niutơn?",
+   "a": 30,
+   "steps": [
+    "$\\left|\\overrightarrow{F_1}+\\overrightarrow{F_2}+\\overrightarrow{F_3}\\right|^2=3F^2+2\\cdot3\\cdot F^2\\cos60^\\circ=6F^2.$",
+    "Hợp lực: $F\\sqrt6=5\\sqrt6\\cdot\\sqrt6=30$ (N), bằng trọng lượng của đèn. Đáp án: **30**."
+   ],
+   "hint": "Bình phương vô hướng của tổng ba vectơ.",
+   "alt": "Cộng độ lớn ba lực được $15\\sqrt6$ là sai. Nếu tưởng ba lực vuông góc sẽ ra $F\\sqrt3.$"
+  },
+  {
+   "id": "nghi-le-2-tln3",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Tổng bình phương khoảng cách nhỏ nhất",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, cho $A(1;2;3)$ và $B(5;-2;1).$ Điểm $M$ thay đổi trên mặt phẳng $(Oxy).$ Tìm giá trị nhỏ nhất của $MA^2+MB^2.$",
+   "a": 26,
+   "steps": [
+    "$I(3;0;2)$, $AB^2=16+16+4=36.$",
+    "$M$ thuộc $(Oxy)$ nên $MI$ nhỏ nhất bằng khoảng cách từ $I$ đến $(Oxy)$, tức là 2.",
+    "Giá trị nhỏ nhất: $2\\cdot4+18=26.$ Đáp án: **26**."
+   ],
+   "hint": "Gọi $I$ là trung điểm $AB$: $MA^2+MB^2=2MI^2+\\dfrac{AB^2}2.$",
+   "alt": "Lấy $M$ trùng $I$ sẽ ra 18, nhưng $I$ không nằm trên mặt phẳng $(Oxy).$"
+  },
+  {
+   "id": "nghi-le-2-tln4",
+   "t": "sa",
+   "topic": "Thống kê",
+   "dang": "12B9",
+   "tenDang": "Khoảng tứ phân vị từ bảng tần số tích lũy",
+   "mang": "Thống kê – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Tuổi của 40 người tham gia một giải chạy, người nhỏ nhất từ 20 tuổi trở lên, được cho trong bảng sau (mỗi dòng là số người có tuổi dưới mức đó):<br><table class=\"qtb\"><tr><th>Tuổi</th><th>Số người</th></tr><tr><th>Dưới 30</th><td>6</td></tr><tr><th>Dưới 40</th><td>16</td></tr><tr><th>Dưới 50</th><td>28</td></tr><tr><th>Dưới 60</th><td>36</td></tr><tr><th>Dưới 70</th><td>40</td></tr></table><br>Ghép số liệu thành các nhóm $[20;30),$ $[30;40),$ $[40;50),$ $[50;60),$ $[60;70).$ Khoảng tứ phân vị của mẫu số liệu ghép nhóm bằng bao nhiêu?",
+   "a": 18.5,
+   "steps": [
+    "Tần số các nhóm: 6; 10; 12; 8; 4.",
+    "$Q_1=30+\\dfrac{10-6}{10}\\cdot10=34.$",
+    "$Q_3=50+\\dfrac{30-28}8\\cdot10=52{,}5.$",
+    "$\\Delta_Q=52{,}5-34=18{,}5.$ Đáp án: **18,5**."
+   ],
+   "hint": "Các số trong bảng là tần số tích lũy, chưa phải tần số từng nhóm.",
+   "alt": "Đọc chữ “dưới” trước khi tính. Nếu coi 6; 16; 28; 36; 40 là tần số thì sai ngay từ đầu."
+  },
+  {
+   "id": "nghi-le-2-tln5",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Hình chiếu vuông góc của điểm trên đường thẳng",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, cho tam giác $ABC$ có $A(4;0;4),$ $B(1;0;1),$ $C(7;-6;4).$ Gọi $H(a;b;c)$ là chân đường cao kẻ từ $A.$ Tính $a-b+c.$<br>Mật mã ngày 2: đổi đáp số của 5 câu trả lời ngắn thành chữ theo bảng sau, đúng thứ tự câu.<br><table class=\"qtb mm\"><tr><td>−7: E</td><td>−3: K</td><td>2: L</td></tr><tr><td>3: T</td><td>7: G</td><td>12: B</td></tr><tr><td>18: A</td><td>18,5: N</td><td>24: C</td></tr><tr><td>26: O</td><td>30: H</td><td>52,5: M</td></tr></table>",
+   "a": 7,
+   "steps": [
+    "$\\overrightarrow{BC}=(6;-6;3)$, $H(1+6k;-6k;1+3k).$",
+    "$\\overrightarrow{AH}=(6k-3;-6k;3k-3).$",
+    "$6(6k-3)+36k+3(3k-3)=81k-27=0\\Leftrightarrow k=\\dfrac13.$",
+    "$H(3;-2;2)$ nên $a-b+c=3+2+2=7.$ Đáp án: **7**."
+   ],
+   "hint": "$H$ thuộc $BC$ nên $\\overrightarrow{BH}=k\\overrightarrow{BC}$, rồi dùng $\\overrightarrow{AH}\\cdot\\overrightarrow{BC}=0.$",
+   "alt": "$b=-2$ nên $-b=+2.$ Nhầm dấu sẽ ra 3."
+  }
+ ]
+}

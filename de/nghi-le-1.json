@@ -1,0 +1,356 @@
+{
+ "id": "nghi-le-1",
+ "kind": "qg",
+ "grade": 12,
+ "ki": 2,
+ "color": "#1d4ed8",
+ "title": "Nghỉ lễ ngày 1 – Khảo sát hàm số",
+ "sub": "Khảo sát hàm số: dễ mà không dễ",
+ "min": 60,
+ "n": 14,
+ "bo": "nghile",
+ "qs": [
+  {
+   "id": "nghi-le-1-tn1",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Cách viết khoảng nghịch biến của hàm phân thức",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $y=\\dfrac{2x+1}{x-1}.$ Khẳng định nào dưới đây đúng?",
+   "o": [
+    "Hàm số nghịch biến trên $\\mathbb R\\setminus\\{1\\}.$",
+    "Hàm số nghịch biến trên $(-\\infty;1)\\cup(1;+\\infty).$",
+    "Hàm số nghịch biến trên khoảng $(1;+\\infty).$",
+    "Hàm số đồng biến trên khoảng $(1;+\\infty).$"
+   ],
+   "a": 2,
+   "steps": [
+    "$y^\\prime=\\dfrac{-3}{(x-1)^2}\\lt0$ với mọi $x\\ne1$ nên hàm số nghịch biến trên từng khoảng $(-\\infty;1)$ và $(1;+\\infty).$",
+    "$y(0)=-1\\lt y(2)=5$ nên không thể nói nghịch biến trên cả $\\mathbb R\\setminus\\{1\\}$ hay trên hợp hai khoảng. Chọn **C**."
+   ],
+   "hint": "Thử $x=0$ và $x=2$: giá trị nào lớn hơn?",
+   "alt": "Bẫy ở dấu hợp. Hàm số chỉ nghịch biến trên từng khoảng xác định."
+  },
+  {
+   "id": "nghi-le-1-tn2",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Đếm cực trị khi đạo hàm có nghiệm bội",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ có đạo hàm $f^\\prime(x)=x^2(x-1)(x-2)^3$ với mọi $x\\in\\mathbb R.$ Số điểm cực trị của hàm số là",
+   "o": [
+    "$2$",
+    "$3$",
+    "$1$",
+    "$6$"
+   ],
+   "a": 0,
+   "steps": [
+    "$x=0$ là nghiệm bội chẵn nên $f^\\prime(x)$ không đổi dấu.",
+    "$x=1$ và $x=2$ là nghiệm bội lẻ nên $f^\\prime(x)$ đổi dấu. Hàm số có 2 điểm cực trị. Chọn **A**."
+   ],
+   "hint": "Nghiệm nào làm $f^\\prime(x)$ đổi dấu?",
+   "alt": "Đếm số nghiệm của $f^\\prime(x)=0$ sẽ ra 3, quên kiểm tra đổi dấu."
+  },
+  {
+   "id": "nghi-le-1-tn3",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Phân biệt điểm cực trị, giá trị cực trị, giá trị lớn nhất",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $y=f(x)$ có bảng biến thiên như hình vẽ. Khẳng định nào dưới đây đúng?",
+   "o": [
+    "Giá trị cực đại của hàm số bằng $-1.$",
+    "Giá trị lớn nhất của hàm số trên $\\mathbb R$ bằng 3.",
+    "Giá trị nhỏ nhất của hàm số trên $\\mathbb R$ bằng $-4.$",
+    "Hàm số đạt cực đại tại $x=-1.$"
+   ],
+   "a": 3,
+   "steps": [
+    "$f^\\prime(x)$ đổi dấu từ dương sang âm qua $x=-1$ nên hàm số đạt cực đại tại $x=-1$, giá trị cực đại bằng 3.",
+    "$f(x)$ tiến tới $+\\infty$ và $-\\infty$ nên không có giá trị lớn nhất, nhỏ nhất trên $\\mathbb R.$ Chọn **D**."
+   ],
+   "hint": "Hai đầu của bảng biến thiên là $-\\infty$ và $+\\infty.$",
+   "alt": "Cực đại khác giá trị lớn nhất, “đạt tại” khác “bằng”.",
+   "fig": "<svg viewBox=\"0 0 370 150\" width=\"370\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"1\" width=\"368\" height=\"148\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"1.0\" y1=\"32.0\" x2=\"369.0\" y2=\"32.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"1.0\" y1=\"64.0\" x2=\"369.0\" y2=\"64.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"52.0\" y1=\"1.0\" x2=\"52.0\" y2=\"149.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"27.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">x</text><text x=\"27.0\" y=\"53.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">f ′(x)</text><text x=\"27.0\" y=\"112.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">f(x)</text><text x=\"85.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−∞</text><text x=\"168.3\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"251.7\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"335.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">+∞</text><text x=\"126.7\" y=\"53.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">+</text><text x=\"168.3\" y=\"53.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">0</text><text x=\"210.0\" y=\"53.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−</text><text x=\"251.7\" y=\"53.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">0</text><text x=\"293.3\" y=\"53.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">+</text><text x=\"85.0\" y=\"136.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−∞</text><text x=\"168.3\" y=\"88.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"251.7\" y=\"136.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−4</text><text x=\"335.0\" y=\"88.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">+∞</text><line x1=\"105.0\" y1=\"124.0\" x2=\"148.3\" y2=\"92.0\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"148.3\" y1=\"92.0\" x2=\"140.5\" y2=\"93.5\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"148.3\" y1=\"92.0\" x2=\"144.6\" y2=\"99.1\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"188.3\" y1=\"92.0\" x2=\"231.7\" y2=\"124.0\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"231.7\" y1=\"124.0\" x2=\"227.9\" y2=\"116.9\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"231.7\" y1=\"124.0\" x2=\"223.8\" y2=\"122.5\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"271.7\" y1=\"124.0\" x2=\"315.0\" y2=\"92.0\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"315.0\" y1=\"92.0\" x2=\"307.1\" y2=\"93.5\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"315.0\" y1=\"92.0\" x2=\"311.3\" y2=\"99.1\" stroke=\"currentColor\" stroke-width=\"1.4\"/></svg>",
+   "figAlt": "Bảng biến thiên: f tăng từ −∞ đến 3 tại x = −1, giảm đến −4 tại x = 2, rồi tăng đến +∞"
+  },
+  {
+   "id": "nghi-le-1-tn4",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B2",
+   "tenDang": "Giá trị nhỏ nhất trên đoạn không chứa điểm cực trị",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Giá trị nhỏ nhất của hàm số $f(x)=x+\\dfrac4x$ trên đoạn $[3;5]$ bằng",
+   "o": [
+    "$4$",
+    "$\\dfrac{13}3$",
+    "$\\dfrac{29}5$",
+    "$5$"
+   ],
+   "a": 1,
+   "steps": [
+    "$f^\\prime(x)=1-\\dfrac4{x^2}\\gt0$ với mọi $x\\in[3;5]$ nên hàm số đồng biến trên đoạn này.",
+    "Giá trị nhỏ nhất là $f(3)=\\dfrac{13}3.$ Chọn **B**."
+   ],
+   "hint": "Điểm $x=2$ có thuộc đoạn $[3;5]$ không?",
+   "alt": "Dùng ngay bất đẳng thức Cauchy được 4, nhưng dấu bằng xảy ra tại $x=2$, nằm ngoài đoạn."
+  },
+  {
+   "id": "nghi-le-1-tn5",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B3",
+   "tenDang": "Đếm tiệm cận của hàm chứa căn",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y=\\dfrac{\\sqrt{x-1}}{x^2-4}$ là",
+   "o": [
+    "$3$",
+    "$1$",
+    "$4$",
+    "$2$"
+   ],
+   "a": 3,
+   "steps": [
+    "Tập xác định: $x\\ge1$ và $x\\ne2.$",
+    "$\\lim\\limits_{x\\to2^+}y=+\\infty$ nên $x=2$ là tiệm cận đứng. $x=-2$ nằm ngoài tập xác định nên không phải.",
+    "$\\lim\\limits_{x\\to+\\infty}y=0$ nên $y=0$ là tiệm cận ngang. Tổng cộng 2 đường. Chọn **D**."
+   ],
+   "hint": "Tìm tập xác định trước khi giải mẫu bằng 0.",
+   "alt": "Mẫu có hai nghiệm nhưng $x=-2$ bị căn thức loại."
+  },
+  {
+   "id": "nghi-le-1-tn6",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Tham số để hàm phân thức nghịch biến trên một khoảng",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y=\\dfrac{mx+9}{x+m}$ nghịch biến trên khoảng $(-\\infty;1)?$",
+   "o": [
+    "$5$",
+    "$2$",
+    "$3$",
+    "$7$"
+   ],
+   "a": 1,
+   "steps": [
+    "$y^\\prime=\\dfrac{m^2-9}{(x+m)^2}\\lt0\\Leftrightarrow-3\\lt m\\lt3.$",
+    "$x=-m$ không được thuộc $(-\\infty;1)$ nên $-m\\ge1$, tức là $m\\le-1.$",
+    "Vậy $-3\\lt m\\le-1$, có 2 giá trị nguyên là $-2$ và $-1.$ Chọn **B**."
+   ],
+   "hint": "Ngoài $y^\\prime\\lt0$, hàm số còn phải xác định trên cả khoảng $(-\\infty;1).$",
+   "alt": "Chỉ xét dấu đạo hàm sẽ ra 5 giá trị."
+  },
+  {
+   "id": "nghi-le-1-tn7",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Đơn điệu của hàm hợp f(3 − x)",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ có đạo hàm $f^\\prime(x)=x(x-2)$ với mọi $x\\in\\mathbb R.$ Hàm số $g(x)=f(3-x)$ đồng biến trên khoảng nào dưới đây?",
+   "o": [
+    "$(1;3)$",
+    "$(0;2)$",
+    "$(3;+\\infty)$",
+    "$(-\\infty;1)$"
+   ],
+   "a": 0,
+   "steps": [
+    "$g^\\prime(x)=-f^\\prime(3-x).$",
+    "$g^\\prime(x)\\gt0\\Leftrightarrow f^\\prime(3-x)\\lt0\\Leftrightarrow0\\lt3-x\\lt2\\Leftrightarrow1\\lt x\\lt3.$ Chọn **A**."
+   ],
+   "hint": "Đạo hàm của $3-x$ bằng bao nhiêu?",
+   "alt": "Quên dấu trừ của $(3-x)^\\prime=-1$ sẽ chọn $(3;+\\infty)$ hoặc $(-\\infty;1).$"
+  },
+  {
+   "id": "nghi-le-1-tn8",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B4",
+   "tenDang": "Số nghiệm của phương trình chứa dấu giá trị tuyệt đối",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $y=f(x)$ có bảng biến thiên như hình vẽ. Số nghiệm thực của phương trình $|f(x)|=2$ là",
+   "o": [
+    "$3$",
+    "$4$",
+    "$6$",
+    "$5$"
+   ],
+   "a": 2,
+   "steps": [
+    "$f(x)=2$ hoặc $f(x)=-2.$",
+    "Cả 2 và $-2$ đều nằm giữa $-4$ và $3$ nên mỗi phương trình có 3 nghiệm. Tổng cộng 6 nghiệm. Chọn **C**."
+   ],
+   "hint": "$|f(x)|=2$ tách thành hai phương trình.",
+   "alt": "Chỉ giải $f(x)=2$ sẽ ra 3.",
+   "fig": "<svg viewBox=\"0 0 370 150\" width=\"370\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"1\" width=\"368\" height=\"148\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"1.0\" y1=\"32.0\" x2=\"369.0\" y2=\"32.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"1.0\" y1=\"64.0\" x2=\"369.0\" y2=\"64.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"52.0\" y1=\"1.0\" x2=\"52.0\" y2=\"149.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"27.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">x</text><text x=\"27.0\" y=\"53.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">f ′(x)</text><text x=\"27.0\" y=\"112.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">f(x)</text><text x=\"85.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−∞</text><text x=\"168.3\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"251.7\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"335.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">+∞</text><text x=\"126.7\" y=\"53.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">+</text><text x=\"168.3\" y=\"53.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">0</text><text x=\"210.0\" y=\"53.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−</text><text x=\"251.7\" y=\"53.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">0</text><text x=\"293.3\" y=\"53.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">+</text><text x=\"85.0\" y=\"136.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−∞</text><text x=\"168.3\" y=\"88.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"251.7\" y=\"136.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−4</text><text x=\"335.0\" y=\"88.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">+∞</text><line x1=\"105.0\" y1=\"124.0\" x2=\"148.3\" y2=\"92.0\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"148.3\" y1=\"92.0\" x2=\"140.5\" y2=\"93.5\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"148.3\" y1=\"92.0\" x2=\"144.6\" y2=\"99.1\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"188.3\" y1=\"92.0\" x2=\"231.7\" y2=\"124.0\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"231.7\" y1=\"124.0\" x2=\"227.9\" y2=\"116.9\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"231.7\" y1=\"124.0\" x2=\"223.8\" y2=\"122.5\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"271.7\" y1=\"124.0\" x2=\"315.0\" y2=\"92.0\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"315.0\" y1=\"92.0\" x2=\"307.1\" y2=\"93.5\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"315.0\" y1=\"92.0\" x2=\"311.3\" y2=\"99.1\" stroke=\"currentColor\" stroke-width=\"1.4\"/></svg>",
+   "figAlt": "Bảng biến thiên: f tăng từ −∞ đến 3 tại x = −1, giảm đến −4 tại x = 2, rồi tăng đến +∞"
+  },
+  {
+   "id": "nghi-le-1-ds1",
+   "t": "tf",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B4",
+   "tenDang": "Khảo sát hàm phân thức bậc hai trên bậc nhất",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $y=\\dfrac{x^2-2x+4}{x-2}.$",
+   "s": [
+    {
+     "x": "Hàm số nghịch biến trên khoảng $(0;4).$",
+     "a": false,
+     "why": "Hàm số không xác định tại $x=2$ nên chỉ nghịch biến trên $(0;2)$ và $(2;4).$"
+    },
+    {
+     "x": "Giá trị cực đại của hàm số nhỏ hơn giá trị cực tiểu.",
+     "a": true,
+     "why": "$y^\\prime=1-\\dfrac4{(x-2)^2}=0$ khi $x=0$ hoặc $x=4.$ Giá trị cực đại $y(0)=-2$, giá trị cực tiểu $y(4)=6.$"
+    },
+    {
+     "x": "Đồ thị hàm số có tiệm cận xiên là đường thẳng $y=x.$",
+     "a": true,
+     "why": "$y=x+\\dfrac4{x-2}$ và $\\dfrac4{x-2}\\to0$ khi $x\\to\\pm\\infty.$"
+    },
+    {
+     "x": "Giá trị nhỏ nhất của hàm số trên khoảng $(2;+\\infty)$ bằng 6.",
+     "a": true,
+     "why": "Trên $(2;+\\infty)$ hàm số giảm đến $x=4$ rồi tăng, nên giá trị nhỏ nhất là $y(4)=6.$"
+    }
+   ],
+   "hint": "Chia tử cho mẫu để viết $y=x+\\dfrac4{x-2}$ rồi mới đạo hàm.",
+   "alt": "Cực đại có thể nhỏ hơn cực tiểu, vì hai điểm này nằm ở hai nhánh khác nhau."
+  },
+  {
+   "id": "nghi-le-1-ds2",
+   "t": "tf",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B5",
+   "tenDang": "Nồng độ thuốc trong máu",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Sau khi uống một liều thuốc $t$ giờ, nồng độ thuốc trong máu của một bệnh nhân là $C(t)=\\dfrac{30t}{t^2+9}$ (mg/L), $t\\ge0.$",
+   "s": [
+    {
+     "x": "Nồng độ thuốc cao nhất sau khi uống 3 giờ.",
+     "a": true,
+     "why": "$C^\\prime(t)=\\dfrac{30(9-t^2)}{(t^2+9)^2}$, đổi dấu từ dương sang âm qua $t=3.$"
+    },
+    {
+     "x": "Nồng độ cao nhất là 5 mg/L.",
+     "a": true,
+     "why": "$C(3)=\\dfrac{90}{18}=5.$"
+    },
+    {
+     "x": "Lúc $t=1$, nồng độ thuốc đang tăng với tốc độ 3 mg/L mỗi giờ.",
+     "a": false,
+     "why": "Tốc độ là $C^\\prime(1)=\\dfrac{30\\cdot8}{100}=2{,}4.$ Còn 3 mg/L là nồng độ $C(1).$"
+    },
+    {
+     "x": "Khoảng thời gian nồng độ thuốc không thấp hơn 3 mg/L kéo dài 9 giờ.",
+     "a": false,
+     "why": "$C(t)\\ge3\\Leftrightarrow t^2-10t+9\\le0\\Leftrightarrow1\\le t\\le9$, kéo dài 8 giờ."
+    }
+   ],
+   "hint": "Tách bạch: $C(t)$ là nồng độ, $C^\\prime(t)$ là tốc độ thay đổi của nồng độ.",
+   "alt": "Ý d) đề hỏi độ dài khoảng thời gian, không hỏi thời điểm kết thúc."
+  },
+  {
+   "id": "nghi-le-1-tln1",
+   "t": "sa",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Tham số để hàm số đạt cực đại tại một điểm",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tìm giá trị của tham số $m$ để hàm số $y=x^3-3mx^2+3\\left(m^2-1\\right)x$ đạt cực đại tại $x=2.$",
+   "a": 3,
+   "steps": [
+    "$y^\\prime=3\\left[(x-m)^2-1\\right]$, có hai nghiệm $x=m-1$ và $x=m+1.$",
+    "Hệ số của $x^3$ dương nên cực đại tại nghiệm nhỏ hơn: $m-1=2$, suy ra $m=3.$ Đáp án: **3**."
+   ],
+   "hint": "$y^\\prime(2)=0$ mới chỉ là điều kiện cần.",
+   "alt": "Giải $y^\\prime(2)=0$ được cả $m=1$ và $m=3.$ Với $m=1$ thì $x=2$ là điểm cực tiểu."
+  },
+  {
+   "id": "nghi-le-1-tln2",
+   "t": "sa",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B5",
+   "tenDang": "Giá phòng để lợi nhuận lớn nhất",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một khách sạn có 40 phòng. Dịp lễ, nếu cho thuê mỗi phòng 500 nghìn đồng một ngày thì kín phòng. Cứ tăng giá mỗi phòng thêm 50 nghìn đồng thì có thêm 2 phòng trống. Mỗi phòng có khách tốn 100 nghìn đồng tiền dọn dẹp một ngày. Khách sạn nên cho thuê mỗi phòng bao nhiêu nghìn đồng một ngày để lợi nhuận lớn nhất?",
+   "a": 800,
+   "steps": [
+    "Tăng giá $x$ lần: giá $500+50x$, số phòng có khách $40-2x.$",
+    "Lợi nhuận: $(400+50x)(40-2x)=100(8+x)(20-x)=100\\left(160+12x-x^2\\right).$",
+    "Lớn nhất khi $x=6$, giá phòng là $500+50\\cdot6=800$ (nghìn đồng). Đáp án: **800**."
+   ],
+   "hint": "Gọi $x$ là số lần tăng giá. Trừ tiền dọn phòng ngay trong lợi nhuận của mỗi phòng.",
+   "alt": "Quên tiền dọn phòng, chỉ tối ưu doanh thu, sẽ ra 750. Đề hỏi giá phòng, không hỏi số lần tăng."
+  },
+  {
+   "id": "nghi-le-1-tln3",
+   "t": "sa",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B4",
+   "tenDang": "Số nghiệm trên một đoạn, xét kĩ hai đầu mút",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Có bao nhiêu giá trị nguyên của tham số $m$ để phương trình $12x-x^3=m$ có ba nghiệm phân biệt thuộc đoạn $[-3;4]?$",
+   "a": 7,
+   "steps": [
+    "$g(x)=12x-x^3$: $g(-3)=-9,$ $g(-2)=-16,$ $g(2)=16,$ $g(4)=-16.$",
+    "$g$ giảm từ $-9$ xuống $-16$, tăng lên 16, rồi giảm xuống $-16.$",
+    "Có ba nghiệm khi $-16\\lt m\\le-9$, gồm 7 số nguyên. Đáp án: **7**."
+   ],
+   "hint": "Lập bảng biến thiên của $12x-x^3$ trên đoạn $[-3;4]$, không phải trên $\\mathbb R.$",
+   "alt": "Xét trên $\\mathbb R$ sẽ ra 31 giá trị. Với $m=-16$ chỉ có hai nghiệm $x=-2$ và $x=4.$"
+  },
+  {
+   "id": "nghi-le-1-tln4",
+   "t": "sa",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B2",
+   "tenDang": "Vận tốc lớn nhất trong một khoảng thời gian",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một vật chuyển động thẳng với quãng đường $s(t)=-t^3+9t^2+21t$ (m), $t$ tính bằng giây. Trong 2 giây đầu tiên, vận tốc lớn nhất của vật là bao nhiêu m/s?<br>Mật mã ngày 1: đổi đáp số của 4 câu trả lời ngắn thành chữ theo bảng sau, đúng thứ tự câu.<br><table class=\"qtb mm\"><tr><td>1: H</td><td>2: E</td><td>3: T</td></tr><tr><td>6: G</td><td>7: A</td><td>8: B</td></tr><tr><td>15: I</td><td>31: K</td><td>45: N</td></tr><tr><td>48: C</td><td>750: M</td><td>800: O</td></tr></table>",
+   "a": 45,
+   "steps": [
+    "$v(t)=-3t^2+18t+21$, $v^\\prime(t)=-6t+18\\gt0$ với mọi $t\\in[0;2].$",
+    "Vận tốc lớn nhất là $v(2)=-12+36+21=45$ (m/s). Đáp án: **45**."
+   ],
+   "hint": "Tính $v(t)=s^\\prime(t)$ và chỉ xét trên đoạn $[0;2].$",
+   "alt": "48 m/s là vận tốc tại đỉnh parabol $t=3$, đã qua 2 giây đầu tiên."
+  }
+ ]
+}

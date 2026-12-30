@@ -1,0 +1,562 @@
+{
+ "id": "nghi-le-5",
+ "kind": "qg",
+ "grade": 12,
+ "ki": 2,
+ "color": "#be123c",
+ "title": "Nghỉ lễ ngày 5 – Đề tổng hợp",
+ "sub": "Đề tổng hợp theo cấu trúc thi tốt nghiệp THPT",
+ "min": 90,
+ "n": 22,
+ "bo": "nghile",
+ "qs": [
+  {
+   "id": "nghi-le-5-tn1",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Xét tính đơn điệu khi biết đạo hàm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $y=f(x)$ có đạo hàm $f^\\prime(x)=(x+1)(x-2)^2(3-x)$ với mọi $x\\in\\mathbb R.$ Hàm số đã cho đồng biến trên khoảng nào dưới đây?",
+   "o": [
+    "$(-\\infty;-1)$",
+    "$(0;3)$",
+    "$(3;+\\infty)$",
+    "$(-2;2)$"
+   ],
+   "a": 1,
+   "steps": [
+    "$f^\\prime(x)\\ge0\\Leftrightarrow-1\\le x\\le3$ và $f^\\prime(x)$ chỉ bằng 0 tại $-1;$ $2;$ $3.$",
+    "Hàm số đồng biến trên $(-1;3)$ nên đồng biến trên $(0;3).$ Chọn **B**."
+   ],
+   "hint": "$(x-2)^2$ không làm đổi dấu $f^\\prime(x).$",
+   "alt": "$x=2$ là nghiệm kép nên không tách khoảng đồng biến thành hai."
+  },
+  {
+   "id": "nghi-le-5-tn2",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B3",
+   "tenDang": "Tiệm cận xiên của hàm phân thức",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tiệm cận xiên của đồ thị hàm số $y=\\dfrac{x^2+3x-1}{x+1}$ là đường thẳng",
+   "o": [
+    "$y=x+2$",
+    "$y=x+3$",
+    "$y=x+1$",
+    "$y=x-2$"
+   ],
+   "a": 0,
+   "steps": [
+    "$y=x+2-\\dfrac3{x+1}.$",
+    "$\\lim\\limits_{x\\to\\pm\\infty}\\left[y-(x+2)\\right]=0$ nên tiệm cận xiên là $y=x+2.$ Chọn **A**."
+   ],
+   "hint": "Chia tử cho mẫu.",
+   "alt": "Lấy $y=x+3$ là mới chia hai số hạng đầu cho $x$, chưa chia cho $x+1.$"
+  },
+  {
+   "id": "nghi-le-5-tn3",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B2",
+   "tenDang": "Giá trị nhỏ nhất trên đoạn của hàm chứa lôgarit",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Giá trị nhỏ nhất của hàm số $f(x)=x^2-8\\ln x$ trên đoạn $[1;e]$ bằng",
+   "o": [
+    "$1$",
+    "$e^2-8$",
+    "$4-8\\ln2$",
+    "$4-2\\ln2$"
+   ],
+   "a": 2,
+   "steps": [
+    "$f^\\prime(x)=2x-\\dfrac8x=0\\Leftrightarrow x=2$ (vì $x\\gt0$).",
+    "$f(1)=1;$ $f(2)=4-8\\ln2\\approx-1{,}55;$ $f(e)=e^2-8\\approx-0{,}61.$",
+    "Giá trị nhỏ nhất là $4-8\\ln2.$ Chọn **C**."
+   ],
+   "hint": "Giải $f^\\prime(x)=0$ trong khoảng $(1;e)$ rồi so sánh ba giá trị.",
+   "alt": "$e^2-8$ cũng âm nên phải bấm máy so sánh, đừng đoán."
+  },
+  {
+   "id": "nghi-le-5-tn4",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B4",
+   "tenDang": "Nhận dạng đồ thị hàm bậc ba",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Đường cong trong hình vẽ là đồ thị của hàm số nào dưới đây?",
+   "o": [
+    "$y=x^3-3x+1$",
+    "$y=-x^3+3x^2+1$",
+    "$y=-x^3-3x+1$",
+    "$y=-x^3+3x+1$"
+   ],
+   "a": 3,
+   "steps": [
+    "Nhánh bên phải đi xuống nên hệ số của $x^3$ âm.",
+    "Hai điểm cực trị là $x=\\pm1$ nên $y^\\prime=-3x^2+3$, hàm số là $y=-x^3+3x+1.$ Chọn **D**."
+   ],
+   "hint": "Nhìn nhánh ngoài cùng bên phải và hoành độ hai điểm cực trị.",
+   "alt": "$y=-x^3+3x^2+1$ có cực trị tại 0 và 2; $y=-x^3-3x+1$ không có cực trị.",
+   "fig": "<svg viewBox=\"0 0 290 290\" width=\"290\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"22.0\" y1=\"186.0\" x2=\"268.0\" y2=\"186.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"141.0\" y1=\"268.0\" x2=\"141.0\" y2=\"22.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M261.0 182.0 L268.0 186.0 L261.0 190.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M137.0 29.0 L141.0 22.0 L145.0 29.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"266.0\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">x</text><text x=\"129.0\" y=\"32.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">y</text><text x=\"132.0\" y=\"201.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">O</text><line x1=\"180.7\" y1=\"186.0\" x2=\"180.7\" y2=\"74.2\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"141.0\" y1=\"74.2\" x2=\"180.7\" y2=\"74.2\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"101.4\" y1=\"186.0\" x2=\"101.4\" y2=\"223.3\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"101.4\" y1=\"223.3\" x2=\"141.0\" y2=\"223.3\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M56.6 27.7 L58.1 41.7 L59.5 55.0 L60.9 67.8 L62.4 80.0 L63.8 91.6 L65.2 102.6 L66.7 113.0 L68.1 122.9 L69.6 132.3 L71.0 141.1 L72.4 149.5 L73.9 157.3 L75.3 164.6 L76.8 171.4 L78.2 177.8 L79.6 183.6 L81.1 189.1 L82.5 194.0 L83.9 198.6 L85.4 202.7 L86.8 206.4 L88.3 209.8 L89.7 212.7 L91.1 215.2 L92.6 217.4 L94.0 219.2 L95.5 220.7 L96.9 221.8 L98.3 222.6 L99.8 223.1 L101.2 223.3 L102.6 223.2 L104.1 222.8 L105.5 222.1 L107.0 221.1 L108.4 220.0 L109.8 218.5 L111.3 216.9 L112.7 215.0 L114.2 212.9 L115.6 210.6 L117.0 208.1 L118.5 205.5 L119.9 202.6 L121.3 199.7 L122.8 196.5 L124.2 193.3 L125.7 189.9 L127.1 186.4 L128.5 182.8 L130.0 179.1 L131.4 175.3 L132.8 171.5 L134.3 167.6 L135.7 163.6 L137.2 159.6 L138.6 155.6 L140.0 151.5 L141.5 147.5 L142.9 143.4 L144.4 139.4 L145.8 135.4 L147.2 131.4 L148.7 127.5 L150.1 123.6 L151.5 119.8 L153.0 116.1 L154.4 112.4 L155.9 108.9 L157.3 105.5 L158.7 102.1 L160.2 99.0 L161.6 95.9 L163.1 93.0 L164.5 90.3 L165.9 87.8 L167.4 85.4 L168.8 83.2 L170.2 81.3 L171.7 79.5 L173.1 78.0 L174.6 76.7 L176.0 75.7 L177.4 74.9 L178.9 74.4 L180.3 74.2 L181.8 74.3 L183.2 74.6 L184.6 75.3 L186.1 76.3 L187.5 77.6 L188.9 79.3 L190.4 81.4 L191.8 83.8 L193.3 86.5 L194.7 89.7 L196.1 93.3 L197.6 97.2 L199.0 101.6 L200.4 106.4 L201.9 111.7 L203.3 117.4 L204.8 123.6 L206.2 130.2 L207.6 137.4 L209.1 145.0 L210.5 153.1 L212.0 161.7 L213.4 170.9 L214.8 180.6 L216.3 190.8 L217.7 201.6 L219.1 213.0 L220.6 225.0 L222.0 237.5 L223.5 250.6 L224.9 264.4\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"101.4\" y1=\"183.0\" x2=\"101.4\" y2=\"189.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"99.4\" y=\"181.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><line x1=\"180.7\" y1=\"183.0\" x2=\"180.7\" y2=\"189.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"180.7\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"138.0\" y1=\"74.2\" x2=\"144.0\" y2=\"74.2\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"134.0\" y=\"79.2\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><line x1=\"138.0\" y1=\"223.3\" x2=\"144.0\" y2=\"223.3\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"164.0\" y=\"228.3\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text></svg>",
+   "figAlt": "Đồ thị hàm bậc ba có cực tiểu (−1; −1), cực đại (1; 3)"
+  },
+  {
+   "id": "nghi-le-5-tn5",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "12B6",
+   "tenDang": "Tích vô hướng trong tứ diện đều",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho tứ diện đều $ABCD$ có cạnh bằng $a.$ Gọi $M$ là trung điểm của $CD.$ Tích vô hướng $\\overrightarrow{AB}\\cdot\\overrightarrow{AM}$ bằng",
+   "o": [
+    "$\\dfrac{a^2}4$",
+    "$\\dfrac{a^2}2$",
+    "$\\dfrac{a^2\\sqrt3}2$",
+    "$a^2$"
+   ],
+   "a": 1,
+   "steps": [
+    "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=a\\cdot a\\cdot\\cos60^\\circ=\\dfrac{a^2}2.$",
+    "$\\overrightarrow{AB}\\cdot\\overrightarrow{AM}=\\dfrac12\\left(\\dfrac{a^2}2+\\dfrac{a^2}2\\right)=\\dfrac{a^2}2.$ Chọn **B**."
+   ],
+   "hint": "$\\overrightarrow{AM}=\\dfrac12\\left(\\overrightarrow{AC}+\\overrightarrow{AD}\\right).$",
+   "alt": "Tách $\\overrightarrow{AM}$ theo hai cạnh thì khỏi phải tìm góc $\\widehat{BAM}.$"
+  },
+  {
+   "id": "nghi-le-5-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B7",
+   "tenDang": "Đỉnh thứ tư của hình bình hành",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, cho ba điểm $A(1;2;-1),$ $B(3;0;1),$ $C(2;1;5).$ Tọa độ điểm $D$ để tứ giác $ABCD$ là hình bình hành là",
+   "o": [
+    "$(4;-1;7)$",
+    "$(2;1;-5)$",
+    "$(0;3;3)$",
+    "$(0;3;-3)$"
+   ],
+   "a": 2,
+   "steps": [
+    "$\\overrightarrow{BC}=(-1;1;4).$",
+    "$D=(1-1;2+1;-1+4)=(0;3;3).$ Chọn **C**."
+   ],
+   "hint": "$ABCD$ là hình bình hành khi $\\overrightarrow{AD}=\\overrightarrow{BC}.$",
+   "alt": "$(4;-1;7)$ là đỉnh của hình bình hành $ABDC$, sai thứ tự đỉnh."
+  },
+  {
+   "id": "nghi-le-5-tn7",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "12B9",
+   "tenDang": "Khoảng tứ phân vị của mẫu số liệu ghép nhóm",
+   "mang": "Thống kê – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Tổng thời gian đọc sách trong kì nghỉ lễ của 40 học sinh được ghi lại trong bảng sau (đơn vị: giờ):<br><table class=\"qtb\"><tr><th>Thời gian (giờ)</th><th>Số học sinh</th></tr><tr><th>[0; 2)</th><td>4</td></tr><tr><th>[2; 4)</th><td>10</td></tr><tr><th>[4; 6)</th><td>14</td></tr><tr><th>[6; 8)</th><td>8</td></tr><tr><th>[8; 10)</th><td>4</td></tr></table><br>Khoảng tứ phân vị của mẫu số liệu ghép nhóm này bằng",
+   "o": [
+    "3,3",
+    "3,5",
+    "6",
+    "10"
+   ],
+   "a": 0,
+   "steps": [
+    "$Q_1$ thuộc nhóm $[2;4)$: $Q_1=2+\\dfrac{10-4}{10}\\cdot2=3{,}2.$",
+    "$Q_3$ thuộc nhóm $[6;8)$: $Q_3=6+\\dfrac{30-28}8\\cdot2=6{,}5.$",
+    "$\\Delta_Q=6{,}5-3{,}2=3{,}3.$ Chọn **A**."
+   ],
+   "hint": "Tìm nhóm chứa $Q_1$ (vị trí 10) và nhóm chứa $Q_3$ (vị trí 30).",
+   "alt": "10 là khoảng biến thiên, không phải khoảng tứ phân vị."
+  },
+  {
+   "id": "nghi-le-5-tn8",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm cơ bản, chú ý dấu",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trên khoảng $(0;+\\infty)$, họ nguyên hàm của hàm số $f(x)=\\sin x-\\dfrac1{x^2}$ là",
+   "o": [
+    "$\\cos x+\\dfrac1x+C$",
+    "$-\\cos x-\\dfrac1x+C$",
+    "$\\cos x-\\dfrac1x+C$",
+    "$-\\cos x+\\dfrac1x+C$"
+   ],
+   "a": 3,
+   "steps": [
+    "$\\displaystyle\\int\\sin x\\,dx=-\\cos x+C$; $\\displaystyle\\int-x^{-2}\\,dx=x^{-1}+C.$",
+    "Vậy họ nguyên hàm là $-\\cos x+\\dfrac1x+C.$ Chọn **D**."
+   ],
+   "hint": "Đạo hàm của $\\cos x$ và của $\\dfrac1x$ đều có dấu trừ.",
+   "alt": "Câu dễ nhưng có hai chỗ nhầm dấu. Đạo hàm lại mất 5 giây là chắc ăn."
+  },
+  {
+   "id": "nghi-le-5-tn9",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Tìm nguyên hàm thỏa điều kiện",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $F(x)$ là một nguyên hàm của hàm số $f(x)=\\dfrac{(x+1)^2}x$ trên khoảng $(0;+\\infty)$ và $F(1)=\\dfrac32.$ Giá trị của $F(e)$ bằng",
+   "o": [
+    "$\\dfrac{e^2}2+2e$",
+    "$\\dfrac{e^2}2+2e+1$",
+    "$\\dfrac{e^2}2+2e+2$",
+    "$\\dfrac{e^2}2+2e-1$"
+   ],
+   "a": 0,
+   "steps": [
+    "$f(x)=x+2+\\dfrac1x$ nên $F(x)=\\dfrac{x^2}2+2x+\\ln x+C.$",
+    "$F(1)=\\dfrac52+C=\\dfrac32$ nên $C=-1.$",
+    "$F(e)=\\dfrac{e^2}2+2e+1-1=\\dfrac{e^2}2+2e.$ Chọn **A**."
+   ],
+   "hint": "Khai triển tử rồi chia cho $x.$",
+   "alt": "Quên $C$ sẽ ra $\\dfrac{e^2}2+2e+1.$"
+  },
+  {
+   "id": "nghi-le-5-tn10",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "11B21",
+   "tenDang": "Số nghiệm nguyên của bất phương trình mũ",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Số nghiệm nguyên của bất phương trình $\\left(\\dfrac13\\right)^{x^2-3x}\\ge\\dfrac1{81}$ là",
+   "o": [
+    "$4$",
+    "$5$",
+    "$6$",
+    "Vô số"
+   ],
+   "a": 2,
+   "steps": [
+    "$\\left(\\dfrac13\\right)^{x^2-3x}\\ge\\left(\\dfrac13\\right)^4\\Leftrightarrow x^2-3x\\le4.$",
+    "$-1\\le x\\le4$, có 6 số nguyên. Chọn **C**."
+   ],
+   "hint": "Đưa về cơ số $\\dfrac13$, cơ số nhỏ hơn 1 thì bất phương trình đổi chiều.",
+   "alt": "Không đổi chiều sẽ ra vô số nghiệm nguyên."
+  },
+  {
+   "id": "nghi-le-5-tn11",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B6",
+   "tenDang": "Tổng của cấp số cộng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho cấp số cộng $(u_n)$ có $u_1=3$ và $u_4=18.$ Tổng 10 số hạng đầu của cấp số cộng bằng",
+   "o": [
+    "$48$",
+    "$255$",
+    "$280$",
+    "$510$"
+   ],
+   "a": 1,
+   "steps": [
+    "$3d=15$ nên $d=5$, $u_{10}=3+9\\cdot5=48.$",
+    "$S_{10}=\\dfrac{10(3+48)}2=255.$ Chọn **B**."
+   ],
+   "hint": "Từ $u_4=u_1+3d$ tìm $d.$",
+   "alt": "48 là số hạng thứ 10, không phải tổng."
+  },
+  {
+   "id": "nghi-le-5-tn12",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B24",
+   "tenDang": "Góc giữa đường thẳng và mặt phẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA\\perp(ABCD)$ và $SA=a\\sqrt2.$ Góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ bằng",
+   "o": [
+    "$45^\\circ$",
+    "$60^\\circ$",
+    "$90^\\circ$",
+    "$30^\\circ$"
+   ],
+   "a": 3,
+   "steps": [
+    "$BC\\perp AB$ và $BC\\perp SA$ nên $BC\\perp(SAB)$. Góc cần tìm là $\\widehat{CSB}.$",
+    "$SB=\\sqrt{SA^2+AB^2}=a\\sqrt3$, $\\tan\\widehat{CSB}=\\dfrac{BC}{SB}=\\dfrac1{\\sqrt3}$ nên góc bằng $30^\\circ.$ Chọn **D**."
+   ],
+   "hint": "Hình chiếu của $C$ trên mặt phẳng $(SAB)$ là điểm nào?",
+   "alt": "$45^\\circ$ là góc giữa $SC$ và mặt đáy."
+  },
+  {
+   "id": "nghi-le-5-ds1",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Khảo sát một nguyên hàm chứa lôgarit",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho $F(x)$ là một nguyên hàm của hàm số $f(x)=x-3+\\dfrac2x$ trên khoảng $(0;+\\infty)$ và $F(1)=\\dfrac12.$",
+   "s": [
+    {
+     "x": "$F(x)=\\dfrac{x^2}2-3x+2\\ln x+3.$",
+     "a": true,
+     "why": "$F(x)=\\dfrac{x^2}2-3x+2\\ln x+C$, $F(1)=-\\dfrac52+C=\\dfrac12$ nên $C=3.$"
+    },
+    {
+     "x": "Hàm số $F(x)$ đạt cực tiểu tại $x=1.$",
+     "a": false,
+     "why": "$f(x)=\\dfrac{(x-1)(x-2)}x$ đổi dấu từ dương sang âm khi qua $x=1$ nên $x=1$ là điểm cực đại."
+    },
+    {
+     "x": "Hàm số $F(x)$ đồng biến trên khoảng $(2;+\\infty).$",
+     "a": true,
+     "why": "$f(x)\\gt0$ với mọi $x\\gt2.$"
+    },
+    {
+     "x": "Phương trình $F(x)=0$ có đúng một nghiệm.",
+     "a": true,
+     "why": "Giá trị cực tiểu $F(2)=2\\ln2-1\\approx0{,}39\\gt0$ nên $F(x)\\gt0$ với mọi $x\\ge1.$ Trên $(0;1)$, $F(x)$ tăng từ $-\\infty$ đến $\\dfrac12$ nên có đúng một nghiệm."
+    }
+   ],
+   "hint": "Quy đồng $f(x)$ để thấy hai nghiệm, rồi lập bảng biến thiên của $F(x).$",
+   "alt": "Ý d) phải tính giá trị cực tiểu. Đoán là “bậc ba kiểu có hai cực trị thì ba nghiệm” sẽ sai."
+  },
+  {
+   "id": "nghi-le-5-ds2",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Máy bay chạy trên đường băng",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một máy bay chạm bánh xuống đường băng với vận tốc 60 m/s. Kể từ lúc chạm bánh ($t=0$), máy bay chạy thẳng, chậm dần với gia tốc $a(t)=0{,}1t-4$ (m/s²), $t$ tính bằng giây, cho đến khi dừng hẳn.",
+   "s": [
+    {
+     "x": "Vận tốc của máy bay là $v(t)=0{,}05t^2-4t+60$ (m/s).",
+     "a": true,
+     "why": "$v(t)=0{,}05t^2-4t+C$ và $v(0)=60.$"
+    },
+    {
+     "x": "Sau 10 giây kể từ lúc chạm bánh, vận tốc của máy bay là 25 m/s.",
+     "a": true,
+     "why": "$v(10)=5-40+60=25$ (m/s)."
+    },
+    {
+     "x": "Máy bay dừng hẳn sau 60 giây.",
+     "a": false,
+     "why": "$v(t)=0$ có hai nghiệm $t=20$ và $t=60.$ Máy bay dừng ở lần đầu tiên vận tốc bằng 0, tức là sau 20 giây."
+    },
+    {
+     "x": "Quãng đường máy bay chạy trên đường băng ngắn hơn 550 m.",
+     "a": true,
+     "why": "$s(t)=\\dfrac{0{,}05t^3}3-2t^2+60t$, $s(20)\\approx133{,}3-800+1200=533{,}3$ (m)."
+    }
+   ],
+   "hint": "Lấy nguyên hàm hai lần: gia tốc, vận tốc, quãng đường.",
+   "alt": "Khi $v(t)=0$ có nhiều nghiệm, lấy nghiệm dương nhỏ nhất."
+  },
+  {
+   "id": "nghi-le-5-ds3",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Dây đèn trang trí ở quảng trường",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Để trang trí đón năm mới, người ta dựng hai cột đèn cao 10 m ở hai góc đối diện của một sân hình chữ nhật và căng thẳng một dây đèn nối hai đỉnh cột. Chọn hệ trục $Oxyz$ (đơn vị trên mỗi trục là mét) với mặt phẳng $(Oxy)$ là mặt sân, hai đỉnh cột là $M(0;0;10)$ và $N(40;30;10).$ Tủ điện đặt tại góc sân $C(0;30;0).$ Coi dây đèn là đoạn thẳng $MN.$",
+   "s": [
+    {
+     "x": "Dây đèn dài 50 m.",
+     "a": true,
+     "why": "$\\overrightarrow{MN}=(40;30;0)$, $MN=\\sqrt{40^2+30^2}=50$ (m)."
+    },
+    {
+     "x": "Một lồng đèn treo trên dây tại điểm $K$ cách $M$ 20 m thì $K$ có tọa độ $(24;18;10).$",
+     "a": false,
+     "why": "$\\overrightarrow{MK}=\\dfrac{20}{50}\\overrightarrow{MN}=(16;12;0)$ nên $K(16;12;10).$ Điểm $(24;18;10)$ cách $M$ 30 m."
+    },
+    {
+     "x": "Khoảng cách từ $C$ đến điểm $K$ ở ý b) lớn hơn 27 m.",
+     "a": false,
+     "why": "$\\overrightarrow{CK}=(16;-18;10)$, $CK=\\sqrt{680}\\approx26{,}1$ (m)."
+    },
+    {
+     "x": "Dây điện nối thẳng từ $C$ đến một điểm bất kì trên dây đèn dài ít nhất 26 m.",
+     "a": true,
+     "why": "Điểm trên dây có dạng $E(40s;30s;10)$, $0\\le s\\le1.$ $CE^2=1600s^2+(30s-30)^2+100=2500(s-0{,}36)^2+676\\ge676$, nên $CE\\ge26$ (m), dấu bằng khi $s=0{,}36.$"
+    }
+   ],
+   "hint": "Điểm nằm trên đoạn $MN$ có dạng $\\overrightarrow{ME}=s\\overrightarrow{MN}$ với $0\\le s\\le1.$",
+   "alt": "Ý d) đưa về giá trị nhỏ nhất của hàm bậc hai."
+  },
+  {
+   "id": "nghi-le-5-ds4",
+   "t": "tf",
+   "topic": "Xác suất",
+   "dang": "11B29",
+   "tenDang": "Hai chuông báo thức độc lập",
+   "mang": "Thống kê – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Sợ hết lễ dậy trễ, Nam đặt hai chuông báo thức kêu cùng một giờ: chuông điện thoại đánh thức được Nam với xác suất 0,7, chuông đồng hồ đánh thức được Nam với xác suất 0,6. Hai chuông hoạt động độc lập với nhau. Nam dậy đúng giờ khi có ít nhất một chuông đánh thức được Nam.",
+   "s": [
+    {
+     "x": "Xác suất để cả hai chuông cùng đánh thức được Nam là 0,42.",
+     "a": true,
+     "why": "$0{,}7\\cdot0{,}6=0{,}42.$"
+    },
+    {
+     "x": "Xác suất để Nam dậy đúng giờ là 0,88.",
+     "a": true,
+     "why": "$1-0{,}3\\cdot0{,}4=0{,}88.$"
+    },
+    {
+     "x": "Xác suất để có đúng một chuông đánh thức được Nam là 0,58.",
+     "a": false,
+     "why": "$0{,}7\\cdot0{,}4+0{,}3\\cdot0{,}6=0{,}46.$ Còn 0,58 là xác suất để không phải cả hai chuông cùng thành công."
+    },
+    {
+     "x": "Nếu chỉ dùng loại chuông đồng hồ (xác suất 0,6, các chuông độc lập) thì 5 chuông là đủ để xác suất Nam dậy đúng giờ lớn hơn 0,99.",
+     "a": false,
+     "why": "$1-0{,}4^5=1-0{,}01024=0{,}98976\\lt0{,}99.$ Phải cần ít nhất 6 chuông."
+    }
+   ],
+   "hint": "“Ít nhất một” thì tính qua biến cố đối.",
+   "alt": "Ý d) sát nút, phải bấm máy đủ chữ số, đừng làm tròn sớm."
+  },
+  {
+   "id": "nghi-le-5-tln1",
+   "t": "sa",
+   "topic": "Hình học không gian",
+   "dang": "11B26",
+   "tenDang": "Khoảng cách giữa hai đường thẳng chéo nhau",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $3\\sqrt2$, $SA\\perp(ABCD)$ và $SA=8.$ Khoảng cách giữa hai đường thẳng $BD$ và $SC$ bằng bao nhiêu?",
+   "a": 2.4,
+   "steps": [
+    "$BD\\perp AC$ và $BD\\perp SA$ nên $BD\\perp(SAC)$, suy ra $BD\\perp OH.$ Vậy $OH$ là đoạn vuông góc chung.",
+    "$AC=6,$ $OC=3,$ $SC=\\sqrt{8^2+6^2}=10.$",
+    "$OH=OC\\cdot\\sin\\widehat{SCA}=3\\cdot\\dfrac8{10}=2{,}4.$ Đáp án: **2,4**."
+   ],
+   "hint": "$BD\\perp(SAC).$ Gọi $O$ là tâm đáy, kẻ $OH\\perp SC$ tại $H.$",
+   "alt": "4,8 là khoảng cách từ $A$ đến $SC$, gấp đôi khoảng cách từ $O.$"
+  },
+  {
+   "id": "nghi-le-5-tln2",
+   "t": "sa",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "12B5",
+   "tenDang": "Tốc độ tàu để chi phí nhỏ nhất",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một tàu du lịch chạy với tốc độ không đổi $v$ (km/h). Mỗi giờ, chi phí nhiên liệu tỉ lệ thuận với lập phương của tốc độ và bằng 40 nghìn đồng khi $v=10$; các chi phí khác là 640 nghìn đồng, không phụ thuộc tốc độ. Tàu nên chạy với tốc độ bao nhiêu km/h để tổng chi phí trên mỗi kilômét là nhỏ nhất?",
+   "a": 20,
+   "steps": [
+    "Chi phí nhiên liệu mỗi giờ là $kv^3$, $k\\cdot1000=40$ nên $k=0{,}04.$",
+    "Chi phí mỗi kilômét: $C(v)=\\dfrac{0{,}04v^3+640}v=0{,}04v^2+\\dfrac{640}v.$",
+    "$C^\\prime(v)=0{,}08v-\\dfrac{640}{v^2}=0\\Leftrightarrow v^3=8000\\Leftrightarrow v=20$, và $C^\\prime(v)$ đổi dấu từ âm sang dương. Đáp án: **20**."
+   ],
+   "hint": "Tính chi phí mỗi giờ trước, rồi chia cho $v$ để được chi phí mỗi kilômét.",
+   "alt": "Tối ưu chi phí mỗi giờ thì tàu cứ chạy thật chậm, không đúng yêu cầu."
+  },
+  {
+   "id": "nghi-le-5-tln3",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Số người ở quảng trường đêm giao thừa",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Đêm giao thừa, lúc 20 giờ ở một quảng trường có 500 người. Sau đó $t$ giờ ($0\\le t\\le6$), số người $N(t)$ ở quảng trường thay đổi với tốc độ $N^\\prime(t)=1200t-300t^2$ (người/giờ). Lúc đông nhất, quảng trường có bao nhiêu người?",
+   "a": 3700,
+   "steps": [
+    "$N(t)=600t^2-100t^3+500.$",
+    "$N^\\prime(t)=0$ khi $t=0$ hoặc $t=4$; $N$ tăng trên $(0;4)$, giảm trên $(4;6)$ nên đông nhất khi $t=4$, đúng 24 giờ.",
+    "$N(4)=9600-6400+500=3700.$ Đáp án: **3700**."
+   ],
+   "hint": "$N(t)$ là nguyên hàm của $N^\\prime(t)$ với $N(0)=500.$",
+   "alt": "Quên 500 người có sẵn sẽ ra 3200."
+  },
+  {
+   "id": "nghi-le-5-tln4",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B8",
+   "tenDang": "Dây đèn ngắn nhất qua một điểm trên trục",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Hai cột đèn đứng ở hai bên một lối đi thẳng. Chọn hệ trục $Oxyz$ (đơn vị trên mỗi trục là mét) với mặt phẳng $(Oxy)$ là mặt đất, trục $Ox$ chạy dọc lối đi, hai đỉnh cột là $P(1;3;4)$ và $Q(9;-6;8).$ Người ta căng một dây đèn từ $P$ xuống một chốt $M$ nằm trên trục $Ox$ rồi lên $Q.$ Dây đèn ngắn nhất dài bao nhiêu mét?",
+   "a": 17,
+   "steps": [
+    "$M(x;0;0)$: $MP=\\sqrt{(x-1)^2+5^2}$, $MQ=\\sqrt{(9-x)^2+10^2}.$",
+    "Xét $\\overrightarrow u=(x-1;5)$ và $\\overrightarrow v=(9-x;10)$: $MP+MQ=|\\overrightarrow u|+|\\overrightarrow v|\\ge|\\overrightarrow u+\\overrightarrow v|=\\sqrt{8^2+15^2}=17.$",
+    "Dấu bằng khi $\\dfrac{x-1}5=\\dfrac{9-x}{10}$, tức là $x=\\dfrac{11}3.$ Vậy dây ngắn nhất dài 17 m. Đáp án: **17**."
+   ],
+   "hint": "Với $M(x;0;0)$, tính $MP+MQ$ theo $x.$ Khoảng cách từ $P$ và $Q$ đến trục $Ox$ là hai số đẹp.",
+   "alt": "Lấy đối xứng qua mặt đất như bài quen thuộc sẽ sai, vì chốt chỉ nằm trên trục $Ox$ chứ không ở chỗ tùy ý trên mặt đất."
+  },
+  {
+   "id": "nghi-le-5-tln5",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "11B28",
+   "tenDang": "Xếp hàng có hai điều kiện",
+   "mang": "Thống kê – xác suất",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Ba bạn nam và ba bạn nữ xếp ngẫu nhiên thành một hàng ngang để chụp ảnh tất niên, trong đó có An (nam) và Bình (nữ). Tính xác suất để không có hai bạn nam nào đứng cạnh nhau, đồng thời An và Bình đứng cạnh nhau.",
+   "a": 0.1,
+   "steps": [
+    "Vị trí của ba bạn nam có thể là $\\{1;3;5\\},$ $\\{1;3;6\\},$ $\\{1;4;6\\},$ $\\{2;4;6\\}.$",
+    "Số cặp vị trí nam, nữ kề nhau lần lượt là $5;$ $4;$ $4;$ $5$, tổng cộng 18 cặp để đặt An và Bình.",
+    "Với mỗi cặp, xếp hai bạn nam còn lại có $2!$ cách, hai bạn nữ còn lại có $2!$ cách. Có $18\\cdot2!\\cdot2!=72$ cách.",
+    "$P=\\dfrac{72}{6!}=\\dfrac{72}{720}=0{,}1.$ Đáp án: **0,1**."
+   ],
+   "hint": "Liệt kê các cách chọn 3 vị trí không kề nhau cho nam trong 6 vị trí, rồi đếm các cặp nam, nữ kề nhau.",
+   "alt": "Buộc An với Bình thành một khối rồi xếp như thường sẽ dễ đếm sót hoặc đếm trùng, nên liệt kê vị trí cho chắc."
+  },
+  {
+   "id": "nghi-le-5-tln6",
+   "t": "sa",
+   "topic": "Thống kê",
+   "dang": "12B10",
+   "tenDang": "Tìm tần số ẩn rồi tính độ lệch chuẩn",
+   "mang": "Thống kê – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một câu lạc bộ ghi lại thời gian chạy bộ trong tuần của các thành viên trong bảng sau (đơn vị: giờ):<br><table class=\"qtb\"><tr><th>Thời gian (giờ)</th><th>Số người</th></tr><tr><th>[0; 2)</th><td>3</td></tr><tr><th>[2; 4)</th><td>$x$</td></tr><tr><th>[4; 6)</th><td>15</td></tr><tr><th>[6; 8)</th><td>10</td></tr></table><br>Biết thời gian chạy bộ trung bình là 4,6 giờ. Độ lệch chuẩn của mẫu số liệu ghép nhóm này bằng bao nhiêu giờ?<br>Mật mã ngày 5: đổi đáp số của 6 câu trả lời ngắn thành chữ theo bảng sau, đúng thứ tự câu.<br><table class=\"qtb mm\"><tr><td>0,1: H</td><td>0,2: M</td><td>1,8: A</td></tr><tr><td>2,4: D</td><td>3,24: I</td><td>4,8: T</td></tr><tr><td>10: E</td><td>15: G</td><td>17: N</td></tr><tr><td>20: A</td><td>3200: O</td><td>3700: U</td></tr></table>",
+   "a": 1.8,
+   "steps": [
+    "$\\dfrac{3\\cdot1+3x+15\\cdot5+10\\cdot7}{28+x}=4{,}6\\Leftrightarrow148+3x=128{,}8+4{,}6x\\Leftrightarrow x=12$, cỡ mẫu $n=40.$",
+    "$s^2=\\dfrac{3\\cdot1^2+12\\cdot3^2+15\\cdot5^2+10\\cdot7^2}{40}-4{,}6^2=24{,}4-21{,}16=3{,}24.$",
+    "$s=\\sqrt{3{,}24}=1{,}8$ (giờ). Đáp án: **1,8**."
+   ],
+   "hint": "Giá trị đại diện các nhóm là 1; 3; 5; 7. Dùng số trung bình để tìm $x$ trước.",
+   "alt": "3,24 là phương sai, phải lấy căn mới ra độ lệch chuẩn."
+  }
+ ]
+}
