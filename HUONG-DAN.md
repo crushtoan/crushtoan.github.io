@@ -273,13 +273,13 @@ Tải lại trang thì vẫn ở mục đang xem. Đang thi thì quay lại đú
 
 ## Rời trang khi đang thi
 
-Trước khi vào thi, web báo luật. Rời trang lần 1 thì web nhắc, lần 2 thì bài tự nộp và trang kết quả ghi "Rời trang 2 lần, đã tự nộp".
+Trước khi vào thi, web báo luật. Rời trang lần 1 và lần 2 thì web hiện lời nhắc của thầy Hoàng, lần 3 thì bài tự nộp và trang kết quả ghi "Rời trang 3 lần, đã tự nộp".
 
 - **Có tính**: chuyển tab, mở app khác, nghe điện thoại, tắt màn hình, đóng web rồi vào lại, thoát đề vào 10 rồi vào lại.
 - **Không tính**: tải lại trang, bấm Thêm ảnh ở đề vào 10 để chụp hoặc chọn ảnh, đề vào 10 đã hết giờ.
 - **Không phát hiện được**: em dùng máy khác, hoặc để cửa sổ khác bên cạnh mà trang thi vẫn hiện.
 - Web giữ màn hình sáng trong lúc thi (máy nào cho phép) để máy không tự tắt màn hình rồi bị tính.
-- Số lần cho phép là `ROI_TOI_DA` trong `index.html`. Đổi số này thì sửa cả lời báo luật trong `moiLam`, `nhacRoi`, `nopVi`.
+- Số lần cho phép là `ROI_TOI_DA` trong `index.html`. Đổi số này thì sửa cả lời báo luật trong `moiLam`, và `NHAC_ROI` phải có đủ một câu nhắc cho mỗi lần trước lần cuối. Muốn đổi câu nhắc cũng sửa ở `NHAC_ROI`.
 
 ## Tính điểm trung bình các môn
 
