@@ -309,6 +309,12 @@ body.exam-mode .app{padding-bottom:20px}
 .cat .ct{font-weight:800;font-size:19px;display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}
 .cat .ct span{font-size:30px;line-height:1}
 .cat p{margin:6px 0 14px;color:var(--mut);font-size:14px;flex:1}
+.mmde{margin:16px 0 4px;padding:14px 12px;border:2px dashed var(--acc);border-radius:14px;background:var(--accsoft);text-align:center;font-weight:400}.mmde b{display:block;font-size:18px;color:var(--acc);margin-bottom:4px}.mmde .qtb{margin-top:10px}.mmde .qtb td{background:var(--card);font-weight:700;font-size:16px}
+.mmk{border:3px solid var(--acc);background:var(--accsoft);text-align:center;grid-column:1/-1}.mmk h2{margin:0;color:var(--acc);font-size:22px}
+.mmo{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0 12px}.mmo>*{display:flex;flex-direction:column;align-items:center;width:48px;padding:0;border:0;background:none;color:var(--mut);font:inherit;font-size:12px}.mmo b{display:grid;place-items:center;width:48px;height:56px;border-radius:12px;background:var(--acc);color:light-dark(#fff,#2a0f08);font-size:32px;font-weight:800;margin-bottom:3px}.mmo button{cursor:pointer}.mmo button b{background:var(--card);color:var(--acc);border:2px dashed var(--acc)}
+.mmd{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}.mmd>*{flex:1 1 84px;min-height:52px;padding:6px 4px;border-radius:12px;border:2px dashed var(--line);background:var(--card);color:var(--mut);font:inherit;font-size:12px;text-align:center}.mmd button{cursor:pointer}.mmd b{display:block;font-size:16px;color:var(--mut);white-space:nowrap}.mmd .co{border:2px solid var(--ok);background:var(--oksoft)}.mmd .co b{color:var(--ok)}
+.mmx{margin:12px 0 4px;padding:16px 10px;border-radius:14px;background:var(--acc);color:light-dark(#fff,#2a0f08);font-size:22px;font-weight:800;line-height:1.35;text-align:center}.mmx span{display:block;margin-top:6px;font:700 28px/1.2 'Dancing Script',cursive}
+input.mmi{width:100%;box-sizing:border-box;margin-top:12px;padding:12px;border:2px solid var(--acc);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:24px;font-weight:800;letter-spacing:4px;text-align:center;text-transform:uppercase}
 .sub .it{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .sub .it:first-of-type{margin-top:10px}
 .sub .it.off .nm{color:var(--mut)}
@@ -1067,7 +1073,7 @@ const streak = () => { const days = new Set(history.map(h=>new Date(h.at).toDate
 /* ---------- Chọn kỳ thi ---------- */
 const CATS = [
  {k:'thpt', icon:'🎓', t:'THPT', s:'Luyện đề thi tốt nghiệp THPT', subs:[
-   {t:'5 ngày nghỉ lễ cùng Toán', s:'Lớp 12: ôn HK1 và nguyên hàm, câu nào cũng có bẫy', items:[1,2,3,4,5].map(k=>({exam:`nghi-le-${k}`}))},
+   {t:'5 ngày nghỉ lễ cùng Toán', s:'Lớp 12: ôn HK1 và nguyên hàm, câu nào cũng có bẫy', mm:1, items:[1,2,3,4,5].map(k=>({exam:`nghi-le-${k}`}))},
    {t:'Đề luyện theo cấu trúc BGD', s:'Đủ 3 phần: trắc nghiệm, đúng/sai, trả lời ngắn', items:[{exam:'tn25'},{t:'THPT QG – Đề luyện số 2', m:'22 câu · 90 phút'}]},
    {t:'Đề thi chính thức các năm', s:'Đề tốt nghiệp THPT các năm trước', items:[{exam:'tn2026-l2'},{exam:'tn2026'},{exam:'tn2025'},{t:'Đề minh họa của Bộ', m:'90 phút'}]},
    {t:'Luyện theo chuyên đề', s:'Ôn từng phần hay gặp trong đề thi', items:[{t:'Ứng dụng đạo hàm, khảo sát hàm số'},{t:'Nguyên hàm – tích phân'},{t:'Hình học Oxyz'},{t:'Xác suất – thống kê'}]}
@@ -1178,9 +1184,9 @@ function renderCat(cat, k){
   if(renderCat.k!==k){ renderCat.k = k; locTim = ''; }   // sang thư mục khác thì bỏ chữ đang tìm, vẫn giữ năm học
   $('#v-exams').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-cat="${catCha(k)||''}" style="padding:0 12px">‹ Quay lại</button></div>
   <h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>
-  <div class="pc-box pc-grid2">${cat.subs.map(s=>`<div class="card sub"><h2 style="margin-bottom:2px">${s.t}</h2><div class="meta">${s.s}</div>
+  <div class="pc-box pc-grid2">${cat.subs.map(s=>`<div class="card sub"><h2 style="margin-bottom:2px">${s.t}</h2><div class="meta">${s.s}</div>${s.mm?`<p class="small" style="margin:8px 0 0">🔐 Làm xong mỗi ngày sẽ có một mật mã. Mật mã ngày trước mở khoá ngày sau, đủ 5 ngày sẽ hiện câu thầy nhắn.</p>${mmDai()}`:''}
     ${s.loc && s.items.length>=LOC_TU ? locHtml(s.items.map(it=>EXAMS.find(x=>x.id===it.exam))) : ''}${s.items.map(it=>{ const e = it.exam && EXAMS.find(x=>x.id===it.exam);
-      if(e){ const b=caoNhatDe(e.id), them=EXAMS.filter(x=>x.cua===e.id); return `<div class="it${them.length?' co-them':''}" data-de="${e.id}"><div><div class="nm">${e.title}</div><div class="meta">${soCau(e)} câu · ${e.min} phút${b!==null?` · Cao nhất ${ghiD(b)}`:''}</div></div><button class="btn" data-exam="${e.id}">${b!==null?'Làm lại':'Làm bài'}</button>${them.map(x=>{ const c=caoNhatDe(x.id); return `<button class="btn ghost them" data-exam="${x.id}">Luyện thêm ${(x.title.match(/\((mã [^)]+)\)/)||['','mã khác'])[1]}${c!==null?` · Cao nhất ${ghiD(c)}`:''}</button>`; }).join('')}</div>`; }
+      if(e){ const b=caoNhatDe(e.id), them=EXAMS.filter(x=>x.cua===e.id); return `<div class="it${them.length?' co-them':''}" data-de="${e.id}"><div><div class="nm">${e.title}</div><div class="meta">${soCau(e)} câu · ${e.min} phút${b!==null?` · Cao nhất ${ghiD(b)}`:''}</div></div><button class="btn${mmKhoa(e.id)?' ghost':''}" data-exam="${e.id}">${mmKhoa(e.id)?'🔒 Mở khoá':b!==null?'Làm lại':'Làm bài'}</button>${them.map(x=>{ const c=caoNhatDe(x.id); return `<button class="btn ghost them" data-exam="${x.id}">Luyện thêm ${(x.title.match(/\((mã [^)]+)\)/)||['','mã khác'])[1]}${c!==null?` · Cao nhất ${ghiD(c)}`:''}</button>`; }).join('')}</div>`; }
       return `<div class="it off"><div><div class="nm">${it.t}</div>${it.m?`<div class="meta">${it.m}</div>`:''}</div><span class="tag">Sắp có</span></div>`; }).join('')}
   </div>`).join('')}</div>`;
   locDe();
@@ -1581,6 +1587,7 @@ function renderResult(){
     ${coTL(e)&&e.dapAn&&e.dapAn.nguon==='tu-giai'?'<p class="small muted" style="margin:8px 0 0">Đáp án do web tự giải, không phải đáp án công bố của trường.</p>':''}
     <button class="btn" style="margin-top:14px" data-card="exam">${ICON.share}Chia sẻ kết quả</button>
   </div>
+  ${mmNgay(e.id)?`<div class="card mmk" id="mmKhung">${mmKhung()}</div>`:''}
   <div id="huyHieu" style="display:contents"></div>
   ${sb&&!user?`<div class="card"><div class="nm">Lưu điểm này vào tài khoản?</div><p class="muted small" style="margin:2px 0 10px">Không bắt buộc. Điểm bài này gửi cho thầy Hoàng nhưng không kèm tên. Có tài khoản thì thầy biết là cậu, và đổi máy vẫn còn điểm.</p><button class="btn ghost block" data-acc="signup">Tạo tài khoản miễn phí</button></div>`:''}
   <div class="card">
@@ -1603,6 +1610,107 @@ function renderResult(){
   veDiem(); if(coTL(e)) tinhTL(e);
   math($('#v-result'));
 }
+
+/* ---------- Mật mã 5 ngày nghỉ lễ ----------
+   Mật mã ngày trước mở khoá ngày sau, đủ 5 mật mã thì hiện câu thầy nhắn. Mật mã là đáp số các câu trả lời ngắn đổi ra chữ.
+   Kho 'mm' của máy: {m:{ngày:1 nếu đã điền đúng}, x:{ngày:[câu trả lời ngắn đã xem lời giải để lấy chữ]}}.
+   Ngày nào em đã nộp bài hoặc đang làm dở thì không khoá lại nữa. Câu dưới đây chỉ mã hoá nhẹ cho khỏi lộ khi lướt mã, không phải khoá bí mật. */
+const MM_CHU = new TextDecoder().decode(Uint8Array.from(atob('VE/DgU58S0jDlE5HfEJBTyBHSeG7nHxDSMOKIEVNfMSQw4JVIE5IQQ=='), c=>c.charCodeAt(0))).split('|');
+const mmTron = t => String(t).normalize('NFD').toUpperCase().replace(/Đ/g,'D').replace(/[^A-Z]/g,'');
+const mmNgay = id => { const m = /^nghi-le-([1-5])$/.exec(id); return m ? Number(m[1]) : 0; };
+let mmKho = {m:{}, x:{}, ...store.get('mm', {})};
+const mmLuu = () => store.set('mm', mmKho);
+const mmKhoa = id => { const n = mmNgay(id); return n>1 && !mmKho.m[n-1] && !history.some(h=>h.id===id) && (store.get('thi',null)||{}).id!==id; };
+const MM_NOI = 'Tự tin nỗ lực, đại học không xa!';   // câu nối vần sau khi đủ 5 mật mã
+const mmCau = () => `<div class="mmx">🎉 ${MM_CHU.join(' ')}<span>${MM_NOI.replace(', ',',<br>')}</span></div>`;
+// Năm ô mật mã đã gom được, ô trống thì bấm vào để điền
+function mmDai(){
+  return MM_CHU.every((t,k)=>mmKho.m[k+1])
+    ? `${mmCau()}<button class="btn block" style="margin-top:8px" data-mmthe>${ICON.share}Lưu ảnh, khoe bạn bè</button>`
+    : `<div class="mmd">${MM_CHU.map((t,k)=>mmKho.m[k+1]?`<div class="co">Ngày ${k+1}<b>${t}</b></div>`:`<button data-mmdien="${k+1}" aria-label="Điền mật mã ngày ${k+1}">Ngày ${k+1}<b>${'?'.repeat(mmTron(t).length)}</b></button>`).join('')}</div>`;
+}
+// Khung mật mã ở trang kết quả: câu đúng thì hiện chữ, câu sai thì phải mở lời giải câu đó mới hiện
+function mmKhung(){
+  const {e,g} = lastRes, n = mmNgay(e.id); if(!n) return '';
+  const chu = mmTron(MM_CHU[n-1]), xem = mmKho.x[n]||[], o = e.qs.map((q,k)=>({q,k})).filter(x=>x.q.t==='sa').map((x,j)=>({k:x.k, j, c:chu[j], mo:g[x.k].ok || xem.includes(j)}));
+  const thieu = o.filter(x=>!x.mo).length;
+  return `<h2>🔐 Mật mã ngày ${n}</h2>
+    <div class="mmo">${o.map(x=>x.mo?`<span><b>${x.c}</b>câu ${x.k+1}</span>`:`<button data-mmo="${x.j}" data-cau="${x.k}" aria-label="Câu ${x.k+1} chưa đúng, xem lời giải để mở chữ"><b>?</b>câu ${x.k+1}</button>`).join('')}</div>
+    <p style="margin:0;font-weight:600">${thieu?`Còn ${thieu} ô chưa mở vì câu đó chưa đúng. Em chạm vào ô <b>?</b>, đọc lời giải xong là lấy được chữ.`:n<5?`Em chép mật mã này ra giấy nha! Phải điền đúng thì mới mở được ngày ${n+1}.`:MM_CHU.every((t,k)=>mmKho.m[k+1])?'Em làm trọn 5 ngày rồi, giỏi lắm!':'Mật mã cuối rồi đó! Em điền vào ô Ngày 5 bên dưới để xem trọn câu thầy nhắn.'}</p>
+    ${thieu||n===5||!mmKhoa('nghi-le-'+(n+1))?'':`<button class="btn block" style="margin-top:12px" data-exam="nghi-le-${n+1}">Điền mật mã, mở ngày ${n+1}</button>`}
+    ${mmDai()}`;
+}
+function mmXem(j, k){
+  const q = lastRes.e.qs[k];
+  modal(`<h2>Lời giải câu ${k+1}</h2>${xemCauHtml(q, lastRes.ans[k])}<div class="row"><button class="btn plain" data-close>Để sau</button><button class="btn" data-mmlay="${j}">Lấy chữ</button></div>`);
+}
+function mmLay(j){
+  const n = mmNgay(lastRes.e.id); mmKho.x[n] = [...new Set([...(mmKho.x[n]||[]), j])]; mmLuu(); closeModal(); mmVe();
+}
+function mmVe(){ const k = $('#mmKhung'); if(k && lastRes && lastRes.g) k.innerHTML = mmKhung(); if($('#v-exams').classList.contains('on')) renderExams(); }
+// Hỏi mật mã ngày n. Có de là đang mở khoá đề đó, điền đúng thì vào luôn lời mời làm bài.
+function mmHoi(n, de){
+  const id = 'nghi-le-'+n, h = history.find(x=>x.id===id), xem = h && baiLam[keyTL(h)];
+  modal(`<h2>🔐 ${de?`Ngày ${n+1} đang khoá`:`Điền mật mã ngày ${n}`}</h2><p class="muted" style="margin:0">${de?`Em điền mật mã ngày ${n} để mở. `:''}Mật mã hiện ở trang kết quả sau khi em nộp bài ngày ${n}. Không cần gõ dấu.</p>
+   <input class="mmi" id="mmi" data-n="${n}" data-de="${de||''}" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Mật mã ngày ${n}"><p id="mmLoi" role="alert" style="margin:8px 0 0;color:var(--bad);font-weight:600"></p>
+   <div class="row"><button class="btn plain" ${xem?`data-xembai="${esc(keyTL(h))}"`:`data-exam="${id}"`}>${xem?'Xem lại':h?'Làm lại':'Làm'} ngày ${n}</button><button class="btn" id="mmMo">${de?'Mở khoá':'Xong'}</button></div>`);
+  $('#mmi').focus();
+}
+function mmThu(){
+  const i = $('#mmi'), n = Number(i.dataset.n), de = i.dataset.de, t = mmTron(i.value);
+  if(t!==mmTron(MM_CHU[n-1])){ $('#mmLoi').textContent = t ? 'Chưa đúng rồi. Em dò lại từng chữ nha!' : 'Em điền mật mã vào ô trên nha.'; i.focus(); return; }
+  mmKho.m[n] = 1; mmLuu(); closeModal(); mmVe();
+  if(MM_CHU.every((x,k)=>mmKho.m[k+1])) mmThe();
+  else if(de) moiLam(EXAMS.find(x=>x.id===de));
+}
+// Thẻ ảnh 1080×1350 của câu hoàn chỉnh, để lưu về máy hoặc chia sẻ
+async function mmVeThe(){
+  const F = (w,s) => `${w} ${s}px "Be Vietnam Pro",sans-serif`, V = s => `700 ${s}px "Dancing Script",cursive`;
+  try{ await Promise.all([F(800,80),F(600,40),V(90)].map(f=>document.fonts.load(f,'TOÁN Giờ ậế'))); }catch(e){}
+  const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
+  const x = cv.getContext('2d'), nen = x.createLinearGradient(0,0,1080,1350); nen.addColorStop(0,'#f2522e'); nen.addColorStop(1,'#b3261e');
+  x.fillStyle = nen; x.fillRect(0,0,1080,1350);
+  x.fillStyle = 'rgba(255,255,255,.08)'; [[990,110,300],[50,1250,270]].forEach(([a,b,r])=>{ x.beginPath(); x.arc(a,b,r,0,7); x.fill(); });
+  x.fillStyle = 'rgba(255,255,255,.75)'; ['∫','π','√','Σ','∞'].forEach((k,i)=>{ x.save(); x.translate([110,900,60,960,800][i],[150,205,1315,1310,110][i]); x.rotate([-.2,.2,.15,-.15,.1][i]); x.font = F(600,72); x.fillText(k,0,0); x.restore(); });
+  x.fillStyle = '#fff'; x.beginPath(); x.roundRect(70,250,940,850,56); x.fill();
+  x.save(); x.translate(400,110); x.scale(7,7);   // Crush ngồi trên mép thẻ
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(20,20,20.6,0,7); x.fill();
+  x.fillStyle = '#2453d8'; x.beginPath(); x.arc(20,20,19,0,7); x.fill();
+  x.fillStyle = '#fff'; x.fill(new Path2D('M9 21a11 11 0 0 0 22 0')); [14.5,25.5].forEach(a=>{ x.beginPath(); x.arc(a,15.5,2.6,0,7); x.fill(); });
+  x.restore();
+  x.textAlign = 'center';
+  const chu = (t,y,font,mau,max=860) => { let c = font[1]; x.font = font[0](c); while(x.measureText(t).width>max) x.font = font[0](--c); x.fillStyle = mau; x.fillText(t,540,y); };
+  const dam = c => F(800,c), vua = c => F(600,c), [n1,n2] = MM_NOI.split(', ');
+  chu('Tớ đã mở đủ 5 mật mã nghỉ lễ',480,[vua,38],'#5b6272');
+  chu(MM_CHU.slice(0,3).join(' '),610,[dam,96],'#f2522e'); chu(MM_CHU.slice(3).join(' '),725,[dam,96],'#f2522e');
+  x.fillStyle = '#f2522e'; x.fillRect(480,785,120,6);
+  chu(n1+',',905,[V,104],'#2453d8'); chu(n2,1020,[V,104],'#2453d8');
+  chu('Ôn thi Toán miễn phí cùng tớ nha',1190,[dam,46],'#fff'); chu(NHA.ten,1258,[vua,42],'rgba(255,255,255,.92)');
+  return new Promise(ok=>cv.toBlob(ok,'image/png'));
+}
+let mmAnh = null;   // {src, file}: file chỉ có khi máy gửi được ảnh
+const mmLink = () => location.origin+'/?muc=thpt';
+async function mmThe(){
+  const blob = await mmVeThe(), giu = inChatApp || isIOS;
+  if(mmAnh) URL.revokeObjectURL(mmAnh.src);
+  const file = blob && new File([blob],'mat-ma-crush-toan.png',{type:'image/png'});
+  mmAnh = blob && {src:URL.createObjectURL(blob), file:navigator.canShare && navigator.canShare({files:[file]}) ? file : null};
+  modal(`<h2>Đủ 5 mật mã rồi! 🎉</h2>${mmAnh?`<img class="card-img" src="${mmAnh.src}" alt="${esc(MM_CHU.join(' ')+'. '+MM_NOI)}">`:mmCau()}
+    ${mmAnh&&giu?'<p class="small muted" style="margin:8px 0 0">Nhấn giữ vào ảnh để lưu.</p>':''}
+    ${mmAnh?`<div class="row">${giu?'':'<button class="btn ghost" data-mmanh="luu">Lưu ảnh</button>'}${mmAnh.file?'<button class="btn" data-mmanh="gui">Chia sẻ ảnh</button>':''}</div>`:''}
+    <button class="btn block" style="margin-top:10px;background:#1877f2;color:#fff" data-mmanh="fb">Đăng link web lên Facebook</button>
+    <p class="small muted" style="margin:8px 0 0">${mmAnh&&mmAnh.file?'Muốn đăng cả ảnh thì bấm Chia sẻ ảnh rồi chọn Facebook.':'Muốn đăng cả ảnh thì em lưu ảnh rồi thêm vào bài đăng.'}</p>
+    <button class="btn plain block" style="margin-top:10px" data-close>Đóng</button>`);
+}
+async function mmGui(k){
+  if(k==='fb'){ window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(mmLink()),'_blank','noopener'); return; }
+  if(k==='gui'){ try{ await navigator.share({files:[mmAnh.file], text:`${MM_CHU.join(' ')}. ${MM_NOI} ${mmLink()}`}); }catch(e){ if(e.name!=='AbortError') toast('Máy chưa gửi được ảnh. Em lưu ảnh rồi đăng nha.'); } return; }
+  const a = document.createElement('a'); a.href = mmAnh.src; a.download = 'mat-ma-crush-toan.png'; a.click();
+}
+document.addEventListener('click', ev => { const b = ev.target.closest('button'); if(!b) return; const d = b.dataset;
+  if(d.mmthe!==undefined){ mmThe(); return; } if(d.mmanh){ mmGui(d.mmanh); return; }
+  if(b.id==='mmMo') mmThu(); else if(d.mmdien) mmHoi(Number(d.mmdien)); else if(d.mmo) mmXem(Number(d.mmo), Number(d.cau)); else if(d.mmlay) mmLay(Number(d.mmlay)); });
+document.addEventListener('keydown', ev => { if(ev.key==='Enter' && ev.target.id==='mmi'){ ev.preventDefault(); mmThu(); } });
 
 /* ---------- Báo lỗi đề ----------
    Học sinh gửi sau khi nộp bài, không cần đăng nhập. api/bao-loi.js lưu vào kho và gửi thư cho thầy.
@@ -2090,6 +2198,7 @@ async function openFromLink(){
 }
 // Lời mời trước khi thi, có luật rời trang. Đồng hồ chỉ chạy khi em bấm Bắt đầu.
 function moiLam(e, moi){
+  if(mmKhoa(e.id)){ mmHoi(mmNgay(e.id)-1, e.id); return; }
   modal(`<h2>${e.title}</h2><p class="muted" style="margin:0">${e.sub}. ${soCau(e)} câu, ${e.min} phút.</p>
    <div class="luat"><b>Đang thi thì đừng rời trang nha</b><ul><li>Lần 1, lần 2: thầy Hoàng nhắc em.</li><li>Lần 3: bài tự nộp với những ${e.kind==='ts10'?'ảnh đã thêm':'câu đã làm'}.</li></ul>Chuyển tab, mở app khác, nghe điện thoại hay tắt màn hình đều tính. Em bật Không làm phiền trước khi làm.${e.kind==='ts10'?' Lúc bấm Thêm ảnh để chụp hoặc chọn ảnh thì không tính.':''}</div>
    <div class="row"><button class="btn plain" data-close>Để sau</button><button class="btn" data-vao="${e.id}" ${moi?'data-moi="1"':''}>Bắt đầu</button></div>`);
