@@ -313,6 +313,7 @@ body.exam-mode .app{padding-bottom:20px}
 .sub .it:first-of-type{margin-top:10px}
 .sub .it.off .nm{color:var(--mut)}
 .sub .it .btn{flex:none}
+.sub .it.co-them{flex-wrap:wrap}.sub .it.co-them>div{flex:1 1 0;min-width:0}.sub .it .btn.them{flex:1 0 100%}
 .sub .it[hidden],.loc [hidden]{display:none}
 .loc{margin:12px 0 2px}.loc input{display:block;width:100%;min-height:46px;margin-bottom:10px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font-size:16px}
 .loc .chips{flex-wrap:wrap}.loc .chip{min-height:44px;padding:0 14px}.loc .kq{margin:8px 0 0}.loc .btn{margin-top:8px}
@@ -828,8 +829,9 @@ const LOCKED = [
 ['#1d4ed8','#0f766e','#b45309','#7c3aed','#be123c','#0369a1'].forEach((color,k)=>EXAMS.push({id:`vact${k+1}`, kind:'vact', grade:12, ki:2, color, title:`V-ACT – Đề luyện số ${k+1}`, sub:'Phần Toán học', min:40, n:30, file:`/de/vact-${k+1}.json`, qs:[]}));
 /* Đề HSA: 35 câu trắc nghiệm, 15 câu điền đáp án là số nguyên hoặc phân số tối giản (q.ps là phân số viết dạng 'a/b'); câu 45–50 là hai chùm ba câu. */
 ['#178a52','#1d4ed8','#b45309','#7c3aed','#be123c'].forEach((color,k)=>EXAMS.push({id:`hsa-de${k+1}`, kind:'hsa', grade:12, ki:2, color, title:`HSA – Đề luyện số ${k+1}`, sub:'Toán học và xử lí số liệu', min:75, n:50, file:`/de/hsa-${k+1}.json`, qs:[]}));
-/* 52 đề cuối kì 1 chính thức. Đề gốc còn phần tự luận (tuLuan trong tệp đề): máy không chấm, sau khi nộp bài học sinh xem lời giải rồi tự chấm. Cuối mỗi dòng là điểm tự luận của đề, rồi đến số câu máy chấm nếu khác 18. */
-for(const [id, grade, color, title, sub, diemTL, n=18] of [
+/* 52 đề cuối kì 1 chính thức. Đề gốc còn phần tự luận (tuLuan trong tệp đề): máy không chấm, sau khi nộp bài học sinh xem lời giải rồi tự chấm. Cuối mỗi dòng là điểm tự luận của đề, rồi đến số câu máy chấm nếu khác 18.
+   Mã đề khác của cùng một đề thì ghi thêm mã đề chính ở cuối dòng: đề đó không đứng thành dòng riêng mà là nút "Luyện thêm" trong dòng đề chính. */
+for(const [id, grade, color, title, sub, diemTL, n=18, cua] of [
  ['ct10-lqd-2627', 10, '#1d4ed8', 'CK1 Toán 10 – Chuyên Lê Quý Đôn 2026–2027', 'Đề chính thức, mã 102 · THPT chuyên Lê Quý Đôn, Đà Nẵng', 3],
  ['ct10-tkh-2627', 10, '#0f766e', 'CK1 Toán 10 – THPT Thanh Khê 2026–2027', 'Đề chính thức, mã 0004 · THPT Thanh Khê, Đà Nẵng', 3],
  ['ct10-pct-2627', 10, '#7c3aed', 'CK1 Toán 10 – THPT Phan Châu Trinh 2026–2027', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 2.5],
@@ -866,6 +868,7 @@ for(const [id, grade, color, title, sub, diemTL, n=18] of [
  ['ct12-tp-2627', 12, '#b45309', 'CK1 Toán 12 – THPT Trần Phú 2026–2027', 'Đề chính thức, mã 223 · THPT Trần Phú, Đà Nẵng', 3],
  ['ct12-tph-2627', 12, '#4d7c0f', 'CK1 Toán 12 – THPT Thái Phiên 2026–2027', 'Đề chính thức, mã 246 · THPT Thái Phiên, Đà Nẵng', 3],
  ['ct12-pct-2627', 12, '#7c3aed', 'CK1 Toán 12 – THPT Phan Châu Trinh 2026–2027', 'Đề chính thức, mã 431 · THPT Phan Châu Trinh, Đà Nẵng', 1.5, 19],
+ ['ct12-pct-2627-223', 12, '#7c3aed', 'CK1 Toán 12 – THPT Phan Châu Trinh (mã 223) 2026–2027', 'Đề chính thức, mã 223 · THPT Phan Châu Trinh, Đà Nẵng', 1.5, 19, 'ct12-pct-2627'],
  ['ct12-hva-2627', 12, '#f2522e', 'CK1 Toán 12 – THPT Hòa Vang 2026–2027', 'Đề chính thức, mã 485 · THPT Hòa Vang, Đà Nẵng', 3],
  ['ct12-nh-2627', 12, '#0f766e', 'CK1 Toán 12 – THPT Nguyễn Hiền 2026–2027', 'Đề chính thức, mã 126 · THPT Nguyễn Hiền, Đà Nẵng', 3],
  ['ct12-nvt-2627', 12, '#0d9488', 'CK1 Toán 12 – THPT Nguyễn Văn Thoại 2026–2027', 'Đề chính thức, mã 917 · THPT Nguyễn Văn Thoại, Đà Nẵng', 3],
@@ -882,7 +885,7 @@ for(const [id, grade, color, title, sub, diemTL, n=18] of [
  ['ct12-nth-2425', 12, '#a21caf', 'CK1 Toán 12 – THPT Núi Thành 2024–2025', 'Đề chính thức, mã 101 · THPT Núi Thành, Đà Nẵng', 2],
  ['ct12-ltt-2425', 12, '#15803d', 'CK1 Toán 12 – Chuyên Lê Thánh Tông 2024–2025', 'Đề chính thức, mã 135 · THPT chuyên Lê Thánh Tông, Đà Nẵng', 2, 22],
  ['ct12-cva-2425', 12, '#b45309', 'CK1 Toán 12 – THPT Chu Văn An 2024–2025', 'Đề chính thức, mã 001 · THPT Chu Văn An, Đà Nẵng', 3],
-]) EXAMS.push({id, kind:'ck', grade, ki:1, color, title, sub, min:90, n, bo:'ct', diemTL, file:`/de/${id}.json`, qs:[]});
+]) EXAMS.push({id, kind:'ck', grade, ki:1, color, title, sub, min:90, n, bo:'ct', diemTL, cua, file:`/de/${id}.json`, qs:[]});
 /* 3 đề tốt nghiệp THPT chính thức của Bộ: 12 câu Phần I, 4 câu Phần II, 6 câu Phần III, chấm theo thang của Bộ. */
 [['tn2026-l2','#b45309','Đề chính thức TN THPT 2026 – Lần 2','Đề của Bộ GD&ĐT, mã 0110, thi lại tại điểm thi THPT chuyên Tuyên Quang'],
  ['tn2026','#0f766e','Đề chính thức TN THPT 2026','Đề của Bộ GD&ĐT, mã 0101'],
@@ -1078,7 +1081,7 @@ const CATS = [
 /* Kiểm tra định kỳ: Lớp → Học kì → Giữa kì / Cuối kì. Cuối kì chia tiếp thành 2 mục.
    Đề tự vào đúng chỗ theo kind ('gk' | 'ck'), grade, ki của đề trong EXAMS; đề thi chính thức thì ghi thêm bo:'ct'. */
 const KY = [1,2].flatMap(ki=>[{k:'gk'+ki, kind:'gk', ki, t:'Giữa kì '+ki}, {k:'ck'+ki, kind:'ck', ki, t:'Cuối kì '+ki}]);
-const deKy = (g,p) => EXAMS.filter(e=>e.grade===g && e.kind===p.kind && e.ki===p.ki);
+const deKy = (g,p) => EXAMS.filter(e=>e.grade===g && e.kind===p.kind && e.ki===p.ki && !e.cua);
 const mucKy = (g,p) => { const ds = deKy(g,p), it = l => l.length ? l.map(e=>({exam:e.id})) : [{t:'Chưa có đề'}];
   return p.kind==='gk' ? [{t:'Đề luyện '+p.t.toLowerCase(), s:'Toán '+g, items:it(ds)}] : [
     {t:'Bộ đề phủ dạng thi', s:'Đủ các dạng hay gặp trong đề '+p.t.toLowerCase(), items:it(ds.filter(e=>e.bo!=='ct'))},
@@ -1169,7 +1172,7 @@ function renderCat(cat, k){
   <h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>
   <div class="pc-box pc-grid2">${cat.subs.map(s=>`<div class="card sub"><h2 style="margin-bottom:2px">${s.t}</h2><div class="meta">${s.s}</div>
     ${s.loc && s.items.length>=LOC_TU ? locHtml(s.items.map(it=>EXAMS.find(x=>x.id===it.exam))) : ''}${s.items.map(it=>{ const e = it.exam && EXAMS.find(x=>x.id===it.exam);
-      if(e){ const b=caoNhatDe(e.id); return `<div class="it" data-de="${e.id}"><div><div class="nm">${e.title}</div><div class="meta">${soCau(e)} câu · ${e.min} phút${b!==null?` · Cao nhất ${ghiD(b)}`:''}</div></div><button class="btn" data-exam="${e.id}">${b!==null?'Làm lại':'Làm bài'}</button></div>`; }
+      if(e){ const b=caoNhatDe(e.id), them=EXAMS.filter(x=>x.cua===e.id); return `<div class="it${them.length?' co-them':''}" data-de="${e.id}"><div><div class="nm">${e.title}</div><div class="meta">${soCau(e)} câu · ${e.min} phút${b!==null?` · Cao nhất ${ghiD(b)}`:''}</div></div><button class="btn" data-exam="${e.id}">${b!==null?'Làm lại':'Làm bài'}</button>${them.map(x=>{ const c=caoNhatDe(x.id); return `<button class="btn ghost them" data-exam="${x.id}">Luyện thêm ${(x.title.match(/\((mã [^)]+)\)/)||['','mã khác'])[1]}${c!==null?` · Cao nhất ${ghiD(c)}`:''}</button>`; }).join('')}</div>`; }
       return `<div class="it off"><div><div class="nm">${it.t}</div>${it.m?`<div class="meta">${it.m}</div>`:''}</div><span class="tag">Sắp có</span></div>`; }).join('')}
   </div>`).join('')}</div>`;
   locDe();
