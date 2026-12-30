@@ -271,6 +271,16 @@ Danh sách này là `const MUC` trong `index.html`. Link đã gửi đi rồi th
 
 Tải lại trang thì vẫn ở mục đang xem. Đang thi thì quay lại đúng câu, giữ các câu đã chọn. Đồng hồ tính theo mốc hết giờ nên không dừng khi tải lại, đóng web hay tắt màn hình. Lỡ đóng web thì lần sau mở, web hỏi có làm tiếp bài dở không.
 
+## Rời trang khi đang thi
+
+Trước khi vào thi, web báo luật. Rời trang lần 1 thì web nhắc, lần 2 thì bài tự nộp và trang kết quả ghi "Rời trang 2 lần, đã tự nộp".
+
+- **Có tính**: chuyển tab, mở app khác, nghe điện thoại, tắt màn hình, đóng web rồi vào lại, thoát đề vào 10 rồi vào lại.
+- **Không tính**: tải lại trang, bấm Thêm ảnh ở đề vào 10 để chụp hoặc chọn ảnh, đề vào 10 đã hết giờ.
+- **Không phát hiện được**: em dùng máy khác, hoặc để cửa sổ khác bên cạnh mà trang thi vẫn hiện.
+- Web giữ màn hình sáng trong lúc thi (máy nào cho phép) để máy không tự tắt màn hình rồi bị tính.
+- Số lần cho phép là `ROI_TOI_DA` trong `index.html`. Đổi số này thì sửa cả lời báo luật trong `moiLam`, `nhacRoi`, `nopVi`.
+
 ## Tính điểm trung bình các môn
 
 Học sinh chọn lớp (6 đến 12), cấp 3 chọn thêm 4 môn, rồi nhập điểm đã có và điểm dự đoán. Web tính điểm trung bình từng môn, điểm trung bình các môn, mức học tập và cho biết các cột còn lại cần bao nhiêu điểm.
