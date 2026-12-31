@@ -1,0 +1,574 @@
+{
+ "id": "ck2-10-nth-2526",
+ "kind": "ck",
+ "grade": 10,
+ "ki": 2,
+ "color": "#b45309",
+ "title": "CK2 Toán 10 – THPT Núi Thành 2025–2026",
+ "sub": "Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Núi Thành, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "1001",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án theo hướng dẫn chấm của trường, lời giải chi tiết do lớp học biên soạn và đã đối chiếu, khớp hết."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ck2-10-nth-2526-tn1",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Nhận dạng phương trình chính tắc elip",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phương trình nào sau đây là phương trình chính tắc của elip?",
+   "o": [
+    "$\\dfrac{x^2}{25}-\\dfrac{y^2}4=1.$",
+    "$\\dfrac{x^2}4+\\dfrac{y^2}{25}=1.$",
+    "$\\dfrac{x^2}{25}+\\dfrac{y^2}4=1.$",
+    "$\\dfrac{x^2}{25}+\\dfrac{y^2}4=0.$"
+   ],
+   "a": 2,
+   "hint": "Phương trình chính tắc của elip: $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$ với ${a\\gt b\\gt0}.$",
+   "steps": [
+    "Phương án C có ${a^2=25\\gt b^2=4}$ nên đúng dạng chính tắc. Chọn **C**."
+   ],
+   "alt": "Bẫy: B cũng là elip nhưng ${a^2=4\\lt b^2=25}$ (trục lớn nằm trên $Oy),$ không phải dạng chính tắc. A là hypebol."
+  },
+  {
+   "id": "ck2-10-nth-2526-tn2",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B17",
+   "tenDang": "Điều kiện tam thức luôn âm",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tam thức bậc hai $f(x)=ax^2+bx+c$ ${(a\\ne0)}$ có ${Δ=b^2-4ac}.$ Điều kiện để ${f(x)\\lt0},$ ${∀x\\in\\mathbb{R}}$ là",
+   "o": [
+    "${a\\lt0}$ và ${Δ\\lt0}.$",
+    "${a\\lt0}$ và ${Δ\\le0}.$",
+    "${a\\gt0}$ và ${Δ\\le0}.$",
+    "${a\\gt0}$ và ${Δ\\lt0}.$"
+   ],
+   "a": 0,
+   "hint": "$f(x)$ cùng dấu $a$ với mọi $x$ khi nào?",
+   "steps": [
+    "${f(x)\\lt0}$ với mọi $x$ khi ${a\\lt0}$ và ${Δ\\lt0}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: chọn B. Khi ${Δ=0}$ thì ${f(x)=0}$ tại nghiệm kép nên không \"luôn âm\"."
+  },
+  {
+   "id": "ck2-10-nth-2526-tn3",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Tọa độ đỉnh parabol",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tọa độ đỉnh của parabol $(P):y=x^2-4x+3$ là",
+   "o": [
+    "$I(2;1).$",
+    "$I(-2;1).$",
+    "$I(-2;-1).$",
+    "$I(2;-1).$"
+   ],
+   "a": 3,
+   "hint": "Hoành độ đỉnh $x=-\\dfrac b{2a}.$",
+   "steps": [
+    "$x=-\\dfrac{-4}{2}=2,$ $y=4-8+3=-1.$ Đỉnh $I(2;-1).$ Chọn **D**."
+   ],
+   "alt": "Bẫy: quên đổi dấu nên ra ${x=-2}.$"
+  },
+  {
+   "id": "ck2-10-nth-2526-tn4",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Điểm thuộc đường thẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ điểm nào sau đây thuộc đường thẳng ${Δ:2x-y+7=0}?$",
+   "o": [
+    "$(1;5).$",
+    "$(1;9).$",
+    "$(3;0).$",
+    "$(0;-7).$"
+   ],
+   "a": 1,
+   "hint": "Thay tọa độ vào phương trình, điểm nào cho $0$ thì thuộc.",
+   "steps": [
+    "$(1;9){:}$ ${2-9+7=0}$ nên điểm này thuộc $Δ.$ Chọn **B**."
+   ],
+   "alt": "$(0;-7){:}$ $0+7+7=14\\ne0.$ Bẫy: nhầm dấu khi chuyển vế (${y=2x+7}$ nên ${x=0}$ cho ${y=7}).$"
+  },
+  {
+   "id": "ck2-10-nth-2526-tn5",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Nhận dạng hàm số bậc hai từ đồ thị",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Đồ thị như hình dưới là của hàm số nào trong các hàm số sau đây?",
+   "fig": "<svg viewBox=\"0 0 240 212\" width=\"240\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"20\" y1=\"206\" x2=\"20\" y2=\"3\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"49\" y1=\"206\" x2=\"49\" y2=\"3\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"78\" y1=\"206\" x2=\"78\" y2=\"3\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"107\" y1=\"206\" x2=\"107\" y2=\"3\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"136\" y1=\"206\" x2=\"136\" y2=\"3\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"165\" y1=\"206\" x2=\"165\" y2=\"3\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"194\" y1=\"206\" x2=\"194\" y2=\"3\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"223\" y1=\"206\" x2=\"223\" y2=\"3\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"20\" y1=\"206\" x2=\"223\" y2=\"206\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"20\" y1=\"177\" x2=\"223\" y2=\"177\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"20\" y1=\"148\" x2=\"223\" y2=\"148\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"20\" y1=\"119\" x2=\"223\" y2=\"119\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"20\" y1=\"90\" x2=\"223\" y2=\"90\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"20\" y1=\"61\" x2=\"223\" y2=\"61\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"20\" y1=\"32\" x2=\"223\" y2=\"32\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"20\" y1=\"3\" x2=\"223\" y2=\"3\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><path d=\"M231.7 90 L222.7 93.4 L222.7 86.6Z\" fill=\"currentColor\"/><line x1=\"14.2\" y1=\"90\" x2=\"222.7\" y2=\"90\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M78 3 L81.4 12 L74.6 12Z\" fill=\"currentColor\"/><line x1=\"78\" y1=\"208.9\" x2=\"78\" y2=\"12\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"227.7\" y=\"107\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"66\" y=\"12\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"69\" y=\"104\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M37.4 10 L39.7 20.9 L42 31.5 L44.4 41.7 L46.7 51.5 L49 61 L51.3 70.1 L53.6 78.8 L56 87.2 L58.3 95.2 L60.6 102.8 L62.9 110 L65.2 116.9 L67.6 123.4 L69.9 129.5 L72.2 135.2 L74.5 140.6 L76.8 145.6 L79.2 150.3 L81.5 154.5 L83.8 158.4 L86.1 162 L88.4 165.1 L90.8 167.9 L93.1 170.3 L95.4 172.4 L97.7 174 L100 175.3 L102.4 176.3 L104.7 176.8 L107 177 L109.3 176.8 L111.6 176.3 L114 175.3 L116.3 174 L118.6 172.4 L120.9 170.3 L123.2 167.9 L125.6 165.1 L127.9 162 L130.2 158.4 L132.5 154.5 L134.8 150.3 L137.2 145.6 L139.5 140.6 L141.8 135.2 L144.1 129.5 L146.4 123.4 L148.8 116.9 L151.1 110 L153.4 102.8 L155.7 95.2 L158 87.2 L160.4 78.8 L162.7 70.1 L165 61 L167.3 51.5 L169.6 41.7 L172 31.5 L174.3 20.9 L176.6 10\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><text x=\"49\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"107\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"136\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"165\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"194\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">4</text><text x=\"72\" y=\"37\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"72\" y=\"66\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"72\" y=\"124\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"72\" y=\"153\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">−2</text><text x=\"72\" y=\"182\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">−3</text></svg>",
+   "figAlt": "Lưới ô vuông, parabol quay bề lõm lên, đỉnh tại (1; −3), cắt trục tung tại (0; −2), đi qua (−1; 1) và (3; 1).",
+   "o": [
+    "${y=x^2-2x}.$",
+    "${y=-x^2+2x}.$",
+    "$y=-x^2+2x-2.$",
+    "${y=x^2-2x-2}.$"
+   ],
+   "a": 3,
+   "hint": "Bề lõm quay lên thì ${a\\gt0};$ đọc điểm cắt trục tung để biết $c.$",
+   "steps": [
+    "Bề lõm quay lên nên ${a\\gt0}{:}$ loại B, C.",
+    "Đồ thị cắt $Oy$ tại $(0;-2)$ nên ${c=-2}{:}$ chọn D. Kiểm tra đỉnh: ${x=1},$ $y=1-2-2=-3,$ khớp hình. Chọn **D**."
+   ],
+   "alt": "Phương án A có đỉnh $(1;-1)$ và đi qua gốc tọa độ, không khớp."
+  },
+  {
+   "id": "ck2-10-nth-2526-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B21",
+   "tenDang": "Tâm và bán kính đường tròn dạng chính tắc",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng $Oxy,$ cho đường tròn $(C):(x+2)^2+(y-7)^2=5.$ Tọa độ tâm $I$ và bán kính $R$ của đường tròn là",
+   "o": [
+    "$I(2;-7);$ ${R=5}.$",
+    "$I(-2;7);$ ${R=\\sqrt5}.$",
+    "$I(2;-7);$ ${R=\\sqrt5}.$",
+    "$I(-2;7);$ ${R=5}.$"
+   ],
+   "a": 1,
+   "hint": "$(x-a)^2+(y-b)^2=R^2$ có tâm $(a;b).$",
+   "steps": [
+    "${x+2=x-(-2)},$ ${y-7}{:}$ tâm $I(-2;7).$ ${R^2=5}$ nên ${R=\\sqrt5}.$ Chọn **B**."
+   ],
+   "alt": "Hai bẫy: không đổi dấu tọa độ tâm, và lấy luôn $5$ làm bán kính."
+  },
+  {
+   "id": "ck2-10-nth-2526-tn7",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Nhận biết đường thẳng song song",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng $Oxy,$ cho đường thẳng $Δ:3x-2y+1=0.$ Đường thẳng nào sau đây song song với đường thẳng $Δ?$",
+   "o": [
+    "$-3x+2y-1=0.$",
+    "${2x+3y-1=0}.$",
+    "$-3x+2y+1=0.$",
+    "${2x+3y+1=0}.$"
+   ],
+   "a": 2,
+   "hint": "Song song: hệ số $x,$ $y$ tỉ lệ nhưng hệ số tự do không cùng tỉ lệ.",
+   "steps": [
+    "Phương án A nhân $-1$ được đúng $Δ{:}$ trùng nhau, loại.",
+    "Phương án C nhân $-1{:}$ ${3x-2y-1=0},$ cùng pháp tuyến, khác hệ số tự do: song song. Chọn **C**."
+   ],
+   "alt": "B và D vuông góc với $Δ.$ Bẫy là chọn A vì \"nhìn giống\"."
+  },
+  {
+   "id": "ck2-10-nth-2526-tn8",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Quy tắc nhân",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Giả sử một công việc Y muốn hoàn thành phải qua hai công đoạn A và B liên tiếp nhau. Công đoạn A có $5$ cách thực hiện và ứng với mỗi cách đó có $4$ cách thực hiện công đoạn B. Khi đó, số cách hoàn thành công việc Y là",
+   "o": [
+    "$40.$",
+    "$9.$",
+    "$20.$",
+    "$1.$"
+   ],
+   "a": 2,
+   "hint": "Hai công đoạn liên tiếp: quy tắc nhân.",
+   "steps": [
+    "Số cách: ${5\\cdot4=20}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: cộng ${5+4=9}.$"
+  },
+  {
+   "id": "ck2-10-nth-2526-tn9",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Quy tắc cộng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Giả sử một công việc X có thể thực hiện theo một trong hai phương án khác nhau. Phương án thứ nhất có $6$ cách thực hiện. Phương án thứ hai có $8$ cách thực hiện (không trùng với bất kì cách thực hiện nào của phương án thứ nhất). Khi đó, số cách thực hiện công việc X là",
+   "o": [
+    "$14.$",
+    "$17.$",
+    "$2.$",
+    "$48.$"
+   ],
+   "a": 0,
+   "hint": "Chọn một trong hai phương án: quy tắc cộng.",
+   "steps": [
+    "Số cách: ${6+8=14}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: nhân ${6\\cdot8=48}.$"
+  },
+  {
+   "id": "ck2-10-nth-2526-tn10",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B21",
+   "tenDang": "Viết phương trình đường tròn biết tâm và bán kính",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phương trình đường tròn $(C)$ có tâm $I(1;-4)$ và có bán kính bằng $2$ là",
+   "o": [
+    "$(x-1)^2+(y+4)^2=4.$",
+    "$(x+1)^2+(y-4)^2=4.$",
+    "$(x+1)^2+(y-4)^2=2.$",
+    "$(x-1)^2+(y+4)^2=2.$"
+   ],
+   "a": 0,
+   "hint": "$(x-a)^2+(y-b)^2=R^2.$",
+   "steps": [
+    "$(x-1)^2+(y+4)^2=2^2=4.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: ghi vế phải là ${R=2}$ (phương án D)."
+  },
+  {
+   "id": "ck2-10-nth-2526-tn11",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Phương trình đường thẳng qua điểm có vectơ pháp tuyến",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng $Oxy,$ đường thẳng $Δ$ đi qua điểm $M(1;5)$ và có vectơ pháp tuyến ${\\vec n=(2;-3)}$ có phương trình là",
+   "o": [
+    "$2(x+1)-3(y+5)=0.$",
+    "$(x-2)+5(y+3)=0.$",
+    "$2(x-1)-3(y-5)=0.$",
+    "$(x+2)+5(y-3)=0.$"
+   ],
+   "a": 2,
+   "hint": "$a(x-x_0)+b(y-y_0)=0$ với ${\\vec n=(a;b)},$ $M(x_0;y_0).$",
+   "steps": [
+    "$2(x-1)-3(y-5)=0.$ Chọn **C**."
+   ],
+   "alt": "B, D đảo vai trò điểm và vectơ; A sai dấu tọa độ điểm."
+  },
+  {
+   "id": "ck2-10-nth-2526-tn12",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Quy tắc cộng trong tình huống thực tế",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Bạn Nam có $9$ quyển sách truyện tranh và $6$ quyển sách Tiếng Anh (tất cả các quyển sách là khác nhau). Để chọn ra một quyển sách đọc vào ngày cuối tuần, bạn Nam có hai phương án lựa chọn, phương án A là chọn một quyển truyện tranh, phương án B là chọn một quyển sách Tiếng Anh. Hỏi bạn Nam có bao nhiêu cách chọn một quyển sách để đọc vào ngày cuối tuần?",
+   "o": [
+    "$54.$",
+    "$9.$",
+    "$15.$",
+    "$6.$"
+   ],
+   "a": 2,
+   "hint": "Chọn một quyển, theo phương án A hoặc phương án B.",
+   "steps": [
+    "Số cách: ${9+6=15}.$ Chọn **C**."
+   ],
+   "alt": "${54=9\\cdot6}$ là chọn mỗi loại một quyển."
+  },
+  {
+   "id": "ck2-10-nth-2526-ds1",
+   "t": "tf",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Nhận dạng hypebol, tiêu điểm, hiệu khoảng cách",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng $Oxy,$ cho đường conic có phương trình chính tắc là $\\dfrac{x^2}9-\\dfrac{y^2}{16}=1.$",
+   "fig": "<svg viewBox=\"0 0 290 216\" width=\"290\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"37\" y1=\"188\" x2=\"37\" y2=\"44\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"73\" y1=\"188\" x2=\"73\" y2=\"44\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"109\" y1=\"188\" x2=\"109\" y2=\"44\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"145\" y1=\"188\" x2=\"145\" y2=\"44\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"181\" y1=\"188\" x2=\"181\" y2=\"44\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"217\" y1=\"188\" x2=\"217\" y2=\"44\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"253\" y1=\"188\" x2=\"253\" y2=\"44\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"37\" y1=\"188\" x2=\"253\" y2=\"188\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"37\" y1=\"152\" x2=\"253\" y2=\"152\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"37\" y1=\"116\" x2=\"253\" y2=\"116\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"37\" y1=\"80\" x2=\"253\" y2=\"80\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"37\" y1=\"44\" x2=\"253\" y2=\"44\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><path d=\"M278.2 116 L269.2 119.4 L269.2 112.6Z\" fill=\"currentColor\"/><line x1=\"15.4\" y1=\"116\" x2=\"269.2\" y2=\"116\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M145 4.4 L148.4 13.4 L141.6 13.4Z\" fill=\"currentColor\"/><line x1=\"145\" y1=\"209.6\" x2=\"145\" y2=\"13.4\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"274.2\" y=\"133\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"133\" y=\"13.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"136\" y=\"130\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><ellipse cx=\"145\" cy=\"116\" rx=\"108\" ry=\"72\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><text x=\"73\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">−2</text><text x=\"109\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"181\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"217\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"27\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">−3</text><text x=\"261\" y=\"131\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"139\" y=\"84\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"139\" y=\"156\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"139\" y=\"39\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"139\" y=\"202\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">−2</text></svg>",
+   "figAlt": "Lưới ô vuông, một elip nằm ngang tâm O, cắt trục hoành tại −3 và 3, cắt trục tung tại −2 và 2.",
+   "s": [
+    {
+     "x": "Đường conic đã cho là một hypebol.",
+     "a": true,
+     "why": "Phương trình dạng $\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1$ với ${a=3},$ ${b=4}.$"
+    },
+    {
+     "x": "Đường conic đã cho có hình vẽ như hình trên.",
+     "a": false,
+     "why": "Hình trên là một elip (đường cong kín), không phải hypebol."
+    },
+    {
+     "x": "Giá trị tuyệt đối của hiệu các khoảng cách từ mỗi điểm $M$ thuộc đường conic đã cho đến hai tiêu điểm $F_1,$ $F_2$ của đường conic đó bằng $6.$",
+     "a": true,
+     "why": "$|MF_1-MF_2|=2a=6.$"
+    },
+    {
+     "x": "Đường conic đã cho có một tiêu điểm là $F_1(-25;0).$",
+     "a": false,
+     "why": "${c^2=9+16=25}$ nên ${c=5},$ tiêu điểm $F_1(-5;0).$"
+    }
+   ],
+   "hint": "Hypebol: ${c^2=a^2+b^2},$ $|MF_1-MF_2|=2a.$",
+   "alt": "Ý d: bẫy lấy ${c^2=25}$ làm $c.$"
+  },
+  {
+   "id": "ck2-10-nth-2526-ds2",
+   "t": "tf",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Vectơ pháp tuyến, góc, giao điểm hai đường thẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng $Oxy,$ cho hai đường thẳng $Δ_1:3x-2y+2=0$ và ${Δ_2:x+y-6=0}.$",
+   "s": [
+    {
+     "x": "Một vectơ pháp tuyến của đường thẳng $Δ_1$ là ${\\vec n=(3;-2)}.$",
+     "a": true,
+     "why": "Hệ số của $x,$ $y$ là $3$ và $-2.$"
+    },
+    {
+     "x": "Đường thẳng $Δ_2$ đi qua điểm $M(0;1).$",
+     "a": false,
+     "why": "$0+1-6=-5\\ne0.$"
+    },
+    {
+     "x": "Côsin của góc giữa hai đường thẳng $Δ_1$ và $Δ_2$ bằng $\\dfrac1{26}.$",
+     "a": false,
+     "why": "$\\cos=\\dfrac{|3\\cdot1+(-2)\\cdot1|}{\\sqrt{13}\\cdot\\sqrt2}=\\dfrac1{\\sqrt{26}},$ không phải $\\dfrac1{26}.$"
+    },
+    {
+     "x": "Tọa độ giao điểm của hai đường thẳng $Δ_1$ và $Δ_2$ là $(2;4).$",
+     "a": true,
+     "why": "$(2;4){:}$ ${6-8+2=0}$ và ${2+4-6=0}.$"
+    }
+   ],
+   "hint": "Góc giữa hai đường thẳng tính qua hai vectơ pháp tuyến.",
+   "alt": "Ý c: bẫy quên dấu căn ở mẫu."
+  },
+  {
+   "id": "ck2-10-nth-2526-tln1",
+   "t": "sa",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Khoảng cách từ điểm đến đường thẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng $Oxy,$ khoảng cách từ điểm $M(3;1)$ đến đường thẳng ${Δ:x-2y+4=0}$ bằng $\\sqrt a$ ${(a\\gt0)}.$ Tìm giá trị của $a.$",
+   "a": 5,
+   "hint": "$d=\\dfrac{|ax_0+by_0+c|}{\\sqrt{a^2+b^2}}.$",
+   "steps": [
+    "$d=\\dfrac{|3-2+4|}{\\sqrt{1+4}}=\\dfrac5{\\sqrt5}=\\sqrt5.$",
+    "Vậy ${a=5}.$"
+   ],
+   "alt": "Bẫy: ghi $\\sqrt5$ hay $2{,}24$ vào phiếu; đề hỏi $a$ nên điền $5.$"
+  },
+  {
+   "id": "ck2-10-nth-2526-tln2",
+   "t": "sa",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Quy tắc nhân: đếm nhãn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Mỗi chiếc ghế trong hội trường được ghi nhãn để dễ nhận biết vị trí. Mỗi nhãn ghế gồm hai phần, phần thứ nhất là một chữ cái in hoa trong bảng chữ cái tiếng Việt (gồm $24$ chữ cái), phần thứ hai là một số nguyên dương nhỏ hơn hoặc bằng $10.$ Hỏi có nhiều nhất bao nhiêu nhãn ghế khác nhau?",
+   "a": 240,
+   "hint": "Mỗi nhãn = chọn chữ cái rồi chọn số.",
+   "steps": [
+    "Chữ cái: $24$ cách; số nguyên dương ${\\le10}{:}$ $10$ cách.",
+    "Số nhãn: ${24\\cdot10=240}.$"
+   ],
+   "alt": "Bẫy: tính cả số $0$ thành $11$ cách. \"Nguyên dương\" không gồm $0.$"
+  },
+  {
+   "id": "ck2-10-nth-2526-tln3",
+   "t": "sa",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Tìm parabol từ điểm đi qua và vị trí đỉnh",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trong mặt phẳng $Oxy,$ cho parabol $(P):y=ax^2+bx-5$ ${(a,b\\in\\mathbb{R};a\\gt0)}.$ Biết $(P)$ đi qua $A(1;0)$ và khoảng cách từ đỉnh $I$ của $(P)$ đến trục tung bằng $\\dfrac34.$ Tính ${a-2b}.$",
+   "a": -4,
+   "hint": "Khoảng cách từ đỉnh đến trục tung là $\\big|-\\dfrac b{2a}\\big|.$",
+   "steps": [
+    "Qua $A(1;0){:}$ $a+b-5=0\\Rightarrow b=5-a.$",
+    "$\\big|\\dfrac b{2a}\\big|=\\dfrac34\\Rightarrow|5-a|=\\dfrac32a$ (vì ${a\\gt0}).$",
+    "$5-a=\\dfrac32a\\Rightarrow a=2,$ ${b=3};$ còn $a-5=\\dfrac32a\\Rightarrow a=-10$ (loại).",
+    "$a-2b=2-6=-4.$"
+   ],
+   "alt": "Bẫy: quên trị tuyệt đối thì chỉ xét một trường hợp, hoặc giữ ${a=-10}$ trái với ${a\\gt0}.$"
+  },
+  {
+   "id": "ck2-10-nth-2526-tln4",
+   "t": "sa",
+   "topic": "Hình học Oxy",
+   "dang": "10B21",
+   "tenDang": "Đường tròn: cát tuyến qua điểm ngoài, MA = 3MB",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trong mặt phẳng $Oxy,$ cho đường tròn $(C)$ có tâm là $I(2;0),$ bán kính $R$ và điểm $M(-5;6)$ nằm ngoài đường tròn. Đường thẳng ${d:x+2y-7=0}$ đi qua điểm $M$ và cắt đường tròn $(C)$ tại hai điểm phân biệt $A,$ $B$ sao cho ${MA=3MB}.$ Tính bình phương độ dài bán kính $R.$",
+   "a": 25,
+   "hint": "Gọi $H$ là trung điểm $AB$ (hình chiếu của $I$ lên $d).$ Khi đó ${MA=MH+HA},$ ${MB=MH-HA}.$",
+   "steps": [
+    "$IH=d(I,d)=\\dfrac{|2-7|}{\\sqrt5}=\\sqrt5;$ $MI^2=49+36=85$ nên $MH^2=85-5=80,$ ${MH=4\\sqrt5}.$",
+    "$MA=3MB\\Rightarrow MH+HA=3(MH-HA)\\Rightarrow HA=\\dfrac{MH}2=2\\sqrt5.$",
+    "$R^2=IH^2+HA^2=5+20=25.$"
+   ],
+   "alt": "Cách khác: phương tích $MA\\cdot MB=MI^2-R^2,$ với $MA+MB=2MH=8\\sqrt5$ nên ${MB=2\\sqrt5},$ ${MA=6\\sqrt5},$ $MA\\cdot MB=60=85-R^2.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-10-nth-2526-tl1",
+   "t": "tl",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Phương trình tham số, phương trình đường tròn",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Trong mặt phẳng tọa độ $Oxy{:}$",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Cho hai điểm $A(1;1)$ và $B(3;2).$ Viết phương trình tham số của đường thẳng $AB.$",
+     "diem": 0.5,
+     "dapAn": "${x=1+2t},$ ${y=1+t}$ ${(t\\in\\mathbb{R})}$",
+     "steps": [
+      "Vectơ chỉ phương ${\\overrightarrow{AB}=(2;1)}.$",
+      "Phương trình tham số: ${x=1+2t},$ ${y=1+t}$ ${(t\\in\\mathbb{R})}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Viết phương trình đường tròn $(C)$ có tâm $I(1;-4)$ và đi qua điểm $N(5;0).$",
+     "diem": 0.5,
+     "dapAn": "$(x-1)^2+(y+4)^2=32$",
+     "steps": [
+      "Bán kính $R=IN=\\sqrt{4^2+4^2}=4\\sqrt2.$",
+      "Phương trình: $(x-1)^2+(y+4)^2=32.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Đường tròn đi qua $N$ thì bán kính bằng $IN.$",
+   "alt": "Bẫy ý b: ghi vế phải $4\\sqrt2$ thay vì $32.$"
+  },
+  {
+   "id": "ck2-10-nth-2526-tl2",
+   "t": "tl",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B17",
+   "tenDang": "Bất phương trình bậc hai: lợi nhuận không dưới mức cho trước",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Một cửa hàng bán máy tính xách tay, giá nhập vào mỗi máy là $10$ triệu đồng. Cửa hàng ước tính rằng nếu bán với giá $x$ triệu đồng/1 máy thì mỗi tháng cửa hàng sẽ bán được số lượng là ${(18-x)}$ máy. Hỏi cửa hàng đưa ra mức giá bán là bao nhiêu để mỗi tháng thu được lợi nhuận không dưới $15$ triệu đồng?",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "Giá bán từ $13$ đến $15$ triệu đồng.",
+     "steps": [
+      "Lợi nhuận mỗi tháng: $L(x)=(18-x)(x-10)=-x^2+28x-180.$",
+      "Điều kiện: ${L(x)\\ge15}$ (với ${x\\ge10}).$",
+      "$\\Leftrightarrow-x^2+28x-195\\ge0\\Leftrightarrow13\\le x\\le15.$",
+      "Vậy cửa hàng bán với giá từ $13$ đến $15$ triệu đồng một máy."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Lợi nhuận một máy là ${x-10};$ \"không dưới\" nghĩa là ${\\ge}.$",
+   "alt": "Bẫy: dùng doanh thu ${x(18-x)}$ thay vì lợi nhuận, hoặc viết dấu ${\\gt}.$"
+  },
+  {
+   "id": "ck2-10-nth-2526-tl3",
+   "t": "tl",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Xếp chỗ hai dãy đối diện nam nữ",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Cho hai dãy ghế được ghi số như bảng dưới. Xếp $5$ bạn nam và $5$ bạn nữ ngồi vào $2$ dãy ghế đó. Hai bạn được gọi là ngồi đối diện với nhau nếu ngồi ở hai dãy khác nhau và có cùng vị trí (cùng số ghế). Hỏi có bao nhiêu cách xếp chỗ ngồi để một bạn nam ngồi đối diện với một bạn nữ, trong đó bạn nam tên An ngồi đối diện với bạn nữ tên Vy và hai bạn đó ngồi ở ghế đầu hoặc ghế cuối của dãy?",
+   "fig": "<table class=\"qtb\"><tr><th>Dãy 1</th><th>Dãy 2</th></tr><tr><th>Ghế số 1</th><td>Ghế số 1</td></tr><tr><th>Ghế số 2</th><td>Ghế số 2</td></tr><tr><th>Ghế số 3</th><td>Ghế số 3</td></tr><tr><th>Ghế số 4</th><td>Ghế số 4</td></tr><tr><th>Ghế số 5</th><td>Ghế số 5</td></tr></table>",
+   "figAlt": "Bảng số liệu. Dãy 1: Ghế số 1; Ghế số 2; Ghế số 3; Ghế số 4; Ghế số 5. Dãy 2: Ghế số 1; Ghế số 2; Ghế số 3; Ghế số 4; Ghế số 5.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$36864$ cách",
+     "steps": [
+      "Xếp An và Vy đối diện ở cặp ghế số $1$ hoặc số $5$ ($2$ cách), An ở dãy $1$ hoặc dãy $2$ ($2$ cách): ${2\\cdot2=4}$ cách.",
+      "$4$ cặp ghế còn lại: mỗi cặp chọn ghế cho bạn nam ($2$ cách), có ${2^4=16}$ cách.",
+      "Xếp $4$ bạn nam vào $4$ ghế đã chọn: ${4!=24};$ xếp $4$ bạn nữ vào $4$ ghế còn lại: ${4!=24}.$",
+      "Theo quy tắc nhân: $4\\cdot16\\cdot24\\cdot24=36864$ cách."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 36864,
+     "donVi": null
+    }
+   ],
+   "hint": "Xếp cặp đặc biệt trước, rồi chọn vị trí nam/nữ ở từng cặp ghế, cuối cùng hoán vị.",
+   "alt": "Bẫy: quên bước chọn bạn nam ngồi dãy nào ở mỗi cặp ($2^4),$ hoặc quên An có thể ngồi dãy 2."
+  }
+ ],
+ "luuY": "Tờ đề không ghi điểm; hướng dẫn chấm ghi tự luận 3 điểm, mỗi câu 1 điểm, nên ba phần đầu chia 3–2–2 theo khung chung."
+}
