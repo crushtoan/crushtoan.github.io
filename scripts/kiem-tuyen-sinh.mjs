@@ -14,6 +14,7 @@ for (const t of d.truong) {
   if (!https(t.web)) bao('web phải là link https'); if (!NGAY.test(t.ngay)) bao('ngay sai dạng');
   if (!t.nguon?.length || t.nguon.some(x => !x.t || !https(x.u))) bao('thiếu nguồn hoặc link nguồn');
   if (t.n27 !== null && !(t.n27?.tt && (t.n27.pt === undefined || Array.isArray(t.n27.pt)))) bao('n27 phải là null hoặc có tt, pt là danh sách');
+  if (t.n27?.cs && !(t.n27.cs.length && t.n27.cs.every(c => c.n && c.c))) bao('cs phải là danh sách cơ sở, mỗi cơ sở có n và c');
   for (const n of t.nganh) {
     if (!n.ten) bao('có ngành thiếu tên');
     for (const k of ['d', 'hb', 'd25']) if (n[k] && !diem(n[k], t.thang || 30)) bao(`${n.ten}: điểm ${k} "${n[k]}" ngoài thang ${t.thang || 30}`);

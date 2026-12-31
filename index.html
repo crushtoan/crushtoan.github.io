@@ -3119,6 +3119,8 @@ async function renderTS(){
 }
 const tsLink = (u,t,cls) => /^https:\/\//.test(u||'') ? `<a ${cls?`class="${cls}" `:''}href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
 const tsDiem = s => s ? esc(s).replace(/\), /g,')<br>').replace(/\(.*?\)/g,'<small>$&</small>') : '–';   // "28,75 (A00), 27,75 (còn lại)" thành hai dòng
+const tsCt = (s,b) => { const m = /^(.*?)( \(.*\))?$/.exec(s); return `${b?`<b>${esc(m[1])}</b>`:esc(m[1])} chỉ tiêu${esc(m[2]||'')}`; };   // "560 (riêng Đà Nẵng)" thành "560 chỉ tiêu (riêng Đà Nẵng)"
+const tsCs = n => n && n.cs ? `<p class="meta" style="margin:10px 0 2px">Theo từng cơ sở</p><ul>${n.cs.map(c=>`<li><b>${esc(c.n)}:</b> ${esc(c.c)}</li>`).join('')}</ul>` : '';   // trường nhiều cơ sở thì chỉ tiêu, phương thức có thể khác nhau
 const tsThang = t => t.thang ? `thang ${t.thang}` : 'thang 30';
 // Điểm thấp nhất và cao nhất của trường. Bỏ các ngành tính chung với điểm năng khiếu.
 function tsKhoang(t){
@@ -3151,7 +3153,7 @@ function tsVe(){
   const ng = khongDau(ts.tim).trim().length>1 ? ds.map(t=>({t, n:t.nganh.filter(n=>khop(tuTim(n.ten), tuTim(ts.tim)))})).filter(x=>x.n.length) : [];
   o.innerHTML = `<p class="meta" role="status" style="margin:0 4px 8px">${tr.length||ng.length ? [tr.length?`${tr.length} trường`:'', ng.length?`${ng.length} trường có ngành phù hợp`:''].filter(Boolean).join(', ') : 'Chưa có trường hoặc ngành nào khớp. Em thử gõ ngắn hơn hoặc chọn lại khu vực.'}</p>
   <div class="ts-ds">${tr.map(t=>{ const k = tsKhoang(t), n = t.n27; return `<button class="card ts-t" data-tstruong="${esc(t.ma)}"><span class="nm">${esc(t.ten)}</span><span class="meta">${t.maTam?'':`Mã ${esc(t.ma)} · `}${esc(t.kv)} · ${esc(t.loai)}</span>
-    <span class="ts-m${n?'':' chua'}">${n ? `<b>Năm 2027:</b> ${[n.ct?`${esc(n.ct)} chỉ tiêu`:'', n.pt&&n.pt.length?`${n.pt.length} phương thức`:''].filter(Boolean).join(', ')||esc(n.tt)}` : 'Năm 2027: chưa có thông tin'}</span>
+    <span class="ts-m${n?'':' chua'}">${n ? `<b>Năm 2027:</b> ${[n.ct?tsCt(n.ct):'', n.pt&&n.pt.length?`${n.pt.length} phương thức`:''].filter(Boolean).join(', ')||esc(n.tt)}` : 'Năm 2027: chưa có thông tin'}</span>
     ${k?`<span class="ts-m"><b>Điểm chuẩn 2026:</b> ${esc(k)}${t.thang?` (${tsThang(t)})`:''}</span>`:''}</button>`; }).join('')}</div>
   ${ng.length?`<div class="card" style="margin-top:14px"><h2>Trường có ngành này</h2><p class="meta" style="margin:0 0 6px">Điểm chuẩn năm 2026. Mỗi trường có thể tính điểm theo cách khác nhau.</p>${ng.map(({t,n})=>`<button class="ts-ng" data-tstruong="${esc(t.ma)}"><span class="nm">${esc(t.ten)}</span>${n.slice(0,4).map(x=>`<span class="ts-m" style="display:block">${esc(x.ten)}: <b>${esc(x.d||'chưa có')}</b>${t.thang?` (${tsThang(t)})`:''}</span>`).join('')}${n.length>4?`<span class="meta">và ${n.length-4} ngành khác</span>`:''}</button>`).join('')}</div>`:''}`;
 }
@@ -3162,10 +3164,10 @@ function tsChiTiet(t){
   $('#v-ts').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-tstruong="" style="padding:0 12px">‹ ${tsTv?'Kết quả tư vấn':'Các trường'}</button></div>
   <h1 style="margin:0 4px 2px">${esc(t.ten)}</h1><p class="muted" style="margin:0 4px 12px">${t.maTam?'':`Mã trường ${esc(t.ma)} · `}${esc(t.kv)} · ${esc(t.loai)}</p>
   <div class="card"><div class="ts-dau"><h2>Tuyển sinh năm 2027</h2><span class="tag${n?' moi':''}">${n?esc(n.tt[0].toUpperCase()+n.tt.slice(1)):'Chưa có'}</span></div>
-    ${n?`${n.ct?`<p class="ts-so"><b>${esc(n.ct)}</b> chỉ tiêu</p>`:''}${n.pt&&n.pt.length?`<p class="meta" style="margin:8px 0 2px">Phương thức</p><ol>${n.pt.map(x=>{ const c = tvData.nhan[x]; return `<li>${esc(x)}${c&&c.c?`<span class="ts-chu">${esc(c.c)}</span>`:''}</li>`; }).join('')}</ol>`:''}${n.ghi?`<p style="margin:10px 0 0;line-height:1.5">${esc(n.ghi)}</p>`:''}${!n.ct&&!quan?'<p class="meta" style="margin:10px 0 0">Chưa tìm thấy tổng chỉ tiêu năm 2027.</p>':''}`
+    ${n?`${n.ct?`<p class="ts-so">${tsCt(n.ct,1)}</p>`:''}${n.pt&&n.pt.length?`<p class="meta" style="margin:8px 0 2px">Phương thức</p><ol>${n.pt.map(x=>{ const c = tvData.nhan[x]; return `<li>${esc(x)}${c&&c.c?`<span class="ts-chu">${esc(c.c)}</span>`:''}</li>`; }).join('')}</ol>`:''}${tsCs(n)}${n.ghi?`<p style="margin:10px 0 0;line-height:1.5">${esc(n.ghi)}</p>`:''}${!n.ct&&!quan?'<p class="meta" style="margin:10px 0 0">Chưa tìm thấy tổng chỉ tiêu năm 2027.</p>':''}`
        :'<p style="margin:0;line-height:1.5">Chưa tìm thấy thông tin năm 2027 của trường. Phần dưới là của năm 2026, dùng để tham khảo.</p>'}
     <div class="ts-lk">${tsLink(t.web,'Mở trang của trường','btn')}${t.sdt?`<a class="btn plain" href="tel:${esc(t.sdt.replace(/\D/g,''))}">Gọi ${esc(t.sdt)}</a>`:''}</div></div>
-  ${t.pt26||t.ct26||t.hp||t.ghi?`<div class="card"><h2>Năm 2026</h2>${t.ct26?`<p class="ts-so"><b>${esc(t.ct26)}</b> chỉ tiêu</p>`:''}${t.pt26?`<p class="meta" style="margin:8px 0 2px">Phương thức</p>${ds(t.pt26)}`:''}${t.hp?`<p style="margin:10px 0 0;line-height:1.5"><b>Học phí:</b> ${esc(t.hp)}</p>`:''}${t.ghi?`<p class="muted" style="margin:10px 0 0;line-height:1.5">${esc(t.ghi)}</p>`:''}</div>`:''}
+  ${t.pt26||t.ct26||t.hp||t.ghi?`<div class="card"><h2>Năm 2026</h2>${t.ct26?`<p class="ts-so">${tsCt(t.ct26,1)}</p>`:''}${t.pt26?`<p class="meta" style="margin:8px 0 2px">Phương thức</p>${ds(t.pt26)}`:''}${t.hp?`<p style="margin:10px 0 0;line-height:1.5"><b>Học phí:</b> ${esc(t.hp)}</p>`:''}${t.ghi?`<p class="muted" style="margin:10px 0 0;line-height:1.5">${esc(t.ghi)}</p>`:''}</div>`:''}
   ${t.nganh.length?`<div class="card"><div class="ts-dau"><h2>Điểm chuẩn từng ngành</h2><span class="meta">${quan?'Năm 2026':'Tính theo '+tsThang(t)+(co('tsa')?', TSA thang 100':'')}</span></div>
     ${t.nganh.length>12?`<input type="search" id="tsNganh" placeholder="Tìm ngành hoặc tổ hợp, như A00" aria-label="Tìm ngành hoặc tổ hợp" autocomplete="off">`:''}
     <table class="ts-b"><thead><tr><th scope="col">Ngành, tổ hợp xét</th>${cot.map(c=>`<th scope="col">${c[1]}</th>`).join('')}</tr></thead><tbody>${t.nganh.map(x=>`<tr><td>${esc(x.ten)}<span class="meta">${[x.ma?esc(x.ma):'', x.th?esc(x.th.replace(/,/g,', ')):''].filter(Boolean).join(' · ')}</span></td>${cot.map(c=>`<td${c[0]==='d'?' class="d"':''}>${tsDiem(x[c[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table>
@@ -3248,6 +3250,7 @@ function tvThe(x){
   return `<article class="card tv-t"><div class="ts-dau"><span class="nm">${esc(t.ten)}</span><span class="tag ${x.l==='ok'?'moi':'them'}">${x.l==='ok'?'Có nhận':'Cần thêm điều kiện'}</span></div>
    <span class="meta">${t.maTam?'':`Mã ${esc(t.ma)} · `}${esc(t.kv)} · Năm 2027: ${esc(n.tt)}</span>
    <ul class="tv-pt">${dung.map(tvLi).join('')}</ul>${n.ghi?`<p class="ts-chu" style="margin:8px 0 0">${esc(n.ghi)}</p>`:''}
+   ${n.cs?`<details><summary>Khác nhau theo cơ sở</summary>${tsCs(n)}</details>`:''}
    ${khac.length?`<details><summary>${khac.length} phương thức khác của trường</summary><ul class="tv-pt" style="margin-top:0">${khac.map(tvLi).join('')}</ul></details>`:''}
    ${x.hop.length?`<details><summary>${x.hop.length}/${x.nganh.length} ngành${ng?' em tìm':''} hợp với môn em chọn</summary><table class="ts-b" style="margin-top:0"><thead><tr><th scope="col">Ngành, tổ hợp của em</th><th scope="col">Điểm chuẩn 2026</th></tr></thead><tbody>${x.hop.map(h=>`<tr><td>${esc(h.n.ten)}<span class="meta">${esc(h.m.join(', '))}</span></td><td class="d">${tsDiem(h.n.d)}</td></tr>`).join('')}</tbody></table>${t.thang?`<p class="meta" style="margin:8px 0 0">Trường tính theo ${tsThang(t)}.</p>`:''}${x.chua?`<p class="meta" style="margin:8px 0 0">Còn ${x.chua} ngành chưa rõ tổ hợp.</p>`:''}</details>`:dong?`<p class="tv-hop">${dong}</p>`:''}
    ${!x.theoMon&&ng?`<p class="tv-hop">Ngành phù hợp: ${esc(x.nganh.slice(0,4).map(n=>n.ten).join(', '))}${x.nganh.length>4?` và ${x.nganh.length-4} ngành khác`:''}.</p>`:''}
@@ -3289,7 +3292,7 @@ ${tvData.phuongThuc.filter(p=>tv.pt.includes(p.ma)||['thpt','hb','vact','tsa'].i
   const cuoi = `\nChưa có thông tin 2027: ${k.chua.map(x=>x.t.ten).join('; ')||'không có'}.\nKhông thấy phương thức đã chọn: ${k.khong.map(x=>x.t.ten).join('; ')||'không có'}.`;
   let ds = 'Trường có phương thức đã chọn:', bo = 0;
   for(const x of k.nhan){
-    const s = `\n- ${x.t.ten} (${x.t.kv}, ${x.t.n27.tt}): ${x.pt.map(p=>p.p+(p.them.length?` [cần thêm ${tvNoi(p.them.map(tvTen))}]`:'')).join('; ')}.${x.t.n27.ghi?' '+x.t.n27.ghi.slice(0,220):''}${x.hop.length?` Hợp môn ${x.hop.length}/${x.nganh.length} ngành, như ${x.hop.slice(0,3).map(h=>`${h.n.ten} ${h.n.d||''}`.trim()).join('; ')}${x.t.thang?` (${tsThang(x.t)})`:''}.`:''}`;
+    const s = `\n- ${x.t.ten} (${x.t.kv}, ${x.t.n27.tt}): ${x.pt.map(p=>p.p+(p.them.length?` [cần thêm ${tvNoi(p.them.map(tvTen))}]`:'')).join('; ')}.${x.t.n27.cs?' Theo cơ sở: '+x.t.n27.cs.map(c=>`${c.n}: ${c.c}`).join(' ').slice(0,260):''}${x.t.n27.ghi?' '+x.t.n27.ghi.slice(0,220):''}${x.hop.length?` Hợp môn ${x.hop.length}/${x.nganh.length} ngành, như ${x.hop.slice(0,3).map(h=>`${h.n.ten} ${h.n.d||''}`.trim()).join('; ')}${x.t.thang?` (${tsThang(x.t)})`:''}.`:''}`;
     if(dau.length+ds.length+s.length+cuoi.length > 11500) bo++; else ds += s;
   }
   if(bo) ds += `\n(Còn ${bo} trường nữa không ghi ở đây, khuyên cậu ấy chọn khu vực hoặc ngành để thu gọn.)`;
