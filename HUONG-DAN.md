@@ -267,7 +267,7 @@ Bấm vào mục nào thì địa chỉ trên trình duyệt đổi theo mục �
 
 - `/?muc=ky-thi`, `/?muc=thpt`, `/?muc=danh-gia-nang-luc`, `/?muc=tuyen-sinh-10`, `/?muc=kiem-tra`
 - `/?muc=kiem-tra/toan-10`, `/?muc=kiem-tra/toan-10/cuoi-ki-1` (đổi lớp, đổi `giua`/`cuoi`, đổi kì)
-- `/?muc=tinh-diem`
+- `/?muc=tinh-diem`, `/?muc=may-tinh`
 - `/?muc=hoi-crush`, `/?muc=ho-so`, `/?muc=danh-sach-hoc-sinh`, `/?muc=bao-loi` (hai mục cuối chỉ thầy vào được)
 
 Danh sách này là `const MUC` trong `index.html`. Link đã gửi đi rồi thì đừng đổi chữ.
@@ -283,6 +283,15 @@ Trước khi vào thi, web báo luật. Rời trang lần 1 và lần 2 thì web
 - **Không phát hiện được**: em dùng máy khác, hoặc để cửa sổ khác bên cạnh mà trang thi vẫn hiện.
 - Web giữ màn hình sáng trong lúc thi (máy nào cho phép) để máy không tự tắt màn hình rồi bị tính.
 - Số lần cho phép là `ROI_TOI_DA` trong `index.html`. Đổi số này thì sửa cả lời báo luật trong `moiLam`, và `NHAC_ROI` phải có đủ một câu nhắc cho mỗi lần trước lần cuối. Muốn đổi câu nhắc cũng sửa ở `NHAC_ROI`.
+
+## Máy tính MH-10
+
+Máy tính cầm tay của lớp thầy Minh Hoàng, chạy ngay trong web và chạy được khi mất mạng. Mở ở trang đầu, ở `/?muc=may-tinh`, hoặc bấm nút máy tính cạnh đồng hồ khi đang làm bài. Mở kiểu này không bị tính là rời trang thi.
+
+- Phím xếp theo thói quen dùng máy cầm tay có màn hình viết công thức. Mã, hình và tên đều tự làm, không lấy gì từ phần mềm của hãng nào.
+- `may-tinh/tinh.js` là phần tính, `may-tinh/may.js` là phím và màn hình, `may-tinh/may.css` là vỏ máy. Sửa một trong ba tệp thì tăng `MAY_BAN` trong `index.html`.
+- Các chế độ: tính toán, số phức, hệ đếm, ma trận, vectơ, thống kê, phân phối, bảng giá trị, phương trình và hệ, bất phương trình, hình học (Oxyz, thể tích). Thêm bài hình học thì thêm một dòng vào `HINH` trong `may.js`.
+- Cài đặt, biến nhớ và 30 phép tính gần nhất nằm trên máy của em (`localStorage`, tên `mh10`).
 
 ## Tính điểm trung bình các môn
 
