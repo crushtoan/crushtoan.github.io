@@ -51,12 +51,6 @@ const eSqrt = e => {
     return s>1e9 ? null : gon([ht(ngoai,d,s)]);
   }
   if(e.length===1 && e[0].k%2===0){ const t = e[0]; if(t.r===1 && t.n>0n){ const c = eSqrt([ht(t.n,t.d)]); return c && c.map(u=>({...u, k:t.k/2})); } return null; }
-  if(e.length===2 && e.every(t=>t.k===0) && e[0].r===1){   // √(a+b√r) = √((a+s)/2) ± √((a−s)/2)
-    const a = [e[0]], b2 = eMul([e[1]],[e[1]]), D = eAdd(eMul(a,a), eNeg(b2)); if(!D || (D.length && D[0].n<0n)) return null;
-    const s = eSqrt(D); if(!laHuu(s)) return null;
-    const nua = [ht(1n,2n)], u = eSqrt(eMul(eAdd(a,s),nua)), v = eSqrt(eMul(eAdd(a,eNeg(s)),nua));
-    return u && v && giaTri(u)>=giaTri(v) ? eAdd(u, e[1].n<0n ? eNeg(v) : v) : null;
-  }
   return null;
 };
 
@@ -424,6 +418,7 @@ function poisson(k,l){ const K = nguyen(k); if(K<0) return O; if(thuc(l).x<=0) t
 
 /* ---------- Đọc biểu thức ----------
    Biểu thức là mảng: chuỗi (một phím) hoặc khuôn {t, a:[mảng…]} như phân số, căn, tích phân. */
+const lam5 = x => so(Number(x.toFixed(5)));
 const HAM = {
   'sin(':[1,(a,m)=>sin(a,m.don)], 'cos(':[1,(a,m)=>cos(a,m.don)], 'tan(':[1,(a,m)=>tan(a,m.don)],
   'asin(':[1,(a,m)=>asin(a,m.don)], 'acos(':[1,(a,m)=>acos(a,m.don)], 'atan(':[1,(a,m)=>atan(a,m.don)],
@@ -436,20 +431,21 @@ const HAM = {
   'Pol(':[2,(a,b,m)=>{ const z = phuc(thuc(a),thuc(b)); if(a.x===0 && b.x===0) throw loi(MATH); return {...mag(z), cap:['r',mag(z),'θ',arg(z,m.don)]}; }],
   'Rec(':[2,(a,b,m)=>{ const x = mul(a,cos(b,m.don)), y = mul(a,sin(b,m.don)); return {...x, cap:['x',x,'y',y]}; }],
   '√(':[1,a=>sqrt(a)], '³√(':[1,a=>canBac(R(3),a)], 'Abs(':[1,a=>mag(a)],
+  'P(':[1,a=>lam5(phiChuan(thuc(a).x))], 'Q(':[1,a=>lam5(Math.abs(phiChuan(thuc(a).x)-0.5))], 'R(':[1,a=>lam5(1-phiChuan(thuc(a).x))],
   'RanABC(':[1,a=>{ const n = nguyen(a); if(n<2 || n>6) throw loi(ARG); const k = Math.floor(Math.random()*n); return {...R(k+1), chu:'ABCDEF'[k]}; }],
   'Arg(':[1,(a,m)=>arg(a,m.don)], 'Conjg(':[1,conj], 'ReP(':[1,Re], 'ImP(':[1,Im],
-  'Det(':[1,det], 'Trn(':[1,chuyenVi], 'Angle(':[2,(a,b,m)=>gocVT(a,b,m.don)], 'UnitV(':[1,donViVT]
+  'Det(':[1,det], 'Trn(':[1,chuyenVi], 'Identity(':[1,a=>{ const n = nguyen(a); if(n<1 || n>4) throw loi(ARG); return donVi(n); }], 'Angle(':[2,(a,b,m)=>gocVT(a,b,m.don)], 'UnitV(':[1,donViVT]
 };
 // 'log(' có 2 đối số thì đọc như máy cầm tay: log(cơ số; số)
 const BIEN = ['A','B','C','D','E','F','M','x','y','z'];
 const TEN = {...Object.fromEntries(BIEN.map(k=>[k,m=>m.bien[k]||O])), Ans:m=>m.ans, PreAns:m=>m.preans, 'π':()=>PI, 'e':()=>E, 'i':()=>{ if(!phucOn) throw loi(SYN); return I; }, 'Ran#':()=>Q(Math.floor(Math.random()*1000),1000),
-  ...Object.fromEntries('ABCD'.split('').flatMap(k=>[['Mat'+k,m=>m.mt['Mat'+k]||(()=>{ throw loi(DIM); })()],['Vct'+k,m=>m.mt['Vct'+k]||(()=>{ throw loi(DIM); })()]]))};
+  ...Object.fromEntries(['A','B','C','D','Ans'].flatMap(k=>[['Point'+k,m=>m.mt['Point'+k]||(()=>{ throw loi(DIM); })()],['Mat'+k,m=>m.mt['Mat'+k]||(()=>{ throw loi(DIM); })()],['Vct'+k,m=>m.mt['Vct'+k]||(()=>{ throw loi(DIM); })()]]))};
 const CHUSO = /^[0-9.]$/, GOP = {'∫(':'int','d/dx(':'diff','Σ(':'sum','Π(':'prod'};   // GOP: viết trên một dòng, đối số đầu là biểu thức theo x
 const he10 = s => { const m = /^(-?)(\d+)(?:\.(\d+))?(?:E(-?\d+))?$/.exec(s), b = m[3]||'', k = Number(m[4]||0)-b.length, t = BigInt(m[1]+m[2]+b); return Math.abs(k)>25 ? so(Number(s)) : k>=0 ? lon(t*10n**BigInt(k)) : tuE([ht(t,10n**BigInt(-k))]); };
 function doc(row){
   let i = 0; const cur = () => row[i], la = t => row[i]===t;
   const khung = r => { if(!r.length) throw loi(SYN); const p = doc(r); if(p.bang) throw loi(SYN); return p.f; };
-  const batDau = t => t!==undefined && (typeof t==='object' ? t.t!=='pow' : CHUSO.test(t) || t in HAM || t in GOP || t==='⑩' || t in TEN || t==='(' || t.startsWith('hs:'));
+  const batDau = t => t!==undefined && (typeof t==='object' ? t.t!=='pow' : CHUSO.test(t) || t in HAM || t in GOP || t==='⑩' || t in TEN || t==='(' || t.startsWith('hs:') || t.startsWith('tk:'));
   function tong(){ let a = tich(); while(la('+')||la('−')){ const t = row[i++], p = a, q = tich(); a = t==='+' ? m=>add(p(m),q(m)) : m=>sub(p(m),q(m)); } return a; }
   function tich(){ let a = lien(); while(la('×')||la('÷')||la('÷R')||la('·')){ const t = row[i++], p = a, q = lien();
       a = t==='×' ? m=>mul(p(m),q(m)) : t==='÷' ? m=>div(p(m),q(m)) : t==='·' ? m=>dot(p(m),q(m)) : m=>{ const u = p(m), v = q(m); if(nguyen(v)<=0 || nguyen(u)<0) throw loi(MATH); const k = Math.floor(u.x/v.x); return {...R(k), cap:['',R(k),'R',R(u.x-k*v.x)]}; }; } return a; }
@@ -463,6 +459,7 @@ function doc(row){
       if(t && t.t==='pow'){ i++; const q = khung(t.a[0]); a = m=>mu(p(m),q(m)); }
       else if(t==='²'||t==='³'||t==='⁻¹'){ i++; const q = R(t==='²'?2:t==='³'?3:-1); a = m=>mu(p(m),q); }
       else if(t==='^('||t==='ˣ√('){ i++; const q = tong(); if(la(')')) i++; else if(cur()!==undefined) throw loi(SYN); a = t==='^(' ? m=>mu(p(m),q(m)) : m=>canBac(p(m),q(m)); }
+      else if(typeof t==='string' && t.startsWith('tf:')){ i++; a = m=>m.tk(t.slice(3),p(m)); }
       else if(typeof t==='string' && t.startsWith('kt:')){ i++; const k = he10(t.split(':')[2]); a = m=>mul(p(m),k); }
       else if(typeof t==='string' && t.startsWith('dv:')){ i++; const [,,n,d,c] = t.split(':'); a = m=>add(div(mul(p(m),he10(n)),he10(d)), c ? div(he10(c.split('/')[0]),he10(c.split('/')[1]||'1')) : O); }
       else if(t==='!'){ i++; a = m=>giaiThua(p(m)); }
@@ -498,6 +495,7 @@ function doc(row){
       if(!(Array.isArray(so_) ? so_ : [so_]).includes(ds.length)) throw loi(SYN); return m=>h(...ds.map(f=>f(m)),...(Array.isArray(so_)?[]:[m])); }
     if(t==='('){ i++; const a = tong(); if(la(')')) i++; else if(cur()!==undefined) throw loi(SYN); return a; }
     if(t in TEN){ i++; return TEN[t]; }
+    if(t.startsWith('tk:')){ i++; return m=>m.tk(t.slice(3)); }
     if(t.startsWith('hs:')){ i++; const v = he10(t.split(':')[2]); return ()=>v; }
     throw loi(SYN);
   }
@@ -552,8 +550,9 @@ const canHT = s => `<span class="cn"><span class="cs">√</span><span class="ct"
 const vietPi = k => k===0 ? '' : 'π'+(k>1 ? `<sup>${k}</sup>` : '');
 function dungHTML(e, hon){   // dạng đúng → chữ, null nếu quá dài thì hiện thập phân
   if(!e) return null; if(!e.length) return '0';
-  if(e.length>2 || e.some(t=>t.k<0 || t.r>99999)) return null;
-  const d = e.reduce((m,t)=>m/gcd(m,t.d)*t.d,1n), ds = e.map(t=>({n:t.n*(d/t.d), r:t.r, k:t.k}));
+  const d = e.reduce((m,t)=>m/gcd(m,t.d)*t.d,1n), ds = e.map(t=>({n:t.n*(d/t.d), r:t.r, k:t.k})), coCan = e.some(t=>t.r>1);
+  // giới hạn theo máy thật: tối đa 2 hạng tử, có căn thì các hệ số và mẫu không quá 99, số trong căn không quá 999; π chỉ đứng một mình
+  if(e.length>2 || e.some(t=>t.k<0 || t.k>1 || t.k && (t.r>1 || e.length>1)) || coCan && (d>99n || ds.some(t=>abs(t.n)>99n || t.r>999))) return null;
   if(ds.reduce((s,t)=>s+String(abs(t.n)).length,0)+(d===1n?0:String(d).length)>10) return null;
   const mot = t => { const a = abs(t.n), duoi = (t.r>1?canHT(t.r):'')+vietPi(t.k); return (a===1n && duoi ? '' : a)+duoi; };
   if(ds.length===1){ const am = ds[0].n<0n ? '−' : '';
@@ -563,7 +562,7 @@ function dungHTML(e, hon){   // dạng đúng → chữ, null nếu quá dài th
     if(ds[0].k && ds[0].r===1) return am+ps(abs(ds[0].n),d)+vietPi(ds[0].k);
     return am+ps(mot(ds[0]),d); }
   if(DONG.v) return null;
-  if(ds[0].r>1 && ds[1].r===1 && !ds[1].k) ds.reverse();
+  ds.sort((a,b)=>a.r===1 ? -1 : b.r===1 ? 1 : b.r-a.r);
   const tu = (ds[0].n<0n?'−':'')+mot(ds[0])+(ds[1].n<0n?'−':'+')+mot(ds[1]);
   return d===1n ? tu : ps(tu,d);
 }
@@ -583,7 +582,7 @@ function viet(v, may, kieu='dung'){
 function tuanHoan(v){   // số thập phân vô hạn tuần hoàn, 1/6 → 0.1(6); null nếu là số thập phân hữu hạn hoặc không phải phân số
   if(!v.e || v.e.length!==1 || v.e[0].r!==1 || v.e[0].k) return null; let {n,d} = v.e[0]; const am = n<0n; n = abs(n); let k = d; for(const p of [2n,5n]) while(k%p===0n) k /= p; if(k===1n) return null;
   let r = n%d, s = ''; const gap = new Map(); while(!gap.has(r)){ if(gap.size>60) return null; gap.set(r,s.length); r *= 10n; s += r/d; r %= d; }
-  const i = gap.get(r); return `${am?'−':''}${n/d}${PHAY.v}${s.slice(0,i)}<i class="ck">(</i>${s.slice(i)}<i class="ck">)</i>`;
+  const i = gap.get(r); return `${am?'−':''}${n/d}${PHAY.v}${s.slice(0,i)}<i class="ckd">(</i>${s.slice(i)}<i class="ckd">)</i>`;
 }
 const coHai = (v,may) => v.M ? v.M.some(r=>r.some(c=>coHai(c,may))) : v.cap ? coHai(v.cap[1],may)||coHai(v.cap[3],may) : viet(v,may)!==viet(v,may,'tp');   // có cả dạng đúng và thập phân khác nhau
 function kyThuat(x, lech, may){ const e = x===0 ? 0 : Math.floor(Math.log10(Math.abs(x))/3)*3+lech*3; return String(Number((x/10**e).toPrecision(10))).replace('-','−').replace('.',PHAY.v)+muCao(e); }
