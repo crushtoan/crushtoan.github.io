@@ -1,0 +1,80 @@
+// Đưa đề vào 10 từ một thư mục (de/, de/hinh/, api/_cham/, index.json) vào web, có kiểm trước khi chép.
+// Chạy: node scripts/nhap-ts10.mjs <thư mục> [--chep]   (không có --chep thì chỉ kiểm)
+// In sẵn các dòng cho TS10_TINH trong index.html và ASSETS trong sw.js. Đề còn LỖI thì không chép.
+import { copyFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { soThat } from '../api/cham.js';
+
+const goc = join(dirname(fileURLToPath(import.meta.url)), '..'), nguon = process.argv[2], chep = process.argv.includes('--chep');
+if (!nguon) { console.error('Thiếu thư mục nguồn.'); process.exit(2); }
+const doc = f => JSON.parse(readFileSync(join(nguon, f), 'utf8'));
+const m = { exports: {} };
+new Function('module', 'exports', readFileSync(join(goc, 'vendor/katex/katex.min.js'), 'utf8'))(m, m.exports);
+const katex = m.exports, bang = (a, b) => Math.abs(a - b) < 1e-6;
+const THE = /^<\/?(i|b|u|br|sub|sup|table|tbody|thead|tr|th|td)( class="qtb"| (colspan|rowspan)="\d+")*\s*\/?>$/;
+const ANH = /^<img src="\/de\/hinh\/(ts10-[a-z0-9-]+\.png)" alt="([^"<>]+)" width="\d+">$/;
+const CAM = [[/[⇒⇔→←↔∀∃∧∨]|\\(?:Long)?(?:Left|Right|left|right)+arrow\b|\\(?:iff|implies|to|forall|exists|wedge|vee|Leftrightarrow)\b/, 'dấu suy ra, tương đương hoặc kí hiệu lôgic'],
+  [/\\(?:vec|overrightarrow|lim|int|log|ln|sum|binom)\b|\\begin\{(?:cases|aligned|array)\}\s*\\left\[/, 'kí hiệu cấp 3'],
+  [/đạo hàm|vectơ|vec tơ|định lí côsin|định lí cosin|định lí sin(?![a-z])|tam thức|tổ hợp chập|chỉnh hợp|tích phân/i, 'kiến thức cấp 3']];
+let hong = 0;
+const muc = existsSync(join(nguon, 'index.json')) ? doc('index.json') : [];
+for (const f of readdirSync(join(nguon, 'de')).filter(x => x.endsWith('.json')).sort()) {
+  const ma = f.slice(0, -5), loi = [], nhac = [], hinh = new Set(), tt = { ...muc.find(x => x.ma === ma) };
+  tt.tinh = String(tt.tinh || '?').replace(/^Thành phố Hồ Chí Minh$/, 'TP. Hồ Chí Minh').replace(/^Thành phố /, '');
+  let de, ch;
+  try { de = doc('de/' + f); ch = doc('api/_cham/' + f); } catch (e) { console.log(`\n${ma}\n  LỖI  không đọc được: ${e.message}`); hong++; continue; }
+  const xem = (ds, o, giai) => {
+    if (!Array.isArray(ds) || !ds.length || ds.some(t => typeof t !== 'string' || !t.trim())) { loi.push(`${o}: phải là mảng chuỗi, không rỗng`); return; }
+    for (const t of ds) {
+      for (const the of t.replace(/\$[^$]*\$/g, '').match(/<[^>]*>?/g) || []) {
+        const a = ANH.exec(the);
+        if (a) { hinh.add(a[1]); if (t !== the) loi.push(`${o}: hình phải đứng riêng một đoạn`); }
+        else if (!THE.test(the)) loi.push(`${o}: thẻ không cho phép ${the.slice(0, 60)}`);
+      }
+      if ((t.match(/\$/g) || []).length % 2) loi.push(`${o}: thiếu dấu $ ở "${t.slice(0, 50)}"`);
+      else for (const [, c] of t.matchAll(/\$([^$]*)\$/g)) {
+        try { katex.renderToString(c.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), { throwOnError: true, strict: false }); } catch (e) { loi.push(`${o}: công thức hỏng ${c.slice(0, 60)}`); }
+        if (/[<>]/.test(c)) loi.push(`${o}: trong công thức dùng \\lt, \\gt thay cho dấu < >`);
+      }
+      if (giai) for (const [re, ten] of CAM) if (re.test(t)) nhac.push(`${o}: có ${ten}: "${(re.exec(t.slice(0)) || [''])[0]}"`);
+    }
+  };
+  if (!/^ts10-[a-z0-9-]{1,30}$/.test(ma) || de.id !== ma) loi.push('mã đề không khớp tên tệp');
+  if (!Number.isInteger(de.min) || (tt.phut && tt.phut !== de.min)) loi.push(`số phút: tệp đề ${de.min}, index.json ${tt.phut}`);
+  if (de.cau.length !== ch.cau.length) loi.push(`số phần: đề ${de.cau.length}, chấm ${ch.cau.length}`);
+  const tong = de.cau.reduce((t, c) => t + c.diem, 0);
+  if (!bang(tong, 10)) loi.push(`tổng điểm cả đề là ${tong}`);
+  de.cau.forEach((c, k) => {
+    const o = c.nhan || `Câu ${k + 1}`, g = ch.cau[k]; if (!g) return;
+    if (!c.ten) loi.push(`${o}: thiếu ten`);
+    if (c.nhan && !/^[\p{L}\d .,()–-]{1,30}$/u.test(c.nhan)) loi.push(`${o}: nhan lạ`);
+    xem(c.de, `${o} đề`);
+    const td = g.buoc.reduce((t, b) => t + b.d, 0);
+    if (!bang(td, c.diem)) loi.push(`${o}: các bước cộng lại ${td}, câu ${c.diem} điểm`);
+    g.buoc.forEach((b, n) => { xem(b.nd, `${o} bước ${n + 1}`, true); if (!(b.d > 0)) loi.push(`${o} bước ${n + 1}: điểm ${b.d}`); if (!/^[\p{L}\d]{1,8}$/u.test(String(b.y || (c.loai === 'tn' ? 'x' : '')))) loi.push(`${o} bước ${n + 1}: ý "${b.y}"`); });
+    if (g.luuY && g.luuY.length) xem(g.luuY, `${o} lưu ý`, true); else if (c.loai !== 'tn') loi.push(`${o}: thiếu luuY`);
+    if (c.loai !== 'tn') return;
+    if (c.tn.length !== g.buoc.length) { loi.push(`${o}: ${c.tn.length} câu hỏi nhưng ${g.buoc.length} đáp án`); return; }
+    c.tn.forEach((q, n) => {
+      const b = g.buoc[n], p = `${o}, câu ${q.so}`;
+      if (!/^[\w.]{1,6}$/.test(String(q.so))) loi.push(`${p}: so lạ`);
+      xem(q.hoi, p); if (q.dan) xem(q.dan, `${p} dữ kiện`); if (q.chon) xem(q.chon, `${p} lựa chọn`);
+      if (!bang(q.d, b.d)) loi.push(`${p}: d ở đề ${q.d}, ở chấm ${b.d}`);
+      if (q.kieu !== 'ngan' && (q.chon || []).length !== 4) loi.push(`${p}: cần 4 lựa chọn`);
+      if (q.kieu === 'chon' ? !/^[ABCD]$/.test(b.dap) : q.kieu === 'dungsai' ? !/^[ĐS]( [ĐS]){3}$/.test(b.dap) : q.kieu === 'ngan' ? [b.dap, ...(b.dapKhac || [])].some(x => Number.isNaN(soThat(x))) : true) loi.push(`${p}: kiểu ${q.kieu}, đáp án "${b.dap}" không hợp lệ`);
+      if (q.kieu === 'dungsai' && !(Array.isArray(q.thang) && q.thang.length === 5 && q.thang[0] === 0 && bang(q.thang[4], q.d))) loi.push(`${p}: thang phải có 5 số, từ 0 đến ${q.d}`);
+      if (q.kieu === 'chon' && new Set(q.chon).size !== (q.chon || []).length) loi.push(`${p}: có lựa chọn trùng nhau`);
+    });
+  });
+  for (const h of hinh) if (!existsSync(join(nguon, 'de/hinh', h))) loi.push(`thiếu hình ${h}`);
+  const soTN = de.cau.reduce((t, c) => t + (c.loai === 'tn' ? c.tn.length : 0), 0), n = soTN + de.cau.filter(c => c.loai !== 'tn').length;
+  console.log(`\n${ma} (${tt.tinh}): ${n} câu, ${de.min} phút, ${soTN} câu trắc nghiệm`);
+  [...new Set(loi)].forEach(x => console.log('  LỖI  ' + x)); [...new Set(nhac)].forEach(x => console.log('  XEM LẠI  ' + x));
+  if (loi.length) { hong++; continue; }
+  console.log(` ['${ma}','${tt.tinh}','${String(tt.nam || '').replace('-', '–')}',${de.min},${n},${soTN ? 1 : 0},${/Sở/.test(tt.nguonBarem || '') ? 1 : 0}],\n  '/de/${ma}.json',`);
+  if (!chep) continue;
+  writeFileSync(join(goc, 'de', f), JSON.stringify(de, null, 1) + "\n"); writeFileSync(join(goc, 'api/_cham', f), JSON.stringify(ch, null, 1) + "\n");
+  for (const h of hinh) copyFileSync(join(nguon, 'de/hinh', h), join(goc, 'de/hinh', h));
+}
+if (hong) { console.log(`\n${hong} đề còn lỗi, chưa chép.`); process.exitCode = 1; }
