@@ -1,0 +1,984 @@
+{
+ "id": "ck2-10-qs-2324",
+ "kind": "ck",
+ "grade": 10,
+ "ki": 2,
+ "color": "#0369a1",
+ "title": "CK2 Toán 10 – THPT Quế Sơn 2023–2024",
+ "sub": "Đề chính thức, mã 101 · THPT Quế Sơn (Quảng Nam cũ, nay Đà Nẵng) · 35 câu trắc nghiệm + tự luận",
+ "min": 90,
+ "n": 35,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Quế Sơn, Đà Nẵng",
+ "namHoc": "2023–2024",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án theo hướng dẫn chấm của trường, lời giải chi tiết do lớp học biên soạn; đã so từng câu, khớp hết. Mỗi câu trắc nghiệm 0,2 điểm."
+ },
+ "diem": {
+  "tn": 7,
+  "ds": 0,
+  "tln": 0,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ck2-10-qs-2324-tn1",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B15",
+   "tenDang": "Đọc bảng giá trị chọn hàm số",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ có bảng giá trị như bảng dưới. Hàm số ${y=f(x)}$ là hàm số nào sau đây?",
+   "fig": "<table class=\"qtb\"><tr><th>$x$</th><td>$f(x)$</td></tr><tr><th>…</th><td>…</td></tr><tr><th>−2</th><td>4</td></tr><tr><th>−1</th><td>1</td></tr><tr><th>0</th><td>0</td></tr><tr><th>1</th><td>1</td></tr><tr><th>2</th><td>4</td></tr><tr><th>…</th><td>…</td></tr></table>",
+   "figAlt": "Bảng số liệu. x: f(x). …: …. −2: 4. −1: 1. 0: 0. 1: 1. 2: 4. …: ….",
+   "o": [
+    "${y=x^2}.$",
+    "${y=-x^2}.$",
+    "${y=2x}.$",
+    "${y=-2x}.$"
+   ],
+   "a": 0,
+   "hint": "Thử một cặp giá trị, chẳng hạn ${x=-2}.$",
+   "steps": [
+    "${(-2)^2=4},$ ${(-1)^2=1},$ … khớp ${y=x^2}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: thấy ${f(2)=4}$ chọn ${y=2x}$ mà quên kiểm ${x=-2}.$"
+  },
+  {
+   "id": "ck2-10-qs-2324-tn2",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Trục đối xứng parabol",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phương trình trục đối xứng của parabol $(P):y=x^2+2x+1$ là:",
+   "o": [
+    "${x=1}.$",
+    "${x=-2}.$",
+    "${x=-1}.$",
+    "${x=2}.$"
+   ],
+   "a": 2,
+   "hint": "$x=-\\dfrac b{2a}.$",
+   "steps": [
+    "$x=-\\dfrac22=-1.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: quên dấu trừ (A)."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn3",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Đỉnh parabol",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho parabol $(P):y=x^2-4x+5.$ Điểm nào sau đây là đỉnh của $(P)?$",
+   "o": [
+    "$K(2;1).$",
+    "$J(-2;17).$",
+    "$I(4;5).$",
+    "$H(0;5).$"
+   ],
+   "a": 0,
+   "hint": "$x=-\\dfrac b{2a}=2.$",
+   "steps": [
+    "$y(2)=4-8+5=1.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: B lấy ${x=-2};$ D là giao với trục tung."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn4",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Khoảng đồng biến từ đồ thị",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số bậc hai ${y=ax^2+bx+c}$ ${(a\\ne0)}$ có đồ thị như hình dưới. Hàm số đã cho đồng biến trên khoảng nào trong các khoảng dưới đây?",
+   "fig": "<svg viewBox=\"0 0 240 236\" width=\"240\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M225.4 84 L216.4 87.4 L216.4 80.6Z\" fill=\"currentColor\"/><line x1=\"18\" y1=\"84\" x2=\"216.4\" y2=\"84\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M86 6 L89.4 15 L82.6 15Z\" fill=\"currentColor\"/><line x1=\"86\" y1=\"222\" x2=\"86\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"221.4\" y=\"101\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"74\" y=\"15\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"76\" y=\"99\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M37.7 28.3 L40.5 39.8 L43.2 51 L45.9 61.7 L48.7 72 L51.4 82 L54.2 91.6 L56.9 100.7 L59.7 109.5 L62.4 117.9 L65.1 125.9 L67.9 133.5 L70.6 140.8 L73.4 147.6 L76.1 154 L78.9 160.1 L81.6 165.7 L84.3 171 L87.1 175.9 L89.8 180.4 L92.6 184.5 L95.3 188.2 L98.1 191.5 L100.8 194.4 L103.5 197 L106.3 199.1 L109 200.9 L111.8 202.2 L114.5 203.2 L117.3 203.8 L120 204 L122.7 203.8 L125.5 203.2 L128.2 202.2 L131 200.9 L133.7 199.1 L136.5 197 L139.2 194.4 L141.9 191.5 L144.7 188.2 L147.4 184.5 L150.2 180.4 L152.9 175.9 L155.7 171 L158.4 165.7 L161.1 160.1 L163.9 154 L166.6 147.6 L169.4 140.8 L172.1 133.5 L174.9 125.9 L177.6 117.9 L180.3 109.5 L183.1 100.7 L185.8 91.6 L188.6 82 L191.3 72 L194.1 61.7 L196.8 51 L199.5 39.8 L202.3 28.3\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"120\" y1=\"84\" x2=\"120\" y2=\"204\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"86\" y1=\"204\" x2=\"120\" y2=\"204\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><circle cx=\"120\" cy=\"204\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"120\" cy=\"84\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"52\" cy=\"84\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"188\" cy=\"84\" r=\"2.6\" fill=\"currentColor\"/><text x=\"39\" y=\"100\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"120\" y=\"77\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"199\" y=\"100\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"79\" y=\"209\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−4</text></svg>",
+   "figAlt": "Parabol bề lõm lên, cắt trục hoành tại x = −1 và x = 3, đỉnh tại (1; −4), có đường gióng nét đứt từ đỉnh lên trục hoành tại x = 1.",
+   "o": [
+    "$(-4;+\\infty).$",
+    "$(-\\infty;2).$",
+    "$(1;+\\infty).$",
+    "$(-1;3).$"
+   ],
+   "a": 2,
+   "hint": "Bề lõm lên: đồng biến bên phải đỉnh.",
+   "steps": [
+    "Đỉnh có hoành độ $1,$ hàm số đồng biến trên $(1;+\\infty).$ Chọn **C**."
+   ],
+   "alt": "Bẫy: A lấy tung độ đỉnh $-4$ làm mốc."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn5",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Vị trí tương đối hai đường thẳng tham số",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Vị trí tương đối của hai đường thẳng $Δ_1\\colon\\begin{cases}x=5+t\\\\y=-1-2t\\end{cases}$ và $Δ_2\\colon\\begin{cases}x=1-2s\\\\y=3+4s\\end{cases}\\rule[-1.4em]{0em}{3.3em}$ ($t,s$ là các tham số) là:",
+   "o": [
+    "Trùng nhau.",
+    "Cắt nhau nhưng không vuông góc nhau.",
+    "Song song.",
+    "Vuông góc nhau."
+   ],
+   "a": 2,
+   "hint": "Chỉ phương cùng phương thì kiểm một điểm.",
+   "steps": [
+    "${\\vec{u_1}=(1;-2)},$ $\\vec{u_2}=(-2;4)=-2\\vec{u_1}.$",
+    "Điểm ${(5;-1)\\inΔ_1}{:}$ $1-2s=5\\Rightarrow s=-2,$ $y=3-8=-5\\ne-1,$ nên không thuộc $Δ_2.$ Hai đường song song. Chọn **C**."
+   ],
+   "alt": "Bẫy: thấy chỉ phương cùng phương chọn trùng nhau mà không kiểm điểm."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Đường thẳng song song",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Đường thẳng $Δ:2x-5y-3=0$ song song với đường thẳng nào sau đây?",
+   "o": [
+    "$d_1:-2x+5y+3=0.$",
+    "$d_2:-2x+5y+11=0.$",
+    "$d_3:4x-10y-6=0.$",
+    "${d_4:5x+2y=0}.$"
+   ],
+   "a": 1,
+   "hint": "Ba hệ số tỉ lệ là trùng, chỉ hai hệ số đầu tỉ lệ là song song.",
+   "steps": [
+    "A và C trùng $Δ;$ D vuông góc; B song song. Chọn **B**."
+   ],
+   "alt": "Bẫy: A, C trông khác nhưng thực ra trùng $Δ.$"
+  },
+  {
+   "id": "ck2-10-qs-2324-tn7",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Đường thẳng vuông góc",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Đường thẳng $d:2x-3y+1=0$ vuông góc với đường thẳng nào sau đây?",
+   "o": [
+    "$d_1:2x-3y-14=0.$",
+    "$d_2:-2x+3y-7=0.$",
+    "$d_3:3x+2y-7=0.$",
+    "${d_4:2x+3y=0}.$"
+   ],
+   "a": 2,
+   "hint": "Tích vô hướng hai pháp tuyến bằng $0.$",
+   "steps": [
+    "$(2;-3)\\cdot(3;2)=0.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: D chỉ đổi dấu một hệ số, không vuông góc."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn8",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Phương trình chính tắc elip",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phương trình nào sau đây là phương trình chính tắc của đường elip?",
+   "o": [
+    "$\\dfrac{x^2}{14}+\\dfrac{y^2}9=1.$",
+    "$\\dfrac{x^2}{16}-\\dfrac{y^2}9=1.$",
+    "$\\dfrac{x^2}5+\\dfrac{y^2}{13}=1.$",
+    "$\\dfrac{x^2}{25}+\\dfrac{y^2}9=0.$"
+   ],
+   "a": 0,
+   "hint": "${a^2\\gt b^2},$ vế phải bằng $1.$",
+   "steps": [
+    "A có ${14\\gt9}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: C có ${a^2\\lt b^2},$ không phải chính tắc."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn9",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Tiêu cự hypebol",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hypebol $(H)$ có phương trình chính tắc $\\tfrac{x^2}{25}-\\tfrac{y^2}9=1.$ Tiêu cự của $(H)$ bằng:",
+   "o": [
+    "$10.$",
+    "$6.$",
+    "$8.$",
+    "$2\\sqrt{34}.$"
+   ],
+   "a": 3,
+   "hint": "Hypebol: ${c^2=a^2+b^2},$ tiêu cự $2c.$",
+   "steps": [
+    "${c=\\sqrt{34}},$ tiêu cự $2\\sqrt{34}.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: dùng $c^2=a^2-b^2=16$ ra $8.$"
+  },
+  {
+   "id": "ck2-10-qs-2324-tn10",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Phương trình chính tắc parabol",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phương trình nào sau đây là phương trình chính tắc của đường parabol?",
+   "o": [
+    "${y^2=100x}.$",
+    "${y=100x^2}.$",
+    "${y^2=-100x}.$",
+    "${y=-100x}.$"
+   ],
+   "a": 0,
+   "hint": "Dạng ${y^2=2px}$ với ${p\\gt0}.$",
+   "steps": [
+    "Chỉ ${y^2=100x}$ có dạng ${y^2=2px}$ với ${p=50\\gt0}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: C có ${p\\lt0};$ B là hàm số bậc hai, không phải dạng chính tắc."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn11",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Khái niệm không gian mẫu",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tập hợp tất cả các kết quả có thể xảy ra khi thực hiện phép thử thì gọi là",
+   "o": [
+    "Không gian mẫu của phép thử.",
+    "Phép thử.",
+    "Biến cố.",
+    "Xác suất."
+   ],
+   "a": 0,
+   "hint": "Định nghĩa.",
+   "steps": [
+    "Không gian mẫu $Ω.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: biến cố chỉ là một tập con của $Ω.$"
+  },
+  {
+   "id": "ck2-10-qs-2324-tn12",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Công thức xác suất cổ điển",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Xét một phép thử có không gian mẫu $Ω$ và $A$ là một biến cố của phép thử đó. Gọi $P(A)$ là xác suất của biến cố $A.$ Phát biểu nào dưới đây là <b>đúng</b>?",
+   "o": [
+    "$P(A)=\\dfrac{n(A)}{n(Ω)}.$",
+    "$P(A)=\\dfrac{n(Ω)}{n(A)}.$",
+    "$P(A)=1-\\dfrac{n(A)}{n(Ω)}.$",
+    "$P(A)=1-\\dfrac{n(Ω)}{n(A)}.$"
+   ],
+   "a": 0,
+   "hint": "Thuận lợi chia tổng.",
+   "steps": [
+    "Số kết quả thuận lợi chia số kết quả có thể: $P(A)=\\dfrac{n(A)}{n(Ω)}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: C là xác suất biến cố đối."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn13",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Xác suất mặt chẵn",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Gieo một con súc sắc cân đối và đồng chất. Xác suất của biến cố \"Mặt chẵn chấm xuất hiện\" là:",
+   "o": [
+    "$\\dfrac13.$",
+    "$\\dfrac16.$",
+    "$\\dfrac56.$",
+    "$\\dfrac12.$"
+   ],
+   "a": 3,
+   "hint": "Mặt $2{,}4{,}6.$",
+   "steps": [
+    "$\\dfrac36=\\dfrac12.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: chỉ tính một mặt ($\\dfrac16).$"
+  },
+  {
+   "id": "ck2-10-qs-2324-tn14",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Không gian mẫu gieo xúc xắc hai lần",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Gieo một con xúc xắc cân đối và đồng chất hai lần. Số phần tử của không gian mẫu là",
+   "o": [
+    "$6.$",
+    "$12.$",
+    "$36.$",
+    "$18.$"
+   ],
+   "a": 2,
+   "hint": "Quy tắc nhân.",
+   "steps": [
+    "${6\\cdot6=36}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: cộng ${6+6=12}.$"
+  },
+  {
+   "id": "ck2-10-qs-2324-tn15",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Biến cố hai lần như nhau",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tung một đồng xu (cân đối và đồng chất) hai lần. Xét biến cố $M{:}$ \"Hai lần xuất hiện như nhau\". Kí hiệu $S,$ $N$ tương ứng là đồng xu ra mặt sấp và đồng xu ra mặt ngửa. Khẳng định nào sau đây <b>đúng</b>?",
+   "o": [
+    "${M=\\{SS;NN\\}}.$",
+    "${M=\\{SN;NS\\}}.$",
+    "${M=\\{NN\\}}.$",
+    "${M=\\{SS\\}}.$"
+   ],
+   "a": 0,
+   "hint": "\"Như nhau\" gồm cả hai sấp và hai ngửa.",
+   "steps": [
+    "${M=\\{SS;NN\\}}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: B là biến cố hai lần khác nhau."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn16",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B27",
+   "tenDang": "Gieo 3 đồng xu, đúng hai ngửa",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Gieo $3$ đồng xu phân biệt và đồng chất. Gọi $A$ là biến cố \"có đúng hai lần ngửa\". Xác suất của biến cố $A$ là",
+   "o": [
+    "$\\dfrac38.$",
+    "$\\dfrac58.$",
+    "$\\dfrac78.$",
+    "$\\dfrac18.$"
+   ],
+   "a": 0,
+   "hint": "${n(Ω)=2^3=8}.$",
+   "steps": [
+    "$A=\\{NNS;NSN;SNN\\}{:}$ $P=\\dfrac38.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: hiểu thành \"ít nhất hai lần ngửa\" ($\\dfrac48).$"
+  },
+  {
+   "id": "ck2-10-qs-2324-tn17",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Phân biệt xung khắc và đối",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Xét phép thử có không gian mẫu $Ω.$ Gọi $A,B$ là các biến cố liên quan đến phép thử $T.$ Khẳng định nào sau đây <b>sai</b>?",
+   "o": [
+    "${0\\le P(A)\\le1}.$",
+    "Nếu ${B=Ω}$ thì $B$ là chắc chắn.",
+    "Nếu ${A=\\varnothing}$ thì $A$ là biến cố không thể.",
+    "Nếu ${A\\cap B=\\varnothing}$ thì $A,B$ là hai biến cố đối."
+   ],
+   "a": 3,
+   "hint": "Đối nhau cần thêm ${A\\cup B=Ω}.$",
+   "steps": [
+    "${A\\cap B=\\varnothing}$ chỉ là xung khắc. Chọn **D**."
+   ],
+   "alt": "Bẫy: đồng nhất xung khắc với đối."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn18",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Tính chất biến cố đối",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Xét phép thử $T$ có không gian mẫu là $Ω.$ Gọi $E$ là biến cố liên quan đến phép thử $T$ và $\\overline E$ là biến cố đối của $E.$ Trong các khẳng định sau khẳng định nào <b>sai</b>?",
+   "o": [
+    "${E\\cap\\overline E=\\varnothing}.$",
+    "${Ω∖E=\\overline E}.$",
+    "${\\overline E\\subset E}.$",
+    "${\\overline E\\cup E=Ω}.$"
+   ],
+   "a": 2,
+   "hint": "$E$ và $\\overline E$ không có phần tử chung.",
+   "steps": [
+    "C sai. Chọn **C**."
+   ],
+   "alt": "Bẫy: câu hỏi \"sai\"."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn19",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Nguyên lí xác suất bé",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Chọn từ, cụm từ thích hợp điền vào chỗ trống trong câu sau: \"Nếu một biến cố có xác suất rất bé thì trong một phép thử biến cố đó sẽ ……… xảy ra\".",
+   "o": [
+    "không.",
+    "chắc chắn.",
+    "có thể.",
+    "có khi."
+   ],
+   "a": 0,
+   "hint": "Nguyên lí xác suất bé (SGK).",
+   "steps": [
+    "\"…biến cố đó sẽ không xảy ra\". Chọn **A**."
+   ],
+   "alt": "Bẫy: chọn \"có thể\" theo cảm tính; câu điền là phát biểu của nguyên lí trong SGK."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn20",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Số phần tử biến cố đối",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Chọn ngẫu nhiên một số nguyên dương nhỏ hơn $14.$ Gọi $A$ là biến cố: \"Số được chọn là số chia hết cho $3$\". Biến cố $\\overline A$ có bao nhiêu phần tử?",
+   "o": [
+    "$10.$",
+    "$9.$",
+    "$4.$",
+    "$5.$"
+   ],
+   "a": 1,
+   "hint": "${Ω=\\{1;2;…;13\\}}.$",
+   "steps": [
+    "${A=\\{3;6;9;12\\}}$ có $4$ phần tử, $\\overline A$ có ${13-4=9}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: trả lời số phần tử của $A$ (C) hoặc tính cả số $0.$"
+  },
+  {
+   "id": "ck2-10-qs-2324-tn21",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Số tập con 4 phần tử",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Số tập con có $4$ phần tử của một tập hợp gồm $10$ phần tử là",
+   "o": [
+    "$120.$",
+    "$210.$",
+    "$A_{10}^4.$",
+    "$10!-4!.$"
+   ],
+   "a": 1,
+   "hint": "Tập con không có thứ tự.",
+   "steps": [
+    "${C_{10}^4=210}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: dùng chỉnh hợp."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn22",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Tính biểu thức hoán vị, chỉnh hợp, tổ hợp",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tính giá trị của biểu thức $T=P_3+A_5^3+C_5^3.$",
+   "o": [
+    "${T=76}.$",
+    "${T=65}.$",
+    "${T=74}.$",
+    "${T=80}.$"
+   ],
+   "a": 0,
+   "hint": "Dùng máy tính hoặc công thức.",
+   "steps": [
+    "${6+60+10=76}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: nhầm ${P_3=3}$ ra $73.$"
+  },
+  {
+   "id": "ck2-10-qs-2324-tn23",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Xếp 6 học sinh vào 6 ghế",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Số cách sắp xếp $6$ học sinh ngồi vào một dãy gồm $6$ ghế là",
+   "o": [
+    "$36.$",
+    "$6^6.$",
+    "$720.$",
+    "$C_6^1\\cdot A_6^1.$"
+   ],
+   "a": 2,
+   "hint": "Hoán vị.",
+   "steps": [
+    "${6!=720}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: $6^6$ cho phép hai bạn cùng một ghế."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn24",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Chỉnh hợp lập số",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Từ $7$ chữ số $1{,}2{,}3{,}4{,}5{,}6{,}7$ có thể lập được bao nhiêu số tự nhiên có $4$ chữ số đôi một khác nhau?",
+   "o": [
+    "$7^4.$",
+    "$P_7.$",
+    "$C_7^4.$",
+    "$840.$"
+   ],
+   "a": 3,
+   "hint": "Có thứ tự, không lặp.",
+   "steps": [
+    "${A_7^4=840}.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: $7^4$ cho phép lặp chữ số."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn25",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Chọn 2 nam 2 nữ",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Từ một nhóm học sinh gồm $4$ nam và $8$ nữ, có bao nhiêu cách chọn ra $4$ học sinh trong đó có $2$ nam và $2$ nữ?",
+   "o": [
+    "$672.$",
+    "$168.$",
+    "$C_{12}^4.$",
+    "$A_4^2\\cdot A_8^2.$"
+   ],
+   "a": 1,
+   "hint": "Chọn nam rồi chọn nữ, không thứ tự.",
+   "steps": [
+    "$C_4^2\\cdot C_8^2=6\\cdot28=168.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: dùng chỉnh hợp (D, ra $672).$"
+  },
+  {
+   "id": "ck2-10-qs-2324-tn26",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Số vectơ từ 12 điểm",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng, cho $12$ điểm phân biệt. Có bao nhiêu vectơ khác vectơ-không có điểm đầu, điểm cuối lấy từ tập hợp $12$ điểm đã cho?",
+   "o": [
+    "$66.$",
+    "$132.$",
+    "$12!.$",
+    "$2^{12}.$"
+   ],
+   "a": 1,
+   "hint": "Vectơ có hướng.",
+   "steps": [
+    "${A_{12}^2=132}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: ${C_{12}^2=66}$ là số đoạn thẳng."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn27",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Chọn 2 quả cùng màu",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Một hộp kín có đựng $5$ quả cầu màu trắng và $10$ quả cầu màu đen. Có bao nhiêu cách chọn ra $2$ quả cầu cùng màu?",
+   "o": [
+    "$55.$",
+    "$C_5^2\\cdot C_{10}^2.$",
+    "$100.$",
+    "${A_5^2+A_{10}^2}.$"
+   ],
+   "a": 0,
+   "hint": "\"Cùng trắng hoặc cùng đen\": quy tắc cộng.",
+   "steps": [
+    "$C_5^2+C_{10}^2=10+45=55.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: nhân thay vì cộng (B)."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn28",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Xếp hàng hai bạn đứng cạnh nhau",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Có tất cả bao nhiêu cách sắp xếp $5$ bạn học sinh trong đó có An và Bình thành một hàng sao cho An và Bình đứng cạnh nhau?",
+   "o": [
+    "$24.$",
+    "$48.$",
+    "$120.$",
+    "$60.$"
+   ],
+   "a": 1,
+   "hint": "Buộc An, Bình thành một khối.",
+   "steps": [
+    "${4!\\cdot2!=48}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: quên đổi chỗ An, Bình trong khối ($24).$"
+  },
+  {
+   "id": "ck2-10-qs-2324-tn29",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Tam giác từ điểm trên đường tròn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trên một đường tròn, cho $15$ điểm phân biệt, có bao nhiêu tam giác tạo thành mà các đỉnh của tam giác lấy từ $15$ điểm đã cho?",
+   "o": [
+    "$15!-3!.$",
+    "$455.$",
+    "$445.$",
+    "$2730.$"
+   ],
+   "a": 1,
+   "hint": "Không có ba điểm thẳng hàng.",
+   "steps": [
+    "${C_{15}^3=455}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: dùng ${A_{15}^3=2730}.$"
+  },
+  {
+   "id": "ck2-10-qs-2324-tn30",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Lấy sách có ít nhất một quyển Toán",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trên giá sách có $4$ quyển sách Toán, $3$ quyển sách Lý, $2$ quyển sách Hóa (các quyển sách cùng môn đôi một khác nhau). Hỏi có bao nhiêu cách lấy ra $3$ quyển sách sao cho có ít nhất một quyển sách Toán?",
+   "o": [
+    "$74.$",
+    "$24.$",
+    "$10.$",
+    "$84.$"
+   ],
+   "a": 0,
+   "hint": "Lấy tùy ý trừ đi trường hợp không có sách Toán.",
+   "steps": [
+    "$C_9^3-C_5^3=84-10=74.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: chọn trước $1$ Toán rồi chọn $2$ quyển bất kì (${4\\cdot C_8^2=112},$ đếm lặp)."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn31",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Không gian mẫu gieo đồng xu hai lần",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Gieo một đồng xu cân đối liên tiếp $2$ lần. Kí hiệu $S,$ $N$ tương ứng là đồng xu ra mặt sấp và đồng xu ra mặt ngửa. Không gian mẫu của phép thử trên được mô tả là",
+   "o": [
+    "$Ω=\\{NN;NS;SN;SS\\}.$",
+    "${Ω=\\{NN;SS\\}}.$",
+    "${Ω=\\{S;N\\}}.$",
+    "${Ω=\\{NS;SN\\}}.$"
+   ],
+   "a": 0,
+   "hint": "${2\\cdot2=4}$ kết quả.",
+   "steps": [
+    "Mỗi lần có $S$ hoặc $N,$ kể thứ tự: $Ω=\\{NN;NS;SN;SS\\}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: C là không gian mẫu khi gieo một lần."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn32",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Liệt kê biến cố ít nhất một mặt 6",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Xét phép thử gieo con súc sắc $2$ lần. Gọi $S$ là biến cố: \"Mặt $6$ chấm xuất hiện ít nhất một lần\". Hãy mô tả biến cố $S.$",
+   "o": [
+    "$S=\\{(1;6),(2;6),(3;6),$ $(4;6),(5;6)\\}.$",
+    "$S=\\{(1;6),(2;6),(3;6),$ $(4;6),(5;6),(6;6)\\}.$",
+    "$S=\\{(1;6),(2;6),(3;6),$ $(4;6),(5;6),(6;6),$ $(6;1),(6;2),(6;3),$ $(6;4),(6;5)\\}.$",
+    "$S=\\{(1;6),(2;6),(3;6),$ $(4;6),(5;6),(6;1),$ $(6;2),(6;3),(6;4),$ $(6;5)\\}.$"
+   ],
+   "a": 2,
+   "hint": "Mặt $6$ có thể ở lần đầu, lần sau hoặc cả hai.",
+   "steps": [
+    "$11$ kết quả. Chọn **C**."
+   ],
+   "alt": "Bẫy: D thiếu $(6;6).$"
+  },
+  {
+   "id": "ck2-10-qs-2324-tn33",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B27",
+   "tenDang": "Xác suất biến cố đối",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $A$ và $\\overline A$ là hai biến cố đối nhau và $P(A)=\\dfrac5{18}.$ Hãy tính $P(\\overline A).$",
+   "o": [
+    "$P(\\overline A)=\\dfrac{13}8.$",
+    "$P(\\overline A)=\\dfrac{13}{18}.$",
+    "$P(\\overline A)=\\dfrac5{18}.$",
+    "$P(\\overline A)=\\dfrac6{18}.$"
+   ],
+   "a": 1,
+   "hint": "$P(\\overline A)=1-P(A).$",
+   "steps": [
+    "$1-\\dfrac5{18}=\\dfrac{13}{18}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: A lớn hơn $1$ nên loại ngay."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn34",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Tổng hai xúc xắc bằng 11",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Gieo hai con xúc xắc cân đối, đồng chất. Xác suất để tổng số chấm trên mặt hai con xúc xắc bằng $11$ là:",
+   "o": [
+    "$\\dfrac1{18}.$",
+    "$\\dfrac16.$",
+    "$\\dfrac18.$",
+    "$\\dfrac2{25}.$"
+   ],
+   "a": 0,
+   "hint": "$(5;6)$ và $(6;5).$",
+   "steps": [
+    "$\\dfrac2{36}=\\dfrac1{18}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: đếm $1$ kết quả ra $\\dfrac1{36}$ (không có trong phương án nên dễ chọn bừa)."
+  },
+  {
+   "id": "ck2-10-qs-2324-tn35",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B27",
+   "tenDang": "Chọn 2 quả khác màu",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Một hộp có $4$ quả cầu xanh, $3$ quả cầu đỏ và $2$ quả cầu vàng có kích thước và khối lượng như nhau. Chọn ngẫu nhiên $2$ quả cầu. Tính xác suất để chọn được $2$ quả cầu khác màu.",
+   "o": [
+    "$\\dfrac{17}{18}.$",
+    "$\\dfrac1{18}.$",
+    "$\\dfrac5{18}.$",
+    "$\\dfrac{13}{18}.$"
+   ],
+   "a": 3,
+   "hint": "Biến cố đối: hai quả cùng màu.",
+   "steps": [
+    "Cùng màu: $C_4^2+C_3^2+C_2^2=10;$ ${n(Ω)=C_9^2=36}.$",
+    "$P=1-\\dfrac{10}{36}=\\dfrac{13}{18}.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: C là xác suất cùng màu."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-10-qs-2324-tl1",
+   "t": "tl",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Số chẵn ba chữ số, hàng trăm lẻ",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 0.5,
+   "q": "Có bao nhiêu số tự nhiên chẵn gồm $3$ chữ số khác nhau trong đó chữ số hàng trăm là chữ số lẻ?",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "$200$ số",
+     "steps": [
+      "Gọi số là $\\overline{abc}{:}$ $c$ chẵn có $5$ cách; $a$ lẻ có $5$ cách (không trùng $c$ vì khác tính chẵn lẻ).",
+      "$b$ khác $a,c$ có $8$ cách. Vậy có ${5\\cdot5\\cdot8=200}$ số."
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Chọn chữ số có điều kiện trước.",
+   "alt": "Bẫy: quên rằng $a$ lẻ nên tự động khác $0$ và khác $c,$ lại trừ thêm trường hợp."
+  },
+  {
+   "id": "ck2-10-qs-2324-tl2",
+   "t": "tl",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B25",
+   "tenDang": "Khai triển nhị thức mũ 5",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "diem": 0.5,
+   "q": "Khai triển nhị thức ${(3x-1)^5}.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "$243x^5-405x^4+270x^3-90x^2+15x-1$",
+     "steps": [
+      "$(3x-1)^5=(3x)^5+C_5^1(3x)^4(-1)+C_5^2(3x)^3(-1)^2+C_5^3(3x)^2(-1)^3+C_5^4(3x)(-1)^4+(-1)^5.$",
+      "$=243x^5-405x^4+270x^3-90x^2+15x-1.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Dấu đan xen vì số hạng thứ hai âm.",
+   "alt": "Bẫy: quên lũy thừa của $3$ trong hệ số."
+  },
+  {
+   "id": "ck2-10-qs-2324-tl3",
+   "t": "tl",
+   "topic": "Xác suất",
+   "dang": "10B27",
+   "tenDang": "Xác suất không có bi xanh, đủ ba màu",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Một hộp kín có chứa $5$ viên bi màu đỏ, $6$ viên màu xanh và $7$ viên bi màu vàng có kích thước và khối lượng như nhau. Chọn ngẫu nhiên $4$ viên bi.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Tính xác suất để chọn ra được $4$ viên bi không có viên bi màu xanh.",
+     "diem": 0.6,
+     "dapAn": "$P(A)=\\dfrac{11}{68}$",
+     "steps": [
+      "$n(Ω)=C_{18}^4=3060.$",
+      "Chọn $4$ viên từ $12$ viên đỏ và vàng: $n(A)=C_{12}^4=495.$",
+      "$P(A)=\\dfrac{495}{3060}=\\dfrac{11}{68}.$"
+     ],
+     "cham": [
+      0.2,
+      0.2,
+      0.2
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Tính xác suất để chọn $4$ viên bi có đủ $3$ màu.",
+     "diem": 0.4,
+     "dapAn": "$P(B)=\\dfrac{35}{68}$",
+     "steps": [
+      "Đủ ba màu thì có một màu $2$ viên: $C_5^2\\cdot6\\cdot7+5\\cdot C_6^2\\cdot7+5\\cdot6\\cdot C_7^2=420+525+630=1575.$",
+      "$P(B)=\\dfrac{1575}{3060}=\\dfrac{35}{68}.$"
+     ],
+     "cham": [
+      0.2,
+      0.2
+     ]
+    }
+   ],
+   "hint": "Ý a: chỉ chọn trong $12$ viên đỏ và vàng.",
+   "alt": "Bẫy: ý b chọn trước mỗi màu một viên rồi chọn viên thứ tư tùy ý ($5\\cdot6\\cdot7\\cdot15,$ đếm lặp)."
+  },
+  {
+   "id": "ck2-10-qs-2324-tl4",
+   "t": "tl",
+   "topic": "Hình học Oxy",
+   "dang": "10B21",
+   "tenDang": "Đường tròn qua ba điểm, đặt đèn chiếu sáng",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Có một công viên nhỏ hình tam giác. Người ta dự định đặt một cây đèn để chiếu sáng toàn bộ công viên. Để công việc tiến hành thuận lợi, người ta đo đạc và mô phỏng các kích thước công viên như Hình 1. Thiết lập một hệ trục $Oxy$ như Hình 2, khi đó các đỉnh của công viên có tọa độ lần lượt là $A(0;3),$ $B(4;0),$ $C(4;7).$ Gọi $I$ là điểm đặt cây đèn sao cho đèn chiếu sáng toàn bộ công viên. Hãy viết phương trình đường tròn đi qua $3$ điểm $A,B,C$ và cho biết cần đặt $I$ ở vị trí có tọa độ bao nhiêu?",
+   "fig": "<svg viewBox=\"0 0 350 244\" width=\"350\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M42 122 L122 182 L122 42Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M28 122 L30.8 129 L25.2 129Z\" fill=\"currentColor\"/><path d=\"M28 182 L25.2 175 L30.8 175Z\" fill=\"currentColor\"/><line x1=\"28\" y1=\"175\" x2=\"28\" y2=\"129\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"23\" y=\"157\" text-anchor=\"end\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">3 m</text><path d=\"M136 42 L138.8 49 L133.2 49Z\" fill=\"currentColor\"/><path d=\"M136 182 L133.2 175 L138.8 175Z\" fill=\"currentColor\"/><line x1=\"136\" y1=\"175\" x2=\"136\" y2=\"49\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"142\" y=\"117\" text-anchor=\"start\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">7 m</text><path d=\"M122 196 L115 198.8 L115 193.2Z\" fill=\"currentColor\"/><path d=\"M42 196 L49 193.2 L49 198.8Z\" fill=\"currentColor\"/><line x1=\"49\" y1=\"196\" x2=\"115\" y2=\"196\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"82\" y=\"213\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">4 m</text><path d=\"M340 188 L331 191.4 L331 184.6Z\" fill=\"currentColor\"/><line x1=\"197.2\" y1=\"188\" x2=\"331\" y2=\"188\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M214 7.4 L217.4 16.4 L210.6 16.4Z\" fill=\"currentColor\"/><line x1=\"214\" y1=\"204.8\" x2=\"214\" y2=\"16.4\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"336\" y=\"205\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"202\" y=\"16.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"204\" y=\"203\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M214 125 L298 188 L298 41Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"214\" y1=\"41\" x2=\"298\" y2=\"41\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><circle cx=\"214\" cy=\"125\" r=\"2.6\" fill=\"currentColor\"/><text x=\"227\" y=\"130.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"298\" cy=\"188\" r=\"2.6\" fill=\"currentColor\"/><text x=\"309\" y=\"184.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"298\" cy=\"41\" r=\"2.6\" fill=\"currentColor\"/><text x=\"311\" y=\"46.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><text x=\"207\" y=\"130\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"207\" y=\"46\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">7</text><text x=\"298\" y=\"205\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text><text x=\"84\" y=\"236\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" font-weight=\"700\" fill=\"currentColor\">Hình 1</text><text x=\"268\" y=\"236\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" font-weight=\"700\" fill=\"currentColor\">Hình 2</text></svg>",
+   "figAlt": "Hình 1: tam giác có cạnh thẳng đứng dài 7 m ở bên phải, đỉnh bên trái cao hơn đáy 3 m và cách cạnh đó 4 m. Hình 2: hệ trục Oxy, tam giác ABC với A(0; 3) trên trục tung, B(4; 0) trên trục hoành, C(4; 7); đường gióng nét đứt từ C sang trục tung tại 7.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$x^2+y^2-7x-7y+12=0,$ $I\\left(\\dfrac72;\\dfrac72\\right)$",
+     "steps": [
+      "Gọi $(C):x^2+y^2+2ax+2by+c=0.$ Thay $A,B,C{:}$ ${6b+c=-9};$ ${8a+c=-16};$ $8a+14b+c=-65.$",
+      "Giải được $a=-\\dfrac72,$ $b=-\\dfrac72,$ ${c=12}{:}$ $(C):x^2+y^2-7x-7y+12=0.$",
+      "Đèn chiếu sáng toàn bộ công viên khi đặt ở tâm đường tròn ngoại tiếp tam giác $ABC.$",
+      "$I\\left(\\dfrac72;\\dfrac72\\right)\\!.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Tâm đường tròn ngoại tiếp cách đều ba đỉnh.",
+   "alt": "Bẫy: đặt đèn ở trọng tâm tam giác thay vì tâm đường tròn ngoại tiếp."
+  }
+ ],
+ "luuY": "Câu 4 đề in có thêm một ảnh chụp công viên để minh hoạ, ở đây bỏ ảnh đó và đánh số lại hai hình còn lại."
+}
