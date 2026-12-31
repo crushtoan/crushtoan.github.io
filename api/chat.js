@@ -49,7 +49,8 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'bad_request' });
   }
   // Thêm mức kiến thức theo khối, kì (tính theo ngày hỏi) và thẻ phương pháp hợp với câu hỏi.
-  const kienThuc = loiDanKienThuc(body.hoc, msgs);
+  // Tư vấn tuyển sinh thì lời dặn của trang đã đủ số liệu: không thêm kiến thức Toán, không nháp lời giải.
+  const tuVan = body.viec === 'tuyen-sinh', kienThuc = tuVan ? '' : loiDanKienThuc(body.hoc, msgs);
   let system = [typeof body.system === 'string' ? body.system.slice(0, MAX_SYSTEM) : '', kienThuc].filter(Boolean).join('\n\n');
   // Ảnh học sinh chụp đề bài được gửi kèm dưới dạng data URL.
   const messages = ganDay(msgs).map(m => {
@@ -57,7 +58,7 @@ export default async function handler(req, res) {
     return { role: m.role, content: m.image ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: m.image } }] : text };
   });
   const chung = { chat: true, han: Date.now() + 140000, tatGroq: body.thu === 'khong-groq' };
-  const opt = { ...chung, nghi: canNghi(msgs[msgs.length - 1], ganDay(msgs).slice(0, -1)) }, detail = [];
+  const opt = { ...chung, nghi: !tuVan && canNghi(msgs[msgs.length - 1], ganDay(msgs).slice(0, -1)) }, detail = [];
   // Thử một mẫu AI mới trên máy chủ thật: trả lời bằng đúng mẫu đó, kèm thời gian và số token.
   if (typeof body.thu === 'string' && Object.hasOwn(MAU_THU, body.thu)) {
     const t0 = Date.now();

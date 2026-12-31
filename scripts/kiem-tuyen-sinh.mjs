@@ -20,5 +20,14 @@ for (const t of d.truong) {
     if (n.ct && !/^\d+$/.test(n.ct)) bao(`${n.ten}: chỉ tiêu "${n.ct}" không phải số`);
   }
 }
+// Mục Tư vấn cùng Crush: mỗi phương thức 2027 phải có nhãn trong tu-van.json, nếu không trang tư vấn không biết xếp vào đâu.
+const tv = JSON.parse(readFileSync(new URL('../tuyen-sinh/tu-van.json', import.meta.url), 'utf8')), co = new Set([...tv.phuongThuc.map(p => p.ma), 'chuyen', 'alevel', 'khac']), la = new Set();
+for (const p of tv.phuongThuc) if (!p.n || !p.la || !p.hop || !p.lich || (p.ng || []).some(x => !https(x.u))) loi.push(`tư vấn: phương thức ${p.ma} thiếu nội dung hoặc sai link`);
+for (const [k, x] of Object.entries(tv.nhan)) if (!x.m?.length || x.m.some(m => !m.replace(/^\?/, '').split('+').every(y => co.has(y)))) loi.push(`tư vấn: nhãn của "${k}" sai`);
+for (const t of d.truong) {
+  for (const p of t.n27?.pt || []) if (!Object.hasOwn(tv.nhan, p)) loi.push(`${t.ma}: phương thức "${p}" chưa có nhãn trong tuyen-sinh/tu-van.json`);
+  for (const n of t.nganh) for (const m of (n.th || '').split(',')) if (m.trim() && !tv.toHop[m.trim()]) la.add(m.trim());
+}
+if (la.size) console.log('Tổ hợp chưa rõ môn, trang tư vấn sẽ ghi chưa rõ:', [...la].join(', '));
 console.log(loi.length ? loi.join('\n') : `Ổn: ${d.truong.length} trường, ${d.truong.reduce((a, t) => a + t.nganh.length, 0)} ngành, ${d.truong.filter(t => t.n27).length} trường có tin 2027.`);
 process.exit(loi.length ? 1 : 0);

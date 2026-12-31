@@ -275,6 +275,7 @@ Bấm vào mục nào thì địa chỉ trên trình duyệt đổi theo mục �
 - `/?muc=kiem-tra/toan-10`, `/?muc=kiem-tra/toan-10/cuoi-ki-1` (đổi lớp, đổi `giua`/`cuoi`, đổi kì)
 - `/?muc=tinh-diem`, `/?muc=may-tinh`
 - `/?muc=tuyen-sinh-dai-hoc`, hoặc mở thẳng một trường: `/?muc=tuyen-sinh-dai-hoc&truong=DDK` (đổi `DDK` thành mã trường khác)
+- `/?muc=tu-van-tuyen-sinh`: Tư vấn cùng Crush, chọn môn và phương thức để xem trường nào nhận
 - `/?muc=hoi-crush`, `/?muc=ho-so`, `/?muc=danh-sach-hoc-sinh`, `/?muc=bao-loi` (hai mục cuối chỉ thầy vào được)
 
 Danh sách này là `const MUC` trong `index.html`. Link đã gửi đi rồi thì đừng đổi chữ.
@@ -326,6 +327,16 @@ Học sinh tìm trường theo tên, mã hoặc ngành, xem chỉ tiêu, phươn
 - Điểm chuẩn các trường thuộc ĐH Đà Nẵng lấy từ trang tuyển sinh chính thức. Điểm chuẩn các trường khác lấy từ trang tổng hợp, có ghi nguồn ở cuối trang từng trường.
 - `"maTam": 1` là mã tự đặt để làm link vì chưa rõ mã chính thức, web không hiện mã đó cho học sinh.
 - Không lấy tự động từ tuyensinhso.vn vì trang đó không cho phép.
+
+### Tư vấn cùng Crush
+
+Học sinh chọn 2 môn tự chọn, phương thức dự định dùng, khu vực và ngành. Trang đối chiếu với phương thức **năm 2027** (`n27.pt`) của từng trường, không dùng AI để đối chiếu. Mở từ mục Tuyển sinh đại học hoặc `/?muc=tu-van-tuyen-sinh`.
+
+- Trường chưa có phương thức 2027 nằm ở nhóm "Chưa đủ thông tin năm 2027", không bị ghi là không nhận. Phương thức 2026 không dùng để tư vấn. Ngành, tổ hợp, điểm chuẩn là của năm 2026, trang có ghi rõ.
+- `tuyen-sinh/tu-van.json` có ba phần: `phuongThuc` (chú thích, thời gian thi), `nhan` (mỗi câu phương thức trong `n27.pt` ứng với những gì) và `toHop` (mã tổ hợp gồm môn nào).
+- Trong `nhan`, `m` là danh sách các cách được xét: `"thpt+hb"` là cần cả hai, hai mục riêng là có một trong hai, `"?hb"` là có thể gồm học bạ nhưng trường chưa nói rõ. `c` là câu chú thích hiện dưới phương thức.
+- **Thêm hay đổi câu phương thức trong `n27.pt` thì phải thêm nhãn cho câu đó trong `nhan`.** Quên thì `node scripts/kiem-tuyen-sinh.mjs` báo lỗi. Đổi lịch thi thì sửa cả `moc` trong `du-lieu.json` và `lich` trong `tu-van.json`.
+- Nút "Hỏi Crush về kết quả này" gửi kèm đúng kết quả đang hiện, Crush chỉ được dùng số liệu đó.
 
 ## Photobook
 
