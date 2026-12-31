@@ -680,21 +680,21 @@
    "mang": "Hình học không gian",
    "muc": 2,
    "thucTe": false,
-   "q": "Cho lăng trụ tam giác đều $ABC.A'B'C'$ có cạnh đáy bằng $a$ và cạnh bên bằng $a\\sqrt2$. Góc giữa đường thẳng $A'B$ và mặt phẳng $(BCC'B')$ bằng",
+   "q": "Cho lăng trụ tam giác đều $ABC.A'B'C'$ có cạnh đáy bằng $2a$ và cạnh bên bằng $a\\sqrt2$. Góc giữa đường thẳng $A'B$ và mặt phẳng $(ACC'A')$ bằng",
    "o": [
-    "$45^\\circ$",
     "$30^\\circ$",
+    "$45^\\circ$",
     "$90^\\circ$",
     "$60^\\circ$"
    ],
    "a": 1,
-   "hint": "Tìm hình chiếu của $A'$ trên $(BCC'B')$: đó là trung điểm của $B'C'$.",
+   "hint": "Tìm hình chiếu của $B$ trên $(ACC'A')$: đó là trung điểm của $AC$.",
    "steps": [
-    "Gọi $I$ là trung điểm $B'C'$. $A'I\\perp B'C'$ và $A'I\\perp BB'$ nên $A'I\\perp(BCC'B')$. Góc cần tìm là $\\widehat{A'BI}$.",
-    "$A'I=\\dfrac{a\\sqrt3}2$, $A'B=\\sqrt{a^2+2a^2}=a\\sqrt3$.",
-    "$\\sin\\widehat{A'BI}=\\dfrac{A'I}{A'B}=\\dfrac12$ nên góc bằng $30^\\circ$. Chọn **B**."
+    "Gọi $M$ là trung điểm $AC$. $BM\\perp AC$ và $BM\\perp AA'$ nên $BM\\perp(ACC'A')$. Góc cần tìm là $\\widehat{BA'M}$.",
+    "$BM=\\dfrac{2a\\sqrt3}2=a\\sqrt3$, $A'M=\\sqrt{AA'^2+AM^2}=\\sqrt{2a^2+a^2}=a\\sqrt3$.",
+    "$\\tan\\widehat{BA'M}=\\dfrac{BM}{A'M}=1$ nên góc bằng $45^\\circ$. Chọn **B**."
    ],
-   "alt": "$A'I$ là cạnh **đối** của góc nên dùng sin. Dùng nhầm côsin thì ra $60^\\circ$."
+   "alt": "Nhìn nhầm $BA'$ hợp với $(ACC'A')$ một góc bằng $\\widehat{BA'A}$ là sai, vì $A$ không phải hình chiếu của $B$ trên mặt phẳng này."
   },
   {
    "id": "hsa2-dt1",

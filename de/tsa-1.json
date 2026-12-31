@@ -428,22 +428,22 @@
    "mang": "Giải tích",
    "muc": 2,
    "thucTe": false,
-   "q": "Cho hàm số $f(x)=x^3-3x^2+2$ có đồ thị $(C)$.",
+   "q": "Cho hàm số $f(x)=x^3-6x^2+5$ có đồ thị $(C)$.",
    "s": [
     {
      "x": "$(C)$ có đúng hai tiếp tuyến song song với trục hoành.",
      "a": true,
-     "why": "$f'(x)=0\\iff x=0$ hoặc $x=2$; hai tiếp tuyến là $y=2$ và $y=-2$, đều song song với $Ox$."
+     "why": "$f'(x)=0\\iff x=0$ hoặc $x=4$; hai tiếp tuyến là $y=5$ và $y=-27$, đều song song với $Ox$."
     },
     {
-     "x": "Tiếp tuyến của $(C)$ tại điểm có hoành độ 1 có hệ số góc bằng 3.",
+     "x": "Tiếp tuyến của $(C)$ tại điểm có hoành độ 1 có hệ số góc bằng 9.",
      "a": false,
-     "why": "$f'(x)=3x^2-6x$, $f'(1)=-3$."
+     "why": "$f'(x)=3x^2-12x$, $f'(1)=-9$."
     },
     {
-     "x": "$(C)$ có tiếp tuyến với hệ số góc bằng $-4$.",
+     "x": "$(C)$ có tiếp tuyến với hệ số góc bằng $-15$.",
      "a": false,
-     "why": "$f'(x)=3(x-1)^2-3\\ge-3$ nên hệ số góc nhỏ nhất là $-3$."
+     "why": "$f'(x)=3(x-2)^2-12\\ge-12$ nên hệ số góc nhỏ nhất là $-12$."
     }
    ],
    "hint": "Hệ số góc của tiếp tuyến là giá trị của $f'(x)$. Để biết một số có thể là hệ số góc hay không, tìm giá trị nhỏ nhất của $f'(x)$.",
@@ -737,22 +737,22 @@
    "mang": "Giải tích",
    "muc": 1,
    "thucTe": false,
-   "q": "Cho hàm số $y=\\dfrac{x^2-3x+2}{x^2-1}$. Những khẳng định nào sau đây đúng?",
+   "q": "Cho hàm số $y=\\dfrac{2x^2-5x+2}{x^2-4}$. Những khẳng định nào sau đây đúng?",
    "o": [
     "Đồ thị có đúng 3 đường tiệm cận.",
-    "Đường thẳng $y=1$ là tiệm cận ngang của đồ thị.",
-    "Đường thẳng $x=-1$ là tiệm cận đứng của đồ thị.",
-    "Đường thẳng $x=1$ là tiệm cận đứng của đồ thị."
+    "Đường thẳng $y=2$ là tiệm cận ngang của đồ thị.",
+    "Đường thẳng $x=-2$ là tiệm cận đứng của đồ thị.",
+    "Đường thẳng $x=2$ là tiệm cận đứng của đồ thị."
    ],
    "a": [
     1,
     2
    ],
    "why": [
-    "Chỉ có $x=-1$ và $y=1$.",
-    "Tử và mẫu cùng bậc 2, hệ số cao nhất đều bằng 1.",
-    "Khi $x\\to-1$, tử tiến về 6, mẫu tiến về 0 nên $y\\to\\pm\\infty$.",
-    "Với $x\\ne1$, $y=\\dfrac{x-2}{x+1}\\to-\\dfrac12$ khi $x\\to1$, giới hạn hữu hạn."
+    "Chỉ có $x=-2$ và $y=2$.",
+    "Tử và mẫu cùng bậc 2, tỉ số hai hệ số cao nhất bằng $\\dfrac21=2$.",
+    "Khi $x\\to-2$, tử tiến về 20, mẫu tiến về 0 nên $y\\to\\pm\\infty$.",
+    "Với $x\\ne2$, $y=\\dfrac{2x-1}{x+2}\\to\\dfrac34$ khi $x\\to2$, giới hạn hữu hạn."
    ],
    "hint": "Phân tích tử và mẫu thành nhân tử, xem có rút gọn được không rồi mới kết luận tiệm cận đứng.",
    "alt": "Nghiệm của mẫu chỉ cho tiệm cận đứng khi giới hạn tại đó là vô cực. Nghiệm chung với tử có thể chỉ tạo một \"lỗ thủng\"."
@@ -810,19 +810,19 @@
    "mang": "Số học",
    "muc": 2,
    "thucTe": false,
-   "q": "Chữ số tận cùng của số $7^{2027}+3^{2026}$ là",
+   "q": "Chữ số tận cùng của số $2^{2027}+7^{2026}$ là",
    "o": [
-    "$8$",
-    "$0$",
-    "$2$",
-    "$6$"
+    "$3$",
+    "$5$",
+    "$7$",
+    "$1$"
    ],
    "a": 2,
-   "hint": "Chữ số tận cùng của luỹ thừa của 7 và của 3 lặp lại theo chu kì 4.",
+   "hint": "Chữ số tận cùng của luỹ thừa của 2 và của 7 lặp lại theo chu kì 4.",
    "steps": [
-    "Luỹ thừa của 7 có chữ số tận cùng lần lượt 7, 9, 3, 1. $2027=4\\cdot506+3$ nên $7^{2027}$ tận cùng bằng 3.",
-    "Luỹ thừa của 3 có chữ số tận cùng lần lượt 3, 9, 7, 1. $2026=4\\cdot506+2$ nên $3^{2026}$ tận cùng bằng 9.",
-    "$3+9=12$ nên chữ số tận cùng là 2. Chọn **C**."
+    "Luỹ thừa của 2 có chữ số tận cùng lần lượt 2, 4, 8, 6. $2027=4\\cdot506+3$ nên $2^{2027}$ tận cùng bằng 8.",
+    "Luỹ thừa của 7 có chữ số tận cùng lần lượt 7, 9, 3, 1. $2026=4\\cdot506+2$ nên $7^{2026}$ tận cùng bằng 9.",
+    "$8+9=17$ nên chữ số tận cùng là 7. Chọn **C**."
    ],
    "alt": "Chỉ cần lấy số mũ chia 4 rồi nhìn số dư; dư 0 thì ứng với số cuối cùng của chu kì."
   },
