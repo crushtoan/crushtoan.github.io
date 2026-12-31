@@ -1152,10 +1152,47 @@ let homeCat = null;   // 'thpt', 'kt', 'kt/10', 'kt/10/ck1'…
 const MUC = [['ky-thi','exams',null], ['thpt','exams','thpt'], ['danh-gia-nang-luc','exams','dgnl'], ['tuyen-sinh-10','exams','ts10'], ['kiem-tra','exams','kt'],
   ...[10,11,12].flatMap(g=>[[`kiem-tra/toan-${g}`,'exams',`kt/${g}`], ...KY.map(p=>[`kiem-tra/toan-${g}/${p.kind==='gk'?'giua':'cuoi'}-ki-${p.ki}`,'exams',`kt/${g}/${p.k}`])]),
   ['hoi-crush','chat'], ['ho-so','me'], ['tinh-diem','phay'], ['tuyen-sinh-dai-hoc','ts'], ['danh-sach-hoc-sinh','class'], ['bao-loi','bao']];
+/* Lời nhắn của Bố iu, Mẹ iu: mỗi tháng một nhóm câu bám theo năm học, mỗi ngày hiện một câu, hết nhóm thì quay lại câu đầu.
+   Quanh Tết Âm lịch (7 ngày trước đến 6 ngày sau mùng 1) dùng nhóm 'tet'. Thêm năm mới thì thêm ngày mùng 1 vào MUNG1. */
+const MUNG1 = {2027:[2,6], 2028:[1,26], 2029:[2,13]};
+const LOI_NHAN = {
+ 1:{bo:['Hôm nay học cả ngày có mệt không con? Điểm sao thì về cứ kể bố nghe, bố không la đâu.','Điểm kì 1 là chuyện cũ rồi, mai bố con mình tính tiếp. Tối nay ăn no cái đã nha con.','Con cố gắng cả học kì, bố thấy hết đó, chỉ là bố ít nói thôi.'],
+    me:['Đừng bùn nhé con iu của mẹ, mẹ tin con sẽ gỡ được ở kì 2.','Điểm cao hay thấp thì con vẫn là con iu của mẹ. Nghỉ một chút rồi mình học tiếp nha.','Con sai chỗ nào thì mình sửa chỗ đó, từ từ thôi. Mẹ không so con với ai hết á.']},
+ tet:{bo:['Tết rồi, gấp sách lại phụ bố lau cái nhà nào. Xong bố chở đi chơi!','Năm mới bố chỉ mong con khoẻ và vui. Điểm số tính sau nha con.','Lì xì bố để dành cho con rồi đó, đừng nói mẹ biết nha.'],
+    me:['Tết này con cứ ăn ngon ngủ kĩ cho mẹ, cả năm con học vất vả rồi.','Năm mới mẹ chúc con iu luôn bình an, học hành nhẹ nhàng mà vẫn giỏi.','Con ơi, ra ăn bánh với mẹ nè. Đề để đó, ra Tết mình làm.']},
+ 2:{bo:['Kì 2 mới bắt đầu thôi, còn nhiều thời gian lắm. Đi từng bước một nha con.','Nay đi học có gì vui không, kể bố nghe với.','Bài nào khó quá thì hỏi thầy nha con, chứ hỏi bố là bố cũng bí đó.'],
+    me:['Kì 2 rồi, mỗi ngày con làm một ít thôi cũng được, mẹ tin con mà.','Học xong nhớ ăn tối nha con iu, đừng để bụng đói mà giải toán.','Sáng dậy sớm đi học, mẹ thương lắm. Tối nay ngủ sớm nha con.']},
+ 3:{bo:['Sắp thi giữa kì rồi hả con? Cứ làm hết sức, còn lại để bố lo.','Làm bài thì đọc kĩ đề nha con, bố hồi xưa toàn mất điểm chỗ đó.','Học cả ngày mệt rồi, đứng dậy vươn vai cái đi con.'],
+    me:['Thi giữa kì đừng lo quá nha con iu, con ôn tới đâu mẹ mừng tới đó.','Đừng thức khuya quá nha con, mẹ xót lắm.','Hôm nay con đã cố gắng rồi, mẹ thấy mà. Giỏi lắm con iu!']},
+ 4:{bo:['Trời nóng rồi, nhớ uống nước nha con. Đầu mát thì giải toán mới nhanh.','Cuối kì gần tới rồi, có gì lo thì nói bố nghe, đừng giữ một mình.','Bố không giỏi toán, nhưng bố giỏi chờ con học xong rồi đi ăn khuya.'],
+    me:['Ôn từng chương một thôi con iu, đừng ôm hết một lúc mà mệt.','Con học bài đi, có đói thì gọi mẹ nha.','Mẹ không cần con đứng nhất, mẹ chỉ cần con không bỏ cuộc thôi.']},
+ 5:{bo:['Thi cuối kì cứ bình tĩnh mà làm nha con. Xong rồi bố con mình đi ăn một bữa.','Câu nào khó thì bỏ qua làm câu khác trước nha con, đừng cố với nó.','Một năm học sắp xong rồi. Bố tự hào về con lắm.'],
+    me:['Ngủ sớm để mai thi cho tỉnh táo nha con iu.','Soạn sẵn bút với máy tính chưa con? Xong rồi thì lên giường ngủ thôi.','Cả năm con đã cố gắng nhiều rồi, kết quả sao mẹ cũng thương.']},
+ 6:{bo:['Con nào thi thì cứ vững tâm, bố đứng chờ ngoài cổng. Con nào nghỉ hè thì ngủ cho đã nha!','Đề khó thì khó chung, con cứ làm hết phần mình là được.','Dù kết quả sao thì về nhà vẫn có cơm nóng với bố nha con.'],
+    me:['Mùa thi rồi, con cứ làm hết sức mình, còn lại có mẹ ở đây.','Mẹ không hỏi điểm đâu, mẹ chỉ hỏi con ăn gì chưa thôi.','Đi thi nhớ mang đủ giấy tờ nha con iu. Mẹ tin con!']},
+ 7:{bo:['Hè rồi, cho mắt nghỉ ngơi chút đi con. Đi đá banh hay đi biển với bố không?','Nghỉ hè mà vẫn mở toán ra coi, con nhà ai mà ngoan dữ vậy ta.','Chơi cho đã đi con, mỗi ngày nhớ để dành cho toán một chút là được.'],
+    me:['Hè này con ngủ bù đi, cả năm dậy sớm mẹ thương lắm.','Hè rảnh vô bếp nấu với mẹ một bữa nha con iu.','Con vui là mẹ vui rồi. Học một chút, chơi một chút nha.']},
+ 8:{bo:['Sắp vô năm học mới rồi, thiếu sách vở gì thì nói bố nha con.','Tập ngủ sớm lại dần đi con, kẻo hôm đầu đi học bố kêu không nổi.','Năm mới, lớp mới. Có gì bỡ ngỡ thì về kể bố nghe.'],
+    me:['Ôn lại bài cũ chút xíu nha con iu, vô học đỡ bỡ ngỡ.','Mới đó mà con lại lớn thêm một lớp rồi. Mẹ thương con nhiều.','Năm học mới mẹ chỉ mong con khoẻ và thích đi học thôi.']},
+ 9:{bo:['Đầu năm học rồi, chậm mà chắc nha con. Bài hôm nay đừng để qua ngày mai.','Đi học về có mệt không con? Uống miếng nước rồi hẵng học.','Có bạn mới chưa con? Bữa nào rủ về nhà chơi, bố mời.'],
+    me:['Năm học mới con cứ là chính mình nha, mẹ luôn ở phía con.','Chỗ nào chưa hiểu thì hỏi thầy cô liền nha con iu, đừng ngại.','Trời hay mưa, đi học nhớ mang áo mưa nha con.']},
+ 10:{bo:['Mưa gió vậy mà con vẫn đi học, bố thương lắm. Về nhớ lau khô tóc nha.','Sắp giữa kì rồi, tối nay làm một đề rồi nghỉ sớm nha con.','Học cả ngày có mệt không con? Mệt thì nghỉ chút, bố không nói gì đâu.'],
+    me:['Con học tới đâu rồi, có đói không? Nhớ ăn gì đó nha con iu.','Giữa kì cứ coi như một lần thử sức nha con, mẹ không la đâu.','Mỗi ngày con hiểu thêm một bài là mẹ vui rồi.']},
+ 11:{bo:['Giữa kì chưa như ý cũng không sao, còn cuối kì mà con. Bố con mình làm lại.','Tháng này có ngày Nhà giáo, nhớ cảm ơn thầy cô một câu nha con.','Bữa nay con cười nhiều không? Học thì học, vui vẫn phải vui nha.'],
+    me:['Bài kiểm tra bị sai thì mình coi lại chỗ sai nha con iu, lần sau là nhớ liền.','Trời trở lạnh rồi, mặc thêm áo nha con.','Con không cần giỏi liền đâu, hôm nay hơn hôm qua một chút là được.']},
+ 12:{bo:['Sắp thi cuối kì 1 rồi, học vừa sức thôi rồi ngủ sớm nha con.','Hôm nay học cả ngày có mệt không con? Nghỉ tay chút rồi học tiếp, bố đợi.','Vô phòng thi cứ hít sâu một cái rồi làm câu dễ trước nha con.'],
+    me:['Mùa thi con cực rồi. Xong bài thì ngủ sớm cho mẹ nha con iu.','Trời lạnh, học bài nhớ mang vớ vô nha con.','Cả học kì con đã cố gắng rồi, cứ bình tĩnh làm bài. Mẹ thương con!']}
+};
+function loiNhan(ai, luc=Date.now()){
+  const n = new Date(luc+7*36e5), th = n.getUTCMonth()+1, m1 = MUNG1[n.getUTCFullYear()];   // giờ Việt Nam
+  const tet = m1 ? Math.floor((n-Date.UTC(n.getUTCFullYear(),m1[0]-1,m1[1]))/864e5)+7 : -1;
+  const [nhom,ngay] = tet>=0 && tet<=13 ? ['tet',tet] : [th,n.getUTCDate()-1], ds = LOI_NHAN[nhom][ai];
+  return ds[ngay%ds.length];
+}
 const POSTS = [
- {id:'p1', n:'Thầy Minh Hoàng', c:'#2453d8', t:'2 giờ', x:'Mỗi ngày em chỉ cần nỗ lực hơn một ít, thì ngày em chạm tay đến thành công đang rất gần', l:128, m:14},
- {id:'p2', n:'Lan Anh · 12/5', c:'#f2522e', t:'5 giờ', x:'Hôm nay mình làm đề THPT QG luyện số 1 được 8,25 điểm 🎉 Phần trả lời ngắn vẫn còn sai 1 câu tích phân, ai có mẹo không?', l:86, m:21},
- {id:'p3', n:'Crush', c:'#141a27', t:'Hôm qua', x:'Câu hỏi nhanh: hàm số $y=x^3-3x$ có mấy điểm cực trị? Làm thử rồi hỏi tớ cách giải nếu cần nha.', l:203, m:47}
+ {id:'p1', n:'Thầy Minh Hoàng', c:'#2453d8', t:'2 giờ', x:'Bất kể ngày đêm khi cần cứ ib thầy nha, thầy luôn sẵn sàng giúp đỡ em ❤️', l:128, m:14},
+ {id:'p2', n:'Bố iu', a:'DAD', c:'#1f8a4c', t:'5 giờ', x:()=>loiNhan('bo'), l:86, m:21},
+ {id:'p3', n:'Mẹ iu', a:'MOM', c:'#d13c78', t:'Hôm qua', x:()=>loiNhan('me'), l:203, m:47}
 ];
 /* Trang đầu chỉ có các lối vào, không bày từng đề ra đây; đề nằm trong mục Kỳ thi. */
 const navIcon = k => $(`nav.tabs [data-go="${k}"] svg`).outerHTML;
@@ -1178,10 +1215,10 @@ function renderFeed(){
     <button class="btn" data-go="exams">Vào kỳ thi</button></div>
   <div class="loi">${LOI.map(l=>`<button class="card${l.rong?' rong':''}" ${l.go}><span class="bt" aria-hidden="true">${l.icon()}</span><span class="nm">${l.t}</span><span class="meta">${l.s}</span></button>`).join('')}</div>
   <div class="pc-box pc-side"><div data-ins="feed"></div>
-  <div class="card pc-tip"><div class="row">${BUDDY.replace('<svg','<svg style="width:34px;height:34px;flex:none"')}<div><div class="nm">Mẹo của Crush</div><div class="meta">Hôm nay</div></div></div>
-    <div class="tip">Làm xong phần trắc nghiệm thì quay lại câu khó sau, đừng để một câu ăn hết thời gian của cả đề.</div></div></div>
-  <div class="pc-box pc-posts">${POSTS.map(p=>`<div class="card post"><div class="row"><div class="av sm" style="background:${p.c}">${initials(p.n.split(' · ')[0])}</div><div><div class="nm">${p.n}</div><div class="meta">${p.t}</div></div></div>
-    <p>${p.x}</p>
+  <div class="card pc-tip"><div class="row">${BUDDY.replace('<svg','<svg style="width:34px;height:34px;flex:none"')}<div><div class="nm">Tớ nhắc cậu</div><div class="meta">Hôm nay</div></div></div>
+    <div class="tip">Muốn đi thi không sai ngu, thì khi học phải nghe Thầy Hoàng giảng và siêng làm BTVN thật cẩn thận</div></div></div>
+  <div class="pc-box pc-posts">${POSTS.map(p=>`<div class="card post"><div class="row"><div class="av sm" style="background:${p.c}${p.a?';font-size:10px':''}">${p.a||initials(p.n)}</div><div><div class="nm">${p.n}</div><div class="meta">${p.t}</div></div></div>
+    <p>${typeof p.x==='function'?p.x():p.x}</p>
     <div class="stat"><span>👍 ${p.l+(liked[p.id]?1:0)}</span><span>${p.m} bình luận</span></div>
     <div class="acts"><button data-like="${p.id}" class="${liked[p.id]?'liked':''}">${ICON.like}Thích</button><button data-soon>${ICON.cmt}Bình luận</button><button data-sharesite>${ICON.share}Chia sẻ</button></div></div>`).join('')}</div>
   <p class="sample">Các bài đăng trên là bài mẫu để minh hoạ; tính năng đăng bài sắp có.</p>`;
