@@ -170,7 +170,7 @@
    "mang": "Lượng giác – hệ thức lượng",
    "muc": 3,
    "thucTe": true,
-   "q": "Độ sâu của mực nước ở một cảng biển vào lúc $t$ giờ trong ngày ($0\\le t\\le24$) là $h(t)=12+3\\cos\\left(\\dfrac{\\pi t}6+\\dfrac\\pi3\\right)$ (mét). Tàu chỉ được vào cảng khi mực nước sâu ít nhất 13,5 m. Trong một ngày, tổng thời gian tàu có thể vào cảng là",
+   "q": "Độ sâu của mực nước ở một cửa sông vào lúc $t$ giờ trong ngày ($0\\le t\\le24$) là $h(t)=10+4\\cos\\left(\\dfrac{\\pi t}6-\\dfrac{2\\pi}3\\right)$ (mét). Tàu cá chỉ được qua cửa sông khi mực nước sâu ít nhất 12 m. Trong một ngày, tổng thời gian tàu có thể qua cửa sông là",
    "o": [
     "12 giờ",
     "4 giờ",
@@ -180,11 +180,11 @@
    "a": 2,
    "hint": "Đưa điều kiện về $\\cos u\\ge\\dfrac12$. Trong một chu kì, phần thoả mãn chiếm mấy phần?",
    "steps": [
-    "$h(t)\\ge13{,}5\\iff\\cos\\left(\\dfrac{\\pi t}6+\\dfrac\\pi3\\right)\\ge\\dfrac12$.",
+    "$h(t)\\ge12\\iff\\cos\\left(\\dfrac{\\pi t}6-\\dfrac{2\\pi}3\\right)\\ge\\dfrac12$.",
     "Trong một chu kì $2\\pi$, $\\cos u\\ge\\dfrac12$ khi $-\\dfrac\\pi3\\le u\\le\\dfrac\\pi3$, chiếm $\\dfrac{2\\pi}3:2\\pi=\\dfrac13$ chu kì.",
     "Chu kì của $h$ là $2\\pi:\\dfrac\\pi6=12$ giờ, nên mỗi chu kì có 4 giờ. Một ngày có đúng 2 chu kì: tổng 8 giờ. Chọn **C**."
    ],
-   "alt": "Vì $[0;24]$ gồm trọn 2 chu kì nên không cần tìm từng khoảng thời gian. Cụ thể, tàu vào được trong các khoảng từ 8 đến 12 giờ và từ 20 đến 24 giờ."
+   "alt": "Vì $[0;24]$ gồm trọn 2 chu kì nên không cần tìm từng khoảng thời gian. Cụ thể, tàu qua được trong các khoảng từ 2 đến 6 giờ và từ 14 đến 18 giờ."
   },
   {
    "id": "vact4-ml1",
@@ -686,7 +686,7 @@
     25,
     27
    ],
-   "chung": "Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, tam giác $ABC$ vuông tại $B$, $AB=a$, $BC=2a$, $SA=a\\sqrt3$. Gọi $H$ là hình chiếu vuông góc của $A$ trên $SB$.",
+   "chung": "Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, tam giác $ABC$ vuông tại $B$, $AB=3a$, $BC=4a$, $SA=a\\sqrt3$. Gọi $H$ là hình chiếu vuông góc của $A$ trên $SB$.",
    "q": "Khẳng định nào sau đây sai?",
    "o": [
     "$AH\\perp SC$",
@@ -716,22 +716,22 @@
     25,
     27
    ],
-   "chung": "Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, tam giác $ABC$ vuông tại $B$, $AB=a$, $BC=2a$, $SA=a\\sqrt3$. Gọi $H$ là hình chiếu vuông góc của $A$ trên $SB$.",
+   "chung": "Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, tam giác $ABC$ vuông tại $B$, $AB=3a$, $BC=4a$, $SA=a\\sqrt3$. Gọi $H$ là hình chiếu vuông góc của $A$ trên $SB$.",
    "q": "Khoảng cách từ $A$ đến mặt phẳng $(SBC)$ bằng",
    "o": [
-    "$\\dfrac{a\\sqrt3}2$",
-    "$\\dfrac{2a\\sqrt{57}}{19}$",
-    "$a$",
-    "$\\dfrac{a\\sqrt3}4$"
+    "$\\dfrac{3a}2$",
+    "$\\dfrac{12a\\sqrt{73}}{73}$",
+    "$a\\sqrt3$",
+    "$\\dfrac{3a}4$"
    ],
    "a": 0,
    "hint": "Khoảng cách cần tìm là độ dài $AH$.",
    "steps": [
     "$AH\\perp(SBC)$ nên $d(A,(SBC))=AH$.",
-    "Tam giác $SAB$ vuông tại $A$: $\\dfrac1{AH^2}=\\dfrac1{SA^2}+\\dfrac1{AB^2}=\\dfrac1{3a^2}+\\dfrac1{a^2}=\\dfrac4{3a^2}$.",
-    "$AH=\\dfrac{a\\sqrt3}2$. Chọn **A**."
+    "Tam giác $SAB$ vuông tại $A$: $\\dfrac1{AH^2}=\\dfrac1{SA^2}+\\dfrac1{AB^2}=\\dfrac1{3a^2}+\\dfrac1{9a^2}=\\dfrac4{9a^2}$.",
+    "$AH=\\dfrac{3a}2$. Chọn **A**."
    ],
-   "alt": "Kết quả không phụ thuộc vào $BC$. $\\frac{2a\\sqrt{57}}{19}$ là do dùng nhầm công thức của tứ diện có ba cạnh đôi một vuông góc tại $A$."
+   "alt": "Kết quả không phụ thuộc vào $BC$. $\\frac{12a\\sqrt{73}}{73}$ là do dùng nhầm công thức của tứ diện có ba cạnh đôi một vuông góc tại $A$."
   },
   {
    "id": "vact4-hk3",
@@ -746,7 +746,7 @@
     25,
     27
    ],
-   "chung": "Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, tam giác $ABC$ vuông tại $B$, $AB=a$, $BC=2a$, $SA=a\\sqrt3$. Gọi $H$ là hình chiếu vuông góc của $A$ trên $SB$.",
+   "chung": "Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, tam giác $ABC$ vuông tại $B$, $AB=3a$, $BC=4a$, $SA=a\\sqrt3$. Gọi $H$ là hình chiếu vuông góc của $A$ trên $SB$.",
    "q": "Số đo góc nhị diện $[S,BC,A]$ bằng",
    "o": [
     "$90^\\circ$",
@@ -754,11 +754,11 @@
     "$60^\\circ$",
     "$30^\\circ$"
    ],
-   "a": 2,
+   "a": 3,
    "hint": "Tìm hai tia cùng vuông góc với cạnh $BC$ tại $B$, mỗi tia nằm trong một mặt.",
    "steps": [
     "$SB\\perp BC$ và $AB\\perp BC$ nên góc phẳng nhị diện là $\\widehat{SBA}$.",
-    "$\\tan\\widehat{SBA}=\\dfrac{SA}{AB}=\\sqrt3\\Rightarrow\\widehat{SBA}=60^\\circ$. Chọn **C**."
+    "$\\tan\\widehat{SBA}=\\dfrac{SA}{AB}=\\dfrac{\\sqrt3}3\\Rightarrow\\widehat{SBA}=30^\\circ$. Chọn **D**."
    ],
    "alt": "$\\widehat{SCA}$ không phải góc phẳng nhị diện, vì $SC$ và $AC$ không vuông góc với $BC$."
   },

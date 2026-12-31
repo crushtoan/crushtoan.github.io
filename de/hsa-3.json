@@ -660,21 +660,21 @@
    "mang": "Hình học không gian",
    "muc": 2,
    "thucTe": false,
-   "q": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$. Khoảng cách giữa hai đường thẳng $A'B$ và $B'D'$ bằng",
+   "q": "Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB=a$, $AD=AA'=2a$. Khoảng cách giữa hai đường thẳng $A'B$ và $B'D'$ bằng",
    "o": [
-    "$\\dfrac{a\\sqrt3}3$",
-    "$\\dfrac{a\\sqrt2}2$",
-    "$\\dfrac{a\\sqrt6}6$",
-    "$\\dfrac{a\\sqrt3}2$"
+    "$\\dfrac{a\\sqrt6}3$",
+    "$\\dfrac{2a\\sqrt5}5$",
+    "$\\dfrac{a\\sqrt6}2$",
+    "$\\dfrac{a\\sqrt3}3$"
    ],
    "a": 0,
    "hint": "Tìm hai mặt phẳng song song lần lượt chứa hai đường thẳng: $(A'BD)$ và $(CB'D')$.",
    "steps": [
-    "$(A'BD)\\parallel(CB'D')$, mặt thứ nhất chứa $A'B$, mặt thứ hai chứa $B'D'$.",
-    "Đường chéo $AC'=a\\sqrt3$ vuông góc với cả hai mặt phẳng và bị chúng chia thành ba đoạn bằng nhau.",
-    "Khoảng cách: $\\dfrac{a\\sqrt3}3$. Chọn **A**."
+    "$(A'BD)\\parallel(CB'D')$, mặt thứ nhất chứa $A'B$, mặt thứ hai chứa $B'D'$. Khoảng cách cần tìm bằng $d(C,(A'BD))=d(A,(A'BD))$ vì $BD$ đi qua trung điểm của $AC$.",
+    "$AB$, $AD$, $AA'$ đôi một vuông góc: $\\dfrac1{d^2}=\\dfrac1{a^2}+\\dfrac1{4a^2}+\\dfrac1{4a^2}=\\dfrac3{2a^2}$.",
+    "$d=\\dfrac{a\\sqrt6}3$. Chọn **A**."
    ],
-   "alt": "Dùng toạ độ cũng nhanh: đặt $A$ là gốc, cạnh bằng 1, tính $\\dfrac{|[\\vec u,\\vec v]\\cdot\\overrightarrow{MN}|}{|[\\vec u,\\vec v]|}$."
+   "alt": "Dùng toạ độ cũng nhanh: đặt $A$ là gốc, $B(1;0;0)$, $D(0;2;0)$, $A'(0;0;2)$, tính $\\dfrac{|[\\vec u,\\vec v]\\cdot\\overrightarrow{MN}|}{|[\\vec u,\\vec v]|}$."
   },
   {
    "id": "hsa3-tv1",

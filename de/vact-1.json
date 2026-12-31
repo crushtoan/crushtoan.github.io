@@ -293,22 +293,22 @@
    "mang": "Mũ – logarit",
    "muc": 3,
    "thucTe": false,
-   "q": "Có bao nhiêu số nguyên $x$ thoả mãn $\\left(2^{x^2}-8^x\\right)\\left[\\log_3(x+25)-3\\right]\\le0$?",
+   "q": "Có bao nhiêu số nguyên $x$ thoả mãn $\\left(3^{x^2}-81^x\\right)\\left[\\log_2(x+30)-5\\right]\\le0$?",
    "o": [
-    "27",
-    "28",
-    "26",
-    "25"
+    "33",
+    "34",
+    "32",
+    "30"
    ],
    "a": 0,
-   "hint": "Xét dấu từng thừa số: $2^{x^2}-8^x$ cùng dấu với $x^2-3x$, còn $\\log_3(x+25)-3$ cùng dấu với $x-2$.",
+   "hint": "Xét dấu từng thừa số: $3^{x^2}-81^x$ cùng dấu với $x^2-4x$, còn $\\log_2(x+30)-5$ cùng dấu với $x-2$.",
    "steps": [
-    "Điều kiện: $x\\gt -25$. Ta có $2^{x^2}-8^x\\ge0\\iff x^2\\ge3x\\iff x\\le0$ hoặc $x\\ge3$; $\\log_3(x+25)\\ge3\\iff x\\ge2$.",
-    "Trường hợp thừa số đầu $\\ge0$, thừa số sau $\\le0$: $x\\le0$ (vì $x\\le2$). Kết hợp $x\\gt -25$ được $x\\in\\{-24;\\dots;0\\}$: 25 số.",
-    "Trường hợp thừa số đầu $\\le0$, thừa số sau $\\ge0$: $0\\le x\\le3$ và $x\\ge2$, được $x\\in\\{2;3\\}$: 2 số.",
-    "Tổng cộng $25+2=27$ số nguyên. Chọn **A**."
+    "Điều kiện: $x\\gt -30$. Ta có $3^{x^2}-81^x\\ge0\\iff x^2\\ge4x\\iff x\\le0$ hoặc $x\\ge4$; $\\log_2(x+30)\\ge5\\iff x\\ge2$.",
+    "Trường hợp thừa số đầu $\\ge0$, thừa số sau $\\le0$: $x\\le0$ (vì $x\\le2$). Kết hợp $x\\gt -30$ được $x\\in\\{-29;\\dots;0\\}$: 30 số.",
+    "Trường hợp thừa số đầu $\\le0$, thừa số sau $\\ge0$: $0\\le x\\le4$ và $x\\ge2$, được $x\\in\\{2;3;4\\}$: 3 số.",
+    "Tổng cộng $30+3=33$ số nguyên. Chọn **A**."
    ],
-   "alt": "Dấu \"bằng\" xảy ra khi một trong hai thừa số bằng 0: $x=0$, $x=3$, $x=2$. Bỏ sót một trong ba số này sẽ ra 26."
+   "alt": "Dấu \"bằng\" xảy ra khi một trong hai thừa số bằng 0: $x=0$, $x=4$, $x=2$. Bỏ sót một trong ba số này sẽ ra 32."
   },
   {
    "id": "vact1-oz1",
@@ -501,20 +501,20 @@
     19,
     21
    ],
-   "chung": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA\\perp(ABCD)$ và $SA=a\\sqrt2$.",
-   "q": "Góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ là góc nào sau đây?",
+   "chung": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật với $AB=a\\sqrt3$, $AD=2a$, $SA\\perp(ABCD)$ và $SA=a\\sqrt5$.",
+   "q": "Góc giữa đường thẳng $SC$ và mặt phẳng $(SAD)$ là góc nào sau đây?",
    "o": [
-    "$\\widehat{SCB}$",
-    "$\\widehat{CSB}$",
+    "$\\widehat{SCD}$",
+    "$\\widehat{CSD}$",
     "$\\widehat{CSA}$",
     "$\\widehat{SCA}$"
    ],
    "a": 1,
-   "hint": "Tìm hình chiếu vuông góc của điểm $C$ trên mặt phẳng $(SAB)$.",
+   "hint": "Tìm hình chiếu vuông góc của điểm $C$ trên mặt phẳng $(SAD)$.",
    "steps": [
-    "$BC\\perp AB$ và $BC\\perp SA$ nên $BC\\perp(SAB)$.",
-    "Hình chiếu của $C$ trên $(SAB)$ là $B$, nên hình chiếu của $SC$ trên $(SAB)$ là $SB$.",
-    "Góc giữa $SC$ và $(SAB)$ là $\\widehat{CSB}$. Chọn **B**."
+    "$CD\\perp AD$ và $CD\\perp SA$ nên $CD\\perp(SAD)$.",
+    "Hình chiếu của $C$ trên $(SAD)$ là $D$, nên hình chiếu của $SC$ trên $(SAD)$ là $SD$.",
+    "Góc giữa $SC$ và $(SAD)$ là $\\widehat{CSD}$. Chọn **B**."
    ],
    "alt": "$\\widehat{SCA}$ là góc giữa $SC$ và mặt đáy $(ABCD)$. Hãy đọc kĩ tên mặt phẳng."
   },
@@ -531,8 +531,8 @@
     19,
     21
    ],
-   "chung": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA\\perp(ABCD)$ và $SA=a\\sqrt2$.",
-   "q": "Số đo góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ bằng",
+   "chung": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật với $AB=a\\sqrt3$, $AD=2a$, $SA\\perp(ABCD)$ và $SA=a\\sqrt5$.",
+   "q": "Số đo góc giữa đường thẳng $SC$ và mặt phẳng $(SAD)$ bằng",
    "o": [
     "$45^\\circ$",
     "$60^\\circ$",
@@ -540,12 +540,12 @@
     "$90^\\circ$"
    ],
    "a": 2,
-   "hint": "Tính $SB$ rồi dùng tam giác $SBC$ vuông tại $B$.",
+   "hint": "Tính $SD$ rồi dùng tam giác $SCD$ vuông tại $D$.",
    "steps": [
-    "$SB=\\sqrt{SA^2+AB^2}=\\sqrt{2a^2+a^2}=a\\sqrt3$.",
-    "$\\tan\\widehat{CSB}=\\dfrac{BC}{SB}=\\dfrac a{a\\sqrt3}=\\dfrac1{\\sqrt3}\\Rightarrow\\widehat{CSB}=30^\\circ$. Chọn **C**."
+    "$SD=\\sqrt{SA^2+AD^2}=\\sqrt{5a^2+4a^2}=3a$.",
+    "$\\tan\\widehat{CSD}=\\dfrac{CD}{SD}=\\dfrac{a\\sqrt3}{3a}=\\dfrac1{\\sqrt3}\\Rightarrow\\widehat{CSD}=30^\\circ$. Chọn **C**."
    ],
-   "alt": "$45^\\circ$ là góc giữa $SC$ và mặt đáy, vì $AC=SA=a\\sqrt2$."
+   "alt": "$60^\\circ$ là góc $\\widehat{SCD}$, góc nhọn còn lại của tam giác vuông $SCD$."
   },
   {
    "id": "vact1-hk4",
@@ -560,22 +560,22 @@
     19,
     21
    ],
-   "chung": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA\\perp(ABCD)$ và $SA=a\\sqrt2$.",
+   "chung": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật với $AB=a\\sqrt3$, $AD=2a$, $SA\\perp(ABCD)$ và $SA=a\\sqrt5$.",
    "q": "Gọi $M$ là trung điểm của $SC$. Thể tích khối tứ diện $MBCD$ bằng",
    "o": [
-    "$\\dfrac{a^3\\sqrt2}{3}$",
-    "$\\dfrac{a^3\\sqrt2}{12}$",
-    "$\\dfrac{a^3\\sqrt2}{24}$",
-    "$\\dfrac{a^3\\sqrt2}{6}$"
+    "$\\dfrac{2a^3\\sqrt{15}}{3}$",
+    "$\\dfrac{a^3\\sqrt{15}}{6}$",
+    "$\\dfrac{a^3\\sqrt{15}}{12}$",
+    "$\\dfrac{a^3\\sqrt{15}}{3}$"
    ],
    "a": 1,
-   "hint": "Khoảng cách từ $M$ đến mặt đáy bằng một nửa $SA$. Diện tích tam giác $BCD$ bằng một nửa diện tích hình vuông.",
+   "hint": "Khoảng cách từ $M$ đến mặt đáy bằng một nửa $SA$. Diện tích tam giác $BCD$ bằng một nửa diện tích hình chữ nhật.",
    "steps": [
-    "$M$ là trung điểm $SC$ nên $d(M,(ABCD))=\\dfrac{SA}2=\\dfrac{a\\sqrt2}2$.",
-    "$S_{BCD}=\\dfrac{a^2}2$.",
-    "$V=\\dfrac13\\cdot\\dfrac{a^2}2\\cdot\\dfrac{a\\sqrt2}2=\\dfrac{a^3\\sqrt2}{12}$. Chọn **B**."
+    "$M$ là trung điểm $SC$ nên $d(M,(ABCD))=\\dfrac{SA}2=\\dfrac{a\\sqrt5}2$.",
+    "$S_{BCD}=\\dfrac12\\cdot a\\sqrt3\\cdot2a=a^2\\sqrt3$.",
+    "$V=\\dfrac13\\cdot a^2\\sqrt3\\cdot\\dfrac{a\\sqrt5}2=\\dfrac{a^3\\sqrt{15}}6$. Chọn **B**."
    ],
-   "alt": "Thể tích cả khối chóp là $\\frac{a^3\\sqrt2}3$. Đáy giảm một nửa, chiều cao giảm một nửa nên thể tích bằng $\\frac14$."
+   "alt": "Thể tích cả khối chóp là $\\frac{2a^3\\sqrt{15}}3$. Đáy giảm một nửa, chiều cao giảm một nửa nên thể tích bằng $\\frac14$."
   },
   {
    "id": "vact1-xs1",
@@ -590,22 +590,22 @@
     22,
     24
    ],
-   "chung": "Đội tình nguyện của một trường THPT có 4 học sinh khối 10, 5 học sinh khối 11 và 3 học sinh khối 12. Chọn ngẫu nhiên 4 học sinh của đội đi dạy học hè.",
+   "chung": "Câu lạc bộ tranh biện của một trường THPT có 6 học sinh khối 10, 5 học sinh khối 11 và 4 học sinh khối 12. Chọn ngẫu nhiên 4 học sinh của câu lạc bộ đi thi đấu.",
    "q": "Có bao nhiêu cách chọn 4 học sinh trong đó có đúng 2 học sinh khối 12?",
    "o": [
-    "216",
-    "39",
-    "108",
-    "120"
+    "660",
+    "61",
+    "330",
+    "150"
    ],
    "a": 2,
-   "hint": "Chọn 2 học sinh khối 12, rồi chọn 2 học sinh trong 9 bạn của hai khối còn lại.",
+   "hint": "Chọn 2 học sinh khối 12, rồi chọn 2 học sinh trong 11 bạn của hai khối còn lại.",
    "steps": [
-    "Chọn 2 trong 3 học sinh khối 12: $C_3^2=3$ cách.",
-    "Chọn 2 trong 9 học sinh còn lại: $C_9^2=36$ cách.",
-    "Theo quy tắc nhân: $3\\cdot36=108$ cách. Chọn **C**."
+    "Chọn 2 trong 4 học sinh khối 12: $C_4^2=6$ cách.",
+    "Chọn 2 trong 11 học sinh còn lại: $C_{11}^2=55$ cách.",
+    "Theo quy tắc nhân: $6\\cdot55=330$ cách. Chọn **C**."
    ],
-   "alt": "39 là do cộng thay vì nhân. Hai bước chọn làm nối tiếp nhau nên phải dùng quy tắc nhân."
+   "alt": "61 là do cộng thay vì nhân. Hai bước chọn làm nối tiếp nhau nên phải dùng quy tắc nhân."
   },
   {
    "id": "vact1-xs2",
@@ -620,22 +620,22 @@
     22,
     24
    ],
-   "chung": "Đội tình nguyện của một trường THPT có 4 học sinh khối 10, 5 học sinh khối 11 và 3 học sinh khối 12. Chọn ngẫu nhiên 4 học sinh của đội đi dạy học hè.",
+   "chung": "Câu lạc bộ tranh biện của một trường THPT có 6 học sinh khối 10, 5 học sinh khối 11 và 4 học sinh khối 12. Chọn ngẫu nhiên 4 học sinh của câu lạc bộ đi thi đấu.",
    "q": "Xác suất để 4 học sinh được chọn có đủ cả ba khối là",
    "o": [
-    "$\\dfrac5{11}$",
-    "$\\dfrac6{11}$",
-    "$\\dfrac8{11}$",
-    "$\\dfrac4{11}$"
+    "$\\dfrac{43}{91}$",
+    "$\\dfrac{48}{91}$",
+    "$\\dfrac{60}{91}$",
+    "$\\dfrac{36}{91}$"
    ],
    "a": 1,
    "hint": "Chọn 4 người mà có đủ ba khối thì phải có đúng một khối góp 2 người. Chia ba trường hợp.",
    "steps": [
-    "Số cách chọn 4 trong 12 học sinh: $C_{12}^4=495$.",
-    "Đủ ba khối: $C_4^2\\cdot5\\cdot3+4\\cdot C_5^2\\cdot3+4\\cdot5\\cdot C_3^2=90+120+60=270$.",
-    "Xác suất: $\\dfrac{270}{495}=\\dfrac6{11}$. Chọn **B**."
+    "Số cách chọn 4 trong 15 học sinh: $C_{15}^4=1365$.",
+    "Đủ ba khối: $C_6^2\\cdot5\\cdot4+6\\cdot C_5^2\\cdot4+6\\cdot5\\cdot C_4^2=300+240+180=720$.",
+    "Xác suất: $\\dfrac{720}{1365}=\\dfrac{48}{91}$. Chọn **B**."
    ],
-   "alt": "Nếu chọn mỗi khối 1 người rồi chọn thêm 1 trong 9 người còn lại ($4\\cdot5\\cdot3\\cdot9=540$) thì mỗi cách bị đếm 2 lần, ra xác suất lớn hơn 1."
+   "alt": "Nếu chọn mỗi khối 1 người rồi chọn thêm 1 trong 12 người còn lại ($6\\cdot5\\cdot4\\cdot12=1440$) thì mỗi cách bị đếm 2 lần, ra xác suất lớn hơn 1."
   },
   {
    "id": "vact1-xs3",
@@ -650,21 +650,21 @@
     22,
     24
    ],
-   "chung": "Đội tình nguyện của một trường THPT có 4 học sinh khối 10, 5 học sinh khối 11 và 3 học sinh khối 12. Chọn ngẫu nhiên 4 học sinh của đội đi dạy học hè.",
+   "chung": "Câu lạc bộ tranh biện của một trường THPT có 6 học sinh khối 10, 5 học sinh khối 11 và 4 học sinh khối 12. Chọn ngẫu nhiên 4 học sinh của câu lạc bộ đi thi đấu.",
    "q": "Xác suất để có ít nhất một học sinh khối 12 được chọn là",
    "o": [
-    "$\\dfrac{3}{4}$",
-    "$\\dfrac{14}{55}$",
-    "$\\dfrac{28}{55}$",
-    "$\\dfrac{41}{55}$"
+    "$\\dfrac{4}{5}$",
+    "$\\dfrac{22}{91}$",
+    "$\\dfrac{44}{91}$",
+    "$\\dfrac{69}{91}$"
    ],
    "a": 3,
    "hint": "Tính xác suất của biến cố đối: không có học sinh khối 12 nào được chọn.",
    "steps": [
-    "Không có học sinh khối 12: chọn cả 4 bạn trong 9 bạn khối 10 và 11, có $C_9^4=126$ cách.",
-    "Xác suất cần tìm: $1-\\dfrac{126}{495}=1-\\dfrac{14}{55}=\\dfrac{41}{55}$. Chọn **D**."
+    "Không có học sinh khối 12: chọn cả 4 bạn trong 11 bạn khối 10 và 11, có $C_{11}^4=330$ cách.",
+    "Xác suất cần tìm: $1-\\dfrac{330}{1365}=1-\\dfrac{22}{91}=\\dfrac{69}{91}$. Chọn **D**."
    ],
-   "alt": "$\\frac{14}{55}$ là xác suất của biến cố đối, quên lấy 1 trừ đi. $\\frac{28}{55}$ là xác suất có đúng một học sinh khối 12."
+   "alt": "$\\frac{22}{91}$ là xác suất của biến cố đối, quên lấy 1 trừ đi. $\\frac{44}{91}$ là xác suất có đúng một học sinh khối 12."
   },
   {
    "id": "vact1-ks1",

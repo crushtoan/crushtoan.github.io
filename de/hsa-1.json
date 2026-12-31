@@ -748,21 +748,21 @@
    "muc": 2,
    "thucTe": false,
    "ra": 28,
-   "q": "Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$ tâm $O$, $SA\\perp(ABCD)$, $SA=a\\sqrt3$. Khoảng cách từ $O$ đến mặt phẳng $(SCD)$ bằng",
+   "q": "Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a$ tâm $O$, $SA\\perp(ABCD)$, $SA=a\\sqrt{15}$. Khoảng cách từ $O$ đến mặt phẳng $(SCD)$ bằng",
    "o": [
     "$\\dfrac a2$",
-    "$\\dfrac{a\\sqrt3}2$",
-    "$\\dfrac{a\\sqrt{21}}7$",
-    "$\\dfrac{a\\sqrt3}4$"
+    "$\\dfrac{a\\sqrt{15}}4$",
+    "$\\dfrac{a\\sqrt{15}}2$",
+    "$\\dfrac{a\\sqrt{15}}8$"
    ],
    "a": 3,
    "hint": "Tính khoảng cách từ $A$ trước, rồi so sánh với khoảng cách từ $O$ nhờ $O$ là trung điểm của $AC$.",
    "steps": [
     "$CD\\perp(SAD)$. Kẻ $AH\\perp SD$ thì $AH\\perp(SCD)$.",
-    "$AH=\\dfrac{SA\\cdot AD}{\\sqrt{SA^2+AD^2}}=\\dfrac{a\\sqrt3\\cdot a}{2a}=\\dfrac{a\\sqrt3}2$.",
-    "$O$ là trung điểm $AC$ và $C\\in(SCD)$ nên $d(O,(SCD))=\\dfrac12d(A,(SCD))=\\dfrac{a\\sqrt3}4$. Chọn **D**."
+    "$AH=\\dfrac{SA\\cdot AD}{\\sqrt{SA^2+AD^2}}=\\dfrac{a\\sqrt{15}\\cdot a}{4a}=\\dfrac{a\\sqrt{15}}4$.",
+    "$O$ là trung điểm $AC$ và $C\\in(SCD)$ nên $d(O,(SCD))=\\dfrac12d(A,(SCD))=\\dfrac{a\\sqrt{15}}8$. Chọn **D**."
    ],
-   "alt": "$\\frac{a\\sqrt3}2$ là khoảng cách từ $A$, chưa chia đôi."
+   "alt": "$\\frac{a\\sqrt{15}}4$ là khoảng cách từ $A$, chưa chia đôi."
   },
   {
    "id": "hsa1-oz1",
@@ -961,21 +961,21 @@
    "mang": "Tổ hợp – xác suất",
    "muc": 1,
    "thucTe": true,
-   "q": "Một trạm có hai máy bơm hoạt động độc lập. Xác suất chạy tốt cả ngày của mỗi máy lần lượt là 0,7 và 0,8. Xác suất để trong một ngày có đúng một máy chạy tốt là",
+   "q": "Một trạm có hai máy bơm hoạt động độc lập. Xác suất chạy tốt cả ngày của mỗi máy lần lượt là 0,6 và 0,9. Xác suất để trong một ngày có đúng một máy chạy tốt là",
    "o": [
-    "0,44",
-    "0,56",
-    "0,38",
-    "0,94"
+    "0,58",
+    "0,54",
+    "0,42",
+    "0,96"
    ],
    "a": 2,
    "hint": "\"Đúng một máy\" gồm hai trường hợp: chỉ máy thứ nhất tốt, hoặc chỉ máy thứ hai tốt.",
    "steps": [
-    "Chỉ máy thứ nhất tốt: $0{,}7\\cdot0{,}2=0{,}14$.",
-    "Chỉ máy thứ hai tốt: $0{,}3\\cdot0{,}8=0{,}24$.",
-    "Cộng lại: $0{,}14+0{,}24=0{,}38$. Chọn **C**."
+    "Chỉ máy thứ nhất tốt: $0{,}6\\cdot0{,}1=0{,}06$.",
+    "Chỉ máy thứ hai tốt: $0{,}4\\cdot0{,}9=0{,}36$.",
+    "Cộng lại: $0{,}06+0{,}36=0{,}42$. Chọn **C**."
    ],
-   "alt": "0,94 là xác suất **ít nhất** một máy tốt; 0,56 là cả hai cùng tốt. Hiệu của hai số này chính là 0,38."
+   "alt": "0,96 là xác suất **ít nhất** một máy tốt; 0,54 là cả hai cùng tốt. Hiệu của hai số này chính là 0,42."
   },
   {
    "id": "hsa1-by1",

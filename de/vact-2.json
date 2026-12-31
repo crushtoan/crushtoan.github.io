@@ -171,7 +171,7 @@
    "mang": "Tiệm cận",
    "muc": 3,
    "thucTe": false,
-   "q": "Có bao nhiêu giá trị của tham số $m$ để đồ thị hàm số $y=\\dfrac{x+2}{x^2-4x+m}$ có đúng hai đường tiệm cận (đứng và ngang)?",
+   "q": "Có bao nhiêu giá trị của tham số $m$ để đồ thị hàm số $y=\\dfrac{x-1}{x^2+6x+m}$ có đúng hai đường tiệm cận (đứng và ngang)?",
    "o": [
     "0",
     "2",
@@ -182,8 +182,8 @@
    "hint": "Đồ thị luôn có tiệm cận ngang $y=0$. Vậy cần có đúng một tiệm cận đứng.",
    "steps": [
     "Bậc tử nhỏ hơn bậc mẫu nên đồ thị luôn có tiệm cận ngang $y=0$. Cần đúng một tiệm cận đứng.",
-    "Trường hợp 1: mẫu có nghiệm kép, $16-4m=0\\iff m=4$. Khi đó $y=\\dfrac{x+2}{(x-2)^2}$ có tiệm cận đứng $x=2$.",
-    "Trường hợp 2: mẫu có hai nghiệm phân biệt, một nghiệm trùng với nghiệm $-2$ của tử: $4+8+m=0\\iff m=-12$. Khi đó $y=\\dfrac1{x-6}$ (với $x\\ne-2$) có tiệm cận đứng $x=6$.",
+    "Trường hợp 1: mẫu có nghiệm kép, $36-4m=0\\iff m=9$. Khi đó $y=\\dfrac{x-1}{(x+3)^2}$ có tiệm cận đứng $x=-3$.",
+    "Trường hợp 2: mẫu có hai nghiệm phân biệt, một nghiệm trùng với nghiệm $1$ của tử: $1+6+m=0\\iff m=-7$. Khi đó $y=\\dfrac1{x+7}$ (với $x\\ne1$) có tiệm cận đứng $x=-7$.",
     "Vậy có 2 giá trị của $m$. Chọn **B**."
    ],
    "alt": "Trường hợp 2 hay bị bỏ sót: nghiệm của mẫu trùng với nghiệm của tử thì không cho tiệm cận đứng."
@@ -197,21 +197,21 @@
    "mang": "Lượng giác – hệ thức lượng",
    "muc": 2,
    "thucTe": false,
-   "q": "Cho tam giác $ABC$ có $AB=5$, $AC=8$ và $\\widehat{BAC}=60^\\circ$. Bán kính đường tròn nội tiếp tam giác $ABC$ bằng",
+   "q": "Cho tam giác $ABC$ có $AB=3$, $AC=8$ và $\\widehat{BAC}=60^\\circ$. Bán kính đường tròn nội tiếp tam giác $ABC$ bằng",
    "o": [
-    "$\\sqrt3$",
-    "$2\\sqrt3$",
+    "$\\dfrac{2\\sqrt3}3$",
+    "$\\dfrac{4\\sqrt3}3$",
     "$\\dfrac{7\\sqrt3}3$",
-    "$\\dfrac{\\sqrt3}2$"
+    "$\\dfrac{\\sqrt3}3$"
    ],
    "a": 0,
    "hint": "Tính $BC$ bằng định lí côsin, tính diện tích, rồi dùng $S=pr$.",
    "steps": [
-    "$BC^2=25+64-2\\cdot5\\cdot8\\cdot\\dfrac12=49\\Rightarrow BC=7$.",
-    "$S=\\dfrac12\\cdot5\\cdot8\\cdot\\sin60^\\circ=10\\sqrt3$; nửa chu vi $p=\\dfrac{5+8+7}2=10$.",
-    "$r=\\dfrac Sp=\\sqrt3$. Chọn **A**."
+    "$BC^2=9+64-2\\cdot3\\cdot8\\cdot\\dfrac12=49\\Rightarrow BC=7$.",
+    "$S=\\dfrac12\\cdot3\\cdot8\\cdot\\sin60^\\circ=6\\sqrt3$; nửa chu vi $p=\\dfrac{3+8+7}2=9$.",
+    "$r=\\dfrac Sp=\\dfrac{2\\sqrt3}3$. Chọn **A**."
    ],
-   "alt": "$\\frac{7\\sqrt3}3$ là bán kính đường tròn ngoại tiếp ($R=\\frac{BC}{2\\sin A}$). $\\frac{\\sqrt3}2$ là do lấy cả chu vi thay cho nửa chu vi."
+   "alt": "$\\frac{7\\sqrt3}3$ là bán kính đường tròn ngoại tiếp ($R=\\frac{BC}{2\\sin A}$). $\\frac{\\sqrt3}3$ là do lấy cả chu vi thay cho nửa chu vi."
   },
   {
    "id": "vact2-tp2",
@@ -504,21 +504,21 @@
     19,
     21
    ],
-   "chung": "Cho hàm số $f(x)=x^3-3x^2+mx+1$ với $m$ là tham số thực.",
+   "chung": "Cho hàm số $f(x)=x^3+6x^2+mx-2$ với $m$ là tham số thực.",
    "q": "Tất cả các giá trị của $m$ để hàm số đồng biến trên $\\mathbb R$ là",
    "o": [
-    "$m\\le3$",
-    "$m\\ge3$",
-    "$m\\gt 3$",
-    "$m\\ge-3$"
+    "$m\\le12$",
+    "$m\\ge12$",
+    "$m\\gt 12$",
+    "$m\\ge-12$"
    ],
    "a": 1,
    "hint": "$f'(x)$ là tam thức bậc hai có hệ số $a\\gt 0$. Nó không âm với mọi $x$ khi nào?",
    "steps": [
-    "$f'(x)=3x^2-6x+m$.",
-    "$f'(x)\\ge0$ với mọi $x$ khi $\\Delta'=9-3m\\le0\\iff m\\ge3$. Chọn **B**."
+    "$f'(x)=3x^2+12x+m$.",
+    "$f'(x)\\ge0$ với mọi $x$ khi $\\Delta'=36-3m\\le0\\iff m\\ge12$. Chọn **B**."
    ],
-   "alt": "Khi $m=3$ thì $f'(x)=3(x-1)^2\\ge0$, chỉ bằng 0 tại một điểm nên hàm số vẫn đồng biến. Vì vậy phải lấy cả dấu bằng."
+   "alt": "Khi $m=12$ thì $f'(x)=3(x+2)^2\\ge0$, chỉ bằng 0 tại một điểm nên hàm số vẫn đồng biến. Vì vậy phải lấy cả dấu bằng."
   },
   {
    "id": "vact2-ks2",
@@ -533,22 +533,22 @@
     19,
     21
    ],
-   "chung": "Cho hàm số $f(x)=x^3-3x^2+mx+1$ với $m$ là tham số thực.",
-   "q": "Khi $m=-9$, giá trị nhỏ nhất của $f(x)$ trên đoạn $[0;4]$ bằng",
+   "chung": "Cho hàm số $f(x)=x^3+6x^2+mx-2$ với $m$ là tham số thực.",
+   "q": "Khi $m=-15$, giá trị nhỏ nhất của $f(x)$ trên đoạn $[0;2]$ bằng",
    "o": [
-    "$6$",
-    "$1$",
-    "$-19$",
-    "$-26$"
+    "$98$",
+    "$-2$",
+    "$0$",
+    "$-10$"
    ],
    "a": 3,
-   "hint": "Tìm nghiệm của $f'(x)=0$ nằm trong đoạn $[0;4]$, rồi so sánh các giá trị.",
+   "hint": "Tìm nghiệm của $f'(x)=0$ nằm trong đoạn $[0;2]$, rồi so sánh các giá trị.",
    "steps": [
-    "$f'(x)=3x^2-6x-9=0\\iff x=-1$ hoặc $x=3$; chỉ có $x=3$ thuộc $[0;4]$.",
-    "$f(0)=1$; $f(3)=27-27-27+1=-26$; $f(4)=64-48-36+1=-19$.",
-    "Giá trị nhỏ nhất là $-26$. Chọn **D**."
+    "$f'(x)=3x^2+12x-15=0\\iff x=1$ hoặc $x=-5$; chỉ có $x=1$ thuộc $[0;2]$.",
+    "$f(0)=-2$; $f(1)=1+6-15-2=-10$; $f(2)=8+24-30-2=0$.",
+    "Giá trị nhỏ nhất là $-10$. Chọn **D**."
    ],
-   "alt": "6 là $f(-1)$, nhưng $x=-1$ nằm ngoài đoạn đang xét."
+   "alt": "98 là $f(-5)$, nhưng $x=-5$ nằm ngoài đoạn đang xét."
   },
   {
    "id": "vact2-ks3",
@@ -563,20 +563,20 @@
     19,
     21
    ],
-   "chung": "Cho hàm số $f(x)=x^3-3x^2+mx+1$ với $m$ là tham số thực.",
-   "q": "Tìm $m$ để tâm đối xứng của đồ thị hàm số $f(x)$ nằm trên đường thẳng $y=2x+1$.",
+   "chung": "Cho hàm số $f(x)=x^3+6x^2+mx-2$ với $m$ là tham số thực.",
+   "q": "Tìm $m$ để tâm đối xứng của đồ thị hàm số $f(x)$ nằm trên đường thẳng $y=x+4$.",
    "o": [
-    "$m=3$",
-    "$m=4$",
-    "$m=-1$",
-    "$m=2$"
+    "$m=8$",
+    "$m=6$",
+    "$m=-6$",
+    "$m=4$"
    ],
    "a": 1,
    "hint": "Tâm đối xứng của đồ thị hàm số bậc ba có hoành độ là nghiệm của $f''(x)=0$.",
    "steps": [
-    "$f''(x)=6x-6=0\\iff x=1$.",
-    "$f(1)=1-3+m+1=m-1$, tâm đối xứng là $I(1;m-1)$.",
-    "$I$ thuộc đường thẳng $y=2x+1$: $m-1=3\\iff m=4$. Chọn **B**."
+    "$f''(x)=6x+12=0\\iff x=-2$.",
+    "$f(-2)=-8+24-2m-2=14-2m$, tâm đối xứng là $I(-2;14-2m)$.",
+    "$I$ thuộc đường thẳng $y=x+4$: $14-2m=2\\iff m=6$. Chọn **B**."
    ],
    "alt": "Khi hàm số có hai điểm cực trị, tâm đối xứng cũng là trung điểm của đoạn nối hai điểm cực trị."
   },

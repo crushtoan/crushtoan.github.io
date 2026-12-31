@@ -67,21 +67,21 @@
    "mang": "Giải tích",
    "muc": 2,
    "thucTe": false,
-   "q": "Giá trị nhỏ nhất của hàm số $f(x)=x^2-8\\ln x$ trên đoạn $[1;e]$ bằng",
+   "q": "Giá trị nhỏ nhất của hàm số $f(x)=x^2-18\\ln x$ trên đoạn $[2;4]$ bằng",
    "o": [
-    "$1$",
-    "$e^2-8$",
-    "$4-8\\ln2$",
-    "$4-2\\ln2$"
+    "$4-18\\ln2$",
+    "$16-36\\ln2$",
+    "$9-18\\ln3$",
+    "$9-2\\ln3$"
    ],
    "a": 2,
    "steps": [
-    "$f^\\prime(x)=2x-\\dfrac8x=0\\Leftrightarrow x=2$ (vì $x\\gt0$).",
-    "$f(1)=1;$ $f(2)=4-8\\ln2\\approx-1{,}55;$ $f(e)=e^2-8\\approx-0{,}61.$",
-    "Giá trị nhỏ nhất là $4-8\\ln2.$ Chọn **C**."
+    "$f^\\prime(x)=2x-\\dfrac{18}x=0\\Leftrightarrow x=3$ (vì $x\\gt0$).",
+    "$f(2)=4-18\\ln2\\approx-8{,}48;$ $f(3)=9-18\\ln3\\approx-10{,}78;$ $f(4)=16-36\\ln2\\approx-8{,}95.$",
+    "Giá trị nhỏ nhất là $9-18\\ln3.$ Chọn **C**."
    ],
-   "hint": "Giải $f^\\prime(x)=0$ trong khoảng $(1;e)$ rồi so sánh ba giá trị.",
-   "alt": "$e^2-8$ cũng âm nên phải bấm máy so sánh, đừng đoán."
+   "hint": "Giải $f^\\prime(x)=0$ trong khoảng $(2;4)$ rồi so sánh ba giá trị.",
+   "alt": "Cả ba giá trị đều âm nên phải bấm máy so sánh, đừng đoán."
   },
   {
    "id": "nghi-le-5-tn4",
@@ -166,21 +166,21 @@
    "mang": "Thống kê – xác suất",
    "muc": 2,
    "thucTe": true,
-   "q": "Tổng thời gian đọc sách trong kì nghỉ lễ của 40 học sinh được ghi lại trong bảng sau (đơn vị: giờ):<br><table class=\"qtb\"><tr><th>Thời gian (giờ)</th><th>Số học sinh</th></tr><tr><th>[0; 2)</th><td>4</td></tr><tr><th>[2; 4)</th><td>10</td></tr><tr><th>[4; 6)</th><td>14</td></tr><tr><th>[6; 8)</th><td>8</td></tr><tr><th>[8; 10)</th><td>4</td></tr></table><br>Khoảng tứ phân vị của mẫu số liệu ghép nhóm này bằng",
+   "q": "Tổng thời gian phụ giúp việc nhà trong kì nghỉ lễ của 60 học sinh được ghi lại trong bảng sau (đơn vị: giờ):<br><table class=\"qtb\"><tr><th>Thời gian (giờ)</th><th>Số học sinh</th></tr><tr><th>[0; 3)</th><td>9</td></tr><tr><th>[3; 6)</th><td>15</td></tr><tr><th>[6; 9)</th><td>18</td></tr><tr><th>[9; 12)</th><td>10</td></tr><tr><th>[12; 15)</th><td>8</td></tr></table><br>Khoảng tứ phân vị của mẫu số liệu ghép nhóm này bằng",
    "o": [
-    "3,3",
-    "3,5",
+    "5,7",
     "6",
-    "10"
+    "9",
+    "15"
    ],
    "a": 0,
    "steps": [
-    "$Q_1$ thuộc nhóm $[2;4)$: $Q_1=2+\\dfrac{10-4}{10}\\cdot2=3{,}2.$",
-    "$Q_3$ thuộc nhóm $[6;8)$: $Q_3=6+\\dfrac{30-28}8\\cdot2=6{,}5.$",
-    "$\\Delta_Q=6{,}5-3{,}2=3{,}3.$ Chọn **A**."
+    "$Q_1$ thuộc nhóm $[3;6)$: $Q_1=3+\\dfrac{15-9}{15}\\cdot3=4{,}2.$",
+    "$Q_3$ thuộc nhóm $[9;12)$: $Q_3=9+\\dfrac{45-42}{10}\\cdot3=9{,}9.$",
+    "$\\Delta_Q=9{,}9-4{,}2=5{,}7.$ Chọn **A**."
    ],
-   "hint": "Tìm nhóm chứa $Q_1$ (vị trí 10) và nhóm chứa $Q_3$ (vị trí 30).",
-   "alt": "10 là khoảng biến thiên, không phải khoảng tứ phân vị."
+   "hint": "Tìm nhóm chứa $Q_1$ (vị trí 15) và nhóm chứa $Q_3$ (vị trí 45).",
+   "alt": "15 là khoảng biến thiên, không phải khoảng tứ phân vị."
   },
   {
    "id": "nghi-le-5-tn8",
@@ -288,20 +288,20 @@
    "mang": "Hình học",
    "muc": 2,
    "thucTe": false,
-   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA\\perp(ABCD)$ và $SA=a\\sqrt2.$ Góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ bằng",
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật với $AB=a$, $AD=a\\sqrt5$, $SA\\perp(ABCD)$ và $SA=2a.$ Góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ bằng",
    "o": [
-    "$45^\\circ$",
+    "$30^\\circ$",
     "$60^\\circ$",
     "$90^\\circ$",
-    "$30^\\circ$"
+    "$45^\\circ$"
    ],
    "a": 3,
    "steps": [
     "$BC\\perp AB$ và $BC\\perp SA$ nên $BC\\perp(SAB)$. Góc cần tìm là $\\widehat{CSB}.$",
-    "$SB=\\sqrt{SA^2+AB^2}=a\\sqrt3$, $\\tan\\widehat{CSB}=\\dfrac{BC}{SB}=\\dfrac1{\\sqrt3}$ nên góc bằng $30^\\circ.$ Chọn **D**."
+    "$SB=\\sqrt{SA^2+AB^2}=a\\sqrt5$, $\\tan\\widehat{CSB}=\\dfrac{BC}{SB}=\\dfrac{a\\sqrt5}{a\\sqrt5}=1$ nên góc bằng $45^\\circ.$ Chọn **D**."
    ],
    "hint": "Hình chiếu của $C$ trên mặt phẳng $(SAB)$ là điểm nào?",
-   "alt": "$45^\\circ$ là góc giữa $SC$ và mặt đáy."
+   "alt": "Đừng nhầm với $\\widehat{SCA}$: đó là góc giữa $SC$ và mặt đáy."
   },
   {
    "id": "nghi-le-5-ds1",

@@ -116,12 +116,12 @@
    "mang": "Hình học",
    "muc": 2,
    "thucTe": false,
-   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông và $SA\\perp(ABCD)$. Những khẳng định nào sau đây đúng?",
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi, $\\widehat{BAD}=60^\\circ$ và $SA\\perp(ABCD)$. Gọi $M$ là trung điểm của $AB$. Những khẳng định nào sau đây đúng?",
    "o": [
     "$(SAC)\\perp(SBD)$.",
     "$BD\\perp SC$.",
-    "$(SBC)\\perp(SCD)$.",
-    "$BC\\perp(SAB)$."
+    "$BC\\perp(SAB)$.",
+    "$DM\\perp(SAB)$."
    ],
    "a": [
     0,
@@ -131,11 +131,11 @@
    "why": [
     "$BD\\perp(SAC)$ và $BD\\subset(SBD)$.",
     "$BD\\perp AC$, $BD\\perp SA$ nên $BD\\perp(SAC)$.",
-    "Góc nhị diện cạnh $SC$ luôn là góc tù: kẻ $BH\\perp SC$ thì $BH\\lt BC$, nên $BH^2+DH^2\\lt BC^2+DC^2=BD^2$.",
-    "$BC\\perp AB$ và $BC\\perp SA$."
+    "$\\widehat{ABC}=120^\\circ$ nên $BC$ không vuông góc với $AB$.",
+    "Tam giác $ABD$ đều nên $DM\\perp AB$; lại có $DM\\perp SA$."
    ],
-   "hint": "Tìm các đường thẳng vuông góc với mặt phẳng trước: $BC$, $CD$, $BD$.",
-   "alt": "Hai cặp mặt phẳng vuông góc nữa là $(SAB)\\perp(SBC)$ và $(SAD)\\perp(SCD)$. Còn $(SBC)$ và $(SCD)$ thì không."
+   "hint": "Hình thoi có hai đường chéo vuông góc. Tam giác $ABD$ là tam giác gì?",
+   "alt": "$BC\\perp(SAB)$ chỉ đúng khi đáy là hình chữ nhật. Đáy là hình thoi thì vẫn luôn có $BD\\perp(SAC)$."
   },
   {
    "id": "tsa3-xd1",
@@ -382,12 +382,12 @@
     "$y=x^2+\\cos x$",
     "$y=\\sin x+1$",
     "$y=\\sin^2x$",
-    "$y=\\sin x\\cdot\\cos2x$"
+    "$y=x\\cos3x$"
    ],
    "a": 3,
    "hint": "Thay $x$ bởi $-x$ rồi so sánh với $-f(x)$.",
    "steps": [
-    "$\\sin(-x)\\cos(-2x)=-\\sin x\\cos2x$ nên $y=\\sin x\\cos2x$ là hàm số lẻ.",
+    "$(-x)\\cos(-3x)=-x\\cos3x$ nên $y=x\\cos3x$ là hàm số lẻ.",
     "$y=\\sin^2x$ và $y=x^2+\\cos x$ là hàm số chẵn; $y=\\sin x+1$ không chẵn, không lẻ. Chọn **D**."
    ],
    "alt": "Tích của một hàm lẻ và một hàm chẵn là hàm lẻ. Hàm lẻ xác định tại 0 phải có $f(0)=0$, loại ngay $y=\\sin x+1$."
@@ -565,7 +565,7 @@
    "mang": "Hình học",
    "muc": 1,
    "thucTe": false,
-   "q": "Cho hình lập phương $ABCD.A'B'C'D'$. Góc giữa hai đường thẳng $AC$ và $A'B$ bằng",
+   "q": "Một hộp quà có dạng hình lập phương. Người ta dán một sợi ruy băng thẳng theo một đường chéo của mặt trên và một sợi ruy băng thẳng theo một đường chéo của một mặt bên, sao cho hai sợi không có điểm chung. Góc giữa hai đường thẳng chứa hai sợi ruy băng bằng",
    "o": [
     "$60^\\circ$",
     "$30^\\circ$",
@@ -573,12 +573,13 @@
     "$45^\\circ$"
    ],
    "a": 0,
-   "hint": "Dời $A'B$ về đường thẳng song song với nó đi qua $C$ hoặc $A$.",
+   "hint": "Đặt tên các đỉnh của hình lập phương, rồi dời một đường chéo về đường thẳng song song với nó ở mặt đối diện.",
    "steps": [
+    "Gọi hình lập phương là $ABCD.A'B'C'D'$ với mặt trên $ABCD$. Có thể coi hai sợi ruy băng là $AC$ và $A'B$.",
     "$A'B\\parallel D'C$ nên góc cần tìm bằng góc giữa $AC$ và $D'C$.",
     "Tam giác $ACD'$ có ba cạnh đều là đường chéo của mặt hình vuông nên là tam giác đều. Góc bằng $60^\\circ$. Chọn **A**."
    ],
-   "alt": "Hai đường chéo ở hai mặt kề nhau của hình lập phương luôn tạo với nhau góc $60^\\circ$ (nếu không song song)."
+   "alt": "Hai đường chéo ở hai mặt kề nhau của hình lập phương luôn tạo với nhau góc $60^\\circ$, dù chúng cắt nhau hay chéo nhau."
   },
   {
    "id": "tsa3-ox1",
@@ -967,25 +968,25 @@
    "mang": "Giải tích",
    "muc": 2,
    "thucTe": false,
-   "q": "Xét phương trình $x^3-3x^2+1=m$ với $m$ là tham số thực.",
+   "q": "Xét phương trình $x^3-3x^2-9x+2=m$ với $m$ là tham số thực.",
    "s": [
     {
-     "x": "Có đúng 5 giá trị nguyên của $m$ để phương trình có 3 nghiệm phân biệt.",
+     "x": "Có đúng 33 giá trị nguyên của $m$ để phương trình có 3 nghiệm phân biệt.",
      "a": false,
-     "why": "Cần $-3\\lt m\\lt 1$ nên $m\\in\\{-2;-1;0\\}$: chỉ có 3 giá trị. Số 5 là do lấy cả $m=-3$ và $m=1$."
+     "why": "Cần $-25\\lt m\\lt 7$ nên $m\\in\\{-24;-23;\\dots;6\\}$: chỉ có 31 giá trị. Số 33 là do lấy cả $m=-25$ và $m=7$."
     },
     {
-     "x": "Khi $m=2$, phương trình có 3 nghiệm phân biệt.",
+     "x": "Khi $m=10$, phương trình có 3 nghiệm phân biệt.",
      "a": false,
-     "why": "Hàm số $y=x^3-3x^2+1$ có cực đại 1 (tại $x=0$), cực tiểu $-3$ (tại $x=2$). Vì $2\\gt 1$ nên phương trình chỉ có 1 nghiệm."
+     "why": "Hàm số $y=x^3-3x^2-9x+2$ có cực đại 7 (tại $x=-1$), cực tiểu $-25$ (tại $x=3$). Vì $10\\gt 7$ nên phương trình chỉ có 1 nghiệm."
     },
     {
-     "x": "Khi $m=-3$, phương trình có nghiệm duy nhất.",
+     "x": "Khi $m=-25$, phương trình có nghiệm duy nhất.",
      "a": false,
-     "why": "$x^3-3x^2+4=(x+1)(x-2)^2=0$ có hai nghiệm $x=-1$ và $x=2$."
+     "why": "$x^3-3x^2-9x+27=(x+3)(x-3)^2=0$ có hai nghiệm $x=-3$ và $x=3$."
     }
    ],
-   "hint": "Số nghiệm là số giao điểm của đồ thị $y=x^3-3x^2+1$ với đường thẳng $y=m$.",
+   "hint": "Số nghiệm là số giao điểm của đồ thị $y=x^3-3x^2-9x+2$ với đường thẳng $y=m$.",
    "alt": "Khi đường thẳng $y=m$ đi qua điểm cực trị thì có đúng 2 giao điểm, không phải 1."
   },
   {

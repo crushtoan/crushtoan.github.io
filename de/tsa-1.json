@@ -50,20 +50,20 @@
    "mang": "Hình học",
    "muc": 1,
    "thucTe": false,
-   "q": "Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, $SA=a\\sqrt3$ và $AB=a$. Góc giữa đường thẳng $SB$ và mặt phẳng $(ABC)$ bằng",
+   "q": "Cho hình chóp $S.ABC$ có $SA\\perp(ABC)$, $SA=a$ và $SB=2a$. Góc giữa đường thẳng $SB$ và mặt phẳng $(ABC)$ bằng",
    "o": [
     "$30^\\circ$",
     "$60^\\circ$",
     "$90^\\circ$",
     "$45^\\circ$"
    ],
-   "a": 1,
+   "a": 0,
    "hint": "Hình chiếu vuông góc của $SB$ lên $(ABC)$ là đoạn nào?",
    "steps": [
     "$SA\\perp(ABC)$ nên $AB$ là hình chiếu của $SB$ trên $(ABC)$; góc cần tìm là $\\widehat{SBA}$.",
-    "$\\tan\\widehat{SBA}=\\dfrac{SA}{AB}=\\sqrt3\\Rightarrow\\widehat{SBA}=60^\\circ$. Chọn **B**."
+    "$\\sin\\widehat{SBA}=\\dfrac{SA}{SB}=\\dfrac12\\Rightarrow\\widehat{SBA}=30^\\circ$. Chọn **A**."
    ],
-   "alt": "$30^\\circ$ là góc $\\widehat{ASB}$, tức góc giữa $SB$ và đường cao $SA$."
+   "alt": "$60^\\circ$ là góc $\\widehat{ASB}$, tức góc giữa $SB$ và đường cao $SA$."
   },
   {
    "id": "tsa1-mp",
@@ -190,13 +190,13 @@
    "mang": "Đại số",
    "muc": 3,
    "thucTe": true,
-   "q": "Độ sâu của mực nước tại một bến cảng sau $t$ giờ kể từ nửa đêm là $h(t)=3\\cos\\left(\\dfrac{\\pi t}{6}+\\dfrac{\\pi}{3}\\right)+12$ (mét), $0\\le t\\le24$. Tàu hàng chỉ ra vào cảng được khi độ sâu không dưới 13,5 m. Trong 24 giờ đó, tổng thời gian tàu có thể ra vào cảng là bao nhiêu giờ?",
-   "a": 8,
-   "hint": "Đưa về $\\cos u\\ge\\dfrac12$. Trong mỗi chu kì, phần thời gian thoả mãn chiếm bao nhiêu?",
+   "q": "Độ sâu của mực nước tại một bến phà sau $t$ giờ kể từ nửa đêm là $h(t)=2\\cos\\left(\\dfrac{\\pi t}{6}+\\dfrac{\\pi}{4}\\right)+9$ (mét), $0\\le t\\le24$. Phà chỉ cập bến được khi độ sâu không dưới 8 m. Trong 24 giờ đó, tổng thời gian phà có thể cập bến là bao nhiêu giờ?",
+   "a": 16,
+   "hint": "Đưa về $\\cos u\\ge-\\dfrac12$. Trong mỗi chu kì, phần thời gian thoả mãn chiếm bao nhiêu?",
    "steps": [
-    "$h(t)\\ge13{,}5\\iff\\cos\\left(\\frac{\\pi t}{6}+\\frac\\pi3\\right)\\ge\\frac12$.",
-    "Trên một vòng $2\\pi$, $\\cos u\\ge\\frac12$ khi $u\\in\\left[-\\frac\\pi3;\\frac\\pi3\\right]$, chiếm $\\frac{2\\pi/3}{2\\pi}=\\frac13$ chu kì.",
-    "Chu kì của $h$ là $T=\\frac{2\\pi}{\\pi/6}=12$ giờ nên mỗi chu kì có 4 giờ. Trong 24 giờ có đúng 2 chu kì: $2\\cdot4=8$ giờ."
+    "$h(t)\\ge8\\iff\\cos\\left(\\frac{\\pi t}{6}+\\frac\\pi4\\right)\\ge-\\frac12$.",
+    "Trên một vòng $2\\pi$, $\\cos u\\ge-\\frac12$ khi $u\\in\\left[-\\frac{2\\pi}3;\\frac{2\\pi}3\\right]$, chiếm $\\frac{4\\pi/3}{2\\pi}=\\frac23$ chu kì.",
+    "Chu kì của $h$ là $T=\\frac{2\\pi}{\\pi/6}=12$ giờ nên mỗi chu kì có 8 giờ. Trong 24 giờ có đúng 2 chu kì: $2\\cdot8=16$ giờ."
    ],
    "alt": "Khoảng xét dài đúng 2 chu kì nên không cần giải ra từng mốc thời gian, chỉ cần tỉ lệ trong một chu kì."
   },
@@ -234,20 +234,20 @@
    "mang": "Giải tích",
    "muc": 1,
    "thucTe": false,
-   "q": "$\\lim\\left(\\sqrt{4n^2+n}-2n\\right)$ bằng",
+   "q": "$\\lim\\left(\\sqrt{9n^2+2n}-3n\\right)$ bằng",
    "o": [
-    "$\\dfrac12$",
+    "$\\dfrac23$",
     "$0$",
     "$+\\infty$",
-    "$\\dfrac14$"
+    "$\\dfrac13$"
    ],
    "a": 3,
-   "hint": "Nhân và chia với biểu thức liên hợp $\\sqrt{4n^2+n}+2n$.",
+   "hint": "Nhân và chia với biểu thức liên hợp $\\sqrt{9n^2+2n}+3n$.",
    "steps": [
-    "$\\sqrt{4n^2+n}-2n=\\dfrac{n}{\\sqrt{4n^2+n}+2n}=\\dfrac{1}{\\sqrt{4+\\frac1n}+2}$.",
-    "Cho $n\\to+\\infty$: giới hạn bằng $\\dfrac{1}{2+2}=\\dfrac14$. Chọn **D**."
+    "$\\sqrt{9n^2+2n}-3n=\\dfrac{2n}{\\sqrt{9n^2+2n}+3n}=\\dfrac{2}{\\sqrt{9+\\frac2n}+3}$.",
+    "Cho $n\\to+\\infty$: giới hạn bằng $\\dfrac{2}{3+3}=\\dfrac13$. Chọn **D**."
    ],
-   "alt": "Thử $n=100$: $\\sqrt{40100}-200\\approx0{,}2498$, khớp với $\\frac14$."
+   "alt": "Thử $n=100$: $\\sqrt{90200}-300\\approx0{,}3331$, khớp với $\\frac13$."
   },
   {
    "id": "tsa1-xd2",

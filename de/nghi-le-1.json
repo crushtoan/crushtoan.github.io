@@ -19,19 +19,19 @@
    "mang": "Giải tích",
    "muc": 1,
    "thucTe": false,
-   "q": "Cho hàm số $y=\\dfrac{2x+1}{x-1}.$ Khẳng định nào dưới đây đúng?",
+   "q": "Cho hàm số $y=\\dfrac{3x+2}{x-2}.$ Khẳng định nào dưới đây đúng?",
    "o": [
-    "Hàm số nghịch biến trên $\\mathbb R\\setminus\\{1\\}.$",
-    "Hàm số nghịch biến trên $(-\\infty;1)\\cup(1;+\\infty).$",
-    "Hàm số nghịch biến trên khoảng $(1;+\\infty).$",
-    "Hàm số đồng biến trên khoảng $(1;+\\infty).$"
+    "Hàm số nghịch biến trên $\\mathbb R\\setminus\\{2\\}.$",
+    "Hàm số nghịch biến trên $(-\\infty;2)\\cup(2;+\\infty).$",
+    "Hàm số nghịch biến trên khoảng $(2;+\\infty).$",
+    "Hàm số đồng biến trên khoảng $(2;+\\infty).$"
    ],
    "a": 2,
    "steps": [
-    "$y^\\prime=\\dfrac{-3}{(x-1)^2}\\lt0$ với mọi $x\\ne1$ nên hàm số nghịch biến trên từng khoảng $(-\\infty;1)$ và $(1;+\\infty).$",
-    "$y(0)=-1\\lt y(2)=5$ nên không thể nói nghịch biến trên cả $\\mathbb R\\setminus\\{1\\}$ hay trên hợp hai khoảng. Chọn **C**."
+    "$y^\\prime=\\dfrac{-8}{(x-2)^2}\\lt0$ với mọi $x\\ne2$ nên hàm số nghịch biến trên từng khoảng $(-\\infty;2)$ và $(2;+\\infty).$",
+    "$y(0)=-1\\lt y(3)=11$ nên không thể nói nghịch biến trên cả $\\mathbb R\\setminus\\{2\\}$ hay trên hợp hai khoảng. Chọn **C**."
    ],
-   "hint": "Thử $x=0$ và $x=2$: giá trị nào lớn hơn?",
+   "hint": "Thử $x=0$ và $x=3$: giá trị nào lớn hơn?",
    "alt": "Bẫy ở dấu hợp. Hàm số chỉ nghịch biến trên từng khoảng xác định."
   },
   {
@@ -142,7 +142,7 @@
    "mang": "Giải tích",
    "muc": 3,
    "thucTe": false,
-   "q": "Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y=\\dfrac{mx+9}{x+m}$ nghịch biến trên khoảng $(-\\infty;1)?$",
+   "q": "Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y=\\dfrac{mx+16}{x+m}$ nghịch biến trên khoảng $(-\\infty;2)?$",
    "o": [
     "$5$",
     "$2$",
@@ -151,12 +151,12 @@
    ],
    "a": 1,
    "steps": [
-    "$y^\\prime=\\dfrac{m^2-9}{(x+m)^2}\\lt0\\Leftrightarrow-3\\lt m\\lt3.$",
-    "$x=-m$ không được thuộc $(-\\infty;1)$ nên $-m\\ge1$, tức là $m\\le-1.$",
-    "Vậy $-3\\lt m\\le-1$, có 2 giá trị nguyên là $-2$ và $-1.$ Chọn **B**."
+    "$y^\\prime=\\dfrac{m^2-16}{(x+m)^2}\\lt0\\Leftrightarrow-4\\lt m\\lt4.$",
+    "$x=-m$ không được thuộc $(-\\infty;2)$ nên $-m\\ge2$, tức là $m\\le-2.$",
+    "Vậy $-4\\lt m\\le-2$, có 2 giá trị nguyên là $-3$ và $-2.$ Chọn **B**."
    ],
-   "hint": "Ngoài $y^\\prime\\lt0$, hàm số còn phải xác định trên cả khoảng $(-\\infty;1).$",
-   "alt": "Chỉ xét dấu đạo hàm sẽ ra 5 giá trị."
+   "hint": "Ngoài $y^\\prime\\lt0$, hàm số còn phải xác định trên cả khoảng $(-\\infty;2).$",
+   "alt": "Chỉ xét dấu đạo hàm sẽ ra 7 giá trị."
   },
   {
    "id": "nghi-le-1-tn7",
