@@ -218,7 +218,7 @@ input.sa:focus{border-color:var(--pri);outline:none}
 .badge-new{display:flex;align-items:center;gap:12px;background:var(--accsoft);border-radius:12px;padding:12px}
 /* đề vào 10: cả đề và AI chấm ảnh */
 .tnx .pa.dung{color:var(--ok)}.tnx .pa.sai{color:var(--bad)}.tncau{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.tncau .opt:disabled,.tncau .tfb button:disabled{opacity:.75}.tnx{border-top:1px dashed var(--line)}.tnx summary{min-height:44px;display:flex;align-items:center;gap:10px;cursor:pointer}.tnx summary b{margin-left:auto}.tnx.ok summary b{color:var(--ok)}.tnx.no summary b{color:var(--bad)}.tnx.nua summary b{color:var(--acc)}
-.caude{scroll-margin-top:calc(var(--top,60px) + 110px)}#nopanh{scroll-margin-top:calc(var(--top,60px) + 110px)}.caude p{margin:8px 0;font-size:16.5px;line-height:1.65;overflow-wrap:anywhere}.anhde{margin:10px 0;overflow-x:auto}.anhde .qtb th,.anhde .qtb td{padding:6px 7px}.anhde .qtb th:first-child{white-space:normal}.anhde img{max-width:100%;height:auto;background:#fff;border-radius:10px;padding:6px}
+.phande{margin:20px 4px 10px;line-height:1.5}.caude .ghichude{font-size:13px;line-height:1.5;border-top:1px dashed var(--line);padding-top:8px;margin-top:12px}.caude{scroll-margin-top:calc(var(--top,60px) + 110px)}#nopanh{scroll-margin-top:calc(var(--top,60px) + 110px)}.caude p{margin:8px 0;font-size:16.5px;line-height:1.65;overflow-wrap:anywhere}.anhde{margin:10px 0;overflow-x:auto}.anhde .qtb th,.anhde .qtb td{padding:6px 7px}.anhde .qtb th:first-child{white-space:normal}.anhde img{max-width:100%;height:auto;background:#fff;border-radius:10px;padding:6px}
 .qnav .toinop{width:auto;padding:0 12px;white-space:nowrap}
 .nopcau{border-top:1px solid var(--line);padding:12px 0}.dsanh{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.anhbai{position:relative;width:84px;height:84px}.anhbai img{width:100%;height:100%;object-fit:cover;border-radius:10px;cursor:zoom-in}
 .anhbai button{position:absolute;top:-8px;right:-8px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--card);font-weight:800;line-height:1}
@@ -1933,20 +1933,23 @@ document.addEventListener('keydown', ev => { if(ev.key==='Enter' && ev.target.id
 const LOAI_BAO = {dapan:'Đáp án sai', de:'Đề gõ sai', loigiai:'Lời giải sai', hinh:'Hình vẽ sai', khac:'Lỗi khác'};
 const daBao = new Set();   // câu đã báo từ lúc mở trang
 let nhapBao = {};          // chữ đang gõ dở, lỡ đóng bảng thì mở lại vẫn còn
-const tenCau = c => !c ? 'Cả đề' : String(c).startsWith('tl') ? `Câu ${c.slice(2)} tự luận` : `Câu ${c}`;
-const nutBao = (e,c) => { const da = daBao.has(e.id+'|'+c); return `<button class="bao ${da?'da':''}" data-de="${e.id}" data-bao="${c}" aria-label="Báo lỗi ${tenCau(c).toLowerCase()}">${ICON.co}<span>${da?'Đã báo cho thầy':'Báo lỗi câu này'}</span></button>`; };
+// e: đề vào 10 đã tải thì gọi đúng tên câu in trong đề (Câu 12, Câu II, Phần I), không theo thứ tự thẻ
+const tenCau = (c,e) => !c ? 'Cả đề' : e&&e.cau&&e.cau[c-1] ? tenPhan(e.cau[c-1],c-1) : String(c).startsWith('tl') ? `Câu ${c.slice(2)} tự luận` : `Câu ${c}`;
+const thuong = t => t.replace(/^./,x=>x.toLowerCase());
+const nutBao = (e,c) => { const da = daBao.has(e.id+'|'+c); return `<button class="bao ${da?'da':''}" data-de="${e.id}" data-bao="${c}" aria-label="Báo lỗi ${thuong(tenCau(c,e))}">${ICON.co}<span>${da?'Đã báo cho thầy':'Báo lỗi câu này'}</span></button>`; };
 const theBao = e => `<div class="card"><h2>Em thấy đề có chỗ sai?</h2><p class="small muted" style="margin:0 0 10px">Đề do web gõ lại nên có thể còn lỗi ở đề, đáp án hoặc lời giải. Em báo để thầy Hoàng xem lại nha, không cần đăng nhập.</p><button class="btn ghost block" data-de="${e.id}" data-bao="">${ICON.co}Báo lỗi cho thầy</button></div>`;
 // Kèm câu trả lời của em và đáp án của web để thầy đối chiếu ngay
 function boiCanh(e, c){
+  if(e.cau) return c ? `Tên câu in trong đề: ${tenCau(c,e)}.` : '';
   if(!/^\d+$/.test(c) || !lastRes || lastRes.e!==e || !lastRes.ans) return '';
   const q = e.qs[c-1]; return q ? `Em trả lời: ${ansLabel(q,lastRes.ans[c-1])}. Đáp án của web: ${rightLabel(q)}.`.slice(0,300) : '';
 }
 function moBao(id, c){
   const e = EXAMS.find(x=>x.id===id); if(!e) return;
   const n = nhapBao.k===id+'|'+c ? nhapBao : {}, cau = [...(e.cau||e.qs).map((_,k)=>String(k+1)), ...(e.tuLuan||[]).map((_,k)=>'tl'+(k+1))];
-  modal(`<h2 style="margin-bottom:2px">Báo lỗi${c?' '+tenCau(c).toLowerCase():''}</h2><div class="meta">${e.title}</div>
+  modal(`<h2 style="margin-bottom:2px">Báo lỗi${c?' '+thuong(tenCau(c,e)):''}</h2><div class="meta">${e.title}</div>
   <form id="baoForm" data-de="${id}" data-cau="${c}">
-    ${c?'':`<label class="field">Câu nào?<select name="cau"><option value="">Cả đề hoặc không rõ câu</option>${cau.map(x=>`<option value="${x}" ${n.cau===x?'selected':''}>${tenCau(x)}</option>`).join('')}</select></label>`}
+    ${c?'':`<label class="field">Câu nào?<select name="cau"><option value="">Cả đề hoặc không rõ câu</option>${cau.map(x=>`<option value="${x}" ${n.cau===x?'selected':''}>${tenCau(x,e)}</option>`).join('')}</select></label>`}
     <div class="chon" role="group" aria-label="Loại lỗi">${Object.entries(LOAI_BAO).map(([k,t])=>`<button type="button" class="chip" data-loai="${k}" aria-pressed="${n.loai===k}">${t}</button>`).join('')}</div>
     <label class="field">Em ghi rõ chỗ sai<textarea name="nd" maxlength="1000" placeholder="Ví dụ: em tính ra 3, chọn B, nhưng web ghi C">${esc(n.nd||'')}</textarea></label>
     <p class="small muted" style="margin:8px 0 0">${user?'Thầy Hoàng thấy tên em để hỏi lại khi cần.':'Em chưa đăng nhập nên lời báo không kèm tên.'}</p>
@@ -1981,7 +1984,7 @@ async function guiBao(f){
 // Máy chủ hỏng thì chép sẵn lời báo để em dán vào tin nhắn Facebook
 async function nhanFb(){
   const f = $('#baoForm'); if(!f) return;
-  const n = docForm(f), e = EXAMS.find(x=>x.id===f.dataset.de), t = `Em báo lỗi đề: ${e.title}, ${tenCau(n.cau).toLowerCase()}. ${LOAI_BAO[n.loai]||''}. ${n.nd} ${boiCanh(e,n.cau)}`.trim();
+  const n = docForm(f), e = EXAMS.find(x=>x.id===f.dataset.de), t = `Em báo lỗi đề: ${e.title}, ${thuong(tenCau(n.cau,e))}. ${LOAI_BAO[n.loai]||''}. ${n.nd} ${boiCanh(e,n.cau)}`.trim();
   let chep = true; try{ await navigator.clipboard.writeText(t); }catch(x){ chep = false; }
   modal(`<h2>Nhắn thầy qua Facebook</h2><p class="muted" style="margin:0">${chep?'Lời báo đã được chép sẵn. Em mở Facebook của thầy, bấm Nhắn tin rồi dán vào.':'Em chép đoạn dưới đây rồi dán vào tin nhắn cho thầy.'}</p><textarea class="chep" style="margin-top:10px" readonly>${esc(t)}</textarea><div class="row"><button class="btn plain" data-close>Đóng</button><a class="btn" style="text-decoration:none" href="https://www.facebook.com/minhhoang215/" target="_blank" rel="noopener">Mở Facebook</a></div>`);
 }
@@ -2002,7 +2005,7 @@ async function loadBao(){
 const nhomBao = xong => { const m = new Map(); (dsBao||[]).filter(x=>x.xong===xong).forEach(x=>{ const k = x.exam_id+'|'+x.cau; if(!m.has(k)) m.set(k,[]); m.get(k).push(x); }); return [...m]; };
 function renderBao(){
   if(!isTeacher){ $('#v-bao').innerHTML = ''; return; }
-  const the = ([k,ds]) => { const [id,c] = k.split('|'), e = EXAMS.find(x=>x.id===id), xong = ds[0].xong; return `<div class="card"><h2 style="margin-bottom:0">${tenCau(c)}${ds.length>1?` <span class="meta">(${ds.length} lời báo)</span>`:''}</h2><div class="meta">${e?e.title:esc(id)}</div>
+  const the = ([k,ds]) => { const [id,c] = k.split('|'), e = EXAMS.find(x=>x.id===id), xong = ds[0].xong; return `<div class="card"><h2 style="margin-bottom:0">${tenCau(c,e)}${ds.length>1?` <span class="meta">(${ds.length} lời báo)</span>`:''}</h2><div class="meta">${e?e.title:esc(id)}</div>
     ${ds.map(x=>`<div class="bl"><b>${LOAI_BAO[x.loai]}</b>${x.noi_dung?`<p style="white-space:pre-line">${esc(x.noi_dung)}</p>`:''}${x.boi_canh?`<p class="small">${esc(x.boi_canh)}</p>`:''}<div class="meta">${x.profiles?esc([x.profiles.name,x.profiles.cls].filter(Boolean).join(' · ')):'Khách không đăng nhập'} · ${when(x.created_at)}</div></div>`).join('')}
     <div class="row" style="gap:8px;margin-top:8px">${c&&e?`<button class="btn ghost" style="flex:1" data-xemcau="${esc(k)}">Xem câu này</button>`:''}<button class="btn ${xong?'plain':''}" style="flex:1" data-xongbao="${esc(k)}|${xong?0:1}">${xong?'Mở lại':'Đã xử lí'}</button></div></div>`; };
   const moi = nhomBao(false), cu = nhomBao(true);
@@ -2024,11 +2027,11 @@ async function xemCau(id, c){
   const e = EXAMS.find(x=>x.id===id); if(!e || !await loadExam(e)) return;
   const tl = c.startsWith('tl'), n = Number(c.replace('tl',''))-1, q = tl ? (e.tuLuan||[])[n] : (e.cau||e.qs)[n];
   if(!q){ toast('Đề này không còn câu đó.'); return; }
-  const than = e.cau ? deCau(q)+(q.tn||[]).map(x=>`<p><b>Câu ${x.so}.</b></p>${tnDe(x)}${(x.chon||[]).map((t,i)=>`<p><b>${x.kieu==='dungsai'?'abcd'[i]+')':L[i]+'.'}</b> ${t}</p>`).join('')}`).join('')+'<p class="small muted">Lời giải và thang điểm của đề này hiện sau khi nộp bài.</p>'
+  const than = e.cau ? phanDe(q)+deCau(q)+(q.tn||[]).map(x=>`<p><b>${tenTN(q,x).replace(/\.?$/,'.')}</b></p>${tnDe(x)}${(x.chon||[]).map((t,i)=>`<p><b>${x.kieu==='dungsai'?'abcd'[i]+')':L[i]+'.'}</b> ${t}</p>`).join('')}`).join('')+'<p class="small muted">Lời giải và thang điểm của đề này hiện sau khi nộp bài.</p>'
     : tl ? `<p class="qtext">${q.q}</p>${figHtml(q)}${q.y.map(y=>`<div class="tly">${y.nhan?`<b>${y.nhan})</b> `:''}${y.x||''}${y.steps.map(t=>`<p>${dam(t)}</p>`).join('')}<p><b>Đáp án:</b> ${dam(y.dapAn)}</p></div>`).join('')}`
     : `${chungHtml(q)}<p class="qtext">${q.q}</p>${figHtml(q)}${q.o?q.o.map((o,i)=>`<p><b>${L[i]}.</b> ${o}</p>`).join(''):''}${q.t==='tf'?q.s.map((x,i)=>`<p>${'abcd'[i]}) ${x.x}</p>`).join(''):''}${q.t==='dd'?`<p>${ddFill(q,k=>`<b>(${k+1}) ……</b>`)}</p>`:''}
       <p><b>Đáp án của web:</b> ${rightLabel(q)}</p><div>${fmtText(solution(q))}</div>`;
-  modal(`<h2 style="margin-bottom:2px">${tenCau(c)}</h2><div class="meta" style="margin-bottom:8px">${e.title}</div>${than}<div class="row"><button class="btn" data-close>Đóng</button></div>`);
+  modal(`<h2 style="margin-bottom:2px">${tenCau(c,e)}</h2><div class="meta" style="margin-bottom:8px">${e.title}</div>${than}<div class="row"><button class="btn" data-close>Đóng</button></div>`);
 }
 
 /* ---------- Đề vào 10: hiện cả đề, nộp ảnh bài làm, AI chấm ----------
@@ -2067,7 +2070,11 @@ async function moBai(e, moi, tai, ok){
   tick = setInterval(()=>{ if(!take||!take.bai) return clearInterval(tick); const c = take.left; take.left = conLai(b); paintTimer(); if(c>0 && !take.left){ clearInterval(tick); renderBai(); modal(`<h2>Hết giờ làm bài</h2><p class="muted" style="margin:0">${!e.cau.some(c=>!laTN(c))?'Em nộp bài để xem điểm nhé.':`Em dừng bút, chụp ảnh từng câu${e.cau.some(laTN)?' tự luận':''} rồi nộp để AI chấm nhé.`}</p><div class="row"><button class="btn" data-close>${e.cau.some(c=>!laTN(c))?'Chụp bài':'Xem bài'}</button></div>`); } },1000);
   go('take'); renderBai(); vaoLai(tai || ok);
 }
-const deCau = c => giaiCau(c.de);
+// Đề giữ đúng chữ bản gốc: phan là tiêu đề phần in trong đề; ghiChu là lời của người soạn, không có trong đề nên hiện tách ra; diemDeXuat: đề không in điểm
+const deCau = c => giaiCau(c.de)+(c.ghiChu?`<p class="small muted ghichude"><b>Ghi chú của web, không có trong đề:</b> ${c.ghiChu.join(' ')}</p>`:'');
+const phanDe = c => c.phan ? `<div class="phande">${c.phan}</div>` : '';
+const diemGhi = (c,d) => `${fmt(d)} điểm${c.diemDeXuat?', web đề xuất':''}`;
+const tenTN = (c,x) => c.nhanCau==='' ? `${x.so}.` : `Câu ${x.so}`;   // có đề đánh số "1.", không ghi chữ Câu
 const giaiCau = nd => nd.map(t=>/^<(img|table)/.test(t)?`<div class="qfig anhde">${t}</div>`:`<p>${t}</p>`).join('');
 /* Phần trắc nghiệm trong đề vào 10: phần tử của cau có loai:'tn', mảng tn gồm các câu {so, d, kieu:'chon'|'dungsai'|'ngan', hoi, chon, dan, thang}.
    Em bấm chọn trên trang, bai.chon[k] giữ câu trả lời, api/cham.js chấm theo dap (không tốn lượt AI). Hết giờ thì khoá, không sửa được nữa. */
@@ -2083,7 +2090,7 @@ function tnCau(c, k){
     const than = x.kieu==='chon' ? x.chon.map((t,i)=>`<button type="button" class="opt" data-tnc="${o}.${i}" aria-pressed="${a===i}" ${khoa}><b>${L[i]}</b><span>${t}</span></button>`).join('')
       : x.kieu==='dungsai' ? x.chon.map((t,i)=>`<div class="tf"><div><span class="lab">${'abcd'[i]})</span>${t}</div><div class="tfb" role="group" aria-label="Câu ${x.so} ý ${'abcd'[i]}"><button type="button" class="t" data-tnd="${o}.${i}" data-v="1" aria-pressed="${a[i]===true}" ${khoa}>Đúng</button><button type="button" class="f" data-tnd="${o}.${i}" data-v="0" aria-pressed="${a[i]===false}" ${khoa}>Sai</button></div></div>`).join('')
       : `<div class="sarow"><input class="sa tnn" data-tnn="${o}" inputmode="decimal" autocomplete="off" maxlength="20" placeholder="Đáp số, ví dụ 1,5" aria-label="Đáp số câu ${x.so}" value="${a===null?'':esc(a)}" ${khoa}><button type="button" class="btn plain" data-tnk="-" aria-label="Đổi dấu âm, dương" ${khoa}>±</button><button type="button" class="btn plain" data-tnk="/" aria-label="Thêm dấu gạch phân số" ${khoa}>/</button></div>`;
-    return `<div class="tncau"><div class="nm">Câu ${x.so} <span class="meta">(${fmt(x.d)} điểm)</span></div>${tnDe(x)}${than}</div>`; }).join('');
+    return `<div class="tncau"><div class="nm">${tenTN(c,x)} <span class="meta">(${diemGhi(c,x.d)})</span></div>${tnDe(x)}${than}</div>`; }).join('');
 }
 function tnGhi(k){   // ghi lại sau mỗi lần chọn, cập nhật số câu đã làm mà không vẽ lại cả trang
   khoBai.luu(bai);
@@ -2117,7 +2124,7 @@ document.addEventListener('toggle', ev => { const d = ev.target; if(!d.open || !
 function anhCau(k){
   const ds = bai.anh[k];
   return `<div class="nopcau" data-k="${k}"><div class="nm">${tenPhan(EXAMS.find(x=>x.id===bai.id).cau[k],k)} <span class="meta">${ds.length?`${ds.length} ảnh`:'chưa có ảnh'}</span></div><div class="dsanh">
-    ${ds.map((a,n)=>`<span class="anhbai"><img src="${a}" alt="Ảnh ${n+1} bài làm câu ${k+1}" data-xem><button type="button" data-xoaanh="${k}.${n}" aria-label="Xoá ảnh ${n+1} câu ${k+1}">×</button></span>`).join('')}
+    ${ds.map((a,n)=>`<span class="anhbai"><img src="${a}" alt="Ảnh ${n+1} bài làm ${thuong(tenPhan(EXAMS.find(x=>x.id===bai.id).cau[k],k))}" data-xem><button type="button" data-xoaanh="${k}.${n}" aria-label="Xoá ảnh ${n+1} câu ${k+1}">×</button></span>`).join('')}
     ${ds.length<TOI_DA_ANH?`<label class="themanh">${ICON.cam}<span>Thêm ảnh</span><input type="file" accept="image/*" multiple data-anh="${k}" aria-label="Thêm ảnh bài làm câu ${k+1}"></label>`:''}</div></div>`;
 }
 function renderBai(){
@@ -2127,12 +2134,12 @@ function renderBai(){
     <div class="row"><button class="btn plain" id="quit" style="padding:0 12px">Thoát</button>
       <div style="flex:1;text-align:center" class="small"><b>${e.title.replace(' chính thức năm học','')}</b></div>
       <button type="button" class="btn plain nutmay" data-may="mo" aria-label="Mở máy tính MH-10" title="Máy tính MH-10">${ICON.may}</button><div class="timer" id="timer">${ICON.clock}<span></span></div></div>
-    <div class="qnav" aria-label="Danh sách câu">${e.cau.map((c,k)=>`<button data-toi="cau${k}" class="${(laTN(c)?bai.chon[k].every(tnXong):bai.anh[k].length)?'done':''}" aria-label="${tenPhan(c,k)}">${laTN(c)?'TN':(/\d+$/.exec(c.nhan||'')||[k+1])[0]}</button>`).join('')}<button data-toi="nopanh" class="toinop">${tuLuan?'Nộp ảnh':'Nộp bài'}</button></div>
+    <div class="qnav" aria-label="Danh sách câu">${e.cau.map((c,k)=>`<button data-toi="cau${k}" class="${(laTN(c)?bai.chon[k].every(tnXong):bai.anh[k].length)?'done':''}" aria-label="${tenPhan(c,k)}">${laTN(c)?'TN':(/(\d+|[IVX]+)$/.exec(c.nhan||'')||[k+1])[0]}</button>`).join('')}<button data-toi="nopanh" class="toinop">${tuLuan?'Nộp ảnh':'Nộp bài'}</button></div>
   </div>
   <div class="detl">
     <p class="small muted" style="margin:12px 4px">${e.cau.some(laTN)?`Phần trắc nghiệm em bấm chọn ngay trên trang, máy tự chấm.${tuLuan?' Phần tự luận em':''}`:'Em'}${tuLuan?' làm ra giấy như thi thật, mỗi câu nên viết sang phần giấy riêng. Làm xong thì chụp ảnh từng câu ở cuối trang.':''}${laKhach()?' Em chưa đăng nhập: điểm bài này được gửi cho thầy Hoàng, không kèm tên.':''}</p>
-    ${e.cau.map((c,k)=>`<div class="card caude" id="cau${k}"><div class="nm">${tenPhan(c,k)} <span class="meta">(${fmt(c.diem)} điểm)${laTN(c)?` · <span id="tndem${k}">${tnDem(k)}</span>`:''}</span></div>${deCau(c)}${laTN(c)?tnCau(c,k):''}</div>`).join('')}
-    <p class="small muted" style="margin:0 4px 12px">Đề chính thức, gõ lại từ ảnh chụp. Hình cắt từ đề hoặc được vẽ lại nên có thể khác hình gốc đôi chút.${e.ghi?' '+e.ghi:''}</p>
+    ${e.cau.map((c,k)=>`${phanDe(c)}<div class="card caude" id="cau${k}"><div class="nm">${tenPhan(c,k)} <span class="meta">(${diemGhi(c,c.diem)})${laTN(c)?` · <span id="tndem${k}">${tnDem(k)}</span>`:''}</span></div>${deCau(c)}${laTN(c)?tnCau(c,k):''}</div>`).join('')}
+    <p class="small muted" style="margin:0 4px 12px">Đề chính thức, gõ lại nguyên văn từ bản chụp hoặc bản đăng công khai. Hình cắt từ đề hoặc được vẽ lại nên có thể khác hình gốc đôi chút.${e.ghi?' '+e.ghi:''}</p>
     <div class="card" id="nopanh">${tuLuan?`<h2>Nộp ảnh bài làm</h2>
       <p class="small muted" style="margin:0 0 6px">Chụp thẳng, đủ sáng, rõ chữ. Mỗi câu tối đa ${TOI_DA_ANH} ảnh. Trang nào có bài của hai câu thì thêm vào cả hai câu.</p>
       ${e.cau.map((c,k)=>laTN(c)?'':anhCau(k)).join('')}
@@ -2144,7 +2151,7 @@ function renderBai(){
 function hoiNop(){
   const {cau} = take.e, thieu = cau.map((c,k)=>laTN(c)||bai.anh[k].length?'':tenPhan(c,k).replace(/^Câu /,'')).filter(Boolean), sot = cau.reduce((t,c,k)=>t+(laTN(c)?bai.chon[k].filter(a=>!tnXong(a)).length:0),0);
   if(thieu.length===cau.filter(c=>!laTN(c)).length && !cau.some((c,k)=>laTN(c)&&bai.chon[k].some(coLam))){ toast(cau.some(laTN)?'Em chưa làm câu nào.':'Em thêm ảnh bài làm trước nhé.'); return; }
-  modal(`<h2>Nộp bài nhé?</h2><p class="muted" style="margin:0">${sot?`Còn <b>${sot} câu</b> trắc nghiệm chưa làm xong. `:''}${thieu.length?`${/^\d/.test(thieu[0])?'Câu ':''}<b>${thieu.join(', ')}</b> chưa có ảnh nên sẽ được 0 điểm.`:cau.some(c=>!laTN(c))?'Đủ ảnh cả đề rồi.':''} ${cau.some(c=>!laTN(c))?'AI chấm lần lượt từng câu tự luận, cả đề mất vài phút.':''}</p>
+  modal(`<h2>Nộp bài nhé?</h2><p class="muted" style="margin:0">${sot?`Còn <b>${sot} câu</b> trắc nghiệm chưa làm xong. `:''}${thieu.length?`${/^[\dIVX]/.test(thieu[0])?'Câu ':''}<b>${thieu.join(', ')}</b> chưa có ảnh nên sẽ được 0 điểm.`:cau.some(c=>!laTN(c))?'Đủ ảnh cả đề rồi.':''} ${cau.some(c=>!laTN(c))?'AI chấm lần lượt từng câu tự luận, cả đề mất vài phút.':''}</p>
    <div class="row"><button class="btn plain" data-close>Xem lại</button><button class="btn" id="doNop">Nộp bài</button></div>`);
 }
 async function nopBai(roi){
@@ -2196,13 +2203,13 @@ function ghiDiem(b, e){
 function renderCham(){
   const b = bai, e = EXAMS.find(x=>x.id===b.id), xong = chamXong(b), tong = tongKq(b), mo = [...document.querySelectorAll('#v-result details[open]')].map(d=>d.id);
   if(xong) lastRes = {e, score:Math.round(tong*100)/100, prev:b.truoc, topics:chuDe(b,e)};
-  const tenY = y => y==='Hình'?'Hình vẽ':y==='chung'?'Cả câu':`Ý ${y})`;
+  const tenY = y => y==='Hình'?'Hình vẽ':y==='chung'?'Cả câu':`Ý ${y}`;
   const cau = (c,k) => { const q = b.kq[k];
     if(!q) return `<div class="card"><div class="row"><div class="nm" style="flex:1">${tenPhan(c,k)} <span class="meta">(${fmt(c.diem)} điểm)</span></div><span class="tag">${dangCham===k?'Đang chấm…':'Chờ chấm'}</span></div></div>`;
     const d = diemKq(q), g = q.giai; let y = null;
     if(laTN(c)) return `<div class="card cham"><div class="row"><div class="nm" style="flex:1">${tenPhan(c,k)} <span class="meta">đúng ${q.buoc.filter(x=>x.dung).length}/${c.tn.length} câu</span></div><b class="dcau">${fmt(d)}/${fmt(c.diem)}</b></div>
       <p class="small muted" style="margin:6px 0 4px">Bấm vào từng câu để xem đáp án và lời giải.</p>
-      ${c.tn.map((x,n)=>`<details class="tnx ${q.buoc[n].dung?'ok':q.buoc[n].d>0?'nua':'no'}" id="tn${k}_${n}" data-tnx="${k}.${n}"><summary>Câu ${x.so} <b>${q.buoc[n].dung?'✓':'✗'} ${fmt(q.buoc[n].d)}/${fmt(x.d)}</b></summary></details>`).join('')}
+      ${c.tn.map((x,n)=>`<details class="tnx ${q.buoc[n].dung?'ok':q.buoc[n].d>0?'nua':'no'}" id="tn${k}_${n}" data-tnx="${k}.${n}"><summary>${tenTN(c,x)} <b>${q.buoc[n].dung?'✓':'✗'} ${fmt(q.buoc[n].d)}/${fmt(x.d)}</b></summary></details>`).join('')}
       ${(g.luuY||[]).length?`<p class="small" style="margin:10px 0 4px"><b>Lưu ý để không mất điểm</b></p><ul class="small" style="margin:0;padding-left:20px">${g.luuY.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}${nutBao(e,k+1)}</div>`;
     return `<div class="card cham"><div class="row"><div class="nm" style="flex:1">${tenPhan(c,k)} <span class="meta">${c.ten}</span></div><b class="dcau">${fmt(d)}/${fmt(c.diem)}</b></div>
       ${q.trong?'<p class="small muted" style="margin:6px 0 0">Câu này em chưa nộp ảnh.</p>':`
@@ -2216,7 +2223,7 @@ function renderCham(){
   $('#v-result').innerHTML = `<div class="detl" id="chamtl">
   <div class="card res-hero"><div class="meta">${e.title}${b.roi?` · Rời trang ${Math.max(2,b.roi)} lần, đã tự nộp`:''}</div>
     ${xong?`<div class="big">${fmt(tong)}</div><div class="muted">điểm / 10 · ${Math.max(1,Math.round(b.dung/60000))} phút</div>`
-      :`<h2 style="margin:10px 0 4px">${dangCham!==null?`AI đang chấm câu ${dangCham+1}/${b.kq.length}`:'Chưa chấm xong'}</h2><p class="muted" style="margin:0">${dangCham!==null?'Em giữ trang này mở nhé.':loiCham||'Em bấm Chấm tiếp để chấm các câu còn lại.'}</p>${dangCham===null?'<button class="btn" style="margin-top:12px" id="chamTiep">Chấm tiếp</button>':''}`}
+      :`<h2 style="margin:10px 0 4px">${dangCham!==null?`AI đang chấm ${thuong(tenPhan(e.cau[dangCham],dangCham))}`:'Chưa chấm xong'}</h2><p class="muted" style="margin:0">${dangCham!==null?'Em giữ trang này mở nhé.':loiCham||'Em bấm Chấm tiếp để chấm các câu còn lại.'}</p>${dangCham===null?'<button class="btn" style="margin-top:12px" id="chamTiep">Chấm tiếp</button>':''}`}
     <p class="small muted" style="margin:10px 0 0">${e.cau.some(laTN)?'Phần trắc nghiệm máy chấm theo đáp án. ':''}${e.toanTN?'':'AI có thể đọc nhầm chữ viết tay hoặc chấm chưa đúng, em xem lại từng câu. '}${e.ghi?e.ghi:e.so?'Điểm từng câu, từng bước theo hướng dẫn chấm của Sở, lời giải có viết thêm cho rõ.':'Điểm từng câu theo đề, điểm từng bước là mức đề xuất, không phải hướng dẫn chấm của Sở.'}</p>
     ${xong?`<button class="btn" style="margin-top:14px" data-card="exam">${ICON.share}Chia sẻ kết quả</button>`:''}</div>
   ${xong&&sb&&!user?`<div class="card"><div class="nm">Lưu điểm này vào tài khoản?</div><p class="muted small" style="margin:2px 0 10px">Không bắt buộc. Điểm bài này gửi cho thầy Hoàng nhưng không kèm tên. Có tài khoản thì thầy biết là cậu, và đổi máy vẫn còn điểm.</p><button class="btn ghost block" data-acc="signup">Tạo tài khoản miễn phí</button></div>`:''}

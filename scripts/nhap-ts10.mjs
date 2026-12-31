@@ -51,7 +51,12 @@ for (const f of readdirSync(join(nguon, 'de')).filter(x => x.endsWith('.json')).
     const o = c.nhan || `Câu ${k + 1}`, g = ch.cau[k]; if (!g) return;
     if (!c.ten) loi.push(`${o}: thiếu ten`);
     if (c.nhan && !/^[\p{L}\d .,()–-]{1,30}$/u.test(c.nhan)) loi.push(`${o}: nhan lạ`);
-    xem(c.de, `${o} đề`);
+    if (!(c.loai === 'tn' && Array.isArray(c.de) && !c.de.length)) xem(c.de, `${o} đề`);   // có đề trắc nghiệm không in lời dẫn
+    if (c.phan !== undefined) xem([c.phan], `${o} tiêu đề phần`);
+    if (c.ghiChu !== undefined) xem(c.ghiChu, `${o} ghi chú`);
+    if (c.diemDeXuat !== undefined && c.diemDeXuat !== true) loi.push(`${o}: diemDeXuat chỉ nhận true`);
+    if (c.nhanCau !== undefined && c.nhanCau !== '') loi.push(`${o}: nhanCau chỉ nhận chuỗi rỗng`);
+    for (const x in c) if (!['ten', 'diem', 'de', 'nhan', 'loai', 'tn', 'phan', 'ghiChu', 'diemDeXuat', 'nhanCau'].includes(x)) loi.push(`${o}: trường lạ ${x}`);
     const td = g.buoc.reduce((t, b) => t + b.d, 0);
     if (!bang(td, c.diem)) loi.push(`${o}: các bước cộng lại ${td}, câu ${c.diem} điểm`);
     g.buoc.forEach((b, n) => { xem(b.nd, `${o} bước ${n + 1}`, true); if (!(b.d > 0)) loi.push(`${o} bước ${n + 1}: điểm ${b.d}`); if (!/^[\p{L}\d.]{1,8}$/u.test(String(b.y || (c.loai === 'tn' ? 'x' : '')))) loi.push(`${o} bước ${n + 1}: ý "${b.y}"`); });
