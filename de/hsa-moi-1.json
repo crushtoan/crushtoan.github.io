@@ -1,0 +1,504 @@
+{
+ "id": "hsa-moi-1",
+ "kind": "hsa",
+ "grade": 12,
+ "ki": 2,
+ "color": "#b45309",
+ "title": "HSA – Dạng mới",
+ "sub": "Toán học và xử lí số liệu, 20 câu, 30 phút",
+ "min": 30,
+ "n": 20,
+ "qs": [
+  {
+   "id": "hsa-moi-1-tn1",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "DAYSO",
+   "tenDang": "Trò chơi bỏ bi gấp đôi rồi lấy ra một",
+   "mang": "Dãy số – lượng giác",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Trong hộp có 3 viên bi. Mỗi lượt, người ta bỏ thêm bi vào để số bi gấp đôi rồi lấy ra 1 viên. Sau ít nhất bao nhiêu lượt thì trong hộp có từ 1000 viên bi trở lên?",
+   "o": [
+    "9 lượt",
+    "8 lượt",
+    "10 lượt",
+    "500 lượt"
+   ],
+   "a": 0,
+   "hint": "Tính vài lượt đầu rồi so mỗi số với luỹ thừa của 2.",
+   "steps": [
+    "Gọi $u_n$ là số bi sau $n$ lượt: $u_0=3$, $u_{n}=2u_{n-1}-1$. Các số đầu là $3;5;9;17;\\dots$ nên $u_n=2^{n+1}+1$.",
+    "$2^{n+1}+1\\ge1000$ khi $2^{n+1}\\ge999$, tức là $n+1\\ge10$, $n\\ge9$.",
+    "Sau 9 lượt có 1025 viên bi. Chọn **A**."
+   ],
+   "alt": "Lúc đầu đã có $3=2^1+1$ viên, nên số mũ lớn hơn số lượt 1 đơn vị. Đếm lệch sẽ ra 10."
+  },
+  {
+   "id": "hsa-moi-1-tln1",
+   "t": "sa",
+   "topic": "Mũ – logarit",
+   "dang": "ML",
+   "tenDang": "Diện tích hình thang tạo bởi đồ thị y = |log₂x|",
+   "mang": "Mũ – logarit, giới hạn, đạo hàm",
+   "muc": 3,
+   "thucTe": false,
+   "ps": "21/8",
+   "q": "Đồ thị hàm số $y=|\\log_2x|$ cắt đường thẳng $y=1$ tại hai điểm $A,B$ và cắt đường thẳng $y=2$ tại hai điểm $C,D$. Diện tích hình thang có bốn đỉnh $A,B,C,D$ bằng bao nhiêu? (Điền phân số tối giản.)",
+   "a": 2.625,
+   "hint": "Giải $|\\log_2x|=1$ và $|\\log_2x|=2$ để tìm hoành độ các giao điểm.",
+   "steps": [
+    "$|\\log_2x|=1$ khi $x=\\dfrac12$ hoặc $x=2$ nên $AB=\\dfrac32$.",
+    "$|\\log_2x|=2$ khi $x=\\dfrac14$ hoặc $x=4$ nên $CD=\\dfrac{15}4$.",
+    "Chiều cao bằng $2-1=1$. Diện tích: $\\dfrac12\\left(\\dfrac32+\\dfrac{15}4\\right)\\cdot1=\\dfrac{21}8$. Đáp án: $\\dfrac{21}{8}$, nhập là **21/8**."
+   ],
+   "alt": "Nhánh bên trái có hoành độ $\\dfrac12$ và $\\dfrac14$, đừng lấy thành $-2$ và $-4$ vì $x\\gt0$."
+  },
+  {
+   "id": "hsa-moi-1-tln2",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "XSDK",
+   "tenDang": "Trượt ở vòng nào trong ba vòng phỏng vấn",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "ps": "15/44",
+   "q": "Một công ty phỏng vấn ba vòng, trượt vòng nào thì dừng ở vòng đó. Xác suất qua vòng 1 là $0{,}6$; đã qua vòng 1 thì qua vòng 2 với xác suất $0{,}5$; đã qua vòng 2 thì qua vòng 3 với xác suất $0{,}4$. Biết một người bị trượt, xác suất người đó trượt ở vòng 2 bằng bao nhiêu? (Điền phân số tối giản.)",
+   "a": 0.3409090909090909,
+   "hint": "Trượt ở vòng 2 nghĩa là đã qua vòng 1.",
+   "steps": [
+    "Đỗ cả ba vòng: $0{,}6\\cdot0{,}5\\cdot0{,}4=0{,}12$. Bị trượt: $1-0{,}12=0{,}88$.",
+    "Trượt ở vòng 2: $0{,}6\\cdot(1-0{,}5)=0{,}3$.",
+    "Xác suất cần tìm: $\\dfrac{0{,}3}{0{,}88}=\\dfrac{15}{44}$. Đáp án: $\\dfrac{15}{44}$, nhập là **15/44**."
+   ],
+   "alt": "Đừng dừng ở $0{,}3$. Có chữ \"biết bị trượt\" nên phải chia cho $0{,}88$."
+  },
+  {
+   "id": "hsa-moi-1-tn2",
+   "t": "mc",
+   "topic": "Logic – số học",
+   "dang": "LOGIC",
+   "tenDang": "Tam giác số có tổng ba cạnh bằng nhau",
+   "mang": "Logic – số học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Điền các số từ 1 đến 6, mỗi số một lần, vào ba đỉnh và ba trung điểm các cạnh của một tam giác sao cho tổng ba số trên mỗi cạnh đều bằng $S$. Giá trị lớn nhất của $S$ là",
+   "o": [
+    "9",
+    "11",
+    "15",
+    "12"
+   ],
+   "a": 3,
+   "hint": "Cộng tổng của ba cạnh lại, số ở đỉnh được tính mấy lần?",
+   "steps": [
+    "Cộng ba cạnh: $3S=(1+2+\\dots+6)+(\\text{tổng ba số ở đỉnh})=21+T$.",
+    "$T$ lớn nhất là $4+5+6=15$, khi đó $S=\\dfrac{36}3=12$.",
+    "Điền được: đỉnh $4;5;6$, trung điểm của cạnh $(4;5)$ là 3, cạnh $(5;6)$ là 1, cạnh $(4;6)$ là 2. Chọn **D**."
+   ],
+   "alt": "Tìm ra 12 rồi vẫn phải thử xem có điền được không. 9 là giá trị nhỏ nhất của $S$."
+  },
+  {
+   "id": "hsa-moi-1-tn3",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "NTC",
+   "tenDang": "Phần đũa nhô ra khỏi cốc",
+   "mang": "Hình học không gian",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Một chiếc cốc có lòng trong hình trụ, đường kính đáy 6 cm, cao 8 cm. Đặt một chiếc đũa dài 15 cm (coi là đoạn thẳng) vào cốc, một đầu chạm đáy cốc. Phần đũa nằm ngoài miệng cốc ngắn nhất là bao nhiêu?",
+   "fig": "<svg viewBox=\"0 0 200 246\" width=\"200\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35.0 205.0 L35.1 205.7 L35.2 206.3 L35.5 207.0 L35.8 207.6 L36.3 208.2 L36.9 208.9 L37.5 209.5 L38.3 210.1 L39.2 210.7 L40.2 211.3 L41.2 211.9 L42.4 212.5 L43.6 213.1 L44.9 213.6 L46.4 214.1 L47.9 214.6 L49.4 215.1 L51.1 215.6 L52.8 216.1 L54.6 216.5 L56.5 216.9 L58.5 217.3 L60.4 217.7 L62.5 218.0 L64.6 218.3 L66.8 218.6 L69.0 218.9 L71.2 219.1 L73.5 219.3 L75.8 219.5 L78.1 219.6 L80.4 219.8 L82.8 219.9 L85.2 219.9 L87.6 220.0 L90.0 220.0 L92.4 220.0 L94.8 219.9 L97.2 219.9 L99.6 219.8 L101.9 219.6 L104.2 219.5 L106.5 219.3 L108.8 219.1 L111.0 218.9 L113.2 218.6 L115.4 218.3 L117.5 218.0 L119.6 217.7 L121.5 217.3 L123.5 216.9 L125.4 216.5 L127.2 216.1 L128.9 215.6 L130.6 215.1 L132.1 214.6 L133.6 214.1 L135.1 213.6 L136.4 213.1 L137.6 212.5 L138.8 211.9 L139.8 211.3 L140.8 210.7 L141.7 210.1 L142.5 209.5 L143.1 208.9 L143.7 208.2 L144.2 207.6 L144.5 207.0 L144.8 206.3 L144.9 205.7 L145.0 205.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M145.0 205.0 L144.9 204.3 L144.8 203.7 L144.5 203.0 L144.2 202.4 L143.7 201.8 L143.1 201.1 L142.5 200.5 L141.7 199.9 L140.8 199.3 L139.8 198.7 L138.8 198.1 L137.6 197.5 L136.4 196.9 L135.1 196.4 L133.6 195.9 L132.1 195.4 L130.6 194.9 L128.9 194.4 L127.2 193.9 L125.4 193.5 L123.5 193.1 L121.5 192.7 L119.6 192.3 L117.5 192.0 L115.4 191.7 L113.2 191.4 L111.0 191.1 L108.8 190.9 L106.5 190.7 L104.2 190.5 L101.9 190.4 L99.6 190.2 L97.2 190.1 L94.8 190.1 L92.4 190.0 L90.0 190.0 L87.6 190.0 L85.2 190.1 L82.8 190.1 L80.4 190.2 L78.1 190.4 L75.8 190.5 L73.5 190.7 L71.2 190.9 L69.0 191.1 L66.8 191.4 L64.6 191.7 L62.5 192.0 L60.4 192.3 L58.5 192.7 L56.5 193.1 L54.6 193.5 L52.8 193.9 L51.1 194.4 L49.4 194.9 L47.9 195.4 L46.4 195.9 L44.9 196.4 L43.6 196.9 L42.4 197.5 L41.2 198.1 L40.2 198.7 L39.2 199.3 L38.3 199.9 L37.5 200.5 L36.9 201.1 L36.3 201.8 L35.8 202.4 L35.5 203.0 L35.2 203.7 L35.1 204.3 L35.0 205.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"35.0\" y1=\"205.0\" x2=\"35.0\" y2=\"70.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"145.0\" y1=\"205.0\" x2=\"145.0\" y2=\"70.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M145.0 70.0 L144.8 68.7 L144.2 67.4 L143.1 66.1 L141.7 64.9 L139.8 63.7 L137.6 62.5 L135.1 61.4 L132.1 60.4 L128.9 59.4 L125.4 58.5 L121.5 57.7 L117.5 57.0 L113.2 56.4 L108.8 55.9 L104.2 55.5 L99.6 55.2 L94.8 55.1 L90.0 55.0 L85.2 55.1 L80.4 55.2 L75.8 55.5 L71.2 55.9 L66.8 56.4 L62.5 57.0 L58.5 57.7 L54.6 58.5 L51.1 59.4 L47.9 60.4 L44.9 61.4 L42.4 62.5 L40.2 63.7 L38.3 64.9 L36.9 66.1 L35.8 67.4 L35.2 68.7 L35.0 70.0 L35.2 71.3 L35.8 72.6 L36.9 73.9 L38.3 75.1 L40.2 76.3 L42.4 77.5 L44.9 78.6 L47.9 79.6 L51.1 80.6 L54.6 81.5 L58.5 82.3 L62.5 83.0 L66.8 83.6 L71.2 84.1 L75.8 84.5 L80.4 84.8 L85.2 84.9 L90.0 85.0 L94.8 84.9 L99.6 84.8 L104.2 84.5 L108.8 84.1 L113.2 83.6 L117.5 83.0 L121.5 82.3 L125.4 81.5 L128.9 80.6 L132.1 79.6 L135.1 78.6 L137.6 77.5 L139.8 76.3 L141.7 75.1 L143.1 73.9 L144.2 72.6 L144.8 71.3 L145.0 70.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\"/><line x1=\"36.0\" y1=\"206.0\" x2=\"176.0\" y2=\"25.0\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.4\"/><text x=\"90.0\" y=\"236.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">6 cm</text><text x=\"160.0\" y=\"145.0\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">8 cm</text></svg>",
+   "figAlt": "Cốc hình trụ đường kính 6 cm, cao 8 cm, chiếc đũa đặt nghiêng chạm đáy và miệng cốc.",
+   "o": [
+    "7 cm",
+    "5 cm",
+    "9 cm",
+    "6 cm"
+   ],
+   "a": 1,
+   "hint": "Phần bên ngoài ngắn nhất khi phần nằm trong cốc dài nhất.",
+   "steps": [
+    "Phần nằm trong cốc dài nhất là đường chéo của mặt cắt qua trục: $\\sqrt{6^2+8^2}=10$ (cm).",
+    "Phần bên ngoài ngắn nhất: $15-10=5$ (cm). Chọn **B**."
+   ],
+   "alt": "7 cm là khi đũa dựng thẳng đứng, lúc đó phần bên ngoài lại dài nhất."
+  },
+  {
+   "id": "hsa-moi-1-tn4",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "UDTP",
+   "tenDang": "Mực nước trong ly có lòng parabol",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Lòng trong của một chiếc ly tạo thành khi quay một parabol quanh trục đối xứng của nó, sâu 8 cm và chứa đầy được 160 ml. Rót vào ly rỗng 90 ml nước thì mực nước cao bao nhiêu xăng-ti-mét?",
+   "o": [
+    "6 cm",
+    "4,5 cm",
+    "5 cm",
+    "7 cm"
+   ],
+   "a": 0,
+   "hint": "Bình phương bán kính mặt nước tỉ lệ với chiều cao, vậy thể tích tỉ lệ với gì?",
+   "steps": [
+    "Parabol $y=kx^2$ nên diện tích mặt nước ở độ cao $y$ là $\\pi x^2=\\dfrac\\pi ky$. Suy ra $V(h)=\\displaystyle\\int_0^h\\dfrac\\pi ky\\,dy=\\dfrac{\\pi h^2}{2k}$, tỉ lệ với $h^2$.",
+    "$\\dfrac{90}{160}=\\left(\\dfrac h8\\right)^2$ nên $\\dfrac h8=\\dfrac34$, $h=6$ (cm). Chọn **A**."
+   ],
+   "alt": "4,5 cm là khi coi thể tích tỉ lệ thuận với chiều cao, chỉ đúng với ly hình trụ."
+  },
+  {
+   "id": "hsa-moi-1-tn5",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "CD",
+   "tenDang": "Vận tốc nhỏ nhất để đuổi kịp xe buýt",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một xe buýt đang đứng yên thì bắt đầu chạy thẳng, sau $t$ giây đi được $t^2$ mét. Đúng lúc xe bắt đầu chạy, một bạn đang ở phía sau cửa xe 9 m và chạy đuổi theo với vận tốc không đổi $v$ (m/s). Bạn ấy đuổi kịp cửa xe khi $v$ ít nhất bằng bao nhiêu?",
+   "o": [
+    "6 m/s",
+    "4,5 m/s",
+    "9 m/s",
+    "3 m/s"
+   ],
+   "a": 0,
+   "hint": "Viết phương trình để hai vị trí trùng nhau và tìm điều kiện có nghiệm.",
+   "steps": [
+    "Đuổi kịp lúc $t$ khi $vt=9+t^2$, tức là $t^2-vt+9=0$ có nghiệm dương.",
+    "$\\Delta=v^2-36\\ge0$ nên $v\\ge6$. Với $v=6$ thì $t=3$. Chọn **A**."
+   ],
+   "alt": "Có thể dùng bất đẳng thức: $v=t+\\dfrac9t\\ge6$. Lúc bạn ấy bắt kịp, vận tốc xe cũng đúng bằng 6 m/s."
+  },
+  {
+   "id": "hsa-moi-1-tn6",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "LG",
+   "tenDang": "Chỗ đứng có góc nhìn màn hình lớn nhất",
+   "mang": "Dãy số – lượng giác",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một màn hình cao 3 m treo thẳng đứng, mép dưới cao hơn mắt người xem 1 m. Người xem đứng cách tường treo màn hình $x$ mét. Góc nhìn màn hình (góc tạo bởi hai tia từ mắt đến mép trên và mép dưới) lớn nhất khi $x$ bằng",
+   "fig": "<svg viewBox=\"0 0 300 200\" width=\"300\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"30.0\" y1=\"150.0\" x2=\"275.0\" y2=\"150.0\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"250.0\" y1=\"30.0\" x2=\"250.0\" y2=\"112.0\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"5\"/><line x1=\"250.0\" y1=\"112.0\" x2=\"250.0\" y2=\"150.0\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"60.0\" y1=\"150.0\" x2=\"250.0\" y2=\"30.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"60.0\" y1=\"150.0\" x2=\"250.0\" y2=\"112.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"60.0\" cy=\"150.0\" r=\"3\" fill=\"currentColor\"/><text x=\"48.0\" y=\"144.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">M</text><text x=\"260.0\" y=\"75.0\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3 m</text><text x=\"260.0\" y=\"136.0\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1 m</text><text x=\"150.0\" y=\"170.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">x</text></svg>",
+   "figAlt": "Mắt M cách tường x mét, màn hình cao 3 m, mép dưới cao hơn mắt 1 m.",
+   "o": [
+    "2,5",
+    "4",
+    "1",
+    "2"
+   ],
+   "a": 3,
+   "hint": "Góc nhìn là hiệu của hai góc. Tính tang của hiệu đó theo $x$.",
+   "steps": [
+    "Tang của góc nâng đến mép trên là $\\dfrac4x$, đến mép dưới là $\\dfrac1x$.",
+    "$\\tan\\alpha=\\dfrac{\\frac4x-\\frac1x}{1+\\frac4{x^2}}=\\dfrac{3}{x+\\frac4x}$.",
+    "$x+\\dfrac4x\\ge4$, dấu bằng khi $x=2$. Vậy góc nhìn lớn nhất khi $x=2$ (m). Chọn **D**."
+   ],
+   "alt": "Mép trên cách tầm mắt 4 m chứ không phải 3 m. Đứng sát tường hay đứng quá xa thì góc nhìn đều nhỏ."
+  },
+  {
+   "id": "hsa-moi-1-tln3",
+   "t": "sa",
+   "topic": "Hình học không gian",
+   "dang": "NTC",
+   "tenDang": "Quả cầu đặt trên miệng ống trụ",
+   "mang": "Hình học không gian",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một quả cầu bán kính 5 cm được đặt lên miệng một ống hình trụ có đáy, bán kính trong 4 cm, chiều cao trong lòng ống 10 cm. Điểm thấp nhất của quả cầu cách đáy ống bao nhiêu xăng-ti-mét?",
+   "fig": "<svg viewBox=\"0 0 200 250\" width=\"200\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"60.0\" y1=\"110.0\" x2=\"60.0\" y2=\"235.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"140.0\" y1=\"110.0\" x2=\"140.0\" y2=\"235.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M60.0 235.0 L60.0 235.4 L60.2 235.9 L60.3 236.3 L60.6 236.7 L60.9 237.2 L61.4 237.6 L61.9 238.0 L62.4 238.4 L63.0 238.8 L63.7 239.2 L64.5 239.6 L65.4 240.0 L66.3 240.4 L67.2 240.7 L68.3 241.1 L69.4 241.4 L70.5 241.8 L71.7 242.1 L73.0 242.4 L74.3 242.7 L75.6 242.9 L77.1 243.2 L78.5 243.4 L80.0 243.7 L81.5 243.9 L83.1 244.1 L84.7 244.2 L86.3 244.4 L88.0 244.5 L89.6 244.7 L91.3 244.8 L93.1 244.8 L94.8 244.9 L96.5 245.0 L98.3 245.0 L100.0 245.0 L101.7 245.0 L103.5 245.0 L105.2 244.9 L106.9 244.8 L108.7 244.8 L110.4 244.7 L112.0 244.5 L113.7 244.4 L115.3 244.2 L116.9 244.1 L118.5 243.9 L120.0 243.7 L121.5 243.4 L122.9 243.2 L124.4 242.9 L125.7 242.7 L127.0 242.4 L128.3 242.1 L129.5 241.8 L130.6 241.4 L131.7 241.1 L132.8 240.7 L133.7 240.4 L134.6 240.0 L135.5 239.6 L136.3 239.2 L137.0 238.8 L137.6 238.4 L138.1 238.0 L138.6 237.6 L139.1 237.2 L139.4 236.7 L139.7 236.3 L139.8 235.9 L140.0 235.4 L140.0 235.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M140.0 235.0 L140.0 234.6 L139.8 234.1 L139.7 233.7 L139.4 233.3 L139.1 232.8 L138.6 232.4 L138.1 232.0 L137.6 231.6 L137.0 231.2 L136.3 230.8 L135.5 230.4 L134.6 230.0 L133.7 229.6 L132.8 229.3 L131.7 228.9 L130.6 228.6 L129.5 228.2 L128.3 227.9 L127.0 227.6 L125.7 227.3 L124.4 227.1 L122.9 226.8 L121.5 226.6 L120.0 226.3 L118.5 226.1 L116.9 225.9 L115.3 225.8 L113.7 225.6 L112.0 225.5 L110.4 225.3 L108.7 225.2 L106.9 225.2 L105.2 225.1 L103.5 225.0 L101.7 225.0 L100.0 225.0 L98.3 225.0 L96.5 225.0 L94.8 225.1 L93.1 225.2 L91.3 225.2 L89.6 225.3 L88.0 225.5 L86.3 225.6 L84.7 225.8 L83.1 225.9 L81.5 226.1 L80.0 226.3 L78.5 226.6 L77.1 226.8 L75.6 227.1 L74.3 227.3 L73.0 227.6 L71.7 227.9 L70.5 228.2 L69.4 228.6 L68.3 228.9 L67.2 229.3 L66.3 229.6 L65.4 230.0 L64.5 230.4 L63.7 230.8 L63.0 231.2 L62.4 231.6 L61.9 232.0 L61.4 232.4 L60.9 232.8 L60.6 233.3 L60.3 233.7 L60.2 234.1 L60.0 234.6 L60.0 235.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><path d=\"M140.0 110.0 L140.0 109.6 L139.8 109.1 L139.7 108.7 L139.4 108.3 L139.1 107.8 L138.6 107.4 L138.1 107.0 L137.6 106.6 L137.0 106.2 L136.3 105.8 L135.5 105.4 L134.6 105.0 L133.7 104.6 L132.8 104.3 L131.7 103.9 L130.6 103.6 L129.5 103.2 L128.3 102.9 L127.0 102.6 L125.7 102.3 L124.4 102.1 L122.9 101.8 L121.5 101.6 L120.0 101.3 L118.5 101.1 L116.9 100.9 L115.3 100.8 L113.7 100.6 L112.0 100.5 L110.4 100.3 L108.7 100.2 L106.9 100.2 L105.2 100.1 L103.5 100.0 L101.7 100.0 L100.0 100.0 L98.3 100.0 L96.5 100.0 L94.8 100.1 L93.1 100.2 L91.3 100.2 L89.6 100.3 L88.0 100.5 L86.3 100.6 L84.7 100.8 L83.1 100.9 L81.5 101.1 L80.0 101.3 L78.5 101.6 L77.1 101.8 L75.6 102.1 L74.3 102.3 L73.0 102.6 L71.7 102.9 L70.5 103.2 L69.4 103.6 L68.3 103.9 L67.2 104.3 L66.3 104.6 L65.4 105.0 L64.5 105.4 L63.7 105.8 L63.0 106.2 L62.4 106.6 L61.9 107.0 L61.4 107.4 L60.9 107.8 L60.6 108.3 L60.3 108.7 L60.2 109.1 L60.0 109.6 L60.0 110.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><path d=\"M60.0 110.0 L60.0 110.4 L60.2 110.9 L60.3 111.3 L60.6 111.7 L60.9 112.2 L61.4 112.6 L61.9 113.0 L62.4 113.4 L63.0 113.8 L63.7 114.2 L64.5 114.6 L65.4 115.0 L66.3 115.4 L67.2 115.7 L68.3 116.1 L69.4 116.4 L70.5 116.8 L71.7 117.1 L73.0 117.4 L74.3 117.7 L75.6 117.9 L77.1 118.2 L78.5 118.4 L80.0 118.7 L81.5 118.9 L83.1 119.1 L84.7 119.2 L86.3 119.4 L88.0 119.5 L89.6 119.7 L91.3 119.8 L93.1 119.8 L94.8 119.9 L96.5 120.0 L98.3 120.0 L100.0 120.0 L101.7 120.0 L103.5 120.0 L105.2 119.9 L106.9 119.8 L108.7 119.8 L110.4 119.7 L112.0 119.5 L113.7 119.4 L115.3 119.2 L116.9 119.1 L118.5 118.9 L120.0 118.7 L121.5 118.4 L122.9 118.2 L124.4 117.9 L125.7 117.7 L127.0 117.4 L128.3 117.1 L129.5 116.8 L130.6 116.4 L131.7 116.1 L132.8 115.7 L133.7 115.4 L134.6 115.0 L135.5 114.6 L136.3 114.2 L137.0 113.8 L137.6 113.4 L138.1 113.0 L138.6 112.6 L139.1 112.2 L139.4 111.7 L139.7 111.3 L139.8 110.9 L140.0 110.4 L140.0 110.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M150.0 80.0 L149.8 75.6 L149.2 71.3 L148.3 67.1 L147.0 62.9 L145.3 58.9 L143.3 55.0 L141.0 51.3 L138.3 47.9 L135.4 44.6 L132.1 41.7 L128.7 39.0 L125.0 36.7 L121.1 34.7 L117.1 33.0 L112.9 31.7 L108.7 30.8 L104.4 30.2 L100.0 30.0 L95.6 30.2 L91.3 30.8 L87.1 31.7 L82.9 33.0 L78.9 34.7 L75.0 36.7 L71.3 39.0 L67.9 41.7 L64.6 44.6 L61.7 47.9 L59.0 51.3 L56.7 55.0 L54.7 58.9 L53.0 62.9 L51.7 67.1 L50.8 71.3 L50.2 75.6 L50.0 80.0 L50.2 84.4 L50.8 88.7 L51.7 92.9 L53.0 97.1 L54.7 101.1 L56.7 105.0 L59.0 108.7 L61.7 112.1 L64.6 115.4 L67.9 118.3 L71.3 121.0 L75.0 123.3 L78.9 125.3 L82.9 127.0 L87.1 128.3 L91.3 129.2 L95.6 129.8 L100.0 130.0 L104.4 129.8 L108.7 129.2 L112.9 128.3 L117.1 127.0 L121.1 125.3 L125.0 123.3 L128.7 121.0 L132.1 118.3 L135.4 115.4 L138.3 112.1 L141.0 108.7 L143.3 105.0 L145.3 101.1 L147.0 97.1 L148.3 92.9 L149.2 88.7 L149.8 84.4 L150.0 80.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\"/><text x=\"100.0\" y=\"84.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">R = 5</text><text x=\"150.0\" y=\"175.0\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">10 cm</text></svg>",
+   "figAlt": "Quả cầu bán kính 5 cm nằm trên miệng ống trụ cao 10 cm.",
+   "a": 8,
+   "hint": "Tính khoảng cách từ tâm quả cầu đến mặt phẳng miệng ống.",
+   "steps": [
+    "Quả cầu chạm miệng ống theo đường tròn bán kính 4 cm nên tâm cách mặt phẳng miệng ống $\\sqrt{5^2-4^2}=3$ (cm).",
+    "Phần quả cầu nằm trong ống sâu $5-3=2$ (cm).",
+    "Điểm thấp nhất cách đáy ống $10-2=8$ (cm). Đáp án: **8**."
+   ],
+   "alt": "Tâm quả cầu nằm phía trên miệng ống. Lấy $10-3$ hoặc $10-5$ đều sai."
+  },
+  {
+   "id": "hsa-moi-1-tn7",
+   "t": "mc",
+   "topic": "Hình học phẳng, Oxy",
+   "dang": "OXY",
+   "tenDang": "Vị trí robot có tổng bình phương khoảng cách không đổi",
+   "mang": "Hình học phẳng, Oxy",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Trong mặt phẳng $Oxy$ (đơn vị: mét), hai cột thu tín hiệu đặt tại $O(0;0)$ và $A(6;0)$. Một robot chỉ đi được đến các vị trí $K$ thoả mãn $KO^2+KA^2=50$. Khoảng cách lớn nhất từ robot đến điểm $C(6;4)$ bằng",
+   "o": [
+    "9 m",
+    "4 m",
+    "10 m",
+    "5 m"
+   ],
+   "a": 0,
+   "hint": "Viết điều kiện theo toạ độ của $K$ để nhận ra quỹ đạo của robot.",
+   "steps": [
+    "$x^2+y^2+(x-6)^2+y^2=50$, rút gọn được $(x-3)^2+y^2=16$.",
+    "Robot đi trên đường tròn tâm $I(3;0)$, bán kính 4.",
+    "$IC=\\sqrt{3^2+4^2}=5$ nên khoảng cách lớn nhất là $5+4=9$ (m). Chọn **A**."
+   ],
+   "alt": "5 m chỉ là khoảng cách từ $C$ đến tâm, còn phải cộng bán kính."
+  },
+  {
+   "id": "hsa-moi-1-tn8",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS",
+   "tenDang": "Quên chữ số cuối của mật khẩu",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Bạn Hà quên chữ số cuối của mật khẩu điện thoại, chỉ nhớ đó là một chữ số lẻ. Hà thử lần lượt các chữ số lẻ khác nhau một cách ngẫu nhiên. Xác suất Hà mở được máy trong không quá hai lần thử bằng",
+   "o": [
+    "$\\dfrac9{20}$",
+    "$\\dfrac9{25}$",
+    "$\\dfrac15$",
+    "$\\dfrac25$"
+   ],
+   "a": 3,
+   "hint": "Mở được ở lần thứ hai nghĩa là lần thứ nhất đã sai và không thử lại số đó.",
+   "steps": [
+    "Có 5 chữ số lẻ. Mở được ở lần 1: $\\dfrac15$. Mở được ở lần 2: $\\dfrac45\\cdot\\dfrac14=\\dfrac15$.",
+    "Xác suất cần tìm: $\\dfrac15+\\dfrac15=\\dfrac25$. Chọn **D**."
+   ],
+   "alt": "$\\dfrac9{25}$ là khi lần hai có thể thử lại số cũ. $\\dfrac15$ là khi quên thông tin chữ số lẻ và tính với 10 chữ số."
+  },
+  {
+   "id": "hsa-moi-1-tn9",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "DEM",
+   "tenDang": "Nối các điểm trên đường tròn không cắt nhau",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trên một đường tròn có 6 điểm phân biệt. Vẽ 3 dây cung nối 6 điểm này thành từng cặp, mỗi điểm thuộc đúng một dây, sao cho không có hai dây nào cắt nhau. Có bao nhiêu cách vẽ?",
+   "o": [
+    "6",
+    "5",
+    "3",
+    "15"
+   ],
+   "a": 1,
+   "hint": "Đánh số các điểm từ 1 đến 6 theo vòng. Điểm 1 nối được với những điểm nào?",
+   "steps": [
+    "Đánh số 1 đến 6 theo vòng tròn. Mỗi phía của dây kẻ từ điểm 1 phải có số điểm chẵn nên điểm 1 chỉ nối được với 2, 4 hoặc 6.",
+    "Nối 1 với 2: bốn điểm còn lại nối không cắt nhau được 2 cách. Nối 1 với 6: tương tự, 2 cách. Nối 1 với 4: mỗi phía còn 2 điểm, 1 cách.",
+    "Tổng cộng: $2+1+2=5$ cách. Chọn **B**."
+   ],
+   "alt": "15 là số cách ghép cặp khi cho phép các dây cắt nhau."
+  },
+  {
+   "id": "hsa-moi-1-tn10",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "TTICH",
+   "tenDang": "Thả khối chóp chìm vào bể nước",
+   "mang": "Hình học không gian",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một bể nước có đáy là hình vuông cạnh 30 cm, thành thẳng đứng. Thả chìm hoàn toàn một khối nhựa đặc hình chóp tứ giác đều cạnh đáy 20 cm vào bể thì mực nước dâng thêm 2 cm (nước không tràn). Chiều cao của khối chóp là",
+   "o": [
+    "9 cm",
+    "4,5 cm",
+    "13,5 cm",
+    "6 cm"
+   ],
+   "a": 2,
+   "hint": "Thể tích phần nước dâng lên bằng thể tích khối nào?",
+   "steps": [
+    "Thể tích khối chóp bằng thể tích nước dâng: $30\\cdot30\\cdot2=1800$ (cm³).",
+    "$\\dfrac13\\cdot20^2\\cdot h=1800$ nên $h=13{,}5$ (cm). Chọn **C**."
+   ],
+   "alt": "4,5 cm là khi quên hệ số $\\dfrac13$ của khối chóp."
+  },
+  {
+   "id": "hsa-moi-1-tn11",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "GTLN",
+   "tenDang": "Vốn ít nhất để quỹ không bao giờ âm",
+   "mang": "Hàm số",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một quán cà phê mới mở có số dư quỹ sau $t$ tháng là $Q(t)=t^3-9t^2+15t+A$ (triệu đồng), $0\\le t\\le6$, với $A$ là số vốn ban đầu. Chủ quán cần chuẩn bị $A$ ít nhất bằng bao nhiêu để quỹ không bị âm trong 6 tháng đầu?",
+   "o": [
+    "7 triệu đồng",
+    "25 triệu đồng",
+    "18 triệu đồng",
+    "32 triệu đồng"
+   ],
+   "a": 1,
+   "hint": "Quỹ không âm nghĩa là giá trị nhỏ nhất của $Q(t)$ trên $[0;6]$ không âm.",
+   "steps": [
+    "$Q^\\prime(t)=3t^2-18t+15=0$ khi $t=1$ hoặc $t=5$.",
+    "$Q(0)=A$, $Q(1)=A+7$, $Q(5)=A-25$, $Q(6)=A-18$. Nhỏ nhất là $A-25$.",
+    "$A-25\\ge0$ nên $A\\ge25$. Chọn **B**."
+   ],
+   "alt": "Chỉ xét lúc cuối kì ($t=6$) sẽ ra 18 triệu đồng, và quán hết tiền ở tháng thứ 5."
+  },
+  {
+   "id": "hsa-moi-1-tn12",
+   "t": "mc",
+   "topic": "Đại số tổng hợp",
+   "dang": "HEPT",
+   "tenDang": "Giá mỗi khách theo số khách của đoàn",
+   "mang": "Đại số 10",
+   "muc": 1,
+   "thucTe": true,
+   "nhom": [
+    15,
+    17
+   ],
+   "chung": "Một công ty du lịch tổ chức tour như sau: đoàn không quá 20 khách thì mỗi khách trả 900 nghìn đồng. Từ khách thứ 21 trở đi, cứ thêm một khách thì mọi khách trong đoàn đều được giảm 15 nghìn đồng. Đoàn có nhiều nhất 50 khách. Chi phí của công ty gồm 5 triệu đồng cố định và 300 nghìn đồng cho mỗi khách.",
+   "q": "Đoàn có 30 khách thì mỗi khách trả bao nhiêu?",
+   "o": [
+    "450 nghìn đồng",
+    "885 nghìn đồng",
+    "750 nghìn đồng",
+    "600 nghìn đồng"
+   ],
+   "a": 2,
+   "hint": "Đoàn 30 khách vượt mức 20 bao nhiêu khách?",
+   "steps": [
+    "Số khách vượt mức: $30-20=10$.",
+    "Mỗi khách được giảm $10\\cdot15=150$ nên trả $900-150=750$ (nghìn đồng). Chọn **C**."
+   ],
+   "alt": "450 là khi lấy $30\\cdot15$, giảm cả cho 20 khách đầu."
+  },
+  {
+   "id": "hsa-moi-1-tln4",
+   "t": "sa",
+   "topic": "Khảo sát hàm số",
+   "dang": "GTLN",
+   "tenDang": "Số khách để doanh thu lớn nhất",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    15,
+    17
+   ],
+   "chung": "Một công ty du lịch tổ chức tour như sau: đoàn không quá 20 khách thì mỗi khách trả 900 nghìn đồng. Từ khách thứ 21 trở đi, cứ thêm một khách thì mọi khách trong đoàn đều được giảm 15 nghìn đồng. Đoàn có nhiều nhất 50 khách. Chi phí của công ty gồm 5 triệu đồng cố định và 300 nghìn đồng cho mỗi khách.",
+   "q": "Doanh thu của công ty lớn nhất khi đoàn có bao nhiêu khách?",
+   "a": 40,
+   "hint": "Viết giá mỗi khách theo số khách $x$ khi $x\\gt20$.",
+   "steps": [
+    "Khi $20\\lt x\\le50$, mỗi khách trả $900-15(x-20)=1200-15x$ (nghìn đồng).",
+    "Doanh thu $R(x)=x(1200-15x)$, lớn nhất tại $x=40$, $R(40)=24000$ (nghìn đồng).",
+    "Khi $x\\le20$, doanh thu nhiều nhất là $900\\cdot20=18000$, ít hơn. Đáp án: **40**."
+   ],
+   "alt": "Nhớ kiểm tra cả trường hợp đoàn không quá 20 khách."
+  },
+  {
+   "id": "hsa-moi-1-tln5",
+   "t": "sa",
+   "topic": "Khảo sát hàm số",
+   "dang": "GTLN",
+   "tenDang": "Số khách để lợi nhuận lớn nhất",
+   "mang": "Hàm số",
+   "muc": 3,
+   "thucTe": true,
+   "nhom": [
+    15,
+    17
+   ],
+   "chung": "Một công ty du lịch tổ chức tour như sau: đoàn không quá 20 khách thì mỗi khách trả 900 nghìn đồng. Từ khách thứ 21 trở đi, cứ thêm một khách thì mọi khách trong đoàn đều được giảm 15 nghìn đồng. Đoàn có nhiều nhất 50 khách. Chi phí của công ty gồm 5 triệu đồng cố định và 300 nghìn đồng cho mỗi khách.",
+   "q": "Lợi nhuận của công ty lớn nhất khi đoàn có bao nhiêu khách?",
+   "a": 30,
+   "hint": "Lợi nhuận bằng doanh thu trừ chi phí. Lập lại hàm số rồi tìm đỉnh mới.",
+   "steps": [
+    "Khi $20\\lt x\\le50$: $L(x)=x(1200-15x)-300x-5000=-15x^2+900x-5000$, lớn nhất tại $x=30$, $L(30)=8500$ (nghìn đồng).",
+    "Khi $x\\le20$: $L(x)=600x-5000\\le7000$, ít hơn.",
+    "Vậy lợi nhuận lớn nhất khi đoàn có 30 khách. Đáp án: **30**."
+   ],
+   "alt": "Doanh thu lớn nhất ở 40 khách nhưng lợi nhuận lớn nhất ở 30 khách. Đông khách hơn chưa chắc lãi hơn."
+  },
+  {
+   "id": "hsa-moi-1-tn13",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XSDK",
+   "tenDang": "Xác suất nhận được kí hiệu 1",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    18,
+    20
+   ],
+   "chung": "Một máy phát chỉ phát kí hiệu 0 hoặc 1; xác suất phát kí hiệu 1 là $0{,}6$. Do nhiễu, kí hiệu 1 được nhận đúng với xác suất $0{,}9$ (còn lại bị nhận thành 0), kí hiệu 0 được nhận đúng với xác suất $0{,}8$ (còn lại bị nhận thành 1).",
+   "q": "Xác suất để máy thu nhận được kí hiệu 1 bằng",
+   "o": [
+    "$0{,}6$",
+    "$0{,}62$",
+    "$0{,}54$",
+    "$0{,}86$"
+   ],
+   "a": 1,
+   "hint": "Nhận được 1 có thể do phát 1 nhận đúng, hoặc phát 0 nhận sai.",
+   "steps": [
+    "$0{,}6\\cdot0{,}9+0{,}4\\cdot0{,}2=0{,}54+0{,}08=0{,}62$. Chọn **B**."
+   ],
+   "alt": "$0{,}86$ là xác suất nhận **đúng**, không phải xác suất nhận được kí hiệu 1."
+  },
+  {
+   "id": "hsa-moi-1-tln6",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "XSDK",
+   "tenDang": "Nhận được 1 thì có đúng là đã phát 1 không",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    18,
+    20
+   ],
+   "chung": "Một máy phát chỉ phát kí hiệu 0 hoặc 1; xác suất phát kí hiệu 1 là $0{,}6$. Do nhiễu, kí hiệu 1 được nhận đúng với xác suất $0{,}9$ (còn lại bị nhận thành 0), kí hiệu 0 được nhận đúng với xác suất $0{,}8$ (còn lại bị nhận thành 1).",
+   "ps": "27/31",
+   "q": "Biết máy thu nhận được kí hiệu 1, xác suất để kí hiệu đã phát là 1 bằng bao nhiêu? (Điền phân số tối giản.)",
+   "a": 0.8709677419354839,
+   "hint": "Dùng công thức Bayes với kết quả của câu trước.",
+   "steps": [
+    "$\\dfrac{0{,}6\\cdot0{,}9}{0{,}62}=\\dfrac{0{,}54}{0{,}62}=\\dfrac{27}{31}$. Đáp án: $\\dfrac{27}{31}$, nhập là **27/31**."
+   ],
+   "alt": "Kết quả này khác $0{,}9$. $0{,}9$ là xác suất nhận được 1 khi biết đã phát 1, chiều ngược lại."
+  },
+  {
+   "id": "hsa-moi-1-tn14",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS",
+   "tenDang": "Phát ba lần rồi kết luận theo đa số",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    18,
+    20
+   ],
+   "chung": "Một máy phát chỉ phát kí hiệu 0 hoặc 1; xác suất phát kí hiệu 1 là $0{,}6$. Do nhiễu, kí hiệu 1 được nhận đúng với xác suất $0{,}9$ (còn lại bị nhận thành 0), kí hiệu 0 được nhận đúng với xác suất $0{,}8$ (còn lại bị nhận thành 1).",
+   "q": "Để chắc chắn hơn, máy phát kí hiệu 1 ba lần liên tiếp, độc lập với nhau, và máy thu kết luận theo kí hiệu nhận được nhiều lần hơn. Xác suất máy thu kết luận đúng là kí hiệu 1 bằng",
+   "o": [
+    "$0{,}729$",
+    "$0{,}243$",
+    "$0{,}972$",
+    "$0{,}999$"
+   ],
+   "a": 2,
+   "hint": "Kết luận đúng khi nhận đúng ít nhất mấy lần trong ba lần?",
+   "steps": [
+    "Cần nhận đúng ít nhất hai lần: $3\\cdot0{,}9^2\\cdot0{,}1+0{,}9^3=0{,}243+0{,}729=0{,}972$. Chọn **C**."
+   ],
+   "alt": "$0{,}729$ là đòi cả ba lần đều đúng, $0{,}999$ là chỉ cần đúng một lần."
+  }
+ ]
+}

@@ -1,0 +1,548 @@
+{
+ "id": "thpt-moi-1",
+ "kind": "qg",
+ "grade": 12,
+ "ki": 2,
+ "color": "#1d4ed8",
+ "title": "THPT – Dạng mới, đề số 1",
+ "sub": "22 câu đủ 3 phần, nhiều câu vận dụng thực tế",
+ "min": 90,
+ "n": 22,
+ "qs": [
+  {
+   "id": "thpt-moi-1-tn1",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "11:20.4",
+   "tenDang": "Tần số nốt nhạc theo nửa cung",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Trên đàn piano, cứ lên một nửa cung thì tần số của nốt nhạc được nhân với $\\sqrt[12]{2}$. Nốt La chuẩn có tần số 440 Hz. Nốt cao hơn nốt La chuẩn đúng 3 nửa cung có tần số gần nhất với giá trị nào dưới đây?",
+   "o": [
+    "880 Hz",
+    "466 Hz",
+    "554 Hz",
+    "523 Hz"
+   ],
+   "a": 3,
+   "hint": "Lên 3 nửa cung là nhân với $\\sqrt[12]{2}$ mấy lần?",
+   "steps": [
+    "Tần số cần tìm là $440\\cdot\\left(\\sqrt[12]{2}\\right)^3=440\\cdot2^{\\frac14}\\approx523$ (Hz). Chọn **D**."
+   ],
+   "alt": "466 Hz là lên 1 nửa cung, 554 Hz là lên 4 nửa cung (đếm luôn nốt xuất phát), 880 Hz là lên 12 nửa cung."
+  },
+  {
+   "id": "thpt-moi-1-tn2",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12:3.4",
+   "tenDang": "Chi phí trung bình và tiệm cận",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Một xưởng may $x$ chiếc áo hết $C(x)=2000+50x$ nghìn đồng. Chi phí trung bình cho mỗi chiếc áo là $\\overline C(x)=\\dfrac{C(x)}x$. Khi $x$ ngày càng lớn thì $\\overline C(x)$ thay đổi thế nào?",
+   "o": [
+    "Giảm đến đúng 50 nghìn đồng rồi giữ nguyên.",
+    "Giảm và tiến dần về 0 đồng.",
+    "Giảm và tiến dần về 50 nghìn đồng.",
+    "Tăng và tiến dần về 2050 nghìn đồng."
+   ],
+   "a": 2,
+   "hint": "Tách $\\dfrac{2000+50x}x$ thành hai số hạng.",
+   "steps": [
+    "$\\overline C(x)=50+\\dfrac{2000}x$ giảm khi $x$ tăng.",
+    "$\\displaystyle\\lim_{x\\to+\\infty}\\overline C(x)=50$, đường thẳng $y=50$ là tiệm cận ngang. Chọn **C**."
+   ],
+   "alt": "$\\dfrac{2000}x$ luôn dương nên chi phí trung bình luôn lớn hơn 50 nghìn đồng, chỉ tiến về chứ không bằng."
+  },
+  {
+   "id": "thpt-moi-1-tn3",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "12:19.1",
+   "tenDang": "Dự báo thời tiết hai trạng thái",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Ở một địa phương, nếu hôm nay mưa thì xác suất ngày mai mưa là $0{,}7$; nếu hôm nay không mưa thì xác suất ngày mai mưa là $0{,}2$. Xác suất hôm nay mưa là $0{,}4$. Xác suất ngày mai mưa bằng",
+   "o": [
+    "$0{,}45$",
+    "$0{,}4$",
+    "$0{,}9$",
+    "$0{,}28$"
+   ],
+   "a": 1,
+   "hint": "Ngày mai mưa có thể xảy ra trong hai trường hợp của hôm nay.",
+   "steps": [
+    "Theo công thức xác suất toàn phần: $0{,}4\\cdot0{,}7+0{,}6\\cdot0{,}2=0{,}28+0{,}12=0{,}4$. Chọn **B**."
+   ],
+   "alt": "$0{,}45$ là trung bình cộng của $0{,}7$ và $0{,}2$, chỉ đúng khi hai trường hợp có xác suất bằng nhau."
+  },
+  {
+   "id": "thpt-moi-1-tn4",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12:14.9",
+   "tenDang": "Cảm biến lùi xe và bức tường",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Trong không gian $Oxyz$ (đơn vị: mét), một bức tường nằm trong mặt phẳng $(P):3x+4y-50=0$. Hai cảm biến gắn ở cản sau ô tô có vị trí $A(2;3;0{,}5)$ và $B(4;2;0{,}5)$. Cảm biến ở gần tường hơn cách tường bao nhiêu mét?",
+   "o": [
+    "6 m",
+    "6,4 m",
+    "32 m",
+    "30 m"
+   ],
+   "a": 0,
+   "hint": "Tính khoảng cách từ từng cảm biến đến $(P)$ rồi so sánh.",
+   "steps": [
+    "$d(A,(P))=\\dfrac{|3\\cdot2+4\\cdot3-50|}{\\sqrt{3^2+4^2}}=\\dfrac{32}5=6{,}4$.",
+    "$d(B,(P))=\\dfrac{|3\\cdot4+4\\cdot2-50|}5=\\dfrac{30}5=6$.",
+    "Cảm biến $B$ gần tường hơn, cách tường 6 m. Chọn **A**."
+   ],
+   "alt": "Quên chia cho $\\sqrt{3^2+4^2}=5$ sẽ ra 30 m. Mẫu chỉ có hai số vì hệ số của $z$ bằng 0."
+  },
+  {
+   "id": "thpt-moi-1-tn5",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11:25.3",
+   "tenDang": "Góc nhị diện tù, dễ nhầm với góc bù",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình lập phương $ABCD.A'B'C'D'$. Số đo của góc nhị diện $[A',BD,C]$ gần nhất với giá trị nào dưới đây?",
+   "o": [
+    "$54{,}7^\\circ$",
+    "$135^\\circ$",
+    "$45^\\circ$",
+    "$125{,}3^\\circ$"
+   ],
+   "a": 3,
+   "hint": "Gọi $O$ là tâm của $ABCD$. $A$ và $C$ nằm về hai phía của $BD$, vậy góc cần tìm là $\\widehat{A'OA}$ hay $\\widehat{A'OC}$?",
+   "steps": [
+    "Gọi $O$ là tâm hình vuông $ABCD$. $BD\\perp OA$ và $BD\\perp OA'$ nên $\\widehat{A'OC}$ là góc phẳng của nhị diện $[A',BD,C]$.",
+    "Đặt cạnh bằng 1: $\\tan\\widehat{A'OA}=\\dfrac{AA'}{OA}=\\dfrac1{\\frac{\\sqrt2}2}=\\sqrt2$ nên $\\widehat{A'OA}\\approx54{,}7^\\circ$.",
+    "$\\widehat{A'OC}=180^\\circ-\\widehat{A'OA}\\approx125{,}3^\\circ$. Chọn **D**."
+   ],
+   "alt": "$54{,}7^\\circ$ là góc giữa hai mặt phẳng, cũng là nhị diện phía điểm $A$. Góc nhị diện có thể tù, còn góc giữa hai mặt phẳng thì không."
+  },
+  {
+   "id": "thpt-moi-1-tn6",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12:12.8",
+   "tenDang": "Chi phí biên và phần chi phí tăng thêm",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Chi phí biên khi sản xuất tấn sản phẩm thứ $x$ được cho bởi $C^\\prime(x)=0{,}3x^2-4x+50$ (triệu đồng/tấn), trong đó $C(x)$ là tổng chi phí để sản xuất $x$ tấn. Khi sản lượng tăng từ 10 tấn lên 20 tấn thì tổng chi phí tăng thêm bao nhiêu triệu đồng?",
+   "o": [
+    "1000",
+    "50",
+    "600",
+    "400"
+   ],
+   "a": 2,
+   "hint": "Phần tăng thêm là $C(20)-C(10)$, liên quan gì với $C^\\prime$?",
+   "steps": [
+    "$C(20)-C(10)=\\displaystyle\\int_{10}^{20}\\left(0{,}3x^2-4x+50\\right)dx=\\left(0{,}1x^3-2x^2+50x\\right)\\Big|_{10}^{20}$.",
+    "$=(800-800+1000)-(100-200+500)=600$ (triệu đồng). Chọn **C**."
+   ],
+   "alt": "50 là $C^\\prime(20)-C^\\prime(10)$, tức là chi phí biên tăng bao nhiêu, không phải tổng chi phí. 1000 là tích phân từ 0 đến 20."
+  },
+  {
+   "id": "thpt-moi-1-tn7",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11:6.4",
+   "tenDang": "Vay trả góp, lãi tính trên dư nợ giảm dần",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Bác Hùng vay 120 triệu đồng trong 12 tháng. Cuối mỗi tháng bác trả 10 triệu đồng tiền gốc và tiền lãi bằng 1% số tiền còn nợ trong tháng đó. Tổng số tiền lãi bác phải trả là",
+   "o": [
+    "7,8 triệu đồng",
+    "14,4 triệu đồng",
+    "6,6 triệu đồng",
+    "1,2 triệu đồng"
+   ],
+   "a": 0,
+   "hint": "Tháng đầu còn nợ 120 triệu, tháng sau còn nợ 110 triệu. Các số này lập thành dãy số gì?",
+   "steps": [
+    "Số tiền còn nợ trong từng tháng là $120;110;100;\\dots;10$ (triệu đồng), một cấp số cộng có 12 số hạng.",
+    "Tổng các số tiền còn nợ: $\\dfrac{12(120+10)}2=780$.",
+    "Tổng tiền lãi: $1\\%\\cdot780=7{,}8$ (triệu đồng). Chọn **A**."
+   ],
+   "alt": "14,4 triệu đồng là lãi khi tháng nào cũng tính trên 120 triệu. Đọc hợp đồng vay phải coi kĩ lãi tính trên dư nợ gốc hay dư nợ giảm dần."
+  },
+  {
+   "id": "thpt-moi-1-tn8",
+   "t": "mc",
+   "topic": "Vectơ",
+   "dang": "12:6.5",
+   "tenDang": "Hợp lực của ba lực trong không gian",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một vật chịu ba lực $\\overrightarrow{F_1},\\overrightarrow{F_2},\\overrightarrow{F_3}$. Hai lực $\\overrightarrow{F_1},\\overrightarrow{F_2}$ có độ lớn 3 N, 5 N và tạo với nhau góc $120^\\circ$. Lực $\\overrightarrow{F_3}$ vuông góc với cả hai lực kia và có độ lớn 9 N. Độ lớn hợp lực của ba lực bằng",
+   "o": [
+    "17 N",
+    "$\\sqrt{130}$ N",
+    "10 N",
+    "$\\sqrt{115}$ N"
+   ],
+   "a": 2,
+   "hint": "Tính hợp lực của $\\overrightarrow{F_1},\\overrightarrow{F_2}$ trước, rồi cộng với $\\overrightarrow{F_3}$ vuông góc.",
+   "steps": [
+    "$\\left|\\overrightarrow{F_1}+\\overrightarrow{F_2}\\right|^2=3^2+5^2+2\\cdot3\\cdot5\\cdot\\cos120^\\circ=19$.",
+    "$\\overrightarrow{F_3}\\perp\\left(\\overrightarrow{F_1}+\\overrightarrow{F_2}\\right)$ nên $\\left|\\overrightarrow F\\right|^2=19+9^2=100$, suy ra $\\left|\\overrightarrow F\\right|=10$ (N). Chọn **C**."
+   ],
+   "alt": "$\\sqrt{130}$ là khi đổi dấu của $\\cos120^\\circ$, $\\sqrt{115}$ là khi quên số hạng chứa côsin."
+  },
+  {
+   "id": "thpt-moi-1-tn9",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12:17.6",
+   "tenDang": "Điểm nào nằm trong vùng phát hiện của cảm biến",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Trong không gian $Oxyz$ (đơn vị: mét), một cảm biến khói gắn tại $I(2;3;4)$ phát hiện được khói ở những điểm cách nó không quá 10 m. Khói ở điểm nào dưới đây sẽ bị cảm biến phát hiện?",
+   "o": [
+    "$A(8;11;4)$",
+    "$B(9;10;6)$",
+    "$C(10;9;6)$",
+    "$D(2;12;9)$"
+   ],
+   "a": 0,
+   "hint": "So bình phương khoảng cách đến $I$ với 100.",
+   "steps": [
+    "$IA^2=36+64+0=100$, $IB^2=49+49+4=102$, $IC^2=64+36+4=104$, $ID^2=0+81+25=106$.",
+    "Chỉ có $IA\\le10$ nên cảm biến phát hiện được khói ở $A$. Chọn **A**."
+   ],
+   "alt": "\"Không quá 10 m\" tính cả trường hợp bằng 10 m, nên $A$ vẫn nằm trong vùng phát hiện."
+  },
+  {
+   "id": "thpt-moi-1-tn10",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "11:32.5",
+   "tenDang": "Tốc độ thay đổi của tổng lượng tiêu thụ",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Tại một thời điểm, thành phố có 100 nghìn người và đang tăng 2 nghìn người mỗi năm; lượng nước sạch bình quân đầu người là 40 m³/năm và đang giảm $0{,}5$ m³/năm mỗi năm. Tại thời điểm đó, tổng lượng nước sạch thành phố dùng trong một năm đang tăng với tốc độ bao nhiêu nghìn m³ mỗi năm?",
+   "o": [
+    "30",
+    "80",
+    "50",
+    "130"
+   ],
+   "a": 0,
+   "hint": "Tổng lượng nước là tích của số dân và lượng bình quân, dùng đạo hàm của tích.",
+   "steps": [
+    "Gọi $N(t)$ là số dân (nghìn người), $c(t)$ là lượng nước bình quân. Tổng lượng nước là $N(t)\\cdot c(t)$ (nghìn m³).",
+    "$(N\\cdot c)^\\prime=N^\\prime\\cdot c+N\\cdot c^\\prime=2\\cdot40+100\\cdot(-0{,}5)=30$. Chọn **A**."
+   ],
+   "alt": "Bình quân đang giảm nên $c^\\prime$ mang dấu âm. Lấy $+0{,}5$ sẽ ra 130."
+  },
+  {
+   "id": "thpt-moi-1-tn11",
+   "t": "mc",
+   "topic": "Tổ hợp – nhị thức",
+   "dang": "10:23.5",
+   "tenDang": "Đường đi trên lưới có ngã tư bị rào",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Các con đường của một khu phố tạo thành lưới như hình vẽ. Bạn Nam đi từ $A$ đến $B$, mỗi bước chỉ sang phải hoặc lên trên theo cạnh ô vuông. Ngã tư $C$ đang bị rào nên không đi qua được. Nam có bao nhiêu cách đi?",
+   "fig": "<svg viewBox=\"0 0 300 220\" width=\"300\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"40.0\" y1=\"185.0\" x2=\"40.0\" y2=\"35.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"95.0\" y1=\"185.0\" x2=\"95.0\" y2=\"35.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"150.0\" y1=\"185.0\" x2=\"150.0\" y2=\"35.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"205.0\" y1=\"185.0\" x2=\"205.0\" y2=\"35.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"260.0\" y1=\"185.0\" x2=\"260.0\" y2=\"35.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"40.0\" y1=\"185.0\" x2=\"260.0\" y2=\"185.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"40.0\" y1=\"135.0\" x2=\"260.0\" y2=\"135.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"40.0\" y1=\"85.0\" x2=\"260.0\" y2=\"85.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"40.0\" y1=\"35.0\" x2=\"260.0\" y2=\"35.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"40.0\" cy=\"185.0\" r=\"4\" fill=\"currentColor\"/><circle cx=\"260.0\" cy=\"35.0\" r=\"4\" fill=\"currentColor\"/><circle cx=\"150.0\" cy=\"135.0\" r=\"6\" fill=\"#c2410c\"/><text x=\"28.0\" y=\"201.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">A</text><text x=\"272.0\" y=\"29.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">B</text><text x=\"163.0\" y=\"127.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">C</text></svg>",
+   "figAlt": "Lưới ô vuông 4 ô ngang, 3 ô dọc. A ở góc dưới bên trái, B ở góc trên bên phải, C cách A 2 ô sang phải và 1 ô lên trên.",
+   "o": [
+    "35",
+    "17",
+    "32",
+    "18"
+   ],
+   "a": 1,
+   "hint": "Đếm tất cả các đường rồi bớt đi những đường qua $C$.",
+   "steps": [
+    "Tất cả: 7 bước, chọn 3 bước đi lên, có $C_7^3=35$ cách.",
+    "Đi qua $C$: từ $A$ đến $C$ có $C_3^1=3$ cách, từ $C$ đến $B$ có $C_4^2=6$ cách, tổng cộng $3\\cdot6=18$ cách.",
+    "Không qua $C$: $35-18=17$ cách. Chọn **B**."
+   ],
+   "alt": "Đi qua $C$ là hai chặng nối tiếp nên phải nhân. 18 là số đường đi qua $C$, trả lời ngược yêu cầu."
+  },
+  {
+   "id": "thpt-moi-1-tn12",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12:12.3",
+   "tenDang": "Lượng nước theo tốc độ cho bởi ba công thức",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một máy bơm nước với tốc độ $v(t)$ (lít/phút): $v(t)=6t$ khi $0\\le t\\le2$; $v(t)=12$ khi $2\\lt t\\le6$; $v(t)=24-2t$ khi $6\\lt t\\le12$. Lượng nước bơm được trong 12 phút là",
+   "o": [
+    "108 lít",
+    "96 lít",
+    "60 lít",
+    "144 lít"
+   ],
+   "a": 1,
+   "hint": "Tốc độ có ba công thức thì tích phân cũng phải tách làm ba.",
+   "steps": [
+    "$\\displaystyle\\int_0^26t\\,dt=12$; $\\displaystyle\\int_2^612\\,dt=48$; $\\displaystyle\\int_6^{12}(24-2t)\\,dt=\\left(24t-t^2\\right)\\Big|_6^{12}=36$.",
+    "Tổng: $12+48+36=96$ (lít). Chọn **B**."
+   ],
+   "alt": "Vẽ đồ thị $v(t)$ sẽ thấy một hình thang có hai đáy 12 và 4, chiều cao 12: $\\dfrac{(12+4)\\cdot12}2=96$."
+  },
+  {
+   "id": "thpt-moi-1-ds1",
+   "t": "tf",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "12:5.3",
+   "tenDang": "Hai tầng tối ưu: xưởng chọn lượng, nhà nước chọn thuế",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Mỗi tháng một xưởng bán $x$ tấn sản phẩm $(0\\lt x\\lt30)$ với giá $p(x)=60-2x$ triệu đồng/tấn. Chi phí sản xuất là $C(x)=x^2+6x+20$ triệu đồng. Nhà nước thu thuế $t$ triệu đồng trên mỗi tấn bán ra $(0\\le t\\lt54)$. Với mỗi mức thuế, xưởng luôn chọn $x$ để lợi nhuận sau thuế lớn nhất.",
+   "s": [
+    {
+     "x": "Khi không có thuế, xưởng bán 9 tấn mỗi tháng.",
+     "a": true,
+     "why": "$L(x)=x(60-2x)-\\left(x^2+6x+20\\right)=-3x^2+54x-20$, lớn nhất tại $x=9$."
+    },
+    {
+     "x": "Với mức thuế $t$, xưởng bán $\\dfrac{54-t}6$ tấn mỗi tháng.",
+     "a": true,
+     "why": "$L(x)=-3x^2+(54-t)x-20$, đỉnh parabol tại $x=\\dfrac{54-t}6$."
+    },
+    {
+     "x": "Số thuế thu được lớn nhất khi $t=18$.",
+     "a": false,
+     "why": "Số thuế là $T(t)=t\\cdot\\dfrac{54-t}6$, lớn nhất tại $t=27$."
+    },
+    {
+     "x": "Ở mức thuế cho số thuế lớn nhất, giá bán mỗi tấn cao hơn khi không có thuế 9 triệu đồng.",
+     "a": true,
+     "why": "Với $t=27$ thì $x=4{,}5$, giá là $60-9=51$. Khi không có thuế, giá là $60-18=42$. Chênh lệch là 9 triệu đồng."
+    }
+   ],
+   "hint": "Xem $t$ là hằng số để tìm $x$ trước, sau đó mới tìm $t$.",
+   "alt": "Đánh thuế 27 triệu nhưng giá chỉ tăng 9 triệu, phần còn lại xưởng phải chịu. Làm bài hai tầng thì không được tối ưu hai biến cùng lúc."
+  },
+  {
+   "id": "thpt-moi-1-ds2",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12:15.9",
+   "tenDang": "Tia laser phản xạ qua gương phẳng",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Trong không gian $Oxyz$, một gương phẳng nằm trong mặt phẳng $(P):x+2y+2z-9=0$. Từ điểm $A(0;1;-1)$, người ta chiếu một tia laser theo hướng của vectơ $\\vec u=(1;1;3)$. Tia sáng gặp gương tại $M$ rồi phản xạ. Biết đường thẳng chứa tia phản xạ đi qua điểm $A^\\prime$ đối xứng với $A$ qua $(P)$.",
+   "s": [
+    {
+     "x": "Điểm $M$ có toạ độ $(1;2;2)$.",
+     "a": true,
+     "why": "$M(t;1+t;-1+3t)$ thuộc $(P)$: $t+2+2t-2+6t-9=0$ nên $t=1$, $M(1;2;2)$."
+    },
+    {
+     "x": "Điểm $A^\\prime$ có toạ độ $(1;3;1)$.",
+     "a": false,
+     "why": "$(1;3;1)$ là hình chiếu $H$ của $A$ trên $(P)$. $H$ là trung điểm của $AA^\\prime$ nên $A^\\prime(2;5;3)$."
+    },
+    {
+     "x": "Tia phản xạ gặp mặt phẳng $(Oxy)$ tại điểm $(-1;-4;0)$.",
+     "a": true,
+     "why": "$\\overrightarrow{A^\\prime M}=(-1;-3;-1)$. Điểm $M+2\\overrightarrow{A^\\prime M}=(-1;-4;0)$ thuộc $(Oxy)$."
+    },
+    {
+     "x": "Góc giữa tia tới và mặt gương nhỏ hơn $30^\\circ$.",
+     "a": false,
+     "why": "$\\sin\\varphi=\\dfrac{|1+2+6|}{3\\sqrt{11}}=\\dfrac3{\\sqrt{11}}\\approx0{,}905$ nên $\\varphi\\approx64{,}8^\\circ$."
+    }
+   ],
+   "hint": "Tìm $M$ trước, rồi tìm hình chiếu của $A$ trên $(P)$ để suy ra $A^\\prime$.",
+   "alt": "Hai chỗ dễ sai: nhầm hình chiếu với điểm đối xứng, nhầm góc với pháp tuyến ($25{,}2^\\circ$) và góc với mặt gương ($64{,}8^\\circ$)."
+  },
+  {
+   "id": "thpt-moi-1-ds3",
+   "t": "tf",
+   "topic": "Xác suất",
+   "dang": "12:19.4",
+   "tenDang": "Chuỗi ngày đi học, xác suất phụ thuộc hôm trước",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Bạn An đi học bằng xe đạp hoặc xe buýt. Nếu hôm nay đi xe đạp thì hôm sau đi xe đạp với xác suất $0{,}6$. Nếu hôm nay đi xe buýt thì hôm sau đi xe đạp với xác suất $0{,}8$. Ngày thứ nhất An đi xe đạp.",
+   "s": [
+    {
+     "x": "Xác suất ngày thứ hai An đi xe buýt bằng $0{,}6$.",
+     "a": false,
+     "why": "Ngày thứ nhất đi xe đạp nên xác suất ngày thứ hai đi xe buýt là $1-0{,}6=0{,}4$."
+    },
+    {
+     "x": "Xác suất ngày thứ ba An đi xe đạp bằng $0{,}68$.",
+     "a": true,
+     "why": "$0{,}6\\cdot0{,}6+0{,}4\\cdot0{,}8=0{,}36+0{,}32=0{,}68$."
+    },
+    {
+     "x": "Biết ngày thứ ba An đi xe đạp, xác suất ngày thứ hai An đi xe buýt lớn hơn $0{,}5$.",
+     "a": false,
+     "why": "Theo công thức Bayes: $\\dfrac{0{,}4\\cdot0{,}8}{0{,}68}=\\dfrac{0{,}32}{0{,}68}\\approx0{,}47$."
+    },
+    {
+     "x": "Gọi $p_n$ là xác suất An đi xe đạp ở ngày thứ $n$. Khi $n$ tăng lên vô hạn, $p_n$ dần về $0{,}5$.",
+     "a": false,
+     "why": "$p_{n+1}=0{,}6p_n+0{,}8(1-p_n)=0{,}8-0{,}2p_n$. Đặt $q_n=p_n-\\dfrac23$ thì $q_{n+1}=-0{,}2q_n$ nên $q_n\\to0$, $p_n\\to\\dfrac23$."
+    }
+   ],
+   "hint": "Viết xác suất của ngày sau theo xác suất của ngày trước.",
+   "alt": "Muốn đoán nhanh giới hạn: khi ổn định thì $p=0{,}8-0{,}2p$, suy ra $p=\\dfrac23$."
+  },
+  {
+   "id": "thpt-moi-1-ds4",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12:13.9",
+   "tenDang": "Mực nước trong bát parabol tròn xoay",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một cái bát có lòng trong tạo thành khi quay phần parabol $y=\\dfrac{x^2}4$ quanh trục $Oy$ (đơn vị trên mỗi trục: dm). Ban đầu bát không có nước. Người ta rót nước vào bát với tốc độ không đổi $8\\pi$ lít/phút. Gọi $h$ (dm) là chiều cao mực nước tính từ đáy bát.",
+   "fig": "<svg viewBox=\"0 0 320 230\" width=\"320\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M49.6 69.2 L53.3 69.2 L57.0 69.2 L60.6 69.2 L64.3 69.2 L68.0 69.2 L71.7 69.2 L75.4 69.2 L79.0 69.2 L82.7 69.2 L86.4 69.2 L90.1 69.2 L93.8 69.2 L97.4 69.2 L101.1 69.2 L104.8 69.2 L108.5 69.2 L112.2 69.2 L115.8 69.2 L119.5 69.2 L123.2 69.2 L126.9 69.2 L130.6 69.2 L134.2 69.2 L137.9 69.2 L141.6 69.2 L145.3 69.2 L149.0 69.2 L152.6 69.2 L156.3 69.2 L160.0 69.2 L163.7 69.2 L167.4 69.2 L171.0 69.2 L174.7 69.2 L178.4 69.2 L182.1 69.2 L185.8 69.2 L189.4 69.2 L193.1 69.2 L196.8 69.2 L200.5 69.2 L204.2 69.2 L207.8 69.2 L211.5 69.2 L215.2 69.2 L218.9 69.2 L222.6 69.2 L226.2 69.2 L229.9 69.2 L233.6 69.2 L237.3 69.2 L241.0 69.2 L244.6 69.2 L248.3 69.2 L252.0 69.2 L255.7 69.2 L259.4 69.2 L263.0 69.2 L266.7 69.2 L270.4 69.2 L270.4 69.2 L266.7 77.0 L263.0 84.5 L259.4 91.7 L255.7 98.6 L252.0 105.3 L248.3 111.8 L244.6 117.9 L241.0 123.8 L237.3 129.5 L233.6 134.8 L229.9 140.0 L226.2 144.8 L222.6 149.4 L218.9 153.7 L215.2 157.8 L211.5 161.6 L207.8 165.2 L204.2 168.4 L200.5 171.5 L196.8 174.2 L193.1 176.7 L189.4 178.9 L185.8 180.9 L182.1 182.6 L178.4 184.1 L174.7 185.2 L171.0 186.2 L167.4 186.8 L163.7 187.2 L160.0 187.3 L156.3 187.2 L152.6 186.8 L149.0 186.2 L145.3 185.2 L141.6 184.1 L137.9 182.6 L134.2 180.9 L130.6 178.9 L126.9 176.7 L123.2 174.2 L119.5 171.5 L115.8 168.4 L112.2 165.2 L108.5 161.6 L104.8 157.8 L101.1 153.7 L97.4 149.4 L93.8 144.8 L90.1 140.0 L86.4 134.8 L82.7 129.5 L79.0 123.8 L75.4 117.9 L71.7 111.8 L68.0 105.3 L64.3 98.6 L60.6 91.7 L57.0 84.5 L53.3 77.0 L49.6 69.2Z\" fill=\"rgba(36,83,216,.18)\" stroke=\"none\" stroke-width=\"0\"/><line x1=\"22.0\" y1=\"187.3\" x2=\"298.0\" y2=\"187.3\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"160.0\" y1=\"208.0\" x2=\"160.0\" y2=\"22.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M291.0 183.3 L298.0 187.3 L291.0 191.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M156.0 29.0 L160.0 22.0 L164.0 29.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"302.0\" y=\"178.3\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">x</text><text x=\"169.0\" y=\"32.0\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">y</text><text x=\"151.0\" y=\"202.3\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">O</text><line x1=\"49.6\" y1=\"69.2\" x2=\"270.4\" y2=\"69.2\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M38.6 44.4 L40.6 49.2 L42.6 53.8 L44.6 58.4 L46.7 62.9 L48.7 67.3 L50.7 71.6 L52.7 75.8 L54.8 80.0 L56.8 84.1 L58.8 88.1 L60.8 92.0 L62.8 95.9 L64.9 99.7 L66.9 103.3 L68.9 107.0 L70.9 110.5 L73.0 113.9 L75.0 117.3 L77.0 120.6 L79.0 123.8 L81.1 127.0 L83.1 130.0 L85.1 133.0 L87.1 135.9 L89.2 138.7 L91.2 141.4 L93.2 144.1 L95.2 146.7 L97.3 149.2 L99.3 151.6 L101.3 154.0 L103.3 156.2 L105.4 158.4 L107.4 160.5 L109.4 162.5 L111.4 164.5 L113.4 166.3 L115.5 168.1 L117.5 169.8 L119.5 171.5 L121.5 173.0 L123.6 174.5 L125.6 175.9 L127.6 177.2 L129.6 178.4 L131.7 179.6 L133.7 180.6 L135.7 181.6 L137.7 182.5 L139.8 183.4 L141.8 184.1 L143.8 184.8 L145.8 185.4 L147.9 185.9 L149.9 186.3 L151.9 186.7 L153.9 187.0 L156.0 187.2 L158.0 187.3 L160.0 187.3 L162.0 187.3 L164.0 187.2 L166.1 187.0 L168.1 186.7 L170.1 186.3 L172.1 185.9 L174.2 185.4 L176.2 184.8 L178.2 184.1 L180.2 183.4 L182.3 182.5 L184.3 181.6 L186.3 180.6 L188.3 179.6 L190.4 178.4 L192.4 177.2 L194.4 175.9 L196.4 174.5 L198.5 173.0 L200.5 171.5 L202.5 169.8 L204.5 168.1 L206.6 166.3 L208.6 164.5 L210.6 162.5 L212.6 160.5 L214.6 158.4 L216.7 156.2 L218.7 154.0 L220.7 151.6 L222.7 149.2 L224.8 146.7 L226.8 144.1 L228.8 141.4 L230.8 138.7 L232.9 135.9 L234.9 133.0 L236.9 130.0 L238.9 127.0 L241.0 123.8 L243.0 120.6 L245.0 117.3 L247.0 113.9 L249.1 110.5 L251.1 107.0 L253.1 103.3 L255.1 99.7 L257.2 95.9 L259.2 92.0 L261.2 88.1 L263.2 84.1 L265.2 80.0 L267.3 75.8 L269.3 71.6 L271.3 67.3 L273.3 62.9 L275.4 58.4 L277.4 53.8 L279.4 49.2 L281.4 44.4\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"157.0\" y1=\"69.2\" x2=\"163.0\" y2=\"69.2\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"149.0\" y=\"62.2\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">h</text></svg>",
+   "figAlt": "Parabol có đỉnh O, bề lõm hướng lên, phần nước tô màu từ đáy đến độ cao h.",
+   "s": [
+    {
+     "x": "Khi mực nước cao $h$ dm, mặt nước là hình tròn có diện tích $4\\pi h$ dm².",
+     "a": true,
+     "why": "Bán kính mặt nước là $x$ với $x^2=4h$ nên diện tích là $\\pi x^2=4\\pi h$."
+    },
+    {
+     "x": "Khi mực nước cao $h$ dm, lượng nước trong bát là $4\\pi h^2$ lít.",
+     "a": false,
+     "why": "$V=\\displaystyle\\int_0^h4\\pi y\\,dy=2\\pi h^2$ (lít)."
+    },
+    {
+     "x": "Sau 4 phút, mực nước cao 4 dm.",
+     "a": true,
+     "why": "$2\\pi h^2=8\\pi t$ nên $h=2\\sqrt t$. Với $t=4$ thì $h=4$."
+    },
+    {
+     "x": "Đúng lúc 4 phút, mực nước dâng lên với tốc độ 1 dm/phút.",
+     "a": false,
+     "why": "$h^\\prime(t)=\\dfrac1{\\sqrt t}$ nên $h^\\prime(4)=\\dfrac12$. Tốc độ 1 dm/phút là tốc độ trung bình trong 4 phút đầu."
+    }
+   ],
+   "hint": "Diện tích mặt nước cho em thể tích (lấy tích phân theo $h$), thể tích cho em quan hệ giữa $h$ và $t$.",
+   "alt": "Kiểm tra nhanh: tốc độ dâng bằng tốc độ rót chia diện tích mặt nước, $\\dfrac{8\\pi}{4\\pi\\cdot4}=0{,}5$."
+  },
+  {
+   "id": "thpt-moi-1-tln1",
+   "t": "sa",
+   "topic": "Hình học không gian",
+   "dang": "11:26.9",
+   "tenDang": "Dây đèn quấn quanh mặt nón, đoạn đi xuống",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một cây thông trang trí có dạng hình nón đỉnh $S$ với bán kính đáy 1 m, đường sinh 4 m. Điểm $A$ nằm trên đường tròn đáy, điểm $B$ nằm trên đường sinh $SA$ và cách đỉnh 3 m. Người ta quấn một dây đèn sát mặt nón từ $A$ đúng một vòng rồi đến $B$, sao cho dây ngắn nhất (hình vẽ). Tính từ $A$, dây đi lên đến chỗ cao nhất rồi đi xuống $B$. Phần dây đi xuống dài bao nhiêu mét?",
+   "fig": "<svg viewBox=\"0 0 280 250\" width=\"280\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M45.0 205.0 L45.1 206.0 L45.4 207.1 L45.8 208.1 L46.4 209.2 L47.3 210.2 L48.2 211.2 L49.4 212.2 L50.7 213.2 L52.2 214.2 L53.9 215.1 L55.7 216.1 L57.7 217.0 L59.9 217.9 L62.2 218.8 L64.6 219.6 L67.2 220.4 L70.0 221.2 L72.8 222.0 L75.8 222.7 L78.9 223.4 L82.2 224.0 L85.5 224.7 L89.0 225.2 L92.5 225.8 L96.1 226.3 L99.9 226.8 L103.6 227.2 L107.5 227.6 L111.4 227.9 L115.4 228.2 L119.4 228.4 L123.5 228.6 L127.6 228.8 L131.7 228.9 L135.9 229.0 L140.0 229.0 L144.1 229.0 L148.3 228.9 L152.4 228.8 L156.5 228.6 L160.6 228.4 L164.6 228.2 L168.6 227.9 L172.5 227.6 L176.4 227.2 L180.1 226.8 L183.9 226.3 L187.5 225.8 L191.0 225.2 L194.5 224.7 L197.8 224.0 L201.1 223.4 L204.2 222.7 L207.2 222.0 L210.0 221.2 L212.8 220.4 L215.4 219.6 L217.8 218.8 L220.1 217.9 L222.3 217.0 L224.3 216.1 L226.1 215.1 L227.8 214.2 L229.3 213.2 L230.6 212.2 L231.8 211.2 L232.7 210.2 L233.6 209.2 L234.2 208.1 L234.6 207.1 L234.9 206.0 L235.0 205.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M235.0 205.0 L234.9 204.0 L234.6 202.9 L234.2 201.9 L233.6 200.8 L232.7 199.8 L231.8 198.8 L230.6 197.8 L229.3 196.8 L227.8 195.8 L226.1 194.9 L224.3 193.9 L222.3 193.0 L220.1 192.1 L217.8 191.2 L215.4 190.4 L212.8 189.6 L210.0 188.8 L207.2 188.0 L204.2 187.3 L201.1 186.6 L197.8 186.0 L194.5 185.3 L191.0 184.8 L187.5 184.2 L183.9 183.7 L180.1 183.2 L176.4 182.8 L172.5 182.4 L168.6 182.1 L164.6 181.8 L160.6 181.6 L156.5 181.4 L152.4 181.2 L148.3 181.1 L144.1 181.0 L140.0 181.0 L135.9 181.0 L131.7 181.1 L127.6 181.2 L123.5 181.4 L119.4 181.6 L115.4 181.8 L111.4 182.1 L107.5 182.4 L103.6 182.8 L99.9 183.2 L96.1 183.7 L92.5 184.2 L89.0 184.8 L85.5 185.3 L82.2 186.0 L78.9 186.6 L75.8 187.3 L72.8 188.0 L70.0 188.8 L67.2 189.6 L64.6 190.4 L62.2 191.2 L59.9 192.1 L57.7 193.0 L55.7 193.9 L53.9 194.9 L52.2 195.8 L50.7 196.8 L49.4 197.8 L48.2 198.8 L47.3 199.8 L46.4 200.8 L45.8 201.9 L45.4 202.9 L45.1 204.0 L45.0 205.0\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"45.0\" y1=\"205.0\" x2=\"140.0\" y2=\"25.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"235.0\" y1=\"205.0\" x2=\"140.0\" y2=\"25.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"45.0\" cy=\"205.0\" r=\"3\" fill=\"currentColor\"/><circle cx=\"140.0\" cy=\"25.0\" r=\"3\" fill=\"currentColor\"/><circle cx=\"68.8\" cy=\"160.0\" r=\"3\" fill=\"currentColor\"/><text x=\"128.0\" y=\"20.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">S</text><text x=\"33.0\" y=\"212.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">A</text><text x=\"56.0\" y=\"156.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">B</text><path d=\"M45 205 C100 218 190 200 214 165\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M214 165 C190 128 110 130 68.75 160\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\" stroke-dasharray=\"5 4\"/></svg>",
+   "figAlt": "Hình nón đỉnh S, đường sinh SA, điểm B trên SA. Dây đèn đi từ A vòng quanh mặt nón đến B.",
+   "a": 1.8,
+   "hint": "Cắt mặt nón theo $SA$ rồi trải phẳng. Góc ở đỉnh của hình quạt bằng bao nhiêu?",
+   "steps": [
+    "Trải mặt nón được hình quạt bán kính 4, cung dài $2\\pi$ nên góc ở đỉnh là $\\dfrac{2\\pi}4=\\dfrac\\pi2$.",
+    "Dây ngắn nhất ứng với đoạn thẳng $AB$ của tam giác vuông tại $S$ có $SA=4$, $SB=3$, dài 5 m.",
+    "Chỗ cao nhất của dây là chỗ gần $S$ nhất, tức là chân đường cao $H$ kẻ từ $S$. Dây đi lên từ $A$ đến $H$ và đi xuống từ $H$ đến $B$.",
+    "$HB=\\dfrac{SB^2}{AB}=\\dfrac95=1{,}8$ (m). Đáp án: **1,8**."
+   ],
+   "alt": "$B$ cao hơn $A$ nhưng dây vẫn vượt lên trên $B$ rồi mới xuống. 5 m là cả sợi dây, 3,2 m là phần đi lên."
+  },
+  {
+   "id": "thpt-moi-1-tln2",
+   "t": "sa",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "12:5.3",
+   "tenDang": "Nhập hàng có giảm giá phần vượt và tiền xe",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một cửa hàng nhập $x$ thùng sữa ($x$ nguyên dương, $x\\le300$) với giá 200 nghìn đồng/thùng; từ thùng thứ 101 trở đi, mỗi thùng được giảm 20%. Mỗi chuyến xe chở được nhiều nhất 160 thùng và tốn 1,5 triệu đồng một chuyến. Để bán hết $x$ thùng, cửa hàng phải bán với giá $350-0{,}5x$ nghìn đồng/thùng. Cửa hàng nên nhập bao nhiêu thùng để lợi nhuận lớn nhất?",
+   "a": 160,
+   "hint": "Lập lợi nhuận riêng cho từng trường hợp: $x\\le100$, $100\\lt x\\le160$ và $x\\gt160$.",
+   "steps": [
+    "Khi $x\\le100$ (1 chuyến): $L=x(350-0{,}5x)-200x-1500=150x-0{,}5x^2-1500$, tăng trên đoạn này nên nhiều nhất là $L(100)=8500$ (nghìn đồng).",
+    "Khi $100\\lt x\\le160$ (1 chuyến): tiền hàng là $20000+160(x-100)=160x+4000$, $L=190x-0{,}5x^2-5500$, tăng khi $x\\lt190$ nên lớn nhất tại $x=160$: $L=12100$.",
+    "Khi $160\\lt x\\le300$ (2 chuyến): $L=190x-0{,}5x^2-7000$, lớn nhất tại $x=190$: $L=11050$.",
+    "So sánh: lợi nhuận lớn nhất khi nhập 160 thùng. Đáp án: **160**."
+   ],
+   "alt": "190 là đỉnh parabol nhưng phải thuê thêm một chuyến xe. 150 là đỉnh của công thức khi chưa giảm giá. Hàm nhiều công thức thì phải so các trường hợp với nhau."
+  },
+  {
+   "id": "thpt-moi-1-tln3",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "11:30.3",
+   "tenDang": "Chơi đến khi hơn nhau hai ván",
+   "muc": 3,
+   "thucTe": true,
+   "q": "An và Bình đấu cờ, ván nào cũng có người thắng. Mỗi ván An thắng với xác suất $0{,}6$ và các ván độc lập với nhau. Ai hơn đối thủ 2 ván trước thì thắng chung cuộc và trận đấu dừng lại. Xác suất An thắng chung cuộc bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?",
+   "a": 0.69,
+   "hint": "Xét từng cặp hai ván. Sau hai ván, hoặc có người thắng chung cuộc, hoặc hai bạn trở lại hoà.",
+   "steps": [
+    "Sau hai ván đầu: An thắng cả hai với xác suất $0{,}36$; Bình thắng cả hai với xác suất $0{,}16$; mỗi bạn thắng một ván với xác suất $2\\cdot0{,}6\\cdot0{,}4=0{,}48$, khi đó coi như chơi lại từ đầu.",
+    "Gọi $p$ là xác suất An thắng chung cuộc: $p=0{,}36+0{,}48p$.",
+    "$p=\\dfrac{0{,}36}{0{,}52}=\\dfrac9{13}\\approx0{,}69$. Đáp án: **0,69**."
+   ],
+   "alt": "Trận đấu có thể kéo dài nên không liệt kê hết được. Có thể tính bằng tổng cấp số nhân lùi vô hạn: $0{,}36\\left(1+0{,}48+0{,}48^2+\\dots\\right)=\\dfrac{0{,}36}{1-0{,}48}$."
+  },
+  {
+   "id": "thpt-moi-1-tln4",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12:13.8",
+   "tenDang": "Phần đất gần vòi nước hơn gần đường ống",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Khu vườn hình vuông $ABCD$ cạnh 40 m có một đường ống dẫn nước chạy dọc cạnh $AB$ và một vòi nước đặt tại trung điểm $M$ của cạnh $CD$. Mỗi cây trong vườn lấy nước từ đường ống hoặc từ vòi $M$, chỗ nào gần hơn thì lấy. Phần đất lấy nước từ vòi $M$ (phần tô màu) có diện tích bao nhiêu mét vuông (làm tròn kết quả đến hàng đơn vị)?",
+   "fig": "<svg viewBox=\"0 0 300 240\" width=\"300\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M60.0 215.0 L240.0 215.0 L240.0 35.0 L60.0 35.0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M60.0 102.5 L64.5 104.7 L69.0 106.8 L73.5 108.7 L78.0 110.6 L82.5 112.3 L87.0 114.0 L91.5 115.5 L96.0 116.9 L100.5 118.2 L105.0 119.4 L109.5 120.4 L114.0 121.4 L118.5 122.2 L123.0 123.0 L127.5 123.6 L132.0 124.1 L136.5 124.5 L141.0 124.8 L145.5 124.9 L150.0 125.0 L154.5 124.9 L159.0 124.8 L163.5 124.5 L168.0 124.1 L172.5 123.6 L177.0 123.0 L181.5 122.2 L186.0 121.4 L190.5 120.4 L195.0 119.4 L199.5 118.2 L204.0 116.9 L208.5 115.5 L213.0 114.0 L217.5 112.3 L222.0 110.6 L226.5 108.7 L231.0 106.8 L235.5 104.7 L240.0 102.5 L240.0 35.0 L60.0 35.0Z\" fill=\"rgba(36,83,216,.18)\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2\"/><circle cx=\"150.0\" cy=\"35.0\" r=\"4\" fill=\"currentColor\"/><text x=\"150.0\" y=\"26.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">M</text><text x=\"48.0\" y=\"221.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">A</text><text x=\"252.0\" y=\"221.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">B</text><text x=\"252.0\" y=\"39.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">C</text><text x=\"48.0\" y=\"39.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">D</text></svg>",
+   "figAlt": "Hình vuông ABCD, AB ở dưới, M là trung điểm cạnh CD ở trên. Phần phía trên một parabol được tô màu.",
+   "a": 733,
+   "hint": "Các điểm cách đều điểm $M$ và đường thẳng $AB$ nằm trên đường gì?",
+   "steps": [
+    "Chọn đơn vị 10 m, gốc toạ độ là trung điểm của $AB$, trục $Ox$ chứa $AB$. Khi đó $M(0;4)$.",
+    "Điểm $(x;y)$ cách đều $M$ và $AB$: $y^2=x^2+(y-4)^2$, suy ra $y=\\dfrac{x^2}8+2$ (parabol).",
+    "Phần đất gần đường ống hơn nằm dưới parabol: $\\displaystyle\\int_{-2}^2\\left(\\dfrac{x^2}8+2\\right)dx=\\dfrac{26}3$ (đơn vị diện tích).",
+    "Phần lấy nước từ $M$: $16-\\dfrac{26}3=\\dfrac{22}3$, mỗi đơn vị là 100 m² nên diện tích là $\\dfrac{2200}3\\approx733$ (m²). Đáp án: **733**."
+   ],
+   "alt": "Tính ra 867 là lấy nhầm phần gần đường ống. Đổi đơn vị diện tích phải nhân $10^2$, không phải nhân 10."
+  },
+  {
+   "id": "thpt-moi-1-tln5",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12:15.8",
+   "tenDang": "Bay xuống, trượt một đoạn cố định rồi bay lên",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Trong không gian $Oxyz$ (đơn vị: mét), mặt phẳng $(Oxy)$ là mặt đất. Một drone bay thẳng từ $A(0;0;6)$ xuống điểm $M$ trên mặt đất, chạy sát mặt đất theo hướng của vectơ $\\vec i=(1;0;0)$ một đoạn $MN=5$ m để quét mã, rồi bay thẳng từ $N$ lên $B(14;12;2)$. Tổng quãng đường drone đi ngắn nhất là bao nhiêu mét?",
+   "a": 22,
+   "hint": "Đoạn $MN$ không đổi. Hãy tịnh tiến $A$ theo $\\overrightarrow{MN}$ để ghép hai đoạn bay lại với nhau.",
+   "steps": [
+    "Lấy $A^\\prime(5;0;6)$ thì $\\overrightarrow{AA^\\prime}=\\overrightarrow{MN}$, tứ giác $AMNA^\\prime$ là hình bình hành nên $AM=A^\\prime N$.",
+    "Gọi $B^\\prime(14;12;-2)$ đối xứng với $B$ qua $(Oxy)$: $AM+NB=A^\\prime N+NB^\\prime\\ge A^\\prime B^\\prime$.",
+    "$A^\\prime B^\\prime=\\sqrt{9^2+12^2+(-8)^2}=\\sqrt{289}=17$.",
+    "Quãng đường ngắn nhất: $17+5=22$ (m). Đáp án: **22**."
+   ],
+   "alt": "$A$ và $B$ cùng phía với mặt đất nên phải lấy đối xứng. Nhớ cộng lại đoạn 5 m ở bước cuối."
+  },
+  {
+   "id": "thpt-moi-1-tln6",
+   "t": "sa",
+   "topic": "Tổ hợp – nhị thức",
+   "dang": "10:24.8",
+   "tenDang": "Hoán vị có đúng hai em lấy đúng mũ",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Sáu bạn để sáu chiếc mũ bảo hiểm giống hệt nhau trên giá. Lúc ra về, mỗi bạn lấy ngẫu nhiên một chiếc. Xác suất có đúng hai bạn lấy được mũ của mình bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?",
+   "a": 0.19,
+   "hint": "Chọn hai bạn lấy đúng trước. Bốn bạn còn lại đều phải lấy sai, đếm bằng cách nào?",
+   "steps": [
+    "Có $6!=720$ cách lấy mũ.",
+    "Chọn hai bạn lấy đúng: $C_6^2=15$ cách.",
+    "Bốn bạn còn lại đều lấy sai: $4!-C_4^1\\cdot3!+C_4^2\\cdot2!-C_4^3\\cdot1!+1=24-24+12-4+1=9$ cách.",
+    "Xác suất: $\\dfrac{15\\cdot9}{720}=\\dfrac3{16}\\approx0{,}19$. Đáp án: **0,19**."
+   ],
+   "alt": "Lấy $15\\cdot4!$ là tính cả trường hợp có nhiều hơn hai bạn lấy đúng. Chữ \"đúng hai\" buộc bốn bạn kia đều sai."
+  }
+ ]
+}
