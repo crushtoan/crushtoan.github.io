@@ -323,6 +323,7 @@ Học sinh tìm trường theo tên, mã hoặc ngành, xem chỉ tiêu, phươn
 
 - Toàn bộ số liệu nằm trong `tuyen-sinh/du-lieu.json`, sửa tệp đó là web đổi theo, không phải sửa `index.html`. Sửa xong chạy `node scripts/kiem-tuyen-sinh.mjs` để kiểm lỗi.
 - Mỗi trường có `n27` (tin năm 2027: `tt` là dự kiến hay đã thông báo, `ct` là chỉ tiêu, `pt` là phương thức, `ghi` là ghi chú). Chưa có tin thì để `null`, web tự ghi là chưa có.
+- **Trường có nhiều cơ sở:** chỉ tiêu và phương thức có thể khác nhau (như Ngoại thương Hà Nội, TP.HCM, Quảng Ninh), nên phải tra riêng từng cơ sở và ghi vào `cs` trong `n27`: `n` là tên cơ sở, `c` là chỗ khác nhau. Con số tính chung cả trường thì ghi rõ là tính chung. Chưa thấy số riêng thì ghi chưa thấy, không lấy số cả trường gán cho một cơ sở. Phương thức chỉ dùng cho một số chương trình thì ghi rõ trong câu phương thức.
 - Mỗi trường phải có ít nhất một nguồn trong `nguon` và ngày xem gần nhất trong `ngay`. Đổi số liệu thì đổi cả nguồn, `ngay` và `capNhat` ở đầu tệp.
 - Trong `nganh`: `th` tổ hợp, `d` điểm chuẩn 2026, `hb` điểm học bạ, `tsa` điểm TSA, `d25` điểm chuẩn 2025, `ct` chỉ tiêu 2026. Trường tính theo thang 100 thì thêm `"thang": 100`.
 - Điểm chuẩn các trường thuộc ĐH Đà Nẵng lấy từ trang tuyển sinh chính thức. Điểm chuẩn các trường khác lấy từ trang tổng hợp, có ghi nguồn ở cuối trang từng trường.
