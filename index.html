@@ -2081,6 +2081,8 @@ const giaiCau = nd => nd.map(t=>/^<(img|table)/.test(t)?`<div class="qfig anhde"
 const laTN = c => c.loai==='tn';
 const tnTrong = c => laTN(c) ? c.tn.map(x=>x.kieu==='dungsai'?[null,null,null,null]:null) : null;
 const tnXong = a => Array.isArray(a) ? a.every(v=>v!==null) : a!==null && String(a).trim()!=='';
+// Lạng Sơn in sẵn "Câu 1. Trắc nghiệm" ở dòng đầu, nên đầu thẻ không ghi "Câu 1" lần nữa
+const tenThe = (c,k) => laTN(c) && c.nhan && c.de.some(t=>t.startsWith(`<b>${c.nhan}.`)) ? 'Trắc nghiệm' : tenPhan(c,k);
 const tenPhan = (c,k) => c.nhan || (laTN(c) ? 'Phần trắc nghiệm' : `Câu ${k+1}`);
 const tnDe = x => `${x.dan?`<div class="chung">${giaiCau(x.dan)}</div>`:''}${giaiCau(x.hoi)}`;
 const tnDem = k => { const a = bai.chon[k]; return `${a.filter(tnXong).length}/${a.length} câu đã làm`; };
@@ -2138,7 +2140,7 @@ function renderBai(){
   </div>
   <div class="detl">
     <p class="small muted" style="margin:12px 4px">${e.cau.some(laTN)?`Phần trắc nghiệm em bấm chọn ngay trên trang, máy tự chấm.${tuLuan?' Phần tự luận em':''}`:'Em'}${tuLuan?' làm ra giấy như thi thật, mỗi câu nên viết sang phần giấy riêng. Làm xong thì chụp ảnh từng câu ở cuối trang.':''}${laKhach()?' Em chưa đăng nhập: điểm bài này được gửi cho thầy Hoàng, không kèm tên.':''}</p>
-    ${e.cau.map((c,k)=>`${phanDe(c)}<div class="card caude" id="cau${k}"><div class="nm">${tenPhan(c,k)} <span class="meta">(${diemGhi(c,c.diem)})${laTN(c)?` · <span id="tndem${k}">${tnDem(k)}</span>`:''}</span></div>${deCau(c)}${laTN(c)?tnCau(c,k):''}</div>`).join('')}
+    ${e.cau.map((c,k)=>`${phanDe(c)}<div class="card caude" id="cau${k}"><div class="nm">${tenThe(c,k)} <span class="meta">(${diemGhi(c,c.diem)})${laTN(c)?` · <span id="tndem${k}">${tnDem(k)}</span>`:''}</span></div>${deCau(c)}${laTN(c)?tnCau(c,k):''}</div>`).join('')}
     <p class="small muted" style="margin:0 4px 12px">Đề chính thức, gõ lại nguyên văn từ bản chụp hoặc bản đăng công khai. Hình cắt từ đề hoặc được vẽ lại nên có thể khác hình gốc đôi chút.${e.ghi?' '+e.ghi:''}</p>
     <div class="card" id="nopanh">${tuLuan?`<h2>Nộp ảnh bài làm</h2>
       <p class="small muted" style="margin:0 0 6px">Chụp thẳng, đủ sáng, rõ chữ. Mỗi câu tối đa ${TOI_DA_ANH} ảnh. Trang nào có bài của hai câu thì thêm vào cả hai câu.</p>
