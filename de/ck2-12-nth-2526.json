@@ -1,0 +1,578 @@
+{
+ "id": "ck2-12-nth-2526",
+ "kind": "ck",
+ "grade": 12,
+ "ki": 2,
+ "color": "#a21caf",
+ "title": "CK2 Toán 12 – THPT Núi Thành 2025–2026",
+ "sub": "Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Núi Thành, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "1001",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án và điểm từng bước tự luận theo hướng dẫn chấm của trường, đã tự giải lại và khớp hết. Đề chỉ ghi điểm phần tự luận (mỗi câu 1 điểm); ba phần đầu chia 3 – 2 – 2 theo thang của Bộ."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ck2-12-nth-2526-tn1",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Công thức khoảng cách từ điểm đến mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ khoảng cách từ điểm $A(x_0;y_0;z_0)$ đến mặt phẳng $(α)\\colon ax+by+cz+d=0$ là",
+   "o": [
+    "$d(A,(α))=\\dfrac{|ax_0+by_0+cz_0+d|}{\\sqrt{a^2+b^2+c^2}}.$",
+    "$d(A,(α))=\\dfrac{|ax_0+by_0+cz_0+d|}{\\sqrt{x_0^2+y_0^2+z_0^2}}.$",
+    "$d(A,(α))=\\dfrac{|ax_0+by_0+cz_0+d|}{a^2+b^2+c^2}.$",
+    "$d(A,(α))=\\dfrac{|ax_0+by_0+cz_0+d|}{\\sqrt{a+b+c}}.$"
+   ],
+   "a": 0,
+   "hint": "Mẫu số là độ dài vectơ pháp tuyến $(a;b;c).$",
+   "steps": [
+    "$d(A,(α))=\\dfrac{|ax_0+by_0+cz_0+d|}{\\sqrt{a^2+b^2+c^2}}.$ Chọn **A**."
+   ],
+   "alt": "Ba phương án còn lại sai ở mẫu số: lấy độ dài $\\overrightarrow{OA}$ (B), quên căn (C), quên bình phương (D)."
+  },
+  {
+   "id": "ck2-12-nth-2526-tn2",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Tính chất của nguyên hàm: chọn mệnh đề sai",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $f(x),$ $g(x)$ là hai hàm số xác định và liên tục trên tập $K.$ Trong các mệnh đề sau, mệnh đề nào <b>sai</b>?",
+   "o": [
+    "$\\int[2+f(x)]\\,dx=\\int2\\,dx+\\int f(x)\\,dx.$",
+    "$\\int2f(x)\\,dx=\\int2\\,dx\\cdot\\int f(x)\\,dx.$",
+    "$\\int[f(x)+g(x)]\\,dx=\\int f(x)\\,dx+\\int g(x)\\,dx.$",
+    "$\\int[f(x)-g(x)]\\,dx=\\int f(x)\\,dx-\\int g(x)\\,dx.$"
+   ],
+   "a": 1,
+   "hint": "Nguyên hàm có tính chất tách tổng, hiệu và đưa hằng số ra ngoài, nhưng không tách được tích.",
+   "steps": [
+    "A, C, D đúng theo tính chất nguyên hàm của tổng, hiệu.",
+    "Đúng phải là $\\int2f(x)\\,dx=2\\int f(x)\\,dx,$ nên B sai. Chọn **B**."
+   ],
+   "alt": "Thử với ${f(x)=1}{:}$ vế trái B là ${2x+C},$ vế phải là tích $(2x+C_1)(x+C_2),$ có chứa $x^2.$"
+  },
+  {
+   "id": "ck2-12-nth-2526-tn3",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Phương trình mặt phẳng qua một điểm, biết vectơ pháp tuyến",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ mặt phẳng đi qua điểm $M(1;2;3)$ và có một vectơ pháp tuyến ${\\vec n=(4;5;6)}$ có phương trình là",
+   "o": [
+    "$1(x-4)+2(y-5)+3(z-6)=0.$",
+    "$4(x-1)+5(y-2)+6(z-3)=0.$",
+    "$1(x+4)+2(y+5)+3(z+6)=0.$",
+    "$4(x+1)+5(y+2)+6(z+3)=0.$"
+   ],
+   "a": 1,
+   "hint": "Mặt phẳng qua $M(x_0;y_0;z_0),$ pháp tuyến $(a;b;c){:}$ $a(x-x_0)+b(y-y_0)+c(z-z_0)=0.$",
+   "steps": [
+    "Hệ số là toạ độ của $\\vec n,$ số trừ trong ngoặc là toạ độ của $M{:}$ $4(x-1)+5(y-2)+6(z-3)=0.$ Chọn **B**."
+   ],
+   "alt": "Phương án A đổi vai trò điểm và vectơ; D sai dấu trong ngoặc."
+  },
+  {
+   "id": "ck2-12-nth-2526-tn4",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Điểm thuộc đường thẳng cho bởi phương trình chính tắc",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho đường thẳng $d\\colon\\dfrac{x-2}1=\\dfrac{y-1}{-2}=\\dfrac{z+1}3.$ Điểm nào sau đây thuộc đường thẳng $d?$",
+   "o": [
+    "$N(1;-2;3).$",
+    "$M(-2;-1;1).$",
+    "$P(2;1;-1).$",
+    "$Q(2;1;1).$"
+   ],
+   "a": 2,
+   "hint": "Thay toạ độ điểm vào, ba tỉ số phải bằng nhau.",
+   "steps": [
+    "Với $P(2;1;-1){:}$ $\\dfrac01=\\dfrac0{-2}=\\dfrac03=0,$ nên ${P\\in d}.$",
+    "Với $N(1;-2;3){:}$ $\\dfrac{-1}1=-1$ nhưng $\\dfrac{-3}{-2}=\\dfrac32,$ nên $N∉d.$ $M,$ $Q$ cũng không thoả. Chọn **C**."
+   ],
+   "alt": "$(1;-2;3)$ là vectơ chỉ phương (đọc ở mẫu số), không phải một điểm của $d.$ Điểm đọc ở tử số là $(2;1;-1).$"
+  },
+  {
+   "id": "ck2-12-nth-2526-tn5",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Định nghĩa tích phân qua nguyên hàm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $f(x)$ là hàm số liên tục trên đoạn $[1;2].$ Biết $F(x)$ là một nguyên hàm của $f(x)$ trên đoạn $[1;2].$ Khẳng định nào sau đây đúng?",
+   "o": [
+    "$\\int_1^2F(x)\\,dx=f(2)-f(1).$",
+    "$\\int_1^2f(x)\\,dx=F(2)+F(1).$",
+    "$\\int_1^2f(x)\\,dx=F(2)-F(1).$",
+    "$\\int_1^2f(x)\\,dx=F(1)-F(2).$"
+   ],
+   "a": 2,
+   "hint": "$\\int_a^bf(x)\\,dx=F(b)-F(a){:}$ cận trên trừ cận dưới.",
+   "steps": [
+    "$\\int_1^2f(x)\\,dx=F(x)\\Big|_1^2=F(2)-F(1).$ Chọn **C**."
+   ],
+   "alt": "D là trừ ngược; B là cộng; A lẫn vai trò của $F$ và $f.$"
+  },
+  {
+   "id": "ck2-12-nth-2526-tn6",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Định nghĩa nguyên hàm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $F(x)$ là một nguyên hàm của hàm số $f(x)$ trên tập $K.$ Khẳng định nào sau đây đúng?",
+   "o": [
+    "$\\int F(x)\\,dx=f(x)+C,$ ${∀x\\in K}.$",
+    "${f(x)=F(x)+C},$ ${∀x\\in K}.$",
+    "$\\int f(x)\\,dx=F(x)+C,$ ${∀x\\in K}.$",
+    "${f'(x)=F(x)},$ ${∀x\\in K}.$"
+   ],
+   "a": 2,
+   "hint": "$F$ là nguyên hàm của $f$ khi ${F'(x)=f(x)};$ khi đó họ nguyên hàm là ${F(x)+C}.$",
+   "steps": [
+    "${F'(x)=f(x)}$ nên $\\int f(x)\\,dx=F(x)+C.$ Chọn **C**."
+   ],
+   "alt": "D viết ngược: đúng phải là ${F'(x)=f(x)}.$"
+  },
+  {
+   "id": "ck2-12-nth-2526-tn7",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B16",
+   "tenDang": "Công thức côsin góc giữa hai đường thẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho hai đường thẳng $Δ$ và $Δ'$ tương ứng có vectơ chỉ phương ${\\vec u=(a;b;c)},$ ${\\vec u'=(a';b';c')}.$ Khi đó, $\\cos(Δ,Δ')$ bằng",
+   "o": [
+    "$\\footnotesize\\dfrac{|aa'-bb'+cc'|}{\\sqrt{a^2+b^2+c^2}\\cdot\\sqrt{a'^2+b'^2+c'^2}}.$",
+    "$\\footnotesize\\dfrac{|aa'+bb'+cc'|}{\\sqrt{a^2+b^2+c^2}\\cdot\\sqrt{a'^2+b'^2+c'^2}}.$",
+    "$\\footnotesize\\dfrac{|aa'-bb'+cc'|}{\\sqrt{a^2+b^2+c^2}+\\sqrt{a'^2+b'^2+c'^2}}.$",
+    "$\\footnotesize\\dfrac{|aa'+bb'+cc'|}{\\sqrt{a^2+b^2+c^2}+\\sqrt{a'^2+b'^2+c'^2}}.$"
+   ],
+   "a": 1,
+   "hint": "$\\cos(Δ,Δ')=\\dfrac{|\\vec u\\cdot\\vec u'|}{|\\vec u|\\cdot|\\vec u'|}.$",
+   "steps": [
+    "Tử số là trị tuyệt đối của tích vô hướng $aa'+bb'+cc',$ mẫu số là tích hai độ dài: phương án B. Chọn **B**."
+   ],
+   "alt": "C, D lấy tổng hai độ dài; A sai dấu ở $bb'.$"
+  },
+  {
+   "id": "ck2-12-nth-2526-tn8",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Công thức thể tích khối tròn xoay",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ liên tục, nhận giá trị không âm trên đoạn $[a;b].$ Xét hình phẳng $(H)$ giới hạn bởi đồ thị hàm số ${y=f(x)},$ trục hoành và hai đường thẳng ${x=a},$ ${x=b}.$ Thể tích khối tròn xoay tạo thành khi quay $(H)$ quanh trục $Ox$ được tính theo công thức nào dưới đây?",
+   "o": [
+    "$V=π\\int_a^bf(x^2)\\,dx.$",
+    "$V=π\\int_a^bf^2(x)\\,dx.$",
+    "$V=π\\int_a^b|f(x)|\\,dx.$",
+    "$V=π^2\\int_a^bf(x)\\,dx.$"
+   ],
+   "a": 1,
+   "hint": "Mỗi lát cắt vuông góc với $Ox$ là hình tròn bán kính $f(x),$ diện tích $πf^2(x).$",
+   "steps": [
+    "$V=π\\int_a^bf^2(x)\\,dx.$ Chọn **B**."
+   ],
+   "alt": "A bình phương biến $x$ thay vì bình phương $f(x);$ C là công thức diện tích nhân thêm $π.$"
+  },
+  {
+   "id": "ck2-12-nth-2526-tn9",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Phương trình chính tắc của đường thẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho đường thẳng $d$ đi qua điểm $A(x_0;y_0;z_0)$ và có vectơ chỉ phương ${\\vec u=(a;b;c)}$ với ${abc\\ne0}$ thì $d$ có phương trình chính tắc là",
+   "o": [
+    "$\\dfrac{x-a}{x_0}=\\dfrac{y-b}{y_0}=\\dfrac{z-c}{z_0}.$",
+    "$\\dfrac{x-x_0}a+\\dfrac{y-y_0}b+\\dfrac{z-z_0}c=0.$",
+    "$\\dfrac{x-x_0}a=\\dfrac{y-y_0}b=\\dfrac{z-z_0}c.$",
+    "$\\dfrac{x+x_0}a=\\dfrac{y+y_0}b=\\dfrac{z+z_0}c.$"
+   ],
+   "a": 2,
+   "hint": "Tử số chứa toạ độ điểm (dấu trừ), mẫu số là toạ độ vectơ chỉ phương.",
+   "steps": [
+    "$d\\colon\\dfrac{x-x_0}a=\\dfrac{y-y_0}b=\\dfrac{z-z_0}c.$ Chọn **C**."
+   ],
+   "alt": "B có dạng tổng bằng 0 nên là phương trình mặt phẳng, không phải đường thẳng."
+  },
+  {
+   "id": "ck2-12-nth-2526-tn10",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Hai mặt phẳng song song",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ mặt phẳng $(P)\\colon x-3y+2z-1=0$ song song với mặt phẳng nào sau đây?",
+   "o": [
+    "$(P_3)\\colon x-y-2z+1=0.$",
+    "$(P_2)\\colon x-3y+4z-2=0.$",
+    "$(P_1)\\colon2x-6y+4z-2=0.$",
+    "$(P_4)\\colon-2x+6y-4z-1=0.$"
+   ],
+   "a": 3,
+   "hint": "Hai mặt phẳng song song khi các hệ số $a,$ $b,$ $c$ tỉ lệ nhưng hệ số tự do không cùng tỉ lệ đó.",
+   "steps": [
+    "$(P_4){:}$ $\\dfrac{-2}1=\\dfrac6{-3}=\\dfrac{-4}2=-2$ nhưng $\\dfrac{-1}{-1}=1\\ne-2,$ nên ${(P_4)\\parallel(P)}.$",
+    "$(P_1){:}$ $2x-6y+4z-2=0$ chính là $2(x-3y+2z-1)=0,$ trùng với $(P).$ Chọn **D**."
+   ],
+   "alt": "Bẫy ở C: hệ số tỉ lệ cả bốn số thì hai mặt phẳng trùng nhau, không song song."
+  },
+  {
+   "id": "ck2-12-nth-2526-tn11",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Vectơ không phải vectơ chỉ phương",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho đường thẳng $d\\colon\\begin{cases}x=3+t\\\\y=1-2t\\\\z=2+3t\\end{cases}\\!.$ Vectơ nào dưới đây <b>không</b> phải là một vectơ chỉ phương của đường thẳng $d?$",
+   "o": [
+    "${\\vec{u_1}=(1;-2;3)}.$",
+    "${\\vec{u_4}=(3;1;2)}.$",
+    "$\\vec{u_2}=(-1;2;-3).$",
+    "${\\vec{u_3}=(2;-4;6)}.$"
+   ],
+   "a": 1,
+   "hint": "Vectơ chỉ phương là hệ số của $t{:}$ $(1;-2;3),$ và mọi vectơ khác $\\vec0$ cùng phương với nó.",
+   "steps": [
+    "$(-1;2;-3)$ và $(2;-4;6)$ đều cùng phương với $(1;-2;3).$",
+    "$(3;1;2)$ là toạ độ điểm ứng với ${t=0},$ không cùng phương với $(1;-2;3).$ Chọn **B**."
+   ],
+   "alt": "Đừng lấy các số hạng tự do $(3;1;2)$ làm vectơ chỉ phương."
+  },
+  {
+   "id": "ck2-12-nth-2526-tn12",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Phương trình tham số của đường thẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ phương trình tham số của đường thẳng đi qua điểm $M(2;1;-3)$ và có vectơ chỉ phương ${\\vec u=(1;-2;3)}$ là",
+   "o": [
+    "$\\begin{cases}x=2+t\\\\y=1-2t\\\\z=-3+3t\\end{cases}\\!.$",
+    "$\\begin{cases}x=2+t\\\\y=1+2t\\\\z=-3-3t\\end{cases}\\!.$",
+    "$\\begin{cases}x=2+t\\\\y=1-2t\\\\z=-3-3t\\end{cases}\\!.$",
+    "$\\begin{cases}x=1+2t\\\\y=-2+t\\\\z=3-3t\\end{cases}\\!.$"
+   ],
+   "a": 0,
+   "hint": "${x=x_0+at},$ ${y=y_0+bt},$ ${z=z_0+ct}.$",
+   "steps": [
+    "${x=2+t},$ ${y=1-2t},$ ${z=-3+3t}.$ Chọn **A**."
+   ],
+   "alt": "D đổi vai trò điểm và vectơ chỉ phương."
+  },
+  {
+   "id": "ck2-12-nth-2526-ds1",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Vectơ pháp tuyến, khoảng cách và mặt phẳng vuông góc",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho mặt phẳng $(α)\\colon x+2y-2z+3=0.$",
+   "s": [
+    {
+     "x": "Mặt phẳng $(α)$ có một vectơ pháp tuyến là ${\\vec{n_α}=(0;2;-2)}.$",
+     "a": false,
+     "why": "Vectơ pháp tuyến là $(1;2;-2);$ $(0;2;-2)$ không cùng phương với nó."
+    },
+    {
+     "x": "Khoảng cách từ điểm $N(1;0;-1)$ đến mặt phẳng $(α)$ bằng $2.$",
+     "a": true,
+     "why": "$d=\\dfrac{|1+0+2+3|}{\\sqrt{1+4+4}}=\\dfrac63=2.$"
+    },
+    {
+     "x": "Mặt phẳng $(α)$ không đi qua điểm $M(1;-2;0).$",
+     "a": false,
+     "why": "${1-4-0+3=0}$ nên ${M\\in(α)}.$"
+    },
+    {
+     "x": "Biết mặt phẳng $(β)$ chứa vectơ ${\\vec a=(2;1;2)}$ và vuông góc với mặt phẳng $(α).$ Khi đó mặt phẳng $(β)$ có một vectơ pháp tuyến là ${\\vec{n_β}=(-2;2;1)}.$",
+     "a": true,
+     "why": "$\\vec{n_β}$ vuông góc với cả $\\vec a$ và $\\vec{n_α}{:}$ $\\big[\\vec a,\\vec{n_α}\\big]=(-6;6;3)=3(-2;2;1).$"
+    }
+   ],
+   "hint": "Đọc vectơ pháp tuyến từ các hệ số của $x,$ $y,$ $z.$",
+   "alt": "Ý a: hệ số của $x$ là 1, không phải 0. Ý d kiểm tra nhanh: $(-2;2;1)\\cdot(2;1;2)=0$ và $(-2;2;1)\\cdot(1;2;-2)=0.$"
+  },
+  {
+   "id": "ck2-12-nth-2526-ds2",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Vectơ chỉ phương, điểm thuộc, đường song song, góc với trục Oz",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho đường thẳng $d\\colon\\begin{cases}x=2-t\\\\y=1+3t\\\\z=-1+t\\end{cases}$ ${(t\\in\\mathbb{R})}.$",
+   "s": [
+    {
+     "x": "Đường thẳng $d$ có một vectơ chỉ phương là ${\\vec u=(1;-3;-1)}.$",
+     "a": true,
+     "why": "$d$ có vectơ chỉ phương $(-1;3;1),$ và $(1;-3;-1)=-(-1;3;1)$ cùng phương."
+    },
+    {
+     "x": "Điểm $A(2;1;-1)$ thuộc đường thẳng $d.$",
+     "a": true,
+     "why": "Ứng với ${t=0}.$"
+    },
+    {
+     "x": "Đường thẳng $Δ$ đi qua điểm $B(3;-1;2)$ và song song với đường thẳng $d$ có phương trình chính tắc là $\\dfrac{x+3}{-1}=\\dfrac{y-1}3=\\dfrac{z+2}1.$",
+     "a": false,
+     "why": "Đường thẳng qua $B(3;-1;2)$ phải là $\\dfrac{x-3}{-1}=\\dfrac{y+1}3=\\dfrac{z-2}1.$ Phương trình trong đề đi qua điểm $(-3;1;-2).$"
+    },
+    {
+     "x": "Góc giữa đường thẳng $d$ và trục $Oz$ bằng $72^\\circ$ (kết quả làm tròn đến hàng đơn vị của độ).",
+     "a": true,
+     "why": "$\\cosφ=\\dfrac{|1|}{\\sqrt{1+9+1}}=\\dfrac1{\\sqrt{11}}$ nên ${φ\\approx72{,}45^\\circ\\approx72^\\circ}.$"
+    }
+   ],
+   "hint": "Vectơ chỉ phương là hệ số của $t;$ trục $Oz$ có vectơ chỉ phương ${\\vec k=(0;0;1)}.$",
+   "alt": "Ý c sai dấu toạ độ điểm trong tử số, lỗi rất hay gặp."
+  },
+  {
+   "id": "ck2-12-nth-2526-tln1",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Thể tích khối tròn xoay của hàm phân thức",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Thể tích của khối tròn xoay tạo thành khi quay hình phẳng giới hạn bởi đồ thị hàm số $y=4x+\\dfrac1{x^2},$ trục hoành và các đường thẳng ${x=1},$ ${x=2}$ quanh trục hoành bằng bao nhiêu (kết quả làm tròn đến hàng đơn vị)?",
+   "a": 136,
+   "hint": "Bình phương $y$ rồi tích phân từng số hạng.",
+   "steps": [
+    "$y^2=16x^2+\\dfrac8x+\\dfrac1{x^4}.$",
+    "$V=π\\int_1^2\\Big(16x^2+\\dfrac8x+\\dfrac1{x^4}\\Big)dx=π\\Big(\\dfrac{16x^3}3+8\\ln x-\\dfrac1{3x^3}\\Big)\\Big|_1^2.$",
+    "$=π\\Big(\\dfrac{112}3+8\\ln2+\\dfrac7{24}\\Big)\\approxπ\\cdot43{,}17\\approx135{,}62.$",
+    "Làm tròn: $136.$"
+   ],
+   "alt": "Số hạng giữa $2\\cdot4x\\cdot\\dfrac1{x^2}=\\dfrac8x$ cho ra $8\\ln x,$ hay bị quên khi bình phương."
+  },
+  {
+   "id": "ck2-12-nth-2526-tln2",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm thoả mãn điều kiện cho trước",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $F(x)$ là một nguyên hàm của hàm số $f(x)=\\sin x+2\\cos x$ và thoả mãn $F\\Big(\\dfracπ2\\Big)=3.$ Tính $F(π).$",
+   "a": 2,
+   "hint": "Tìm họ nguyên hàm, dùng điều kiện để tìm hằng số $C.$",
+   "steps": [
+    "$F(x)=-\\cos x+2\\sin x+C.$",
+    "$F\\Big(\\dfracπ2\\Big)=0+2+C=3$ nên ${C=1}.$",
+    "$F(π)=-\\cosπ+2\\sinπ+1=1+0+1=2.$"
+   ],
+   "alt": "Nguyên hàm của $\\sin x$ là $-\\cos x$ (có dấu trừ). Quên dấu này sẽ ra ${F(π)=0}.$"
+  },
+  {
+   "id": "ck2-12-nth-2526-tln3",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Đường thẳng qua một điểm, vuông góc với đường thẳng và song song với mặt phẳng",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho điểm $A(1;-2;3),$ $B(a;3;c),$ mặt phẳng $(P)\\colon x-3y+2z-5=0$ và đường thẳng $d\\colon\\dfrac{x-2}3=\\dfrac{y+1}2=\\dfrac{z+3}1.$ Khi đó, để đường thẳng $Δ$ đi qua hai điểm $A,$ $B$ đồng thời $Δ$ vuông góc với đường thẳng $d,$ song song với mặt phẳng $(P)$ thì ${a+c}$ bằng bao nhiêu?",
+   "a": 8,
+   "hint": "Vectơ chỉ phương của $Δ$ vuông góc với cả $\\vec{u_d}$ và $\\vec{n_P}.$",
+   "steps": [
+    "$\\vec{u_Δ}=\\big[\\vec{u_d},\\vec{n_P}\\big]=\\big[(3;2;1),(1;-3;2)\\big]=(7;-5;-11).$",
+    "$\\overrightarrow{AB}=(a-1;5;c-3)$ cùng phương với $(7;-5;-11){:}$ tỉ số ở toạ độ thứ hai là $\\dfrac5{-5}=-1,$ nên ${a-1=-7},$ ${c-3=11}.$",
+    "${a=-6},$ ${c=14},$ ${a+c=8}.$ ($A∉(P)$ vì ${1+6+6-5\\ne0},$ nên ${Δ\\parallel(P)}$ thật.)"
+   ],
+   "alt": "Tỉ số cố định đọc từ toạ độ $y$ (đã biết ${y_B=3}).$ Đừng giải $a,$ $c$ độc lập với tỉ số này."
+  },
+  {
+   "id": "ck2-12-nth-2526-tln4",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Khoảng cách từ điểm trên dây cáp đến mặt sân khấu nghiêng",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Sân khấu của một chương trình biểu diễn nghệ thuật như hình vẽ dưới đây. Mặt sân khấu là một phần của mặt phẳng nghiêng về phía khán giả. Biết $AB,$ $AD,$ $AH$ đôi một vuông góc nhau và ${AB=6}\\ \\mathrm{m},$ ${AD=8}\\ \\mathrm{m},$ ${AH=1}\\ \\mathrm{m}.$ Gọi $C$ là điểm sao cho $ABCD$ là hình chữ nhật. Khi đó mặt sân khấu là một phần của mặt phẳng đi qua 3 điểm $B,$ $C,$ $H.$ Tại điểm $D,$ người ta dựng một cột thẳng đứng $DE$ vuông góc với mặt đất, có chiều cao 8 m. Trong một buổi biểu diễn nghệ thuật, một nghệ sĩ ngồi trên ghế treo được gắn vào dây cáp thẳng nối từ điểm $B$ đến điểm $E$ và trượt dọc theo sợi dây này. Khi ghế di chuyển được $\\dfrac34$ quãng đường từ $B$ đến $E$ thì dừng lại tại điểm $M.$ Hãy tính khoảng cách từ điểm $M$ đến mặt sân khấu (kết quả làm tròn đến hàng phần mười của đơn vị mét).",
+   "fig": "<svg viewBox=\"0 0 340 212\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M96.7 71.5 L24 135.6 L222.7 135.6 L293.3 71.5Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"96.7\" y1=\"96\" x2=\"24\" y2=\"135.6\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"96.7\" y1=\"96\" x2=\"293.3\" y2=\"96\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"96.7\" y1=\"96\" x2=\"96.7\" y2=\"71.5\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"222.7\" y1=\"135.6\" x2=\"293.3\" y2=\"96\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"293.3\" y1=\"96\" x2=\"293.3\" y2=\"24\" stroke=\"currentColor\" stroke-width=\"2.6\"/><line x1=\"24\" y1=\"135.6\" x2=\"293.3\" y2=\"24\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"2.2\"/><circle cx=\"96.7\" cy=\"96\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"24\" cy=\"135.6\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"222.7\" cy=\"135.6\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"293.3\" cy=\"96\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"96.7\" cy=\"71.5\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"293.3\" cy=\"24\" r=\"2.6\" fill=\"currentColor\"/><text x=\"108.7\" y=\"94.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><text x=\"12\" y=\"143.9\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><text x=\"234.7\" y=\"146.9\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><text x=\"307.3\" y=\"103.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><text x=\"89.7\" y=\"65.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">H</text><text x=\"306.3\" y=\"29.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">E</text><circle cx=\"28\" cy=\"161.6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.45\"/><path d=\"M22 174.6 Q28 162.6 34 174.6Z\" fill=\"currentColor\" fill-opacity=\"0.45\"/><circle cx=\"40.4\" cy=\"162.6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.45\"/><path d=\"M34.4 175.6 Q40.4 163.6 46.4 175.6Z\" fill=\"currentColor\" fill-opacity=\"0.45\"/><circle cx=\"52.8\" cy=\"163.6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.45\"/><path d=\"M46.8 176.6 Q52.8 164.6 58.8 176.6Z\" fill=\"currentColor\" fill-opacity=\"0.45\"/><circle cx=\"65.2\" cy=\"164.6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.45\"/><path d=\"M59.2 177.6 Q65.2 165.6 71.2 177.6Z\" fill=\"currentColor\" fill-opacity=\"0.45\"/><circle cx=\"77.6\" cy=\"161.6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.45\"/><path d=\"M71.6 174.6 Q77.6 162.6 83.6 174.6Z\" fill=\"currentColor\" fill-opacity=\"0.45\"/><circle cx=\"90\" cy=\"162.6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.45\"/><path d=\"M84 175.6 Q90 163.6 96 175.6Z\" fill=\"currentColor\" fill-opacity=\"0.45\"/><circle cx=\"102.4\" cy=\"163.6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.45\"/><path d=\"M96.4 176.6 Q102.4 164.6 108.4 176.6Z\" fill=\"currentColor\" fill-opacity=\"0.45\"/><circle cx=\"114.8\" cy=\"164.6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.45\"/><path d=\"M108.8 177.6 Q114.8 165.6 120.8 177.6Z\" fill=\"currentColor\" fill-opacity=\"0.45\"/><circle cx=\"127.2\" cy=\"161.6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.45\"/><path d=\"M121.2 174.6 Q127.2 162.6 133.2 174.6Z\" fill=\"currentColor\" fill-opacity=\"0.45\"/><circle cx=\"139.6\" cy=\"162.6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.45\"/><path d=\"M133.6 175.6 Q139.6 163.6 145.6 175.6Z\" fill=\"currentColor\" fill-opacity=\"0.45\"/><circle cx=\"152\" cy=\"163.6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.45\"/><path d=\"M146 176.6 Q152 164.6 158 176.6Z\" fill=\"currentColor\" fill-opacity=\"0.45\"/><circle cx=\"164.4\" cy=\"164.6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.45\"/><path d=\"M158.4 177.6 Q164.4 165.6 170.4 177.6Z\" fill=\"currentColor\" fill-opacity=\"0.45\"/><circle cx=\"176.8\" cy=\"161.6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.45\"/><path d=\"M170.8 174.6 Q176.8 162.6 182.8 174.6Z\" fill=\"currentColor\" fill-opacity=\"0.45\"/><circle cx=\"189.2\" cy=\"162.6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.45\"/><path d=\"M183.2 175.6 Q189.2 163.6 195.2 175.6Z\" fill=\"currentColor\" fill-opacity=\"0.45\"/><circle cx=\"201.6\" cy=\"163.6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.45\"/><path d=\"M195.6 176.6 Q201.6 164.6 207.6 176.6Z\" fill=\"currentColor\" fill-opacity=\"0.45\"/><circle cx=\"214\" cy=\"164.6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.45\"/><path d=\"M208 177.6 Q214 165.6 220 177.6Z\" fill=\"currentColor\" fill-opacity=\"0.45\"/><circle cx=\"226.4\" cy=\"161.6\" r=\"4\" fill=\"currentColor\" fill-opacity=\"0.45\"/><path d=\"M220.4 174.6 Q226.4 162.6 232.4 174.6Z\" fill=\"currentColor\" fill-opacity=\"0.45\"/></svg>",
+   "figAlt": "Hình hộp chữ nhật dẹt ABCD (đáy) với A ở góc trong, B góc trước trái, C góc trước phải, D góc sau phải; H nằm thẳng trên A (AH ngắn). Mặt sân khấu nghiêng là hình chữ nhật HBCD' tô xám nối H với cạnh BC. Tại D có cột thẳng đứng DE cao; dây cáp thẳng nối B với E. Nét đứt: AB, AD, AH.",
+   "a": 5.2,
+   "hint": "Gắn hệ trục với gốc $A,$ ba trục theo $AB,$ $AD,$ $AH.$",
+   "steps": [
+    "$A(0;0;0),$ $B(6;0;0),$ $D(0;8;0),$ $H(0;0;1),$ $C(6;8;0),$ $E(0;8;8).$",
+    "$\\overrightarrow{BM}=\\dfrac34\\overrightarrow{BE}=\\dfrac34(-6;8;8)=(-4{,}5;6;6)$ nên $M(1{,}5;6;6).$",
+    "Mặt phẳng $(BCH){:}$ $\\dfrac x6+\\dfrac z1=1,$ tức là ${x+6z-6=0}.$",
+    "$d(M,(BCH))=\\dfrac{|1{,}5+36-6|}{\\sqrt{1+36}}=\\dfrac{31{,}5}{\\sqrt{37}}\\approx5{,}2$ (m)."
+   ],
+   "alt": "Mặt phẳng $(BCH)$ chứa $BC$ song song với trục $AD$ nên không có số hạng chứa $y.$ $M$ cách $B$ ba phần tư, không phải cách $E.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-12-nth-2526-tl1",
+   "t": "tl",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân đa thức và phương trình mặt phẳng",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Câu này gồm hai ý độc lập.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Tính tích phân $I=\\int_1^3(3x^5+1)\\,dx.$",
+     "diem": 0.5,
+     "dapAn": "${I=366}$",
+     "steps": [
+      "$I=\\Big(\\dfrac{x^6}2+x\\Big)\\Big|_1^3.$",
+      "$=\\Big(\\dfrac{729}2+3\\Big)-\\Big(\\dfrac12+1\\Big)=366.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 366,
+     "donVi": null
+    },
+    {
+     "nhan": "b",
+     "x": "Trong không gian $Oxyz,$ viết phương trình mặt phẳng $(P)$ đi qua điểm $M(3;-2;1)$ và có vectơ pháp tuyến ${\\vec n=(-2;1;3)}.$",
+     "diem": 0.5,
+     "dapAn": "$-2x+y+3z+5=0$",
+     "steps": [
+      "Phương trình: $-2(x-3)+(y+2)+3(z-1)=0.$",
+      "Thu gọn: $-2x+y+3z+5=0.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý a: nguyên hàm của $x^5$ là $\\dfrac{x^6}6,$ nhân 3 được $\\dfrac{x^6}2.$",
+   "alt": "Ý b: $-2\\cdot(-3)+2-3=5.$ Kiểm tra $M{:}$ $-6-2+3+5=0.$"
+  },
+  {
+   "id": "ck2-12-nth-2526-tl2",
+   "t": "tl",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Diện tích hình phẳng giữa parabol và đường thẳng",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Tính diện tích hình phẳng giới hạn bởi đồ thị các hàm số ${y={(x-3)^2}-4}$ và ${y=x-5}.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$S=\\dfrac92$",
+     "steps": [
+      "Phương trình hoành độ giao điểm: ${(x-3)^2}-4=x-5\\Leftrightarrow x^2-7x+10=0\\Leftrightarrow x=2$ hoặc ${x=5}.$",
+      "$S=\\int_2^5|x^2-7x+10|\\,dx=-\\int_2^5(x^2-7x+10)\\,dx.$",
+      "$S=-\\Big(\\dfrac{x^3}3-\\dfrac{7x^2}2+10x\\Big)\\Big|_2^5.$",
+      "$=-\\Big(\\dfrac{25}6-\\dfrac{26}3\\Big)=\\dfrac{27}6=\\dfrac92.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 4.5,
+     "donVi": null
+    }
+   ],
+   "hint": "Tìm hoành độ giao điểm làm cận, rồi tích phân trị tuyệt đối của hiệu.",
+   "alt": "Trên $(2;5)$ đường thẳng nằm trên parabol nên hiệu âm, phải đổi dấu. Kiểm tra nhanh bằng công thức $\\dfrac{|a|(x_2-x_1)^3}6=\\dfrac{27}6=\\dfrac92.$"
+  },
+  {
+   "id": "ck2-12-nth-2526-tl3",
+   "t": "tl",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Giao điểm tia nước với màn nước và khoảng cách",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Trong một công viên nước, người ta chọn hệ trục toạ độ $Oxyz$ thích hợp (mỗi đơn vị trên các trục toạ độ có độ dài 1 mét) để mô tả các vật thể trong không gian. Một vòi phun nước được đặt tại điểm $M(-2;3;1),$ phun tia nước theo hướng có vectơ chỉ phương ${\\vec u=(1;2;3)}.$ Biết rằng tia nước được xem như chuyển động theo một đường thẳng. Để phục vụ trình diễn, phía trước vòi phun có một màn nước dạng phẳng (được xem như một mặt phẳng) được mô tả bởi phương trình $(α)\\colon2x-3y+z+14=0.$ Gọi $N$ là điểm tia nước chạm vào màn nước. Hãy tính khoảng cách từ điểm đặt vòi phun đến điểm tia nước chạm vào màn nước (kết quả tính được làm tròn đến hàng phần mười của mét).",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "${MN\\approx7{,}5}\\ \\mathrm{m}$",
+     "steps": [
+      "Đường thẳng $d$ qua $M(-2;3;1),$ vectơ chỉ phương $(1;2;3){:}$ ${x=-2+t},$ ${y=3+2t},$ ${z=1+3t}.$",
+      "${N=d\\cap(α)}$ nên $N(-2+t;\\ 3+2t;\\ 1+3t).$",
+      "Thay vào $(α){:}$ $2(-2+t)-3(3+2t)+(1+3t)+14=0\\Leftrightarrow2-t=0\\Leftrightarrow t=2,$ nên $N(0;7;7).$",
+      "$MN=\\sqrt{2^2+4^2+6^2}=\\sqrt{56}\\approx7{,}5$ (m)."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 7.5,
+     "donVi": "m"
+    }
+   ],
+   "hint": "Viết phương trình tham số của tia nước rồi tìm giao điểm với mặt phẳng.",
+   "alt": "$MN=|t|\\cdot|\\vec u|=2\\sqrt{14},$ tính nhanh không cần toạ độ $N.$"
+  }
+ ]
+}

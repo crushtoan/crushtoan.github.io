@@ -1,0 +1,571 @@
+{
+ "id": "ck2-10-ddt-2526",
+ "kind": "ck",
+ "grade": 10,
+ "ki": 2,
+ "color": "#4338ca",
+ "title": "CK2 Toán 10 – THPT Đỗ Đăng Tuyển 2025–2026",
+ "sub": "Đề chính thức, mã 5101 · THPT Đỗ Đăng Tuyển, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Đỗ Đăng Tuyển, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "5101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án theo hướng dẫn chấm của trường, lời giải chi tiết do lớp học biên soạn và đã đối chiếu, khớp hết."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ck2-10-ddt-2526-tn1",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B25",
+   "tenDang": "Số số hạng trong khai triển nhị thức",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho biết số hạng tử trong khai triển nhị thức Newton ${(a+b)^4}.$",
+   "o": [
+    "$4.$",
+    "$5.$",
+    "$6.$",
+    "$7.$"
+   ],
+   "a": 1,
+   "hint": "${(a+b)^n}$ có ${n+1}$ số hạng.",
+   "steps": [
+    "${n=4}$ nên có $5$ số hạng: $a^4+4a^3b+6a^2b^2+4ab^3+b^4.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: trả lời bằng số mũ."
+  },
+  {
+   "id": "ck2-10-ddt-2526-tn2",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Nhận dạng phương trình chính tắc elip",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phương trình nào là phương trình chính tắc của elip?",
+   "o": [
+    "$\\dfrac{x^2}9+\\dfrac{y^2}4=-1.$",
+    "$\\dfrac{x^2}4+\\dfrac{y^2}5=-1.$",
+    "$\\dfrac x4+\\dfrac y5=1.$",
+    "$\\dfrac{x^2}9+\\dfrac{y^2}4=1.$"
+   ],
+   "a": 3,
+   "hint": "Elip chính tắc: $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1,$ ${a\\gt b\\gt0}.$",
+   "steps": [
+    "Chỉ D đúng dạng, với ${a^2=9\\gt b^2=4}.$ Chọn **D**."
+   ],
+   "alt": "A, B có vế trái dương mà vế phải âm, vô nghiệm; C là đường thẳng."
+  },
+  {
+   "id": "ck2-10-ddt-2526-tn3",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Công thức chỉnh hợp",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $k,$ $n$ là các số tự nhiên, ${1\\le k\\le n}.$ Số các chỉnh hợp chập $k$ của $n$ phần tử được tính bằng công thức",
+   "o": [
+    "$A_n^k=\\dfrac{n!}{k!(n-k)!}.$",
+    "$A_n^k=\\dfrac{n!}{(n-k)!}.$",
+    "$A_n^k=\\dfrac{n!}{n-k}.$",
+    "$A_n^k=\\dfrac{n!}{k!}.$"
+   ],
+   "a": 1,
+   "hint": "Chỉnh hợp có thứ tự: $A_n^k=n(n-1)…(n-k+1).$",
+   "steps": [
+    "$A_n^k=\\dfrac{n!}{(n-k)!}.$ Chọn **B**."
+   ],
+   "alt": "A là công thức tổ hợp $C_n^k.$"
+  },
+  {
+   "id": "ck2-10-ddt-2526-tn4",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Chỉnh hợp: chọn người vào các chức vụ khác nhau",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Lớp 10A có $40$ học sinh. Hỏi có bao nhiêu cách chọn $3$ học sinh để một học sinh giữ chức vụ Bí thư, một Phó bí thư và một Ủy viên? (Giả sử không có học sinh nào kiêm nhiệm hai chức vụ).",
+   "o": [
+    "$A_{40}^3.$",
+    "$40.$",
+    "$C_{40}^3.$",
+    "$3!.$"
+   ],
+   "a": 0,
+   "hint": "Ba chức vụ khác nhau nên thứ tự chọn có ý nghĩa.",
+   "steps": [
+    "Số cách là $A_{40}^3.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: dùng $C_{40}^3$ khi bỏ qua việc phân chức vụ."
+  },
+  {
+   "id": "ck2-10-ddt-2526-tn5",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B15",
+   "tenDang": "Tính giá trị hàm số",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${f(x)=x^2+x+1}.$ Kết quả nào sau đây đúng?",
+   "o": [
+    "${f(1)=4}.$",
+    "${f(1)=5}.$",
+    "${f(1)=2}.$",
+    "${f(1)=3}.$"
+   ],
+   "a": 3,
+   "hint": "Thay ${x=1}$ vào biểu thức.",
+   "steps": [
+    "$f(1)=1+1+1=3.$ Chọn **D**."
+   ],
+   "alt": "Kiểm tra lại phép cộng, không nhầm ${1^2=2}.$"
+  },
+  {
+   "id": "ck2-10-ddt-2526-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Nhận dạng phương trình chính tắc parabol",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phương trình nào là phương trình chính tắc của parabol?",
+   "o": [
+    "${y^2=2\\sqrt x}.$",
+    "${y=2x}.$",
+    "${x^3=2y}.$",
+    "${y^2=2x}.$"
+   ],
+   "a": 3,
+   "hint": "Parabol chính tắc: ${y^2=2px}$ với ${p\\gt0}.$",
+   "steps": [
+    "D có dạng ${y^2=2px}$ với ${p=1}.$ Chọn **D**."
+   ],
+   "alt": "B là đường thẳng; A và C không phải dạng bậc hai."
+  },
+  {
+   "id": "ck2-10-ddt-2526-tn7",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Quy tắc cộng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Giả sử bạn Nam muốn mua một áo sơ mi cỡ $39$ hoặc cỡ $40.$ Áo cỡ $39$ có $6$ màu khác nhau, áo cỡ $40$ có $4$ màu khác nhau. Hỏi bạn Nam có bao nhiêu sự lựa chọn để mua được $1$ cái áo?",
+   "o": [
+    "$40.$",
+    "$6.$",
+    "$4.$",
+    "$10.$"
+   ],
+   "a": 3,
+   "hint": "\"Hoặc\" thì dùng quy tắc cộng.",
+   "steps": [
+    "${6+4=10}$ lựa chọn. Chọn **D**."
+   ],
+   "alt": "Phương án A lấy nhầm cỡ áo $40$ làm đáp số."
+  },
+  {
+   "id": "ck2-10-ddt-2526-tn8",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B18",
+   "tenDang": "Phương trình √f(x) = √g(x)",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Số nghiệm của phương trình $\\sqrt{2x^2+x+1}=\\sqrt{x^2+x+2}$ là",
+   "o": [
+    "$1.$",
+    "$2.$",
+    "$0.$",
+    "$3.$"
+   ],
+   "a": 1,
+   "hint": "Bình phương hai vế rồi thử lại.",
+   "steps": [
+    "$2x^2+x+1=x^2+x+2\\Leftrightarrow x^2=1\\Leftrightarrow x=±1.$",
+    "${x=1}{:}$ hai vế bằng $2;$ ${x=-1}{:}$ hai vế bằng $\\sqrt2.$ Cả hai nghiệm thỏa. Chọn **B**."
+   ],
+   "alt": "${x^2+x+2\\gt0}$ với mọi $x$ nên mọi nghiệm sau khi bình phương đều nhận."
+  },
+  {
+   "id": "ck2-10-ddt-2526-tn9",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Nhận dạng phương trình chính tắc hypebol",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phương trình nào là phương trình chính tắc của hypebol?",
+   "o": [
+    "$\\dfrac{x^2}4+\\dfrac{y^2}5=1.$",
+    "$\\dfrac{x^2}4-\\dfrac{y^2}{25}=-1.$",
+    "$\\dfrac{x^2}1+\\dfrac{y^2}1=1.$",
+    "$\\dfrac{x^2}9-\\dfrac{y^2}{14}=1.$"
+   ],
+   "a": 3,
+   "hint": "Hypebol chính tắc: $\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1.$",
+   "steps": [
+    "Chỉ D đúng dạng. Chọn **D**."
+   ],
+   "alt": "C là đường tròn đơn vị; B có vế phải $-1.$"
+  },
+  {
+   "id": "ck2-10-ddt-2526-tn10",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B17",
+   "tenDang": "Nhận biết tam thức bậc hai",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Biểu thức nào sau đây là tam thức bậc hai đối với $x?$",
+   "o": [
+    "${f(x)=x+1}.$",
+    "$f(x)=\\dfrac{x^2+x+1}{x+1}.$",
+    "${f(x)=x^2+x+1}.$",
+    "$f(x)=(x+1)(x^2+x+1).$"
+   ],
+   "a": 2,
+   "hint": "Tam thức bậc hai có dạng ${ax^2+bx+c},$ ${a\\ne0}.$",
+   "steps": [
+    "Chỉ C có dạng đó. Chọn **C**."
+   ],
+   "alt": "D khai triển ra bậc ba; B là phân thức."
+  },
+  {
+   "id": "ck2-10-ddt-2526-tn11",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B25",
+   "tenDang": "Số hạng chứa x^k trong khai triển (ax+b)^4",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Khai triển nhị thức Newton ${(2x-1)^4},$ số hạng chứa $x^3$ là",
+   "o": [
+    "$-32x^3.$",
+    "$-24x^3.$",
+    "$24x^3.$",
+    "$32x^3.$"
+   ],
+   "a": 0,
+   "hint": "Số hạng tổng quát $C_4^k(2x)^{4-k}(-1)^k;$ chứa $x^3$ thì ${k=1}.$",
+   "steps": [
+    "$C_4^1(2x)^3(-1)=4\\cdot8x^3\\cdot(-1)=-32x^3.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: quên dấu ($32x^3)$ hoặc quên lũy thừa hệ số $2.$"
+  },
+  {
+   "id": "ck2-10-ddt-2526-tn12",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Tổ hợp: chọn nhóm",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Có bao nhiêu cách chọn $3$ học sinh từ $10$ học sinh trong tổ để đi dự Đại hội Đoàn trường?",
+   "o": [
+    "$120.$",
+    "$720.$",
+    "$60.$",
+    "$6.$"
+   ],
+   "a": 0,
+   "hint": "Chọn nhóm đi dự, không phân vai.",
+   "steps": [
+    "$C_{10}^3=\\dfrac{10\\cdot9\\cdot8}{6}=120.$ Chọn **A**."
+   ],
+   "alt": "${720=A_{10}^3}$ là khi có phân vai."
+  },
+  {
+   "id": "ck2-10-ddt-2526-ds1",
+   "t": "tf",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Pháp tuyến, vị trí, góc, đường tròn tiếp xúc",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ cho điểm $A(1;4)$ và hai đường thẳng $Δ_1:4x+y+9=0,$ $Δ_2:x-4y+3=0.$",
+   "s": [
+    {
+     "x": "Một vectơ pháp tuyến của đường thẳng $Δ_2$ là ${\\vec{n_2}=(4;1)}.$",
+     "a": false,
+     "why": "${\\vec{n_2}=(1;-4)};$ $(4;1)$ là pháp tuyến của $Δ_1.$"
+    },
+    {
+     "x": "Hai đường thẳng $Δ_1$ và $Δ_2$ cắt nhau.",
+     "a": true,
+     "why": "$\\dfrac41\\ne\\dfrac1{-4}$ nên hai pháp tuyến không cùng phương."
+    },
+    {
+     "x": "Góc giữa hai đường thẳng $Δ_1$ và $Δ_2$ bằng $45^\\circ.$",
+     "a": false,
+     "why": "$\\vec{n_1}\\cdot\\vec{n_2}=4-4=0$ nên ${Δ_1\\perpΔ_2},$ góc bằng $90^\\circ.$"
+    },
+    {
+     "x": "Đường tròn tâm $A$ tiếp xúc với đường thẳng $Δ_1$ có phương trình là: $(x-1)^2+(y-4)^2=17.$",
+     "a": true,
+     "why": "$R=d(A,Δ_1)=\\dfrac{|4+4+9|}{\\sqrt{17}}=\\sqrt{17}$ nên ${R^2=17}.$"
+    }
+   ],
+   "hint": "Tích vô hướng hai pháp tuyến bằng $0$ thì hai đường thẳng vuông góc.",
+   "alt": "Ý d: bẫy ghi ${R^2=17^2}$ hay quên chia cho $\\sqrt{17}.$"
+  },
+  {
+   "id": "ck2-10-ddt-2526-ds2",
+   "t": "tf",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Parabol: tiêu điểm, đường chuẩn, điểm thuộc, bán kính qua tiêu",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho parabol $(P)$ có phương trình ${y^2=8x}.$",
+   "s": [
+    {
+     "x": "Tiêu điểm của parabol $(P)$ là $F(2;0).$",
+     "a": true,
+     "why": "${2p=8},$ ${p=4},$ $F\\big(\\dfrac p2;0\\big)=(2;0).$"
+    },
+    {
+     "x": "Đường chuẩn $Δ$ của parabol $(P)$ là ${x=4}.$",
+     "a": false,
+     "why": "Đường chuẩn là $x=-\\dfrac p2=-2.$"
+    },
+    {
+     "x": "Điểm $(1;2\\sqrt2)$ thuộc parabol $(P).$",
+     "a": true,
+     "why": "$(2\\sqrt2)^2=8=8\\cdot1.$"
+    },
+    {
+     "x": "Điểm trên $(P)$ có khoảng cách tới $F$ bằng $5$ là $(2;4).$",
+     "a": false,
+     "why": "Với ${M(x;y)\\in(P)}{:}$ $MF=x+\\dfrac p2=x+2.$ Điểm $(2;4)$ có ${MF=4};$ muốn ${MF=5}$ thì ${x=3},$ ${y=±2\\sqrt6}.$"
+    }
+   ],
+   "hint": "Với parabol: khoảng cách đến tiêu điểm bằng khoảng cách đến đường chuẩn, $MF=x+\\dfrac p2.$",
+   "alt": "Ý b: bẫy lấy ${x=p}$ hoặc quên dấu trừ."
+  },
+  {
+   "id": "ck2-10-ddt-2526-tln1",
+   "t": "sa",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Quy tắc cộng: chọn một quyển sách",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Có bao nhiêu cách chọn $1$ quyển sách từ giá sách có $2$ quyển sách toán khác nhau và $8$ quyển sách văn khác nhau?",
+   "a": 10,
+   "hint": "Chọn một quyển, toán hoặc văn.",
+   "steps": [
+    "${2+8=10}$ cách."
+   ],
+   "alt": "Bẫy: nhân ${2\\cdot8=16}.$"
+  },
+  {
+   "id": "ck2-10-ddt-2526-tln2",
+   "t": "sa",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Chọn câu hỏi theo mức độ: nhân tổ hợp",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Từ $15$ câu hỏi khác nhau gồm $6$ câu hỏi dễ, $5$ câu hỏi trung bình và $4$ câu hỏi khó. Người ta chọn ra $6$ câu hỏi để làm đề kiểm tra sao cho phải có $2$ câu hỏi loại dễ, $2$ câu hỏi loại trung bình và $2$ câu hỏi loại khó. Hỏi có tất cả bao nhiêu đề kiểm tra được tạo ra từ $15$ câu hỏi trên?",
+   "a": 900,
+   "hint": "Chọn từng loại rồi nhân.",
+   "steps": [
+    "$C_6^2\\cdot C_5^2\\cdot C_4^2=15\\cdot10\\cdot6=900.$"
+   ],
+   "alt": "Bẫy: cộng các tổ hợp thay vì nhân."
+  },
+  {
+   "id": "ck2-10-ddt-2526-tln3",
+   "t": "sa",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Chỉnh hợp: hai chức vụ khác nhau",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Một lớp học có $17$ học sinh nam và $20$ học sinh nữ. Có bao nhiêu cách chọn $2$ học sinh trong đó $1$ học sinh chức vụ Lớp trưởng và $1$ học sinh chức vụ Lớp phó học tập? (Giả sử không có học sinh kiêm nhiệm hai chức vụ).",
+   "a": 1332,
+   "hint": "Tổng $37$ học sinh, hai chức vụ khác nhau.",
+   "steps": [
+    "$A_{37}^2=37\\cdot36=1332.$"
+   ],
+   "alt": "Bẫy: tách nam nữ (${17\\cdot20=340})$ dù đề không yêu cầu giới tính."
+  },
+  {
+   "id": "ck2-10-ddt-2526-tln4",
+   "t": "sa",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B25",
+   "tenDang": "Tìm n khi biết hệ số trong khai triển (1+ax)^n",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Biết hệ số của $x^2$ trong khai triển nhị thức Newton ${(1+3x)^n}$ bằng $54.$ Tìm $n.$",
+   "a": 4,
+   "hint": "Số hạng chứa $x^2$ là $C_n^2(3x)^2.$",
+   "steps": [
+    "$9C_n^2=54\\Rightarrow C_n^2=6\\Rightarrow\\dfrac{n(n-1)}2=6.$",
+    "$n^2-n-12=0\\Rightarrow n=4$ (loại ${n=-3}).$"
+   ],
+   "alt": "Kiểm tra: ${(1+3x)^4}$ có hệ số $x^2$ là ${6\\cdot9=54}.$ Bẫy: quên bình phương số $3.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-10-ddt-2526-tl1",
+   "t": "tl",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Vẽ đồ thị hàm bậc hai; phương trình tham số",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.5,
+   "q": "Giải các câu sau.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Vẽ đồ thị hàm số bậc hai ${y=x^2-4x+3}.$",
+     "diem": 1.0,
+     "dapAn": "Parabol đỉnh $I(2;-1),$ trục ${x=2},$ qua $(0;3),$ $(1;0),$ $(3;0),$ $(4;3).$",
+     "steps": [
+      "${a=1\\gt0}$ nên parabol có bề lõm quay lên.",
+      "Đỉnh $I(2;-1),$ trục đối xứng ${x=2}.$",
+      "Giao với $Oy{:}$ $(0;3);$ giao với $Ox{:}$ $(1;0)$ và $(3;0);$ thêm điểm đối xứng $(4;3).$",
+      "Vẽ parabol qua các điểm trên, nhận ${x=2}$ làm trục đối xứng."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Viết phương trình tham số của đường thẳng đi qua điểm $M(5;-2)$ và có một vectơ chỉ phương ${\\vec u=(4;1)}.$",
+     "diem": 0.5,
+     "dapAn": "${x=5+4t},$ ${y=-2+t}$ ${(t\\in\\mathbb{R})}$",
+     "steps": [
+      "Phương trình tham số: ${x=5+4t},$ ${y=-2+t}$ ${(t\\in\\mathbb{R})}.$"
+     ],
+     "cham": [
+      0.5
+     ]
+    }
+   ],
+   "hint": "Vẽ parabol cần: bề lõm, đỉnh, trục, các giao điểm với hai trục.",
+   "alt": "Bẫy ý a: đỉnh tính sai dấu $(-2;…).$ Ý b: đảo vai trò điểm và vectơ."
+  },
+  {
+   "id": "ck2-10-ddt-2526-tl2",
+   "t": "tl",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Lập số lẻ; khai triển nhị thức",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Giải các câu sau.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Từ các số $1,$ $2,$ $3,$ $4,$ $5,$ $6$ có thể lập được bao nhiêu số tự nhiên lẻ có $3$ chữ số khác nhau?",
+     "diem": 0.5,
+     "dapAn": "$60$ số",
+     "steps": [
+      "Số $\\overline{abc}$ lẻ nên ${c\\in\\{1;3;5\\}}{:}$ $3$ cách.",
+      "Chọn $a,$ $b$ từ $5$ số còn lại, có thứ tự: ${A_5^2=20}.$ Vậy có ${3\\cdot20=60}$ số."
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 60,
+     "donVi": null
+    },
+    {
+     "nhan": "b",
+     "x": "Khai triển nhị thức Newton ${(x+3)^4}.$",
+     "diem": 0.5,
+     "dapAn": "$x^4+12x^3+54x^2+108x+81$",
+     "steps": [
+      "$(x+3)^4={x^4}+{4\\cdot3x^3}+{6\\cdot9x^2}+{4\\cdot27x}+{81}.$",
+      "$=x^4+12x^3+54x^2+108x+81.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý a: chọn chữ số hàng đơn vị trước vì có điều kiện.",
+   "alt": "Kiểm tra ý b: thay ${x=1}$ được ${4^4=256}$ và $1+12+54+108+81=256.$"
+  },
+  {
+   "id": "ck2-10-ddt-2526-tl3",
+   "t": "tl",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Đếm hình thang cân từ đỉnh đa giác đều",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 0.5,
+   "q": "Cho đa giác đều $(H)$ có $12$ đỉnh nội tiếp đường tròn tâm $O.$ Có bao nhiêu hình thang cân có $4$ đỉnh là đỉnh của đa giác đều $(H)?$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "$135$ hình thang cân",
+     "steps": [
+      "Mỗi hình thang cân có trục đối xứng đi qua $O.$ Trục qua hai đỉnh đối diện của $(H){:}$ có $6$ trục, mỗi bên trục có $5$ đỉnh, chọn $2$ đỉnh một bên rồi lấy đối xứng: ${6C_5^2=60}.$ Trục qua trung điểm hai cạnh đối diện: có $6$ trục, mỗi bên $6$ đỉnh: ${6C_6^2=90}.$",
+      "Hình chữ nhật có hai trục đối xứng nên bị đếm hai lần; số hình chữ nhật là ${C_6^2=15}$ (chọn $2$ trong $6$ đường kính). Vậy có $60+90-15=135$ hình thang cân."
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 135,
+     "donVi": null
+    }
+   ],
+   "hint": "Đếm theo trục đối xứng của hình thang cân.",
+   "alt": "Đáp số này coi hình chữ nhật là hình thang cân (theo hướng dẫn chấm của trường). Bẫy: quên trừ hình chữ nhật bị đếm hai lần nên ra $150.$"
+  }
+ ],
+ "luuY": "Câu 1a tự luận là câu vẽ đồ thị: học sinh tự vẽ ra giấy, lời giải nêu đủ các yếu tố cần có để tự chấm."
+}

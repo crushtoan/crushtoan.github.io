@@ -1,0 +1,603 @@
+{
+ "id": "ck2-11-pct-2526",
+ "kind": "ck",
+ "grade": 11,
+ "ki": 2,
+ "color": "#7c3aed",
+ "title": "CK2 Toán 11 – THPT Phan Châu Trinh 2025–2026",
+ "sub": "Đề chính thức, mã 111 · THPT Phan Châu Trinh, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Phan Châu Trinh, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "111",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án trắc nghiệm, trả lời ngắn và hướng dẫn chấm tự luận theo bản của trường; lời giải chi tiết tự soạn, đã đối chiếu khớp đáp án của trường."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3,
+  "dsTyLe": [
+   0,
+   0.25,
+   0.5,
+   0.75,
+   1
+  ]
+ },
+ "qs": [
+  {
+   "id": "ck2-11-pct-2526-tn1",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Công thức nhân cho hai biến cố độc lập",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $A,$ $B$ là hai biến cố độc lập và ${P(A)=0{,}4};$ ${P(AB)=0{,}2}.$ Xác suất của biến cố $B$ là",
+   "o": [
+    "${P(B)=0{,}12}.$",
+    "${P(B)=0{,}2}.$",
+    "${P(B)=0{,}75}.$",
+    "${P(B)=0{,}5}.$"
+   ],
+   "a": 3,
+   "hint": "Hai biến cố độc lập thì $P(AB)=P(A)\\cdot P(B).$",
+   "steps": [
+    "$P(B)=\\dfrac{P(AB)}{P(A)}=\\dfrac{0{,}2}{0{,}4}=0{,}5.$ Chọn **D**."
+   ],
+   "alt": "Phương án A là $P(A)\\cdot P(AB)$ nhân nhầm thay vì chia."
+  },
+  {
+   "id": "ck2-11-pct-2526-tn2",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "11B32",
+   "tenDang": "Đạo hàm của hàm số y = 1/x",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Đạo hàm của hàm số $f(x)=\\dfrac1x$ (với mọi ${x\\ne0})$ là",
+   "o": [
+    "$f'(x)=-\\dfrac1{x^2}.$",
+    "$f'(x)=-\\dfrac1{2x^2}.$",
+    "$f'(x)=\\dfrac1{x^2}.$",
+    "$f'(x)=-\\dfrac1x.$"
+   ],
+   "a": 0,
+   "hint": "Nhớ công thức $\\left(\\dfrac1x\\right)'=-\\dfrac1{x^2}.$",
+   "steps": [
+    "$\\left(\\dfrac1x\\right)'=\\left(x^{-1}\\right)'=-x^{-2}=-\\dfrac1{x^2}.$ Chọn **A**."
+   ],
+   "alt": "Phương án C quên dấu trừ; phương án B lẫn với công thức đạo hàm của $\\sqrt x.$"
+  },
+  {
+   "id": "ck2-11-pct-2526-tn3",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B21",
+   "tenDang": "Bất phương trình mũ cơ bản",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tập nghiệm của bất phương trình ${3^{x+1}\\ge9}$ là",
+   "o": [
+    "${S=[2;+\\infty)}.$",
+    "${S=(-\\infty;1]}.$",
+    "${S=(1;+\\infty)}.$",
+    "${S=[1;+\\infty)}.$"
+   ],
+   "a": 3,
+   "hint": "Đưa $9$ về lũy thừa cơ số $3.$ Cơ số lớn hơn $1$ nên giữ nguyên chiều bất đẳng thức.",
+   "steps": [
+    "$3^{x+1}\\ge3^2\\Leftrightarrow x+1\\ge2\\Leftrightarrow x\\ge1.$",
+    "Tập nghiệm ${S=[1;+\\infty)}.$ Chọn **D**."
+   ],
+   "alt": "Phương án A quên trừ $1;$ phương án C bỏ mất dấu bằng."
+  },
+  {
+   "id": "ck2-11-pct-2526-tn4",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B29",
+   "tenDang": "Công thức cộng cho hai biến cố xung khắc",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $A,$ $B$ là hai biến cố xung khắc. Biết $P(A)=\\dfrac13,$ $P(B)=\\dfrac16.$ Tính $P(A\\cup B).$",
+   "o": [
+    "$\\dfrac1{18}.$",
+    "$\\dfrac7{12}.$",
+    "$\\dfrac12.$",
+    "$\\dfrac16.$"
+   ],
+   "a": 2,
+   "hint": "Hai biến cố xung khắc thì $P(A\\cup B)=P(A)+P(B).$",
+   "steps": [
+    "$P(A\\cup B)=\\dfrac13+\\dfrac16=\\dfrac12.$ Chọn **C**."
+   ],
+   "alt": "Phương án A là $P(A)\\cdot P(B),$ công thức của biến cố độc lập chứ không phải xung khắc."
+  },
+  {
+   "id": "ck2-11-pct-2526-tn5",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B28",
+   "tenDang": "Mô tả biến cố hợp, giao",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Hai xạ thủ $X$ và $Y$ mỗi người bắn một viên đạn vào mục tiêu. Xét các biến cố $A{:}$ “Xạ thủ $X$ bắn trúng mục tiêu”; $B{:}$ “Xạ thủ $Y$ bắn trúng mục tiêu”. Khi đó nội dung của biến cố $A\\overline B\\cup\\overline AB$ là",
+   "o": [
+    "“Có ít nhất một xạ thủ bắn trúng mục tiêu”.",
+    "“Cả hai xạ thủ bắn trượt”.",
+    "“Có đúng một xạ thủ bắn không trúng mục tiêu”.",
+    "“Cả hai xạ thủ bắn trúng mục tiêu”."
+   ],
+   "a": 2,
+   "hint": "Đọc từng phần: $A\\overline B$ là $\\text{“}X$ trúng, $Y$ trượt”; $\\overline AB$ là $\\text{“}X$ trượt, $Y$ trúng”.",
+   "steps": [
+    "$A\\overline B\\cup\\overline AB$ xảy ra khi đúng một người trúng và người kia trượt.",
+    "“Đúng một người trúng” cũng chính là “đúng một người bắn không trúng”. Chọn C. Chọn **C**."
+   ],
+   "alt": "Bẫy đọc đề: phương án C nói “không trúng” nên dễ bị loại vội. Phương án A là $A\\cup B,$ chứa thêm trường hợp cả hai cùng trúng."
+  },
+  {
+   "id": "ck2-11-pct-2526-tn6",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B18",
+   "tenDang": "Rút gọn biểu thức chứa căn bằng lũy thừa",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $a$ là số thực dương. Rút gọn biểu thức $A=\\dfrac{\\sqrt a}{\\sqrt[3]a},$ ta được kết quả là",
+   "o": [
+    "$\\dfrac1{\\sqrt a}.$",
+    "$a^{-1}.$",
+    "$a^{\\dfrac16}.$",
+    "$a^{\\dfrac56}.$"
+   ],
+   "a": 2,
+   "hint": "Viết căn thành lũy thừa với số mũ hữu tỉ rồi trừ số mũ.",
+   "steps": [
+    "$A=\\dfrac{a^{\\dfrac12}}{a^{\\dfrac13}}=a^{\\dfrac12-\\dfrac13}=a^{\\dfrac16}.$ Chọn **C**."
+   ],
+   "alt": "Phương án D cộng nhầm hai số mũ $\\dfrac12+\\dfrac13=\\dfrac56.$"
+  },
+  {
+   "id": "ck2-11-pct-2526-tn7",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B24",
+   "tenDang": "Góc giữa đường thẳng và mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho đường thẳng $a$ và mặt phẳng $(P).$ Gọi $a'$ là hình chiếu vuông góc của $a$ lên $(P),$ $α$ là góc giữa đường thẳng $a$ và mặt phẳng $(P).$ Khẳng định nào sau đây <b>sai</b> về $α?$",
+   "o": [
+    "$α$ nhận giá trị từ $0^\\circ$ đến $180^\\circ.$",
+    "Nếu ${a\\perp(P)}$ thì ${α=90^\\circ}.$",
+    "Nếu ${a\\parallel(P)}$ thì ${α=0^\\circ}.$",
+    "Nếu $a$ không vuông góc với mặt phẳng $(P)$ thì ${α=(a,a')}.$"
+   ],
+   "a": 0,
+   "hint": "Góc giữa đường thẳng và mặt phẳng là góc không tù.",
+   "steps": [
+    "Góc giữa đường thẳng và mặt phẳng luôn thỏa mãn ${0^\\circ\\leα\\le90^\\circ},$ nên A sai.",
+    "B, C, D đúng theo định nghĩa. Chọn **A**."
+   ],
+   "alt": "Hay nhầm với góc lượng giác hoặc góc giữa hai vectơ (từ $0^\\circ$ đến $180^\\circ).$"
+  },
+  {
+   "id": "ck2-11-pct-2526-tn8",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "11B32",
+   "tenDang": "Quy tắc tính đạo hàm của tổng, hiệu, tích, thương",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho ${u=u(x)},$ ${v=v(x)}$ là hai hàm số có đạo hàm trên khoảng $(a;b);$ ${v(x)\\ne0},$ ${∀x\\in(a;b)}$ và $k$ là hằng số. Khẳng định nào sau đây <b>sai</b>?",
+   "o": [
+    "$\\left(\\dfrac uv\\right)'=\\dfrac{u'v-v'u}{v^2}.$",
+    "${(ku)'=k\\cdot u'}.$",
+    "$(u-v)'=u'-v'.$",
+    "$(uv)'=u'v-uv'.$"
+   ],
+   "a": 3,
+   "hint": "Nhớ đúng dấu: tích là dấu cộng, thương là dấu trừ.",
+   "steps": [
+    "$(uv)'=u'v+uv'$ nên D sai.",
+    "A, B, C đúng. Chọn **D**."
+   ],
+   "alt": "Phương án A viết $v'u$ thay cho $uv',$ vẫn là cùng một tích nên vẫn đúng."
+  },
+  {
+   "id": "ck2-11-pct-2526-tn9",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B22",
+   "tenDang": "Góc giữa hai đường thẳng trong hình chóp",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành, $SA$ vuông góc với đáy. Góc giữa hai đường thẳng $SD$ và $BC$ bằng góc nào sau đây?",
+   "o": [
+    "$\\widehat{SCD}.$",
+    "$\\widehat{SDC}.$",
+    "$\\widehat{SDA}.$",
+    "$\\widehat{SCB}.$"
+   ],
+   "a": 2,
+   "hint": "Thay $BC$ bằng đường thẳng song song với nó và cắt $SD.$",
+   "steps": [
+    "$ABCD$ là hình bình hành nên ${BC\\parallel AD}.$",
+    "Do đó $(SD,BC)=(SD,AD)=\\widehat{SDA}$ (tam giác $SAD$ vuông tại $A$ nên góc này nhọn). Chọn **C**."
+   ],
+   "alt": "Phương án D là góc giữa $SC$ và $BC,$ chọn nhầm đỉnh."
+  },
+  {
+   "id": "ck2-11-pct-2526-tn10",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B24",
+   "tenDang": "Hình chiếu vuông góc của đường thẳng lên mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có ${SA\\perp(ABCD)}.$ Hình chiếu vuông góc của đường thẳng $SB$ lên mặt phẳng $(ABCD)$ là đường thẳng",
+   "o": [
+    "$BC.$",
+    "$AB.$",
+    "$SB.$",
+    "$BD.$"
+   ],
+   "a": 1,
+   "hint": "Tìm hình chiếu của từng điểm $S$ và $B$ lên $(ABCD).$",
+   "steps": [
+    "${SA\\perp(ABCD)}$ nên hình chiếu của $S$ là $A;$ ${B\\in(ABCD)}$ nên hình chiếu của $B$ là $B.$",
+    "Hình chiếu của $SB$ là $AB.$ Chọn **B**."
+   ],
+   "alt": "Hình chiếu của đường thẳng đi qua chân đường vuông góc $A,$ nên chỉ có thể là $AB.$"
+  },
+  {
+   "id": "ck2-11-pct-2526-tn11",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "11B32",
+   "tenDang": "Đạo hàm của hàm số lượng giác",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Đạo hàm của hàm số $y=7\\sin x+4\\cos x-10$ là",
+   "o": [
+    "$y'=7\\cos x-4\\sin x.$",
+    "$y'=7\\cos x+4\\sin x.$",
+    "$y'=7\\cos x-4\\sin x+10.$",
+    "$y'=7\\cos x-4\\sin x-1.$"
+   ],
+   "a": 0,
+   "hint": "${(\\sin x)'=\\cos x},$ $(\\cos x)'=-\\sin x,$ đạo hàm của hằng số bằng $0.$",
+   "steps": [
+    "$y'=7\\cos x+4\\cdot(-\\sin x)-0=7\\cos x-4\\sin x.$ Chọn **A**."
+   ],
+   "alt": "Phương án B quên dấu trừ của $(\\cos x)';$ C, D giữ lại hằng số."
+  },
+  {
+   "id": "ck2-11-pct-2526-tn12",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B19",
+   "tenDang": "Tính lôgarit theo các lôgarit đã cho",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $a$ và $b$ là các số thực dương thỏa ${\\log a=x};$ ${\\log b=y}.$ Khi đó biểu thức $\\log\\left(a^5b^3\\right)$ bằng",
+   "o": [
+    "$x^5y^3.$",
+    "${3x+5y}.$",
+    "${5x+3y}.$",
+    "${x^5+y^3}.$"
+   ],
+   "a": 2,
+   "hint": "Dùng lôgarit của một tích và lôgarit của một lũy thừa.",
+   "steps": [
+    "$\\log\\left(a^5b^3\\right)=\\log a^5+\\log b^3=5\\log a+3\\log b=5x+3y.$ Chọn **C**."
+   ],
+   "alt": "Phương án B đổi chỗ hai hệ số."
+  },
+  {
+   "id": "ck2-11-pct-2526-ds1",
+   "t": "tf",
+   "topic": "Đạo hàm",
+   "dang": "11B32",
+   "tenDang": "Tiếp tuyến tại giao điểm với trục tung, hệ số góc nhỏ nhất",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $y=\\dfrac13x^3-x^2+3x-2$ có đồ thị là $(C);$ $M$ là giao điểm của $(C)$ với trục tung. Mỗi mệnh đề sau đúng hay sai?",
+   "s": [
+    {
+     "x": "${y'=x^2-2x+3}.$",
+     "a": true,
+     "why": "$y'=\\dfrac13\\cdot3x^2-2x+3=x^2-2x+3.$"
+    },
+    {
+     "x": "Hệ số góc của tiếp tuyến với đồ thị $(C)$ tại điểm $M$ là $3.$",
+     "a": true,
+     "why": "$M$ nằm trên trục tung nên ${x_M=0},$ ${y_M=-2}.$ Hệ số góc ${k=y'(0)=3}.$"
+    },
+    {
+     "x": "Tiếp tuyến của đồ thị hàm số tại điểm $M$ có phương trình là ${y=3x+2}.$",
+     "a": false,
+     "why": "Tiếp tuyến: $y=3(x-0)-2=3x-2,$ không phải ${3x+2}.$"
+    },
+    {
+     "x": "Hệ số góc nhỏ nhất của tất cả các tiếp tuyến với đồ thị $(C)$ là $3.$",
+     "a": false,
+     "why": "$y'={(x-1)^2}+2\\ge2,$ dấu bằng khi ${x=1}.$ Hệ số góc nhỏ nhất là $2.$"
+    }
+   ],
+   "hint": "Giao điểm với trục tung có hoành độ bằng $0.$ Hệ số góc tiếp tuyến tại $x_0$ là $y'(x_0);$ muốn tìm hệ số góc nhỏ nhất thì tìm giá trị nhỏ nhất của $y'.$",
+   "alt": "Ý c) chỉ đổi dấu tung độ tiếp điểm. Ý d) lấy nhầm ${y'(0)=3}$ làm giá trị nhỏ nhất; phải hoàn phương $y'.$"
+  },
+  {
+   "id": "ck2-11-pct-2526-ds2",
+   "t": "tf",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B25",
+   "tenDang": "Hình chóp có cạnh bên vuông góc với đáy vuông: thể tích, góc nhị diện, khoảng cách",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD,$ $ABCD$ là hình vuông tâm $O$ cạnh $a,$ ${SA=2a}$ và ${SA\\perp(ABCD)}.$ Gọi $H$ là trung điểm của $SB.$ Các mệnh đề sau đúng hay sai?",
+   "s": [
+    {
+     "x": "Thể tích của khối chóp $S.ABCD$ là $V=\\dfrac{2a^3}3.$",
+     "a": true,
+     "why": "$V=\\dfrac13\\cdot a^2\\cdot2a=\\dfrac{2a^3}3.$"
+    },
+    {
+     "x": "Số đo góc nhị diện $[S,BD,C]$ bằng số đo $\\widehat{SOA}.$",
+     "a": false,
+     "why": "${BD\\perp AC},$ ${BD\\perp SA}$ nên ${BD\\perp(SAC)},$ suy ra ${SO\\perp BD}$ và ${OC\\perp BD}.$ Góc phẳng nhị diện $[S,BD,C]$ là $\\widehat{SOC},$ bù với $\\widehat{SOA}$ chứ không bằng."
+    },
+    {
+     "x": "${AD\\perp(SAB)}.$",
+     "a": true,
+     "why": "${AD\\perp AB}$ (hình vuông) và ${AD\\perp SA}$ (vì ${SA\\perp(ABCD)})$ nên ${AD\\perp(SAB)}.$"
+    },
+    {
+     "x": "${d(AH,CD)=a}.$",
+     "a": true,
+     "why": "$CD\\parallel AB\\subset(SAB)$ nên ${CD\\parallel(SAB)},$ mà ${AH\\subset(SAB)}.$ Do đó $d(AH,CD)=d(CD,(SAB))=d(D,(SAB))=DA=a$ (vì ${AD\\perp(SAB)}).$"
+    }
+   ],
+   "hint": "Ở ý b), nhị diện $[S,BD,C]$ có hai nửa mặt phẳng chứa $S$ và chứa $C,$ nên góc phẳng phải có một cạnh là tia $OC.$ Ở ý d), đưa về khoảng cách giữa đường thẳng và mặt phẳng song song.",
+   "alt": "Ý b) là bẫy quen thuộc: $\\widehat{SOA}$ là góc của nhị diện $[S,BD,A];$ nhị diện $[S,BD,C]$ có số đo ${180^\\circ-\\widehat{SOA}}.$"
+  },
+  {
+   "id": "ck2-11-pct-2526-tln1",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "11B29",
+   "tenDang": "Công thức cộng xác suất cho hai biến cố không xung khắc",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Khối 11 của một trường có $250$ học sinh, trong đó có $100$ học sinh biết chơi đàn piano, $50$ học sinh biết chơi đàn guitar, $40$ học sinh biết chơi cả đàn piano và đàn guitar. Chọn ngẫu nhiên một học sinh trong khối 11, tính xác suất học sinh đó biết chơi ít nhất một trong hai loại nhạc cụ trên.",
+   "a": 0.44,
+   "hint": "Gọi $A{:}$ “biết piano”, $B{:}$ “biết guitar”. Cần $P(A\\cup B)$ với $A,$ $B$ không xung khắc.",
+   "steps": [
+    "$P(A)=\\dfrac{100}{250},$ $P(B)=\\dfrac{50}{250},$ $P(AB)=\\dfrac{40}{250}.$",
+    "$P(A\\cup B)=P(A)+P(B)-P(AB)=\\dfrac{100+50-40}{250}=\\dfrac{110}{250}=0{,}44.$"
+   ],
+   "alt": "Cộng thẳng $\\dfrac{150}{250}=0{,}6$ là đếm hai lần $40$ bạn biết cả hai loại."
+  },
+  {
+   "id": "ck2-11-pct-2526-tln2",
+   "t": "sa",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B27",
+   "tenDang": "Thể tích khối chóp cụt đều (thực tế)",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Bạn An có nhu cầu làm đá viên với hình dạng khối chóp cụt tứ giác đều. Mỗi viên đá có kích thước như sau: cạnh đáy lớn là 4 cm, cạnh đáy nhỏ là 2 cm và chiều cao là 3 cm. Bạn An sử dụng loại khay làm đá mà mỗi khay có thể tạo ra đồng thời $6$ viên đá. Sau khi hoàn thành, bạn Mai đã có tổng cộng $5$ khay đá đầy. Hỏi An đã sử dụng bao nhiêu cm³ nước để làm số đá viên này? (giả sử phần nước hao hụt khi làm là không đáng kể)",
+   "fig": "<svg viewBox=\"0 0 330 172\" width=\"330\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M82.4 51.4 L186.2 81.5 L107 115.2 L3.2 85Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M3.2 85 L107 115.2 L186.2 81.5 L186.2 87.5 L107 121.2 L3.2 91Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.3\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M53.1 70 L80.1 77.8 L80.5 39 L66.6 35Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M53.1 70 L80.1 77.8 L80.5 39 L66.6 35Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.34\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M80.1 77.8 L108.8 65.7 L95.4 32.7 L80.5 39Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M80.1 77.8 L108.8 65.7 L95.4 32.7 L80.5 39Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.5\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M81.4 28.7 L95.4 32.7 L80.5 39 L66.6 35Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M81.4 28.7 L95.4 32.7 L80.5 39 L66.6 35Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M20.1 84 L47.1 91.8 L47.5 53 L33.6 49Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M20.1 84 L47.1 91.8 L47.5 53 L33.6 49Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.34\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M47.1 91.8 L75.8 79.7 L62.4 46.7 L47.5 53Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M47.1 91.8 L75.8 79.7 L62.4 46.7 L47.5 53Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.5\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M48.4 42.7 L62.4 46.7 L47.5 53 L33.6 49Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M48.4 42.7 L62.4 46.7 L47.5 53 L33.6 49Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M84.1 79 L111.1 86.8 L111.5 48 L97.6 44Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M84.1 79 L111.1 86.8 L111.5 48 L97.6 44Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.34\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M111.1 86.8 L139.8 74.7 L126.4 41.7 L111.5 48Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M111.1 86.8 L139.8 74.7 L126.4 41.7 L111.5 48Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.5\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M112.4 37.7 L126.4 41.7 L111.5 48 L97.6 44Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M112.4 37.7 L126.4 41.7 L111.5 48 L97.6 44Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M51.1 93 L78.1 100.8 L78.5 62 L64.6 58Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M51.1 93 L78.1 100.8 L78.5 62 L64.6 58Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.34\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M78.1 100.8 L106.8 88.7 L93.4 55.7 L78.5 62Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M78.1 100.8 L106.8 88.7 L93.4 55.7 L78.5 62Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.5\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M79.4 51.7 L93.4 55.7 L78.5 62 L64.6 58Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M79.4 51.7 L93.4 55.7 L78.5 62 L64.6 58Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M115.1 88 L142.1 95.8 L142.5 57 L128.6 53Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M115.1 88 L142.1 95.8 L142.5 57 L128.6 53Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.34\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M142.1 95.8 L170.8 83.7 L157.4 50.7 L142.5 57Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M142.1 95.8 L170.8 83.7 L157.4 50.7 L142.5 57Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.5\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M143.4 46.7 L157.4 50.7 L142.5 57 L128.6 53Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M143.4 46.7 L157.4 50.7 L142.5 57 L128.6 53Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M82.1 102 L109.1 109.8 L109.5 71 L95.6 67Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M82.1 102 L109.1 109.8 L109.5 71 L95.6 67Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.34\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M109.1 109.8 L137.8 97.7 L124.4 64.7 L109.5 71Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M109.1 109.8 L137.8 97.7 L124.4 64.7 L109.5 71Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.5\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M110.4 60.7 L124.4 64.7 L109.5 71 L95.6 67Z\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M110.4 60.7 L124.4 64.7 L109.5 71 L95.6 67Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"1.1\"/><line x1=\"190\" y1=\"136.8\" x2=\"278.2\" y2=\"136.8\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"278.2\" y1=\"136.8\" x2=\"313.2\" y2=\"80.1\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"220.1\" y1=\"53.5\" x2=\"264.9\" y2=\"51.4\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"264.9\" y1=\"51.4\" x2=\"283.1\" y2=\"24.8\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"283.1\" y1=\"24.8\" x2=\"238.3\" y2=\"22.7\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"238.3\" y1=\"22.7\" x2=\"220.1\" y2=\"53.5\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"190\" y1=\"136.8\" x2=\"220.1\" y2=\"53.5\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"278.2\" y1=\"136.8\" x2=\"264.9\" y2=\"51.4\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"313.2\" y1=\"80.1\" x2=\"283.1\" y2=\"24.8\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"220.1\" y1=\"53.5\" x2=\"283.1\" y2=\"24.8\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"264.9\" y1=\"51.4\" x2=\"238.3\" y2=\"22.7\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"190\" y1=\"136.8\" x2=\"225\" y2=\"80.1\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"225\" y1=\"80.1\" x2=\"313.2\" y2=\"80.1\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"225\" y1=\"80.1\" x2=\"238.3\" y2=\"22.7\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"190\" y1=\"136.8\" x2=\"313.2\" y2=\"80.1\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"278.2\" y1=\"136.8\" x2=\"225\" y2=\"80.1\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"251.6\" y1=\"108.5\" x2=\"251.6\" y2=\"39.1\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><circle cx=\"190\" cy=\"136.8\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"278.2\" cy=\"136.8\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"313.2\" cy=\"80.1\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"225\" cy=\"80.1\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"220.1\" cy=\"53.5\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"264.9\" cy=\"51.4\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"283.1\" cy=\"24.8\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"238.3\" cy=\"22.7\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"251.6\" cy=\"108.5\" r=\"2.6\" fill=\"currentColor\"/></svg>",
+   "figAlt": "Bên trái là ảnh khay làm đá màu xanh có 6 ô hình chóp cụt (2 hàng, mỗi hàng 3 ô). Bên phải là hình vẽ khối chóp cụt tứ giác đều, đáy lớn ở dưới, đáy nhỏ ở trên, các cạnh khuất vẽ nét đứt.",
+   "a": 840,
+   "hint": "Thể tích khối chóp cụt: $V=\\dfrac h3\\left(S+S'+\\sqrt{SS'}\\right)\\!.$",
+   "steps": [
+    "Đáy lớn ${S=4^2=16}$ (cm²), đáy nhỏ ${S'=2^2=4}$ (cm²).",
+    "Một viên đá: $V=\\dfrac33(16+4+\\sqrt{16\\cdot4})=16+4+8=28$ (cm³).",
+    "Số viên đá: ${5\\cdot6=30}.$ Lượng nước: ${30\\cdot28=840}$ (cm³)."
+   ],
+   "alt": "Đề in “bạn Mai đã có tổng cộng 5 khay”, hiểu là bạn An. Quên căn $\\sqrt{SS'}$ sẽ ra 20 cm³ một viên, tổng $600.$"
+  },
+  {
+   "id": "ck2-11-pct-2526-tln3",
+   "t": "sa",
+   "topic": "Đạo hàm",
+   "dang": "11B31",
+   "tenDang": "Vận tốc tức thời là đạo hàm của quãng đường",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một vật chuyển động theo quy luật $s(t)=t^3-4t^2+5t+8$ với $t$ (giây) là khoảng thời gian tính từ lúc vật bắt đầu chuyển động và $s$ (mét) là quãng đường vật đi được trong khoảng thời gian đó. Kể từ lúc vật bắt đầu chuyển động, vận tốc của vật tại thời điểm $5$ giây là bao nhiêu m/s?",
+   "a": 40,
+   "hint": "Vận tốc tức thời ${v(t)=s'(t)}.$",
+   "steps": [
+    "$v(t)=s'(t)=3t^2-8t+5.$",
+    "$v(5)=3\\cdot25-40+5=40$ (m/s)."
+   ],
+   "alt": "Thay ${t=5}$ vào $s(t)$ được $58,$ đó là quãng đường chứ không phải vận tốc."
+  },
+  {
+   "id": "ck2-11-pct-2526-tln4",
+   "t": "sa",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B21",
+   "tenDang": "Phương trình mũ trong bài toán lạm phát (thực tế)",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Lạm phát là sự tăng mức giá chung một cách liên tục của hàng hoá và dịch vụ theo thời gian, tức là sự mất giá trị của một loại tiền tệ nào đó. Nếu tỉ lệ lạm phát trung bình là $r\\%$ một năm thì tổng số tiền $P$ ban đầu, sau $n$ năm, sức mua của số tiền đó chỉ còn giá trị là: ${A=P\\left(1-\\dfrac r{100}\\right)^n}.$<br>Nếu tỉ lệ lạm phát trung bình là $4\\%$ một năm thì sau bao nhiêu năm sức mua của số tiền ban đầu chỉ còn lại một nửa? (làm tròn kết quả đến hàng đơn vị)",
+   "a": 17,
+   "hint": "Giải $P(1-0{,}04)^n=\\dfrac P2.$",
+   "steps": [
+    "$0{,}96^n=0{,}5\\Leftrightarrow n=\\log_{0{,}96}0{,}5.$",
+    "$n=\\dfrac{\\ln0{,}5}{\\ln0{,}96}\\approx16{,}98.$ Làm tròn: ${n\\approx17}$ (năm)."
+   ],
+   "alt": "Cơ số ${0{,}96\\lt1}$ nên $n$ là lôgarit cơ số $0{,}96;$ tính bằng máy: $\\ln0{,}5÷\\ln0{,}96.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-11-pct-2526-tl1",
+   "t": "tl",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B21",
+   "tenDang": "Bất phương trình lôgarit và ứng dụng thực tế",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Giải các bài toán sau.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Giải bất phương trình: $\\log_9(1-x)\\le\\dfrac12.$",
+     "diem": 0.5,
+     "dapAn": "${-2\\le x\\lt1}$",
+     "steps": [
+      "Điều kiện: ${1-x\\gt0\\Leftrightarrow x\\lt1}.$",
+      "$\\log_9(1-x)\\le\\dfrac12\\Leftrightarrow1-x\\le9^{\\dfrac12}=3\\Leftrightarrow x\\ge-2.$ Kết hợp điều kiện: ${-2\\le x\\lt1}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Tốc độ gió $S$ (dặm/giờ) gần tâm của một cơn lốc xoáy được tính bởi công thức: ${S=65+93\\log d},$ trong đó $d$ (dặm) là quãng đường cơn lốc xoáy đó di chuyển được. (Nguồn: Ron Larson, Intermediate Algebra, Cengage)<br>Tính quãng đường cơn lốc xoáy đã di chuyển được, biết tốc độ gió ở gần tâm bằng $150$ dặm/giờ (làm tròn kết quả đến hàng phần mười).",
+     "diem": 0.5,
+     "dapAn": "${d\\approx8{,}2}$ dặm",
+     "steps": [
+      "$65+93\\log d=150\\Leftrightarrow\\log d=\\dfrac{85}{93}.$",
+      "$d=10^{\\dfrac{85}{93}}\\approx8{,}2$ (dặm)."
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 8.2,
+     "donVi": "dặm"
+    }
+   ],
+   "hint": "Ý a) nhớ điều kiện ${1-x\\gt0};$ cơ số ${9\\gt1}$ nên giữ chiều. Ý b) đưa về ${\\log d=}$ hằng số rồi lấy $10$ mũ.",
+   "alt": "Quên điều kiện thì ghi tập nghiệm ${x\\ge-2},$ mất $0{,}25$ điểm."
+  },
+  {
+   "id": "ck2-11-pct-2526-tl2",
+   "t": "tl",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B27",
+   "tenDang": "Thể tích lăng trụ xiên, chứng minh hai mặt phẳng vuông góc",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Cho hình lăng trụ $ABCD.A'B'C'D'$ có đáy $ABCD$ là hình vuông tâm $I$ cạnh bằng $a,$ cạnh bên bằng $2a;$ ${A'I\\perp(ABCD)}.$",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Tính thể tích khối lăng trụ đã cho.",
+     "diem": 0.5,
+     "dapAn": "$V=\\dfrac{a^3\\sqrt{14}}2$",
+     "steps": [
+      "$AI=\\dfrac{a\\sqrt2}2.$ Tam giác $A'AI$ vuông tại $I{:}$ $A'I=\\sqrt{4a^2-\\dfrac{a^2}2}=\\dfrac{a\\sqrt{14}}2.$",
+      "${S_{ABCD}=a^2},$ $V=S_{ABCD}\\cdot A'I=\\dfrac{a^3\\sqrt{14}}2.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Chứng minh: $(ACC'A')\\perp(A'B'C'D').$",
+     "diem": 0.5,
+     "dapAn": "$A'I\\subset(ACC'A')$ và $A'I\\perp(A'B'C'D').$",
+     "steps": [
+      "${I\\in AC}$ nên $A'I\\subset(ACC'A').$ Mà ${A'I\\perp(ABCD)}$ nên $(ACC'A')\\perp(ABCD).$",
+      "$(ABCD)\\parallel(A'B'C'D')$ nên $(ACC'A')\\perp(A'B'C'D').$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Chiều cao của lăng trụ là $A'I,$ tính trong tam giác vuông $A'AI.$ Ý b) dùng: mặt phẳng chứa một đường thẳng vuông góc với mặt phẳng kia.",
+   "alt": "Lấy chiều cao bằng cạnh bên $2a$ là sai: lăng trụ này là lăng trụ xiên."
+  },
+  {
+   "id": "ck2-11-pct-2526-tl3",
+   "t": "tl",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Quy tắc nhân xác suất qua nhiều lượt độc lập",
+   "mang": "Xác suất",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Tại một giải thi đấu Toán học, có hai thí sinh A và B lọt vào vòng chung kết. Quy tắc thi đấu như sau: Hai thí sinh lần lượt trả lời các câu hỏi độc lập. Xác suất trả lời đúng mỗi câu của thí sinh A là $0{,}7$ và của thí sinh B là $0{,}8.$ Cuộc đối đầu sẽ kết thúc khi có một người trả lời đúng và người còn lại trả lời sai ở cùng một lượt câu hỏi (lượt thứ $n$ là khi cả hai cùng trả lời câu hỏi thứ $n$ của mình). Nếu cả hai cùng đúng hoặc cùng sai, họ sẽ tiếp tục sang lượt tiếp theo. Thí sinh nào trả lời đúng ở lượt cuối cùng trong khi đối phương trả lời sai sẽ là người chiến thắng chung cuộc.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Tính xác suất để thí sinh A thắng ngay trong lượt chơi đầu tiên.",
+     "diem": 0.5,
+     "dapAn": "$0{,}14$",
+     "steps": [
+      "A thắng ở lượt 1 khi A đúng và B sai: $P=0{,}7\\cdot0{,}2=0{,}14.$"
+     ],
+     "cham": [
+      0.5
+     ],
+     "dapSo": 0.14,
+     "donVi": null
+    },
+    {
+     "nhan": "b",
+     "x": "Tính xác suất A thắng trong tối đa 3 lượt.",
+     "diem": 0.5,
+     "dapAn": "${\\approx0{,}2806}$",
+     "steps": [
+      "Xác suất hòa một lượt (cùng đúng hoặc cùng sai): ${0{,}7\\cdot0{,}8}+{0{,}3\\cdot0{,}2}=0{,}62.$",
+      "A thắng ở lượt 1, 2, 3 có xác suất lần lượt $0{,}14;$ $0{,}62\\cdot0{,}14=0{,}0868;$ ${0{,}62^2}\\cdot0{,}14\\approx0{,}0538.$",
+      "Ba trường hợp xung khắc nên $P=0{,}14+0{,}0868+0{,}0538\\approx0{,}2806.$"
+     ],
+     "cham": [
+      0,
+      0.25,
+      0.25
+     ],
+     "dapSo": 0.2806,
+     "donVi": null
+    }
+   ],
+   "hint": "A thắng ở lượt $k$ khi ${k-1}$ lượt đầu hòa và lượt $k$ thì A đúng, B sai.",
+   "alt": "Chính xác: $0{,}14\\cdot(1+0{,}62+0{,}62^2)=0{,}280616.$ Quên trường hợp “cùng sai” khi tính xác suất hòa sẽ được $0{,}56,$ sai."
+  }
+ ],
+ "luuY": "Phần đúng sai trường chấm mỗi ý 0,25 điểm. Câu 2 phần III đề in “bạn Mai đã có tổng cộng 5 khay”, hiểu là bạn An."
+}
