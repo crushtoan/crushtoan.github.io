@@ -18,7 +18,8 @@ Trong thư mục này có:
 | `de/tn2025.json`, `de/tn2026.json`, `de/tn2026-l2.json` | 3 đề tốt nghiệp THPT chính thức (Kỳ thi → THPT → Đề thi chính thức các năm) |
 | `de/nghi-le-1.json` … `de/nghi-le-5.json` | 5 ngày nghỉ lễ cùng Toán, lớp 12 (Kỳ thi → THPT → 5 ngày nghỉ lễ cùng Toán). Mật mã ngày trước mở khoá ngày sau (tìm "Mật mã 5 ngày nghỉ lễ" trong `index.html`). Đổi đáp số câu trả lời ngắn thì mật mã phải giữ nguyên chữ |
 | `de/thpt-moi-1.json`, `de/thpt-moi-2.json`, `de/tsa-moi-1.json`, `de/hsa-moi-1.json`, `de/vact-moi-1.json` | 5 đề dạng mới, 100 câu tự soạn (THPT nằm ở mục Đề luyện theo cấu trúc BGD, ba đề kia nằm cuối mục HSA, V-ACT, TSA) |
-| `de/ts10-….json`, `de/hinh/` | 2 đề vào 10 Đà Nẵng (chỉ phần đề) và hình vẽ |
+| `de/ts10-….json`, `de/hinh/` | Đề vào 10 Đà Nẵng và các tỉnh (chỉ phần đề) và hình vẽ |
+| `scripts/nhap-ts10.mjs` | Kiểm và đưa đề vào 10 mới vào web |
 | `api/_cham/ts10-….json` | Lời giải và thang điểm của đề vào 10, dùng để AI chấm. Học sinh chỉ thấy sau khi nộp bài |
 | `api/cham.js` | Máy chủ nhận ảnh bài làm, nhờ AI chấm từng bước |
 | `api/_ai.js` | Phần gọi AI dùng chung cho Crush và chấm bài |
@@ -182,12 +183,14 @@ Học sinh bấm **chuông** ở trên cùng (hoặc thẻ "Nhắc ôn bài mỗ
 
 ## Đề vào 10, AI chấm ảnh bài làm
 
-Nằm ở **Kỳ thi → Tuyển sinh 10 → Đà Nẵng**. Học sinh xem cả đề, làm ra giấy trong 120 phút, chụp ảnh từng câu (tối đa 3 ảnh mỗi câu) rồi nộp. AI chấm từng bước theo thang điểm, máy chủ tự cộng điểm.
+Nằm ở **Kỳ thi → Tuyển sinh 10**: Đà Nẵng ở trên cùng, bên dưới là mục **Các tỉnh, thành phố khác**, em chọn năm học rồi chọn tỉnh (web nhớ tỉnh em chọn). Năm học và danh sách tỉnh tự lấy từ `TS10_TINH` trong `index.html`. Học sinh xem cả đề, làm ra giấy trong 120 phút, chụp ảnh từng câu (tối đa 3 ảnh mỗi câu) rồi nộp. AI chấm từng bước theo thang điểm, máy chủ tự cộng điểm.
 
 - **AI có thể đọc nhầm hoặc chấm lệch.** Trang kết quả có mục "AI đọc được gì trong ảnh" để em so lại, và nút chụp lại để chấm lại từng câu. Đừng dùng để lấy điểm chính thức.
 - **Dấu ⇔, ⇒**: chỉ nhắc, không trừ điểm. Lời dặn cho AI nằm trong hàm `loiDan` của `api/cham.js`.
 - **Sửa thang điểm**: `api/_cham/ts10-….json`, mỗi bước có `y` (ý), `d` (điểm), `nd` (nội dung). Tổng `d` của một câu phải bằng `diem` của câu đó trong `de/ts10-….json`. Sửa tệp trong `de/` thì tăng `VERSION` trong `sw.js`.
 - **Lượt AI**: chung 10.000 neuron mỗi ngày với Crush. Ước tính (chưa đo) một đề tốn khoảng 250–300 neuron, tức chừng 30 đề mỗi ngày nếu không ai hỏi Crush. Hết lượt thì ảnh vẫn giữ trên máy em, sau 7 giờ sáng hôm sau bấm Chấm tiếp.
+- **Phần trắc nghiệm** (đề tỉnh nào có): em bấm chọn trên trang, máy chủ chấm theo đáp án, không tốn lượt AI, không làm tròn điểm. Trong `de/…json` là phần tử có `loai: "tn"` và mảng `tn`, mỗi câu có `so`, `d` (điểm), `kieu` (`chon`, `dungsai`, `ngan`), `hoi`, `chon`, có thể thêm `dan` (dữ kiện chung). Câu đúng sai ghi thêm `thang`: 5 số điểm khi đúng 0 đến 4 ý. Đáp án là `dap` ở bước cùng thứ tự trong `api/_cham/…json`: `"B"`, `"Đ S Đ S"`, hoặc đáp số như `"2,5"` (đáp số khác cũng được nhận thì ghi vào `dapKhac`). Hết giờ thì phần này khoá, chỉ còn thêm ảnh tự luận.
+- **Thêm đề tỉnh mới**: để đề vào một thư mục (`de/`, `de/hinh/`, `api/_cham/`, `index.json`), chạy `node scripts/nhap-ts10.mjs <thư mục>` để kiểm tổng điểm, công thức, hình, đáp án, kí hiệu cấp 3; thêm `--chep` để chép vào web. Lệnh in sẵn một dòng cho `TS10_TINH` trong `index.html` và một dòng cho `ASSETS` trong `sw.js`; dán vào rồi tăng `VERSION`. Trong `index.json`, `ghiChuBarem` là câu nói rõ thang điểm nào của Sở, thang điểm nào là đề xuất; câu này hiện cho học sinh lúc làm bài và lúc xem kết quả.
 - Ảnh chỉ gửi tới AI để chấm, web không lưu. Kho mã công khai nên người rành kĩ thuật vẫn tìm được tệp lời giải.
 
 ## Thẻ phương pháp cho Crush

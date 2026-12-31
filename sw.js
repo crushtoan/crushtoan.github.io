@@ -1,7 +1,7 @@
 // Giúp "Thi Điểm Cao" cài được như app và mở được khi mất mạng.
 // Sửa đề trong index.html thì KHÔNG cần đụng tệp này: có mạng là app luôn lấy bản mới nhất.
 // Chỉ tăng số VERSION khi thêm/bớt tệp trong danh sách ASSETS.
-const VERSION = 'v50';
+const VERSION = 'v51';
 const CACHE = 'tdc-' + VERSION;
 const PAGE = '/';
 // Ở crushtoan.web.app thì lấy đề, phông chữ… từ địa chỉ cũ, vì chỗ mới chỉ cho tải 10 GB mỗi tháng. Địa chỉ cũ hỏng thì lấy tại chỗ.
@@ -204,6 +204,36 @@ const ASSETS = [
   '/de/tn2026-l2.json',
   '/de/ts10-dn-2627.json',
   '/de/ts10-dn-2526.json',
+  '/de/ts10-angiang-2627.json',
+  '/de/ts10-bacninh-2627.json',
+  '/de/ts10-cantho-2627.json',
+  '/de/ts10-daklak-2627.json',
+  '/de/ts10-dongnai-2627.json',
+  '/de/ts10-dongthap-2627.json',
+  '/de/ts10-gialai-2627.json',
+  '/de/ts10-haiphong-2627.json',
+  '/de/ts10-hanoi-2627.json',
+  '/de/ts10-hatinh-2627.json',
+  '/de/ts10-hcm-2627.json',
+  '/de/ts10-hue-2627.json',
+  '/de/ts10-hungyen-2627.json',
+  '/de/ts10-khanhhoa-2627.json',
+  '/de/ts10-laichau-2627.json',
+  '/de/ts10-lamdong-2627.json',
+  '/de/ts10-langson-2627.json',
+  '/de/ts10-laocai-2627.json',
+  '/de/ts10-nghean-2627.json',
+  '/de/ts10-ninhbinh-2627.json',
+  '/de/ts10-phutho-2627.json',
+  '/de/ts10-quangngai-2627.json',
+  '/de/ts10-quangninh-2627.json',
+  '/de/ts10-quangtri-2627.json',
+  '/de/ts10-sonla-2627.json',
+  '/de/ts10-tayninh-2627.json',
+  '/de/ts10-thainguyen-2627.json',
+  '/de/ts10-thanhhoa-2627.json',
+  '/de/ts10-tuyenquang-2627.json',
+  '/de/ts10-vinhlong-2627.json',
   '/de/hinh/ts10-2526-1b.png',
   '/de/hinh/ts10-2526-1c.png',
   '/de/hinh/ts10-2526-3b.png',
@@ -244,6 +274,7 @@ self.addEventListener('fetch', ev => {
   if (own && req.mode === 'navigate' && (url.pathname === '/' || url.pathname === '/index.html')) return page(ev);
   if (own && ASSETS.includes(url.pathname)) return asset(ev);
   if ((own || url.origin === KHO) && /^\/vendor\/(mediapipe|tachnen)\//.test(url.pathname)) return may(ev);
+  if (own && url.pathname.startsWith('/de/hinh/')) return hinh(ev);
   // Còn lại (api/, chatbot, đăng nhập…) đi thẳng ra mạng, không lưu lại.
 });
 
@@ -270,6 +301,17 @@ function may(ev) {
     if (saved) return saved;
     const r = await fetch(ev.request);
     if (r.ok) ev.waitUntil(c.put(ev.request, r.clone()).catch(() => {}));
+    return r;
+  })());
+}
+
+// Hình của đề vào 10 các tỉnh: nhiều nên không tải sẵn, em mở đề nào thì mới lưu hình đề đó.
+function hinh(ev) {
+  ev.respondWith((async () => {
+    const c = await caches.open(CACHE), duong = new URL(ev.request.url).pathname, saved = await c.match(duong);
+    if (saved) return saved;
+    const r = await lay(duong);
+    if (r.ok) ev.waitUntil(c.put(duong, r.clone()).catch(() => {}));
     return r;
   })());
 }
