@@ -18,7 +18,7 @@
    "mang": "Lý thuyết đồ thị",
    "muc": 2,
    "thucTe": true,
-   "q": "Hình dưới là sơ đồ các lối đi trong một khu vườn. Người ta muốn xây thêm một số lối đi, mỗi lối nối hai trong các điểm đã có, để có thể xuất phát từ một điểm, đi qua mỗi lối đi đúng một lần rồi trở về điểm xuất phát. Cần xây thêm ít nhất bao nhiêu lối đi?",
+   "q": "Hình dưới là sơ đồ các tuyến cáp treo nối 8 nhà ga của một khu du lịch trên núi. Người ta muốn lắp thêm một số tuyến, mỗi tuyến nối hai trong các nhà ga đã có, để du khách có thể xuất phát từ một nhà ga, đi mỗi tuyến đúng một lần rồi trở về nhà ga xuất phát. Cần lắp thêm ít nhất bao nhiêu tuyến?",
    "fig": "<svg viewBox=\"0 0 340 190\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"40.0\" y1=\"40.0\" x2=\"127.0\" y2=\"40.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"127.0\" y1=\"40.0\" x2=\"214.0\" y2=\"40.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"214.0\" y1=\"40.0\" x2=\"301.0\" y2=\"40.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"40.0\" y1=\"150.0\" x2=\"127.0\" y2=\"150.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"127.0\" y1=\"150.0\" x2=\"214.0\" y2=\"150.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"214.0\" y1=\"150.0\" x2=\"301.0\" y2=\"150.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"40.0\" y1=\"40.0\" x2=\"40.0\" y2=\"150.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"127.0\" y1=\"40.0\" x2=\"127.0\" y2=\"150.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"214.0\" y1=\"40.0\" x2=\"214.0\" y2=\"150.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"301.0\" y1=\"40.0\" x2=\"301.0\" y2=\"150.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><circle cx=\"40\" cy=\"40\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"40\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">A</text><circle cx=\"127\" cy=\"40\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"127\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">B</text><circle cx=\"214\" cy=\"40\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"214\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">C</text><circle cx=\"301\" cy=\"40\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"301\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">D</text><circle cx=\"40\" cy=\"150\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"40\" y=\"155\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">E</text><circle cx=\"127\" cy=\"150\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"127\" y=\"155\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">F</text><circle cx=\"214\" cy=\"150\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"214\" y=\"155\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">G</text><circle cx=\"301\" cy=\"150\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"301\" y=\"155\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">H</text></svg>",
    "figAlt": "Đồ thị dạng lưới: hàng trên A, B, C, D nối liên tiếp; hàng dưới E, F, G, H nối liên tiếp; các cạnh dọc AE, BF, CG, DH.",
    "o": [
@@ -28,13 +28,13 @@
     "1"
    ],
    "a": 2,
-   "hint": "Đi được như vậy khi và chỉ khi mọi điểm đều có số lối đi chẵn. Hãy đếm các điểm có số lối đi lẻ.",
+   "hint": "Đi được như vậy khi và chỉ khi mọi nhà ga đều có số tuyến chẵn. Hãy đếm các nhà ga có số tuyến lẻ.",
    "steps": [
-    "Các điểm $A$, $D$, $E$, $H$ có 2 lối đi; các điểm $B$, $C$, $F$, $G$ có 3 lối đi (lẻ).",
-    "Mỗi lối đi xây thêm làm thay đổi tính chẵn lẻ của đúng 2 điểm, mà có 4 điểm lẻ nên cần ít nhất 2 lối đi.",
-    "Xây thêm hai lối $BG$ và $CF$ thì mọi điểm đều có bậc chẵn, thoả mãn yêu cầu. Chọn **C**."
+    "Các ga $A$, $D$, $E$, $H$ có 2 tuyến; các ga $B$, $C$, $F$, $G$ có 3 tuyến (lẻ).",
+    "Mỗi tuyến lắp thêm làm thay đổi tính chẵn lẻ của đúng 2 ga, mà có 4 ga lẻ nên cần ít nhất 2 tuyến.",
+    "Lắp thêm hai tuyến $BG$ và $CF$ thì mọi ga đều có bậc chẵn, thoả mãn yêu cầu. Chọn **C**."
    ],
-   "alt": "Nếu chỉ cần đi hết mọi lối mà không phải quay về chỗ cũ thì được phép còn 2 điểm bậc lẻ, khi đó chỉ cần xây thêm 1 lối."
+   "alt": "Nếu chỉ cần đi hết mọi tuyến mà không phải quay về chỗ cũ thì được phép còn 2 ga bậc lẻ, khi đó chỉ cần lắp thêm 1 tuyến."
   },
   {
    "id": "vact5-lg2",
@@ -45,21 +45,21 @@
    "mang": "Lượng giác – hệ thức lượng",
    "muc": 2,
    "thucTe": false,
-   "q": "Tập giá trị của hàm số $y=\\sin^2x-4\\sin x+5$ là",
+   "q": "Tập giá trị của hàm số $y=\\cos^2x+6\\cos x+4$ là",
    "o": [
-    "$[2;5]$",
-    "$[2;10]$",
-    "$[1;10]$",
-    "$[1;+\\infty)$"
+    "$[4;11]$",
+    "$[-1;11]$",
+    "$[-5;11]$",
+    "$[-5;+\\infty)$"
    ],
    "a": 1,
-   "hint": "Đặt $t=\\sin x$, chú ý $t\\in[-1;1]$.",
+   "hint": "Đặt $t=\\cos x$, chú ý $t\\in[-1;1]$.",
    "steps": [
-    "$y=t^2-4t+5=(t-2)^2+1$ với $t\\in[-1;1]$.",
-    "Đỉnh parabol tại $t=2$ nằm ngoài $[-1;1]$, nên hàm số nghịch biến trên $[-1;1]$.",
-    "Giá trị lớn nhất tại $t=-1$ là 10, nhỏ nhất tại $t=1$ là 2. Tập giá trị: $[2;10]$. Chọn **B**."
+    "$y=t^2+6t+4=(t+3)^2-5$ với $t\\in[-1;1]$.",
+    "Đỉnh parabol tại $t=-3$ nằm ngoài $[-1;1]$, nên hàm số đồng biến trên $[-1;1]$.",
+    "Giá trị nhỏ nhất tại $t=-1$ là $-1$, lớn nhất tại $t=1$ là 11. Tập giá trị: $[-1;11]$. Chọn **B**."
    ],
-   "alt": "$[1;10]$ là do lấy giá trị nhỏ nhất tại đỉnh $t=2$, nhưng $\\sin x$ không thể bằng 2."
+   "alt": "$[-5;11]$ là do lấy giá trị nhỏ nhất tại đỉnh $t=-3$, nhưng $\\cos x$ không thể bằng $-3$."
   },
   {
    "id": "vact5-lv2",

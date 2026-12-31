@@ -43,17 +43,17 @@
    "mang": "Giải tích",
    "muc": 1,
    "thucTe": false,
-   "q": "Cho hàm số $f(x)$ có đạo hàm $f^\\prime(x)=x^2(x-1)(x-2)^3$ với mọi $x\\in\\mathbb R.$ Số điểm cực trị của hàm số là",
+   "q": "Cho hàm số $f(x)$ có đạo hàm $f^\\prime(x)=(x+2)^3(x-1)^4(x-5)$ với mọi $x\\in\\mathbb R.$ Số điểm cực trị của hàm số là",
    "o": [
     "$2$",
     "$3$",
     "$1$",
-    "$6$"
+    "$8$"
    ],
    "a": 0,
    "steps": [
-    "$x=0$ là nghiệm bội chẵn nên $f^\\prime(x)$ không đổi dấu.",
-    "$x=1$ và $x=2$ là nghiệm bội lẻ nên $f^\\prime(x)$ đổi dấu. Hàm số có 2 điểm cực trị. Chọn **A**."
+    "$x=1$ là nghiệm bội chẵn nên $f^\\prime(x)$ không đổi dấu.",
+    "$x=-2$ và $x=5$ là nghiệm bội lẻ nên $f^\\prime(x)$ đổi dấu. Hàm số có 2 điểm cực trị. Chọn **A**."
    ],
    "hint": "Nghiệm nào làm $f^\\prime(x)$ đổi dấu?",
    "alt": "Đếm số nghiệm của $f^\\prime(x)=0$ sẽ ra 3, quên kiểm tra đổi dấu."
@@ -343,14 +343,14 @@
    "mang": "Giải tích",
    "muc": 2,
    "thucTe": true,
-   "q": "Một vật chuyển động thẳng với quãng đường $s(t)=-t^3+9t^2+21t$ (m), $t$ tính bằng giây. Trong 2 giây đầu tiên, vận tốc lớn nhất của vật là bao nhiêu m/s?<div class=\"mmde\"><b>🔐 MẬT MÃ NGÀY 1</b>Đổi đáp số của 4 câu trả lời ngắn (câu 11 đến câu 14) thành chữ theo bảng, đúng thứ tự câu. Em ghi mật mã lại để mở khoá ngày 2.<table class=\"qtb mm\"><tr><td>1: H</td><td>2: E</td><td>3: T</td></tr><tr><td>6: G</td><td>7: A</td><td>8: B</td></tr><tr><td>15: I</td><td>31: K</td><td>45: N</td></tr><tr><td>48: C</td><td>750: M</td><td>800: O</td></tr></table></div>",
+   "q": "Một vật chuyển động thẳng với quãng đường $s(t)=-\\dfrac14t^3+3t^2+36t$ (m), $t$ tính bằng giây. Trong 2 giây đầu tiên, vận tốc lớn nhất của vật là bao nhiêu m/s?<div class=\"mmde\"><b>🔐 MẬT MÃ NGÀY 1</b>Đổi đáp số của 4 câu trả lời ngắn (câu 11 đến câu 14) thành chữ theo bảng, đúng thứ tự câu. Em ghi mật mã lại để mở khoá ngày 2.<table class=\"qtb mm\"><tr><td>1: H</td><td>2: E</td><td>3: T</td></tr><tr><td>6: G</td><td>7: A</td><td>8: B</td></tr><tr><td>15: I</td><td>31: K</td><td>45: N</td></tr><tr><td>48: C</td><td>750: M</td><td>800: O</td></tr></table></div>",
    "a": 45,
    "steps": [
-    "$v(t)=-3t^2+18t+21$, $v^\\prime(t)=-6t+18\\gt0$ với mọi $t\\in[0;2].$",
-    "Vận tốc lớn nhất là $v(2)=-12+36+21=45$ (m/s). Đáp án: **45**."
+    "$v(t)=-\\dfrac34t^2+6t+36$, $v^\\prime(t)=-\\dfrac32t+6\\gt0$ với mọi $t\\in[0;2].$",
+    "Vận tốc lớn nhất là $v(2)=-3+12+36=45$ (m/s). Đáp án: **45**."
    ],
    "hint": "Tính $v(t)=s^\\prime(t)$ và chỉ xét trên đoạn $[0;2].$",
-   "alt": "48 m/s là vận tốc tại đỉnh parabol $t=3$, đã qua 2 giây đầu tiên."
+   "alt": "48 m/s là vận tốc tại đỉnh parabol $t=4$, đã qua 2 giây đầu tiên."
   }
  ]
 }

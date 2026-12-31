@@ -194,9 +194,9 @@
    "mang": "Lý thuyết đồ thị",
    "muc": 2,
    "thucTe": true,
-   "q": "Một nhân viên giao hàng xuất phát từ kho $K$, đến mỗi điểm $A$, $B$, $C$, $D$ đúng một lần rồi trở về kho. Thời gian đi giữa các địa điểm (phút) được cho trong bảng. Tổng thời gian đi đường ít nhất là bao nhiêu phút?",
-   "fig": "<table class=\"qtb\"><tr><th></th><th>$K$</th><th>$A$</th><th>$B$</th><th>$C$</th><th>$D$</th></tr><tr><th>$K$</th><td>–</td><td>18</td><td>15</td><td>5</td><td>11</td></tr><tr><th>$A$</th><td>18</td><td>–</td><td>6</td><td>10</td><td>14</td></tr><tr><th>$B$</th><td>15</td><td>6</td><td>–</td><td>14</td><td>13</td></tr><tr><th>$C$</th><td>5</td><td>10</td><td>14</td><td>–</td><td>7</td></tr><tr><th>$D$</th><td>11</td><td>14</td><td>13</td><td>7</td><td>–</td></tr></table>",
-   "figAlt": "Bảng thời gian (phút): KA 18, KB 15, KC 5, KD 11, AB 6, AC 10, AD 14, BC 14, BD 13, CD 7.",
+   "q": "Một xe thu gom sữa xuất phát từ nhà máy $N$, ghé mỗi trang trại $A$, $B$, $C$, $D$ đúng một lần rồi trở về nhà máy. Thời gian đi giữa các địa điểm (phút) được cho trong bảng. Tổng thời gian đi đường ít nhất là bao nhiêu phút?",
+   "fig": "<table class=\"qtb\"><tr><th></th><th>$N$</th><th>$A$</th><th>$B$</th><th>$C$</th><th>$D$</th></tr><tr><th>$N$</th><td>–</td><td>18</td><td>15</td><td>5</td><td>11</td></tr><tr><th>$A$</th><td>18</td><td>–</td><td>6</td><td>10</td><td>14</td></tr><tr><th>$B$</th><td>15</td><td>6</td><td>–</td><td>14</td><td>13</td></tr><tr><th>$C$</th><td>5</td><td>10</td><td>14</td><td>–</td><td>7</td></tr><tr><th>$D$</th><td>11</td><td>14</td><td>13</td><td>7</td><td>–</td></tr></table>",
+   "figAlt": "Bảng thời gian (phút): NA 18, NB 15, NC 5, ND 11, AB 6, AC 10, AD 14, BC 14, BD 13, CD 7.",
    "o": [
     "45",
     "52",
@@ -206,11 +206,11 @@
    "a": 0,
    "hint": "Có $4!=24$ thứ tự đi, nhưng đi xuôi và đi ngược mất thời gian như nhau nên chỉ cần so sánh 12 lộ trình.",
    "steps": [
-    "Cần chọn 5 đoạn đường tạo thành một vòng khép kín. Ưu tiên các đoạn ngắn: $KC$ (5), $AB$ (6), $AC$ (10), $KD$ (11).",
-    "Lộ trình $K-C-A-B-D-K$: $5+10+6+13+11=45$ phút.",
-    "So với các lộ trình khác: $K-B-A-D-C-K$: $15+6+14+7+5=47$; $K-C-D-B-A-K$: $5+7+13+6+18=49$; các lộ trình còn lại không ít hơn 49 phút. Vậy thời gian ít nhất là 45 phút. Chọn **A**."
+    "Cần chọn 5 đoạn đường tạo thành một vòng khép kín. Ưu tiên các đoạn ngắn: $NC$ (5), $AB$ (6), $AC$ (10), $ND$ (11).",
+    "Lộ trình $N-C-A-B-D-N$: $5+10+6+13+11=45$ phút.",
+    "So với các lộ trình khác: $N-B-A-D-C-N$: $15+6+14+7+5=47$; $N-C-D-B-A-N$: $5+7+13+6+18=49$; các lộ trình còn lại không ít hơn 49 phút. Vậy thời gian ít nhất là 45 phút. Chọn **A**."
    ],
-   "alt": "Luôn đi đến điểm gần nhất ($K-C-D-B-A-K$) mất 49 phút, vì đoạn cuối về kho rất dài. Chọn tốt ở từng bước chưa chắc tốt cho cả lộ trình."
+   "alt": "Luôn đi đến điểm gần nhất ($N-C-D-B-A-N$) mất 49 phút, vì đoạn cuối về nhà máy rất dài. Chọn tốt ở từng bước chưa chắc tốt cho cả lộ trình."
   },
   {
    "id": "vact3-ml4",

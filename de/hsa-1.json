@@ -553,14 +553,14 @@
    "mang": "Hình học Oxyz",
    "muc": 3,
    "thucTe": false,
-   "q": "Trong không gian $Oxyz$, cho $A(1;2;4)$ và $B(7;10;11)$. Hai điểm $M$, $N$ di động trên mặt phẳng $(Oxy)$ sao cho $MN=2$. Giá trị nhỏ nhất của $AM+BN$ bằng bao nhiêu?",
-   "a": 17,
-   "hint": "Gọi $A_0$, $B_0$ là hình chiếu của $A$, $B$ trên $(Oxy)$. Bài toán giống đường gấp khúc ngắn nhất, nhưng quãng $MN=2$ được \"đi miễn phí\".",
+   "q": "Trong không gian $Oxyz$, cho $A(2;1;2)$ và $B(11;13;3)$. Hai điểm $M$, $N$ di động trên mặt phẳng $(Oxy)$ sao cho $MN=3$. Giá trị nhỏ nhất của $AM+BN$ bằng bao nhiêu?",
+   "a": 13,
+   "hint": "Gọi $A_0$, $B_0$ là hình chiếu của $A$, $B$ trên $(Oxy)$. Bài toán giống đường gấp khúc ngắn nhất, nhưng quãng $MN=3$ được \"đi miễn phí\".",
    "steps": [
-    "Tịnh tiến $A$ theo $\\overrightarrow{MN}$ thành $A^*$ thì $AM=A^*N$, $A^*$ cách $A$ một đoạn 2 và có cùng cao độ 4.",
-    "Lấy $B'(7;10;-11)$ đối xứng với $B$ qua $(Oxy)$: $AM+BN=A^*N+NB'\\ge A^*B'$.",
-    "$A_0B_0=\\sqrt{6^2+8^2}=10$, nên hình chiếu của $A^*$ gần $B_0$ nhất khi còn cách $B_0$ một đoạn $10-2=8$.",
-    "$A^*B'\\ge\\sqrt{8^2+(4+11)^2}=\\sqrt{289}=17$, dấu bằng xảy ra khi $\\overrightarrow{MN}$ cùng hướng với $\\overrightarrow{A_0B_0}$. Đáp án: **17**."
+    "Tịnh tiến $A$ theo $\\overrightarrow{MN}$ thành $A^*$ thì $AM=A^*N$, $A^*$ cách $A$ một đoạn 3 và có cùng cao độ 2.",
+    "Lấy $B'(11;13;-3)$ đối xứng với $B$ qua $(Oxy)$: $AM+BN=A^*N+NB'\\ge A^*B'$.",
+    "$A_0B_0=\\sqrt{9^2+12^2}=15$, nên hình chiếu của $A^*$ gần $B_0$ nhất khi còn cách $B_0$ một đoạn $15-3=12$.",
+    "$A^*B'\\ge\\sqrt{12^2+(2+3)^2}=\\sqrt{169}=13$, dấu bằng xảy ra khi $\\overrightarrow{MN}$ cùng hướng với $\\overrightarrow{A_0B_0}$. Đáp án: **13**."
    ],
    "alt": "Công thức gọn: $\\sqrt{(A_0B_0-MN)^2+(z_A+z_B)^2}$, dùng khi $A$, $B$ cùng phía với mặt phẳng và $A_0B_0\\ge MN$."
   },

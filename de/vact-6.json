@@ -143,7 +143,7 @@
    "mang": "Lý thuyết đồ thị",
    "muc": 3,
    "thucTe": true,
-   "q": "Hình dưới là sơ đồ các đoạn đường của một khu dân cư, số trên mỗi đoạn là độ dài (trăm mét). Một xe quét rác xuất phát từ $A$, phải đi qua tất cả các đoạn đường (có thể đi lại một đoạn nhiều lần) rồi trở về $A$. Quãng đường ngắn nhất xe phải đi dài bao nhiêu trăm mét?",
+   "q": "Hình dưới là sơ đồ các hành lang của một bệnh viện, số trên mỗi đoạn là độ dài (chục mét). Một robot lau sàn xuất phát từ $A$, phải lau hết tất cả các hành lang (có thể đi lại một đoạn nhiều lần) rồi trở về $A$. Quãng đường ngắn nhất robot phải đi dài bao nhiêu chục mét?",
    "fig": "<svg viewBox=\"0 0 340 215\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"60.0\" y1=\"40.0\" x2=\"250.0\" y2=\"40.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"250.0\" y1=\"40.0\" x2=\"290.0\" y2=\"180.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"290.0\" y1=\"180.0\" x2=\"60.0\" y2=\"180.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"60.0\" y1=\"180.0\" x2=\"60.0\" y2=\"40.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"60.0\" y1=\"40.0\" x2=\"290.0\" y2=\"180.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><rect x=\"144.0\" y=\"30.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"155.0\" y=\"45.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><rect x=\"259.0\" y=\"100.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"270.0\" y=\"115.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text><rect x=\"164.0\" y=\"170.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"175.0\" y=\"185.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">5</text><rect x=\"49.0\" y=\"100.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"60.0\" y=\"115.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">6</text><rect x=\"164.0\" y=\"100.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"175.0\" y=\"115.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">9</text><circle cx=\"60\" cy=\"40\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"60\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">A</text><circle cx=\"250\" cy=\"40\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"250\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">B</text><circle cx=\"290\" cy=\"180\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"290\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">C</text><circle cx=\"60\" cy=\"180\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"60\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">D</text></svg>",
    "figAlt": "Đồ thị có trọng số: AB 3, BC 4, CD 5, DA 6, AC 9.",
    "o": [
@@ -153,12 +153,12 @@
     "27"
    ],
    "a": 0,
-   "hint": "Nếu mọi điểm đều có số đoạn đường chẵn thì xe đi được mỗi đoạn đúng một lần. Ở đây điểm nào có số đoạn đường lẻ?",
+   "hint": "Nếu mọi điểm đều có số hành lang chẵn thì robot đi được mỗi hành lang đúng một lần. Ở đây điểm nào có số hành lang lẻ?",
    "steps": [
-    "Tổng độ dài các đoạn đường: $3+4+5+6+9=27$.",
-    "$A$ và $C$ có 3 đoạn đường (lẻ), $B$ và $D$ có 2. Xe phải đi lại một đường nối $A$ với $C$ để mọi điểm có bậc chẵn.",
+    "Tổng độ dài các hành lang: $3+4+5+6+9=27$.",
+    "$A$ và $C$ có 3 hành lang (lẻ), $B$ và $D$ có 2. Robot phải đi lại một đường nối $A$ với $C$ để mọi điểm có bậc chẵn.",
     "Đường ngắn nhất nối $A$ với $C$: đi trực tiếp 9; qua $B$: $3+4=7$; qua $D$: $6+5=11$. Chọn 7.",
-    "Quãng đường ngắn nhất: $27+7=34$ (trăm mét). Chọn **A**."
+    "Quãng đường ngắn nhất: $27+7=34$ (chục mét). Chọn **A**."
    ],
    "alt": "36 là do đi lại đoạn $AC$ trực tiếp. Đoạn nối thẳng chưa chắc ngắn nhất, vì đường $AC$ có thể vòng vèo. 27 là do quên phần đi lại."
   },
@@ -196,21 +196,21 @@
    "mang": "Nguyên hàm – tích phân",
    "muc": 2,
    "thucTe": true,
-   "q": "Một ô tô đang chạy với tốc độ 20 m/s thì tài xế thấy chướng ngại vật cách đầu xe 60 m. Sau 0,5 giây phản xạ (xe vẫn chạy 20 m/s), tài xế đạp phanh và xe chuyển động chậm dần đều với tốc độ $v(t)=20-5t$ (m/s), $t$ tính bằng giây kể từ lúc đạp phanh. Khi dừng hẳn, đầu xe còn cách chướng ngại vật bao nhiêu mét?",
+   "q": "Một xe buýt đang chạy với tốc độ 16 m/s thì tài xế thấy một cây đổ chắn ngang đường, cách đầu xe 50 m. Sau 0,75 giây phản xạ (xe vẫn chạy 16 m/s), tài xế đạp phanh và xe chuyển động chậm dần đều với tốc độ $v(t)=16-4t$ (m/s), $t$ tính bằng giây kể từ lúc đạp phanh. Khi dừng hẳn, đầu xe còn cách cây đổ bao nhiêu mét?",
    "o": [
-    "10",
-    "5",
-    "20",
-    "15"
+    "6",
+    "2",
+    "18",
+    "12"
    ],
    "a": 0,
    "hint": "Quãng đường xe đi gồm hai phần: trong thời gian phản xạ và từ lúc đạp phanh đến khi dừng.",
    "steps": [
-    "Trong 0,5 giây phản xạ: $20\\cdot0{,}5=10$ (m).",
-    "Xe dừng khi $20-5t=0\\iff t=4$. Quãng đường phanh: $\\displaystyle\\int_0^4(20-5t)\\,dt=80-40=40$ (m).",
-    "Khoảng cách còn lại: $60-10-40=10$ (m). Chọn **A**."
+    "Trong 0,75 giây phản xạ: $16\\cdot0{,}75=12$ (m).",
+    "Xe dừng khi $16-4t=0\\iff t=4$. Quãng đường phanh: $\\displaystyle\\int_0^4(16-4t)\\,dt=64-32=32$ (m).",
+    "Khoảng cách còn lại: $50-12-32=6$ (m). Chọn **A**."
    ],
-   "alt": "20 là do quên quãng đường đi trong thời gian phản xạ. Quãng đường phanh cũng là diện tích tam giác có hai cạnh 4 và 20: $\\frac12\\cdot4\\cdot20=40$."
+   "alt": "18 là do quên quãng đường đi trong thời gian phản xạ. Quãng đường phanh cũng là diện tích tam giác có hai cạnh 4 và 16: $\\frac12\\cdot4\\cdot16=32$."
   },
   {
    "id": "vact6-dt4",

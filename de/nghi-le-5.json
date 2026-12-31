@@ -118,20 +118,21 @@
    "mang": "Hình học",
    "muc": 2,
    "thucTe": false,
-   "q": "Cho tứ diện đều $ABCD$ có cạnh bằng $a.$ Gọi $M$ là trung điểm của $CD.$ Tích vô hướng $\\overrightarrow{AB}\\cdot\\overrightarrow{AM}$ bằng",
+   "q": "Cho tứ diện đều $ABCD$ có cạnh bằng $6.$ Gọi $M$ là trung điểm của $BC.$ Tích vô hướng $\\overrightarrow{AM}\\cdot\\overrightarrow{CD}$ bằng",
    "o": [
-    "$\\dfrac{a^2}4$",
-    "$\\dfrac{a^2}2$",
-    "$\\dfrac{a^2\\sqrt3}2$",
-    "$a^2$"
+    "$9$",
+    "$-9$",
+    "$-18$",
+    "$18$"
    ],
    "a": 1,
    "steps": [
-    "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=a\\cdot a\\cdot\\cos60^\\circ=\\dfrac{a^2}2.$",
-    "$\\overrightarrow{AB}\\cdot\\overrightarrow{AM}=\\dfrac12\\left(\\dfrac{a^2}2+\\dfrac{a^2}2\\right)=\\dfrac{a^2}2.$ Chọn **B**."
+    "$\\overrightarrow{AC}\\cdot\\overrightarrow{CD}=-\\overrightarrow{CA}\\cdot\\overrightarrow{CD}=-6\\cdot6\\cdot\\cos60^\\circ=-18.$",
+    "$\\overrightarrow{CM}\\cdot\\overrightarrow{CD}=\\dfrac12\\overrightarrow{CB}\\cdot\\overrightarrow{CD}=\\dfrac12\\cdot18=9.$",
+    "$\\overrightarrow{AM}\\cdot\\overrightarrow{CD}=-18+9=-9.$ Chọn **B**."
    ],
-   "hint": "$\\overrightarrow{AM}=\\dfrac12\\left(\\overrightarrow{AC}+\\overrightarrow{AD}\\right).$",
-   "alt": "Tách $\\overrightarrow{AM}$ theo hai cạnh thì khỏi phải tìm góc $\\widehat{BAM}.$"
+   "hint": "$\\overrightarrow{AM}=\\overrightarrow{AC}+\\overrightarrow{CM},$ rồi đưa các vectơ về chung gốc $C.$",
+   "alt": "$18$ là $\\overrightarrow{CA}\\cdot\\overrightarrow{CD},$ quên đổi dấu khi viết $\\overrightarrow{AC}=-\\overrightarrow{CA}.$"
   },
   {
    "id": "nghi-le-5-tn6",

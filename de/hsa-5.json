@@ -174,21 +174,21 @@
    "mang": "Dãy số – lượng giác",
    "muc": 2,
    "thucTe": false,
-   "q": "Tổng tất cả các nghiệm thuộc đoạn $[0;2\\pi]$ của phương trình $\\sin2x=\\cos x$ bằng",
+   "q": "Tổng tất cả các nghiệm thuộc đoạn $[0;2\\pi]$ của phương trình $\\sin2x=\\sqrt3\\sin x$ bằng",
    "o": [
+    "$5\\pi$",
     "$3\\pi$",
-    "$\\dfrac{5\\pi}2$",
-    "$\\pi$",
-    "$2\\pi$"
+    "$2\\pi$",
+    "$4\\pi$"
    ],
    "a": 0,
-   "hint": "Viết $\\sin2x=2\\sin x\\cos x$ rồi đặt nhân tử chung, không chia hai vế cho $\\cos x$.",
+   "hint": "Viết $\\sin2x=2\\sin x\\cos x$ rồi đặt nhân tử chung, không chia hai vế cho $\\sin x$.",
    "steps": [
-    "$\\cos x(2\\sin x-1)=0$.",
-    "$\\cos x=0$: $x=\\dfrac\\pi2$, $x=\\dfrac{3\\pi}2$. $\\sin x=\\dfrac12$: $x=\\dfrac\\pi6$, $x=\\dfrac{5\\pi}6$.",
-    "Tổng: $2\\pi+\\pi=3\\pi$. Chọn **A**."
+    "$\\sin x(2\\cos x-\\sqrt3)=0$.",
+    "$\\sin x=0$: $x=0$, $x=\\pi$, $x=2\\pi$. $\\cos x=\\dfrac{\\sqrt3}2$: $x=\\dfrac\\pi6$, $x=\\dfrac{11\\pi}6$.",
+    "Tổng: $3\\pi+2\\pi=5\\pi$. Chọn **A**."
    ],
-   "alt": "Chia hai vế cho $\\cos x$ làm mất hai nghiệm, khi đó tổng chỉ còn $\\pi$."
+   "alt": "Chia hai vế cho $\\sin x$ làm mất ba nghiệm, khi đó tổng chỉ còn $2\\pi$."
   },
   {
    "id": "hsa5-ml3",
@@ -665,21 +665,21 @@
    "mang": "Hình học không gian",
    "muc": 2,
    "thucTe": false,
-   "q": "Tứ diện $ABCD$ có $AB=CD=\\sqrt{13}$, $AC=BD=2\\sqrt5$, $AD=BC=5$. Thể tích khối tứ diện bằng",
+   "q": "Tứ diện $ABCD$ có $AB=CD=\\sqrt{10}$, $AC=BD=\\sqrt{26}$, $AD=BC=\\sqrt{34}$. Thể tích khối tứ diện bằng",
    "o": [
-    "4",
-    "12",
-    "8",
-    "24"
+    "$\\dfrac52$",
+    "10",
+    "5",
+    "15"
    ],
    "a": 2,
    "hint": "Tứ diện có các cặp cạnh đối bằng nhau nằm vừa trong một hình hộp chữ nhật: mỗi cạnh tứ diện là đường chéo của một mặt.",
    "steps": [
-    "Gọi ba kích thước hình hộp là $x,y,z$: $x^2+y^2=13$, $x^2+z^2=20$, $y^2+z^2=25$.",
-    "Cộng lại: $x^2+y^2+z^2=29$, suy ra $z=4$, $y=3$, $x=2$.",
-    "Tứ diện bằng hình hộp bỏ đi 4 góc, mỗi góc bằng $\\dfrac16$ thể tích hộp: $V=\\dfrac13xyz=\\dfrac13\\cdot24=8$. Chọn **C**."
+    "Gọi ba kích thước hình hộp là $x,y,z$: $x^2+y^2=10$, $x^2+z^2=26$, $y^2+z^2=34$.",
+    "Cộng lại: $x^2+y^2+z^2=35$, suy ra $z=5$, $y=3$, $x=1$.",
+    "Tứ diện bằng hình hộp bỏ đi 4 góc, mỗi góc bằng $\\dfrac16$ thể tích hộp: $V=\\dfrac13xyz=\\dfrac13\\cdot15=5$. Chọn **C**."
    ],
-   "alt": "24 là thể tích cả hình hộp."
+   "alt": "15 là thể tích cả hình hộp."
   },
   {
    "id": "hsa5-hl1",

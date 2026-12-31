@@ -229,6 +229,8 @@ input.sa:focus{border-color:var(--pri);outline:none}
 .field textarea,.chep{display:block;width:100%;min-height:104px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:400;margin-top:4px;resize:vertical}
 .chon{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .bl+.bl{border-top:1px dashed var(--line)}.bl{padding:10px 0;overflow-wrap:anywhere}.bl p{margin:2px 0}
+.xl .qtext,.ctx .qtext{font-size:inherit}
+@media(max-width:420px){.qfig .qtb th,.qfig .qtb td{padding-left:6px;padding-right:6px}}
 .xl{margin:0 0 10px 46px;font-size:14.5px;overflow-wrap:anywhere}.xl p{margin:4px 0}.xl summary{cursor:pointer;font-weight:700;color:var(--pri);padding:9px 0}.xl details>div{overflow-x:auto}.xl .pa{padding:7px 10px;border-radius:10px;border:1px solid var(--line)}.xl .pa.dung{border-color:var(--ok);background:var(--oksoft)}.xl .pa.sai{border-color:var(--bad)}.xl .pa i{font-style:normal;font-weight:700;font-size:13px;white-space:nowrap}.xl .pa.dung i{color:var(--ok)}.xl .pa.sai i{color:var(--bad)}
 button.hist{width:100%;text-align:left}.hist>span{flex:1;min-width:0}.hist>b{flex:none}#diemBai .big{margin-top:8px}button.hist .xem{color:var(--pri);font-weight:700}
 .nhacdau{background:var(--accsoft);border-radius:10px;padding:10px 12px;margin:10px 0 0}.cham details{border-top:1px solid var(--line);margin-top:8px}.cham summary{cursor:pointer;font-weight:700;color:var(--pri);padding:12px 0}.cham .tly .qfig{text-align:left}
@@ -3405,9 +3407,11 @@ document.addEventListener('change', ev => { const e = ev.target, d = e.dataset |
 // Kì 1 hay kì 2 do máy chủ tự tính theo ngày hỏi (api/_kien-thuc.js).
 const namHoc = () => { const d = new Date(Date.now()+7*3600e3); return d.getUTCFullYear() - (d.getUTCMonth()<5 ? 1 : 0); };
 function lopCuaToi(){ const l = store.get('lop', null); return l && Math.min(12, l.k + namHoc() - l.n); }
+// Đề có hình, bảng nằm ngay trong lời câu hỏi: gửi cho Crush phần chữ và lời tả hình, không gửi mã vẽ.
+const loiDe = h => h.replace(/<span class="qfig"[^>]*aria-label="([^"]*)"[^>]*>.*?<\/span>/gs, ' [Hình: $1] ').replace(/<\/t[hd]>\s*<t[hd][^>]*>/g, ' | ').replace(/<\/tr>/g, '; ').replace(/<\/?(?:div|table|tr|t[hd]|p)\b[^>]*>/g, ' ');
 function hocGi(){
   const c = chat.ctx, l = store.get('lop', null);
-  if(c) return {khoi:c.e.grade, ki:c.e.ki||2, de:c.q.q};
+  if(c) return {khoi:c.e.grade, ki:c.e.ki||2, de:loiDe(c.q.q)};
   return l ? {khoi:lopCuaToi(), ...(l.k + namHoc() - l.n > 12 ? {ki:2} : {})} : {};
 }
 function fmtText(t){
@@ -3539,7 +3543,7 @@ Nguyên tắc dạy: khi học sinh hỏi một câu hỏi hay một bài toán 
   if(w.length) s += `\nCác phần học sinh còn yếu gần đây: ${w.join(', ')}.`;
   if(c){
     const q = c.q;
-    s += `\n\nBối cảnh: học sinh vừa làm đề "${c.e.title}" và bấm vào câu ${c.k+1} (chủ đề: ${q.topic}, dạng: ${partOf(c.e,q)}).\nĐề bài: ${q.chung?q.chung+' ':''}${q.q}`;
+    s += `\n\nBối cảnh: học sinh vừa làm đề "${c.e.title}" và bấm vào câu ${c.k+1} (chủ đề: ${q.topic}, dạng: ${partOf(c.e,q)}).\nĐề bài: ${q.chung?q.chung+' ':''}${loiDe(q.q)}`;
     if(q.chungFigAlt) s += `\nHình kèm đề: ${q.chungFigAlt}`;
     if(q.figAlt) s += `\nHình kèm đề: ${q.figAlt}`;
     if(q.t==='dd') s += `\nCâu cần điền: ${ddFill(q,k=>`(ô ${k+1})`)}\nCác thẻ: ${q.tok.join(' | ')}`;
