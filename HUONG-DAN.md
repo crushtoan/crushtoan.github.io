@@ -17,6 +17,7 @@ Trong thư mục này có:
 | `de/ck2-10-…json`, `de/ck2-11-…json`, `de/ck2-12-…json` | 35 đề cuối kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Cuối kì 2 → Các đề thi chính thức) |
 | `de/tn2025.json`, `de/tn2026.json`, `de/tn2026-l2.json` | 3 đề tốt nghiệp THPT chính thức (Kỳ thi → THPT → Đề thi chính thức các năm) |
 | `de/nghi-le-1.json` … `de/nghi-le-5.json` | 5 ngày nghỉ lễ cùng Toán, lớp 12 (Kỳ thi → THPT → 5 ngày nghỉ lễ cùng Toán). Mật mã ngày trước mở khoá ngày sau (tìm "Mật mã 5 ngày nghỉ lễ" trong `index.html`). Đổi đáp số câu trả lời ngắn thì mật mã phải giữ nguyên chữ |
+| `de/thpt-moi-1.json`, `de/thpt-moi-2.json`, `de/tsa-moi-1.json`, `de/hsa-moi-1.json`, `de/vact-moi-1.json` | 5 đề dạng mới, 100 câu tự soạn (THPT nằm ở mục Đề luyện theo cấu trúc BGD, ba đề kia nằm cuối mục HSA, V-ACT, TSA) |
 | `de/ts10-….json`, `de/hinh/` | 2 đề vào 10 Đà Nẵng (chỉ phần đề) và hình vẽ |
 | `api/_cham/ts10-….json` | Lời giải và thang điểm của đề vào 10, dùng để AI chấm. Học sinh chỉ thấy sau khi nộp bài |
 | `api/cham.js` | Máy chủ nhận ảnh bài làm, nhờ AI chấm từng bước |

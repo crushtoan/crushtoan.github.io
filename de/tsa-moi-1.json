@@ -1,0 +1,517 @@
+{
+ "id": "tsa-moi-1",
+ "kind": "tsa",
+ "grade": 12,
+ "ki": 2,
+ "color": "#7c3aed",
+ "title": "TSA – Dạng mới",
+ "sub": "Tư duy Toán học, 20 câu, 30 phút",
+ "min": 30,
+ "n": 20,
+ "qs": [
+  {
+   "id": "tsa-moi-1-tln1",
+   "t": "sa",
+   "topic": "Dãy số – cấp số",
+   "dang": "CS",
+   "tenDang": "Bảng số có mọi hàng, mọi cột là cấp số cộng",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trong bảng $4\\times4$, bốn số ở mỗi hàng (từ trái sang phải) và ở mỗi cột (từ trên xuống dưới) đều lập thành cấp số cộng. Biết số ở hàng 1 cột 1 là 2, hàng 1 cột 4 là 11, hàng 4 cột 1 là 14, hàng 3 cột 3 là 20. Số ở hàng 4 cột 4 bằng bao nhiêu?",
+   "a": 32,
+   "hint": "Tìm hết hàng 1 và cột 1 trước, rồi gọi số ở hàng 2 cột 2 là $x$.",
+   "steps": [
+    "Hàng 1: $2;5;8;11$. Cột 1: $2;6;10;14$.",
+    "Hàng 3 bắt đầu bằng 10, số thứ ba là 20 nên công sai là 5: hàng 3 là $10;15;20;25$.",
+    "Cột 4 có số thứ nhất là 11, số thứ ba là 25 nên công sai là 7, số thứ tư là $25+7=32$. Đáp án: **32**."
+   ],
+   "alt": "Mỗi hàng có công sai riêng: các công sai là 3; 4; 5; 6. Đừng dùng chung công sai của hàng 1."
+  },
+  {
+   "id": "tsa-moi-1-tn1",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML1",
+   "tenDang": "Hai đồ thị đối xứng qua đường thẳng y = x",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Đường thẳng $y=-x+6$ cắt đồ thị hàm số $y=2^x$ tại điểm $A$ và cắt đồ thị hàm số $y=\\log_2x$ tại điểm $B$. Tổng hoành độ của $A$ và $B$ bằng",
+   "o": [
+    "8",
+    "3",
+    "6",
+    "12"
+   ],
+   "a": 2,
+   "hint": "Đồ thị $y=2^x$ và $y=\\log_2x$ đối xứng nhau qua đường thẳng nào?",
+   "steps": [
+    "Hai đồ thị đối xứng nhau qua đường thẳng $y=x$, đường thẳng $y=-x+6$ cũng đối xứng với chính nó qua $y=x$. Vậy $A$ và $B$ đối xứng nhau qua $y=x$.",
+    "Suy ra $x_B=y_A=-x_A+6$, tức là $x_A+x_B=6$. Chọn **C**."
+   ],
+   "alt": "Phương trình $2^x=-x+6$ không có nghiệm đẹp (khoảng 1,79). Đừng cố giải ra $x_A$, đề chỉ hỏi tổng."
+  },
+  {
+   "id": "tsa-moi-1-nhieu1",
+   "t": "ms",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "DB",
+   "tenDang": "Mô hình tăng trưởng có giới hạn (logistic)",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Số cá trong một hồ sau $t$ tháng được mô hình hoá bởi $N(t)=\\dfrac{1000}{1+9e^{-0{,}5t}}$ (con), $t\\ge0$. Những phát biểu nào dưới đây đúng?",
+   "o": [
+    "Lúc đầu trong hồ có 100 con cá.",
+    "Số cá trong hồ luôn nhỏ hơn 1000 con.",
+    "Sau khi tăng đến mức cao nhất, số cá giảm dần.",
+    "Số cá tăng nhanh nhất vào lúc trong hồ có 500 con."
+   ],
+   "a": [
+    0,
+    1,
+    3
+   ],
+   "why": [
+    "$N(0)=\\dfrac{1000}{1+9}=100$.",
+    "$9e^{-0{,}5t}\\gt0$ nên mẫu luôn lớn hơn 1.",
+    "$N^\\prime(t)\\gt0$ với mọi $t$ nên số cá luôn tăng, chỉ là tăng chậm dần.",
+    "$N^\\prime=0{,}5N\\left(1-\\dfrac N{1000}\\right)$, là tam thức bậc hai theo $N$, lớn nhất khi $N=500$."
+   ],
+   "hint": "Viết $N^\\prime$ theo $N$ sẽ dễ thấy lúc nào tăng nhanh nhất.",
+   "alt": "\"Tăng chậm dần\" khác \"giảm dần\". Đồ thị tiến tới đường $y=1000$ mà không chạm."
+  },
+  {
+   "id": "tsa-moi-1-ds1",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "CDG",
+   "tenDang": "Xe sau đuổi kịp xe trước",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Lúc $t=0$, hai xe đang ở cùng một vị trí và bắt đầu chạy cùng chiều trên đường thẳng. Xe $A$ có vận tốc $v_A(t)=2t$ (m/s), xe $B$ có vận tốc không đổi $v_B(t)=12$ (m/s).",
+   "s": [
+    {
+     "x": "Hai xe có cùng vận tốc lúc $t=6$ giây.",
+     "a": true,
+     "why": "$2t=12$ nên $t=6$."
+    },
+    {
+     "x": "Trước khi gặp lại nhau, hai xe cách nhau xa nhất 36 m.",
+     "a": true,
+     "why": "Khoảng cách là $12t-t^2$, lớn nhất tại $t=6$, bằng 36 m."
+    },
+    {
+     "x": "Xe $A$ đuổi kịp xe $B$ lúc $t=6$ giây.",
+     "a": false,
+     "why": "$t^2=12t$ nên $t=12$ (giây). Lúc $t=6$ xe $A$ mới chạy nhanh bằng xe $B$."
+    }
+   ],
+   "hint": "Tính quãng đường của mỗi xe bằng tích phân của vận tốc.",
+   "alt": "Cùng vận tốc không có nghĩa là cùng vị trí."
+  },
+  {
+   "id": "tsa-moi-1-tln2",
+   "t": "sa",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "TU",
+   "tenDang": "Hai tầng tối ưu: nhà vườn chọn giá bán sỉ",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một nhà vườn trồng dâu với chi phí 10 nghìn đồng/kg và bán sỉ cho một cửa hàng với giá $w$ nghìn đồng/kg. Mỗi ngày cửa hàng mua $x$ kg và bán lẻ hết với giá $50-x$ nghìn đồng/kg; cửa hàng luôn chọn $x$ để tiền lãi của mình lớn nhất. Nhà vườn nên chọn $w$ bằng bao nhiêu để tiền lãi của nhà vườn lớn nhất?",
+   "a": 30,
+   "hint": "Làm bài của cửa hàng trước (xem $w$ là hằng số), sau đó mới làm bài của nhà vườn.",
+   "steps": [
+    "Cửa hàng lãi $x(50-x)-wx=-x^2+(50-w)x$, lớn nhất khi $x=\\dfrac{50-w}2$.",
+    "Nhà vườn lãi $(w-10)\\cdot\\dfrac{50-w}2$, là hàm bậc hai có hai nghiệm $10$ và $50$, lớn nhất khi $w=\\dfrac{10+50}2=30$. Đáp án: **30**."
+   ],
+   "alt": "Khi đó cửa hàng mua 10 kg và bán lẻ 40 nghìn đồng/kg. Đừng nhầm giá sỉ với giá bán lẻ."
+  },
+  {
+   "id": "tsa-moi-1-tn2",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XD",
+   "tenDang": "Đồng xu hai mặt giống nhau",
+   "mang": "Xác suất – Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Trong túi có 4 đồng xu trông giống nhau, trong đó 1 đồng có cả hai mặt đều ngửa, 3 đồng còn lại cân đối và đồng chất. Lấy ngẫu nhiên một đồng xu rồi tung hai lần, cả hai lần đều ra mặt ngửa. Xác suất đồng xu đã lấy là đồng có hai mặt ngửa bằng",
+   "o": [
+    "$\\dfrac12$",
+    "$\\dfrac25$",
+    "$\\dfrac14$",
+    "$\\dfrac47$"
+   ],
+   "a": 3,
+   "hint": "Tính xác suất hai lần đều ngửa ứng với mỗi loại đồng xu.",
+   "steps": [
+    "Xác suất hai lần đều ngửa: $\\dfrac14\\cdot1+\\dfrac34\\cdot\\dfrac14=\\dfrac7{16}$.",
+    "Theo công thức Bayes: $\\dfrac{\\frac14}{\\frac7{16}}=\\dfrac47$. Chọn **D**."
+   ],
+   "alt": "$\\dfrac14$ là xác suất trước khi tung. $\\dfrac25$ là kết quả khi chỉ tung một lần."
+  },
+  {
+   "id": "tsa-moi-1-keo1",
+   "t": "dd",
+   "topic": "Tổ hợp – nhị thức",
+   "dang": "TH",
+   "tenDang": "Đếm đường đi trên lưới qua một điểm",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Trên lưới ô vuông ở hình vẽ, một robot đi từ $A$ đến $B$, mỗi bước chỉ sang phải hoặc lên trên một cạnh ô vuông. Kéo thả số thích hợp vào mỗi chỗ trống.",
+   "fig": "<svg viewBox=\"0 0 320 220\" width=\"320\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"40.0\" y1=\"185.0\" x2=\"40.0\" y2=\"35.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"88.0\" y1=\"185.0\" x2=\"88.0\" y2=\"35.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"136.0\" y1=\"185.0\" x2=\"136.0\" y2=\"35.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"184.0\" y1=\"185.0\" x2=\"184.0\" y2=\"35.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"232.0\" y1=\"185.0\" x2=\"232.0\" y2=\"35.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"280.0\" y1=\"185.0\" x2=\"280.0\" y2=\"35.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"40.0\" y1=\"185.0\" x2=\"280.0\" y2=\"185.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"40.0\" y1=\"135.0\" x2=\"280.0\" y2=\"135.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"40.0\" y1=\"85.0\" x2=\"280.0\" y2=\"85.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"40.0\" y1=\"35.0\" x2=\"280.0\" y2=\"35.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"40.0\" cy=\"185.0\" r=\"4\" fill=\"currentColor\"/><circle cx=\"280.0\" cy=\"35.0\" r=\"4\" fill=\"currentColor\"/><circle cx=\"136.0\" cy=\"135.0\" r=\"6\" fill=\"#c2410c\"/><text x=\"28.0\" y=\"201.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">A</text><text x=\"292.0\" y=\"29.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">B</text><text x=\"149.0\" y=\"127.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">C</text></svg>",
+   "figAlt": "Lưới 5 ô ngang, 3 ô dọc. A ở góc dưới bên trái, B ở góc trên bên phải, C cách A 2 ô sang phải và 1 ô lên trên.",
+   "b": "Có tất cả [[1]] đường đi từ $A$ đến $B$, trong đó có [[2]] đường đi qua $C$ và [[3]] đường không đi qua $C$.",
+   "tok": [
+    "$26$",
+    "$30$",
+    "$28$",
+    "$56$",
+    "$13$",
+    "$40$"
+   ],
+   "a": [
+    3,
+    1,
+    0
+   ],
+   "hint": "Mỗi đường đi là một cách chọn những bước đi lên trong tất cả các bước.",
+   "steps": [
+    "Robot đi 8 bước, trong đó 3 bước lên: $C_8^3=56$ đường.",
+    "Từ $A$ đến $C$: 3 bước, 1 bước lên, có $C_3^1=3$ đường. Từ $C$ đến $B$: 5 bước, 2 bước lên, có $C_5^2=10$ đường. Qua $C$ có $3\\cdot10=30$ đường.",
+    "Không qua $C$: $56-30=26$ đường."
+   ],
+   "alt": "Hai chặng nối tiếp thì nhân. Lấy $3+10=13$ là sai quy tắc đếm."
+  },
+  {
+   "id": "tsa-moi-1-tn3",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "TT",
+   "tenDang": "Cắt tôn hàn thành thùng hình tứ diện",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Từ tấm tôn hình vuông $ABCD$ cạnh 2 m, tâm $O$, người ta cắt bỏ tam giác $OBC$ (phần tô xám) rồi hàn mép $OB$ trùng với mép $OC$, được một thùng hình tứ diện hở một mặt. Thể tích của thùng bằng",
+   "fig": "<svg viewBox=\"0 0 230 220\" width=\"230\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M30.0 30.0 L200.0 30.0 L200.0 200.0 L30.0 200.0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M200.0 30.0 L200.0 200.0 L115.0 115.0Z\" fill=\"rgba(120,120,120,.25)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"30.0\" y1=\"30.0\" x2=\"115.0\" y2=\"115.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"30.0\" y1=\"200.0\" x2=\"115.0\" y2=\"115.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"22.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">A</text><text x=\"209.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">B</text><text x=\"210.0\" y=\"212.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">C</text><text x=\"20.0\" y=\"212.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">D</text><text x=\"100.0\" y=\"120.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">O</text></svg>",
+   "figAlt": "Hình vuông ABCD tâm O, tam giác OBC được tô xám.",
+   "o": [
+    "$\\dfrac{\\sqrt2}3$ m³",
+    "$\\dfrac{2\\sqrt2}3$ m³",
+    "$\\sqrt2$ m³",
+    "$\\dfrac{\\sqrt2}6$ m³"
+   ],
+   "a": 0,
+   "hint": "Sau khi hàn, ba góc ở đỉnh $O$ bằng bao nhiêu độ?",
+   "steps": [
+    "Sau khi hàn, thùng là tứ diện đỉnh $O$ có ba cạnh $OA=OD=OB=\\sqrt2$ m.",
+    "Các góc $\\widehat{AOB},\\widehat{COD},\\widehat{DOA}$ của tấm tôn đều bằng $90^\\circ$ nên ba cạnh tại $O$ đôi một vuông góc.",
+    "$V=\\dfrac16\\left(\\sqrt2\\right)^3=\\dfrac{\\sqrt2}3$ (m³). Chọn **A**."
+   ],
+   "alt": "Cạnh hình vuông là 2 m nhưng cạnh của thùng kẻ từ $O$ chỉ dài $\\sqrt2$ m. Mặt hở là tam giác đều cạnh 2 m."
+  },
+  {
+   "id": "tsa-moi-1-tln3",
+   "t": "sa",
+   "topic": "Số học – tỉ lệ",
+   "dang": "UN",
+   "tenDang": "Bóng đèn còn sáng sau 100 lượt bấm",
+   "mang": "Số học",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Có 100 bóng đèn đánh số từ 1 đến 100, ban đầu đều tắt. Lượt thứ $k$ ($k=1;2;\\dots;100$), người ta bấm công tắc của mọi bóng có số thứ tự chia hết cho $k$; mỗi lần bấm thì bóng đang tắt sẽ sáng, đang sáng sẽ tắt. Sau 100 lượt, có bao nhiêu bóng đang sáng?",
+   "a": 10,
+   "hint": "Bóng số $n$ được bấm bao nhiêu lần? Liên quan gì đến số ước của $n$?",
+   "steps": [
+    "Bóng số $n$ được bấm đúng bằng số ước nguyên dương của $n$. Bóng sáng khi số lần bấm là số lẻ.",
+    "Các ước của $n$ ghép được thành từng cặp $\\left(d;\\dfrac nd\\right)$, nên số ước là số lẻ khi và chỉ khi $n$ là số chính phương.",
+    "Từ 1 đến 100 có 10 số chính phương: $1;4;9;\\dots;100$. Đáp án: **10**."
+   ],
+   "alt": "Thử với 10 bóng đầu: chỉ có bóng 1, 4, 9 sáng. Gặp bài lạ thì thử trường hợp nhỏ trước."
+  },
+  {
+   "id": "tsa-moi-1-ds2",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "OC",
+   "tenDang": "Bóng của tấm bìa dưới ánh đèn",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một bóng đèn nhỏ $S$ treo cách mặt đất 6 m. Một tấm bìa hình vuông cạnh 2 m được giữ nằm ngang, tâm của tấm bìa ở ngay phía dưới $S$ và cách mặt đất 2 m.",
+   "s": [
+    {
+     "x": "Bóng của tấm bìa trên mặt đất là hình vuông cạnh 3 m.",
+     "a": true,
+     "why": "Tấm bìa cách đèn 4 m, mặt đất cách đèn 6 m nên bóng phóng to theo tỉ số $\\dfrac64=1{,}5$. Cạnh bóng là $2\\cdot1{,}5=3$ (m)."
+    },
+    {
+     "x": "Diện tích bóng gấp 1,5 lần diện tích tấm bìa.",
+     "a": false,
+     "why": "Tỉ số diện tích bằng bình phương tỉ số cạnh: $1{,}5^2=2{,}25$."
+    },
+    {
+     "x": "Nâng tấm bìa lên cách mặt đất 3 m thì bóng có diện tích 16 m².",
+     "a": true,
+     "why": "Tấm bìa cách đèn 3 m, tỉ số là $\\dfrac63=2$, cạnh bóng là 4 m, diện tích 16 m²."
+    }
+   ],
+   "hint": "Xét hai hình đồng dạng có tâm là bóng đèn $S$.",
+   "alt": "Tỉ số phải tính theo khoảng cách đến **đèn**, không phải khoảng cách đến mặt đất."
+  },
+  {
+   "id": "tsa-moi-1-tn4",
+   "t": "mc",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "DH",
+   "tenDang": "Tốc độ dài ra của cái bóng",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một bạn cao 1,6 m đi thẳng ra xa một cột đèn với tốc độ 1 m/s trên mặt đất phẳng. Bóng đèn ở độ cao 4,8 m. Chiều dài cái bóng của bạn ấy trên mặt đất tăng với tốc độ bao nhiêu?",
+   "o": [
+    "1 m/s",
+    "0,5 m/s",
+    "1,5 m/s",
+    "2 m/s"
+   ],
+   "a": 1,
+   "hint": "Gọi $x$ là khoảng cách từ bạn ấy đến chân cột, $s$ là chiều dài bóng. Tìm hệ thức giữa $x$ và $s$ bằng tam giác đồng dạng.",
+   "steps": [
+    "Tam giác đồng dạng: $\\dfrac{1{,}6}{4{,}8}=\\dfrac s{x+s}$ nên $x+s=3s$, $s=\\dfrac x2$.",
+    "Đạo hàm theo thời gian: $s^\\prime=\\dfrac{x^\\prime}2=0{,}5$ (m/s). Chọn **B**."
+   ],
+   "alt": "1,5 m/s là tốc độ của **đỉnh** bóng (tính cả tốc độ người đi), còn đề hỏi chiều dài bóng."
+  },
+  {
+   "id": "tsa-moi-1-tln4",
+   "t": "sa",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "DH",
+   "tenDang": "Tốc độ dâng nước trong máng chữ V",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một máng nước dài 10 dm đặt nằm ngang, mặt cắt là tam giác cân có đỉnh ở dưới, miệng rộng 6 dm, sâu 3 dm. Người ta rót nước vào máng với tốc độ không đổi 10 lít/phút. Khi mực nước cao 2 dm thì mực nước đang dâng lên với tốc độ bao nhiêu dm/phút?",
+   "a": 0.25,
+   "hint": "Tính thể tích nước theo chiều cao $h$, rồi lấy đạo hàm theo thời gian.",
+   "steps": [
+    "Khi nước cao $h$, mặt nước rộng $\\dfrac63h=2h$. Thể tích: $V=\\dfrac12\\cdot2h\\cdot h\\cdot10=10h^2$ (lít).",
+    "$V^\\prime=20h\\cdot h^\\prime$. Với $V^\\prime=10$, $h=2$: $h^\\prime=\\dfrac{10}{40}=0{,}25$ (dm/phút). Đáp án: **0,25**."
+   ],
+   "alt": "Mặt nước càng lên càng rộng nên tốc độ dâng giảm dần. Cách nhanh: lấy tốc độ rót chia diện tích mặt nước, $\\dfrac{10}{4\\cdot10}$."
+  },
+  {
+   "id": "tsa-moi-1-nhieu2",
+   "t": "ms",
+   "topic": "Xác suất",
+   "dang": "XS",
+   "tenDang": "Hai linh kiện mắc nối tiếp và song song",
+   "mang": "Xác suất – Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Hai linh kiện hoạt động độc lập, xác suất hoạt động tốt lần lượt là $0{,}9$ và $0{,}8$. Mạch nối tiếp chạy khi cả hai đều tốt; mạch song song chạy khi có ít nhất một linh kiện tốt. Những phát biểu nào dưới đây đúng?",
+   "o": [
+    "Xác suất có đúng một linh kiện hỏng bằng $0{,}26$.",
+    "Mạch nối tiếp chạy với xác suất $0{,}72$.",
+    "Mạch song song chạy với xác suất $0{,}98$.",
+    "Biết mạch song song đang chạy, xác suất cả hai linh kiện đều tốt bằng $0{,}72$."
+   ],
+   "a": [
+    0,
+    1,
+    2
+   ],
+   "why": [
+    "$0{,}9\\cdot0{,}2+0{,}1\\cdot0{,}8=0{,}26$.",
+    "$0{,}9\\cdot0{,}8=0{,}72$.",
+    "$1-0{,}1\\cdot0{,}2=0{,}98$.",
+    "Đây là xác suất có điều kiện: $\\dfrac{0{,}72}{0{,}98}\\approx0{,}735$."
+   ],
+   "hint": "\"Ít nhất một\" thì tính qua biến cố đối.",
+   "alt": "Có chữ \"biết\" là không gian mẫu đã thu hẹp lại, phải chia cho $0{,}98$."
+  },
+  {
+   "id": "tsa-moi-1-tn5",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "GH",
+   "tenDang": "Đường phân giác khi một đỉnh chạy ra xa vô hạn",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ vuông tại $A$, $AB=2$. Đường phân giác trong của góc $B$ cắt cạnh $AC$ tại $D$. Khi điểm $C$ chạy ra xa vô hạn trên tia $Ax\\perp AB$ thì độ dài $BD$ dần tới",
+   "o": [
+    "$2\\sqrt2$",
+    "$2$",
+    "$+\\infty$",
+    "$4$"
+   ],
+   "a": 0,
+   "hint": "Khi $C$ ra xa vô hạn, góc $B$ dần tới bao nhiêu độ?",
+   "steps": [
+    "Đặt $AC=x$. Tính chất đường phân giác: $AD=x\\cdot\\dfrac{AB}{AB+BC}=\\dfrac{2x}{2+\\sqrt{x^2+4}}$.",
+    "$\\displaystyle\\lim_{x\\to+\\infty}AD=2$ nên $BD=\\sqrt{AB^2+AD^2}\\to\\sqrt{4+4}=2\\sqrt2$. Chọn **A**."
+   ],
+   "alt": "Cách nhìn nhanh: góc $B$ dần tới $90^\\circ$, nửa góc dần tới $45^\\circ$, tam giác $ABD$ gần như vuông cân. Đừng dừng ở $AD\\to2$."
+  },
+  {
+   "id": "tsa-moi-1-tln5",
+   "t": "sa",
+   "topic": "Dãy số – cấp số",
+   "dang": "DS",
+   "tenDang": "Lát gạch và dãy truy hồi",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một lối đi hình chữ nhật kích thước $2\\times8$ (dm) được lát kín bằng 8 viên gạch $1\\times2$ (dm), mỗi viên có thể đặt dọc hoặc ngang. Có bao nhiêu cách lát? (Hình vẽ là một cách bắt đầu lát.)",
+   "fig": "<svg viewBox=\"0 0 296 104\" width=\"296\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"20.0\" y1=\"20.0\" x2=\"20.0\" y2=\"84.0\" stroke=\"rgba(128,128,128,.55)\" stroke-width=\"0.8\"/><line x1=\"52.0\" y1=\"20.0\" x2=\"52.0\" y2=\"84.0\" stroke=\"rgba(128,128,128,.55)\" stroke-width=\"0.8\"/><line x1=\"84.0\" y1=\"20.0\" x2=\"84.0\" y2=\"84.0\" stroke=\"rgba(128,128,128,.55)\" stroke-width=\"0.8\"/><line x1=\"116.0\" y1=\"20.0\" x2=\"116.0\" y2=\"84.0\" stroke=\"rgba(128,128,128,.55)\" stroke-width=\"0.8\"/><line x1=\"148.0\" y1=\"20.0\" x2=\"148.0\" y2=\"84.0\" stroke=\"rgba(128,128,128,.55)\" stroke-width=\"0.8\"/><line x1=\"180.0\" y1=\"20.0\" x2=\"180.0\" y2=\"84.0\" stroke=\"rgba(128,128,128,.55)\" stroke-width=\"0.8\"/><line x1=\"212.0\" y1=\"20.0\" x2=\"212.0\" y2=\"84.0\" stroke=\"rgba(128,128,128,.55)\" stroke-width=\"0.8\"/><line x1=\"244.0\" y1=\"20.0\" x2=\"244.0\" y2=\"84.0\" stroke=\"rgba(128,128,128,.55)\" stroke-width=\"0.8\"/><line x1=\"276.0\" y1=\"20.0\" x2=\"276.0\" y2=\"84.0\" stroke=\"rgba(128,128,128,.55)\" stroke-width=\"0.8\"/><line x1=\"20.0\" y1=\"20.0\" x2=\"276.0\" y2=\"20.0\" stroke=\"rgba(128,128,128,.55)\" stroke-width=\"0.8\"/><line x1=\"20.0\" y1=\"52.0\" x2=\"276.0\" y2=\"52.0\" stroke=\"rgba(128,128,128,.55)\" stroke-width=\"0.8\"/><line x1=\"20.0\" y1=\"84.0\" x2=\"276.0\" y2=\"84.0\" stroke=\"rgba(128,128,128,.55)\" stroke-width=\"0.8\"/><path d=\"M20.0 20.0 L276.0 20.0 L276.0 84.0 L20.0 84.0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M23.0 23.0 L49.0 23.0 L49.0 81.0 L23.0 81.0Z\" fill=\"rgba(36,83,216,.32)\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2\"/><path d=\"M55.0 23.0 L113.0 23.0 L113.0 49.0 L55.0 49.0Z\" fill=\"rgba(36,83,216,.32)\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2\"/><path d=\"M55.0 55.0 L113.0 55.0 L113.0 81.0 L55.0 81.0Z\" fill=\"rgba(36,83,216,.32)\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2\"/></svg>",
+   "figAlt": "Lối đi 2 hàng 8 cột. Bên trái có một viên đặt dọc, kế đó là hai viên đặt ngang chồng lên nhau.",
+   "a": 34,
+   "hint": "Xét viên gạch ở mép trái: nếu đặt dọc thì còn lại gì, nếu đặt ngang thì viên bên dưới phải thế nào?",
+   "steps": [
+    "Gọi $u_n$ là số cách lát lối đi $2\\times n$. Nếu cột đầu là một viên đặt dọc thì còn $u_{n-1}$ cách. Nếu là hai viên đặt ngang chồng lên nhau thì còn $u_{n-2}$ cách.",
+    "$u_n=u_{n-1}+u_{n-2}$ với $u_1=1$, $u_2=2$.",
+    "Dãy số: $1;2;3;5;8;13;21;34$. Vậy $u_8=34$. Đáp án: **34**."
+   ],
+   "alt": "Hai viên đặt ngang luôn đi thành cặp trên dưới, vì nếu lệch nhau sẽ hở một ô."
+  },
+  {
+   "id": "tsa-moi-1-ds3",
+   "t": "tf",
+   "topic": "Đại số tổng hợp",
+   "dang": "QH",
+   "tenDang": "Phương án nguyên và đỉnh không nguyên",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một xưởng làm $x$ cái bàn và $y$ cái ghế ($x,y\\in\\mathbb N$). Do hạn chế về gỗ và giờ công, $4x+2y\\le22$ và $2x+4y\\le30$. Mỗi cái bàn lãi 5 chục nghìn đồng, mỗi cái ghế lãi 6 chục nghìn đồng.",
+   "s": [
+    {
+     "x": "Xưởng có thể làm 3 cái bàn và 5 cái ghế.",
+     "a": true,
+     "why": "$4\\cdot3+2\\cdot5=22\\le22$ và $2\\cdot3+4\\cdot5=26\\le30$."
+    },
+    {
+     "x": "Làm 2 cái bàn và 6 cái ghế thì lãi nhiều nhất.",
+     "a": false,
+     "why": "$(2;6)$ lãi 46, còn $(1;7)$ thoả mãn cả hai điều kiện ($18\\le22$; $30\\le30$) và lãi 47."
+    },
+    {
+     "x": "Số tiền lãi nhiều nhất là 47 chục nghìn đồng.",
+     "a": true,
+     "why": "$x=0$: $y=7$, lãi 42. $x=1$: $y=7$, lãi 47. $x=2$: $y=6$, lãi 46. $x=3$: $y=5$, lãi 45. $x=4$: $y=3$, lãi 38. $x=5$: $y=1$, lãi 31. Lớn nhất là 47."
+    }
+   ],
+   "hint": "Với mỗi số bàn, tính số ghế nhiều nhất làm được rồi so tiền lãi.",
+   "alt": "Đỉnh miền nghiệm là $\\left(\\dfrac73;\\dfrac{19}3\\right)$. Làm tròn xuống được $(2;6)$ nhưng đó không phải phương án tốt nhất."
+  },
+  {
+   "id": "tsa-moi-1-keo2",
+   "t": "dd",
+   "topic": "Hình học Oxyz",
+   "dang": "MC",
+   "tenDang": "Tập hợp điểm có tỉ số khoảng cách không đổi",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, tập hợp các điểm $M$ thoả mãn $MO=2MA$ với $A(3;0;0)$ là một mặt cầu. Kéo thả số thích hợp vào mỗi chỗ trống.",
+   "b": "Mặt cầu có tâm $I(a;0;0)$ với $a=$ [[1]], bán kính bằng [[2]]. Độ dài lớn nhất của đoạn $OM$ bằng [[3]].",
+   "tok": [
+    "$2$",
+    "$6$",
+    "$8$",
+    "$1$",
+    "$4$",
+    "$3$"
+   ],
+   "a": [
+    4,
+    0,
+    1
+   ],
+   "hint": "Đặt $M(x;y;z)$, bình phương hai vế rồi đưa về phương trình mặt cầu.",
+   "steps": [
+    "$x^2+y^2+z^2=4\\left[(x-3)^2+y^2+z^2\\right]$, rút gọn được $x^2+y^2+z^2-8x+12=0$.",
+    "$(x-4)^2+y^2+z^2=4$: tâm $I(4;0;0)$, bán kính $2$.",
+    "$OM$ lớn nhất bằng $OI+R=4+2=6$."
+   ],
+   "alt": "$O$ nằm ngoài mặt cầu vì $OI=4\\gt2$, nên $OM$ thay đổi từ 2 đến 6."
+  },
+  {
+   "id": "tsa-moi-1-tn6",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML3",
+   "tenDang": "Hai lò sấy có nhiệt độ bằng nhau lần nữa",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Hai lò sấy cùng có nhiệt độ 60 °C khi bắt đầu tăng nhiệt. Sau $t$ giờ, nhiệt độ (°C) của chúng lần lượt là $f(t)=180-120\\cdot2^{-t}$ và $g(t)=156-96\\cdot4^{-t}$. Sau bao nhiêu giờ thì nhiệt độ hai lò bằng nhau lần nữa?",
+   "o": [
+    "0,25 giờ",
+    "1 giờ",
+    "2 giờ",
+    "4 giờ"
+   ],
+   "a": 2,
+   "hint": "Đặt $u=2^{-t}$ thì $4^{-t}=u^2$.",
+   "steps": [
+    "$180-120u=156-96u^2$, tức là $96u^2-120u+24=0$ hay $4u^2-5u+1=0$.",
+    "$u=1$ (ứng với $t=0$) hoặc $u=\\dfrac14$.",
+    "$2^{-t}=\\dfrac14$ nên $t=2$. Chọn **C**."
+   ],
+   "alt": "$\\dfrac14$ là giá trị của $u$, chưa phải của $t$."
+  },
+  {
+   "id": "tsa-moi-1-tln6",
+   "t": "sa",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "MM",
+   "tenDang": "Chênh lệch lớn nhất, nhỏ nhất trên đoạn trượt",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Với mỗi số thực $a$, gọi $M(a)$ và $m(a)$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $f(x)=x^2-6x+5$ trên đoạn $[a;a+4]$. Giá trị nhỏ nhất của $M(a)-m(a)$ bằng bao nhiêu?",
+   "a": 4,
+   "hint": "Đoạn có độ dài không đổi. Đặt đoạn đó ở đâu so với trục đối xứng thì đồ thị chênh lệch ít nhất?",
+   "steps": [
+    "$f(x)=(x-3)^2-4$, trục đối xứng $x=3$.",
+    "Nếu $3\\in[a;a+4]$: $m(a)=-4$ và $M(a)-m(a)$ bằng bình phương khoảng cách từ 3 đến đầu mút xa hơn. Khoảng cách này ít nhất là 2 (khi 3 là trung điểm của đoạn), nên $M(a)-m(a)\\ge4$.",
+    "Nếu $3\\notin[a;a+4]$: $M(a)-m(a)=|f(a+4)-f(a)|=8|a-1|$ với $a\\gt3$ hoặc $a\\lt-1$, luôn lớn hơn 16.",
+    "Vậy giá trị nhỏ nhất là 4, đạt khi $a=1$. Đáp án: **4**."
+   ],
+   "alt": "Đề hỏi hiệu nhỏ nhất, không hỏi giá trị $a$."
+  },
+  {
+   "id": "tsa-moi-1-tn7",
+   "t": "mc",
+   "topic": "Tổ hợp – nhị thức",
+   "dang": "TH",
+   "tenDang": "Chọn cây không cạnh nhau trên vòng tròn",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Quanh một hồ tròn có 10 cây. Người ta chọn 3 cây để treo đèn sao cho không có hai cây nào được chọn đứng cạnh nhau. Có bao nhiêu cách chọn?",
+   "o": [
+    "70",
+    "50",
+    "120",
+    "56"
+   ],
+   "a": 1,
+   "hint": "Xét một cây cố định: cây đó được chọn hoặc không được chọn.",
+   "steps": [
+    "Xét cây số 1. Nếu cây số 1 được chọn: không chọn cây 2 và cây 10, cần chọn 2 cây không cạnh nhau trong 7 cây xếp thành hàng, có $C_6^2=15$ cách.",
+    "Nếu cây số 1 không được chọn: chọn 3 cây không cạnh nhau trong 9 cây xếp thành hàng, có $C_7^3=35$ cách.",
+    "Tổng cộng: $15+35=50$ cách. Chọn **B**."
+   ],
+   "alt": "56 là số cách khi 10 cây xếp thành hàng thẳng ($C_8^3$), chưa loại trường hợp chọn cả cây 1 và cây 10."
+  }
+ ]
+}
