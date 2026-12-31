@@ -2125,7 +2125,7 @@ function renderBai(){
   $('#v-take').innerHTML = `
   <div class="ex-top">
     <div class="row"><button class="btn plain" id="quit" style="padding:0 12px">Thoát</button>
-      <div style="flex:1;text-align:center" class="small"><b>${e.title}</b></div>
+      <div style="flex:1;text-align:center" class="small"><b>${e.title.replace(' chính thức năm học','')}</b></div>
       <button type="button" class="btn plain nutmay" data-may="mo" aria-label="Mở máy tính MH-10" title="Máy tính MH-10">${ICON.may}</button><div class="timer" id="timer">${ICON.clock}<span></span></div></div>
     <div class="qnav" aria-label="Danh sách câu">${e.cau.map((c,k)=>`<button data-toi="cau${k}" class="${(laTN(c)?bai.chon[k].every(tnXong):bai.anh[k].length)?'done':''}" aria-label="${tenPhan(c,k)}">${laTN(c)?'TN':(/\d+$/.exec(c.nhan||'')||[k+1])[0]}</button>`).join('')}<button data-toi="nopanh" class="toinop">${tuLuan?'Nộp ảnh':'Nộp bài'}</button></div>
   </div>
