@@ -13,8 +13,8 @@ Trong thư mục này có:
 | `de/vact-1.json` … `de/vact-6.json` | 6 đề luyện V-ACT (phần Toán học), chỉ tải khi học sinh bấm Làm bài |
 | `de/hsa-1.json` … `de/hsa-5.json` | 5 đề luyện HSA (Toán học và xử lí số liệu), chỉ tải khi học sinh bấm Làm bài |
 | `de/ct10-…json`, `de/ct11-…json`, `de/ct12-…json` | 52 đề cuối kì 1 chính thức của các trường, thêm 1 mã đề luyện thêm (Kiểm tra → Toán 10, 11, 12 → Cuối kì 1 → Các đề thi chính thức) |
-| `de/gk2-10-…json`, `de/gk2-11-…json`, `de/gk2-12-…json` | 20 đề giữa kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Giữa kì 2 → Các đề thi chính thức) |
-| `de/ck2-10-…json`, `de/ck2-11-…json`, `de/ck2-12-…json` | 30 đề cuối kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Cuối kì 2 → Các đề thi chính thức) |
+| `de/gk2-10-…json`, `de/gk2-11-…json`, `de/gk2-12-…json` | 24 đề giữa kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Giữa kì 2 → Các đề thi chính thức) |
+| `de/ck2-10-…json`, `de/ck2-11-…json`, `de/ck2-12-…json` | 33 đề cuối kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Cuối kì 2 → Các đề thi chính thức) |
 | `de/tn2025.json`, `de/tn2026.json`, `de/tn2026-l2.json` | 3 đề tốt nghiệp THPT chính thức (Kỳ thi → THPT → Đề thi chính thức các năm) |
 | `de/nghi-le-1.json` … `de/nghi-le-5.json` | 5 ngày nghỉ lễ cùng Toán, lớp 12 (Kỳ thi → THPT → 5 ngày nghỉ lễ cùng Toán). Mật mã ngày trước mở khoá ngày sau (tìm "Mật mã 5 ngày nghỉ lễ" trong `index.html`). Đổi đáp số câu trả lời ngắn thì mật mã phải giữ nguyên chữ |
 | `de/ts10-….json`, `de/hinh/` | 2 đề vào 10 Đà Nẵng (chỉ phần đề) và hình vẽ |

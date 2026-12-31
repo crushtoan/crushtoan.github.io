@@ -1,0 +1,981 @@
+{
+ "id": "ck2-10-lhp-2324",
+ "kind": "ck",
+ "grade": 10,
+ "ki": 2,
+ "color": "#7c3aed",
+ "title": "CK2 Toán 10 – THPT Lê Hồng Phong 2023–2024",
+ "sub": "Đề chính thức, mã 101 · THPT Lê Hồng Phong (Quảng Nam cũ, nay Đà Nẵng) · 35 câu trắc nghiệm + tự luận",
+ "min": 90,
+ "n": 35,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Lê Hồng Phong, Đà Nẵng",
+ "namHoc": "2023–2024",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án theo hướng dẫn chấm của trường, lời giải chi tiết do lớp học biên soạn và đã đối chiếu. Mỗi câu trắc nghiệm 0,2 điểm."
+ },
+ "diem": {
+  "tn": 7,
+  "ds": 0,
+  "tln": 0,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ck2-10-lhp-2324-tn1",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Công thức số tổ hợp",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Công thức tính số tổ hợp chập $k$ của $n$ phần tử là",
+   "o": [
+    "$C_n^k=\\dfrac{n!}{(n-k)!}.$",
+    "$C_n^k=\\dfrac{n!}{(n-k)!k!}.$",
+    "$A_n^k=\\dfrac{n!}{(n-k)!k!}.$",
+    "$A_n^k=\\dfrac{n!}{(n-k)!}.$"
+   ],
+   "a": 1,
+   "hint": "Tổ hợp chia thêm $k!$ so với chỉnh hợp.",
+   "steps": [
+    "$C_n^k=\\dfrac{n!}{(n-k)!k!}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: D đúng công thức nhưng là chỉnh hợp, không phải tổ hợp."
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn2",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B15",
+   "tenDang": "Tính giá trị hàm số thực tế",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Diện tích rừng nhiệt đới bao phủ trên bề mặt trái đất được xác định bởi hàm số $S(t)=718{,}3-4{,}6t$ (triệu hecta), trong đó $t$ là số năm kể từ năm 1990. Tính diện tích rừng nhiệt đới bao phủ trên bề mặt trái đất vào năm 2025.",
+   "o": [
+    "$557{,}3$ triệu hecta.",
+    "$55{,}73$ triệu hecta.",
+    "$60{,}33$ triệu hecta.",
+    "$603{,}3$ triệu hecta."
+   ],
+   "a": 0,
+   "hint": "${t=2025-1990}.$",
+   "steps": [
+    "${t=35}{:}$ $S=718{,}3-161=557{,}3.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: thay ${t=2025}$ hoặc ${t=25}$ (năm 2015) cho ra $603{,}3.$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn3",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Tính chất xác suất",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "$P(A)$ là xác suất của biến cố $A$ trong phép thử có không gian mẫu là $Ω.$ Khẳng định nào sau đây <b>sai</b>?",
+   "o": [
+    "${0\\le P(A)\\le1}.$",
+    "$P(A)=\\dfrac{n(A)}{n(Ω)}.$",
+    "$P(A)=1\\Leftrightarrow A=Ω.$",
+    "$P(A)=1\\Leftrightarrow A=\\varnothing.$"
+   ],
+   "a": 3,
+   "hint": "Biến cố không thể có xác suất $0.$",
+   "steps": [
+    "${P(\\varnothing)=0}$ nên D sai. Chọn **D**."
+   ],
+   "alt": "Bẫy: câu hỏi \"sai\", đọc vội chọn A."
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn4",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B25",
+   "tenDang": "Số số hạng khai triển",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong khai triển nhị thức Niu-tơn của ${(a+b)^5}$ có tất cả bao nhiêu số hạng?",
+   "o": [
+    "$7.$",
+    "$6.$",
+    "$4.$",
+    "$5.$"
+   ],
+   "a": 1,
+   "hint": "Mũ $n$ cho ${n+1}$ số hạng.",
+   "steps": [
+    "${5+1=6}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: trả lời bằng số mũ $5.$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn5",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Quy tắc nhân chọn quần áo",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Bạn Trang có $7$ cái áo sơ mi trắng khác nhau và $4$ cái quần tây xanh khác nhau. Hỏi bạn Trang có bao nhiêu cách chọn một bộ quần áo để mặc?",
+   "o": [
+    "$7!\\cdot4!$ cách.",
+    "$11$ cách.",
+    "$28$ cách.",
+    "$11!$ cách."
+   ],
+   "a": 2,
+   "hint": "Chọn áo rồi chọn quần.",
+   "steps": [
+    "${7\\cdot4=28}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: cộng ${7+4=11}.$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Nhận dạng elip",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng với hệ trục tọa độ $Oxy,$ phương trình $\\tfrac{x^2}{26}+\\tfrac{y^2}9=1$ là phương trình chính tắc của đường cong nào sau đây?",
+   "o": [
+    "Đường Elip.",
+    "Đường tròn.",
+    "Đường Hypebol.",
+    "Đường Parabol."
+   ],
+   "a": 0,
+   "hint": "Dấu cộng, hai mẫu khác nhau.",
+   "steps": [
+    "Dạng $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$ với ${a\\gt b\\gt0}{:}$ elip. Chọn **A**."
+   ],
+   "alt": "Bẫy: thấy tổng bình phương chọn đường tròn."
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn7",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Đếm theo sơ đồ hình cây",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Hãng hàng không Quốc gia VietNam Airlines khai thác duy nhất một chuyến bay từ Đà Nẵng đi Đà Lạt vào ngày 30 tháng 4 với các loại vé khác nhau được mô tả bởi sơ đồ hình cây dưới đây. Một người muốn mua vé của hãng máy bay VietNam Airlines đi từ Đà Nẵng đến Đà Lạt vào ngày 30 tháng 4. Hỏi có bao nhiêu loại vé để người đó lựa chọn?",
+   "fig": "<svg viewBox=\"0 0 350 218\" width=\"350\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 93 L85 93 L85 139 L3 139Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"44\" y=\"112\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">VietNam</text><text x=\"44\" y=\"130\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Airlines</text><line x1=\"85\" y1=\"116\" x2=\"118\" y2=\"66\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M118 43 L196 43 L196 89 L118 89Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"157\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" font-weight=\"700\" fill=\"currentColor\">PHỔ</text><text x=\"157\" y=\"80\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" font-weight=\"700\" fill=\"currentColor\">THÔNG</text><line x1=\"196\" y1=\"66\" x2=\"238\" y2=\"16\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"244\" y=\"21\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Siêu tiết kiệm</text><line x1=\"196\" y1=\"66\" x2=\"238\" y2=\"49\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"244\" y=\"54\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Tiết kiệm</text><line x1=\"196\" y1=\"66\" x2=\"238\" y2=\"82\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"244\" y=\"87\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Tiêu chuẩn</text><line x1=\"196\" y1=\"66\" x2=\"238\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"244\" y=\"120\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Linh hoạt</text><line x1=\"85\" y1=\"116\" x2=\"118\" y2=\"180\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M118 157 L196 157 L196 203 L118 203Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"157\" y=\"176\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" font-weight=\"700\" fill=\"currentColor\">THƯƠNG</text><text x=\"157\" y=\"194\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" font-weight=\"700\" fill=\"currentColor\">GIA</text><line x1=\"196\" y1=\"180\" x2=\"238\" y2=\"162\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"244\" y=\"167\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Tiêu chuẩn</text><line x1=\"196\" y1=\"180\" x2=\"238\" y2=\"198\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"244\" y=\"203\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Linh hoạt</text></svg>",
+   "figAlt": "Sơ đồ cây: VietNam Airlines chia hai nhánh. Nhánh Phổ thông có bốn vé: Siêu tiết kiệm, Tiết kiệm, Tiêu chuẩn, Linh hoạt. Nhánh Thương gia có hai vé: Tiêu chuẩn, Linh hoạt.",
+   "o": [
+    "$2.$",
+    "$6.$",
+    "$9.$",
+    "$8.$"
+   ],
+   "a": 1,
+   "hint": "Đếm số lá của cây.",
+   "steps": [
+    "${4+2=6}$ loại vé. Chọn **B**."
+   ],
+   "alt": "Bẫy: nhân ${4\\cdot2=8}.$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn8",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B21",
+   "tenDang": "Nhận biết phương trình đường tròn",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng với hệ trục tọa độ $Oxy,$ phương trình nào sau đây là phương trình đường tròn?",
+   "o": [
+    "${x^2+y^2=25}.$",
+    "${y=x^2}.$",
+    "${2x+3y-1=0}.$",
+    "${x^2-y^2=16}.$"
+   ],
+   "a": 0,
+   "hint": "Hai bình phương cùng hệ số, cùng dấu.",
+   "steps": [
+    "${x^2+y^2=25}{:}$ tâm $O,$ ${R=5}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: D có dấu trừ là hypebol."
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn9",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Đường thẳng cắt nhau",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng với hệ trục tọa độ $Oxy,$ đường thẳng $Δ:3x-2y-7=0$ cắt đường thẳng nào sau đây?",
+   "o": [
+    "$-3x+2y-7=0.$",
+    "${2x+3y-7=0}.$",
+    "${3x-2y=0}.$",
+    "${6x-4y-14=0}.$"
+   ],
+   "a": 1,
+   "hint": "Cắt nhau khi hệ số $x,y$ không tỉ lệ.",
+   "steps": [
+    "A, C song song; D trùng $Δ;$ B có $\\dfrac32\\ne\\dfrac{-2}3$ nên cắt. Chọn **B**."
+   ],
+   "alt": "Bẫy: B có cùng hằng số $-7$ dễ bị loại."
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn10",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Biến cố không thể",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Một hộp đựng $5$ quả bóng xanh, $7$ quả bóng trắng, $3$ quả bóng vàng, các quả bóng có kích thước và khối lượng như nhau. Lấy ngẫu nhiên $5$ quả bóng từ số bóng trong hộp. Biến cố nào sau đây là biến cố không thể?",
+   "o": [
+    "\"Lấy được ít nhất một quả bóng xanh\".",
+    "\"Lấy được $5$ quả bóng vàng\".",
+    "\"Lấy được $5$ quả bóng trắng\".",
+    "\"Lấy được ít nhất $2$ quả bóng vàng\"."
+   ],
+   "a": 1,
+   "hint": "So số bóng cần lấy với số bóng có trong hộp.",
+   "steps": [
+    "Hộp chỉ có $3$ quả vàng nên không thể lấy $5$ quả vàng. Các biến cố khác đều có thể xảy ra. Chọn **B**."
+   ],
+   "alt": "Bẫy: C có thể xảy ra vì hộp có $7$ quả trắng. Đề gốc in phương án D là \"ít nhất $4$ quả bóng vàng\", cũng không thể xảy ra, nên ở đây đổi thành $2$ quả."
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn11",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Phép thử không ngẫu nhiên",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Phép thử nào sau đây không phải phép thử ngẫu nhiên?",
+   "o": [
+    "Gieo một con xúc xắc có $6$ mặt giống nhau và quan sát mặt nào xuất hiện.",
+    "Chọn $1$ bi từ trong một hộp kín đựng $12$ bi đỏ, $5$ bi xanh và quan sát xem bi được chọn có màu gì.",
+    "Viết ngẫu nhiên hai số tự nhiên lên mặt bảng và tính xem tổng của chúng là số chẵn hay số lẻ.",
+    "Chọn một bạn học sinh từ $20$ học sinh có học lực giỏi và $22$ học sinh có học lực khá của lớp 10/2 xem bạn được chọn có học lực khá hay giỏi."
+   ],
+   "a": 0,
+   "hint": "Đọc kĩ \"6 mặt giống nhau\".",
+   "steps": [
+    "Sáu mặt giống nhau thì biết trước kết quả, không phải phép thử ngẫu nhiên. Chọn **A**."
+   ],
+   "alt": "Bẫy: đọc lướt thấy \"gieo xúc xắc\" là cho ngay là ngẫu nhiên."
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn12",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Không gian mẫu gieo đồng tiền hai lần",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Thực hiện phép thử \"Gieo một đồng tiền cân đối đồng chất hai lần\". Biết đồng tiền có hai mặt: sấp ($S)$ và ngửa ($N).$ Không gian mẫu của phép thử này là",
+   "o": [
+    "$\\{S;N\\}.$",
+    "$\\{NN;SS\\}.$",
+    "$\\{NN;SN;SS\\}.$",
+    "$\\{NN;SS;NS;SN\\}.$"
+   ],
+   "a": 3,
+   "hint": "$SN$ khác $NS.$",
+   "steps": [
+    "Có ${2\\cdot2=4}$ kết quả. Chọn **D**."
+   ],
+   "alt": "Bẫy: gộp $SN$ với $NS$ (C)."
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn13",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B27",
+   "tenDang": "Biến cố đối bắn trượt",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Một xạ thủ bắn một phát đạn vào bia. Xác suất xạ thủ đó bắn trúng là $0{,}7.$ Hỏi xác suất xạ thủ đó bắn không trúng là bao nhiêu?",
+   "o": [
+    "$1{,}7.$",
+    "$0{,}7.$",
+    "$-0{,}7.$",
+    "$0{,}3.$"
+   ],
+   "a": 3,
+   "hint": "Biến cố đối.",
+   "steps": [
+    "${1-0{,}7=0{,}3}.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: xác suất không thể âm hay lớn hơn $1.$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn14",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Hoán vị tặng sách",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Có bao nhiêu cách tặng $3$ quyển sách Toán khác nhau và $4$ quyển sách lí khác nhau cho $7$ bạn học sinh, mỗi bạn một quyển?",
+   "o": [
+    "$3!\\cdot4!$ cách.",
+    "$12!$ cách.",
+    "$2^7$ cách.",
+    "$7!$ cách."
+   ],
+   "a": 3,
+   "hint": "$7$ quyển khác nhau chia cho $7$ bạn.",
+   "steps": [
+    "Hoán vị $7$ phần tử: $7!.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: chia nhóm Toán, Lí riêng rồi nhân $3!\\cdot4!.$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn15",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B18",
+   "tenDang": "Phương trình chứa căn, tổng nghiệm",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tính tổng tất cả các nghiệm của phương trình $\\sqrt{3x^2-2x+4}=2x-1.$",
+   "o": [
+    "$-4.$",
+    "$3.$",
+    "$2.$",
+    "$1.$"
+   ],
+   "a": 1,
+   "hint": "Điều kiện ${2x-1\\ge0}$ trước khi bình phương.",
+   "steps": [
+    "$x\\ge\\dfrac12;$ bình phương: $3x^2-2x+4=4x^2-4x+1\\Leftrightarrow x^2-2x-3=0\\Leftrightarrow x=3$ hoặc ${x=-1}.$",
+    "Loại ${x=-1},$ phương trình có một nghiệm ${x=3},$ tổng là $3.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: dùng Vi-ét ra tổng $2$ mà không loại nghiệm."
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn16",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B21",
+   "tenDang": "Đường tròn biết tâm và đường kính",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng với hệ trục tọa độ $Oxy,$ phương trình đường tròn tâm $I(-1;2),$ đường kính bằng $10$ là phương trình nào trong các phương trình sau?",
+   "o": [
+    "$(x-1)^2+(y+2)^2=100.$",
+    "$(x+1)^2+(y-2)^2=25.$",
+    "$(x-1)^2+(y+2)^2=25.$",
+    "$(x+1)^2+(y-2)^2=100.$"
+   ],
+   "a": 1,
+   "hint": "Đường kính $10$ thì ${R=5}.$",
+   "steps": [
+    "$(x+1)^2+(y-2)^2=25.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: lấy ${R=10}$ (D)."
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn17",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Xếp bút vào hộp",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Xếp $8$ cái bút khác nhau vào ba hộp khác nhau. Hỏi có tất cả bao nhiêu cách xếp (biết mỗi hộp có thể chứa tối đa $10$ cái bút)?",
+   "o": [
+    "$6561$ cách.",
+    "$24$ cách.",
+    "$512$ cách.",
+    "$336$ cách."
+   ],
+   "a": 0,
+   "hint": "Mỗi cái bút có $3$ lựa chọn hộp.",
+   "steps": [
+    "${3^8=6561}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: tính ${8^3=512}$ (đảo vai trò)."
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn18",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Tổ hợp lấy bi",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong một bình đựng $10$ viên bi đỏ và $7$ viên bi xanh. Có bao nhiêu cách lấy $5$ viên bi từ số bi trong hộp?",
+   "o": [
+    "$17!$ cách.",
+    "$742560$ cách.",
+    "$6188$ cách.",
+    "$17^5$ cách."
+   ],
+   "a": 2,
+   "hint": "Lấy cùng lúc, không thứ tự.",
+   "steps": [
+    "${C_{17}^5=6188}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: dùng ${A_{17}^5=742560}.$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn19",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B27",
+   "tenDang": "Gieo xúc xắc ba lần, ít nhất một mặt 2",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Gieo ngẫu nhiên một con xúc xắc cân đối, đồng chất ba lần. Tính xác suất để trong ba lần gieo đó có ít nhất một lần xuất hiện mặt $2$ chấm.",
+   "o": [
+    "$\\dfrac{91}{216}.$",
+    "$\\dfrac{125}{216}.$",
+    "$\\dfrac16.$",
+    "$\\dfrac{75}{216}.$"
+   ],
+   "a": 0,
+   "hint": "Biến cố đối: không lần nào ra mặt $2.$",
+   "steps": [
+    "$1-\\left(\\dfrac56\\right)^3=1-\\dfrac{125}{216}=\\dfrac{91}{216}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: B là xác suất biến cố đối; D là \"đúng một lần\"."
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn20",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Chỉnh hợp chọn giải",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong cuộc thi Thiết kế video Podcast giới thiệu sách với chủ đề \"Trang sách thay đổi đời tôi\" nhân kỉ niệm ngày sách Việt Nam (21/4), Trường THPT Lê Hồng Phong có $12$ lớp tham gia thi. Hỏi ban giám khảo có bao nhiêu cách chọn ra ba lớp xếp ba giải nhất, nhì, ba?",
+   "o": [
+    "$12!$ cách.",
+    "$12$ cách.",
+    "$1320$ cách.",
+    "$220$ cách."
+   ],
+   "a": 2,
+   "hint": "Có thứ tự giải.",
+   "steps": [
+    "${A_{12}^3=1320}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: dùng ${C_{12}^3=220}.$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn21",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Số có ba chữ số lẻ",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Có bao nhiêu số tự nhiên có $3$ chữ số mà các chữ số đều lẻ?",
+   "o": [
+    "$60.$",
+    "$48.$",
+    "$125.$",
+    "$450.$"
+   ],
+   "a": 2,
+   "hint": "Chữ số được lặp.",
+   "steps": [
+    "${5^3=125}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: bắt các chữ số khác nhau ($60).$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn22",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Liệt kê biến cố số chính phương",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Chọn ngẫu nhiên $1$ số từ tập hợp các số tự nhiên nhỏ hơn $30.$ Biến cố $A{:}$ \"Chọn được một số chính phương\" được mô tả là:",
+   "o": [
+    "$A=\\{0;1;4;9;16;25\\}.$",
+    "$A=\\{1;2;3;5;6;10;15;30\\}.$",
+    "$A=\\{1;4;9;16;25\\}.$",
+    "$A=\\{2;3;5;7;11;13;$ $17;19;23;29\\}.$"
+   ],
+   "a": 0,
+   "hint": "${0=0^2}$ cũng là số chính phương.",
+   "steps": [
+    "Các số chính phương nhỏ hơn $30{:}$ $0;1;4;9;16;25.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: quên số $0$ (C)."
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn23",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B27",
+   "tenDang": "Xác suất chọn đúng 3 nam",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Một tổ có $6$ học sinh nam và $4$ học sinh nữ. Chọn ngẫu nhiên $4$ học sinh. Khi đó, xác suất để trong $4$ học sinh được chọn có $3$ học sinh nam là",
+   "o": [
+    "$\\dfrac4{35}.$",
+    "$\\dfrac{13}{14}.$",
+    "$\\dfrac8{21}.$",
+    "$\\dfrac2{21}.$"
+   ],
+   "a": 2,
+   "hint": "$3$ nam và $1$ nữ.",
+   "steps": [
+    "$\\dfrac{C_6^3C_4^1}{C_{10}^4}=\\dfrac{80}{210}=\\dfrac8{21}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: quên chọn $1$ nữ, ra $\\dfrac{20}{210}=\\dfrac2{21}.$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn24",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Xếp ghế, hai người ở hai đầu",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Có bao nhiêu cách xếp cho $7$ học sinh $A,B,C,D,E,F,G$ vào một ghế dài sao cho $2$ học sinh $A,$ $F$ luôn ngồi ở hai đầu ghế?",
+   "o": [
+    "$2$ cách.",
+    "$5040$ cách.",
+    "$120$ cách.",
+    "$240$ cách."
+   ],
+   "a": 3,
+   "hint": "$A,F$ đổi chỗ được cho nhau.",
+   "steps": [
+    "${2!\\cdot5!=240}.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: quên nhân $2$ ($120).$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn25",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B17",
+   "tenDang": "Đọc bảng xét dấu suy ra a và delta",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tam thức bậc hai $f(x)=ax^2+bx+c$ $(a\\ne0;\\ a,b,c\\in\\mathbb{R})$ với biệt thức ${Δ=b^2-4ac}$ có bảng xét dấu như hình dưới. Chọn khẳng định <b>đúng</b>?",
+   "fig": "<svg viewBox=\"0 0 310 64\" width=\"310\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"1\" width=\"308\" height=\"62\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"1\" y1=\"30\" x2=\"309\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"54\" y1=\"1\" x2=\"54\" y2=\"63\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"27\" y=\"20\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"27\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">f(x)</text><text x=\"76\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">−∞</text><text x=\"142\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">x₁</text><text x=\"218\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">x₂</text><text x=\"288\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">+∞</text><text x=\"109\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">+</text><text x=\"142\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">0</text><text x=\"180\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">−</text><text x=\"218\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">0</text><text x=\"254\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">+</text></svg>",
+   "figAlt": "Bảng xét dấu f(x): dương trên khoảng (−∞; x₁), bằng 0 tại x₁, âm trên khoảng (x₁; x₂), bằng 0 tại x₂, dương trên khoảng (x₂; +∞).",
+   "o": [
+    "${a\\lt0},$ ${Δ\\gt0}.$",
+    "${a\\lt0},$ ${Δ\\lt0}.$",
+    "${a\\gt0},$ ${Δ\\gt0}.$",
+    "${a\\gt0},$ ${Δ\\lt0}.$"
+   ],
+   "a": 2,
+   "hint": "Hai nghiệm phân biệt, ngoài khoảng nghiệm cùng dấu $a.$",
+   "steps": [
+    "Có hai nghiệm nên ${Δ\\gt0};$ ngoài khoảng nghiệm dương nên ${a\\gt0}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: thấy dấu $-$ ở giữa chọn ${a\\lt0}.$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn26",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Bắt tay trừ vợ chồng",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Có $12$ cặp vợ chồng đến tham gia dự tiệc. Khi gặp nhau, cứ hai người không phải là vợ chồng thì bắt tay nhau đúng một lần. Hỏi có tất cả bao nhiêu cái bắt tay giữa những người ở bữa tiệc đó?",
+   "o": [
+    "$48$ cái.",
+    "$264$ cái.",
+    "$528$ cái.",
+    "$252$ cái."
+   ],
+   "a": 1,
+   "hint": "Số cặp người trừ số cặp vợ chồng.",
+   "steps": [
+    "$C_{24}^2-12=276-12=264.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: dùng $A_{24}^2$ rồi trừ, ra $528$ hoặc gần đó."
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn27",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B25",
+   "tenDang": "Số hạng chứa x mũ 6",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Khai triển nhị thức $\\left(2x^2-\\dfrac12\\right)^5,$ ta được số hạng chứa $x^6$ là:",
+   "o": [
+    "$-\\dfrac58.$",
+    "$20x^6.$",
+    "$-20.$",
+    "$\\dfrac58x^6.$"
+   ],
+   "a": 1,
+   "hint": "Hỏi số hạng, không hỏi hệ số.",
+   "steps": [
+    "Số hạng tổng quát $C_5^k(2x^2)^{5-k}\\left(-\\dfrac12\\right)^k;$ $x^6$ ứng với ${k=2}{:}$ $10\\cdot8x^6\\cdot\\dfrac14=20x^6.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: C sai dấu; nhớ $(-\\dfrac12)^2\\gt0.$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn28",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B15",
+   "tenDang": "Tỉ lệ thực tế sinh con trai",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Giả thiết rằng xác suất sinh con trai là $0{,}512,$ xác suất sinh con gái là $0{,}488.$ Hỏi trong số trẻ mới sinh nếu có $30000$ bé gái thì có khoảng bao nhiêu bé trai?",
+   "o": [
+    "$15360$ bé.",
+    "$14640$ bé.",
+    "$28594$ bé.",
+    "$31475$ bé."
+   ],
+   "a": 3,
+   "hint": "Tỉ số trai : gái ${=0{,}512:0{,}488}.$",
+   "steps": [
+    "Tổng số trẻ $\\approx\\dfrac{30000}{0{,}488},$ số bé trai $\\approx30000\\cdot\\dfrac{0{,}512}{0{,}488}\\approx31475.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: lấy $30000\\cdot0{,}512=15360.$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn29",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Chia nhóm có bác sĩ",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Một tổ thiện nguyện gồm $3$ bác sĩ và $12$ y tá. Các thành viên trong tổ muốn chia thành $3$ nhóm, mỗi nhóm $5$ người, đi đến $3$ thôn khác nhau để khám sức khỏe miễn phí cho nhân dân. Hỏi có tất cả bao nhiêu cách chia sao cho nhóm nào cũng có bác sĩ?",
+   "o": [
+    "$740124$ cách.",
+    "$34650$ cách.",
+    "$1247400$ cách.",
+    "$207900$ cách."
+   ],
+   "a": 3,
+   "hint": "Mỗi nhóm đúng $1$ bác sĩ và $4$ y tá.",
+   "steps": [
+    "Phân $3$ bác sĩ về $3$ thôn: ${3!=6}.$ Chia y tá: $C_{12}^4C_8^4C_4^4=34650.$",
+    "Tổng $6\\cdot34650=207900.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: quên phân bác sĩ về thôn ($34650).$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn30",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Chiều cao là khoảng cách",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng với hệ trục tọa độ $Oxy,$ cho điểm $A(2;5)$ và đường thẳng $BC$ có phương trình ${3x-4y-1=0}.$ Tính chiều cao $AH$ của tam giác $ABC.$",
+   "o": [
+    "$AH=\\dfrac{15\\sqrt{29}}{29}.$",
+    "${AH=15}.$",
+    "$AH=\\dfrac{14}5.$",
+    "${AH=3}.$"
+   ],
+   "a": 3,
+   "hint": "${AH=d(A,BC)}.$",
+   "steps": [
+    "$\\dfrac{|6-20-1|}{5}=3.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: quên chia $5$ (B)."
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn31",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Đếm tam giác từ hai đường thẳng",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hai đường thẳng $Δ_1$ và $Δ_2$ cắt nhau tại $A.$ Trên $Δ_1$ lấy $10$ điểm phân biệt không trùng với $A,$ trên $Δ_2$ lấy $7$ điểm phân biệt không trùng với $A.$ Hỏi có thể dựng được tất cả bao nhiêu tam giác từ các điểm trên (không tính $A)?$",
+   "o": [
+    "$525$ tam giác.",
+    "$4080$ tam giác.",
+    "$680$ tam giác.",
+    "$3150$ tam giác."
+   ],
+   "a": 0,
+   "hint": "Tam giác gồm $2$ điểm trên đường này, $1$ điểm trên đường kia.",
+   "steps": [
+    "$C_{10}^2\\cdot7+10\\cdot C_7^2=315+210=525.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: lấy ${C_{17}^3=680}$ quên trừ bộ ba thẳng hàng."
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn32",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B15",
+   "tenDang": "Tiền điện bậc thang có thuế",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Giá bán lẻ điện dùng cho sinh hoạt hiện nay của tập đoàn Điện lực Việt Nam (EVN) như bảng dưới. Một hộ gia đình tháng 3/2024 đã sử dụng hết $135$ kWh. Hỏi cuối tháng 3/2024, hộ đó phải trả hết bao nhiêu tiền điện, (biết thuế GTGT là $8\\%)?$",
+   "fig": "<table class=\"qtb\"><tr><th>Bậc</th><td>Lượng điện<br>(kWh)</td><td>Giá<br>(đồng/<br>kWh)</td></tr><tr><th>Bậc 1</th><td>Từ 0 – 50</td><td>1806</td></tr><tr><th>Bậc 2</th><td>Từ 51 – 100</td><td>1866</td></tr><tr><th>Bậc 3</th><td>Từ 101 – 200</td><td>2167</td></tr><tr><th>Bậc 4</th><td>Từ 201 – 300</td><td>2729</td></tr><tr><th>Bậc 5</th><td>Từ 301 – 400</td><td>3050</td></tr><tr><th>Bậc 6</th><td>Từ 401 trở lên</td><td>3151</td></tr><tr><th>Công tơ<br>thẻ trả<br>trước</th><td></td><td>2649</td></tr></table>",
+   "figAlt": "Bảng số liệu. Bậc: Lượng điện (kWh); Giá (đồng/ kWh). Bậc 1: Từ 0 – 50; 1806. Bậc 2: Từ 51 – 100; 1866. Bậc 3: Từ 101 – 200; 2167. Bậc 4: Từ 201 – 300; 2729. Bậc 5: Từ 301 – 400; 3050. Bậc 6: Từ 401 trở lên; 3151. Công tơ thẻ trả trước: ; 2649.",
+   "o": [
+    "$292545$ đồng.",
+    "$259445$ đồng.",
+    "$280201$ đồng.",
+    "$315949$ đồng."
+   ],
+   "a": 2,
+   "hint": "Tính theo từng bậc rồi nhân $1{,}08.$",
+   "steps": [
+    "Chưa thuế: $50\\cdot1806+50\\cdot1866+35\\cdot2167=90300+93300+75845=259445$ đồng.",
+    "Có thuế: $259445\\cdot1{,}08\\approx280201$ đồng. Chọn **C**."
+   ],
+   "alt": "Bẫy: quên thuế (B) hoặc tính cả $135$ kWh theo giá bậc 3 ($292545).$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn33",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B17",
+   "tenDang": "Bất phương trình bậc hai giá vé, sức chứa",
+   "mang": "Đại số",
+   "muc": 4,
+   "thucTe": false,
+   "q": "Một rạp chiếu phim có sức chứa $850$ người. Với giá vé ban đầu là $50$ nghìn đồng/1 vé thì mỗi ngày có khoảng $650$ người đến rạp xem phim. Sau khi khảo sát thị trường, người ta ước tính rằng: nếu giá vé giảm đi $5$ nghìn đồng/1 vé thì mỗi ngày có thêm khoảng $100$ người đến mua vé xem phim. Biết lợi nhuận chiếm $20\\%$ tổng doanh thu. Tính giá vé bán ra để lợi nhuận thu được mỗi ngày không ít hơn $6\\,650\\,000$ đồng.",
+   "o": [
+    "Khoảng từ $40$ nghìn đồng/1 vé đến $47{,}5$ nghìn đồng/1 vé.",
+    "Khoảng từ $35$ nghìn đồng/1 vé đến $47{,}5$ nghìn đồng/1 vé.",
+    "Khoảng từ $35$ nghìn đồng/1 vé đến $45$ nghìn đồng/1 vé.",
+    "Khoảng từ $40$ nghìn đồng/1 vé đến $50$ nghìn đồng/1 vé."
+   ],
+   "a": 0,
+   "hint": "Đừng quên điều kiện sức chứa $850$ người.",
+   "steps": [
+    "Giá vé $x$ (nghìn đồng), số người $650+20(50-x)=1650-20x;$ sức chứa: $1650-20x\\le850\\Leftrightarrow x\\ge40.$",
+    "Lợi nhuận: $0{,}2x(1650-20x)\\ge6650\\Leftrightarrow2x^2-165x+3325\\le0\\Leftrightarrow35\\le x\\le47{,}5.$",
+    "Kết hợp: ${40\\le x\\le47{,}5}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: quên sức chứa, chọn B."
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn34",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B27",
+   "tenDang": "Xác suất chọn đủ ba lĩnh vực",
+   "mang": "Xác suất",
+   "muc": 4,
+   "thucTe": false,
+   "q": "Trong một cuộc thi đố vui để học, ở phần thi Khởi động, ban tổ chức đã chuẩn bị $18$ câu hỏi thuộc lĩnh vực Toán học, $20$ câu hỏi thuộc lĩnh vực khoa học xã hội, $22$ câu hỏi thuộc lĩnh vực khoa học tự nhiên. Đội A tham gia khởi động đầu tiên bằng cách chọn ngẫu nhiên $10$ câu hỏi từ các câu hỏi trên. Tính xác suất đội A chọn được $10$ câu hỏi thuộc đủ ba lĩnh vực trên.",
+   "o": [
+    "$0{,}95297.$",
+    "$0{,}96298.$",
+    "$0{,}96297.$",
+    "$0{,}99999.$"
+   ],
+   "a": 1,
+   "hint": "Biến cố đối: thiếu ít nhất một lĩnh vực, dùng bù trừ.",
+   "steps": [
+    "${n(Ω)=C_{60}^{10}}.$ Thiếu ít nhất một lĩnh vực: $C_{42}^{10}+C_{40}^{10}+C_{38}^{10}-C_{18}^{10}-C_{20}^{10}-C_{22}^{10}$ (trừ phần chỉ có một lĩnh vực bị đếm hai lần).",
+    "$P=1-\\dfrac{2790962097}{75394027566}\\approx0{,}96298.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: B và C chỉ khác ở chữ số cuối, phải làm tròn đúng ($0{,}962981…).$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tn35",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Ba số có tổng chia hết cho 3",
+   "mang": "Đại số",
+   "muc": 4,
+   "thucTe": false,
+   "q": "Lần lượt $3$ bạn Nam, Trung, Bắc lên bảng viết ngẫu nhiên ba số tự nhiên thuộc đoạn $[5;20].$ Hỏi $3$ bạn có tất cả bao nhiêu cách viết sao cho $3$ số được viết ra có tổng chia hết cho $3?$",
+   "o": [
+    "$616$ cách.",
+    "$190$ cách.",
+    "$1140$ cách.",
+    "$1366$ cách."
+   ],
+   "a": 3,
+   "hint": "Chia các số theo số dư khi chia cho $3;$ các bạn được viết trùng số.",
+   "steps": [
+    "Từ $5$ đến $20{:}$ dư $0$ có $5$ số, dư $1$ có $5$ số, dư $2$ có $6$ số.",
+    "Cùng số dư: $5^3+5^3+6^3=466;$ ba số dư khác nhau: $3!\\cdot5\\cdot5\\cdot6=900.$ Tổng $1366.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: quên hoán đổi thứ tự người viết khi ba số dư khác nhau."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-10-lhp-2324-tl1",
+   "t": "tl",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Phương trình đường thẳng và trục đối xứng parabol",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Giải các bài toán sau.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Trong mặt phẳng với hệ trục tọa độ $Oxy,$ viết phương trình đường thẳng đi qua điểm $A(1;3)$ và có vectơ pháp tuyến ${\\vec n=(2;-5)}.$",
+     "diem": 0.5,
+     "dapAn": "${2x-5y+13=0}$",
+     "steps": [
+      "Phương trình: $2(x-1)-5(y-3)=0.$",
+      "$\\Leftrightarrow2x-5y+13=0.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Tìm $m$ để đồ thị hàm số ${y=x^2+4mx-3}$ có trục đối xứng là ${x=-2}.$",
+     "diem": 0.5,
+     "dapAn": "${m=1}$",
+     "steps": [
+      "Trục đối xứng $x=-\\dfrac{b}{2a}=-\\dfrac{4m}2=-2m,$ cho ${-2m=-2}.$",
+      "${\\Leftrightarrow m=1}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Pháp tuyến $(a;b)$ qua $(x_0;y_0){:}$ $a(x-x_0)+b(y-y_0)=0.$",
+   "alt": "Bẫy: ý a nhầm dấu hằng số; ý b quên dấu trừ trong $-\\dfrac b{2a},$ ra ${m=-1}.$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tl2",
+   "t": "tl",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Lập số từ tập chữ số có 0",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Cho tập hợp $Q=\\{0;1;2;3;7;8;9\\}.$",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Từ các chữ số của tập hợp $Q,$ ta có thể lập được bao nhiêu số tự nhiên gồm ba chữ số?",
+     "diem": 0.5,
+     "dapAn": "$294$ số",
+     "steps": [
+      "Số $\\overline{abc}{:}$ ${a\\ne0}$ có $6$ cách.",
+      "$b,$ $c$ mỗi chữ có $7$ cách (được lặp): ${6\\cdot7\\cdot7=294}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Từ các chữ số của tập hợp $Q,$ ta có thể lập được bao nhiêu số tự nhiên gồm bốn chữ số, đôi một khác nhau và chia hết cho $10?$",
+     "diem": 0.5,
+     "dapAn": "$120$ số",
+     "steps": [
+      "Số $\\overline{abc0}{:}$ chữ số cuối là $0;$ $a$ có $6$ cách.",
+      "$b$ có $5$ cách, $c$ có $4$ cách: ${6\\cdot5\\cdot4=120}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý a không đòi khác nhau; ý b chia hết cho $10$ thì tận cùng là $0.$",
+   "alt": "Bẫy: ý a bắt các chữ số khác nhau; ý b tính thêm trường hợp tận cùng là $5$ (không có trong $Q,$ và chỉ chia hết cho $5).$"
+  },
+  {
+   "id": "ck2-10-lhp-2324-tl3",
+   "t": "tl",
+   "topic": "Xác suất",
+   "dang": "10B27",
+   "tenDang": "Xác suất xếp sách vòng tròn liền kề",
+   "mang": "Xác suất",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Trong cuộc thi \"Xếp sách nghệ thuật – Thuyết minh mô hình sách\" nhân kỉ niệm ngày sách Việt Nam (21/4) do Trường THPT Lê Hồng Phong tổ chức, một lớp tham gia thi có $6$ cuốn sách về chủ đề khoa học tự nhiên và $4$ cuốn sách về chủ đề tâm lí lứa tuổi.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Chọn ngẫu nhiên một cuốn sách từ số sách trên, xác suất chọn được một cuốn sách về chủ đề tâm lí lứa tuổi là bao nhiêu?",
+     "diem": 0.5,
+     "dapAn": "$P(A)=\\dfrac25$",
+     "steps": [
+      "${n(Ω)=10}.$",
+      "${n(A)=4},$ $P(A)=\\dfrac4{10}=\\dfrac25.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Các bạn muốn xếp $10$ cuốn sách đó thành một vòng tròn. Tính xác suất để $4$ cuốn sách về chủ đề tâm lí lứa tuổi ở các vị trí liền kề nhau.",
+     "diem": 0.5,
+     "dapAn": "$P(B)=\\dfrac1{21}$",
+     "steps": [
+      "Xếp $10$ cuốn thành vòng tròn: $n(Ω)=\\dfrac{10!}{10}=9!.$",
+      "Buộc $4$ cuốn tâm lí thành một khối (có $4!$ cách xếp trong khối), xếp khối với $6$ cuốn còn lại thành vòng: $\\dfrac{7!}7=6!.$ ${n(B)=4!\\cdot6!},$ $P(B)=\\dfrac{4!\\cdot6!}{9!}=\\dfrac1{21}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Xếp $n$ vật thành vòng tròn có ${(n-1)!}$ cách.",
+   "alt": "Bẫy: dùng $10!$ cho hàng thẳng ở mẫu nhưng ${(n-1)!}$ ở tử (lệch cách đếm)."
+  }
+ ],
+ "luuY": "Câu 10 đề in có hai phương án đúng: B (lấy được 5 quả bóng vàng) và D (lấy được ít nhất 4 quả bóng vàng) đều không thể xảy ra vì hộp chỉ có 3 quả vàng. Đáp án trường chọn B, nên ở đây đổi phương án D thành \"ít nhất 2 quả bóng vàng\"; tên biến cố in trước mỗi phương án cũng bỏ để khỏi nhầm với chữ A, B, C, D. Câu 24 đề in chỉ kể 6 tên cho 7 học sinh, ở đây thêm tên G, không đổi đáp số."
+}
