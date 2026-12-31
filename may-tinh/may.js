@@ -5,12 +5,11 @@ window.MayTinh = (() => {
 'use strict';
 const L = window.MayTinhLoi, KHO = 'mh10b', {R, Q, O, add, sub, mul, div, sq, sqrt, mag, dot, cross, vec} = L;
 const LOI = {'Math ERROR':'Lỗi phép tính','Syntax ERROR':'Lỗi cú pháp','Dimension ERROR':'Lỗi kích thước','Argument ERROR':'Lỗi đối số',"Can't Solve":'Không giải được','Time Out':'Ngắt AC','Stack ERROR':'Lỗi ngăn xếp'};
-const MAU = [['tim','Tím'],['xanh','Xanh biển'],['bacha','Bạc hà'],['hong','Hồng'],['trang','Trắng'],['den','Đen']];
 
 /* ---------- Bộ nhớ ----------
    nx: nhập/xuất 1..4 · don: đơn vị góc · so: dạng số · hon: kết quả hỗn số · tan: cột tần số · kph: nghiệm phức · mg: có g(x) · th: số tuần hoàn · tuDong: tự đóng ngoặc */
 const datGoc = () => ({nx:1, don:'D', so:['Norm',1], kt:false, hon:false, cuc:false, tan:false, kph:true, mg:true, th:true, phay:'.', cach:false, tuDong:false, tat:true});
-const goc = () => ({...datGoc(), mau:'tim', sang:0, che:'tinh', phu:'', co:10, bien:{}, mt:{}, tap:{}, ans:O, preans:O, su:[], ben:{}, o:1});
+const goc = () => ({...datGoc(), sang:0, che:'tinh', phu:'', co:10, bien:{}, mt:{}, tap:{}, ans:O, preans:O, su:[], ben:{}, o:1});
 let m = goc();
 const nhom = (b,f) => Object.fromEntries(Object.entries(b||{}).map(([k,v])=>[k,f(v)])), catKq = k => k && {...k, v:k.v && !k.v.cap && !k.v.chu ? L.cat(k.v) : undefined, h:k.h || (k.v && (k.v.cap||k.v.chu) ? viet(k.v) : undefined), he:k.he===undefined ? undefined : String(k.he)}, layKq = k => k && {...k, v:k.v ? L.lay(k.v) : undefined, he:k.he===undefined ? undefined : BigInt(k.he)};
 try{ const o = JSON.parse(localStorage.getItem(KHO)); if(o) m = {...m, ...o, bien:nhom(o.bien,L.lay), mt:nhom(o.mt,L.lay), tap:nhom(o.tap,t=>({k:t.k, v:t.v.map(L.lay)})), ans:L.lay(o.ans), preans:L.lay(o.preans), su:o.su.map(s=>({row:s.row, kq:layKq(s.kq)}))}; }catch(e){ m = goc(); }
@@ -91,7 +90,7 @@ let S = false, A = false, cho = null, el = null, suI = -1, phan = null, ghi = nu
 const NHAN = 'ABCDEF';
 const nhanSo = i => i<9 ? String(i+1) : NHAN[i-9] || ['M','x'][i-15];
 const dauDong = () => m.che==='sh' ? ({fact:['FACT:'],gcd:['GCD('],lcm:['LCM(']})[m.phu]||[] : [];
-const nhanDuoi = () => ({mt:'Ma trận', vt:'Vectơ', ds:'Đúng/Sai', tk:m.phu==='nhom' ? 'Dữ liệu ghép nhóm' : `Thống kê<br>Tính tkê ${m.phu==='hai'?2:1}-biến`, sh:({tap:'Tập hợp', fact:'thừa số ngtố', gcd:'ước chung lnhất', lcm:'bội chung nnhất'})[m.phu], hh:({Point:'Point',d:'Line',P:'Plane',C:'Circle',S:'Sphere'})[m.phu]})[m.che]||'';
+const nhanDuoi = () => ({mt:'Ma trận', vt:'Vectơ', ds:'Đúng/Sai', tk:m.phu==='nhom' ? 'Dữ liệu ghép nhóm' : `Thống kê<br>Tính tkê ${m.phu==='hai'?2:1}-biến`, sh:({tap:'Tập hợp', fact:'thừa số ngtố', gcd:'ước chung lnhất', lcm:'bội chung nnhất'})[m.phu], hh:({Point:'Điểm',d:'Đường thẳng',P:'Mặt phẳng',C:'Đường tròn',S:'Mặt cầu'})[m.phu]})[m.che]||'';
 const coGo = () => ['tinh','phuc','he','ds'].includes(m.che) || (['mt','vt','tk','sh','hh'].includes(m.che) && !!m.phu);
 function veGo(row){ man = {k:'go'}; kq = null; phan = null; suI = -1; moi(row || dauDong()); }
 const ds = (t, trang, o={}) => { man = {k:'ds', t, trang, p:0, cot:1, ...o}; };
@@ -282,7 +281,7 @@ let truocOptn = {k:'go'};
 function veGoGiu(){ man = truocOptn; }
 const chenOptn = t => () => { veGoGiu(); go0(...[].concat(t)); };
 const KT = [['m','1E-3'],['µ','1E-6'],['n','1E-9'],['p','1E-12'],['f','1E-15'],['k','1E3'],['M','1E6'],['G','1E9'],['T','1E12'],['P','1E15'],['E','1E18']];
-const optnChung = () => [{n:'x', t:'Hàm Hyperbolic', f:()=>{ const h = ['sinh(','cosh(','tanh(','asinh(','acosh(','atanh(']; ds('', [muc(h.map(t=>(CHU[t]||t).slice(0,-1)), i=>chenOptn(h[i])())], {cot:2, lui:()=>optn()}); }},
+const optnChung = () => [{n:'x', t:'Hàm Hypebolic', f:()=>{ const h = ['sinh(','cosh(','tanh(','asinh(','acosh(','atanh(']; ds('', [muc(h.map(t=>(CHU[t]||t).slice(0,-1)), i=>chenOptn(h[i])())], {cot:2, lui:()=>optn()}); }},
   {n:'y', t:'Đơn vị góc', f:()=>ds('', [muc(['°','<sup>r</sup>','<sup>g</sup>'], i=>chenOptn('ᵒʳᵍ'[i])())], {cot:2, lui:()=>optn()})},
   {n:'z', t:'Ký hiệu kthuật', f:()=>ds('', [muc(KT.map(k=>`<b>${k[0]}</b>`), i=>chenOptn(`kt:${KT[i][0]}:${KT[i][1]}`)())], {cot:3, lui:()=>optn()})}];
 function optn(){
@@ -300,13 +299,12 @@ function giaiPhuc(){ ds('', [muc(['az+b<i class="ng">z</i>=c','az²+bz+c=0'], i=
     if(a.x===0 && a.y===0) throw L.loi('Math ERROR'); const s = sqrt(sub(sq(b),mul(R(4),mul(a,c)))), h = mul(R(2),a), nb = L.neg(b), z = [div(add(nb,s),h),div(sub(nb,s),h)]; kqs(s.x===0 && s.y===0 ? [{d:[t], l:'z=', v:z[0]}] : z.map((v,j)=>({d:[t], l:`z${DUOI[j+1]}=`, v})),ve); },n); }}); })], {lui:()=>optn()}); }
 function caiDat(){
   const ve = f => () => { f(); luu(); if(coGo()) veGo(); else if(MO[m.che]) MO[m.che](); }, con = (t,ts,fs,o) => () => ds(t, [muc(ts, i=>ve(()=>fs(i))())], {lui:()=>caiDat(), ...o}), bat = (t,k,ts=['Mở','Tắt']) => con(t,ts,i=>{ m[k] = i===0; });
-  const chonSo = [['Chọn stp:chọn 0~9',0,9,n=>['Fix',n]],['a×10ⁿ:chọn 0~9',0,9,n=>['Sci',n]],['Viết sbt:chọn 1~2',1,2,n=>['Norm',n]]], so_ = d => { const b = ['Chọn số tp(Fix)','Dạng a×10ⁿ(Sci)','Viết sbt (Norm)']; ds('', [muc(b,i=>so_(i))], {lui:()=>caiDat(), duoi:d===undefined ? '' : chonSo[d][0], phimSo:d===undefined ? null : n=>{ const c = chonSo[d]; if(n>=c[1] && n<=c[2]) ve(()=>{ m.so = c[3](n); })(); }}); };
+  const chonSo = [['Chọn stp:chọn 0~9',0,9,n=>['Fix',n]],['a×10ⁿ:chọn 0~9',0,9,n=>['Sci',n]],['Viết sbt:chọn 1~2',1,2,n=>['Norm',n]]], so_ = d => { const b = ['Chọn số tphân','Dạng a×10ⁿ','Viết sbt']; ds('', [muc(b,i=>so_(i))], {lui:()=>caiDat(), duoi:d===undefined ? '' : chonSo[d][0], phimSo:d===undefined ? null : n=>{ const c = chonSo[d]; if(n>=c[1] && n<=c[2]) ve(()=>{ m.so = c[3](n); })(); }}); };
   ds('', [
-    muc(['Nhập/Xuất','Đơn vị góc','Định dạng số','Ký hiệu kthuật'], i=>[con('',['Stn vào/ra','Stn vào/Stp ra','Dòng vào/ra','Dòng vào/Stp ra'],j=>{ m.nx = j+1; }),con('',['Độ','Radian','Grad'],j=>{ m.don = 'DRG'[j]; }),()=>so_(),bat('BẬT ký hiệu kth?','kt')][i]()),
+    muc(['Nhập/Xuất','Đơn vị góc','Định dạng số','Ký hiệu kthuật'], i=>[con('',['Stn vào/ra','Stn vào/Stp ra','Dòng vào/ra','Dòng vào/Stp ra'],j=>{ m.nx = j+1; }),con('',['Độ','Rađian','Grad'],j=>{ m.don = 'DRG'[j]; }),()=>so_(),bat('BẬT ký hiệu kth?','kt')][i]()),
     muc(['Kết quả phân số','Số phức','Thống kê','Ptrình/HệPtrình'], i=>[con('',['ab/c','d/c'],j=>{ m.hon = j===0; }),con('',['a+b<i>i</i>','r∠<i>θ</i>'],j=>{ m.cuc = j===1; }),bat('BẬT tần số?','tan'),bat('BẬT kquả số phức?','kph')][i]()),
     muc(['Bảng giá trị','Số tphân thoàn','Dấu thập phân','Dấu cách 3 chsố'], i=>[con('',['f(x)','f(x),g(x)'],j=>{ m.mg = j===1; }),bat('BẬT số tp thoàn?','th'),con('',['Chấm','Phẩy'],j=>{ m.phay = '.,'[j]; }),bat('BẬT dcách 3 chsố?','cach')][i]()),
-    muc(['Ngôn ngữ','Sáng/tối Mhình','Đóng ngoặc','Phím tắt'], i=>[con('',['Tiếng Việt'],()=>{}),()=>{ man = {k:'sang'}; },bat('','tuDong',['Sử dụng','Không sử dụng']),bat('','tat',['Sử dụng','Không sử dụng'])][i]()),
-    muc(['Màu máy'], ()=>ds('', [muc(MAU.slice(0,4).map(c=>c[1]),i=>ve(()=>{ m.mau = MAU[i][0]; })()),muc(MAU.slice(4).map(c=>c[1]),i=>ve(()=>{ m.mau = MAU[i+4][0]; })(),4)], {lui:()=>caiDat()}))], {rieng:1});
+    muc(['Sáng/tối Mhình','Đóng ngoặc','Phím tắt'], i=>[()=>{ man = {k:'sang'}; },bat('','tuDong',['Sử dụng','Không sử dụng']),bat('','tat',['Sử dụng','Không sử dụng'])][i]())], {rieng:1});
 }
 const HANG = [['Hằng số chung',[['h','6.62607004E-34'],['hg','1.0545718E-34'],['c0','299792458'],['e0','8.854187817E-12'],['mu0','1.2566370614E-6'],['Z0','376.730313461'],['G','6.67408E-11'],['lp','1.616229E-35'],['tp','5.39116E-44']]],
  ['Hằng số điện từ',[['muN','5.050783699E-27'],['muB','9.274009994E-24'],['e','1.6021766208E-19'],['phi0','2.067833831E-15'],['G0','7.748091731E-5'],['KJ','483597.8525E9'],['RK','25812.8074555']]],
@@ -474,7 +472,7 @@ function bam(k){
 const HANG_PHIM = [['ps','can','bp','lt','log','ln'],['neg','dms','inv','sin','cos','tan'],['sto','eng','mo','dong','sd','mc'],['7','8','9','del','ac'],['4','5','6','nhan','chia'],['1','2','3','cong','tru'],['0','cham','mu10','ans','bang']];
 const TEN_DOC = {ps:'Phân số',can:'Căn bậc hai',bp:'Bình phương',lt:'Luỹ thừa',tp:'Tích phân',log:'Lôgarit cơ số bất kì',neg:'Dấu âm',dms:'Độ phút giây',inv:'Nghịch đảo',cham:'Dấu chấm thập phân',mu10:'Nhân 10 mũ',sd:'Đổi phân số, thập phân',mo:'Mở ngoặc',dong:'Đóng ngoặc',nhan:'Nhân',chia:'Chia',cong:'Cộng',tru:'Trừ',bang:'Bằng',del:'Xoá một phím',ac:'Xoá hết',x:'x'};
 const nut = k => { const p = P[k]; return `<button type="button" class="p p-${k}${/^\d$/.test(k)||['cham','mu10','ans','bang','cong','tru','nhan','chia'].includes(k)?' so':''}" data-mt="${k}"${TEN_DOC[k]?` aria-label="${TEN_DOC[k]}"`:''}><span class="ph" aria-hidden="true"><span class="s">${p[1]}</span><span class="a">${p[2]}</span></span><span class="mat"><span>${p[0]}</span></span></button>`; };
-const canh = (k,t) => `<button type="button" class="d-${k}" data-mt="${k}" aria-label="${t}"><svg viewBox="0 0 60 36" aria-hidden="true"><path d="M8 2h44a6 6 0 015 9c-6 13-16 23-27 23S9 24 3 11A6 6 0 018 2z"/></svg></button>`;
+const canh = (k,t) => `<button type="button" class="d-${k}" data-mt="${k}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l7-8 7 8"/></svg></button>`;
 const troi = (k,t) => `<button type="button" class="tron t-${k}" data-mt="${k}"><span>${t}</span><i></i></button>`;
 function veMay(){
   el.innerHTML = `<div class="mh10"><button type="button" class="ben b-t" data-mt="ben-t" aria-label="Nút bên trái"></button><button type="button" class="ben b-p" data-mt="ben-p" aria-label="Nút bên phải"></button>
@@ -528,15 +526,18 @@ function than(){ const n = man, k = n.k;
   if(k==='sang') return `<div class="dg1">Sáng/tối Mhình</div><div class="dg1"></div><div class="dg1"> Sáng     Tối</div><div class="dg1">  [<i class="mt3">◂</i>]      [<i class="mt3">▸</i>]</div>`;
   return '';
 }
+/* Tên dùng trong mã giữ như máy mẫu, hiện lên màn hình thì đổi sang tiếng Việt. Không thêm từ nào trùng với thẻ hay thuộc tính HTML. */
+const VIET = [[/Point([A-D])/g,'Điểm$1'],['PointAns','ĐiểmAns'],[/Vct(?=[A-D]|Ans)/g,'Vtơ'],[/Mat(?=[A-D]|Ans)/g,'Mtr'],['Det(','Địnhthức('],['Trn(','Chuyểnvị('],['Identity(','Đơnvị('],['UnitV(','Vtđơnvị('],['Angle(','Góc('],['Conjg(','Liênhợp('],['ReP(','Phầnthực('],['ImP(','Phầnảo('],['Intersect(','Tương giao('],['>Freq<','>Tsố<'],['[From','[Từ'],['To)','Đến)'],['>Med<','>Tvị<'],[/\bmed\b/g,'Tvị'],[/\b[Mm]ode\b/g,'Mốt'],['GCD(','ƯCLN('],['LCM(','BCNN('],['FACT:','Ptích:']];
+const dich = h => VIET.reduce((t,[a,b])=>typeof a==='string' ? t.split(a).join(b) : t.replace(a,b), h);
 function veMan(){
   if(!el || !el.isConnected) return; const g = el.querySelector('.mh10'), lcd = el.querySelector('.lcd'), k = man.k; dongVe = [];
-  g.className = `mh10 m-${m.mau}${S?' co-s':''}${A?' co-a':''}${m.che==='he'?' co-he':''}`; g.querySelector('.phay').textContent = m.phay==='.' ? '•' : ','; lcd.style.setProperty('--dam',1+m.sang*.13);
+  g.className = `mh10${S?' co-s':''}${A?' co-a':''}${m.che==='he'?' co-he':''}`; g.querySelector('.phay').textContent = m.phay==='.' ? '•' : ','; lcd.style.setProperty('--dam',1+m.sang*.13);
   if(k==='tat'){ lcd.innerHTML = man.chao ? '<div class="giua chao">MINH HOÀNG</div>' : ''; lcd.classList.toggle('tat',!man.chao); return; } lcd.classList.remove('tat');
   const ds_ = ['ds','hoi','menu','s','nho','tin','sang'].includes(k), su = k==='go' && ['tinh','phuc','he','ds'].includes(m.che), n = m.su.length, i = suI<0 ? n : suI;
   const len_ = k==='menu' ? man.i>7 : k==='r' || k==='x' && man.cac ? man.i>0 : k==='calc' ? man.i>0 : k==='h' && man.nho ? man.i>0 : su && (kq || !ed.row.length) && i>0, xg = k==='menu' ? man.i<=7 : k==='r' ? man.i<man.d.length-1 : k==='x' && man.cac ? man.i<man.cac.length-1 : k==='calc' ? man.i<man.bien.length-1 : k==='h' && man.nho ? man.i<soDong()-1 : su && kq && suI>=0 && suI<n-1;
   const o = (x,t,b) => b ? `<span style="left:${x}%">${t}</span>` : '';
-  const tt = `<div class="tt">${o(1.5,'<b class="ng3">S</b>',S)}${o(1.5,'<b class="ng3">A</b>',A)}${ds_ ? '' : o(11.5,'M',m.bien.M && m.bien.M.x)+o(16.5,'STO',cho)+o(21.5,ICON.can,!motDong())+(m.che==='he' ? '' : `<button type="button" style="left:27.6%" data-mt="goc" aria-label="Đổi đơn vị góc"><b class="kh1">${m.don}</b></button>`)+o(39,m.so[0].toUpperCase(),m.so[0]!=='Norm')+o(56,'<i>i</i>',m.che==='phuc'||m.che==='pt'&&k!=='ds')+o(65,'◎',ghi)+o(47,'INS',chen)+o(84,'<b class="kh1">&nbsp;</b>',kq && kq.con)+o(90,ICON.pin,1)}${o(68.5,'◂',(k==='ds'||k==='hoi')&&man.lui||k==='s')}${o(73,'▾',xg)}${o(78,'▴',len_)}</div>`;
-  lcd.innerHTML = tt+`<div class="th k-${k}">${than()}</div>`;
+  const tt = `<div class="tt">${o(1.5,'<b class="ng3">S</b>',S)}${o(1.5,'<b class="ng3">A</b>',A)}${ds_ ? '' : o(11.5,'M',m.bien.M && m.bien.M.x)+o(13,'<span style="letter-spacing:-.14em">LƯU</span>',cho)+o(21.5,ICON.can,!motDong())+(m.che==='he' ? '' : `<button type="button" style="left:27.6%" data-mt="goc" aria-label="Đổi đơn vị góc"><b class="kh1">${m.don}</b></button>`)+o(39,m.so[0]==='Fix' ? 'TP' : '×10ⁿ',m.so[0]!=='Norm')+o(56,'<i>i</i>',m.che==='phuc'||m.che==='pt'&&k!=='ds')+o(65,'◎',ghi)+o(47,'CHÈN',chen)+o(84,'<b class="kh1">&nbsp;</b>',kq && kq.con)+o(90,ICON.pin,1)}${o(68.5,'◂',(k==='ds'||k==='hoi')&&man.lui||k==='s')}${o(73,'▾',xg)}${o(78,'▴',len_)}</div>`;
+  lcd.innerHTML = tt+`<div class="th k-${k}">${dich(than())}</div>`;
   const t = lcd.querySelector('.tro'), go = t ? t.closest('.go') : lcd.querySelector('.go');
   if(go){ if(t){ const a = t.getBoundingClientRect(), b = go.getBoundingClientRect(); if(a.right>b.right-4) go.scrollLeft += a.right-b.right+10; if(a.bottom>b.bottom) go.scrollTop += a.bottom-b.bottom+4; }
     const mt = (c1,b) => { if(b && !go.classList.contains('gh')){ const s = document.createElement('i'); s.className = 'mui '+c1; s.textContent = c1==='mtr' ? '◂' : '▸'; go.after(s); } }; mt('mtr',go.scrollLeft>3); mt('mph',go.scrollWidth-go.clientWidth-go.scrollLeft>6); }
