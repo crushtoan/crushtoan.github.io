@@ -117,18 +117,18 @@
    "t": "sa",
    "topic": "Ứng dụng đạo hàm",
    "dang": "TU",
-   "tenDang": "Hai tầng tối ưu: nhà vườn chọn giá bán sỉ",
+   "tenDang": "Hai tầng tối ưu: xưởng may chọn giá bán sỉ",
    "mang": "Giải tích",
    "muc": 3,
    "thucTe": true,
-   "q": "Một nhà vườn trồng dâu với chi phí 10 nghìn đồng/kg và bán sỉ cho một cửa hàng với giá $w$ nghìn đồng/kg. Mỗi ngày cửa hàng mua $x$ kg và bán lẻ hết với giá $50-x$ nghìn đồng/kg; cửa hàng luôn chọn $x$ để tiền lãi của mình lớn nhất. Nhà vườn nên chọn $w$ bằng bao nhiêu để tiền lãi của nhà vườn lớn nhất?",
-   "a": 30,
-   "hint": "Làm bài của cửa hàng trước (xem $w$ là hằng số), sau đó mới làm bài của nhà vườn.",
+   "q": "Một xưởng may áo với chi phí 40 nghìn đồng/áo và bán sỉ cho một tiệm với giá $w$ nghìn đồng/áo. Mỗi ngày tiệm lấy $x$ áo và bán lẻ hết với giá $160-2x$ nghìn đồng/áo; tiệm luôn chọn $x$ để tiền lãi của mình lớn nhất. Xem $x$ là số thực. Xưởng nên chọn $w$ bằng bao nhiêu để tiền lãi của xưởng lớn nhất?",
+   "a": 100,
+   "hint": "Làm bài của tiệm trước (xem $w$ là hằng số), sau đó mới làm bài của xưởng.",
    "steps": [
-    "Cửa hàng lãi $x(50-x)-wx=-x^2+(50-w)x$, lớn nhất khi $x=\\dfrac{50-w}2$.",
-    "Nhà vườn lãi $(w-10)\\cdot\\dfrac{50-w}2$, là hàm bậc hai có hai nghiệm $10$ và $50$, lớn nhất khi $w=\\dfrac{10+50}2=30$. Đáp án: **30**."
+    "Tiệm lãi $x(160-2x)-wx=-2x^2+(160-w)x$, lớn nhất khi $x=\\dfrac{160-w}4$.",
+    "Xưởng lãi $(w-40)\\cdot\\dfrac{160-w}4$, là hàm bậc hai có hai nghiệm $40$ và $160$, lớn nhất khi $w=\\dfrac{40+160}2=100$. Đáp án: **100**."
    ],
-   "alt": "Khi đó cửa hàng mua 10 kg và bán lẻ 40 nghìn đồng/kg. Đừng nhầm giá sỉ với giá bán lẻ."
+   "alt": "Khi đó tiệm lấy 15 áo và bán lẻ 130 nghìn đồng/áo. Đừng nhầm giá sỉ với giá bán lẻ."
   },
   {
    "id": "tsa-moi-1-tn2",
@@ -193,27 +193,27 @@
    "t": "mc",
    "topic": "Hình học không gian",
    "dang": "TT",
-   "tenDang": "Cắt tôn hàn thành thùng hình tứ diện",
+   "tenDang": "Gấp giấy thành gói đựng kẹo hình tứ diện",
    "mang": "Hình học",
    "muc": 2,
    "thucTe": true,
-   "q": "Từ tấm tôn hình vuông $ABCD$ cạnh 2 m, tâm $O$, người ta cắt bỏ tam giác $OBC$ (phần tô xám) rồi hàn mép $OB$ trùng với mép $OC$, được một thùng hình tứ diện hở một mặt. Thể tích của thùng bằng",
-   "fig": "<svg viewBox=\"0 0 230 220\" width=\"230\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M30.0 30.0 L200.0 30.0 L200.0 200.0 L30.0 200.0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M200.0 30.0 L200.0 200.0 L115.0 115.0Z\" fill=\"rgba(120,120,120,.25)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"30.0\" y1=\"30.0\" x2=\"115.0\" y2=\"115.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"30.0\" y1=\"200.0\" x2=\"115.0\" y2=\"115.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"22.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">A</text><text x=\"209.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">B</text><text x=\"210.0\" y=\"212.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">C</text><text x=\"20.0\" y=\"212.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">D</text><text x=\"100.0\" y=\"120.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">O</text></svg>",
-   "figAlt": "Hình vuông ABCD tâm O, tam giác OBC được tô xám.",
+   "q": "Bạn Thảo có tờ giấy màu hình vuông $MNPQ$ cạnh 12 cm, tâm $I$. Thảo cắt bỏ tam giác $IPQ$ (phần tô xám) rồi dán mép $IP$ trùng với mép $IQ$, được một gói đựng kẹo hình tứ diện hở một mặt. Thể tích của gói bằng",
+   "fig": "<svg viewBox=\"0 0 230 220\" width=\"230\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M30.0 30.0 L200.0 30.0 L200.0 200.0 L30.0 200.0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M30.0 200.0 L200.0 200.0 L115.0 115.0Z\" fill=\"rgba(120,120,120,.25)\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"30.0\" y1=\"30.0\" x2=\"115.0\" y2=\"115.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"200.0\" y1=\"30.0\" x2=\"115.0\" y2=\"115.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"22.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">M</text><text x=\"209.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">N</text><text x=\"210.0\" y=\"212.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">P</text><text x=\"20.0\" y=\"212.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">Q</text><text x=\"115.0\" y=\"104.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">I</text></svg>",
+   "figAlt": "Hình vuông MNPQ tâm I, tam giác IPQ ở phía dưới được tô xám.",
    "o": [
-    "$\\dfrac{\\sqrt2}3$ m³",
-    "$\\dfrac{2\\sqrt2}3$ m³",
-    "$\\sqrt2$ m³",
-    "$\\dfrac{\\sqrt2}6$ m³"
+    "$72\\sqrt2$ cm³",
+    "$144\\sqrt2$ cm³",
+    "$216\\sqrt2$ cm³",
+    "$36\\sqrt2$ cm³"
    ],
    "a": 0,
-   "hint": "Sau khi hàn, ba góc ở đỉnh $O$ bằng bao nhiêu độ?",
+   "hint": "Sau khi dán, ba góc ở đỉnh $I$ bằng bao nhiêu độ?",
    "steps": [
-    "Sau khi hàn, thùng là tứ diện đỉnh $O$ có ba cạnh $OA=OD=OB=\\sqrt2$ m.",
-    "Các góc $\\widehat{AOB},\\widehat{COD},\\widehat{DOA}$ của tấm tôn đều bằng $90^\\circ$ nên ba cạnh tại $O$ đôi một vuông góc.",
-    "$V=\\dfrac16\\left(\\sqrt2\\right)^3=\\dfrac{\\sqrt2}3$ (m³). Chọn **A**."
+    "Sau khi dán, gói là tứ diện đỉnh $I$ có ba cạnh $IM=IN=IP=6\\sqrt2$ cm.",
+    "Các góc $\\widehat{MIN},\\widehat{NIP},\\widehat{QIM}$ của tờ giấy đều bằng $90^\\circ$ nên ba cạnh tại $I$ đôi một vuông góc.",
+    "$V=\\dfrac16\\left(6\\sqrt2\\right)^3=72\\sqrt2$ (cm³). Chọn **A**."
    ],
-   "alt": "Cạnh hình vuông là 2 m nhưng cạnh của thùng kẻ từ $O$ chỉ dài $\\sqrt2$ m. Mặt hở là tam giác đều cạnh 2 m."
+   "alt": "Cạnh tờ giấy là 12 cm nhưng cạnh của gói kẻ từ $I$ chỉ dài $6\\sqrt2$ cm. Mặt hở là tam giác đều cạnh 12 cm."
   },
   {
    "id": "tsa-moi-1-tln3",
@@ -345,20 +345,20 @@
    "mang": "Giải tích",
    "muc": 3,
    "thucTe": false,
-   "q": "Cho tam giác $ABC$ vuông tại $A$, $AB=2$. Đường phân giác trong của góc $B$ cắt cạnh $AC$ tại $D$. Khi điểm $C$ chạy ra xa vô hạn trên tia $Ax\\perp AB$ thì độ dài $BD$ dần tới",
+   "q": "Cho tam giác $MNP$ vuông tại $M$, $MN=3$. Đường phân giác trong của góc $N$ cắt cạnh $MP$ tại $K$. Khi điểm $P$ chạy ra xa vô hạn trên tia vuông góc với $MN$ tại $M$ thì độ dài $NK$ dần tới",
    "o": [
-    "$2\\sqrt2$",
-    "$2$",
+    "$3\\sqrt2$",
+    "$3$",
     "$+\\infty$",
-    "$4$"
+    "$6$"
    ],
    "a": 0,
-   "hint": "Khi $C$ ra xa vô hạn, góc $B$ dần tới bao nhiêu độ?",
+   "hint": "Khi $P$ ra xa vô hạn, góc $N$ dần tới bao nhiêu độ?",
    "steps": [
-    "Đặt $AC=x$. Tính chất đường phân giác: $AD=x\\cdot\\dfrac{AB}{AB+BC}=\\dfrac{2x}{2+\\sqrt{x^2+4}}$.",
-    "$\\displaystyle\\lim_{x\\to+\\infty}AD=2$ nên $BD=\\sqrt{AB^2+AD^2}\\to\\sqrt{4+4}=2\\sqrt2$. Chọn **A**."
+    "Đặt $MP=x$. Tính chất đường phân giác: $MK=x\\cdot\\dfrac{MN}{MN+NP}=\\dfrac{3x}{3+\\sqrt{x^2+9}}$.",
+    "$\\displaystyle\\lim_{x\\to+\\infty}MK=3$ nên $NK=\\sqrt{MN^2+MK^2}\\to\\sqrt{9+9}=3\\sqrt2$. Chọn **A**."
    ],
-   "alt": "Cách nhìn nhanh: góc $B$ dần tới $90^\\circ$, nửa góc dần tới $45^\\circ$, tam giác $ABD$ gần như vuông cân. Đừng dừng ở $AD\\to2$."
+   "alt": "Cách nhìn nhanh: góc $N$ dần tới $90^\\circ$, nửa góc dần tới $45^\\circ$, tam giác $MNK$ gần như vuông cân. Đừng dừng ở $MK\\to3$."
   },
   {
    "id": "tsa-moi-1-tln5",
@@ -448,25 +448,25 @@
    "t": "mc",
    "topic": "Mũ – logarit",
    "dang": "ML3",
-   "tenDang": "Hai lò sấy có nhiệt độ bằng nhau lần nữa",
+   "tenDang": "Hai giống cây lại cao bằng nhau",
    "mang": "Đại số",
    "muc": 3,
    "thucTe": true,
-   "q": "Hai lò sấy cùng có nhiệt độ 60 °C khi bắt đầu tăng nhiệt. Sau $t$ giờ, nhiệt độ (°C) của chúng lần lượt là $f(t)=180-120\\cdot2^{-t}$ và $g(t)=156-96\\cdot4^{-t}$. Sau bao nhiêu giờ thì nhiệt độ hai lò bằng nhau lần nữa?",
+   "q": "Hai giống cây được trồng cùng lúc, khi trồng đều cao 10 cm. Sau $t$ tháng, chiều cao (cm) của chúng lần lượt là $f(t)=100-90\\cdot2^{-t}$ và $g(t)=90-80\\cdot4^{-t}$. Sau bao nhiêu tháng thì hai cây lại cao bằng nhau?",
    "o": [
-    "0,25 giờ",
-    "1 giờ",
-    "2 giờ",
-    "4 giờ"
+    "0,125 tháng",
+    "2 tháng",
+    "3 tháng",
+    "8 tháng"
    ],
    "a": 2,
    "hint": "Đặt $u=2^{-t}$ thì $4^{-t}=u^2$.",
    "steps": [
-    "$180-120u=156-96u^2$, tức là $96u^2-120u+24=0$ hay $4u^2-5u+1=0$.",
-    "$u=1$ (ứng với $t=0$) hoặc $u=\\dfrac14$.",
-    "$2^{-t}=\\dfrac14$ nên $t=2$. Chọn **C**."
+    "$100-90u=90-80u^2$, tức là $80u^2-90u+10=0$ hay $8u^2-9u+1=0$.",
+    "$u=1$ (ứng với $t=0$, lúc mới trồng) hoặc $u=\\dfrac18$.",
+    "$2^{-t}=\\dfrac18$ nên $t=3$. Chọn **C**."
    ],
-   "alt": "$\\dfrac14$ là giá trị của $u$, chưa phải của $t$."
+   "alt": "$\\dfrac18$ là giá trị của $u$, chưa phải của $t$."
   },
   {
    "id": "tsa-moi-1-tln6",
@@ -493,25 +493,25 @@
    "t": "mc",
    "topic": "Tổ hợp – nhị thức",
    "dang": "TH",
-   "tenDang": "Chọn cây không cạnh nhau trên vòng tròn",
+   "tenDang": "Chọn ghế không cạnh nhau quanh bàn tròn",
    "mang": "Đại số",
    "muc": 3,
    "thucTe": true,
-   "q": "Quanh một hồ tròn có 10 cây. Người ta chọn 3 cây để treo đèn sao cho không có hai cây nào được chọn đứng cạnh nhau. Có bao nhiêu cách chọn?",
+   "q": "Quanh một bàn tròn có 9 ghế đã đánh số từ 1 đến 9. Người ta chọn 3 ghế để đặt micro sao cho không có hai ghế nào được chọn ở cạnh nhau. Có bao nhiêu cách chọn?",
    "o": [
-    "70",
-    "50",
-    "120",
-    "56"
+    "56",
+    "30",
+    "84",
+    "35"
    ],
    "a": 1,
-   "hint": "Xét một cây cố định: cây đó được chọn hoặc không được chọn.",
+   "hint": "Xét một ghế cố định: ghế đó được chọn hoặc không được chọn.",
    "steps": [
-    "Xét cây số 1. Nếu cây số 1 được chọn: không chọn cây 2 và cây 10, cần chọn 2 cây không cạnh nhau trong 7 cây xếp thành hàng, có $C_6^2=15$ cách.",
-    "Nếu cây số 1 không được chọn: chọn 3 cây không cạnh nhau trong 9 cây xếp thành hàng, có $C_7^3=35$ cách.",
-    "Tổng cộng: $15+35=50$ cách. Chọn **B**."
+    "Xét ghế số 1. Nếu ghế số 1 được chọn: không chọn ghế 2 và ghế 9, cần chọn 2 ghế không cạnh nhau trong 6 ghế xếp thành hàng, có $C_5^2=10$ cách.",
+    "Nếu ghế số 1 không được chọn: chọn 3 ghế không cạnh nhau trong 8 ghế xếp thành hàng, có $C_6^3=20$ cách.",
+    "Tổng cộng: $10+20=30$ cách. Chọn **B**."
    ],
-   "alt": "56 là số cách khi 10 cây xếp thành hàng thẳng ($C_8^3$), chưa loại trường hợp chọn cả cây 1 và cây 10."
+   "alt": "35 là số cách khi 9 ghế xếp thành hàng thẳng ($C_7^3$), chưa loại trường hợp chọn cả ghế 1 và ghế 9."
   }
  ]
 }

@@ -14,23 +14,23 @@
    "t": "mc",
    "topic": "Dãy số – cấp số",
    "dang": "11:7.5",
-   "tenDang": "Phần mềm thử kết nối lại, thời gian chờ gấp đôi",
+   "tenDang": "Ôn bài giãn cách, khoảng nghỉ gấp đôi",
    "muc": 2,
    "thucTe": true,
-   "q": "Khi mất mạng, một ứng dụng tự kết nối lại. Sau lần thử thứ nhất không được, máy chờ 2 giây rồi thử lần hai; sau đó mỗi lần không được thì thời gian chờ lại gấp đôi lần chờ trước. Tính đến lúc bắt đầu lần thử thứ 7, tổng thời gian chờ là bao nhiêu giây?",
+   "q": "Bạn Lan ôn một bài theo cách giãn dần: sau lần ôn thứ nhất 3 ngày thì ôn lần thứ hai, sau đó khoảng thời gian giữa hai lần ôn liên tiếp luôn gấp đôi khoảng ngay trước. Từ lần ôn thứ nhất đến lần ôn thứ sáu cách nhau bao nhiêu ngày?",
    "o": [
-    "126",
-    "128",
-    "62",
-    "254"
+    "93",
+    "96",
+    "45",
+    "189"
    ],
    "a": 0,
-   "hint": "Giữa 7 lần thử có mấy lần chờ?",
+   "hint": "Giữa 6 lần ôn có mấy khoảng thời gian?",
    "steps": [
-    "Có 6 lần chờ, thời gian chờ là $2;4;8;16;32;64$ (giây), lập thành cấp số nhân có $u_1=2$, $q=2$.",
-    "Tổng: $S_6=\\dfrac{2\\left(2^6-1\\right)}{2-1}=126$ (giây). Chọn **A**."
+    "Có 5 khoảng, dài $3;6;12;24;48$ (ngày), lập thành cấp số nhân có $u_1=3$, $q=2$.",
+    "Tổng: $S_5=\\dfrac{3\\left(2^5-1\\right)}{2-1}=93$ (ngày). Chọn **A**."
    ],
-   "alt": "7 lần thử nhưng chỉ có 6 khoảng chờ. Tính 7 số hạng sẽ ra 254."
+   "alt": "6 lần ôn nhưng chỉ có 5 khoảng ở giữa. Tính 6 số hạng sẽ ra 189."
   },
   {
    "id": "thpt-moi-2-tn2",
@@ -179,23 +179,23 @@
    "t": "mc",
    "topic": "Hình học không gian",
    "dang": "11:27.10",
-   "tenDang": "Hộp gỗ có bề dày, thể tích bên trong",
+   "tenDang": "Thùng xốp có bề dày, dung tích bên trong",
    "muc": 2,
    "thucTe": true,
-   "q": "Một hộp gỗ có nắp, mặt ngoài là hình hộp chữ nhật dài 20 cm, rộng 20 cm, cao 11 cm khi đậy nắp. Đáy, nắp và bốn thành hộp đều dày 1 cm. Thể tích phần không gian bên trong hộp bằng",
+   "q": "Một thùng xốp giữ lạnh có nắp, mặt ngoài là hình hộp chữ nhật dài 44 cm, rộng 34 cm, cao 29 cm khi đậy nắp. Đáy, nắp và bốn thành thùng đều dày 2 cm. Phần không gian bên trong thùng có thể tích bao nhiêu lít?",
    "o": [
-    "2916 cm³",
-    "4400 cm³",
-    "3240 cm³",
-    "3610 cm³"
+    "30 lít",
+    "43,384 lít",
+    "32,4 lít",
+    "36,288 lít"
    ],
    "a": 0,
    "hint": "Mỗi kích thước bị bớt mấy lần bề dày?",
    "steps": [
-    "Mỗi kích thước bị bớt ở hai đầu, tức là bớt 2 cm: dài 18 cm, rộng 18 cm, cao 9 cm.",
-    "Thể tích bên trong: $18\\cdot18\\cdot9=2916$ (cm³). Chọn **A**."
+    "Mỗi kích thước bị bớt ở hai đầu, tức là bớt 4 cm: dài 40 cm, rộng 30 cm, cao 25 cm.",
+    "Thể tích bên trong: $40\\cdot30\\cdot25=30000$ (cm³), tức là 30 lít. Chọn **A**."
    ],
-   "alt": "3240 cm³ là khi quên nắp, 3610 cm³ là khi mỗi chiều chỉ bớt 1 cm."
+   "alt": "32,4 lít là khi quên bề dày của nắp, 36,288 lít là khi mỗi chiều chỉ bớt 2 cm."
   },
   {
    "id": "thpt-moi-2-tn9",
@@ -297,34 +297,34 @@
    "t": "tf",
    "topic": "Dãy số – cấp số",
    "dang": "11:7.5",
-   "tenDang": "So sánh hai phương án lương",
+   "tenDang": "So sánh sản lượng của hai xưởng qua từng năm",
    "muc": 3,
    "thucTe": true,
-   "q": "Một công ty đưa ra hai phương án lương, năm đầu đều là 10 triệu đồng/tháng. Phương án I: từ năm thứ hai, lương mỗi tháng tăng thêm 1,2 triệu đồng so với năm trước. Phương án II: từ năm thứ hai, lương mỗi tháng tăng 10% so với năm trước.",
+   "q": "Năm thứ nhất, hai xưởng A và B đều làm được 20 nghìn đôi giày. Từ năm thứ hai, mỗi năm xưởng A làm nhiều hơn năm trước 3 nghìn đôi, còn xưởng B làm nhiều hơn năm trước 12%.",
    "s": [
     {
-     "x": "Năm thứ ba, lương theo phương án I cao hơn phương án II.",
+     "x": "Năm thứ ba, xưởng A làm được nhiều giày hơn xưởng B.",
      "a": true,
-     "why": "Phương án I: $10+2\\cdot1{,}2=12{,}4$. Phương án II: $10\\cdot1{,}1^2=12{,}1$ (triệu đồng/tháng)."
+     "why": "Xưởng A: $20+2\\cdot3=26$. Xưởng B: $20\\cdot1{,}12^2=25{,}088$ (nghìn đôi)."
     },
     {
-     "x": "Từ năm thứ năm, lương theo phương án II bắt đầu cao hơn phương án I.",
+     "x": "Từ năm thứ năm, xưởng B bắt đầu làm được nhiều giày hơn xưởng A.",
      "a": false,
-     "why": "Năm thứ năm: $10+4\\cdot1{,}2=14{,}8$ và $10\\cdot1{,}1^4=14{,}641$. Năm thứ sáu: $16$ và $16{,}1051$. Phải đến năm thứ sáu."
+     "why": "Năm thứ năm: A được $20+4\\cdot3=32$, B được $20\\cdot1{,}12^4\\approx31{,}47$. Năm thứ sáu: A được $35$, B được khoảng $35{,}25$ (nghìn đôi). Phải đến năm thứ sáu."
     },
     {
-     "x": "Tổng thu nhập trong 5 năm đầu của phương án I nhiều hơn phương án II trên 10 triệu đồng.",
+     "x": "Tính cả 5 năm đầu, xưởng A làm được nhiều hơn xưởng B trên 2 nghìn đôi giày.",
      "a": true,
-     "why": "Phương án I: $12(10+11{,}2+12{,}4+13{,}6+14{,}8)=744$. Phương án II: $12\\cdot10\\cdot\\dfrac{1{,}1^5-1}{0{,}1}\\approx732{,}6$. Chênh khoảng 11,4 triệu đồng."
+     "why": "Xưởng A: $20+23+26+29+32=130$. Xưởng B: $20\\cdot\\dfrac{1{,}12^5-1}{0{,}12}\\approx127{,}06$. Chênh khoảng 2,94 nghìn đôi."
     },
     {
-     "x": "Nếu làm đủ 10 năm thì phương án I vẫn cho tổng thu nhập nhiều hơn.",
+     "x": "Tính cả 10 năm đầu, xưởng A vẫn làm được nhiều giày hơn xưởng B.",
      "a": false,
-     "why": "Phương án I: $12\\cdot\\dfrac{10(10+20{,}8)}2=1848$. Phương án II: $120\\cdot\\dfrac{1{,}1^{10}-1}{0{,}1}\\approx1912{,}5$ (triệu đồng)."
+     "why": "Xưởng A: $\\dfrac{10(20+47)}2=335$. Xưởng B: $20\\cdot\\dfrac{1{,}12^{10}-1}{0{,}12}\\approx350{,}97$ (nghìn đôi)."
     }
    ],
-   "hint": "Phương án I là cấp số cộng, phương án II là cấp số nhân.",
-   "alt": "Lương tháng vượt lên ở năm thứ sáu chưa có nghĩa là **tổng** thu nhập vượt lên ngay. Hai câu hỏi này khác nhau."
+   "hint": "Sản lượng của xưởng A là cấp số cộng, của xưởng B là cấp số nhân.",
+   "alt": "Sản lượng một năm vượt lên ở năm thứ sáu chưa có nghĩa là **tổng** sản lượng vượt lên ngay. Hai câu hỏi này khác nhau."
   },
   {
    "id": "thpt-moi-2-ds2",
@@ -435,18 +435,18 @@
    "t": "sa",
    "topic": "Hình học không gian",
    "dang": "11:25.4",
-   "tenDang": "Đo độ nghiêng đáy hồ bằng ba dây dọi",
+   "tenDang": "Độ nghiêng của tấm bạt căng trên ba cột",
    "muc": 3,
    "thucTe": true,
-   "q": "Đáy của một hồ nước là một mặt phẳng nghiêng. Trên mặt nước phẳng lặng, người ta chọn ba điểm $A,B,C$ sao cho $AB\\perp AC$, $AB=3$ m, $AC=4$ m, rồi thả dây dọi thẳng đứng từ ba điểm đó xuống đáy hồ. Độ sâu đo được tại $A,B,C$ lần lượt là 2 m; 2,9 m; 3,6 m. Góc giữa đáy hồ và mặt phẳng nằm ngang bằng bao nhiêu độ (làm tròn kết quả đến hàng phần chục)?",
-   "a": 26.6,
-   "hint": "Chọn hệ trục có gốc $A$, hai trục chứa $AB$ và $AC$, rồi viết phương trình mặt phẳng đáy hồ.",
+   "q": "Một tấm bạt che nắng phẳng được căng trên ba cột thẳng đứng. Chân ba cột là $A,B,C$ trên sân phẳng nằm ngang, $AB\\perp AC$, $AB=4$ m, $AC=5$ m. Tính từ mặt sân, ba cột tại $A,B,C$ cao lần lượt 2,5 m; 3,1 m; 4,3 m và tấm bạt đi qua ba đỉnh cột. Góc giữa tấm bạt và mặt sân bằng bao nhiêu độ (làm tròn kết quả đến hàng phần chục)?",
+   "a": 21.3,
+   "hint": "Chọn hệ trục có gốc $A$, hai trục chứa $AB$ và $AC$, rồi viết phương trình mặt phẳng chứa tấm bạt.",
    "steps": [
-    "Chọn $A(0;0;0)$, $B(3;0;0)$, $C(0;4;0)$, trục $Oz$ hướng lên. Ba điểm dưới đáy hồ là $(0;0;-2)$, $(3;0;-2{,}9)$, $(0;4;-3{,}6)$.",
-    "Mặt phẳng đáy hồ: $z=-2-0{,}3x-0{,}4y$, có vectơ pháp tuyến $\\vec n=(0{,}3;0{,}4;1)$. Mặt nằm ngang có vectơ pháp tuyến $\\vec k=(0;0;1)$.",
-    "$\\cos\\varphi=\\dfrac1{\\sqrt{0{,}09+0{,}16+1}}=\\dfrac1{\\sqrt{1{,}25}}$, suy ra $\\varphi\\approx26{,}6^\\circ$. Đáp án: **26,6**."
+    "Chọn $A(0;0;0)$, $B(4;0;0)$, $C(0;5;0)$, trục $Oz$ hướng lên. Ba đỉnh cột là $(0;0;2{,}5)$, $(4;0;3{,}1)$, $(0;5;4{,}3)$.",
+    "Mặt phẳng tấm bạt: $z=2{,}5+0{,}15x+0{,}36y$, có vectơ pháp tuyến $\\vec n=(0{,}15;0{,}36;-1)$. Mặt sân có vectơ pháp tuyến $\\vec k=(0;0;1)$.",
+    "$\\cos\\varphi=\\dfrac1{\\sqrt{0{,}15^2+0{,}36^2+1}}=\\dfrac1{\\sqrt{1{,}1521}}$, suy ra $\\varphi\\approx21{,}3^\\circ$. Đáp án: **21,3**."
    ],
-   "alt": "Độ dốc theo hướng $AB$ là $0{,}3$, theo hướng $AC$ là $0{,}4$, nhưng dốc nhất là $\\sqrt{0{,}3^2+0{,}4^2}=0{,}5$. Chỉ lấy một hướng là sai."
+   "alt": "Độ dốc theo hướng $AB$ là $0{,}15$, theo hướng $AC$ là $0{,}36$, nhưng dốc nhất là $\\sqrt{0{,}15^2+0{,}36^2}=0{,}39$. Chỉ lấy một hướng là sai."
   },
   {
    "id": "thpt-moi-2-tln2",
