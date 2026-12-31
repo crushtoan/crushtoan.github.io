@@ -443,7 +443,7 @@ const P = {
  mu10:['×10<sup><i>x</i></sup>','<i class="xx">π</i>','<i class="xx">e</i>',c('e10'),c('π'),c('e')], ans:['Ans','%','PreAns',c('Ans'),c('%'),c('PreAns')],
  bang:['=','≈','',()=>nutBang(),()=>{ if(man.k==='go' && kq && kq.v){ kq.h = undefined; kq.kieu = 'tp'; } else nutBang(true); }],
  del:['DEL','INS','UNDO',nutDEL,()=>{ chen = !chen; },()=>{ if(luiLai && goDuoc() && !kq){ const t = chep(ed.row); moi(luiLai); luiLai = t; } }],
- ac:['AC','OFF','',nutAC,()=>{ man = {k:'tat', chao:1}; const x = man; setTimeout(()=>{ if(man===x){ x.chao = 0; veMan(); } },900); }]
+ ac:['AC','OFF','',nutAC,()=>{ man = {k:'tat', chao:1}; const x = man; setTimeout(()=>{ if(man===x){ x.chao = 0; veMan(); } },4000); }]
 };
 const HE = {bp:10, lt:16, log:2, ln:8};
 function bam(k){
@@ -532,7 +532,7 @@ const dich = h => VIET.reduce((t,[a,b])=>typeof a==='string' ? t.split(a).join(b
 function veMan(){
   if(!el || !el.isConnected) return; const g = el.querySelector('.mh10'), lcd = el.querySelector('.lcd'), k = man.k; dongVe = [];
   g.className = `mh10${S?' co-s':''}${A?' co-a':''}${m.che==='he'?' co-he':''}`; g.querySelector('.phay').textContent = m.phay==='.' ? '•' : ','; lcd.style.setProperty('--dam',1+m.sang*.13);
-  if(k==='tat'){ lcd.innerHTML = man.chao ? '<div class="giua chao">MINH HOÀNG</div>' : ''; lcd.classList.toggle('tat',!man.chao); return; } lcd.classList.remove('tat');
+  if(k==='tat'){ lcd.innerHTML = man.chao ? '<div class="giua chao">Toán không bao giờ<br>chê em đâu nha</div>' : ''; lcd.classList.toggle('tat',!man.chao); return; } lcd.classList.remove('tat');
   const ds_ = ['ds','hoi','menu','s','nho','tin','sang'].includes(k), su = k==='go' && ['tinh','phuc','he','ds'].includes(m.che), n = m.su.length, i = suI<0 ? n : suI;
   const len_ = k==='menu' ? man.i>7 : k==='r' || k==='x' && man.cac ? man.i>0 : k==='calc' ? man.i>0 : k==='h' && man.nho ? man.i>0 : su && (kq || !ed.row.length) && i>0, xg = k==='menu' ? man.i<=7 : k==='r' ? man.i<man.d.length-1 : k==='x' && man.cac ? man.i<man.cac.length-1 : k==='calc' ? man.i<man.bien.length-1 : k==='h' && man.nho ? man.i<soDong()-1 : su && kq && suI>=0 && suI<n-1;
   const o = (x,t,b) => b ? `<span style="left:${x}%">${t}</span>` : '';
