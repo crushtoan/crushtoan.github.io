@@ -161,6 +161,8 @@ const ASSETS = [
   '/de/ck2-10-qs-2324.json',
   '/de/ck2-10-tcv-2324.json',
   '/de/ck2-10-lhp-2324.json',
+  '/de/ck2-10-qs-2223.json',
+  '/de/ck2-10-nhs-2223.json',
   '/de/ck2-10-hht-2223.json',
   '/de/ck2-10-ltv-2223.json',
   '/de/ck2-11-pct-2526.json',
