@@ -479,20 +479,21 @@
    "mang": "Hình học",
    "muc": 1,
    "thucTe": false,
-   "q": "Cho tứ diện $ABCD$. Gọi $M$, $N$ lần lượt là trung điểm của $AB$ và $CD$. Khẳng định nào sau đây đúng?",
+   "q": "Cho tứ diện $ABCD$. Điểm $M$ thuộc cạnh $AB$ sao cho $AM=\\dfrac13AB$, điểm $N$ thuộc cạnh $DC$ sao cho $DN=\\dfrac13DC$. Khẳng định nào sau đây đúng?",
    "o": [
-    "$\\overrightarrow{MN}=\\dfrac12\\left(\\overrightarrow{AC}+\\overrightarrow{BD}\\right)$",
-    "$\\overrightarrow{MN}=\\dfrac12\\left(\\overrightarrow{AC}-\\overrightarrow{BD}\\right)$",
-    "$\\overrightarrow{MN}=\\dfrac12\\left(\\overrightarrow{AB}+\\overrightarrow{CD}\\right)$",
-    "$\\overrightarrow{MN}=\\overrightarrow{AC}+\\overrightarrow{BD}$"
+    "$\\overrightarrow{MN}=\\dfrac13\\left(2\\overrightarrow{AD}+\\overrightarrow{BC}\\right)$",
+    "$\\overrightarrow{MN}=\\dfrac13\\left(2\\overrightarrow{AD}-\\overrightarrow{BC}\\right)$",
+    "$\\overrightarrow{MN}=\\dfrac13\\left(\\overrightarrow{AD}+2\\overrightarrow{BC}\\right)$",
+    "$\\overrightarrow{MN}=\\dfrac12\\left(\\overrightarrow{AD}+\\overrightarrow{BC}\\right)$"
    ],
    "a": 0,
-   "hint": "Viết $\\overrightarrow{MN}$ theo hai đường: qua $A$, $C$ và qua $B$, $D$, rồi cộng lại.",
+   "hint": "Viết $\\overrightarrow{MN}$ theo hai đường: qua $A$, $D$ và qua $B$, $C$. Nhân đường thứ nhất với 2 rồi cộng lại.",
    "steps": [
-    "$\\overrightarrow{MN}=\\overrightarrow{MA}+\\overrightarrow{AC}+\\overrightarrow{CN}$ và $\\overrightarrow{MN}=\\overrightarrow{MB}+\\overrightarrow{BD}+\\overrightarrow{DN}$.",
-    "Cộng hai đẳng thức, chú ý $\\overrightarrow{MA}+\\overrightarrow{MB}=\\vec0$, $\\overrightarrow{CN}+\\overrightarrow{DN}=\\vec0$: $2\\overrightarrow{MN}=\\overrightarrow{AC}+\\overrightarrow{BD}$. Chọn **A**."
+    "$\\overrightarrow{MN}=\\overrightarrow{MA}+\\overrightarrow{AD}+\\overrightarrow{DN}$ và $\\overrightarrow{MN}=\\overrightarrow{MB}+\\overrightarrow{BC}+\\overrightarrow{CN}$.",
+    "Vì $MB=2MA$, $CN=2DN$ nên $2\\overrightarrow{MA}+\\overrightarrow{MB}=\\vec0$, $2\\overrightarrow{DN}+\\overrightarrow{CN}=\\vec0$.",
+    "Nhân đẳng thức đầu với 2 rồi cộng với đẳng thức sau: $3\\overrightarrow{MN}=2\\overrightarrow{AD}+\\overrightarrow{BC}$. Chọn **A**."
    ],
-   "alt": "Vectơ nối hai trung điểm bằng trung bình cộng của hai vectơ nối hai cặp đầu mút."
+   "alt": "$M$ gần $A$ hơn, $N$ gần $D$ hơn nên $\\overrightarrow{AD}$ có hệ số lớn hơn $\\overrightarrow{BC}$."
   },
   {
    "id": "tsa2-mc",
@@ -503,11 +504,11 @@
    "mang": "Hình học",
    "muc": 1,
    "thucTe": false,
-   "q": "Trong không gian $Oxyz$, cho mặt cầu $(S):x^2+y^2+z^2-2x+4y-6z-11=0$. Những khẳng định nào sau đây đúng?",
+   "q": "Trong không gian $Oxyz$, cho mặt cầu $(S):x^2+y^2+z^2+4x-8y+12z-44=0$. Những khẳng định nào sau đây đúng?",
    "o": [
-    "Mặt cầu $(S)$ cắt mặt phẳng $(Oxy)$ theo một đường tròn có bán kính bằng 4.",
-    "Mặt cầu $(S)$ có bán kính bằng 5.",
-    "Mặt cầu $(S)$ có tâm $I(1;-2;3)$.",
+    "Mặt cầu $(S)$ cắt mặt phẳng $(Oxy)$ theo một đường tròn có bán kính bằng 8.",
+    "Mặt cầu $(S)$ có bán kính bằng 10.",
+    "Mặt cầu $(S)$ có tâm $I(-2;4;-6)$.",
     "Gốc toạ độ $O$ nằm ngoài mặt cầu $(S)$."
    ],
    "a": [
@@ -516,13 +517,13 @@
     2
    ],
    "why": [
-    "$d(I,(Oxy))=|z_I|=3$ nên $r=\\sqrt{25-9}=4$.",
-    "$R=\\sqrt{1+4+9+11}=5$.",
+    "$d(I,(Oxy))=|z_I|=6$ nên $r=\\sqrt{100-36}=8$.",
+    "$R=\\sqrt{4+16+36+44}=10$.",
     "Tâm có toạ độ bằng các hệ số của $x$, $y$, $z$ chia cho $-2$.",
-    "$OI=\\sqrt{14}\\lt 5$ nên $O$ nằm trong mặt cầu."
+    "$OI=\\sqrt{56}\\lt 10$ nên $O$ nằm trong mặt cầu."
    ],
    "hint": "Đưa phương trình về dạng $(x-a)^2+(y-b)^2+(z-c)^2=R^2$.",
-   "alt": "Kiểm tra $O$ nằm trong hay ngoài: thay toạ độ $O$ vào vế trái được $-11\\lt 0$, tức là nằm trong."
+   "alt": "Kiểm tra $O$ nằm trong hay ngoài: thay toạ độ $O$ vào vế trái được $-44\\lt 0$, tức là nằm trong."
   },
   {
    "id": "tsa2-xd",

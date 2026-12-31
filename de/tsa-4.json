@@ -447,21 +447,21 @@
    "mang": "Xác suất – Thống kê",
    "muc": 1,
    "thucTe": false,
-   "q": "Rút ngẫu nhiên đồng thời hai thẻ từ một hộp có 9 thẻ đánh số từ 1 đến 9. Xác suất để tích hai số trên hai thẻ là số chẵn bằng",
+   "q": "Rút ngẫu nhiên đồng thời hai thẻ từ một hộp có 15 thẻ đánh số từ 1 đến 15. Xác suất để tích hai số trên hai thẻ là số chẵn bằng",
    "o": [
-    "$\\dfrac59$",
-    "$\\dfrac5{18}$",
-    "$\\dfrac{13}{18}$",
-    "$\\dfrac16$"
+    "$\\dfrac8{15}$",
+    "$\\dfrac4{15}$",
+    "$\\dfrac{11}{15}$",
+    "$\\dfrac15$"
    ],
    "a": 2,
    "hint": "Dùng biến cố đối: tích lẻ khi cả hai số đều lẻ.",
    "steps": [
-    "Có 5 số lẻ và 4 số chẵn. Số cách rút 2 thẻ: $C_9^2=36$.",
-    "Tích lẻ: $C_5^2=10$ cách.",
-    "Xác suất tích chẵn: $1-\\dfrac{10}{36}=\\dfrac{13}{18}$. Chọn **C**."
+    "Có 8 số lẻ và 7 số chẵn. Số cách rút 2 thẻ: $C_{15}^2=105$.",
+    "Tích lẻ: $C_8^2=28$ cách.",
+    "Xác suất tích chẵn: $1-\\dfrac{28}{105}=\\dfrac{11}{15}$. Chọn **C**."
    ],
-   "alt": "$\\frac5{18}$ là xác suất tích lẻ, $\\frac59$ là xác suất có đúng một số chẵn."
+   "alt": "$\\frac4{15}$ là xác suất tích lẻ, $\\frac8{15}$ là xác suất có đúng một số chẵn."
   },
   {
    "id": "tsa4-ml2",
@@ -621,26 +621,26 @@
    "mang": "Xác suất – Thống kê",
    "muc": 1,
    "thucTe": false,
-   "q": "Cho $A$ và $B$ là hai biến cố độc lập với $P(A)=0{,}4$ và $P(B)=0{,}5$.",
+   "q": "Cho $A$ và $B$ là hai biến cố độc lập với $P(A)=0{,}3$ và $P(B)=0{,}6$.",
    "s": [
     {
      "x": "$P(A\\cup B)=0{,}9$.",
      "a": false,
-     "why": "$P(A\\cup B)=0{,}4+0{,}5-0{,}2=0{,}7$."
+     "why": "$P(A\\cup B)=0{,}3+0{,}6-0{,}18=0{,}72$."
     },
     {
-     "x": "$P(AB)=0{,}2$.",
+     "x": "$P(AB)=0{,}18$.",
      "a": true,
-     "why": "Hai biến cố độc lập: $P(AB)=0{,}4\\cdot0{,}5=0{,}2$."
+     "why": "Hai biến cố độc lập: $P(AB)=0{,}3\\cdot0{,}6=0{,}18$."
     },
     {
-     "x": "$P\\left(A\\overline B\\right)=0{,}3$.",
+     "x": "$P\\left(A\\overline B\\right)=0{,}42$.",
      "a": false,
-     "why": "$A$ và $\\overline B$ cũng độc lập: $0{,}4\\cdot0{,}5=0{,}2$. Số $0{,}3$ là $P\\left(\\overline AB\\right)$."
+     "why": "$A$ và $\\overline B$ cũng độc lập: $0{,}3\\cdot0{,}4=0{,}12$. Số $0{,}42$ là $P\\left(\\overline AB\\right)$."
     }
    ],
    "hint": "Công thức cộng: $P(A\\cup B)=P(A)+P(B)-P(AB)$.",
-   "alt": "$P(A\\cup B)=P(A)+P(B)$ chỉ đúng khi $A$, $B$ xung khắc. Ở đây $P(AB)=0{,}2\\ne0$ nên không xung khắc."
+   "alt": "$P(A\\cup B)=P(A)+P(B)$ chỉ đúng khi $A$, $B$ xung khắc. Ở đây $P(AB)=0{,}18\\ne0$ nên không xung khắc."
   },
   {
    "id": "tsa4-bd",
@@ -694,16 +694,16 @@
    "mang": "Giải tích",
    "muc": 3,
    "thucTe": true,
-   "q": "Một ô tô đang chạy với tốc độ 72 km/h thì người lái thấy chướng ngại vật. Sau 0,5 giây phản xạ (xe vẫn chạy đều), người lái đạp phanh và xe chuyển động chậm dần với vận tốc $v(t)=20-5t$ (m/s), $t$ là số giây kể từ lúc đạp phanh. Từ lúc người lái thấy chướng ngại vật đến khi dừng hẳn, xe đi được bao nhiêu mét?",
-   "a": 50,
-   "hint": "Quãng đường gồm hai phần: chạy đều trong 0,5 giây và chậm dần đến khi $v(t)=0$. Đổi 72 km/h ra m/s.",
+   "q": "Trên đường cao tốc, một ô tô đang chạy với tốc độ 108 km/h thì người lái thấy chướng ngại vật. Sau 0,6 giây phản xạ (xe vẫn chạy đều), người lái đạp phanh và xe chuyển động chậm dần với vận tốc $v(t)=30-6t$ (m/s), $t$ là số giây kể từ lúc đạp phanh. Từ lúc người lái thấy chướng ngại vật đến khi dừng hẳn, xe đi được bao nhiêu mét?",
+   "a": 93,
+   "hint": "Quãng đường gồm hai phần: chạy đều trong 0,6 giây và chậm dần đến khi $v(t)=0$. Đổi 108 km/h ra m/s.",
    "steps": [
-    "$72$ km/h $=20$ m/s. Trong 0,5 giây phản xạ xe đi được $20\\cdot0{,}5=10$ m.",
-    "Xe dừng khi $20-5t=0\\iff t=4$.",
-    "Quãng đường phanh: $\\displaystyle\\int_0^4(20-5t)\\,dt=80-40=40$ m.",
-    "Tổng: $10+40=50$ m."
+    "$108$ km/h $=30$ m/s. Trong 0,6 giây phản xạ xe đi được $30\\cdot0{,}6=18$ m.",
+    "Xe dừng khi $30-6t=0\\iff t=5$.",
+    "Quãng đường phanh: $\\displaystyle\\int_0^5(30-6t)\\,dt=150-75=75$ m.",
+    "Tổng: $18+75=93$ m."
    ],
-   "alt": "Quãng đường phanh là diện tích tam giác dưới đồ thị vận tốc: $\\frac12\\cdot4\\cdot20=40$. Đừng quên 10 m trong thời gian phản xạ."
+   "alt": "Quãng đường phanh là diện tích tam giác dưới đồ thị vận tốc: $\\frac12\\cdot5\\cdot30=75$. Đừng quên 18 m trong thời gian phản xạ."
   },
   {
    "id": "tsa4-th1",
@@ -961,13 +961,13 @@
    "mang": "Giải tích",
    "muc": 3,
    "thucTe": false,
-   "q": "Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y=\\left|x^3-3x^2+m\\right|$ có đúng 5 điểm cực trị?",
-   "a": 3,
+   "q": "Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y=\\left|x^3-6x^2+m\\right|$ có đúng 5 điểm cực trị?",
+   "a": 31,
    "hint": "Số điểm cực trị của $|f(x)|$ bằng số điểm cực trị của $f(x)$ cộng với số nghiệm bội lẻ của $f(x)=0$ (không trùng điểm cực trị).",
    "steps": [
-    "$f(x)=x^3-3x^2+m$ có 2 điểm cực trị $x=0$, $x=2$ với giá trị $f(0)=m$, $f(2)=m-4$.",
+    "$f(x)=x^3-6x^2+m$ có 2 điểm cực trị $x=0$, $x=4$ với giá trị $f(0)=m$, $f(4)=m-32$.",
     "Để $|f(x)|$ có 5 điểm cực trị, $f(x)=0$ phải có 3 nghiệm phân biệt.",
-    "Điều đó xảy ra khi $m(m-4)\\lt 0\\iff0\\lt m\\lt 4$: $m\\in\\{1;2;3\\}$."
+    "Điều đó xảy ra khi $m(m-32)\\lt 0\\iff0\\lt m\\lt 32$: $m\\in\\{1;2;\\dots;31\\}$, có 31 giá trị."
    ],
    "alt": "Hình dung: lật phần đồ thị dưới trục hoành lên, mỗi lần cắt trục hoành tạo thêm một điểm cực tiểu nhọn."
   },

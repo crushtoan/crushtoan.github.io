@@ -108,22 +108,22 @@
    "mang": "Mũ – logarit, giới hạn, đạo hàm",
    "muc": 2,
    "thucTe": false,
-   "q": "Có bao nhiêu số nguyên dương $m$ để phương trình $4^x-2(m+1)\\cdot2^x+3m-8=0$ có hai nghiệm trái dấu?",
+   "q": "Có bao nhiêu số nguyên dương $m$ để phương trình $9^x-2(m+2)\\cdot3^x+4m-25=0$ có hai nghiệm trái dấu?",
    "o": [
-    "9",
-    "5",
-    "6",
-    "8"
+    "14",
+    "8",
+    "7",
+    "13"
    ],
    "a": 2,
-   "hint": "Đặt $t=2^x\\gt 0$. Hai nghiệm $x$ trái dấu khi hai nghiệm $t$ thoả mãn $0\\lt t_1\\lt 1\\lt t_2$.",
+   "hint": "Đặt $t=3^x\\gt 0$. Hai nghiệm $x$ trái dấu khi hai nghiệm $t$ thoả mãn $0\\lt t_1\\lt 1\\lt t_2$.",
    "steps": [
-    "$g(t)=t^2-2(m+1)t+3m-8$.",
-    "$t_1\\lt 1\\lt t_2\\iff g(1)\\lt 0\\iff m-9\\lt 0\\iff m\\lt 9$.",
-    "Hai nghiệm $t$ đều dương: $t_1t_2=3m-8\\gt 0\\iff m\\gt \\dfrac83$.",
-    "$m\\in\\{3;4;5;6;7;8\\}$, có 6 số. Chọn **C**."
+    "$g(t)=t^2-2(m+2)t+4m-25$.",
+    "$t_1\\lt 1\\lt t_2\\iff g(1)\\lt 0\\iff 2m-28\\lt 0\\iff m\\lt 14$.",
+    "Hai nghiệm $t$ đều dương: $t_1t_2=4m-25\\gt 0\\iff m\\gt \\dfrac{25}4$.",
+    "$m\\in\\{7;8;9;10;11;12;13\\}$, có 7 số. Chọn **C**."
    ],
-   "alt": "Quên điều kiện $t_1\\gt 0$ thì ra 8."
+   "alt": "Quên điều kiện $t_1\\gt 0$ thì ra 13."
   },
   {
    "id": "hsa4-lg1",
@@ -196,7 +196,7 @@
    "mang": "Hàm số",
    "muc": 1,
    "thucTe": false,
-   "q": "Đồ thị hàm số $y=\\dfrac{x^2-3x+2}{x^2-1}$ có tất cả bao nhiêu đường tiệm cận đứng và tiệm cận ngang?",
+   "q": "Đồ thị hàm số $y=\\dfrac{2x^2-5x-3}{x^2-9}$ có tất cả bao nhiêu đường tiệm cận đứng và tiệm cận ngang?",
    "o": [
     "0",
     "2",
@@ -206,10 +206,10 @@
    "a": 1,
    "hint": "Phân tích tử và mẫu thành nhân tử rồi rút gọn.",
    "steps": [
-    "$y=\\dfrac{(x-1)(x-2)}{(x-1)(x+1)}=\\dfrac{x-2}{x+1}$ với $x\\ne\\pm1$.",
-    "Tiệm cận đứng $x=-1$, tiệm cận ngang $y=1$. Có 2 đường. Chọn **B**."
+    "$y=\\dfrac{(x-3)(2x+1)}{(x-3)(x+3)}=\\dfrac{2x+1}{x+3}$ với $x\\ne\\pm3$.",
+    "Tiệm cận đứng $x=-3$, tiệm cận ngang $y=2$. Có 2 đường. Chọn **B**."
    ],
-   "alt": "$x=1$ không phải tiệm cận đứng vì giới hạn tại đó là $-\\dfrac12$, hữu hạn."
+   "alt": "$x=3$ không phải tiệm cận đứng vì giới hạn tại đó là $\\dfrac76$, hữu hạn."
   },
   {
    "id": "hsa4-gh1",
@@ -507,15 +507,15 @@
    "mang": "Hàm số",
    "muc": 3,
    "thucTe": false,
-   "q": "Có bao nhiêu số nguyên dương $m$ để hàm số $y=\\left|3x^4-4x^3-12x^2+m\\right|$ có đúng 5 điểm cực trị?",
-   "a": 27,
+   "q": "Có bao nhiêu số nguyên dương $m$ để hàm số $y=\\left|3x^4-8x^3-18x^2+m\\right|$ có đúng 5 điểm cực trị?",
+   "a": 128,
    "hint": "Số điểm cực trị của $|g|$ bằng số điểm cực trị của $g$ cộng số nghiệm bội lẻ của $g(x)=0$.",
    "steps": [
-    "Đặt $f(x)=3x^4-4x^3-12x^2$. $f'(x)=12x(x+1)(x-2)$ nên $f$ có 3 điểm cực trị với $f(-1)=-5$, $f(0)=0$, $f(2)=-32$.",
-    "Cần $f(x)=-m$ có đúng 2 nghiệm bội lẻ: $-m\\gt 0$, hoặc $-m=0$, hoặc $-32\\lt -m\\le-5$.",
-    "Với $m$ nguyên dương: $5\\le m\\lt 32$, tức $m\\in\\{5;6;\\dots;31\\}$, có 27 số. Đáp án: **27**."
+    "Đặt $f(x)=3x^4-8x^3-18x^2$. $f'(x)=12x(x+1)(x-3)$ nên $f$ có 3 điểm cực trị với $f(-1)=-7$, $f(0)=0$, $f(3)=-135$.",
+    "Cần $f(x)=-m$ có đúng 2 nghiệm bội lẻ: $-m\\gt 0$, hoặc $-m=0$, hoặc $-135\\lt -m\\le-7$.",
+    "Với $m$ nguyên dương: $7\\le m\\lt 135$, tức $m\\in\\{7;8;\\dots;134\\}$, có 128 số. Đáp án: **128**."
    ],
-   "alt": "$m=5$ vẫn nhận: đường $y=-5$ tiếp xúc đồ thị tại $x=-1$ (nghiệm kép) và cắt tại 2 điểm khác."
+   "alt": "$m=7$ vẫn nhận: đường $y=-7$ tiếp xúc đồ thị tại $x=-1$ (nghiệm kép) và cắt tại 2 điểm khác."
   },
   {
    "id": "hsa4-mc1",

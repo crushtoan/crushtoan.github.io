@@ -92,21 +92,21 @@
    "mang": "Lượng giác – hệ thức lượng",
    "muc": 3,
    "thucTe": false,
-   "q": "Tìm tất cả các giá trị của tham số $m$ để phương trình $\\cos2x-(2m+1)\\cos x+m+1=0$ có nghiệm thuộc khoảng $\\left(\\dfrac\\pi2;\\dfrac{3\\pi}2\\right)$.",
+   "q": "Tìm tất cả các giá trị của tham số $m$ để phương trình $\\cos2x+(2m-1)\\sin x+m-1=0$ có nghiệm thuộc khoảng $(0;\\pi)$.",
    "o": [
+    "$0\\le m\\le1$",
     "$0\\lt m\\le1$",
     "$-1\\le m\\lt0$",
-    "$-1\\le m\\le0$",
-    "$-1\\lt m\\lt0$"
+    "$0\\lt m\\lt1$"
    ],
    "a": 1,
-   "hint": "Thay $\\cos2x=2\\cos^2x-1$ rồi phân tích thành nhân tử. Trên khoảng đã cho, $\\cos x$ nhận những giá trị nào?",
+   "hint": "Thay $\\cos2x=1-2\\sin^2x$ rồi phân tích thành nhân tử. Trên khoảng đã cho, $\\sin x$ nhận những giá trị nào?",
    "steps": [
-    "$2\\cos^2x-(2m+1)\\cos x+m=0\\iff(2\\cos x-1)(\\cos x-m)=0$.",
-    "Trên $\\left(\\dfrac\\pi2;\\dfrac{3\\pi}2\\right)$, $\\cos x$ nhận mọi giá trị thuộc $[-1;0)$, nên $\\cos x=\\dfrac12$ vô nghiệm.",
-    "$\\cos x=m$ có nghiệm khi $-1\\le m\\lt0$. Chọn **B**."
+    "$2\\sin^2x-(2m-1)\\sin x-m=0\\iff(2\\sin x+1)(\\sin x-m)=0$.",
+    "Trên $(0;\\pi)$, $\\sin x$ nhận mọi giá trị thuộc $(0;1]$, nên $\\sin x=-\\dfrac12$ vô nghiệm.",
+    "$\\sin x=m$ có nghiệm khi $0\\lt m\\le1$. Chọn **B**."
    ],
-   "alt": "$\\cos x=-1$ đạt được tại $x=\\pi$ nên lấy $m=-1$. $\\cos x=0$ chỉ xảy ra ở hai đầu mút, không thuộc khoảng, nên không lấy $m=0$."
+   "alt": "$\\sin x=1$ đạt được tại $x=\\dfrac\\pi2$ nên lấy $m=1$. $\\sin x=0$ chỉ xảy ra ở hai đầu mút, không thuộc khoảng, nên không lấy $m=0$."
   },
   {
    "id": "vact6-ml3",
@@ -506,22 +506,21 @@
     19,
     21
    ],
-   "chung": "Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$.",
-   "q": "Đường chéo $AC'$ vuông góc với mặt phẳng nào sau đây?",
+   "chung": "Cho hình lăng trụ tứ giác đều $ABCD.A'B'C'D'$ có cạnh đáy bằng $a$ và cạnh bên $AA'=2a$.",
+   "q": "Gọi $O$ là tâm của đáy $ABCD$. Đường thẳng $BD$ vuông góc với mặt phẳng nào sau đây?",
    "o": [
     "$(ACD')$",
-    "$(A'BD)$",
+    "$(A'OC')$",
     "$(BCC'B')$",
     "$(A'BC)$"
    ],
    "a": 1,
-   "hint": "Tìm hai đường thẳng cắt nhau cùng vuông góc với $AC'$. Chú ý $BD\\perp(ACC'A')$.",
+   "hint": "Tìm hai đường thẳng cắt nhau cùng vuông góc với $BD$. Chú ý hai đường chéo của hình vuông $ABCD$.",
    "steps": [
-    "$BD\\perp AC$ và $BD\\perp CC'$ nên $BD\\perp(ACC')$, suy ra $BD\\perp AC'$.",
-    "$A'B\\perp AB'$ và $A'B\\perp B'C'$ nên $A'B\\perp(AB'C')$, suy ra $A'B\\perp AC'$.",
-    "Vậy $AC'\\perp(A'BD)$. Chọn **B**."
+    "$BD\\perp AC$ vì $ABCD$ là hình vuông; $BD\\perp AA'$ vì $AA'\\perp(ABCD)$. Suy ra $BD\\perp(ACC'A')$.",
+    "$O$ thuộc $AC$ nên mặt phẳng $(A'OC')$ chính là $(ACC'A')$. Chọn **B**."
    ],
-   "alt": "Dùng toạ độ để kiểm tra: đặt $A$ là gốc, ba cạnh nằm trên ba trục, thì $\\overrightarrow{AC'}=(a;a;a)$ và $(A'BD)$ có phương trình $x+y+z=a$."
+   "alt": "$BD\\perp AC$ nhưng $BD$ không vuông góc với $AD'$, nên $BD$ không vuông góc với $(ACD')$."
   },
   {
    "id": "vact6-hk2",
@@ -536,21 +535,22 @@
     19,
     21
    ],
-   "chung": "Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$.",
+   "chung": "Cho hình lăng trụ tứ giác đều $ABCD.A'B'C'D'$ có cạnh đáy bằng $a$ và cạnh bên $AA'=2a$.",
    "q": "Thể tích khối tứ diện $ACB'D'$ bằng",
    "o": [
+    "$\\dfrac{2a^3}3$",
     "$\\dfrac{a^3}3$",
-    "$\\dfrac{a^3}2$",
-    "$\\dfrac{a^3}6$",
-    "$\\dfrac{2a^3}3$"
+    "$a^3$",
+    "$\\dfrac{4a^3}3$"
    ],
    "a": 0,
-   "hint": "Lấy khối lập phương trừ đi bốn khối tứ diện ở bốn góc.",
+   "hint": "Lấy khối lăng trụ trừ đi bốn khối tứ diện ở bốn góc.",
    "steps": [
-    "Bốn khối tứ diện bị cắt bỏ là $B.ACB'$, $D.ACD'$, $A'.AB'D'$, $C'.CB'D'$, mỗi khối có thể tích $\\dfrac{a^3}6$.",
-    "$V=a^3-4\\cdot\\dfrac{a^3}6=\\dfrac{a^3}3$. Chọn **A**."
+    "Khối lăng trụ có thể tích $a^2\\cdot2a=2a^3$.",
+    "Bốn khối tứ diện bị cắt bỏ là $B.ACB'$, $D.ACD'$, $A'.AB'D'$, $C'.CB'D'$, mỗi khối có thể tích $\\dfrac13\\cdot\\dfrac{a^2}2\\cdot2a=\\dfrac{a^3}3$.",
+    "$V=2a^3-4\\cdot\\dfrac{a^3}3=\\dfrac{2a^3}3$. Chọn **A**."
    ],
-   "alt": "$ACB'D'$ là tứ diện đều cạnh $a\\sqrt2$. Dùng công thức $\\frac{(a\\sqrt2)^3\\sqrt2}{12}=\\frac{a^3}3$ cũng ra kết quả này."
+   "alt": "$\\frac{4a^3}3$ là tổng thể tích bốn khối bị cắt bỏ. Phần còn lại luôn bằng $\\frac13$ thể tích khối hộp."
   },
   {
    "id": "vact6-hk3",
@@ -565,22 +565,22 @@
     19,
     21
    ],
-   "chung": "Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$.",
+   "chung": "Cho hình lăng trụ tứ giác đều $ABCD.A'B'C'D'$ có cạnh đáy bằng $a$ và cạnh bên $AA'=2a$.",
    "q": "Khoảng cách giữa hai đường thẳng $AB'$ và $BC'$ bằng",
    "o": [
-    "$\\dfrac{a\\sqrt2}2$",
-    "$\\dfrac{a\\sqrt3}2$",
-    "$\\dfrac{a\\sqrt3}3$",
+    "$\\dfrac a3$",
+    "$\\dfrac{2a\\sqrt5}5$",
+    "$\\dfrac{2a}3$",
     "$a$"
    ],
    "a": 2,
    "hint": "Tìm hai mặt phẳng song song, mỗi mặt phẳng chứa một đường: $(AB'D')$ và $(BC'D)$.",
    "steps": [
-    "$AB'\\parallel DC'$ và $AD'\\parallel BC'$ nên $(AB'D')\\parallel(BC'D)$.",
-    "$d(AB',BC')=d((AB'D'),(BC'D))$.",
-    "Hai mặt phẳng này vuông góc với $A'C$ và chia $A'C$ thành ba phần bằng nhau, nên khoảng cách bằng $\\dfrac{A'C}3=\\dfrac{a\\sqrt3}3$. Chọn **C**."
+    "$AB'\\parallel DC'$ và $AD'\\parallel BC'$ nên $(AB'D')\\parallel(BC'D)$. Do đó $d(AB',BC')=d(A,(BC'D))$.",
+    "$AC$ cắt $(BC'D)$ tại trung điểm của $AC$ nên $d(A,(BC'D))=d(C,(BC'D))$.",
+    "$CB$, $CD$, $CC'$ đôi một vuông góc: $\\dfrac1{d^2}=\\dfrac1{a^2}+\\dfrac1{a^2}+\\dfrac1{4a^2}=\\dfrac9{4a^2}$, suy ra $d=\\dfrac{2a}3$. Chọn **C**."
    ],
-   "alt": "Có thể dùng toạ độ: $\\overrightarrow{AB'}=(a;0;a)$, $\\overrightarrow{BC'}=(0;a;a)$, $\\overrightarrow{AB}=(a;0;0)$ rồi áp dụng công thức khoảng cách giữa hai đường thẳng chéo nhau."
+   "alt": "Có thể dùng toạ độ: $\\overrightarrow{AB'}=(a;0;2a)$, $\\overrightarrow{BC'}=(0;a;2a)$, $\\overrightarrow{AB}=(a;0;0)$ rồi áp dụng công thức khoảng cách giữa hai đường thẳng chéo nhau."
   },
   {
    "id": "vact6-xs1",
