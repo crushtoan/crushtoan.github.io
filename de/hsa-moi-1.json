@@ -14,65 +14,65 @@
    "t": "mc",
    "topic": "Dãy số – cấp số",
    "dang": "DAYSO",
-   "tenDang": "Trò chơi bỏ bi gấp đôi rồi lấy ra một",
+   "tenDang": "Số cây bèo gấp đôi mỗi ngày rồi vớt bớt một cây",
    "mang": "Dãy số – lượng giác",
    "muc": 2,
    "thucTe": true,
-   "q": "Trong hộp có 3 viên bi. Mỗi lượt, người ta bỏ thêm bi vào để số bi gấp đôi rồi lấy ra 1 viên. Sau ít nhất bao nhiêu lượt thì trong hộp có từ 1000 viên bi trở lên?",
+   "q": "Lúc đầu trong chậu có 4 cây bèo. Mỗi ngày số cây bèo tăng gấp đôi, cuối ngày người ta vớt bỏ 1 cây. Sau ít nhất bao nhiêu ngày thì cuối ngày (đã vớt) trong chậu còn hơn 500 cây bèo?",
    "o": [
-    "9 lượt",
-    "8 lượt",
-    "10 lượt",
-    "500 lượt"
+    "8 ngày",
+    "9 ngày",
+    "7 ngày",
+    "250 ngày"
    ],
    "a": 0,
-   "hint": "Tính vài lượt đầu rồi so mỗi số với luỹ thừa của 2.",
+   "hint": "Tính vài ngày đầu rồi xem mỗi số hơn kém bội của 3 bao nhiêu.",
    "steps": [
-    "Gọi $u_n$ là số bi sau $n$ lượt: $u_0=3$, $u_{n}=2u_{n-1}-1$. Các số đầu là $3;5;9;17;\\dots$ nên $u_n=2^{n+1}+1$.",
-    "$2^{n+1}+1\\ge1000$ khi $2^{n+1}\\ge999$, tức là $n+1\\ge10$, $n\\ge9$.",
-    "Sau 9 lượt có 1025 viên bi. Chọn **A**."
+    "Gọi $u_n$ là số cây bèo cuối ngày thứ $n$: $u_0=4$, $u_{n}=2u_{n-1}-1$. Các số đầu là $4;7;13;25;\\dots$ nên $u_n=3\\cdot2^n+1$.",
+    "$3\\cdot2^n+1\\gt500$ khi $2^n\\gt\\dfrac{499}3\\approx166{,}3$. Vì $2^7=128$, $2^8=256$ nên $n\\ge8$.",
+    "Cuối ngày thứ 8 có 769 cây bèo, cuối ngày thứ 7 mới có 385 cây. Chọn **A**."
    ],
-   "alt": "Lúc đầu đã có $3=2^1+1$ viên, nên số mũ lớn hơn số lượt 1 đơn vị. Đếm lệch sẽ ra 10."
+   "alt": "Nếu quên vớt 1 cây mỗi ngày thì tính thành $4\\cdot2^7=512\\gt500$ và ra 7 ngày."
   },
   {
    "id": "hsa-moi-1-tln1",
    "t": "sa",
    "topic": "Mũ – logarit",
    "dang": "ML",
-   "tenDang": "Diện tích hình thang tạo bởi đồ thị y = |log₂x|",
+   "tenDang": "Diện tích hình thang tạo bởi đồ thị y = |log₃x|",
    "mang": "Mũ – logarit, giới hạn, đạo hàm",
    "muc": 3,
    "thucTe": false,
-   "ps": "21/8",
-   "q": "Đồ thị hàm số $y=|\\log_2x|$ cắt đường thẳng $y=1$ tại hai điểm $A,B$ và cắt đường thẳng $y=2$ tại hai điểm $C,D$. Diện tích hình thang có bốn đỉnh $A,B,C,D$ bằng bao nhiêu? (Điền phân số tối giản.)",
-   "a": 2.625,
-   "hint": "Giải $|\\log_2x|=1$ và $|\\log_2x|=2$ để tìm hoành độ các giao điểm.",
+   "ps": "52/9",
+   "q": "Đồ thị hàm số $y=|\\log_3x|$ cắt đường thẳng $y=1$ tại hai điểm $M,N$ và cắt đường thẳng $y=2$ tại hai điểm $P,Q$. Diện tích hình thang có bốn đỉnh $M,N,P,Q$ bằng bao nhiêu? (Điền phân số tối giản.)",
+   "a": 5.777777777777778,
+   "hint": "Giải $|\\log_3x|=1$ và $|\\log_3x|=2$ để tìm hoành độ các giao điểm.",
    "steps": [
-    "$|\\log_2x|=1$ khi $x=\\dfrac12$ hoặc $x=2$ nên $AB=\\dfrac32$.",
-    "$|\\log_2x|=2$ khi $x=\\dfrac14$ hoặc $x=4$ nên $CD=\\dfrac{15}4$.",
-    "Chiều cao bằng $2-1=1$. Diện tích: $\\dfrac12\\left(\\dfrac32+\\dfrac{15}4\\right)\\cdot1=\\dfrac{21}8$. Đáp án: $\\dfrac{21}{8}$, nhập là **21/8**."
+    "$|\\log_3x|=1$ khi $x=\\dfrac13$ hoặc $x=3$ nên $MN=\\dfrac83$.",
+    "$|\\log_3x|=2$ khi $x=\\dfrac19$ hoặc $x=9$ nên $PQ=\\dfrac{80}9$.",
+    "Chiều cao bằng $2-1=1$. Diện tích: $\\dfrac12\\left(\\dfrac83+\\dfrac{80}9\\right)\\cdot1=\\dfrac{52}9$. Đáp án: $\\dfrac{52}{9}$, nhập là **52/9**."
    ],
-   "alt": "Nhánh bên trái có hoành độ $\\dfrac12$ và $\\dfrac14$, đừng lấy thành $-2$ và $-4$ vì $x\\gt0$."
+   "alt": "Nhánh bên trái có hoành độ $\\dfrac13$ và $\\dfrac19$, đừng lấy thành $-3$ và $-9$ vì $x\\gt0$."
   },
   {
    "id": "hsa-moi-1-tln2",
    "t": "sa",
    "topic": "Xác suất",
    "dang": "XSDK",
-   "tenDang": "Trượt ở vòng nào trong ba vòng phỏng vấn",
+   "tenDang": "Hạt giống dừng lại ở giai đoạn nào",
    "mang": "Tổ hợp – xác suất",
    "muc": 2,
    "thucTe": true,
-   "ps": "15/44",
-   "q": "Một công ty phỏng vấn ba vòng, trượt vòng nào thì dừng ở vòng đó. Xác suất qua vòng 1 là $0{,}6$; đã qua vòng 1 thì qua vòng 2 với xác suất $0{,}5$; đã qua vòng 2 thì qua vòng 3 với xác suất $0{,}4$. Biết một người bị trượt, xác suất người đó trượt ở vòng 2 bằng bao nhiêu? (Điền phân số tối giản.)",
-   "a": 0.3409090909090909,
-   "hint": "Trượt ở vòng 2 nghĩa là đã qua vòng 1.",
+   "ps": "2/7",
+   "q": "Một loại hạt hoa nảy mầm với xác suất $0{,}8$; hạt đã nảy mầm thì lớn thành cây con với xác suất $0{,}75$; cây con ra hoa với xác suất $0{,}5$. Gieo một hạt và biết rằng cuối cùng nó không cho hoa. Xác suất hạt đó có nảy mầm nhưng không lớn thành cây con bằng bao nhiêu? (Điền phân số tối giản.)",
+   "a": 0.2857142857142857,
+   "hint": "Tính xác suất hạt không cho hoa trước, rồi mới xét riêng trường hợp nảy mầm mà không thành cây con.",
    "steps": [
-    "Đỗ cả ba vòng: $0{,}6\\cdot0{,}5\\cdot0{,}4=0{,}12$. Bị trượt: $1-0{,}12=0{,}88$.",
-    "Trượt ở vòng 2: $0{,}6\\cdot(1-0{,}5)=0{,}3$.",
-    "Xác suất cần tìm: $\\dfrac{0{,}3}{0{,}88}=\\dfrac{15}{44}$. Đáp án: $\\dfrac{15}{44}$, nhập là **15/44**."
+    "Hạt cho hoa: $0{,}8\\cdot0{,}75\\cdot0{,}5=0{,}3$. Không cho hoa: $1-0{,}3=0{,}7$.",
+    "Nảy mầm nhưng không thành cây con: $0{,}8\\cdot(1-0{,}75)=0{,}2$.",
+    "Xác suất cần tìm: $\\dfrac{0{,}2}{0{,}7}=\\dfrac27$. Đáp án: $\\dfrac{2}{7}$, nhập là **2/7**."
    ],
-   "alt": "Đừng dừng ở $0{,}3$. Có chữ \"biết bị trượt\" nên phải chia cho $0{,}88$."
+   "alt": "Đừng dừng ở $0{,}2$. Đề đã cho biết hạt không cho hoa nên phải chia cho $0{,}7$."
   },
   {
    "id": "hsa-moi-1-tn2",
@@ -226,25 +226,25 @@
    "t": "mc",
    "topic": "Hình học phẳng, Oxy",
    "dang": "OXY",
-   "tenDang": "Vị trí robot có tổng bình phương khoảng cách không đổi",
+   "tenDang": "Vị trí kho báu có tổng bình phương khoảng cách không đổi",
    "mang": "Hình học phẳng, Oxy",
    "muc": 3,
    "thucTe": true,
-   "q": "Trong mặt phẳng $Oxy$ (đơn vị: mét), hai cột thu tín hiệu đặt tại $O(0;0)$ và $A(6;0)$. Một robot chỉ đi được đến các vị trí $K$ thoả mãn $KO^2+KA^2=50$. Khoảng cách lớn nhất từ robot đến điểm $C(6;4)$ bằng",
+   "q": "Một trò chơi tìm kho báu dùng bản đồ là mặt phẳng $Oxy$ (đơn vị: mét). Tờ gợi ý ghi: tổng bình phương khoảng cách từ kho báu đến hai gốc cây $O(0;0)$ và $B(8;0)$ bằng 82. Lều của đội chơi dựng ở $C(9;12)$. Kho báu cách lều xa nhất là bao nhiêu mét?",
    "o": [
-    "9 m",
-    "4 m",
-    "10 m",
-    "5 m"
+    "18",
+    "8",
+    "23",
+    "13"
    ],
    "a": 0,
-   "hint": "Viết điều kiện theo toạ độ của $K$ để nhận ra quỹ đạo của robot.",
+   "hint": "Gọi $M(x;y)$ là chỗ giấu kho báu rồi viết gợi ý theo $x,y$ để nhận ra $M$ nằm trên đường nào.",
    "steps": [
-    "$x^2+y^2+(x-6)^2+y^2=50$, rút gọn được $(x-3)^2+y^2=16$.",
-    "Robot đi trên đường tròn tâm $I(3;0)$, bán kính 4.",
-    "$IC=\\sqrt{3^2+4^2}=5$ nên khoảng cách lớn nhất là $5+4=9$ (m). Chọn **A**."
+    "$MO^2+MB^2=x^2+y^2+(x-8)^2+y^2=82$, rút gọn được $(x-4)^2+y^2=25$.",
+    "Kho báu nằm trên đường tròn tâm $I(4;0)$, bán kính 5.",
+    "$IC=\\sqrt{5^2+12^2}=13$ nên khoảng cách lớn nhất là $13+5=18$ (m). Chọn **A**."
    ],
-   "alt": "5 m chỉ là khoảng cách từ $C$ đến tâm, còn phải cộng bán kính."
+   "alt": "13 m chỉ là khoảng cách từ lều đến tâm, còn phải cộng bán kính. 8 m là khoảng cách nhỏ nhất."
   },
   {
    "id": "hsa-moi-1-tn8",
@@ -300,24 +300,24 @@
    "t": "mc",
    "topic": "Hình học không gian",
    "dang": "TTICH",
-   "tenDang": "Thả khối chóp chìm vào bể nước",
+   "tenDang": "Thả mô hình hình chóp chìm vào bể cá",
    "mang": "Hình học không gian",
    "muc": 2,
    "thucTe": true,
-   "q": "Một bể nước có đáy là hình vuông cạnh 30 cm, thành thẳng đứng. Thả chìm hoàn toàn một khối nhựa đặc hình chóp tứ giác đều cạnh đáy 20 cm vào bể thì mực nước dâng thêm 2 cm (nước không tràn). Chiều cao của khối chóp là",
+   "q": "Một bể cá có đáy là hình chữ nhật dài 50 cm, rộng 24 cm, thành thẳng đứng. Bạn Vy thả chìm hoàn toàn vào bể một mô hình kim tự tháp bằng đá đặc, dạng hình chóp tứ giác đều cạnh đáy 15 cm, thì mực nước dâng thêm 1 cm (nước không tràn). Chiều cao của mô hình là",
    "o": [
-    "9 cm",
-    "4,5 cm",
-    "13,5 cm",
-    "6 cm"
+    "8 cm",
+    "$\\dfrac{16}3$ cm",
+    "16 cm",
+    "24 cm"
    ],
    "a": 2,
-   "hint": "Thể tích phần nước dâng lên bằng thể tích khối nào?",
+   "hint": "Phần nước dâng lên có thể tích bằng thể tích của vật nào?",
    "steps": [
-    "Thể tích khối chóp bằng thể tích nước dâng: $30\\cdot30\\cdot2=1800$ (cm³).",
-    "$\\dfrac13\\cdot20^2\\cdot h=1800$ nên $h=13{,}5$ (cm). Chọn **C**."
+    "Thể tích mô hình bằng thể tích phần nước dâng: $50\\cdot24\\cdot1=1200$ (cm³).",
+    "$\\dfrac13\\cdot15^2\\cdot h=1200$ nên $h=16$ (cm). Chọn **C**."
    ],
-   "alt": "4,5 cm là khi quên hệ số $\\dfrac13$ của khối chóp."
+   "alt": "$\\dfrac{16}3$ cm là khi quên hệ số $\\dfrac13$ của khối chóp."
   },
   {
    "id": "hsa-moi-1-tn11",

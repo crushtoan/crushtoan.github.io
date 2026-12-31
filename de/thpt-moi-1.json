@@ -17,19 +17,19 @@
    "tenDang": "Tần số nốt nhạc theo nửa cung",
    "muc": 1,
    "thucTe": true,
-   "q": "Trên đàn piano, cứ lên một nửa cung thì tần số của nốt nhạc được nhân với $\\sqrt[12]{2}$. Nốt La chuẩn có tần số 440 Hz. Nốt cao hơn nốt La chuẩn đúng 3 nửa cung có tần số gần nhất với giá trị nào dưới đây?",
+   "q": "Trên đàn piano, cứ lên một nửa cung thì tần số của nốt nhạc được nhân với $\\sqrt[12]{2}$. Nốt Đô ở giữa đàn có tần số khoảng 262 Hz. Nốt cao hơn nốt Đô đó đúng 4 nửa cung có tần số gần nhất với giá trị nào dưới đây?",
    "o": [
-    "880 Hz",
-    "466 Hz",
-    "554 Hz",
-    "523 Hz"
+    "524 Hz",
+    "278 Hz",
+    "350 Hz",
+    "330 Hz"
    ],
    "a": 3,
-   "hint": "Lên 3 nửa cung là nhân với $\\sqrt[12]{2}$ mấy lần?",
+   "hint": "Lên 4 nửa cung là nhân với $\\sqrt[12]{2}$ mấy lần?",
    "steps": [
-    "Tần số cần tìm là $440\\cdot\\left(\\sqrt[12]{2}\\right)^3=440\\cdot2^{\\frac14}\\approx523$ (Hz). Chọn **D**."
+    "Tần số cần tìm là $262\\cdot\\left(\\sqrt[12]{2}\\right)^4=262\\cdot2^{\\frac13}\\approx330$ (Hz). Chọn **D**."
    ],
-   "alt": "466 Hz là lên 1 nửa cung, 554 Hz là lên 4 nửa cung (đếm luôn nốt xuất phát), 880 Hz là lên 12 nửa cung."
+   "alt": "278 Hz là lên 1 nửa cung, 350 Hz là lên 5 nửa cung (đếm luôn nốt xuất phát), 524 Hz là lên 12 nửa cung."
   },
   {
    "id": "thpt-moi-1-tn2",
@@ -59,46 +59,46 @@
    "t": "mc",
    "topic": "Xác suất",
    "dang": "12:19.1",
-   "tenDang": "Dự báo thời tiết hai trạng thái",
+   "tenDang": "Quả ném sau phụ thuộc quả ném trước",
    "muc": 2,
    "thucTe": true,
-   "q": "Ở một địa phương, nếu hôm nay mưa thì xác suất ngày mai mưa là $0{,}7$; nếu hôm nay không mưa thì xác suất ngày mai mưa là $0{,}2$. Xác suất hôm nay mưa là $0{,}4$. Xác suất ngày mai mưa bằng",
+   "q": "Bạn Tú tập ném bóng rổ. Nếu quả thứ nhất vào rổ thì quả thứ hai vào rổ với xác suất $0{,}8$; nếu quả thứ nhất ra ngoài thì quả thứ hai vào rổ với xác suất $0{,}5$. Xác suất quả thứ nhất vào rổ là $0{,}6$. Xác suất quả thứ hai vào rổ bằng",
    "o": [
-    "$0{,}45$",
-    "$0{,}4$",
-    "$0{,}9$",
-    "$0{,}28$"
+    "$0{,}8$",
+    "$0{,}68$",
+    "$0{,}65$",
+    "$0{,}48$"
    ],
    "a": 1,
-   "hint": "Ngày mai mưa có thể xảy ra trong hai trường hợp của hôm nay.",
+   "hint": "Quả thứ hai vào rổ có thể xảy ra trong hai trường hợp của quả thứ nhất.",
    "steps": [
-    "Theo công thức xác suất toàn phần: $0{,}4\\cdot0{,}7+0{,}6\\cdot0{,}2=0{,}28+0{,}12=0{,}4$. Chọn **B**."
+    "Theo công thức xác suất toàn phần: $0{,}6\\cdot0{,}8+0{,}4\\cdot0{,}5=0{,}48+0{,}2=0{,}68$. Chọn **B**."
    ],
-   "alt": "$0{,}45$ là trung bình cộng của $0{,}7$ và $0{,}2$, chỉ đúng khi hai trường hợp có xác suất bằng nhau."
+   "alt": "$0{,}65$ là trung bình cộng của $0{,}8$ và $0{,}5$, chỉ đúng khi hai trường hợp có xác suất bằng nhau."
   },
   {
    "id": "thpt-moi-1-tn4",
    "t": "mc",
    "topic": "Hình học Oxyz",
    "dang": "12:14.9",
-   "tenDang": "Cảm biến lùi xe và bức tường",
+   "tenDang": "Bóng đèn nào treo gần mái kính nghiêng hơn",
    "muc": 2,
    "thucTe": true,
-   "q": "Trong không gian $Oxyz$ (đơn vị: mét), một bức tường nằm trong mặt phẳng $(P):3x+4y-50=0$. Hai cảm biến gắn ở cản sau ô tô có vị trí $A(2;3;0{,}5)$ và $B(4;2;0{,}5)$. Cảm biến ở gần tường hơn cách tường bao nhiêu mét?",
+   "q": "Trong không gian $Oxyz$ (đơn vị: mét), mái kính nghiêng của một nhà trưng bày nằm trong mặt phẳng $(P):2x-y+2z-24=0$. Hai bóng đèn treo tại $M(1;2;3)$ và $N(3;1;2)$. Bóng đèn ở gần mái kính hơn cách mái bao nhiêu mét?",
    "o": [
+    "5 m",
     "6 m",
-    "6,4 m",
-    "32 m",
-    "30 m"
+    "18 m",
+    "15 m"
    ],
    "a": 0,
-   "hint": "Tính khoảng cách từ từng cảm biến đến $(P)$ rồi so sánh.",
+   "hint": "Tính khoảng cách từ từng bóng đèn đến $(P)$ rồi so sánh.",
    "steps": [
-    "$d(A,(P))=\\dfrac{|3\\cdot2+4\\cdot3-50|}{\\sqrt{3^2+4^2}}=\\dfrac{32}5=6{,}4$.",
-    "$d(B,(P))=\\dfrac{|3\\cdot4+4\\cdot2-50|}5=\\dfrac{30}5=6$.",
-    "Cảm biến $B$ gần tường hơn, cách tường 6 m. Chọn **A**."
+    "$d(M,(P))=\\dfrac{|2\\cdot1-2+2\\cdot3-24|}{\\sqrt{2^2+(-1)^2+2^2}}=\\dfrac{18}3=6$.",
+    "$d(N,(P))=\\dfrac{|2\\cdot3-1+2\\cdot2-24|}3=\\dfrac{15}3=5$.",
+    "Bóng đèn $N$ gần mái kính hơn, cách mái 5 m. Chọn **A**."
    ],
-   "alt": "Quên chia cho $\\sqrt{3^2+4^2}=5$ sẽ ra 30 m. Mẫu chỉ có hai số vì hệ số của $z$ bằng 0."
+   "alt": "Quên chia cho $\\sqrt{2^2+(-1)^2+2^2}=3$ sẽ ra 15 m."
   },
   {
    "id": "thpt-moi-1-tn5",
@@ -176,23 +176,23 @@
    "t": "mc",
    "topic": "Vectơ",
    "dang": "12:6.5",
-   "tenDang": "Hợp lực của ba lực trong không gian",
+   "tenDang": "Hợp lực của ba sợi dây kéo một vòng sắt",
    "muc": 2,
    "thucTe": true,
-   "q": "Một vật chịu ba lực $\\overrightarrow{F_1},\\overrightarrow{F_2},\\overrightarrow{F_3}$. Hai lực $\\overrightarrow{F_1},\\overrightarrow{F_2}$ có độ lớn 3 N, 5 N và tạo với nhau góc $120^\\circ$. Lực $\\overrightarrow{F_3}$ vuông góc với cả hai lực kia và có độ lớn 9 N. Độ lớn hợp lực của ba lực bằng",
+   "q": "Một vòng sắt nhỏ bị kéo bởi ba sợi dây. Hai sợi nằm ngang kéo với các lực $\\overrightarrow{F_1},\\overrightarrow{F_2}$ có độ lớn 5 N, 8 N và tạo với nhau góc $120^\\circ$. Sợi thứ ba kéo thẳng đứng lên trên với lực $\\overrightarrow{F_3}$ có độ lớn 24 N. Hợp lực của ba lực kéo có độ lớn bằng",
    "o": [
-    "17 N",
-    "$\\sqrt{130}$ N",
-    "10 N",
-    "$\\sqrt{115}$ N"
+    "37 N",
+    "$\\sqrt{705}$ N",
+    "25 N",
+    "$\\sqrt{665}$ N"
    ],
    "a": 2,
-   "hint": "Tính hợp lực của $\\overrightarrow{F_1},\\overrightarrow{F_2}$ trước, rồi cộng với $\\overrightarrow{F_3}$ vuông góc.",
+   "hint": "Tính hợp lực của hai sợi nằm ngang trước, rồi cộng với lực thẳng đứng.",
    "steps": [
-    "$\\left|\\overrightarrow{F_1}+\\overrightarrow{F_2}\\right|^2=3^2+5^2+2\\cdot3\\cdot5\\cdot\\cos120^\\circ=19$.",
-    "$\\overrightarrow{F_3}\\perp\\left(\\overrightarrow{F_1}+\\overrightarrow{F_2}\\right)$ nên $\\left|\\overrightarrow F\\right|^2=19+9^2=100$, suy ra $\\left|\\overrightarrow F\\right|=10$ (N). Chọn **C**."
+    "$\\left|\\overrightarrow{F_1}+\\overrightarrow{F_2}\\right|^2=5^2+8^2+2\\cdot5\\cdot8\\cdot\\cos120^\\circ=49$.",
+    "$\\overrightarrow{F_3}\\perp\\left(\\overrightarrow{F_1}+\\overrightarrow{F_2}\\right)$ nên $\\left|\\overrightarrow F\\right|^2=49+24^2=625$, suy ra $\\left|\\overrightarrow F\\right|=25$ (N). Chọn **C**."
    ],
-   "alt": "$\\sqrt{130}$ là khi đổi dấu của $\\cos120^\\circ$, $\\sqrt{115}$ là khi quên số hạng chứa côsin."
+   "alt": "$\\sqrt{705}$ là khi đổi dấu của $\\cos120^\\circ$, $\\sqrt{665}$ là khi quên số hạng chứa côsin, 37 là cộng thẳng ba độ lớn."
   },
   {
    "id": "thpt-moi-1-tn9",
@@ -202,20 +202,20 @@
    "tenDang": "Điểm nào nằm trong vùng phát hiện của cảm biến",
    "muc": 1,
    "thucTe": true,
-   "q": "Trong không gian $Oxyz$ (đơn vị: mét), một cảm biến khói gắn tại $I(2;3;4)$ phát hiện được khói ở những điểm cách nó không quá 10 m. Khói ở điểm nào dưới đây sẽ bị cảm biến phát hiện?",
+   "q": "Trong không gian $Oxyz$ (đơn vị: mét), một cảm biến khói gắn tại $I(1;5;3)$ phát hiện được khói ở những điểm cách nó không quá 7 m. Khói ở điểm nào dưới đây sẽ bị cảm biến phát hiện?",
    "o": [
-    "$A(8;11;4)$",
-    "$B(9;10;6)$",
-    "$C(10;9;6)$",
-    "$D(2;12;9)$"
+    "$A(3;8;9)$",
+    "$B(5;9;8)$",
+    "$C(6;10;4)$",
+    "$D(1;7;10)$"
    ],
    "a": 0,
-   "hint": "So bình phương khoảng cách đến $I$ với 100.",
+   "hint": "So bình phương khoảng cách đến $I$ với 49.",
    "steps": [
-    "$IA^2=36+64+0=100$, $IB^2=49+49+4=102$, $IC^2=64+36+4=104$, $ID^2=0+81+25=106$.",
-    "Chỉ có $IA\\le10$ nên cảm biến phát hiện được khói ở $A$. Chọn **A**."
+    "$IA^2=4+9+36=49$, $IB^2=16+16+25=57$, $IC^2=25+25+1=51$, $ID^2=0+4+49=53$.",
+    "Chỉ có $IA\\le7$ nên cảm biến phát hiện được khói ở $A$. Chọn **A**."
    ],
-   "alt": "\"Không quá 10 m\" tính cả trường hợp bằng 10 m, nên $A$ vẫn nằm trong vùng phát hiện."
+   "alt": "\"Không quá 7 m\" tính cả trường hợp bằng 7 m, nên $A$ vẫn nằm trong vùng phát hiện."
   },
   {
    "id": "thpt-moi-1-tn10",
@@ -271,23 +271,23 @@
    "t": "mc",
    "topic": "Nguyên hàm – tích phân",
    "dang": "12:12.3",
-   "tenDang": "Lượng nước theo tốc độ cho bởi ba công thức",
+   "tenDang": "Khối lượng gạo xát theo tốc độ cho bởi ba công thức",
    "muc": 2,
    "thucTe": true,
-   "q": "Một máy bơm nước với tốc độ $v(t)$ (lít/phút): $v(t)=6t$ khi $0\\le t\\le2$; $v(t)=12$ khi $2\\lt t\\le6$; $v(t)=24-2t$ khi $6\\lt t\\le12$. Lượng nước bơm được trong 12 phút là",
+   "q": "Một máy xát gạo chạy với tốc độ $v(t)$ (kg/phút): $v(t)=5t$ khi $0\\le t\\le4$; $v(t)=20$ khi $4\\lt t\\le15$; $v(t)=95-5t$ khi $15\\lt t\\le19$. Khối lượng gạo máy xát được trong 19 phút là",
    "o": [
-    "108 lít",
-    "96 lít",
-    "60 lít",
-    "144 lít"
+    "340 kg",
+    "300 kg",
+    "260 kg",
+    "380 kg"
    ],
    "a": 1,
    "hint": "Tốc độ có ba công thức thì tích phân cũng phải tách làm ba.",
    "steps": [
-    "$\\displaystyle\\int_0^26t\\,dt=12$; $\\displaystyle\\int_2^612\\,dt=48$; $\\displaystyle\\int_6^{12}(24-2t)\\,dt=\\left(24t-t^2\\right)\\Big|_6^{12}=36$.",
-    "Tổng: $12+48+36=96$ (lít). Chọn **B**."
+    "$\\displaystyle\\int_0^45t\\,dt=40$; $\\displaystyle\\int_4^{15}20\\,dt=220$; $\\displaystyle\\int_{15}^{19}(95-5t)\\,dt=\\left(95t-\\dfrac{5t^2}2\\right)\\Big|_{15}^{19}=40$.",
+    "Tổng: $40+220+40=300$ (kg). Chọn **B**."
    ],
-   "alt": "Vẽ đồ thị $v(t)$ sẽ thấy một hình thang có hai đáy 12 và 4, chiều cao 12: $\\dfrac{(12+4)\\cdot12}2=96$."
+   "alt": "Vẽ đồ thị $v(t)$ sẽ thấy một hình thang có hai đáy 19 và 11, chiều cao 20: $\\dfrac{(19+11)\\cdot20}2=300$."
   },
   {
    "id": "thpt-moi-1-ds1",
@@ -472,18 +472,18 @@
    "t": "sa",
    "topic": "Xác suất",
    "dang": "11:30.3",
-   "tenDang": "Chơi đến khi hơn nhau hai ván",
+   "tenDang": "Set bóng chuyền chơi đến khi hơn nhau hai điểm",
    "muc": 3,
    "thucTe": true,
-   "q": "An và Bình đấu cờ, ván nào cũng có người thắng. Mỗi ván An thắng với xác suất $0{,}6$ và các ván độc lập với nhau. Ai hơn đối thủ 2 ván trước thì thắng chung cuộc và trận đấu dừng lại. Xác suất An thắng chung cuộc bằng bao nhiêu (làm tròn kết quả đến hàng phần trăm)?",
-   "a": 0.69,
-   "hint": "Xét từng cặp hai ván. Sau hai ván, hoặc có người thắng chung cuộc, hoặc hai bạn trở lại hoà.",
+   "q": "Set cuối trận bóng chuyền giữa lớp 12A và lớp 11B đang hoà 24–24. Theo luật, đội nào hơn đội kia 2 điểm trước thì thắng set, không giới hạn số điểm. Ở mỗi pha bóng, lớp 12A ghi điểm với xác suất $0{,}75$, nếu không thì lớp 11B ghi điểm; các pha bóng độc lập với nhau. Xác suất lớp 12A thắng set bằng bao nhiêu?",
+   "a": 0.9,
+   "hint": "Xét từng cặp hai pha bóng. Sau hai pha, hoặc có đội thắng set, hoặc tỉ số lại hoà.",
    "steps": [
-    "Sau hai ván đầu: An thắng cả hai với xác suất $0{,}36$; Bình thắng cả hai với xác suất $0{,}16$; mỗi bạn thắng một ván với xác suất $2\\cdot0{,}6\\cdot0{,}4=0{,}48$, khi đó coi như chơi lại từ đầu.",
-    "Gọi $p$ là xác suất An thắng chung cuộc: $p=0{,}36+0{,}48p$.",
-    "$p=\\dfrac{0{,}36}{0{,}52}=\\dfrac9{13}\\approx0{,}69$. Đáp án: **0,69**."
+    "Sau hai pha bóng: 12A ghi cả hai điểm với xác suất $0{,}75^2=0{,}5625$; 11B ghi cả hai điểm với xác suất $0{,}25^2=0{,}0625$; mỗi đội một điểm với xác suất $2\\cdot0{,}75\\cdot0{,}25=0{,}375$, khi đó coi như chơi lại từ đầu.",
+    "Gọi $p$ là xác suất 12A thắng set: $p=0{,}5625+0{,}375p$.",
+    "$p=\\dfrac{0{,}5625}{0{,}625}=0{,}9$. Đáp án: **0,9**."
    ],
-   "alt": "Trận đấu có thể kéo dài nên không liệt kê hết được. Có thể tính bằng tổng cấp số nhân lùi vô hạn: $0{,}36\\left(1+0{,}48+0{,}48^2+\\dots\\right)=\\dfrac{0{,}36}{1-0{,}48}$."
+   "alt": "Set đấu có thể kéo dài nên không liệt kê hết được. Có thể tính bằng tổng cấp số nhân lùi vô hạn: $0{,}5625\\left(1+0{,}375+0{,}375^2+\\dots\\right)=\\dfrac{0{,}5625}{1-0{,}375}$."
   },
   {
    "id": "thpt-moi-1-tln4",

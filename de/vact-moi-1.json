@@ -63,25 +63,25 @@
    "t": "mc",
    "topic": "Hệ thức lượng",
    "dang": "LG3",
-   "tenDang": "Đo chiều cao tháp bằng ba góc nâng",
+   "tenDang": "Độ cao khinh khí cầu từ ba góc nâng",
    "mang": "Lượng giác – hệ thức lượng",
    "muc": 3,
    "thucTe": true,
-   "q": "Ba điểm $A,B,C$ thẳng hàng trên mặt đất phẳng, $B$ là trung điểm của $AC$ và $AB=BC=50$ m. Từ $A,B,C$ nhìn lên đỉnh một ngọn tháp thẳng đứng với các góc nâng lần lượt là $30^\\circ,45^\\circ,45^\\circ$. Bỏ qua chiều cao của mắt, chiều cao của tháp bằng",
+   "q": "Một khinh khí cầu được neo đứng yên trên bãi cỏ phẳng. Ba bạn đứng tại ba điểm thẳng hàng $A,B,C$ trên bãi cỏ, $B$ là trung điểm của $AC$ và $AB=BC=40$ m, nhìn khinh khí cầu với các góc nâng lần lượt là $45^\\circ,60^\\circ,60^\\circ$. Coi khinh khí cầu là một điểm và bỏ qua chiều cao của mắt, độ cao của khinh khí cầu so với bãi cỏ bằng",
    "o": [
-    "25 m",
-    "50 m",
-    "$25\\sqrt3$ m",
-    "$50\\sqrt3$ m"
+    "$20\\sqrt3$ m",
+    "$40\\sqrt3$ m",
+    "80 m",
+    "40 m"
    ],
    "a": 1,
-   "hint": "Gọi $h$ là chiều cao tháp, tính khoảng cách từ chân tháp đến ba điểm theo $h$ rồi dùng công thức đường trung tuyến.",
+   "hint": "Gọi $h$ là độ cao cần tìm, $O$ là điểm trên bãi cỏ ngay dưới khinh khí cầu. Tính $OA,OB,OC$ theo $h$ rồi dùng công thức đường trung tuyến.",
    "steps": [
-    "Gọi $O$ là chân tháp, $h$ là chiều cao: $OA=h\\cot30^\\circ=h\\sqrt3$, $OB=OC=h$.",
+    "$OA=h\\cot45^\\circ=h$, $OB=OC=h\\cot60^\\circ=\\dfrac h{\\sqrt3}$.",
     "$OB$ là đường trung tuyến của tam giác $OAC$: $OA^2+OC^2=2OB^2+\\dfrac{AC^2}2$.",
-    "$3h^2+h^2=2h^2+\\dfrac{100^2}2$ nên $h^2=2500$, $h=50$ (m). Chọn **B**."
+    "$h^2+\\dfrac{h^2}3=\\dfrac{2h^2}3+\\dfrac{80^2}2$ nên $\\dfrac{2h^2}3=3200$, $h=40\\sqrt3$ (m). Chọn **B**."
    ],
-   "alt": "Chân tháp $O$ không nằm trên đường thẳng $AC$, đừng vẽ mọi thứ trong một mặt phẳng thẳng đứng."
+   "alt": "Điểm $O$ không nằm trên đường thẳng $AC$, đừng vẽ mọi thứ trong một mặt phẳng thẳng đứng."
   },
   {
    "id": "vact-moi-1-tn4",
@@ -224,7 +224,7 @@
    "t": "mc",
    "topic": "Hình học Oxyz",
    "dang": "OZ5",
-   "tenDang": "Hai máy bay lại cách nhau như lúc đầu",
+   "tenDang": "Hai flycam lại cách nhau như lúc đầu",
    "mang": "Hình học Oxyz",
    "muc": 2,
    "thucTe": true,
@@ -232,29 +232,29 @@
     9,
     10
    ],
-   "chung": "Trong không gian $Oxyz$ (đơn vị: km), lúc đầu máy bay thứ nhất ở $A(0;0;1)$ và bay theo hướng của vectơ $\\vec i=(1;0;0)$ với tốc độ 4 km/phút; máy bay thứ hai ở $B(25;0;1)$ và bay theo hướng của vectơ $\\vec j=(0;1;0)$ với tốc độ 3 km/phút. Hai máy bay bay thẳng, giữ nguyên tốc độ.",
-   "q": "Sau bao nhiêu phút thì hai máy bay lại cách nhau 25 km như lúc đầu?",
+   "chung": "Trong không gian $Oxyz$ (đơn vị: mét, trục $Oz$ hướng thẳng đứng lên trên), lúc đầu flycam thứ nhất ở $A(0;0;10)$ và bay ngang theo hướng của vectơ $\\vec j=(0;1;0)$ với tốc độ 6 m/s; flycam thứ hai ở $B(0;50;10)$ và bay thẳng đứng theo hướng của vectơ $\\vec k=(0;0;1)$ với tốc độ 8 m/s. Hai flycam xuất phát cùng lúc và giữ nguyên tốc độ.",
+   "q": "Sau bao nhiêu giây thì hai flycam lại cách nhau 50 m như lúc đầu?",
    "o": [
-    "6,25",
-    "4",
-    "8",
-    "7"
+    "5",
+    "3",
+    "6",
+    "$\\dfrac{25}3$"
    ],
    "a": 2,
-   "hint": "Viết toạ độ của hai máy bay sau $t$ phút.",
+   "hint": "Viết toạ độ của hai flycam sau $t$ giây.",
    "steps": [
-    "Sau $t$ phút, hai máy bay ở $(4t;0;1)$ và $(25;3t;1)$.",
-    "Khoảng cách $d^2=(25-4t)^2+(3t)^2=25t^2-200t+625$.",
-    "$d=25$ khi $25t^2-200t=0$, tức là $t=0$ hoặc $t=8$. Chọn **C**."
+    "Sau $t$ giây, hai flycam ở $(0;6t;10)$ và $(0;50;10+8t)$.",
+    "Khoảng cách $d^2=(50-6t)^2+(8t)^2=100t^2-600t+2500$.",
+    "$d=50$ khi $100t^2-600t=0$, tức là $t=0$ hoặc $t=6$. Chọn **C**."
    ],
-   "alt": "6,25 là lúc máy bay thứ nhất bay đến đúng vị trí $B$ ban đầu, không liên quan đến yêu cầu của đề."
+   "alt": "$\\dfrac{25}3$ là lúc flycam thứ nhất bay đến đúng vị trí $B$ ban đầu, không liên quan đến yêu cầu của đề."
   },
   {
    "id": "vact-moi-1-tn10",
    "t": "mc",
    "topic": "Hình học Oxyz",
    "dang": "OZ5",
-   "tenDang": "Khoảng cách nhỏ nhất giữa hai máy bay",
+   "tenDang": "Khoảng cách nhỏ nhất giữa hai flycam",
    "mang": "Hình học Oxyz",
    "muc": 2,
    "thucTe": true,
@@ -262,21 +262,21 @@
     9,
     10
    ],
-   "chung": "Trong không gian $Oxyz$ (đơn vị: km), lúc đầu máy bay thứ nhất ở $A(0;0;1)$ và bay theo hướng của vectơ $\\vec i=(1;0;0)$ với tốc độ 4 km/phút; máy bay thứ hai ở $B(25;0;1)$ và bay theo hướng của vectơ $\\vec j=(0;1;0)$ với tốc độ 3 km/phút. Hai máy bay bay thẳng, giữ nguyên tốc độ.",
-   "q": "Khoảng cách nhỏ nhất giữa hai máy bay là bao nhiêu kilômét?",
+   "chung": "Trong không gian $Oxyz$ (đơn vị: mét, trục $Oz$ hướng thẳng đứng lên trên), lúc đầu flycam thứ nhất ở $A(0;0;10)$ và bay ngang theo hướng của vectơ $\\vec j=(0;1;0)$ với tốc độ 6 m/s; flycam thứ hai ở $B(0;50;10)$ và bay thẳng đứng theo hướng của vectơ $\\vec k=(0;0;1)$ với tốc độ 8 m/s. Hai flycam xuất phát cùng lúc và giữ nguyên tốc độ.",
+   "q": "Khoảng cách nhỏ nhất giữa hai flycam là bao nhiêu mét?",
    "o": [
-    "20",
-    "15",
-    "9",
-    "12"
+    "32",
+    "40",
+    "24",
+    "30"
    ],
    "a": 1,
    "hint": "Tìm giá trị nhỏ nhất của $d^2$, là hàm bậc hai của $t$.",
    "steps": [
-    "$d^2=25t^2-200t+625=25(t-4)^2+225$.",
-    "$d$ nhỏ nhất bằng $\\sqrt{225}=15$ (km) khi $t=4$ (phút). Chọn **B**."
+    "$d^2=100t^2-600t+2500=100(t-3)^2+1600$.",
+    "$d$ nhỏ nhất bằng $\\sqrt{1600}=40$ (m) khi $t=3$ (giây). Chọn **B**."
    ],
-   "alt": "Hai đường bay cắt nhau tại $B$ nhưng hai máy bay đến đó vào hai thời điểm khác nhau. Khoảng cách giữa hai vật khác khoảng cách giữa hai đường."
+   "alt": "Hai đường bay cắt nhau tại $B$ nhưng hai flycam đi qua đó vào hai thời điểm khác nhau. Khoảng cách giữa hai vật khác khoảng cách giữa hai đường."
   },
   {
    "id": "vact-moi-1-tn11",
@@ -291,21 +291,21 @@
     11,
     13
    ],
-   "chung": "Cho tấm bìa hình vuông $ABCD$ cạnh 6 cm. Gọi $M$, $N$ lần lượt là trung điểm của $BC$, $CD$. Gấp tấm bìa theo các đoạn $AM$, $AN$, $MN$ sao cho ba điểm $B,C,D$ trùng nhau tại một điểm $P$, được khối tứ diện $PAMN$.",
-   "chungFig": "<svg viewBox=\"0 0 230 225\" width=\"230\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35.0 25.0 L205.0 25.0 L205.0 195.0 L35.0 195.0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"35.0\" y1=\"195.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"35.0\" y1=\"195.0\" x2=\"120.0\" y2=\"25.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"120.0\" y1=\"25.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"24.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">A</text><text x=\"24.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">B</text><text x=\"216.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">C</text><text x=\"216.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">D</text><text x=\"120.0\" y=\"17.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">M</text><text x=\"217.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">N</text></svg>",
-   "chungFigAlt": "Hình vuông ABCD, A ở góc dưới bên trái, B góc trên bên trái, C góc trên bên phải, D góc dưới bên phải. M là trung điểm BC, N là trung điểm CD, các đoạn AM, AN, MN vẽ nét đứt.",
+   "chung": "Bạn Khánh làm một chiếc bánh ú giấy từ tờ giấy hình vuông $EFGH$ cạnh 12 cm. Gọi $I$, $K$ lần lượt là trung điểm của $FG$, $GH$. Khánh gấp giấy theo ba nét $EI$, $EK$, $IK$ để ba góc $F,G,H$ của tờ giấy chụm lại tại một điểm $S$, được khối tứ diện $SEIK$.",
+   "chungFig": "<svg viewBox=\"0 0 235 225\" width=\"235\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35.0 25.0 L205.0 25.0 L205.0 195.0 L35.0 195.0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"35.0\" y1=\"25.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"35.0\" y1=\"25.0\" x2=\"120.0\" y2=\"195.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"205.0\" y1=\"110.0\" x2=\"120.0\" y2=\"195.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"24.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">E</text><text x=\"216.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">F</text><text x=\"216.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">G</text><text x=\"24.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">H</text><text x=\"217.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">I</text><text x=\"120.0\" y=\"213.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">K</text></svg>",
+   "chungFigAlt": "Hình vuông EFGH, E ở góc trên bên trái, F góc trên bên phải, G góc dưới bên phải, H góc dưới bên trái. I là trung điểm FG, K là trung điểm GH, các đoạn EI, EK, IK vẽ nét đứt.",
    "q": "Khẳng định nào dưới đây đúng?",
    "o": [
-    "$AM\\perp(PMN)$",
-    "$PM\\perp(AMN)$",
-    "$PA\\perp(AMN)$",
-    "$PA\\perp(PMN)$"
+    "$EI\\perp(SIK)$",
+    "$SI\\perp(EIK)$",
+    "$SE\\perp(EIK)$",
+    "$SE\\perp(SIK)$"
    ],
    "a": 3,
-   "hint": "Các góc vuông tại $B,C,D$ của tấm bìa trở thành góc nào của tứ diện?",
+   "hint": "Các góc vuông tại $F,G,H$ của tờ giấy trở thành góc nào của tứ diện?",
    "steps": [
-    "Góc vuông tại $B$ thành $\\widehat{APM}=90^\\circ$, góc vuông tại $D$ thành $\\widehat{APN}=90^\\circ$.",
-    "$PA\\perp PM$ và $PA\\perp PN$ nên $PA\\perp(PMN)$. Chọn **D**."
+    "Góc vuông tại $F$ thành $\\widehat{ESI}=90^\\circ$, góc vuông tại $H$ thành $\\widehat{ESK}=90^\\circ$.",
+    "$SE\\perp SI$ và $SE\\perp SK$ nên $SE\\perp(SIK)$. Chọn **D**."
    ],
    "alt": "Khi gấp giấy, các góc và độ dài nằm trọn trong một mảnh thì không đổi."
   },
@@ -322,21 +322,21 @@
     11,
     13
    ],
-   "chung": "Cho tấm bìa hình vuông $ABCD$ cạnh 6 cm. Gọi $M$, $N$ lần lượt là trung điểm của $BC$, $CD$. Gấp tấm bìa theo các đoạn $AM$, $AN$, $MN$ sao cho ba điểm $B,C,D$ trùng nhau tại một điểm $P$, được khối tứ diện $PAMN$.",
-   "chungFig": "<svg viewBox=\"0 0 230 225\" width=\"230\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35.0 25.0 L205.0 25.0 L205.0 195.0 L35.0 195.0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"35.0\" y1=\"195.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"35.0\" y1=\"195.0\" x2=\"120.0\" y2=\"25.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"120.0\" y1=\"25.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"24.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">A</text><text x=\"24.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">B</text><text x=\"216.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">C</text><text x=\"216.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">D</text><text x=\"120.0\" y=\"17.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">M</text><text x=\"217.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">N</text></svg>",
-   "chungFigAlt": "Hình vuông ABCD, A ở góc dưới bên trái, B góc trên bên trái, C góc trên bên phải, D góc dưới bên phải. M là trung điểm BC, N là trung điểm CD, các đoạn AM, AN, MN vẽ nét đứt.",
-   "q": "Thể tích khối tứ diện $PAMN$ bằng",
+   "chung": "Bạn Khánh làm một chiếc bánh ú giấy từ tờ giấy hình vuông $EFGH$ cạnh 12 cm. Gọi $I$, $K$ lần lượt là trung điểm của $FG$, $GH$. Khánh gấp giấy theo ba nét $EI$, $EK$, $IK$ để ba góc $F,G,H$ của tờ giấy chụm lại tại một điểm $S$, được khối tứ diện $SEIK$.",
+   "chungFig": "<svg viewBox=\"0 0 235 225\" width=\"235\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35.0 25.0 L205.0 25.0 L205.0 195.0 L35.0 195.0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"35.0\" y1=\"25.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"35.0\" y1=\"25.0\" x2=\"120.0\" y2=\"195.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"205.0\" y1=\"110.0\" x2=\"120.0\" y2=\"195.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"24.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">E</text><text x=\"216.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">F</text><text x=\"216.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">G</text><text x=\"24.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">H</text><text x=\"217.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">I</text><text x=\"120.0\" y=\"213.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">K</text></svg>",
+   "chungFigAlt": "Hình vuông EFGH, E ở góc trên bên trái, F góc trên bên phải, G góc dưới bên phải, H góc dưới bên trái. I là trung điểm FG, K là trung điểm GH, các đoạn EI, EK, IK vẽ nét đứt.",
+   "q": "Thể tích khối tứ diện $SEIK$ bằng",
    "o": [
-    "9 cm³",
-    "27 cm³",
-    "36 cm³",
-    "18 cm³"
+    "72 cm³",
+    "216 cm³",
+    "288 cm³",
+    "144 cm³"
    ],
    "a": 0,
-   "hint": "Tính độ dài ba cạnh $PA,PM,PN$ trước khi gấp.",
+   "hint": "Tính độ dài ba cạnh $SE,SI,SK$ trước khi gấp.",
    "steps": [
-    "$PA=AB=6$, $PM=BM=3$, $PN=DN=3$ và ba cạnh này đôi một vuông góc (góc vuông tại $C$ thành $\\widehat{MPN}$).",
-    "$V=\\dfrac16\\cdot6\\cdot3\\cdot3=9$ (cm³). Chọn **A**."
+    "$SE=EF=12$, $SI=FI=6$, $SK=HK=6$ và ba cạnh này đôi một vuông góc (góc vuông tại $G$ thành $\\widehat{ISK}$).",
+    "$V=\\dfrac16\\cdot12\\cdot6\\cdot6=72$ (cm³). Chọn **A**."
    ],
    "alt": "Hệ số của tứ diện có ba cạnh đôi một vuông góc là $\\dfrac16$, không phải $\\dfrac13$."
   },
@@ -345,7 +345,7 @@
    "t": "mc",
    "topic": "Hình học không gian",
    "dang": "HK3",
-   "tenDang": "Khoảng cách từ đỉnh gấp đến mặt giấy AMN",
+   "tenDang": "Khoảng cách từ đỉnh gấp đến mặt giấy còn lại",
    "mang": "Hình học không gian",
    "muc": 3,
    "thucTe": true,
@@ -353,23 +353,23 @@
     11,
     13
    ],
-   "chung": "Cho tấm bìa hình vuông $ABCD$ cạnh 6 cm. Gọi $M$, $N$ lần lượt là trung điểm của $BC$, $CD$. Gấp tấm bìa theo các đoạn $AM$, $AN$, $MN$ sao cho ba điểm $B,C,D$ trùng nhau tại một điểm $P$, được khối tứ diện $PAMN$.",
-   "chungFig": "<svg viewBox=\"0 0 230 225\" width=\"230\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35.0 25.0 L205.0 25.0 L205.0 195.0 L35.0 195.0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"35.0\" y1=\"195.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"35.0\" y1=\"195.0\" x2=\"120.0\" y2=\"25.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"120.0\" y1=\"25.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"24.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">A</text><text x=\"24.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">B</text><text x=\"216.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">C</text><text x=\"216.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">D</text><text x=\"120.0\" y=\"17.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">M</text><text x=\"217.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">N</text></svg>",
-   "chungFigAlt": "Hình vuông ABCD, A ở góc dưới bên trái, B góc trên bên trái, C góc trên bên phải, D góc dưới bên phải. M là trung điểm BC, N là trung điểm CD, các đoạn AM, AN, MN vẽ nét đứt.",
-   "q": "Khoảng cách từ $P$ đến mặt phẳng $(AMN)$ bằng",
+   "chung": "Bạn Khánh làm một chiếc bánh ú giấy từ tờ giấy hình vuông $EFGH$ cạnh 12 cm. Gọi $I$, $K$ lần lượt là trung điểm của $FG$, $GH$. Khánh gấp giấy theo ba nét $EI$, $EK$, $IK$ để ba góc $F,G,H$ của tờ giấy chụm lại tại một điểm $S$, được khối tứ diện $SEIK$.",
+   "chungFig": "<svg viewBox=\"0 0 235 225\" width=\"235\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35.0 25.0 L205.0 25.0 L205.0 195.0 L35.0 195.0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"35.0\" y1=\"25.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"35.0\" y1=\"25.0\" x2=\"120.0\" y2=\"195.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"205.0\" y1=\"110.0\" x2=\"120.0\" y2=\"195.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"24.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">E</text><text x=\"216.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">F</text><text x=\"216.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">G</text><text x=\"24.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">H</text><text x=\"217.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">I</text><text x=\"120.0\" y=\"213.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">K</text></svg>",
+   "chungFigAlt": "Hình vuông EFGH, E ở góc trên bên trái, F góc trên bên phải, G góc dưới bên phải, H góc dưới bên trái. I là trung điểm FG, K là trung điểm GH, các đoạn EI, EK, IK vẽ nét đứt.",
+   "q": "Khoảng cách từ $S$ đến mặt phẳng $(EIK)$ bằng",
    "o": [
-    "$\\sqrt6$ cm",
-    "1,5 cm",
+    "$2\\sqrt6$ cm",
     "3 cm",
-    "2 cm"
+    "6 cm",
+    "4 cm"
    ],
    "a": 3,
-   "hint": "Diện tích tam giác $AMN$ tính được ngay trên tấm bìa phẳng.",
+   "hint": "Diện tích tam giác $EIK$ tính được ngay trên tờ giấy phẳng.",
    "steps": [
-    "$S_{AMN}=S_{ABCD}-S_{ABM}-S_{MCN}-S_{ADN}=36-9-4{,}5-9=13{,}5$ (cm²).",
-    "$d(P,(AMN))=\\dfrac{3V}{S_{AMN}}=\\dfrac{27}{13{,}5}=2$ (cm). Chọn **D**."
+    "$S_{EIK}=S_{EFGH}-S_{EFI}-S_{IGK}-S_{EHK}=144-36-18-36=54$ (cm²).",
+    "$d(S,(EIK))=\\dfrac{3V}{S_{EIK}}=\\dfrac{216}{54}=4$ (cm). Chọn **D**."
    ],
-   "alt": "Kiểm tra bằng công thức tam diện vuông: $\\dfrac1{d^2}=\\dfrac1{36}+\\dfrac19+\\dfrac19=\\dfrac14$."
+   "alt": "Kiểm tra bằng công thức tam diện vuông: $\\dfrac1{d^2}=\\dfrac1{144}+\\dfrac1{36}+\\dfrac1{36}=\\dfrac1{16}$."
   },
   {
    "id": "vact-moi-1-tn14",
