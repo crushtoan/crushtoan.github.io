@@ -1,0 +1,960 @@
+{
+ "id": "ck2-11-ppt-2324",
+ "kind": "ck",
+ "grade": 11,
+ "ki": 2,
+ "color": "#0369a1",
+ "title": "CK2 Toán 11 – THPT Phạm Phú Thứ 2023–2024",
+ "sub": "Đề chính thức, đề gốc · THPT Phạm Phú Thứ, Đà Nẵng",
+ "min": 90,
+ "n": 35,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Phạm Phú Thứ, Đà Nẵng",
+ "namHoc": "2023–2024",
+ "maDe": "gốc",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đề gốc có gạch chân đáp án đúng; hướng dẫn chấm của trường cho các mã 101–104 (đã đảo câu). Đáp án phần I theo gạch chân trên đề gốc, phần II, III khớp hướng dẫn chấm; lời giải chi tiết tự soạn."
+ },
+ "diem": {
+  "tn": 6,
+  "ds": 0,
+  "tln": 1,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ck2-11-ppt-2324-tn1",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B18",
+   "tenDang": "Căn bậc n",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Căn bậc $5$ của $32$ là",
+   "o": [
+    "$\\dfrac{32}5.$",
+    "$5.$",
+    "$2.$",
+    "$-2.$"
+   ],
+   "a": 2,
+   "hint": "Tìm số $b$ sao cho ${b^5=32}.$",
+   "steps": [
+    "${2^5=32}$ nên căn bậc $5$ của $32$ là $2.$ Chọn **C**."
+   ],
+   "alt": "Căn bậc lẻ của số dương chỉ có một giá trị dương; ${(-2)^5=-32}.$"
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn2",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B19",
+   "tenDang": "Tính lôgarit log_a a^α",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Với ${0\\lt a\\ne1},$ ${M\\gt0}$ và $α$ là số thực tùy ý, ta có $\\log_aa^α$ bằng",
+   "o": [
+    "$\\dfrac1α.$",
+    "$α.$",
+    "$0.$",
+    "$1.$"
+   ],
+   "a": 1,
+   "hint": "${\\log_aa^α=α\\log_aa}.$",
+   "steps": [
+    "${\\log_aa^α=α}.$ Chọn **B**."
+   ],
+   "alt": "Dữ kiện ${M\\gt0}$ là thừa."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn3",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B19",
+   "tenDang": "Lôgarit của một thương",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Với $a,$ $b$ là các số thực dương thỏa mãn ${\\log_2a=5},$ ${\\log_2b=10}.$ Tính $\\log_2\\dfrac ab.$",
+   "o": [
+    "$\\log_2\\dfrac ab=-5.$",
+    "$\\log_2\\dfrac ab=\\dfrac12.$",
+    "$\\log_2\\dfrac ab=2.$",
+    "$\\log_2\\dfrac ab=5.$"
+   ],
+   "a": 0,
+   "hint": "Lôgarit của thương bằng hiệu các lôgarit.",
+   "steps": [
+    "$\\log_2\\dfrac ab=5-10=-5.$ Chọn **A**."
+   ],
+   "alt": "Chia $\\dfrac5{10}$ là nhầm thương với hiệu."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn4",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B20",
+   "tenDang": "Nhận biết hàm số mũ",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Hàm số nào sau đây là hàm số mũ của $y$ theo biến $x?$",
+   "o": [
+    "$y=\\dfrac1x.$",
+    "${y=2^{-x}}.$",
+    "${y=x^{-2}}.$",
+    "${y=\\log_2x}.$"
+   ],
+   "a": 1,
+   "hint": "Biến $x$ nằm ở số mũ.",
+   "steps": [
+    "$y=2^{-x}=\\left(\\dfrac12\\right)^x$ là hàm số mũ. Chọn **B**."
+   ],
+   "alt": "${y=x^{-2}}$ là hàm số lũy thừa."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn5",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B21",
+   "tenDang": "Phương trình mũ cơ bản",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Một nghiệm $x_0$ của phương trình mũ ${3^{2x-1}=9}$ là",
+   "o": [
+    "$2.$",
+    "$\\dfrac12.$",
+    "$5.$",
+    "$\\dfrac32.$"
+   ],
+   "a": 3,
+   "hint": "${9=3^2}.$",
+   "steps": [
+    "$2x-1=2\\Leftrightarrow x=\\dfrac32.$ Chọn **D**."
+   ],
+   "alt": "Quên dời $-1$ sang vế phải sẽ ra ${x=1}.$"
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn6",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B22",
+   "tenDang": "Góc giữa hai đường thẳng chéo nhau trong hình chóp đều",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình chóp tứ giác đều $S.ABCD.$ Góc giữa đường thẳng $SA$ và $BC$ bằng",
+   "fig": "<svg viewBox=\"0 0 270 214\" width=\"270\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"137\" y1=\"26\" x2=\"92\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"92\" y1=\"128\" x2=\"34\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"92\" y1=\"128\" x2=\"240\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"137\" y1=\"26\" x2=\"34\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"137\" y1=\"26\" x2=\"182\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"137\" y1=\"26\" x2=\"240\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"184\" x2=\"182\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"182\" y1=\"184\" x2=\"240\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"137\" cy=\"26\" r=\"2.6\" fill=\"currentColor\"/><text x=\"137\" y=\"19.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"92\" cy=\"128\" r=\"2.6\" fill=\"currentColor\"/><text x=\"95\" y=\"148.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"34\" cy=\"184\" r=\"2.6\" fill=\"currentColor\"/><text x=\"22\" y=\"199.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"182\" cy=\"184\" r=\"2.6\" fill=\"currentColor\"/><text x=\"190\" y=\"204.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"240\" cy=\"128\" r=\"2.6\" fill=\"currentColor\"/><text x=\"254\" y=\"137.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text></svg>",
+   "figAlt": "Hình chóp tứ giác đều S.ABCD, A sau trái, B trước trái, C trước phải, D sau phải; SA, AB, AD nét đứt.",
+   "o": [
+    "$\\widehat{SCA}.$",
+    "$\\widehat{SAC}.$",
+    "$\\widehat{BSC}.$",
+    "$\\widehat{SAD}.$"
+   ],
+   "a": 3,
+   "hint": "${BC\\parallel AD}.$",
+   "steps": [
+    "Góc giữa $SA$ và $BC$ bằng góc giữa $SA$ và $AD,$ tức $\\widehat{SAD}.$ Chọn **D**."
+   ],
+   "alt": "$\\widehat{BSC}$ là góc giữa $SB$ và $SC.$"
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn7",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B23",
+   "tenDang": "Đường thẳng vuông góc mặt phẳng trong hình hộp chữ nhật",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình hộp chữ nhật $ABCD.A'B'C'D'.$ Đường thẳng $BC$ vuông góc với mặt phẳng nào sau đây?",
+   "fig": "<svg viewBox=\"0 0 266 170\" width=\"266\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"84\" y1=\"104\" x2=\"34\" y2=\"142\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"84\" y1=\"104\" x2=\"234\" y2=\"104\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"84\" y1=\"104\" x2=\"84\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"84\" y1=\"38\" x2=\"234\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"234\" y1=\"38\" x2=\"184\" y2=\"76\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"184\" y1=\"76\" x2=\"34\" y2=\"76\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"76\" x2=\"84\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"142\" x2=\"34\" y2=\"76\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"184\" y1=\"142\" x2=\"184\" y2=\"76\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"234\" y1=\"104\" x2=\"234\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"142\" x2=\"184\" y2=\"142\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"184\" y1=\"142\" x2=\"234\" y2=\"104\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"84\" cy=\"104\" r=\"2.6\" fill=\"currentColor\"/><text x=\"95\" y=\"121.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"234\" cy=\"104\" r=\"2.6\" fill=\"currentColor\"/><text x=\"248\" y=\"112.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"184\" cy=\"142\" r=\"2.6\" fill=\"currentColor\"/><text x=\"190\" y=\"164.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"34\" cy=\"142\" r=\"2.6\" fill=\"currentColor\"/><text x=\"22\" y=\"155.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"84\" cy=\"38\" r=\"2.6\" fill=\"currentColor\"/><text x=\"80\" y=\"30.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text><circle cx=\"234\" cy=\"38\" r=\"2.6\" fill=\"currentColor\"/><text x=\"246\" y=\"33.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D′</text><circle cx=\"184\" cy=\"76\" r=\"2.6\" fill=\"currentColor\"/><text x=\"174\" y=\"70.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C′</text><circle cx=\"34\" cy=\"76\" r=\"2.6\" fill=\"currentColor\"/><text x=\"19\" y=\"78.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B′</text></svg>",
+   "figAlt": "Hình hộp chữ nhật ABCD.A'B'C'D': đáy dưới B trước trái, C trước phải, D sau phải, A sau trái; mặt trên tương ứng. AB, AD, AA' nét đứt.",
+   "o": [
+    "$(ABB'A').$",
+    "$(A'B'C'D').$",
+    "$(BDD'B').$",
+    "$(D'AC).$"
+   ],
+   "a": 0,
+   "hint": "${BC\\perp AB},$ ${BC\\perp BB'}.$",
+   "steps": [
+    "${BC\\perp(ABB'A')}.$ Chọn **A**."
+   ],
+   "alt": "$BC\\parallel(A'B'C'D').$"
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn8",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B23",
+   "tenDang": "Liên hệ quan hệ song song và vuông góc",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hai đường thẳng phân biệt $a,$ $b$ và mặt phẳng $(P),$ trong đó ${a\\perp(P)}.$ Mệnh đề nào sau đây là <b>không đúng</b>?",
+   "o": [
+    "Nếu ${b\\perp a}$ thì ${b\\parallel(P)}.$",
+    "Nếu ${b\\parallel(P)}$ thì ${b\\perp a}.$",
+    "Nếu ${b\\perp(P)}$ thì ${b\\parallel a}.$",
+    "Nếu ${b\\parallel a}$ thì ${b\\perp(P)}.$"
+   ],
+   "a": 0,
+   "hint": "Xét trường hợp $b$ nằm trong $(P).$",
+   "steps": [
+    "${b\\subset(P)}$ thì ${b\\perp a}$ nhưng $b$ không song song với $(P).$ Vậy A sai. Chọn **A**."
+   ],
+   "alt": "Đúng phải là \"${b\\parallel(P)}$ hoặc ${b\\subset(P)}$\"."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn9",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B24",
+   "tenDang": "Hình chiếu vuông góc của một điểm",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $A$ là một điểm không thuộc mặt phẳng $(P)$ và $A'$ là hình chiếu vuông góc của $A$ lên $(P).$ Khi đó, tính chất nào sau đây <b>đúng</b>?",
+   "o": [
+    "$A'∉(P).$",
+    "${AA'\\perp(P)}.$",
+    "${AA'\\parallel(P)}.$",
+    "${AA'\\subset(P)}.$"
+   ],
+   "a": 1,
+   "hint": "Định nghĩa phép chiếu vuông góc.",
+   "steps": [
+    "${A'\\in(P)}$ và ${AA'\\perp(P)}.$ Chọn **B**."
+   ],
+   "alt": "A sai vì hình chiếu luôn nằm trên mặt phẳng."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn10",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B25",
+   "tenDang": "Phạm vi số đo góc nhị diện",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Số đo của góc nhị diện có thể nhận giá trị trong phạm vi nào dưới đây?",
+   "o": [
+    "Từ $0^\\circ$ đến $180^\\circ.$",
+    "Từ $0^\\circ$ đến $90^\\circ.$",
+    "Từ $90^\\circ$ đến $180^\\circ.$",
+    "Từ $180^\\circ$ đến $360^\\circ.$"
+   ],
+   "a": 0,
+   "hint": "Góc nhị diện khác góc giữa hai mặt phẳng.",
+   "steps": [
+    "Góc nhị diện có số đo từ $0^\\circ$ đến $180^\\circ.$ Chọn **A**."
+   ],
+   "alt": "Phương án B là phạm vi của góc giữa hai mặt phẳng."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn11",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B25",
+   "tenDang": "Tính chất hai mặt phẳng vuông góc",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Mệnh đề nào sau đây <b>đúng</b>?",
+   "o": [
+    "Hai mặt phẳng vuông góc với nhau, mọi đường thẳng nằm trong mặt phẳng này thì luôn vuông góc với mặt phẳng kia.",
+    "Có duy nhất một mặt phẳng đi qua một đường thẳng cho trước và vuông góc với một mặt phẳng cho trước.",
+    "Hai mặt phẳng vuông góc với nhau, mọi đường thẳng nằm trong mặt phẳng này và vuông góc với giao tuyến của hai mặt phẳng đó thì luôn vuông góc với mặt phẳng kia.",
+    "Hai mặt phẳng phân biệt cùng vuông góc với một mặt phẳng thì chúng song song với nhau."
+   ],
+   "a": 2,
+   "hint": "Điều kiện \"vuông góc với giao tuyến\".",
+   "steps": [
+    "C đúng theo SGK.",
+    "B sai khi đường thẳng đã vuông góc với mặt phẳng (có vô số mặt); D sai vì hai mặt có thể cắt nhau. Chọn **C**."
+   ],
+   "alt": "A thiếu điều kiện vuông góc với giao tuyến."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn12",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B26",
+   "tenDang": "Khoảng cách giữa hai đường thẳng chéo nhau trong lăng trụ đứng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình lăng trụ đứng $ABC.A'B'C'.$ Khoảng cách giữa hai đường thẳng $AB$ và $CC'$ bằng",
+   "fig": "<svg viewBox=\"0 0 244 206\" width=\"244\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"50\" y1=\"140\" x2=\"200\" y2=\"140\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"50\" y1=\"28\" x2=\"200\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"200\" y1=\"28\" x2=\"82\" y2=\"66\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"50\" y1=\"28\" x2=\"82\" y2=\"66\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"50\" y1=\"28\" x2=\"50\" y2=\"140\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"200\" y1=\"28\" x2=\"200\" y2=\"140\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"82\" y1=\"66\" x2=\"82\" y2=\"178\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"50\" y1=\"140\" x2=\"82\" y2=\"178\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"200\" y1=\"140\" x2=\"82\" y2=\"178\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"50\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"37\" y=\"29.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"200\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"213\" y=\"29.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"82\" cy=\"66\" r=\"2.6\" fill=\"currentColor\"/><text x=\"95\" y=\"80.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"50\" cy=\"140\" r=\"2.6\" fill=\"currentColor\"/><text x=\"34\" y=\"145.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text><circle cx=\"200\" cy=\"140\" r=\"2.6\" fill=\"currentColor\"/><text x=\"217\" y=\"147.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B′</text><circle cx=\"82\" cy=\"178\" r=\"2.6\" fill=\"currentColor\"/><text x=\"86\" y=\"201.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C′</text></svg>",
+   "figAlt": "Lăng trụ đứng vẽ ngược: đáy ABC ở trên (A trái, B phải, C giữa), đáy A'B'C' ở dưới.",
+   "o": [
+    "$d(C,AB).$",
+    "$d(C',AB).$",
+    "$CA.$",
+    "$CB.$"
+   ],
+   "a": 0,
+   "hint": "$CC'\\parallel(ABB'A'),$ và ${CC'\\perp(ABC)}.$",
+   "steps": [
+    "Kẻ ${CH\\perp AB}$ trong $(ABC)$ thì ${CH\\perp CC'},$ nên $CH$ là đoạn vuông góc chung; khoảng cách bằng $d(C,AB).$ Chọn **A**."
+   ],
+   "alt": "$d(C',AB)$ là cạnh huyền, lớn hơn đoạn vuông góc chung."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn13",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B26",
+   "tenDang": "Khoảng cách từ đường thẳng song song đến mặt phẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có $ΔSAB$ đều và nằm trong mặt phẳng vuông góc với đáy. $ABCD$ là hình thang vuông tại $A$ và $D,$ $I$ là trung điểm $AD,$ $J$ là trung điểm $BC.$ Biết ${AB=AD=2a}.$ Tính khoảng cách từ $IJ$ đến mặt phẳng $(SAB).$",
+   "fig": "<svg viewBox=\"0 0 256 236\" width=\"256\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"34\" y1=\"142\" x2=\"216\" y2=\"142\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"53\" y1=\"175\" x2=\"191\" y2=\"175\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"125\" y1=\"26\" x2=\"34\" y2=\"142\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"125\" y1=\"26\" x2=\"216\" y2=\"142\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"125\" y1=\"26\" x2=\"166\" y2=\"208\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"125\" y1=\"26\" x2=\"72\" y2=\"208\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"142\" x2=\"72\" y2=\"208\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"72\" y1=\"208\" x2=\"166\" y2=\"208\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"166\" y1=\"208\" x2=\"216\" y2=\"142\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"125\" cy=\"26\" r=\"2.6\" fill=\"currentColor\"/><text x=\"125\" y=\"19.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"34\" cy=\"142\" r=\"2.6\" fill=\"currentColor\"/><text x=\"21\" y=\"147.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"216\" cy=\"142\" r=\"2.6\" fill=\"currentColor\"/><text x=\"230\" y=\"147.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"72\" cy=\"208\" r=\"2.6\" fill=\"currentColor\"/><text x=\"62\" y=\"226.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"166\" cy=\"208\" r=\"2.6\" fill=\"currentColor\"/><text x=\"174\" y=\"228.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"53\" cy=\"175\" r=\"2.6\" fill=\"currentColor\"/><text x=\"40\" y=\"184.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">I</text><circle cx=\"191\" cy=\"175\" r=\"2.6\" fill=\"currentColor\"/><text x=\"203\" y=\"186.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">J</text><path d=\"M44 142 L49 150.7 L39 150.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M67 199.3 L77 199.3 L82 208\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/></svg>",
+   "figAlt": "Hình chóp S.ABCD đáy hình thang vuông: A trái, B phải, D trước trái, C trước (CD ngắn hơn AB); I trung điểm AD, J trung điểm BC; kí hiệu góc vuông tại A và D.",
+   "o": [
+    "$a\\sqrt3.$",
+    "$\\dfrac a2.$",
+    "$2a.$",
+    "$a.$"
+   ],
+   "a": 3,
+   "hint": "$IJ$ là đường trung bình hình thang nên ${IJ\\parallel AB},$ do đó ${IJ\\parallel(SAB)}.$",
+   "steps": [
+    "$d(IJ,(SAB))=d(I,(SAB));$ ${IA\\perp AB}$ và $(SAB)\\perp(ABCD)$ nên ${IA\\perp(SAB)}.$",
+    "$d=IA=\\dfrac{AD}2=a.$ Chọn **D**."
+   ],
+   "alt": "Lấy đường cao tam giác đều $a\\sqrt3$ là nhầm sang khoảng cách từ $S.$"
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn14",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B27",
+   "tenDang": "Thể tích khối lập phương",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho khối lập phương $ABCD.A'B'C'D'.$ Thể tích của khối lập phương đã cho bằng",
+   "o": [
+    "$AB^3.$",
+    "$\\dfrac13AA'\\cdot S_{ABCD}.$",
+    "$\\dfrac12AA'\\cdot S_{ABCD}.$",
+    "$\\dfrac13BA'\\cdot S_{ABCD}.$"
+   ],
+   "a": 0,
+   "hint": "Thể tích lăng trụ ${=}$ diện tích đáy $×$ chiều cao.",
+   "steps": [
+    "$V=AA'\\cdot S_{ABCD}=AB^3.$ Chọn **A**."
+   ],
+   "alt": "Hệ số $\\dfrac13$ chỉ dùng cho khối chóp."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn15",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B28",
+   "tenDang": "Biến cố giao",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $A$ và $B$ là hai biến cố. Biến cố: \"Cả $A$ và $B$ đều xảy ra\" là biến cố nào sau đây?",
+   "o": [
+    "$AB.$",
+    "$A\\cup B.$",
+    "$A\\cup\\overline B.$",
+    "$A\\overline B.$"
+   ],
+   "a": 0,
+   "hint": "\"Cả … và …\" là giao.",
+   "steps": [
+    "Biến cố giao $AB$ (hay $A\\cap B).$ Chọn **A**."
+   ],
+   "alt": "$A\\cup B$ là \"ít nhất một\"."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn16",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Tính chất biến cố độc lập",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hai biến cố độc lập $A$ và $B.$ Cặp biến cố nào sau đây là độc lập?",
+   "o": [
+    "$A$ và $\\overline A.$",
+    "$B$ và $\\overline B.$",
+    "$A$ và $\\overline B.$",
+    "$AB$ và $\\overline A\\,\\overline B.$"
+   ],
+   "a": 2,
+   "hint": "$A,$ $B$ độc lập thì $A$ và $\\overline B,$ $\\overline A$ và $B,$ $\\overline A$ và $\\overline B$ cũng độc lập.",
+   "steps": [
+    "Chọn $A$ và $\\overline B.$ Chọn **C**."
+   ],
+   "alt": "$A$ và $\\overline A$ là hai biến cố đối, xung khắc chứ không độc lập."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn17",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B28",
+   "tenDang": "Nhận biết hai biến cố xung khắc",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Gieo một con xúc xắc cân đối, đồng chất. Gọi $A$ là biến cố: \"số chấm gieo được là ước số của $4$\"; $B$ là biến cố: \"số chấm gieo được là số chia hết cho $3$\"; $C$ là biến cố: \"số chấm gieo được là số nguyên tố\". Khi đó, cặp biến cố nào sau đây xung khắc?",
+   "o": [
+    "$A$ và $B.$",
+    "$A$ và $C.$",
+    "$B$ và $C.$",
+    "Không có cặp nào xung khắc."
+   ],
+   "a": 0,
+   "hint": "Liệt kê: ${A=\\{1;2;4\\}},$ ${B=\\{3;6\\}},$ ${C=\\{2;3;5\\}}.$",
+   "steps": [
+    "${A\\cap B=\\varnothing}$ nên $A,$ $B$ xung khắc. Chọn **A**."
+   ],
+   "alt": "${A\\cap C=\\{2\\}},$ ${B\\cap C=\\{3\\}}.$"
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn18",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B28",
+   "tenDang": "Nội dung biến cố hợp",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Chọn ngẫu nhiên một học sinh trong trường THPT Phạm Phú Thứ. Gọi $A$ là biến cố: \"Học sinh được chọn bị cận thị\" và $B$ là biến cố: \"Học sinh được chọn học giỏi môn Toán\". Xác định biến cố $A\\cup B.$",
+   "o": [
+    "Học sinh được chọn vừa bị cận thị vừa học giỏi môn Toán.",
+    "Học sinh được chọn học giỏi môn Toán nhưng không bị cận thị.",
+    "Học sinh được chọn bị cận thị nhưng không học giỏi môn Toán.",
+    "Học sinh được chọn bị cận thị hoặc học giỏi môn Toán."
+   ],
+   "a": 3,
+   "hint": "Hợp là \"hoặc\".",
+   "steps": [
+    "$A\\cup B{:}$ bị cận thị hoặc học giỏi Toán. Chọn **D**."
+   ],
+   "alt": "A là $AB;$ B là $\\overline AB;$ C là $A\\overline B.$"
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn19",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B29",
+   "tenDang": "Công thức cộng xác suất",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $A$ và $B$ là hai biến cố. Khẳng định nào sau đây là <b>đúng</b>?",
+   "o": [
+    "$P(A\\cup B)=P(A)\\cdot P(B).$",
+    "$P(A\\cup B)=P(A)+P(B)-P(AB).$",
+    "$P(A\\cup B)=P(A)+P(B)+P(AB).$",
+    "$P(A\\cup B)=P(A)+P(B).$"
+   ],
+   "a": 1,
+   "hint": "Công thức cộng tổng quát.",
+   "steps": [
+    "$P(A\\cup B)=P(A)+P(B)-P(AB).$ Chọn **B**."
+   ],
+   "alt": "D chỉ đúng khi $A,$ $B$ xung khắc."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn20",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B29",
+   "tenDang": "Xác suất của hợp hai biến cố xung khắc",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Một hộp có $6$ bi xanh, $5$ bi đỏ, $4$ bi vàng. Lấy ngẫu nhiên từ hộp $1$ viên bi. Tính xác suất lấy được một viên bi màu đỏ hoặc màu vàng.",
+   "o": [
+    "$\\dfrac7{15}.$",
+    "$\\dfrac13.$",
+    "$\\dfrac1{15}.$",
+    "$\\dfrac35.$"
+   ],
+   "a": 3,
+   "hint": "Đỏ hoặc vàng: ${5+4=9}$ viên.",
+   "steps": [
+    "$P=\\dfrac9{15}=\\dfrac35.$ Chọn **D**."
+   ],
+   "alt": "Phương án B chỉ tính bi đỏ."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn21",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B29",
+   "tenDang": "Tìm xác suất từ công thức cộng (xung khắc)",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hai biến cố $A$ và $B$ xung khắc, biết $P(A)=\\dfrac12,$ $P(A\\cup B)=\\dfrac23.$ Xác suất của biến cố $B$ bằng",
+   "o": [
+    "$\\dfrac16.$",
+    "$\\dfrac14.$",
+    "$\\dfrac34.$",
+    "$\\dfrac13.$"
+   ],
+   "a": 0,
+   "hint": "$P(B)=P(A\\cup B)-P(A).$",
+   "steps": [
+    "$P(B)=\\dfrac23-\\dfrac12=\\dfrac16.$ Chọn **A**."
+   ],
+   "alt": "Lấy $\\dfrac23\\cdot\\dfrac12=\\dfrac13$ là sai công thức."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn22",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Quy tắc nhân xác suất",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hai biến cố $A$ và $B$ và ${P(A)\\gt0},$ ${P(B)\\gt0}.$ Khẳng định nào sau đây là <b>đúng</b>?",
+   "o": [
+    "$P(AB)=P(A)\\cdot P(B)$ nếu $A$ và $B$ độc lập.",
+    "$P(AB)=P(A)\\cdot P(B)$ nếu $A$ và $B$ không độc lập.",
+    "$P(AB)\\ne P(A)\\cdot P(B)$ nếu $A$ và $B$ độc lập.",
+    "${P(AB)=0}$ nếu $A$ và $B$ độc lập."
+   ],
+   "a": 0,
+   "hint": "Quy tắc nhân áp dụng cho hai biến cố độc lập.",
+   "steps": [
+    " Chọn **A**."
+   ],
+   "alt": "D là tính chất của hai biến cố xung khắc."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn23",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Xác suất A và không B (độc lập)",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $A$ và $B$ là hai biến cố độc lập. Biết ${P(A)=0{,}4}$ và ${P(B)=0{,}2}.$ Tính xác suất của biến cố $P(A\\overline B).$",
+   "o": [
+    "$0{,}48.$",
+    "$0{,}12.$",
+    "$0{,}08.$",
+    "$0{,}32.$"
+   ],
+   "a": 3,
+   "hint": "$A,$ $\\overline B$ độc lập; ${P(\\overline B)=0{,}8}.$",
+   "steps": [
+    "$P(A\\overline B)=0{,}4\\cdot0{,}8=0{,}32.$ Chọn **D**."
+   ],
+   "alt": "Không để ý dấu gạch sẽ tính ${0{,}4\\cdot0{,}2=0{,}08}.$"
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn24",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "11B31",
+   "tenDang": "Định nghĩa đạo hàm tại một điểm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ xác định trên khoảng $(a;b)$ và ${x_0\\in(a;b)}.$ Khi đó, đạo hàm của hàm số $f(x)$ tại điểm $x_0$ (nếu có) bằng",
+   "o": [
+    "$\\lim\\limits_{x\\to x_0}\\dfrac{f(x)-f(x_0)}{x-x_0}.$",
+    "$\\lim\\limits_{x\\to x_0}\\dfrac{f(x)-f(x_0)}{x_0-x}.$",
+    "$\\lim\\limits_{x\\to x_0}\\dfrac{x-x_0}{f(x)-f(x_0)}.$",
+    "$\\lim\\limits_{x\\to x_0}\\dfrac{x_0-x}{f(x)-f(x_0)}.$"
+   ],
+   "a": 0,
+   "hint": "Tử là số gia hàm số, mẫu là số gia biến số, cùng chiều.",
+   "steps": [
+    " Chọn **A**."
+   ],
+   "alt": "B đảo dấu mẫu nên ra $-f'(x_0).$"
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn25",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "11B32",
+   "tenDang": "Đạo hàm tại một điểm của đa thức",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Đạo hàm của hàm số ${y=2x-x^2}$ tại điểm ${x_0=1}$ bằng:",
+   "o": [
+    "$0.$",
+    "$1.$",
+    "$-2.$",
+    "$-1.$"
+   ],
+   "a": 0,
+   "hint": "${y'=2-2x}.$",
+   "steps": [
+    "${y'(1)=0}.$ Chọn **A**."
+   ],
+   "alt": "Tính ${y(1)=1}$ là giá trị hàm số."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn26",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "11B31",
+   "tenDang": "Tính đạo hàm bằng định nghĩa",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Đạo hàm của hàm số ${y=mx^2}$ (với $m$ là hằng số) tại điểm $x_0$ bất kì bằng",
+   "o": [
+    "$\\lim\\limits_{x\\to x_0}m(x+x_0).$",
+    "$\\lim\\limits_{x\\to x_0}m(x-x_0).$",
+    "$\\lim\\limits_{x\\to x_0}\\dfrac{m(x+x_0)(x-x_0)}{x+x_0}.$",
+    "$2m.$"
+   ],
+   "a": 0,
+   "hint": "$\\dfrac{f(x)-f(x_0)}{x-x_0}=\\dfrac{m(x^2-x_0^2)}{x-x_0}.$",
+   "steps": [
+    "${=m(x+x_0)}$ nên $f'(x_0)=\\lim\\limits_{x\\to x_0}m(x+x_0)$ ${(=2mx_0)}.$ Chọn **A**."
+   ],
+   "alt": "D quên nhân $x_0.$"
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn27",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "11B32",
+   "tenDang": "Đạo hàm của hiệu",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hai hàm số $f(x)$ và $g(x)$ có ${f'(5)=13},$ ${g'(5)=10}.$ Đạo hàm của hàm số ${f(x)-g(x)}$ tại điểm ${x=5}$ bằng",
+   "o": [
+    "$13.$",
+    "$3.$",
+    "$10.$",
+    "$5.$"
+   ],
+   "a": 1,
+   "hint": "$(f-g)'=f'-g'.$",
+   "steps": [
+    "${13-10=3}.$ Chọn **B**."
+   ],
+   "alt": "Không cần biết $f,$ $g$ cụ thể."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn28",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "11B32",
+   "tenDang": "Đạo hàm của tích",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Giả sử các hàm số ${u=u(x)},$ ${v=v(x)}$ có đạo hàm trên khoảng $(a;b).$ Khi đó $(uv)'$ bằng",
+   "o": [
+    "$u'\\cdot v'.$",
+    "${u'\\cdot v-v'\\cdot u}.$",
+    "${u'\\cdot v+v'\\cdot u}.$",
+    "$uv.$"
+   ],
+   "a": 2,
+   "hint": "Quy tắc đạo hàm của tích.",
+   "steps": [
+    "$(uv)'=u'v+uv'.$ Chọn **C**."
+   ],
+   "alt": "B là tử số của đạo hàm thương."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn29",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "11B32",
+   "tenDang": "Đạo hàm của hàm số 1/x",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Đạo hàm của hàm số $y=\\dfrac2x$ là",
+   "o": [
+    "$-\\dfrac2x.$",
+    "$2.$",
+    "$0.$",
+    "$-\\dfrac2{x^2}.$"
+   ],
+   "a": 3,
+   "hint": "$\\left(\\dfrac1x\\right)'=-\\dfrac1{x^2}.$",
+   "steps": [
+    "$y'=-\\dfrac2{x^2}.$ Chọn **D**."
+   ],
+   "alt": "Quên bình phương mẫu sẽ chọn A."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tn30",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "11B32",
+   "tenDang": "Đạo hàm của căn thức",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Đạo hàm của hàm số ${y=\\sqrt{x^2-2x}}$ là",
+   "o": [
+    "$\\dfrac{x-1}{2\\sqrt{x^2-2x}}.$",
+    "$\\dfrac{2x}{\\sqrt{x^2-2x}}.$",
+    "$\\dfrac{2x-2}{\\sqrt{x^2-2x}}.$",
+    "$\\dfrac{x-1}{\\sqrt{x^2-2x}}.$"
+   ],
+   "a": 3,
+   "hint": "$(\\sqrt u)'=\\dfrac{u'}{2\\sqrt u}.$",
+   "steps": [
+    "$y'=\\dfrac{2x-2}{2\\sqrt{x^2-2x}}=\\dfrac{x-1}{\\sqrt{x^2-2x}}.$ Chọn **D**."
+   ],
+   "alt": "A rút gọn hai lần; C quên mẫu $2.$"
+  },
+  {
+   "id": "ck2-11-ppt-2324-tln1",
+   "t": "sa",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B27",
+   "tenDang": "Thể tích khối chóp biết đoạn nối đỉnh với tâm đáy",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông tâm $O$ cạnh bằng $2,$ ${SO=\\sqrt{11}},$ $SA$ vuông góc với mặt đáy. Tính thể tích khối chóp $S.ABCD.$",
+   "a": 4,
+   "hint": "${SA\\perp(ABCD)}$ nên tam giác $SAO$ vuông tại $A.$",
+   "steps": [
+    "${AO=\\sqrt2},$ $SA=\\sqrt{11-2}=3.$",
+    "$V=\\dfrac13\\cdot4\\cdot3=4.$"
+   ],
+   "alt": "Lấy $SO$ làm chiều cao là sai: chân đường cao là $A,$ không phải $O.$"
+  },
+  {
+   "id": "ck2-11-ppt-2324-tln2",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "11B29",
+   "tenDang": "Xác suất chia hết cho 2 hoặc 5",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Một túi chứa $50$ quả cầu cùng kích thước và khối lượng, đánh số thứ tự từ $1$ đến $50.$ Chọn ngẫu nhiên một quả cầu từ túi. Xác suất để chọn được số chia hết cho $2$ hoặc chia hết cho $5$ bằng $\\dfrac ab$ ($\\dfrac ab$ là phân số tối giản). Tính ${a+b}.$",
+   "a": 8,
+   "hint": "Đếm theo công thức cộng: chia hết cho $2,$ cho $5,$ cho $10.$",
+   "steps": [
+    "${25+10-5=30}$ số, $P=\\dfrac{30}{50}=\\dfrac35.$",
+    "${a+b=8}.$"
+   ],
+   "alt": "Không trừ $5$ số chia hết cho $10$ sẽ ra $\\dfrac{35}{50}.$"
+  },
+  {
+   "id": "ck2-11-ppt-2324-tln3",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Xác suất cả hai cùng xảy ra (độc lập)",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Hai người độc lập nhau ném bóng vào rổ. Mỗi người ném vào rổ của mình một quả bóng. Biết rằng xác suất ném bóng trúng vào rổ của từng người tương ứng là $\\dfrac23$ và $\\dfrac35.$ Gọi $A$ là biến cố: \"Cả hai cùng ném bóng trúng vào rổ\". Khi đó, xác suất của biến cố $A$ bằng $\\dfrac ab$ ($\\dfrac ab$ là phân số tối giản). Tính ${b-a}.$",
+   "a": 3,
+   "hint": "Quy tắc nhân.",
+   "steps": [
+    "$P(A)=\\dfrac23\\cdot\\dfrac35=\\dfrac25;$ ${b-a=5-2=3}.$"
+   ],
+   "alt": "Chưa rút gọn $\\dfrac6{15}$ sẽ ra $9.$"
+  },
+  {
+   "id": "ck2-11-ppt-2324-tln4",
+   "t": "sa",
+   "topic": "Đạo hàm",
+   "dang": "11B32",
+   "tenDang": "Vận tốc khi vật rơi chạm đất",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một vật chuyển động rơi tự do có phương trình $h(t)=50-\\dfrac12gt^2,$ trong đó $h$ là độ cao của vật so với mặt đất tính bằng mét, thời gian $t$ tính bằng giây và ${g=9{,}8}$ m/s² là gia tốc rơi tự do. Khi đó, vận tốc của vật khi vật vừa chạm đất là $v_1$ (m/s). Tìm $|v_1|$ (làm tròn đến hàng đơn vị).",
+   "a": 31,
+   "hint": "Chạm đất khi ${h(t)=0};$ vận tốc ${v=h'(t)=-gt}.$",
+   "steps": [
+    "$h=0\\Leftrightarrow t^2=\\dfrac{100}{9{,}8},$ ${t\\approx3{,}194}$ s.",
+    "$|v_1|=9{,}8\\cdot3{,}194\\approx31{,}3,$ làm tròn $31.$"
+   ],
+   "alt": "Thay $t$ vào $h(t)$ thay vì $h'(t)$ là nhầm."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tln5",
+   "t": "sa",
+   "topic": "Đạo hàm",
+   "dang": "11B32",
+   "tenDang": "Giải phương trình f'(x) = 0 với hàm có căn",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số ${f(x)=x\\sqrt{x+1}}.$ Khi đó, $f'(x)=0\\Leftrightarrow x=-\\dfrac mn$ ($\\dfrac mn$ là phân số tối giản). Tính ${m+n}.$",
+   "a": 5,
+   "hint": "Quy tắc tích và $(\\sqrt u)'=\\dfrac{u'}{2\\sqrt u}.$",
+   "steps": [
+    "$f'(x)=\\sqrt{x+1}+\\dfrac x{2\\sqrt{x+1}}=\\dfrac{3x+2}{2\\sqrt{x+1}}.$",
+    "$f'(x)=0\\Leftrightarrow x=-\\dfrac23$ (thỏa ${x\\gt-1}),$ nên ${m=2},$ ${n=3},$ ${m+n=5}.$"
+   ],
+   "alt": "Lấy ${m=-2}$ (mang dấu trừ hai lần) sẽ ra $1.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-11-ppt-2324-tl1",
+   "t": "tl",
+   "topic": "Đạo hàm",
+   "dang": "11B32",
+   "tenDang": "Đạo hàm của đa thức và phân thức",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Tính đạo hàm của các hàm số sau:",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "${y=3x^4-2x};$",
+     "diem": 0.5,
+     "dapAn": "${y'=12x^3-2}$",
+     "steps": [
+      "${y'=12x^3-2}$ (đúng đạo hàm một số hạng được $0{,}25).$"
+     ],
+     "cham": [
+      0.5
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "$y=\\dfrac{2x-1}{x+1}.$",
+     "diem": 0.5,
+     "dapAn": "$y'=\\dfrac3{(x+1)^2}$",
+     "steps": [
+      "$y'=\\dfrac{(2x-1)'(x+1)}{(x+1)^2}$ $-\\dfrac{(x+1)'(2x-1)}{(x+1)^2}.$",
+      "$=\\dfrac{2(x+1)-(2x-1)}{(x+1)^2}=\\dfrac3{(x+1)^2}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý b) dùng quy tắc thương.",
+   "alt": "Ý b) đổi thứ tự trong tử sẽ ra $-\\dfrac3{(x+1)^2}.$"
+  },
+  {
+   "id": "ck2-11-ppt-2324-tl2",
+   "t": "tl",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Xác suất có ít nhất một người vào chung kết",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Lớp 11A có hai bạn Thành và Công cùng tham gia giải cầu lông cấp trường. Hai bạn đó không cùng bảng đấu loại và mỗi bảng đấu loại chỉ chọn một người vào vòng chung kết. Xác suất để lọt qua vòng loại và vào vòng chung kết của Thành và Công lần lượt là $0{,}3$ và $0{,}25.$ Tính xác suất để lớp 11A có học sinh lọt vào vòng chung kết.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$0{,}475$",
+     "steps": [
+      "Gọi $A{:}$ \"Thành lọt vào vòng chung kết\", $B{:}$ \"Công lọt vào vòng chung kết\".",
+      "$AB{:}$ cả hai lọt vào; $A\\cup B{:}$ có ít nhất một bạn lọt vào.",
+      "$A,$ $B$ độc lập, ${P(A)=0{,}3},$ ${P(B)=0{,}25},$ ${P(AB)=0{,}075}.$",
+      "$P(A\\cup B)=0{,}3+0{,}25-0{,}075=0{,}475.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 0.475,
+     "donVi": null
+    }
+   ],
+   "hint": "Khác bảng nên hai biến cố độc lập.",
+   "alt": "Cộng thẳng $0{,}55$ là quên trừ phần chung."
+  },
+  {
+   "id": "ck2-11-ppt-2324-tl3",
+   "t": "tl",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Xác suất đạt trên 9 điểm khi chọn ngẫu nhiên 5 câu",
+   "mang": "Xác suất",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 0.5,
+   "q": "Một bài thi gồm $20$ câu hỏi trắc nghiệm, mỗi câu hỏi có $4$ phương án lựa chọn trong đó có $1$ đáp án đúng. Trả lời đúng được $0{,}5$ điểm; trả lời sai bị trừ $0{,}2$ điểm. Bạn An tự tin chắc chắn làm đúng $15$ câu, còn $5$ câu còn lại, An chọn ngẫu nhiên mỗi câu một phương án. Tính xác suất để An đạt trên $9$ điểm.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "$\\dfrac1{64}$",
+     "steps": [
+      "Gọi $x$ là số câu đúng trong $5$ câu chọn ngẫu nhiên: điểm $=7{,}5+0{,}5x-0{,}2(5-x)=0{,}7x+6{,}5\\gt9\\Leftrightarrow x\\gt\\dfrac{25}7\\approx3{,}57,$ nên ${x\\in\\{4;5\\}}.$",
+      "$P=C_5^4\\left(\\dfrac14\\right)^4\\cdot\\dfrac34+\\left(\\dfrac14\\right)^5=\\dfrac{15}{1024}+\\dfrac1{1024}=\\dfrac1{64}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 0.016,
+     "donVi": null
+    }
+   ],
+   "hint": "Lập biểu thức điểm theo số câu đúng, rồi dùng quy tắc nhân cho từng câu độc lập.",
+   "alt": "Quên hệ số ${C_5^4=5}$ (vị trí câu sai) sẽ ra $\\dfrac4{1024}.$"
+  },
+  {
+   "id": "ck2-11-ppt-2324-tl4",
+   "t": "tl",
+   "topic": "Đạo hàm",
+   "dang": "11B33",
+   "tenDang": "Tiếp tuyến đi qua một điểm cho trước",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 0.5,
+   "q": "Cho hàm số ${y=f(x)=\\sqrt x}$ có đồ thị $(C).$ Viết phương trình tiếp tuyến của $(C)$ biết tiếp tuyến đi qua điểm $A(-5;2).$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "$y=\\dfrac1{10}x+\\dfrac52$",
+     "steps": [
+      "$f'(x)=\\dfrac1{2\\sqrt x};$ tiếp điểm $M(x_0;\\sqrt{x_0})$ (${x_0\\gt0}),$ tiếp tuyến $y=\\dfrac1{2\\sqrt{x_0}}(x-x_0)+\\sqrt{x_0}.$",
+      "Qua $A(-5;2){:}$ $2=\\dfrac{-5-x_0}{2\\sqrt{x_0}}+\\sqrt{x_0}\\Leftrightarrow x_0-4\\sqrt{x_0}-5=0\\Leftrightarrow\\sqrt{x_0}=5,$ ${x_0=25};$ $f'(25)=\\dfrac1{10},$ tiếp tuyến $y=\\dfrac1{10}x+\\dfrac52.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Điểm $A$ không nằm trên đồ thị: phải gọi tiếp điểm rồi cho tiếp tuyến đi qua $A.$",
+   "alt": "Coi $A$ là tiếp điểm là sai vì $\\sqrt{-5}$ không xác định."
+  }
+ ],
+ "luuY": "Khung năm 2023–2024: 30 câu trắc nghiệm (mỗi câu 0,2 điểm), 5 câu trả lời ngắn (mỗi câu 0,2 điểm), tự luận 3 điểm (1 – 1 – 0,5 – 0,5). Không có phần đúng sai."
+}

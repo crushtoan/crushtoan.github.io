@@ -521,7 +521,7 @@ body.exam-mode main{padding-top:20px}
 .ex-top .pc-only{display:flex;margin-top:18px}
 .qtext{font-size:18px}
 /* máy tính MH-10: nổi bên phải, vẫn thấy đề và đồng hồ */
-.may-noi{inset:auto max(8px,calc((100vw - var(--w))/2 - 64px)) 12px auto;width:372px;max-height:calc(100dvh - 116px);border-radius:20px;box-shadow:0 12px 40px rgb(0 0 0/.35);padding:10px}.may-noi .may-o{--cao:calc(100dvh - 176px)}
+.may-noi{inset:auto max(8px,calc((100vw - var(--w))/2 - 64px)) 12px auto;width:372px;max-height:calc(100dvh - 116px);border-radius:20px;box-shadow:0 12px 40px rgb(0 0 0/.35);padding:10px}.may-noi .may-o{--cao:calc(100dvh - 188px)}
 .may-trang{display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;max-width:900px;margin:0 auto;align-items:start}.may-trang>.may-o{--cao:calc(100dvh - 130px)}
 /* kết quả */
 #v-result.on{display:grid;grid-template-columns:380px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 20px;align-items:start}
@@ -917,28 +917,44 @@ for(const [id, grade, color, title, sub, diemTL, n=18, cua] of [
  ['ct12-ltt-2425', 12, '#15803d', 'CK1 Toán 12 – Chuyên Lê Thánh Tông 2024–2025', 'Đề chính thức, mã 135 · THPT chuyên Lê Thánh Tông, Đà Nẵng', 2, 22],
  ['ct12-cva-2425', 12, '#b45309', 'CK1 Toán 12 – THPT Chu Văn An 2024–2025', 'Đề chính thức, mã 001 · THPT Chu Văn An, Đà Nẵng', 3],
 ]) EXAMS.push({id, kind:'ck', grade, ki:1, color, title, sub, min:90, n, bo:'ct', diemTL, cua, file:`/de/${id}.json`, qs:[]});
-/* 10 đề giữa kì 2, 14 đề cuối kì 2 chính thức. Mỗi dòng: id, loại ('gk' giữa kì, 'ck' cuối kì), khối, màu, tên đề, dòng phụ, số phút, số câu máy chấm, điểm tự luận, rồi mã đề chính nếu là nút "Luyện thêm". */
+/* 17 đề giữa kì 2, 23 đề cuối kì 2 chính thức. Mỗi dòng: id, loại ('gk' giữa kì, 'ck' cuối kì), khối, màu, tên đề, dòng phụ, số phút, số câu máy chấm, điểm tự luận, rồi mã đề chính nếu là nút "Luyện thêm". */
 for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
  ['gk2-10-pct-2526', 'gk', 10, '#7c3aed', 'GK2 Toán 10 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 60, 13, 3],
  ['gk2-10-qs-2526', 'gk', 10, '#be123c', 'GK2 Toán 10 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
  ['gk2-10-nth-2526', 'gk', 10, '#b45309', 'GK2 Toán 10 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
  ['gk2-10-hv-2526', 'gk', 10, '#15803d', 'GK2 Toán 10 – THPT Hùng Vương 2025–2026', 'Đề chính thức, mã 1101 · THPT Hùng Vương, Đà Nẵng', 90, 15, 3],
  ['gk2-10-sn-2526', 'gk', 10, '#0f766e', 'GK2 Toán 10 – THPT Sào Nam 2025–2026', 'Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng', 90, 18, 3],
+ ['gk2-10-ac-2425', 'gk', 10, '#6d28d9', 'GK2 Toán 10 – THPT Âu Cơ 2024–2025', 'Đề chính thức, mã đề gốc · THPT Âu Cơ (Quảng Nam cũ, nay Đà Nẵng)', 90, 18, 3],
  ['gk2-11-pct-2526', 'gk', 11, '#7c3aed', 'GK2 Toán 11 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 132 · THPT Phan Châu Trinh, Đà Nẵng', 60, 13, 3],
  ['gk2-11-qs-2526', 'gk', 11, '#b45309', 'GK2 Toán 11 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
  ['gk2-11-nth-2526', 'gk', 11, '#1d4ed8', 'GK2 Toán 11 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
  ['gk2-11-hv-2526', 'gk', 11, '#15803d', 'GK2 Toán 11 – THPT Hùng Vương 2025–2026', 'Đề chính thức, mã 1101 · THPT Hùng Vương, Đà Nẵng', 90, 15, 3],
  ['gk2-11-sn-2526', 'gk', 11, '#0f766e', 'GK2 Toán 11 – THPT Sào Nam 2025–2026', 'Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng', 90, 18, 3],
+ ['gk2-11-auc-2425', 'gk', 11, '#7c3aed', 'GK2 Toán 11 – THPT Âu Cơ 2024–2025', 'Đề chính thức, mã đề gốc · THPT Âu Cơ, Quảng Nam (nay Đà Nẵng)', 90, 18, 3],
+ ['gk2-12-pct-2526', 'gk', 12, '#7c3aed', 'GK2 Toán 12 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 121 · THPT Phan Châu Trinh, Đà Nẵng', 60, 17, 1.5],
+ ['gk2-12-qs-2526', 'gk', 12, '#4d7c0f', 'GK2 Toán 12 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
+ ['gk2-12-nth-2526', 'gk', 12, '#a21caf', 'GK2 Toán 12 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
+ ['gk2-12-hv-2526', 'gk', 12, '#be123c', 'GK2 Toán 12 – THPT Hùng Vương 2025–2026', 'Đề chính thức, mã 1211 · THPT Hùng Vương, Đà Nẵng', 90, 15, 3],
+ ['gk2-12-sn-2526', 'gk', 12, '#0f766e', 'GK2 Toán 12 – THPT Sào Nam 2025–2026', 'Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng', 90, 18, 3],
  ['ck2-10-pct-2526', 'ck', 10, '#7c3aed', 'CK2 Toán 10 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 90, 18, 3],
  ['ck2-10-qs-2526', 'ck', 10, '#be123c', 'CK2 Toán 10 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 102 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
  ['ck2-10-nth-2526', 'ck', 10, '#b45309', 'CK2 Toán 10 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
  ['ck2-10-sn-2526', 'ck', 10, '#0f766e', 'CK2 Toán 10 – THPT Sào Nam 2025–2026', 'Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng', 90, 18, 3],
  ['ck2-10-ddt-2526', 'ck', 10, '#4338ca', 'CK2 Toán 10 – THPT Đỗ Đăng Tuyển 2025–2026', 'Đề chính thức, mã 5101 · THPT Đỗ Đăng Tuyển, Đà Nẵng', 90, 18, 3],
+ ['ck2-10-qs-2425', 'ck', 10, '#0369a1', 'CK2 Toán 10 – THPT Quế Sơn 2024–2025', 'Đề chính thức, mã 101 · THPT Quế Sơn (Quảng Nam cũ, nay Đà Nẵng)', 90, 18, 3],
+ ['ck2-10-ltt-2425', 'ck', 10, '#be123c', 'CK2 Toán 10 – THPT chuyên Lê Thánh Tông 2024–2025', 'Đề chính thức, mã 132 · THPT chuyên Lê Thánh Tông (Hội An, Quảng Nam cũ)', 90, 18, 3],
+ ['ck2-10-nhs-2425', 'ck', 10, '#b45309', 'CK2 Toán 10 – THPT Ngũ Hành Sơn 2024–2025', 'Đề chính thức, mã 301 · THPT Ngũ Hành Sơn, Đà Nẵng', 90, 18, 3],
+ ['ck2-10-hn-2425', 'ck', 10, '#15803d', 'CK2 Toán 10 – THPT Hồ Nghinh 2024–2025', 'Đề chính thức, mã 101 · THPT Hồ Nghinh (Quảng Nam cũ, nay Đà Nẵng)', 90, 18, 3],
  ['ck2-11-pct-2526', 'ck', 11, '#7c3aed', 'CK2 Toán 11 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 111 · THPT Phan Châu Trinh, Đà Nẵng', 90, 18, 3],
  ['ck2-11-qs-2526', 'ck', 11, '#be123c', 'CK2 Toán 11 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
  ['ck2-11-nth-2526', 'ck', 11, '#1d4ed8', 'CK2 Toán 11 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
  ['ck2-11-sn-2526', 'ck', 11, '#0f766e', 'CK2 Toán 11 – THPT Sào Nam 2025–2026', 'Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng', 90, 18, 3],
  ['ck2-11-ddt-2526', 'ck', 11, '#b45309', 'CK2 Toán 11 – THPT Đỗ Đăng Tuyển 2025–2026', 'Đề chính thức, mã 101 · THPT Đỗ Đăng Tuyển, Đà Nẵng', 90, 18, 3],
+ ['ck2-11-ppt-2425', 'ck', 11, '#0369a1', 'CK2 Toán 11 – THPT Phạm Phú Thứ 2024–2025', 'Đề chính thức, mã 951 · THPT Phạm Phú Thứ, Đà Nẵng', 90, 18, 3],
+ ['ck2-11-qs-2425', 'ck', 11, '#b45309', 'CK2 Toán 11 – THPT Quế Sơn 2024–2025', 'Đề chính thức, mã 101 · THPT Quế Sơn, Quảng Nam (nay Đà Nẵng)', 90, 18, 3],
+ ['ck2-11-ltt-2425', 'ck', 11, '#be123c', 'CK2 Toán 11 – THPT chuyên Lê Thánh Tông 2024–2025', 'Đề chính thức, mã 001 · THPT chuyên Lê Thánh Tông, Quảng Nam (nay Đà Nẵng)', 90, 18, 3],
+ ['ck2-11-nhs-2425', 'ck', 11, '#15803d', 'CK2 Toán 11 – THPT Ngũ Hành Sơn 2024–2025', 'Đề chính thức, mã 201 · THPT Ngũ Hành Sơn, Đà Nẵng', 90, 18, 3],
+ ['ck2-11-ppt-2324', 'ck', 11, '#0369a1', 'CK2 Toán 11 – THPT Phạm Phú Thứ 2023–2024', 'Đề chính thức, đề gốc · THPT Phạm Phú Thứ, Đà Nẵng', 90, 35, 3],
  ['ck2-12-pct-2526', 'ck', 12, '#7c3aed', 'CK2 Toán 12 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 90, 19, 1.5],
  ['ck2-12-qs-2526', 'ck', 12, '#4d7c0f', 'CK2 Toán 12 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
  ['ck2-12-nth-2526', 'ck', 12, '#a21caf', 'CK2 Toán 12 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
@@ -1107,7 +1123,7 @@ function go(v){
 }
 /* ---------- Máy tính MH-10 (may-tinh/) ----------
    Mở ở mục riêng (/?muc=may-tinh), hoặc nổi trên bài đang làm để em khỏi rời trang thi. Sửa tệp trong may-tinh/ thì tăng MAY_BAN. */
-const MAY_BAN = 1;
+const MAY_BAN = 2;
 const taiMay = () => taiMay.p = taiMay.p || (async () => {
   const nap = (the, o) => new Promise((ok,hong)=>{ const e = Object.assign(document.createElement(the), o); e.onload = ok; e.onerror = () => { e.remove(); hong(new Error('tải máy tính')); }; document.head.append(e); });
   try{ await Promise.all([nap('link',{rel:'stylesheet',href:'/may-tinh/may.css?'+MAY_BAN}), nap('script',{src:'/may-tinh/tinh.js?'+MAY_BAN})]); await nap('script',{src:'/may-tinh/may.js?'+MAY_BAN}); }catch(e){ taiMay.p = null; throw e; }
@@ -1115,7 +1131,16 @@ const taiMay = () => taiMay.p = taiMay.p || (async () => {
 // Bỏ chọn nút vừa bấm, kẻo phím Enter trên bàn phím lại bấm nút đó thay vì phím =
 async function ganMay(o){ try{ await taiMay(); if(o.isConnected && o.offsetParent!==null){ if(document.activeElement) document.activeElement.blur(); MayTinh.gan(o); } }catch(e){ console.warn(e); o.innerHTML = '<p class="muted" style="text-align:center;padding:24px 0">Chưa tải được máy tính. Cậu kiểm tra mạng rồi mở lại nhé.</p>'; } }
 function renderMay(){
-  const v = $('#v-may'), cach = [['Tính giá trị','Gõ biểu thức có <i>x</i>, bấm <b>CALC</b>, nhập <i>x</i> rồi bấm <b>=</b>.'],['Tìm nghiệm','Gõ phương trình, dấu = là <b>ALPHA CALC</b>. Bấm <b>SHIFT CALC</b>, nhập số bắt đầu rồi bấm <b>=</b>.'],['Phương trình, bất phương trình, bảng giá trị','Bấm <b>MENU</b> rồi chọn. Nhập từng ô, bấm <b>=</b> để sang ô sau.'],['Oxyz','Bấm <b>SHIFT OPTN</b> để tính khoảng cách, góc, hình chiếu, mặt phẳng qua 3 điểm.'],['Đổi phân số và số thập phân','Bấm <b>S⇔D</b>.'],['Độ và rađian','Chạm vào chữ <b>Độ</b> ở góc phải màn hình.']];
+  const v = $('#v-may'), cach = [
+    ['Đổi phân số và số thập phân','Bấm <b>S⇔D</b>. Phân số vô hạn tuần hoàn hiện dạng 0.(3) trước, bấm lần nữa ra 0.3333333333.'],
+    ['Tính giá trị biểu thức','Gõ biểu thức có <i>x</i> rồi bấm <b>CALC</b>. Nhập số, bấm <b>=</b> để nhận, bấm <b>=</b> lần nữa để ra kết quả.'],
+    ['Tìm nghiệm','Gõ phương trình, dấu = là <b>ALPHA CALC</b>. Bấm <b>SHIFT CALC</b>, nhập số bắt đầu rồi bấm <b>=</b>.'],
+    ['Giải phương trình, hệ phương trình','Bấm <b>MENU 9</b>, chọn <b>1</b> là hệ, <b>2</b> là phương trình, rồi bấm số ẩn hoặc số bậc. Bất phương trình là <b>MENU (−)</b>.'],
+    ['Bảng giá trị','Bấm <b>MENU 8</b>, nhập f(<i>x</i>), g(<i>x</i>), rồi nhập số đầu, số cuối, bước nhảy.'],
+    ['Thống kê có tần số','Mặc định máy tắt cột tần số. Bật bằng <b>SHIFT MENU ▼ 3 1</b>. Mẫu ghép nhóm là <b>MENU 6 3</b>.'],
+    ['Oxyz','Bấm <b>MENU sin</b> để nhập điểm, đường thẳng, mặt phẳng, mặt cầu. Nhập xong bấm <b>AC</b>, rồi <b>SHIFT OPTN</b> để tính khoảng cách, góc, tương giao.'],
+    ['Độ và rađian','Bấm <b>SHIFT MENU 2</b>. Màn hình ghi D là độ, R là rađian.'],
+    ['Lỡ bấm sai','<b>DEL</b> xoá một chỗ, <b>ALPHA DEL</b> lấy lại, <b>AC</b> xoá hết. Muốn đưa máy về như mới: <b>SHIFT 9 3 =</b>.']];
   if(!$('#v-may .may-o')) v.innerHTML = `<div class="may-trang"><div class="may-o"></div><div class="card may-cach"><h2>Cách bấm nhanh</h2><dl>${cach.map(([t,x])=>`<dt>${t}</dt><dd>${x}</dd>`).join('')}</dl><p class="muted small" style="margin:12px 0 0">Máy của lớp thầy Minh Hoàng, dùng để luyện tập. Đi thi thật em nhớ mang máy tính cầm tay được phép dùng.</p></div></div>`;
   ganMay($('#v-may .may-o'));
 }
@@ -1179,10 +1204,47 @@ let homeCat = null;   // 'thpt', 'kt', 'kt/10', 'kt/10/ck1'…
 const MUC = [['ky-thi','exams',null], ['thpt','exams','thpt'], ['danh-gia-nang-luc','exams','dgnl'], ['tuyen-sinh-10','exams','ts10'], ['kiem-tra','exams','kt'],
   ...[10,11,12].flatMap(g=>[[`kiem-tra/toan-${g}`,'exams',`kt/${g}`], ...KY.map(p=>[`kiem-tra/toan-${g}/${p.kind==='gk'?'giua':'cuoi'}-ki-${p.ki}`,'exams',`kt/${g}/${p.k}`])]),
   ['hoi-crush','chat'], ['ho-so','me'], ['tinh-diem','phay'], ['may-tinh','may'], ['tuyen-sinh-dai-hoc','ts'], ['danh-sach-hoc-sinh','class'], ['bao-loi','bao']];
+/* Lời nhắn của Bố iu, Mẹ iu: mỗi tháng một nhóm câu bám theo năm học, mỗi ngày hiện một câu, hết nhóm thì quay lại câu đầu.
+   Quanh Tết Âm lịch (7 ngày trước đến 6 ngày sau mùng 1) dùng nhóm 'tet'. Thêm năm mới thì thêm ngày mùng 1 vào MUNG1. */
+const MUNG1 = {2027:[2,6], 2028:[1,26], 2029:[2,13]};
+const LOI_NHAN = {
+ 1:{bo:['Hôm nay học cả ngày có mệt không con? Điểm sao thì về cứ kể bố nghe, bố không la đâu.','Điểm kì 1 là chuyện cũ rồi, mai bố con mình tính tiếp. Tối nay ăn no cái đã nha con.','Con cố gắng cả học kì, bố thấy hết đó, chỉ là bố ít nói thôi.'],
+    me:['Đừng bùn nhé con iu của mẹ, mẹ tin con sẽ gỡ được ở kì 2.','Điểm cao hay thấp thì con vẫn là con iu của mẹ. Nghỉ một chút rồi mình học tiếp nha.','Con sai chỗ nào thì mình sửa chỗ đó, từ từ thôi. Mẹ không so con với ai hết á.']},
+ tet:{bo:['Tết rồi, gấp sách lại phụ bố lau cái nhà nào. Xong bố chở đi chơi!','Năm mới bố chỉ mong con khoẻ và vui. Điểm số tính sau nha con.','Lì xì bố để dành cho con rồi đó, đừng nói mẹ biết nha.'],
+    me:['Tết này con cứ ăn ngon ngủ kĩ cho mẹ, cả năm con học vất vả rồi.','Năm mới mẹ chúc con iu luôn bình an, học hành nhẹ nhàng mà vẫn giỏi.','Con ơi, ra ăn bánh với mẹ nè. Đề để đó, ra Tết mình làm.']},
+ 2:{bo:['Kì 2 mới bắt đầu thôi, còn nhiều thời gian lắm. Đi từng bước một nha con.','Nay đi học có gì vui không, kể bố nghe với.','Bài nào khó quá thì hỏi thầy nha con, chứ hỏi bố là bố cũng bí đó.'],
+    me:['Kì 2 rồi, mỗi ngày con làm một ít thôi cũng được, mẹ tin con mà.','Học xong nhớ ăn tối nha con iu, đừng để bụng đói mà giải toán.','Sáng dậy sớm đi học, mẹ thương lắm. Tối nay ngủ sớm nha con.']},
+ 3:{bo:['Sắp thi giữa kì rồi hả con? Cứ làm hết sức, còn lại để bố lo.','Làm bài thì đọc kĩ đề nha con, bố hồi xưa toàn mất điểm chỗ đó.','Học cả ngày mệt rồi, đứng dậy vươn vai cái đi con.'],
+    me:['Thi giữa kì đừng lo quá nha con iu, con ôn tới đâu mẹ mừng tới đó.','Đừng thức khuya quá nha con, mẹ xót lắm.','Hôm nay con đã cố gắng rồi, mẹ thấy mà. Giỏi lắm con iu!']},
+ 4:{bo:['Trời nóng rồi, nhớ uống nước nha con. Đầu mát thì giải toán mới nhanh.','Cuối kì gần tới rồi, có gì lo thì nói bố nghe, đừng giữ một mình.','Bố không giỏi toán, nhưng bố giỏi chờ con học xong rồi đi ăn khuya.'],
+    me:['Ôn từng chương một thôi con iu, đừng ôm hết một lúc mà mệt.','Con học bài đi, có đói thì gọi mẹ nha.','Mẹ không cần con đứng nhất, mẹ chỉ cần con không bỏ cuộc thôi.']},
+ 5:{bo:['Thi cuối kì cứ bình tĩnh mà làm nha con. Xong rồi bố con mình đi ăn một bữa.','Câu nào khó thì bỏ qua làm câu khác trước nha con, đừng cố với nó.','Một năm học sắp xong rồi. Bố tự hào về con lắm.'],
+    me:['Ngủ sớm để mai thi cho tỉnh táo nha con iu.','Soạn sẵn bút với máy tính chưa con? Xong rồi thì lên giường ngủ thôi.','Cả năm con đã cố gắng nhiều rồi, kết quả sao mẹ cũng thương.']},
+ 6:{bo:['Con nào thi thì cứ vững tâm, bố đứng chờ ngoài cổng. Con nào nghỉ hè thì ngủ cho đã nha!','Đề khó thì khó chung, con cứ làm hết phần mình là được.','Dù kết quả sao thì về nhà vẫn có cơm nóng với bố nha con.'],
+    me:['Mùa thi rồi, con cứ làm hết sức mình, còn lại có mẹ ở đây.','Mẹ không hỏi điểm đâu, mẹ chỉ hỏi con ăn gì chưa thôi.','Đi thi nhớ mang đủ giấy tờ nha con iu. Mẹ tin con!']},
+ 7:{bo:['Hè rồi, cho mắt nghỉ ngơi chút đi con. Đi đá banh hay đi biển với bố không?','Nghỉ hè mà vẫn mở toán ra coi, con nhà ai mà ngoan dữ vậy ta.','Chơi cho đã đi con, mỗi ngày nhớ để dành cho toán một chút là được.'],
+    me:['Hè này con ngủ bù đi, cả năm dậy sớm mẹ thương lắm.','Hè rảnh vô bếp nấu với mẹ một bữa nha con iu.','Con vui là mẹ vui rồi. Học một chút, chơi một chút nha.']},
+ 8:{bo:['Sắp vô năm học mới rồi, thiếu sách vở gì thì nói bố nha con.','Tập ngủ sớm lại dần đi con, kẻo hôm đầu đi học bố kêu không nổi.','Năm mới, lớp mới. Có gì bỡ ngỡ thì về kể bố nghe.'],
+    me:['Ôn lại bài cũ chút xíu nha con iu, vô học đỡ bỡ ngỡ.','Mới đó mà con lại lớn thêm một lớp rồi. Mẹ thương con nhiều.','Năm học mới mẹ chỉ mong con khoẻ và thích đi học thôi.']},
+ 9:{bo:['Đầu năm học rồi, chậm mà chắc nha con. Bài hôm nay đừng để qua ngày mai.','Đi học về có mệt không con? Uống miếng nước rồi hẵng học.','Có bạn mới chưa con? Bữa nào rủ về nhà chơi, bố mời.'],
+    me:['Năm học mới con cứ là chính mình nha, mẹ luôn ở phía con.','Chỗ nào chưa hiểu thì hỏi thầy cô liền nha con iu, đừng ngại.','Trời hay mưa, đi học nhớ mang áo mưa nha con.']},
+ 10:{bo:['Mưa gió vậy mà con vẫn đi học, bố thương lắm. Về nhớ lau khô tóc nha.','Sắp giữa kì rồi, tối nay làm một đề rồi nghỉ sớm nha con.','Học cả ngày có mệt không con? Mệt thì nghỉ chút, bố không nói gì đâu.'],
+    me:['Con học tới đâu rồi, có đói không? Nhớ ăn gì đó nha con iu.','Giữa kì cứ coi như một lần thử sức nha con, mẹ không la đâu.','Mỗi ngày con hiểu thêm một bài là mẹ vui rồi.']},
+ 11:{bo:['Giữa kì chưa như ý cũng không sao, còn cuối kì mà con. Bố con mình làm lại.','Tháng này có ngày Nhà giáo, nhớ cảm ơn thầy cô một câu nha con.','Bữa nay con cười nhiều không? Học thì học, vui vẫn phải vui nha.'],
+    me:['Bài kiểm tra bị sai thì mình coi lại chỗ sai nha con iu, lần sau là nhớ liền.','Trời trở lạnh rồi, mặc thêm áo nha con.','Con không cần giỏi liền đâu, hôm nay hơn hôm qua một chút là được.']},
+ 12:{bo:['Sắp thi cuối kì 1 rồi, học vừa sức thôi rồi ngủ sớm nha con.','Hôm nay học cả ngày có mệt không con? Nghỉ tay chút rồi học tiếp, bố đợi.','Vô phòng thi cứ hít sâu một cái rồi làm câu dễ trước nha con.'],
+    me:['Mùa thi con cực rồi. Xong bài thì ngủ sớm cho mẹ nha con iu.','Trời lạnh, học bài nhớ mang vớ vô nha con.','Cả học kì con đã cố gắng rồi, cứ bình tĩnh làm bài. Mẹ thương con!']}
+};
+function loiNhan(ai, luc=Date.now()){
+  const n = new Date(luc+7*36e5), th = n.getUTCMonth()+1, m1 = MUNG1[n.getUTCFullYear()];   // giờ Việt Nam
+  const tet = m1 ? Math.floor((n-Date.UTC(n.getUTCFullYear(),m1[0]-1,m1[1]))/864e5)+7 : -1;
+  const [nhom,ngay] = tet>=0 && tet<=13 ? ['tet',tet] : [th,n.getUTCDate()-1], ds = LOI_NHAN[nhom][ai];
+  return ds[ngay%ds.length];
+}
 const POSTS = [
- {id:'p1', n:'Thầy Minh Hoàng', c:'#2453d8', t:'2 giờ', x:'Mỗi ngày em chỉ cần nỗ lực hơn một ít, thì ngày em chạm tay đến thành công đang rất gần', l:128, m:14},
- {id:'p2', n:'Lan Anh · 12/5', c:'#f2522e', t:'5 giờ', x:'Hôm nay mình làm đề THPT QG luyện số 1 được 8,25 điểm 🎉 Phần trả lời ngắn vẫn còn sai 1 câu tích phân, ai có mẹo không?', l:86, m:21},
- {id:'p3', n:'Crush', c:'#141a27', t:'Hôm qua', x:'Câu hỏi nhanh: hàm số $y=x^3-3x$ có mấy điểm cực trị? Làm thử rồi hỏi tớ cách giải nếu cần nha.', l:203, m:47}
+ {id:'p1', n:'Thầy Minh Hoàng', c:'#2453d8', t:'2 giờ', x:'Bất kể ngày đêm khi cần cứ ib thầy nha, thầy luôn sẵn sàng giúp đỡ em ❤️', l:128, m:14},
+ {id:'p2', n:'Bố iu', a:'DAD', c:'#1f8a4c', t:'5 giờ', x:()=>loiNhan('bo'), l:86, m:21},
+ {id:'p3', n:'Mẹ iu', a:'MOM', c:'#d13c78', t:'Hôm qua', x:()=>loiNhan('me'), l:203, m:47}
 ];
 /* Trang đầu chỉ có các lối vào, không bày từng đề ra đây; đề nằm trong mục Kỳ thi. */
 const navIcon = k => $(`nav.tabs [data-go="${k}"] svg`).outerHTML;
@@ -1206,10 +1268,10 @@ function renderFeed(){
     <button class="btn" data-go="exams">Vào kỳ thi</button></div>
   <div class="loi">${LOI.map(l=>`<button class="card${l.rong?' rong':''}" ${l.go}><span class="bt" aria-hidden="true">${l.icon()}</span><span class="nm">${l.t}</span><span class="meta">${l.s}</span></button>`).join('')}</div>
   <div class="pc-box pc-side"><div data-ins="feed"></div>
-  <div class="card pc-tip"><div class="row">${BUDDY.replace('<svg','<svg style="width:34px;height:34px;flex:none"')}<div><div class="nm">Mẹo của Crush</div><div class="meta">Hôm nay</div></div></div>
-    <div class="tip">Làm xong phần trắc nghiệm thì quay lại câu khó sau, đừng để một câu ăn hết thời gian của cả đề.</div></div></div>
-  <div class="pc-box pc-posts">${POSTS.map(p=>`<div class="card post"><div class="row"><div class="av sm" style="background:${p.c}">${initials(p.n.split(' · ')[0])}</div><div><div class="nm">${p.n}</div><div class="meta">${p.t}</div></div></div>
-    <p>${p.x}</p>
+  <div class="card pc-tip"><div class="row">${BUDDY.replace('<svg','<svg style="width:34px;height:34px;flex:none"')}<div><div class="nm">Crush nhắc cậu</div><div class="meta">Hôm nay</div></div></div>
+    <div class="tip">Muốn đi thi không sai ngu, thì khi học phải nghe Thầy Hoàng giảng và siêng làm BTVN thật cẩn thận</div></div></div>
+  <div class="pc-box pc-posts">${POSTS.map(p=>`<div class="card post"><div class="row"><div class="av sm" style="background:${p.c}${p.a?';font-size:10px':''}">${p.a||initials(p.n)}</div><div><div class="nm">${p.n}</div><div class="meta">${p.t}</div></div></div>
+    <p>${typeof p.x==='function'?p.x():p.x}</p>
     <div class="stat"><span>👍 ${p.l+(liked[p.id]?1:0)}</span><span>${p.m} bình luận</span></div>
     <div class="acts"><button data-like="${p.id}" class="${liked[p.id]?'liked':''}">${ICON.like}Thích</button><button data-soon>${ICON.cmt}Bình luận</button><button data-sharesite>${ICON.share}Chia sẻ</button></div></div>`).join('')}</div>
   <p class="sample">Các bài đăng trên là bài mẫu để minh hoạ; tính năng đăng bài sắp có.</p>`;

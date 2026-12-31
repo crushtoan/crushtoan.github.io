@@ -1,7 +1,7 @@
 // Giúp "Thi Điểm Cao" cài được như app và mở được khi mất mạng.
 // Sửa đề trong index.html thì KHÔNG cần đụng tệp này: có mạng là app luôn lấy bản mới nhất.
 // Chỉ tăng số VERSION khi thêm/bớt tệp trong danh sách ASSETS.
-const VERSION = 'v43';
+const VERSION = 'v45';
 const CACHE = 'tdc-' + VERSION;
 const PAGE = '/';
 // Ở crushtoan.web.app thì lấy đề, phông chữ… từ địa chỉ cũ, vì chỗ mới chỉ cho tải 10 GB mỗi tháng. Địa chỉ cũ hỏng thì lấy tại chỗ.
@@ -58,6 +58,9 @@ const ASSETS = [
   '/may-tinh/tinh.js',
   '/may-tinh/may.js',
   '/may-tinh/may.css',
+  '/may-tinh/ibm-plex-mono-latin-500-normal.woff2',
+  '/may-tinh/ibm-plex-mono-vietnamese-500-normal.woff2',
+  '/may-tinh/ibm-plex-mono-latin-500-italic.woff2',
   '/de/tsa-1.json',
   '/de/tsa-2.json',
   '/de/tsa-3.json',
@@ -132,21 +135,37 @@ const ASSETS = [
   '/de/gk2-10-nth-2526.json',
   '/de/gk2-10-hv-2526.json',
   '/de/gk2-10-sn-2526.json',
+  '/de/gk2-10-ac-2425.json',
   '/de/gk2-11-pct-2526.json',
   '/de/gk2-11-qs-2526.json',
   '/de/gk2-11-nth-2526.json',
   '/de/gk2-11-hv-2526.json',
   '/de/gk2-11-sn-2526.json',
+  '/de/gk2-11-auc-2425.json',
+  '/de/gk2-12-pct-2526.json',
+  '/de/gk2-12-qs-2526.json',
+  '/de/gk2-12-nth-2526.json',
+  '/de/gk2-12-hv-2526.json',
+  '/de/gk2-12-sn-2526.json',
   '/de/ck2-10-pct-2526.json',
   '/de/ck2-10-qs-2526.json',
   '/de/ck2-10-nth-2526.json',
   '/de/ck2-10-sn-2526.json',
   '/de/ck2-10-ddt-2526.json',
+  '/de/ck2-10-qs-2425.json',
+  '/de/ck2-10-ltt-2425.json',
+  '/de/ck2-10-nhs-2425.json',
+  '/de/ck2-10-hn-2425.json',
   '/de/ck2-11-pct-2526.json',
   '/de/ck2-11-qs-2526.json',
   '/de/ck2-11-nth-2526.json',
   '/de/ck2-11-sn-2526.json',
   '/de/ck2-11-ddt-2526.json',
+  '/de/ck2-11-ppt-2425.json',
+  '/de/ck2-11-qs-2425.json',
+  '/de/ck2-11-ltt-2425.json',
+  '/de/ck2-11-nhs-2425.json',
+  '/de/ck2-11-ppt-2324.json',
   '/de/ck2-12-pct-2526.json',
   '/de/ck2-12-qs-2526.json',
   '/de/ck2-12-nth-2526.json',

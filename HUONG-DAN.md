@@ -13,8 +13,8 @@ Trong thư mục này có:
 | `de/vact-1.json` … `de/vact-6.json` | 6 đề luyện V-ACT (phần Toán học), chỉ tải khi học sinh bấm Làm bài |
 | `de/hsa-1.json` … `de/hsa-5.json` | 5 đề luyện HSA (Toán học và xử lí số liệu), chỉ tải khi học sinh bấm Làm bài |
 | `de/ct10-…json`, `de/ct11-…json`, `de/ct12-…json` | 52 đề cuối kì 1 chính thức của các trường, thêm 1 mã đề luyện thêm (Kiểm tra → Toán 10, 11, 12 → Cuối kì 1 → Các đề thi chính thức) |
-| `de/gk2-10-…json`, `de/gk2-11-…json` | 10 đề giữa kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11 → Giữa kì 2 → Các đề thi chính thức) |
-| `de/ck2-10-…json`, `de/ck2-11-…json`, `de/ck2-12-…json` | 14 đề cuối kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Cuối kì 2 → Các đề thi chính thức) |
+| `de/gk2-10-…json`, `de/gk2-11-…json`, `de/gk2-12-…json` | 17 đề giữa kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Giữa kì 2 → Các đề thi chính thức) |
+| `de/ck2-10-…json`, `de/ck2-11-…json`, `de/ck2-12-…json` | 23 đề cuối kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Cuối kì 2 → Các đề thi chính thức) |
 | `de/tn2025.json`, `de/tn2026.json`, `de/tn2026-l2.json` | 3 đề tốt nghiệp THPT chính thức (Kỳ thi → THPT → Đề thi chính thức các năm) |
 | `de/nghi-le-1.json` … `de/nghi-le-5.json` | 5 ngày nghỉ lễ cùng Toán, lớp 12 (Kỳ thi → THPT → 5 ngày nghỉ lễ cùng Toán). Mật mã ngày trước mở khoá ngày sau (tìm "Mật mã 5 ngày nghỉ lễ" trong `index.html`). Đổi đáp số câu trả lời ngắn thì mật mã phải giữ nguyên chữ |
 | `de/ts10-….json`, `de/hinh/` | 2 đề vào 10 Đà Nẵng (chỉ phần đề) và hình vẽ |
@@ -291,10 +291,13 @@ Trước khi vào thi, web báo luật. Rời trang lần 1 và lần 2 thì web
 
 Máy tính cầm tay của lớp thầy Minh Hoàng, chạy ngay trong web và chạy được khi mất mạng. Mở ở trang đầu, ở `/?muc=may-tinh`, hoặc bấm nút máy tính cạnh đồng hồ khi đang làm bài. Mở kiểu này không bị tính là rời trang thi.
 
-- Phím xếp theo thói quen dùng máy cầm tay có màn hình viết công thức. Mã, hình và tên đều tự làm, không lấy gì từ phần mềm của hãng nào.
-- `may-tinh/tinh.js` là phần tính, `may-tinh/may.js` là phím và màn hình, `may-tinh/may.css` là vỏ máy. Sửa một trong ba tệp thì tăng `MAY_BAN` trong `index.html`.
-- Các chế độ: tính toán, số phức, hệ đếm, ma trận, vectơ, thống kê, phân phối, bảng giá trị, phương trình và hệ, bất phương trình, hình học (Oxyz, thể tích). Thêm bài hình học thì thêm một dòng vào `HINH` trong `may.js`.
-- Cài đặt, biến nhớ và 30 phép tính gần nhất nằm trên máy của em (`localStorage`, tên `mh10`).
+- Phím, menu, từng màn hình và thứ tự bấm làm theo Flexio Fx799VN để học sinh quen tay cả hai máy. Mã, hình, tên và vỏ máy đều tự làm; không đưa mã, ảnh hay logo của hãng lên web.
+- `may-tinh/tinh.js` là phần tính, `may-tinh/may.js` là phím, menu và màn hình, `may-tinh/may.css` là vỏ máy. Sửa một trong ba tệp thì tăng `MAY_BAN` trong `index.html`.
+- 13 chế độ trong MENU: phép tính thường, số phức, hệ đếm, ma trận, vectơ, thống kê, số học (tập hợp, thừa số nguyên tố, ƯCLN, BCNN), bảng giá trị, phương trình và hệ, bất phương trình, đúng/sai, tỉ lệ thức, hình học. Tên và thứ tự ở `TEN_CHE`, việc mỗi chế độ làm ở `MO` trong `may.js`.
+- Bảng phím ở `P` trong `may.js`: mỗi dòng là chữ trên phím, chữ SHIFT, chữ ALPHA rồi việc phải làm.
+- Khác máy thật: có thêm trang chọn màu vỏ máy ở cuối SETUP, chạm được vào màn hình để chọn, và gõ được bằng bàn phím máy tính.
+- Chữ trên màn hình là IBM Plex Mono (giấy phép OFL). Thêm hay bớt tệp trong `may-tinh/` thì sửa `ASSETS` và tăng `VERSION` trong `sw.js`.
+- Cài đặt, biến nhớ và các phép tính gần đây nằm trên máy của em (`localStorage`, tên `mh10b` và `mh10bdl`).
 
 ## Tính điểm trung bình các môn
 

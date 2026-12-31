@@ -1,0 +1,558 @@
+{
+ "id": "gk2-12-qs-2526",
+ "kind": "gk",
+ "grade": 12,
+ "ki": 2,
+ "color": "#4d7c0f",
+ "title": "GK2 Toán 12 – THPT Quế Sơn 2025–2026",
+ "sub": "Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Quế Sơn, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án và hướng dẫn chấm theo bản của trường, đã tự giải lại và khớp toàn bộ. Lời giải chi tiết trình bày lại cho dễ đọc."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "gk2-12-qs-2526-tn1",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Nhận dạng phương trình không phải phương trình mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ phương trình nào sau đây <b>không</b> là phương trình tổng quát của mặt phẳng?",
+   "o": [
+    "$2x-y^2+3z+7=0.$",
+    "$x-2y+\\dfrac z5=0.$",
+    "${y+8z-6=0}.$",
+    "${x+99=0}.$"
+   ],
+   "a": 0,
+   "hint": "Phương trình mặt phẳng chỉ chứa $x, y, z$ ở bậc nhất.",
+   "steps": [
+    "A có $y^2$ nên không phải phương trình mặt phẳng.",
+    "B, C, D đều bậc nhất (D là mặt phẳng song song với $(Oyz)).$ Chọn **A**."
+   ],
+   "alt": "Hệ số phân số ($\\dfrac z5)$ hay thiếu biến vẫn là mặt phẳng. Đọc kĩ chữ \"không\"."
+  },
+  {
+   "id": "gk2-12-qs-2526-tn2",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Tìm điểm không thuộc mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho mặt phẳng $(Q)$ có phương trình $7x-43y-6z+264=0.$ Điểm nào trong các điểm sau <b>không</b> thuộc mặt phẳng $(Q)?$",
+   "o": [
+    "$B(7;7;2).$",
+    "$C(-1;5;7).$",
+    "$H(-7;5;0).$",
+    "$D(0;-1;-5).$"
+   ],
+   "a": 3,
+   "hint": "Thay toạ độ từng điểm, điểm cho kết quả khác 0 thì không thuộc $(Q).$",
+   "steps": [
+    "$B{:}$ $49-301-12+264=0;$ $C{:}$ $-7-215-42+264=0;$ $H{:}$ $-49-215+264=0.$",
+    "$D{:}$ $0+43+30+264=337\\ne0,$ nên $D∉(Q).$ Chọn **D**."
+   ],
+   "alt": "Chú ý dấu: $-43\\cdot(-1)=43,$ ${-6\\cdot(-5)=30}.$"
+  },
+  {
+   "id": "gk2-12-qs-2526-tn3",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Tính chất nguyên hàm: tìm khẳng định sai",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Khẳng định nào sau đây là <b>sai</b>?",
+   "o": [
+    "Nếu $F(x)$ và $G(x)$ đều là nguyên hàm của hàm số $f(x)$ thì ${G(x)=F(x)+C}.$",
+    "$\\int[f(x)\\cdot g(x)]\\,dx=\\int f(x)\\,dx\\cdot\\int g(x)\\,dx.$",
+    "$\\int kf(x)\\,dx=k\\int f(x)\\,dx$ ($k$ là hằng số và ${k\\ne0}).$",
+    "$\\int f'(x)\\,dx=f(x)+C.$"
+   ],
+   "a": 1,
+   "hint": "Nguyên hàm không có tính chất nhân.",
+   "steps": [
+    "A, C, D đúng.",
+    "B sai: ví dụ ${f=g=1}$ cho ${x+C}$ ở vế trái nhưng $x^2$ ở vế phải. Chọn **B**."
+   ],
+   "alt": "Đọc kĩ chữ \"sai\"."
+  },
+  {
+   "id": "gk2-12-qs-2526-tn4",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Mặt phẳng song song với mặt phẳng cho trước",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian với hệ toạ độ $Oxyz,$ cho mặt phẳng $(P)\\colon2x-3y+2z-15=0.$ Mặt phẳng $(Q)$ nào sau đây song song với $(P)?$",
+   "o": [
+    "$(Q)\\colon6x+9y-6z+5=0.$",
+    "$(Q)\\colon2x-3y+2z+15=0.$",
+    "$(Q)\\colon x+2y-3z-15=0.$",
+    "$(Q)\\colon4x-6y+4z-30=0.$"
+   ],
+   "a": 1,
+   "hint": "Hai mặt phẳng song song khi hệ số $x, y, z$ tỉ lệ nhưng hệ số tự do không cùng tỉ lệ.",
+   "steps": [
+    "B: $\\dfrac22=\\dfrac{-3}{-3}=\\dfrac22\\ne\\dfrac{15}{-15}$ nên ${(Q)\\parallel(P)}.$",
+    "D: $\\dfrac42=\\dfrac{-6}{-3}=\\dfrac42=\\dfrac{-30}{-15}=2$ nên trùng $(P);$ A, C không cùng phương. Chọn **B**."
+   ],
+   "alt": "Phương án D là bẫy: nhân 2 cả phương trình được chính $(P).$"
+  },
+  {
+   "id": "gk2-12-qs-2526-tn5",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Thể tích khối tròn xoay của y = cos x",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tính thể tích $V$ của khối tròn xoay được tạo thành khi quay hình phẳng $(H)$ được giới hạn bởi các đường ${y=\\cos x},$ trục $Ox$ và hai đường thẳng ${x=0},$ $x=\\dfracπ2$ xung quanh trục $Ox.$",
+   "o": [
+    "$V=π\\int_0^{\\fracπ2}\\cos x\\,dx.$",
+    "$V=\\int_0^{\\fracπ2}|\\cos x|\\,dx.$",
+    "$V=\\int_0^{\\fracπ2}\\cos^2x\\,dx.$",
+    "$V=π\\int_0^{\\fracπ2}\\cos^2x\\,dx.$"
+   ],
+   "a": 3,
+   "hint": "$V=π\\int_a^b f^2(x)\\,dx.$",
+   "steps": [
+    "$V=π\\int_0^{\\fracπ2}\\cos^2x\\,dx.$ Chọn **D**."
+   ],
+   "alt": "C thiếu $π,$ A thiếu bình phương, B là công thức diện tích."
+  },
+  {
+   "id": "gk2-12-qs-2526-tn6",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Tìm hàm số từ họ nguyên hàm",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Nếu $\\int f(x)\\,dx=2\\cos x-e^x+C$ thì $f(x)$ bằng",
+   "o": [
+    "${-2\\sin x+e^x}.$",
+    "${2\\cos x-e^x}.$",
+    "${2\\sin x-e^x}.$",
+    "${-2\\sin x-e^x}.$"
+   ],
+   "a": 3,
+   "hint": "$f(x)$ là đạo hàm của ${2\\cos x-e^x}.$",
+   "steps": [
+    "$f(x)=(2\\cos x-e^x)'=-2\\sin x-e^x.$ Chọn **D**."
+   ],
+   "alt": "Đạo hàm của $\\cos x$ là $-\\sin x;$ đạo hàm của $-e^x$ là $-e^x$ (A sai dấu)."
+  },
+  {
+   "id": "gk2-12-qs-2526-tn7",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Vectơ pháp tuyến cùng phương",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho mặt phẳng $(α)\\colon2x-3y-4z+1=0.$ Khi đó, một vectơ pháp tuyến của $(α)$ là",
+   "o": [
+    "${\\vec n=(2;-3;4)}.$",
+    "${\\vec n=(-2;3;4)}.$",
+    "${\\vec n=(-2;3;1)}.$",
+    "${\\vec n=(2;3;-4)}.$"
+   ],
+   "a": 1,
+   "hint": "Vectơ pháp tuyến là $(2;-3;-4)$ hoặc bất kì vectơ cùng phương (khác $\\vec0).$",
+   "steps": [
+    "$(-2;3;4)=-1\\cdot(2;-3;-4)$ nên là một vectơ pháp tuyến. Chọn **B**."
+   ],
+   "alt": "Không có phương án $(2;-3;-4);$ phải nhận ra vectơ đối. A, D chỉ đổi dấu một toạ độ nên không cùng phương."
+  },
+  {
+   "id": "gk2-12-qs-2526-tn8",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Diện tích giữa parabol và đường thẳng trên đoạn cho trước",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Diện tích hình phẳng giới hạn bởi các đường ${x=-1},$ ${x=2},$ ${y=3x}$ và ${y=x^2}$ được tính theo công thức nào dưới đây?",
+   "o": [
+    "$S=\\int_{-1}^2|x^2-3x|\\,dx.$",
+    "$S=\\int_{-1}^2|x^2+3x|\\,dx.$",
+    "$S=\\int_{-1}^3(3x-x^2)\\,dx.$",
+    "$S=\\int_{-1}^2(x^2-3x)\\,dx.$"
+   ],
+   "a": 0,
+   "hint": "$S=\\int_a^b|f(x)-g(x)|\\,dx$ với cận là hai đường thẳng đứng.",
+   "steps": [
+    "$S=\\int_{-1}^2|x^2-3x|\\,dx.$ Chọn **A**."
+   ],
+   "alt": "D bỏ trị tuyệt đối (sai vì ${x^2-3x}$ đổi dấu tại ${x=0});$ C lấy sai cận."
+  },
+  {
+   "id": "gk2-12-qs-2526-tn9",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân bằng hiệu giá trị nguyên hàm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Biết $F(x)$ là một nguyên hàm của $f(x)$ thoả mãn ${F(-3)=-1},$ ${F(1)=10}.$ Tính $\\int_{-3}^1 f(x)\\,dx.$",
+   "o": [
+    "$11.$",
+    "$-11.$",
+    "$9.$",
+    "$-10.$"
+   ],
+   "a": 0,
+   "hint": "$\\int_a^b f(x)\\,dx=F(b)-F(a).$",
+   "steps": [
+    "$\\int_{-3}^1 f(x)\\,dx=F(1)-F(-3)=10-(-1)=11.$ Chọn **A**."
+   ],
+   "alt": "Trừ ngược ra $-11;$ quên dấu của $-1$ ra 9."
+  },
+  {
+   "id": "gk2-12-qs-2526-tn10",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm cơ bản: tìm mệnh đề đúng",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Mệnh đề nào sau đây <b>đúng</b>?",
+   "o": [
+    "$\\int\\dfrac{dx}{\\sqrt x}=2\\sqrt x+C.$",
+    "$\\int2^x\\,dx=2^x\\cdot\\ln2+C.$",
+    "$\\int\\dfrac1{\\sin^2x}\\,dx=\\cot x+C.$",
+    "$\\int\\cos x\\,dx=-\\sin x+C.$"
+   ],
+   "a": 0,
+   "hint": "Kiểm tra từng phương án bằng đạo hàm.",
+   "steps": [
+    "$\\left(2\\sqrt x\\right)'=\\dfrac1{\\sqrt x}$ nên A đúng.",
+    "B: phải là $\\dfrac{2^x}{\\ln2};$ C: phải là $-\\cot x;$ D: phải là $\\sin x.$ Chọn **A**."
+   ],
+   "alt": "Câu này hỏi mệnh đề đúng (khác các câu hỏi \"sai\" trong đề)."
+  },
+  {
+   "id": "gk2-12-qs-2526-tn11",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của hàm bậc nhất",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tìm nguyên hàm ${\\int(2x-5)\\,dx}.$",
+   "o": [
+    "${4x+C}.$",
+    "${2+C}.$",
+    "${x^2-5x+C}.$",
+    "${2x^2-5+C}.$"
+   ],
+   "a": 2,
+   "hint": "$\\int x\\,dx=\\dfrac{x^2}2,$ ${\\int5\\,dx=5x}.$",
+   "steps": [
+    "$\\int(2x-5)\\,dx=x^2-5x+C.$ Chọn **C**."
+   ],
+   "alt": "B là đạo hàm của ${2x-5};$ D quên chia 2 và quên nhân $x$ cho hằng số."
+  },
+  {
+   "id": "gk2-12-qs-2526-tn12",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân trên hai đoạn liền kề",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $\\int_6^8 f(x)\\,dx=-2,$ $\\int_8^{17} f(x)\\,dx=-16.$ Tính $\\int_6^{17} f(x)\\,dx.$",
+   "o": [
+    "$32.$",
+    "$14.$",
+    "$-18.$",
+    "$-14.$"
+   ],
+   "a": 2,
+   "hint": "$\\int_6^{17} f(x)\\,dx=\\int_6^8 f(x)\\,dx+\\int_8^{17} f(x)\\,dx.$",
+   "steps": [
+    "$\\int_6^{17} f(x)\\,dx=-2+(-16)=-18.$ Chọn **C**."
+   ],
+   "alt": "Nhân thay vì cộng ra 32; trừ ra $-14$ hoặc $14.$"
+  },
+  {
+   "id": "gk2-12-qs-2526-ds1",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Hình chóp trong Oxyz: mặt phẳng đoạn chắn, khoảng cách, mặt phẳng song song",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho hình chóp $S.ABCD$ có $S(0;0;5),$ $ABCD$ là hình chữ nhật với ${A\\equiv O(0;0;0)},$ $B(4;0;0),$ $D(0;8;0).$",
+   "fig": "<svg viewBox=\"0 0 290 236\" width=\"290\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"98\" y1=\"40\" x2=\"98\" y2=\"142\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"98\" y1=\"142\" x2=\"44\" y2=\"198\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"98\" y1=\"142\" x2=\"236\" y2=\"142\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"44\" y1=\"198\" x2=\"236\" y2=\"142\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"98\" y1=\"40\" x2=\"44\" y2=\"198\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"98\" y1=\"40\" x2=\"182\" y2=\"198\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"98\" y1=\"40\" x2=\"236\" y2=\"142\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"44\" y1=\"198\" x2=\"182\" y2=\"198\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"182\" y1=\"198\" x2=\"236\" y2=\"142\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"98\" cy=\"40\" r=\"2.6\" fill=\"currentColor\"/><text x=\"110\" y=\"41.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"44\" cy=\"198\" r=\"2.6\" fill=\"currentColor\"/><text x=\"31\" y=\"198.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"182\" cy=\"198\" r=\"2.6\" fill=\"currentColor\"/><text x=\"186\" y=\"220.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"236\" cy=\"142\" r=\"2.6\" fill=\"currentColor\"/><text x=\"240\" y=\"134.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><path d=\"M98 8 L101.4 17 L94.6 17Z\" fill=\"currentColor\"/><line x1=\"98\" y1=\"40\" x2=\"98\" y2=\"17\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M284 142 L275 145.4 L275 138.6Z\" fill=\"currentColor\"/><line x1=\"236\" y1=\"142\" x2=\"275\" y2=\"142\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M18 225 L21.8 216.2 L26.7 220.9Z\" fill=\"currentColor\"/><line x1=\"44\" y1=\"198\" x2=\"24.2\" y2=\"218.5\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"98\" cy=\"142\" r=\"2.6\" fill=\"currentColor\"/><text x=\"92\" y=\"137\" text-anchor=\"end\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><text x=\"104\" y=\"158\" text-anchor=\"start\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><text x=\"87\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">z</text><text x=\"278\" y=\"160\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"32\" y=\"228\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text></svg>",
+   "figAlt": "Hình chóp S.ABCD trong hệ trục Oxyz: S trên trục Oz, A trùng gốc O, B trên trục Ox (vẽ chéo xuống bên trái), D trên trục Oy (bên phải), C là đỉnh còn lại của hình chữ nhật đáy. Các cạnh khuất SA, AD, AB, BD vẽ nét đứt; SB, SC, SD, BC, CD nét liền.",
+   "s": [
+    {
+     "x": "Phương trình mặt phẳng $(SBD)$ là $\\dfrac x4+\\dfrac y8+\\dfrac z5=1.$",
+     "a": true,
+     "why": "$B(4;0;0),$ $D(0;8;0),$ $S(0;0;5)$ nằm trên ba trục nên dùng phương trình đoạn chắn."
+    },
+    {
+     "x": "Mặt phẳng $(ABCD)$ có vectơ pháp tuyến là ${\\vec n=(0;0;10)}.$",
+     "a": true,
+     "why": "$(ABCD)$ là mặt phẳng $(Oxy),$ có vectơ pháp tuyến $(0;0;1),$ và $(0;0;10)$ cùng phương với nó."
+    },
+    {
+     "x": "Khoảng cách từ điểm $C$ đến mặt phẳng $(SBD)$ (làm tròn đến hàng đơn vị) là 3.",
+     "a": true,
+     "why": "$C(4;8;0);$ $(SBD)\\colon10x+5y+8z-40=0.$ $d=\\dfrac{|40+40-40|}{\\sqrt{100+25+64}}=\\dfrac{40}{\\sqrt{189}}\\approx2{,}91\\approx3.$"
+    },
+    {
+     "x": "Mặt phẳng đi qua điểm $C$ và song song với mặt phẳng $(SBD)$ có phương trình là $8x+3y+4z+80=0.$",
+     "a": false,
+     "why": "Mặt phẳng cần tìm: $10x+5y+8z+d=0,$ qua $C{:}$ ${40+40+d=0},$ ${d=-80}{:}$ $10x+5y+8z-80=0.$"
+    }
+   ],
+   "hint": "Toạ độ $C=B+D-A=(4;8;0).$ Nhân phương trình đoạn chắn với 40 để có hệ số nguyên.",
+   "alt": "Ý d: vectơ pháp tuyến $(8;3;4)$ không cùng phương với $(10;5;8).$ Ý c: tính đúng đến $2{,}91$ rồi mới làm tròn."
+  },
+  {
+   "id": "gk2-12-qs-2526-ds2",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Diện tích hình phẳng giữa đồ thị bậc ba và parabol; thể tích khối tròn xoay",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hai hàm số $y=f(x)=x^3-3x^2+2$ và $y=g(x)=-x^2+x.$ Gọi $S$ là diện tích hình phẳng giới hạn bởi hai đồ thị của $f(x)$ và $g(x);$ với $S$ bao gồm hai phần $S_1,$ $S_2$ như hình dưới. Xét tính đúng sai của các mệnh đề sau:",
+   "fig": "<svg viewBox=\"0 0 300 262\" width=\"300\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M64 198 L66.2 180.6 L68.4 164.4 L70.6 149.3 L72.8 135.3 L75 122.4 L77.2 110.5 L79.4 99.7 L81.6 89.8 L83.8 81 L86 73 L88.2 65.9 L90.4 59.8 L92.6 54.4 L94.8 49.9 L97 46.1 L99.2 43.1 L101.4 40.8 L103.6 39.2 L105.8 38.3 L108 38 L110.2 38.3 L112.4 39.2 L114.6 40.6 L116.8 42.5 L119 44.9 L121.2 47.7 L123.4 51 L125.6 54.6 L127.8 58.7 L130 63 L132.2 67.6 L134.4 72.6 L136.6 77.7 L138.8 83.1 L141 88.6 L143.2 94.3 L145.4 100.1 L147.6 106 L149.8 112 L152 118 L152 118 L149.8 116.1 L147.6 114.4 L145.4 112.9 L143.2 111.6 L141 110.5 L138.8 109.6 L136.6 108.9 L134.4 108.4 L132.2 108.1 L130 108 L127.8 108.1 L125.6 108.4 L123.4 108.9 L121.2 109.6 L119 110.5 L116.8 111.6 L114.6 112.9 L112.4 114.4 L110.2 116.1 L108 118 L105.8 120.1 L103.6 122.4 L101.4 124.9 L99.2 127.6 L97 130.5 L94.8 133.6 L92.6 136.9 L90.4 140.4 L88.2 144.1 L86 148 L83.8 152.1 L81.6 156.4 L79.4 160.9 L77.2 165.6 L75 170.5 L72.8 175.6 L70.6 180.9 L68.4 186.4 L66.2 192.1 L64 198Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.2\"/><path d=\"M152 118 L153.1 121 L154.2 124 L155.3 127 L156.4 130 L157.5 132.9 L158.6 135.9 L159.7 138.8 L160.8 141.7 L161.9 144.5 L163 147.4 L164.1 150.2 L165.2 152.9 L166.3 155.6 L167.4 158.3 L168.5 160.9 L169.6 163.4 L170.7 165.9 L171.8 168.4 L172.9 170.7 L174 173 L175.1 175.2 L176.2 177.3 L177.3 179.4 L178.4 181.4 L179.5 183.2 L180.6 185 L181.7 186.7 L182.8 188.3 L183.9 189.8 L185 191.1 L186.1 192.4 L187.2 193.5 L188.3 194.5 L189.4 195.4 L190.5 196.2 L191.6 196.8 L192.7 197.3 L193.8 197.7 L194.9 197.9 L196 198 L196 198 L194.9 195 L193.8 192.1 L192.7 189.2 L191.6 186.4 L190.5 183.6 L189.4 180.9 L188.3 178.2 L187.2 175.6 L186.1 173 L185 170.5 L183.9 168 L182.8 165.6 L181.7 163.2 L180.6 160.9 L179.5 158.6 L178.4 156.4 L177.3 154.2 L176.2 152.1 L175.1 150 L174 148 L172.9 146 L171.8 144.1 L170.7 142.2 L169.6 140.4 L168.5 138.6 L167.4 136.9 L166.3 135.2 L165.2 133.6 L164.1 132 L163 130.5 L161.9 129 L160.8 127.6 L159.7 126.2 L158.6 124.9 L157.5 123.6 L156.4 122.4 L155.3 121.2 L154.2 120.1 L153.1 119 L152 118Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.2\"/><line x1=\"64\" y1=\"118\" x2=\"64\" y2=\"198\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"196\" y1=\"118\" x2=\"196\" y2=\"198\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M279.6 118 L270.6 121.4 L270.6 114.6Z\" fill=\"currentColor\"/><line x1=\"24.4\" y1=\"118\" x2=\"270.6\" y2=\"118\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M108 6 L111.4 15 L104.6 15Z\" fill=\"currentColor\"/><line x1=\"108\" y1=\"250\" x2=\"108\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"275.6\" y=\"135\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"96\" y=\"15\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"117\" y=\"133\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M50.8 237.6 L53.4 229.1 L56.1 220.9 L58.7 213 L61.4 205.3 L64 198 L66.6 190.9 L69.3 184.2 L71.9 177.7 L74.6 171.5 L77.2 165.6 L79.8 160 L82.5 154.7 L85.1 149.6 L87.8 144.9 L90.4 140.4 L93 136.2 L95.7 132.3 L98.3 128.7 L101 125.4 L103.6 122.4 L106.2 119.7 L108.9 117.2 L111.5 115.1 L114.2 113.2 L116.8 111.6 L119.4 110.3 L122.1 109.3 L124.7 108.6 L127.4 108.1 L130 108 L132.6 108.1 L135.3 108.6 L137.9 109.3 L140.6 110.3 L143.2 111.6 L145.8 113.2 L148.5 115.1 L151.1 117.2 L153.8 119.7 L156.4 122.4 L159 125.4 L161.7 128.7 L164.3 132.3 L167 136.2 L169.6 140.4 L172.2 144.9 L174.9 149.6 L177.5 154.7 L180.2 160 L182.8 165.6 L185.4 171.5 L188.1 177.7 L190.7 184.2 L193.4 190.9 L196 198 L198.6 205.3 L201.3 213 L203.9 220.9 L206.6 229.1 L209.2 237.6\" fill=\"none\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"2.2\"/><path d=\"M59.2 240.6 L62.3 212.6 L65.4 187.1 L68.5 163.9 L71.6 143 L74.7 124.2 L77.8 107.6 L80.9 93 L84 80.3 L87.1 69.4 L90.2 60.3 L93.3 52.9 L96.4 47.1 L99.5 42.8 L102.6 39.9 L105.7 38.3 L108.8 38 L111.9 38.9 L115 40.9 L118.1 43.8 L121.2 47.7 L124.3 52.4 L127.4 57.9 L130.5 64 L133.6 70.8 L136.7 78 L139.8 85.6 L142.9 93.6 L146 101.8 L149.1 110.2 L152.2 118.6 L155.3 127 L158.4 135.4 L161.5 143.6 L164.6 151.5 L167.7 159.1 L170.8 166.2 L173.9 172.9 L177 178.9 L180.1 184.3 L183.2 188.9 L186.3 192.6 L189.4 195.5 L192.5 197.3 L195.6 198 L198.8 197.5 L201.9 195.8 L205 192.7 L208.1 188.2 L211.2 182.1 L214.3 174.5 L217.4 165.1 L220.5 154 L223.6 141.1 L226.7 126.2 L229.8 109.2 L232.9 90.2 L236 69 L239.1 45.5 L242.2 19.6 L245.3 -8.7\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><circle cx=\"152\" cy=\"118\" r=\"1.8\" fill=\"currentColor\"/><circle cx=\"196\" cy=\"118\" r=\"1.8\" fill=\"currentColor\"/><circle cx=\"240\" cy=\"118\" r=\"1.8\" fill=\"currentColor\"/><circle cx=\"108\" cy=\"38\" r=\"1.8\" fill=\"currentColor\"/><circle cx=\"108\" cy=\"78\" r=\"1.8\" fill=\"currentColor\"/><circle cx=\"108\" cy=\"158\" r=\"1.8\" fill=\"currentColor\"/><circle cx=\"108\" cy=\"198\" r=\"1.8\" fill=\"currentColor\"/><text x=\"55\" y=\"112\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"160\" y=\"112\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"196\" y=\"111\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"249\" y=\"134\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"100\" y=\"35\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"115\" y=\"83\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"115\" y=\"163\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"115\" y=\"203\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−2</text><text x=\"135.3\" y=\"48\" text-anchor=\"start\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y = f(x)</text><text x=\"195.1\" y=\"242\" text-anchor=\"end\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y = g(x)</text><text x=\"50.8\" y=\"60\" text-anchor=\"middle\" font-size=\"17\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S<tspan font-size=\"70%\" dy=\"4\">1</tspan><tspan dy=\"-4\">&#8203;</tspan></text><path d=\"M89.5 88 L82.5 85.3 L86.1 81.3Z\" fill=\"currentColor\"/><line x1=\"60.5\" y1=\"62\" x2=\"84.3\" y2=\"83.3\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"227.7\" y=\"188\" text-anchor=\"middle\" font-size=\"17\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S<tspan font-size=\"70%\" dy=\"4\">2</tspan><tspan dy=\"-4\">&#8203;</tspan></text><path d=\"M177.5 166 L185 166.1 L183 171.1Z\" fill=\"currentColor\"/><line x1=\"218\" y1=\"182\" x2=\"184\" y2=\"168.6\" stroke=\"currentColor\" stroke-width=\"1.1\"/></svg>",
+   "figAlt": "Đồ thị y = x³ − 3x² + 2 (màu xanh) và y = −x² + x (màu đỏ) cắt nhau tại x = −1, x = 1, x = 2. Phần S1 (tô màu, có nhãn S1) nằm giữa hai đồ thị trên [−1; 1], đường bậc ba ở trên, đỉnh của nó tại (0; 2). Phần S2 (nhãn S2) nằm giữa hai đồ thị trên [1; 2], đường bậc ba ở dưới. Trục hoành ghi −1, O, 1, 2, 3; trục tung ghi 2, 1, −1, −2.",
+   "s": [
+    {
+     "x": "Diện tích phần hình phẳng $S_1=\\dfrac83.$",
+     "a": true,
+     "why": "$f(x)-g(x)=x^3-2x^2-x+2=(x-2)(x-1)(x+1)\\ge0$ trên $[-1;1].$ $S_1=\\int_{-1}^1(x^3-2x^2-x+2)\\,dx=\\int_{-1}^1(-2x^2+2)\\,dx=-\\dfrac43+4=\\dfrac83$ (phần bậc lẻ triệt tiêu)."
+    },
+    {
+     "x": "Diện tích phần hình phẳng $S$ được tính theo công thức $\\int_{-1}^2(x^3-2x^2-x+2)\\,dx.$",
+     "a": false,
+     "why": "Trên $[1;2]$ hiệu âm, nên phải là $\\int_{-1}^2|x^3-2x^2-x+2|\\,dx;$ công thức đã cho bằng ${S_1-S_2}.$"
+    },
+    {
+     "x": "Khi quay hình phẳng giới hạn bởi đồ thị của $g(x),$ trục $Ox$ và hai đường thẳng ${x=1},$ ${x=3}$ quanh trục $Ox$ ta được khối tròn xoay có thể tích $V=\\dfrac{31}{30}.$",
+     "a": false,
+     "why": "$V=π\\int_1^3(x-x^2)^2\\,dx=π\\left(\\dfrac{x^5}5-\\dfrac{x^4}2+\\dfrac{x^3}3\\right)\\Big|_1^3=π\\left(\\dfrac{171}{10}-\\dfrac1{30}\\right)=\\dfrac{256π}{15}.$"
+    },
+    {
+     "x": "Diện tích hình phẳng giới hạn bởi đồ thị của $f(x),$ trục hoành và hai đường thẳng ${x=-1},$ ${x=1}$ bằng $\\dfrac52.$",
+     "a": true,
+     "why": "$f(x)=(x-1)(x^2-2x-2)$ đổi dấu tại ${x_0=1-\\sqrt3}$ trong $[-1;1].$ Với $F(x)=\\dfrac{x^4}4-x^3+2x{:}$ $F(-1)=-\\dfrac34,$ ${F(x_0)=-1},$ $F(1)=\\dfrac54.$ $S=[F(-1)-F(x_0)]+[F(1)-F(x_0)]=\\dfrac14+\\dfrac94=\\dfrac52.$"
+    }
+   ],
+   "hint": "Tìm giao điểm bằng cách phân tích $f(x)-g(x)=(x-2)(x^2-1);$ diện tích trên mỗi đoạn lấy trị tuyệt đối.",
+   "alt": "Ý c: thể tích phải có $π.$ Ý d: $f$ đổi dấu tại ${1-\\sqrt3\\approx-0{,}73}$ (không nhìn thấy rõ trên hình), không lấy thẳng $\\int_{-1}^1 f(x)\\,dx=2.$"
+  },
+  {
+   "id": "gk2-12-qs-2526-tln1",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Hệ số của nguyên hàm (x + 1)²",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Biết nguyên hàm của hàm số ${f(x)=(x+1)^2}$ có dạng $ax^3+bx^2+cx+C.$ Hãy tính ${3a+b+c}.$",
+   "a": 3,
+   "hint": "Khai triển $(x+1)^2=x^2+2x+1$ rồi lấy nguyên hàm từng số hạng.",
+   "steps": [
+    "$\\int(x^2+2x+1)\\,dx=\\dfrac{x^3}3+x^2+x+C.$",
+    "$a=\\dfrac13,$ ${b=1},$ ${c=1}{:}$ $3a+b+c=1+1+1=3.$"
+   ],
+   "alt": "Cách khác: $\\dfrac{(x+1)^3}3=\\dfrac{x^3}3+x^2+x+\\dfrac13,$ hằng số $\\dfrac13$ gộp vào $C$ nên $a, b, c$ không đổi."
+  },
+  {
+   "id": "gk2-12-qs-2526-tln2",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Độ cao lớn nhất của viên đạn bắn thẳng đứng",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một viên đạn được bắn thẳng đứng lên trên từ mặt đất. Giả sử tại thời điểm $t$ giây (coi ${t=0}$ là thời điểm viên đạn được bắn lên), vận tốc của nó được cho bởi ${v(t)=25-9{,}8t}$ (m/s). Độ cao của viên đạn (tính từ mặt đất) đạt giá trị lớn nhất là bao nhiêu? (làm tròn kết quả đến chữ số thập phân thứ nhất của mét).",
+   "a": 31.9,
+   "hint": "Độ cao lớn nhất khi vận tốc bằng 0; độ cao là tích phân của vận tốc từ 0 đến thời điểm đó.",
+   "steps": [
+    "$v(t)=0\\Leftrightarrow t=\\dfrac{25}{9{,}8}.$",
+    "$h=\\int_0^{\\frac{25}{9{,}8}}(25-9{,}8t)\\,dt=\\left(25t-4{,}9t^2\\right)\\Big|_0^{\\frac{25}{9{,}8}}=\\dfrac{25^2}{2\\cdot9{,}8}=\\dfrac{625}{19{,}6}\\approx31{,}9$ (m)."
+   ],
+   "alt": "Không làm tròn $t$ sớm: ${t\\approx2{,}55}$ s cho ${h\\approx31{,}88}\\ \\mathrm{m}.$"
+  },
+  {
+   "id": "gk2-12-qs-2526-tln3",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Độ dày mái nhà: khoảng cách hai mặt phẳng song song",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Khi gắn hệ trục toạ độ $Oxyz$ (đơn vị trên mỗi trục toạ độ là decimet) vào một ngôi nhà 1 tầng, người ta thấy rằng mặt trên và mặt dưới của mái nhà thuộc các mặt phẳng vuông góc với trục $Oz.$ Biết rằng các vị trí $A(3;6;18),$ $D(6;9;20)$ lần lượt thuộc mặt dưới, mặt trên của mái nhà. Độ dày của mái nhà được tính bằng khoảng cách giữa mặt trên và mặt dưới của mái nhà đó. Hãy cho biết độ dày của mái nhà đó là bao nhiêu decimet?",
+   "a": 2,
+   "hint": "Mặt phẳng vuông góc với $Oz$ có dạng ${z=c}.$",
+   "steps": [
+    "Mặt dưới ${z=18}$ (qua $A),$ mặt trên ${z=20}$ (qua $D).$",
+    "Khoảng cách giữa hai mặt phẳng song song này là ${20-18=2}$ (dm)."
+   ],
+   "alt": "Không tính độ dài ${AD=\\sqrt{9+9+4}}{:}$ $A$ và $D$ không nằm trên cùng một đường vuông góc với mái."
+  },
+  {
+   "id": "gk2-12-qs-2526-tln4",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Tổng chi phí từ chi phí cận biên",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Tại một nhà máy, gọi $C(x)$ là tổng chi phí (tính theo triệu đồng) để sản xuất $x$ tấn sản phẩm $Z$ trong một tháng. Khi đó, đạo hàm $C'(x),$ gọi là chi phí cận biên, cho biết tốc độ tăng tổng chi phí theo lượng sản phẩm được sản xuất. Giả sử chi phí cận biên (tính theo triệu đồng trên tấn) của nhà máy được ước lượng bởi công thức $C'(x)=7-0{,}08x+0{,}00034x^2$ với ${0\\le x\\le88}.$ Biết rằng ${C(0)=27}$ triệu đồng, gọi là chi phí cố định. Tính tổng chi phí khi nhà máy sản xuất 82 tấn sản phẩm $Z$ trong tháng (kết quả làm tròn đến hàng đơn vị).",
+   "a": 395,
+   "hint": "$C(82)=C(0)+\\int_0^{82}C'(x)\\,dx.$",
+   "steps": [
+    "$C(x)=27+7x-0{,}04x^2+\\dfrac{0{,}00034}3x^3.$",
+    "$C(82)=27+574-268{,}96+62{,}49\\approx394{,}53\\approx395$ (triệu đồng)."
+   ],
+   "alt": "Đừng quên chi phí cố định 27; ${82^3=551368}.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "gk2-12-qs-2526-tl1",
+   "t": "tl",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Quãng đường ô tô phanh: vận tốc bậc nhất",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Một ô tô đang chạy với vận tốc 18 m/s thì người lái đạp phanh. Sau khi đạp phanh, ô tô chuyển động chậm dần đều với vận tốc $v(t)=-36t+18$ (m/s), trong đó thời gian tính bằng giây. Hỏi từ lúc đạp phanh đến khi dừng hẳn, ô tô còn di chuyển bao nhiêu mét?",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "4,5 m",
+     "steps": [
+      "Xe dừng khi $v(t)=0\\Rightarrow t=0{,}5$ (s).",
+      "Quãng đường ô tô đi được: $S=\\int_0^{0{,}5}(-36t+18)\\,dt.$",
+      "$=\\left(-18t^2+18t\\right)\\Big|_0^{0{,}5}=-4{,}5+9=4{,}5$ (m)."
+     ],
+     "cham": [
+      0.5,
+      0.25,
+      0.25
+     ],
+     "dapSo": 4.5,
+     "donVi": null
+    }
+   ],
+   "hint": "Tìm thời điểm dừng (${v=0}),$ quãng đường là tích phân của vận tốc từ lúc phanh đến lúc dừng.",
+   "alt": "Cách kiểm tra: chuyển động chậm dần đều, quãng đường $=\\dfrac{v_0\\cdot t}2=\\dfrac{18\\cdot0{,}5}2=4{,}5.$"
+  },
+  {
+   "id": "gk2-12-qs-2526-tl2",
+   "t": "tl",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Thể tích khối nón sinh bởi tam giác vuông quay quanh Ox",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Tính thể tích của khối tròn xoay khi quay quanh trục $Ox$ tam giác $OAB$ vuông tại $A$ trong mặt phẳng $Oxy$ với cạnh góc vuông $OA$ thuộc trục $Ox.$ Biết ${OA=4}$ và điểm $B$ thuộc đường thẳng ${y=2x}.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$V=\\dfrac{256π}3$",
+     "steps": [
+      "Cạnh $OB$ nằm trên đường thẳng ${y=2x},$ $A(4;0),$ $B(4;8).$ Thể tích: $V=π\\int_0^4(2x)^2\\,dx.$",
+      "$=π\\cdot\\dfrac{4x^3}3\\Big|_0^4=\\dfrac{256π}3.$"
+     ],
+     "cham": [
+      0.5,
+      0.5
+     ],
+     "dapSo": 268.0826,
+     "donVi": null
+    }
+   ],
+   "hint": "Quay tam giác vuông quanh cạnh $OA$ được khối nón; viết bằng tích phân với hàm ${y=2x}$ trên $[0;4].$",
+   "alt": "Kiểm tra bằng công thức khối nón: $V=\\dfrac13π\\cdot8^2\\cdot4=\\dfrac{256π}3.$"
+  },
+  {
+   "id": "gk2-12-qs-2526-tl3",
+   "t": "tl",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Phương trình mặt phẳng qua ba điểm",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Trong không gian với hệ toạ độ $Oxyz,$ viết phương trình mặt phẳng $(P)$ đi qua ba điểm $A(0;0;1),$ $B(4;0;0),$ $C(1;1;0).$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$x+3y+4z-4=0$",
+     "steps": [
+      "${\\overrightarrow{AB}=(4;0;-1)}.$",
+      "${\\overrightarrow{AC}=(1;1;-1)}.$",
+      "$\\vec n=\\big[\\overrightarrow{AB},\\overrightarrow{AC}\\big]=(1;3;4).$",
+      "Phương trình tổng quát: $1(x-0)+3(y-0)+4(z-1)=0\\Leftrightarrow x+3y+4z-4=0.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Vectơ pháp tuyến của mặt phẳng qua ba điểm là tích có hướng của hai vectơ nối các điểm.",
+   "alt": "Kiểm tra: $B{:}$ ${4+0+0-4=0};$ $C{:}$ ${1+3+0-4=0}.$"
+  }
+ ],
+ "luuY": "Tờ đề in phần đúng sai \"4,0 điểm\" (tổng cả đề thành 12 điểm); hướng dẫn chấm cho phần này 2 điểm (mỗi câu 1 điểm), tổng đủ 10, nên lấy theo hướng dẫn chấm."
+}
