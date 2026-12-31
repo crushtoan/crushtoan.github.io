@@ -1,0 +1,619 @@
+{
+ "id": "ck2-12-pct-2526",
+ "kind": "ck",
+ "grade": 12,
+ "ki": 2,
+ "color": "#7c3aed",
+ "title": "CK2 Toán 12 – THPT Phan Châu Trinh 2025–2026",
+ "sub": "Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng",
+ "min": 90,
+ "n": 19,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Phan Châu Trinh, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án theo hướng dẫn chấm của trường, đã tự giải lại và khớp toàn bộ. Lời giải trình bày lại cho dễ đọc."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 4,
+  "tln": 1.5,
+  "tl": 1.5
+ },
+ "qs": [
+  {
+   "id": "ck2-12-pct-2526-tn1",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B17",
+   "tenDang": "Bán kính mặt cầu biết tâm và một điểm thuộc mặt cầu",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ mặt cầu tâm $M(1;2;-1)$ đi qua điểm $N(2;1;0)$ có bán kính bằng",
+   "o": [
+    "${R=\\sqrt3}.$",
+    "${R=3}.$",
+    "${R=\\sqrt5}.$",
+    "${R=5}.$"
+   ],
+   "a": 0,
+   "hint": "Bán kính là độ dài đoạn nối tâm với một điểm nằm trên mặt cầu.",
+   "steps": [
+    "${\\overrightarrow{MN}=(1;-1;1)}.$",
+    "$R=MN=\\sqrt{1^2+(-1)^2+1^2}=\\sqrt3.$ Chọn **A**."
+   ],
+   "alt": "Phương án B là $R^2,$ quên lấy căn."
+  },
+  {
+   "id": "ck2-12-pct-2526-tn2",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Phương trình mặt phẳng theo đoạn chắn khi biết trọng tâm",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ mặt phẳng cắt các trục $Ox,$ $Oy,$ $Oz$ lần lượt tại các điểm $A,$ $B,$ $C$ sao cho $G(1;-1;-2)$ là trọng tâm của tam giác $ABC$ có phương trình là",
+   "o": [
+    "$\\dfrac x1-\\dfrac y1-\\dfrac z2=1.$",
+    "$x-y-2z-6=0.$",
+    "$\\dfrac x3-\\dfrac y3-\\dfrac z6=1.$",
+    "$2x-2y-z+6=0.$"
+   ],
+   "a": 2,
+   "hint": "Đặt $A(a;0;0),$ $B(0;b;0),$ $C(0;0;c)$ rồi dùng công thức toạ độ trọng tâm.",
+   "steps": [
+    "$G$ là trọng tâm nên $\\dfrac a3=1,$ $\\dfrac b3=-1,$ $\\dfrac c3=-2,$ tức là ${a=3},$ ${b=-3},$ ${c=-6}.$",
+    "Phương trình đoạn chắn: $\\dfrac x3+\\dfrac y{-3}+\\dfrac z{-6}=1,$ tức là $\\dfrac x3-\\dfrac y3-\\dfrac z6=1.$ Chọn **C**."
+   ],
+   "alt": "Phương án A lấy luôn toạ độ của $G$ làm đoạn chắn, quên nhân 3."
+  },
+  {
+   "id": "ck2-12-pct-2526-tn3",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Vị trí tương đối của hai đường thẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ vị trí tương đối giữa hai đường thẳng $(d_1)\\colon\\begin{cases}x=2-2t\\\\y=2+t\\\\z=-1-t\\end{cases}$ và $(d_2)\\colon\\dfrac{x-2}2=\\dfrac{y-1}1=\\dfrac{z+1}1$ là",
+   "o": [
+    "Chéo nhau.",
+    "Song song.",
+    "Trùng nhau.",
+    "Cắt nhau."
+   ],
+   "a": 3,
+   "hint": "So sánh hai vectơ chỉ phương trước, rồi giải hệ tìm giao điểm.",
+   "steps": [
+    "$\\vec u_1=(-2;1;-1),$ ${\\vec u_2=(2;1;1)}$ không cùng phương nên hai đường thẳng cắt nhau hoặc chéo nhau.",
+    "Điểm của $d_2{:}$ $(2+2s;\\ 1+s;\\ -1+s).$ Giải ${2-2t=2+2s},$ ${2+t=1+s},$ $-1-t=-1+s.$",
+    "Phương trình đầu và cuối cho ${s=-t},$ thay vào phương trình giữa: ${2+t=1-t}$ nên $t=-\\dfrac12,$ $s=\\dfrac12.$",
+    "Ba phương trình đều thoả, hai đường thẳng cắt nhau tại $(3;\\dfrac32;-\\dfrac12).$ Chọn **D**."
+   ],
+   "alt": "Hai vectơ chỉ phương có hai toạ độ đối nhau, một toạ độ bằng nhau nên không cùng phương. Đừng vội kết luận chéo nhau khi chưa giải hệ."
+  },
+  {
+   "id": "ck2-12-pct-2526-tn4",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B16",
+   "tenDang": "Góc giữa đường thẳng và mặt phẳng toạ độ",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ góc giữa đường thẳng $(d)\\colon\\begin{cases}x=2-2t\\\\y=1+2t\\\\z=1\\end{cases}$ và mặt phẳng $(Oyz)$ bằng",
+   "o": [
+    "$45^\\circ.$",
+    "$135^\\circ.$",
+    "$58{,}5^\\circ.$",
+    "$121{,}5^\\circ.$"
+   ],
+   "a": 0,
+   "hint": "$\\sin(d,(P))=\\dfrac{|\\vec u\\cdot\\vec n|}{|\\vec u|\\cdot|\\vec n|},$ mặt phẳng $(Oyz)$ có vectơ pháp tuyến ${\\vec i=(1;0;0)}.$",
+   "steps": [
+    "${\\vec u=(-2;2;0)},$ ${\\vec n=(1;0;0)}.$",
+    "$\\sinφ=\\dfrac{|-2|}{\\sqrt8\\cdot1}=\\dfrac{\\sqrt2}2$ nên ${φ=45^\\circ}.$ Chọn **A**."
+   ],
+   "alt": "Góc giữa đường thẳng và mặt phẳng luôn từ $0^\\circ$ đến $90^\\circ,$ loại ngay B và D."
+  },
+  {
+   "id": "ck2-12-pct-2526-tn5",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Vectơ chỉ phương từ phương trình chính tắc",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ toạ độ một vectơ chỉ phương của đường thẳng $(d)\\colon\\dfrac{x+1}2=\\dfrac{y+2}1=\\dfrac{z-1}{-1}$ là",
+   "o": [
+    "$\\vec u(-2;-1;1).$",
+    "$\\vec u(2;1;0).$",
+    "$\\vec u(2;-1;-1).$",
+    "$\\vec u(-2;-1;-1).$"
+   ],
+   "a": 0,
+   "hint": "Vectơ chỉ phương đọc ở các mẫu số; mọi vectơ cùng phương với nó cũng là vectơ chỉ phương.",
+   "steps": [
+    "Từ các mẫu số: $(2;1;-1)$ là một vectơ chỉ phương.",
+    "$(-2;-1;1)=-(2;1;-1)$ cũng là vectơ chỉ phương. Chọn **A**."
+   ],
+   "alt": "Đề không có $(2;1;-1)$ nên phải nhận ra vectơ đối của nó. Phương án C và D chỉ đổi dấu một phần."
+  },
+  {
+   "id": "ck2-12-pct-2526-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B17",
+   "tenDang": "Phương trình mặt cầu biết tâm và bán kính",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ phương trình mặt cầu tâm $I(1;-2;-1),$ bán kính ${R=3}$ có phương trình là",
+   "o": [
+    "${(x-1)^2}+{(y+2)^2}+{(z-1)^2}=9.$",
+    "${(x-1)^2}+{(y+2)^2}+{(z+1)^2}=3.$",
+    "${(x-1)^2}+{(y+2)^2}+{(z-1)^2}=3.$",
+    "${(x-1)^2}+{(y+2)^2}+{(z+1)^2}=9.$"
+   ],
+   "a": 3,
+   "hint": "Mặt cầu tâm $I(a;b;c)$ bán kính $R{:}$ ${(x-a)^2}+{(y-b)^2}+{(z-c)^2}=R^2.$",
+   "steps": [
+    "Thay ${a=1},$ ${b=-2},$ ${c=-1},$ ${R^2=9}{:}$ ${(x-1)^2}+{(y+2)^2}+{(z+1)^2}=9.$ Chọn **D**."
+   ],
+   "alt": "Hai bẫy: vế phải là $R^2$ chứ không phải $R$ (B), và toạ độ âm đổi thành dấu cộng (A)."
+  },
+  {
+   "id": "ck2-12-pct-2526-tn7",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "12B19",
+   "tenDang": "Công thức xác suất toàn phần",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hai biến cố $A,$ $B$ thoả mãn ${P(A)=0{,}1};$ ${P(B|A)=0{,}5};$ ${P(B|\\overline A)=0{,}4}.$ Khi đó $P(B)$ bằng",
+   "o": [
+    "$0{,}05.$",
+    "$0{,}41.$",
+    "$0{,}36.$",
+    "$0{,}018.$"
+   ],
+   "a": 1,
+   "hint": "$P(B)=P(A)\\cdot P(B|A)+P(\\overline A)\\cdot P(B|\\overline A).$",
+   "steps": [
+    "$P(\\overline A)=1-0{,}1=0{,}9.$",
+    "$P(B)=0{,}1\\cdot0{,}5+0{,}9\\cdot0{,}4=0{,}05+0{,}36=0{,}41.$ Chọn **B**."
+   ],
+   "alt": "Phương án A và C chỉ là một trong hai số hạng của công thức."
+  },
+  {
+   "id": "ck2-12-pct-2526-tn8",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "12B18",
+   "tenDang": "Xác suất có điều kiện từ tỉ lệ phần trăm",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một công ty bảo hiểm thống kê cho biết có $64\\%$ số người mua bảo hiểm ô tô là phụ nữ và có $40\\%$ số người mua bảo hiểm ô tô là phụ nữ trên 48 tuổi. Biết người mua bảo hiểm ô tô là phụ nữ, xác suất người đó trên 48 tuổi là",
+   "o": [
+    "$0{,}256.$",
+    "$0{,}5625.$",
+    "$0{,}625.$",
+    "$0{,}9.$"
+   ],
+   "a": 2,
+   "hint": "Gọi $A{:}$ người mua là phụ nữ, $B{:}$ người mua trên 48 tuổi. Đề cho $P(A)$ và $P(AB).$",
+   "steps": [
+    "${P(A)=0{,}64},$ ${P(AB)=0{,}4}.$",
+    "$P(B|A)=\\dfrac{P(AB)}{P(A)}=\\dfrac{0{,}4}{0{,}64}=0{,}625.$ Chọn **C**."
+   ],
+   "alt": "$40\\%$ là tỉ lệ trên tổng số người mua, tức là $P(AB),$ không phải $P(B|A).$ Phương án A là tích $0{,}64\\cdot0{,}4.$"
+  },
+  {
+   "id": "ck2-12-pct-2526-tn9",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Tính chất của nguyên hàm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ liên tục trên khoảng $K$ và có nguyên hàm là $F(x).$ Chọn khẳng định đúng.",
+   "o": [
+    "$\\int f'(x)\\,dx=F(x).$",
+    "$\\Big[\\int f(x)\\,dx\\Big]'=F(x).$",
+    "$\\Big[\\int f(x)\\,dx\\Big]'=f(x).$",
+    "$\\int f(x)\\,dx=F'(x).$"
+   ],
+   "a": 2,
+   "hint": "Đạo hàm của một nguyên hàm là hàm số dưới dấu tích phân.",
+   "steps": [
+    "$\\int f(x)\\,dx=F(x)+C$ nên $\\Big[\\int f(x)\\,dx\\Big]'=F'(x)=f(x).$ Chọn **C**."
+   ],
+   "alt": "A sai vì $\\int f'(x)\\,dx=f(x)+C.$ D sai vì ${F'(x)=f(x)},$ không phải $\\int f(x)\\,dx.$"
+  },
+  {
+   "id": "ck2-12-pct-2526-tn10",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Quãng đường từ vận tốc chậm dần đều",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một chiếc xe chuyển động chậm dần đều với vận tốc ${v(t)=18-2t}$ (m/s). Quãng đường mà xe di chuyển được từ thời điểm ${t=0}$ đến khi xe dừng lại là",
+   "o": [
+    "81 m.",
+    "72 m.",
+    "80 m.",
+    "64 m."
+   ],
+   "a": 0,
+   "hint": "Tìm lúc xe dừng (${v=0}),$ rồi tích phân vận tốc từ $0$ đến lúc đó.",
+   "steps": [
+    "Xe dừng khi ${18-2t=0},$ tức là ${t=9}$ (s).",
+    "$s=\\int_0^9(18-2t)\\,dt=(18t-t^2)\\Big|_0^9=162-81=81$ (m). Chọn **A**."
+   ],
+   "alt": "Kiểm tra nhanh: đồ thị $v(t)$ là tam giác cạnh đáy 9, chiều cao 18, diện tích $\\dfrac12\\cdot9\\cdot18=81.$"
+  },
+  {
+   "id": "ck2-12-pct-2526-tn11",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Diện tích hình phẳng giữa hai parabol",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Diện tích hình phẳng giới hạn bởi đồ thị các hàm số ${y=x^2-2x},$ ${y=-x^2+4x}$ và hai đường thẳng ${x=-1},$ ${x=4}$ là",
+   "o": [
+    "$-\\dfrac53.$",
+    "$\\dfrac{49}3.$",
+    "$9.$",
+    "$\\dfrac53.$"
+   ],
+   "a": 1,
+   "hint": "$S=\\int_{-1}^4|f(x)-g(x)|\\,dx.$ Tìm chỗ hiệu đổi dấu rồi chia đoạn.",
+   "steps": [
+    "$f(x)-g(x)=2x^2-6x=2x(x-3),$ đổi dấu tại ${x=0}$ và ${x=3}.$",
+    "Một nguyên hàm của ${2x^2-6x}$ là $F(x)=\\dfrac23x^3-3x^2{:}$ $F(-1)=-\\dfrac{11}3,$ ${F(0)=0},$ ${F(3)=-9},$ $F(4)=-\\dfrac{16}3.$",
+    "$S=\\dfrac{11}3+9+\\dfrac{11}3=\\dfrac{49}3.$ Chọn **B**."
+   ],
+   "alt": "Bỏ trị tuyệt đối mà tích phân thẳng trên $[-1;4]$ được $-\\dfrac53$ (A), diện tích không thể âm."
+  },
+  {
+   "id": "ck2-12-pct-2526-tn12",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Thể tích khối tròn xoay quanh trục hoành",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình phẳng $(S)$ giới hạn bởi đồ thị hàm số ${y=\\sqrt{x+1}},$ trục hoành và hai đường thẳng ${x=1},$ ${x=3}.$ Thể tích khối tròn xoay sinh ra khi $(S)$ quay quanh $Ox$ là",
+   "o": [
+    "$\\dfrac{16-4\\sqrt2}3π.$",
+    "$6.$",
+    "$\\dfrac{16-4\\sqrt2}3.$",
+    "$6π.$"
+   ],
+   "a": 3,
+   "hint": "$V=π\\int_a^b f^2(x)\\,dx.$",
+   "steps": [
+    "$V=π\\int_1^3(x+1)\\,dx=π\\Big(\\dfrac{x^2}2+x\\Big)\\Big|_1^3=π(7{,}5-1{,}5)=6π.$ Chọn **D**."
+   ],
+   "alt": "Phương án A và C quên bình phương $f(x);$ B quên nhân $π.$"
+  },
+  {
+   "id": "ck2-12-pct-2526-ds1",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Nguyên hàm, tích phân và diện tích từ đạo hàm",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ thoả mãn ${f'(x)=e^x-2},$ ${∀x\\in\\mathbb{R}}.$",
+   "s": [
+    {
+     "x": "$\\int f'(x)\\,dx=e^x-2x+C.$",
+     "a": true,
+     "why": "Nguyên hàm của ${e^x-2}$ là ${e^x-2x+C}.$"
+    },
+    {
+     "x": "Khi ${f(0)=2}$ thì $f(x)=e^x-2x+2.$",
+     "a": false,
+     "why": "$f(x)=e^x-2x+C,$ ${f(0)=1+C=2}$ nên ${C=1}{:}$ $f(x)=e^x-2x+1.$ Lưu ý ${e^0=1}.$"
+    },
+    {
+     "x": "$\\int_0^2 f(x)\\,dx=e^2-4.$",
+     "a": false,
+     "why": "$\\int_0^2(e^x-2x+1)\\,dx=(e^x-x^2+x)\\Big|_0^2=(e^2-2)-1=e^2-3.$"
+    },
+    {
+     "x": "Diện tích hình phẳng giới hạn bởi đồ thị của các đường ${y=f'(x)},$ ${y=x^2+e^x-6},$ ${x=-2},$ ${x=0}$ bằng $\\dfrac{29}3.$",
+     "a": false,
+     "why": "Hiệu hai hàm là $(x^2+e^x-6)-(e^x-2)=x^2-4\\le0$ trên $[-2;0]$ nên $S=\\int_{-2}^0(4-x^2)\\,dx=8-\\dfrac83=\\dfrac{16}3.$"
+    }
+   ],
+   "hint": "Tìm $f(x)$ từ điều kiện ban đầu trước, rồi mới tính tích phân.",
+   "alt": "Ý d: $e^x$ triệt tiêu khi lấy hiệu, chỉ còn ${x^2-4}.$"
+  },
+  {
+   "id": "ck2-12-pct-2526-ds2",
+   "t": "tf",
+   "topic": "Xác suất",
+   "dang": "12B19",
+   "tenDang": "Xác suất toàn phần và Bayes: đái tháo đường và tăng huyết áp",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Tại Việt Nam, theo thống kê có $11\\%$ dân số trong độ tuổi từ 20 – 79 tuổi bị bệnh đái tháo đường. Thực tế cho thấy, đái tháo đường thường liên quan đến bệnh tăng huyết áp: trong số những người từ 20 – 79 tuổi bị đái tháo đường có $80\\%$ người bị bệnh tăng huyết áp, còn trong số những người từ 20 – 79 tuổi không bị đái tháo đường tỉ lệ tăng huyết áp là $47\\%.$ Chọn ngẫu nhiên một người để kiểm tra.",
+   "s": [
+    {
+     "x": "Xác suất người được chọn không bị đái tháo đường là $0{,}89.$",
+     "a": true,
+     "why": "${1-0{,}11=0{,}89}.$"
+    },
+    {
+     "x": "Xác suất người được chọn không bị tăng huyết áp biết rằng người đó bị đái tháo đường là $0{,}2.$",
+     "a": true,
+     "why": "${1-0{,}8=0{,}2}.$"
+    },
+    {
+     "x": "Xác suất người được chọn bị tăng huyết áp là $0{,}266.$",
+     "a": false,
+     "why": "$P(H)=0{,}11\\cdot0{,}8+0{,}89\\cdot0{,}47=0{,}088+0{,}4183=0{,}5063.$"
+    },
+    {
+     "x": "Xác suất người được chọn bị đái tháo đường biết rằng người đó bị tăng huyết áp (làm tròn đến hàng phần trăm) là $0{,}17.$",
+     "a": true,
+     "why": "$P(D|H)=\\dfrac{0{,}088}{0{,}5063}\\approx0{,}174\\approx0{,}17.$"
+    }
+   ],
+   "hint": "Gọi $D{:}$ bị đái tháo đường, $H{:}$ bị tăng huyết áp. Đề cho $P(D),$ $P(H|D),$ $P(H|\\overline D).$",
+   "alt": "Ý d hỏi ngược chiều so với dữ kiện nên dùng công thức Bayes, mẫu số là $P(H)$ ở ý c."
+  },
+  {
+   "id": "ck2-12-pct-2526-ds3",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Mặt phẳng qua ba điểm trên ba trục và trực tâm",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho ba điểm $A(2;0;0),$ $B(0;-1;0),$ $C(0;0;5).$",
+   "s": [
+    {
+     "x": "Phương trình mặt phẳng $(ABC)$ là $\\dfrac x2-\\dfrac y1+\\dfrac z5=0.$",
+     "a": false,
+     "why": "Phương trình đoạn chắn có vế phải bằng $1{:}$ $\\dfrac x2-\\dfrac y1+\\dfrac z5=1.$ Mặt phẳng ghi trong đề đi qua $O,$ không qua $A.$"
+    },
+    {
+     "x": "Gọi $(P)$ là mặt phẳng thay đổi luôn đi qua $AC.$ Khoảng cách lớn nhất từ điểm $O$ đến mặt phẳng $(P)$ bằng $\\dfrac{10\\sqrt{29}}{29}.$",
+     "a": true,
+     "why": "$d(O,(P))\\le d(O,AC).$ ${\\overrightarrow{AO}=(-2;0;0)},$ ${\\overrightarrow{AC}=(-2;0;5)},$ $\\big[\\overrightarrow{AO},\\overrightarrow{AC}\\big]=(0;10;0)$ nên $d(O,AC)=\\dfrac{10}{\\sqrt{29}}=\\dfrac{10\\sqrt{29}}{29}.$"
+    },
+    {
+     "x": "Gọi $H$ là trực tâm tam giác $ABC.$ Khi đó đường thẳng $OH$ đi qua điểm $M\\Big(1;-2;\\dfrac25\\Big).$",
+     "a": true,
+     "why": "$OA,$ $OB,$ $OC$ đôi một vuông góc nên ${OH\\perp(ABC)}.$ $OH$ có vectơ chỉ phương $(5;-10;2),$ và $\\overrightarrow{OM}=\\dfrac15(5;-10;2)$ nên ${M\\in OH}.$"
+    },
+    {
+     "x": "Mặt cầu đi qua 4 điểm $O,$ $A,$ $B,$ $C$ có bán kính bằng $\\dfrac{\\sqrt{30}}4.$",
+     "a": false,
+     "why": "Tâm là $\\Big(1;-\\dfrac12;\\dfrac52\\Big),$ bán kính $R=\\dfrac12\\sqrt{2^2+1^2+5^2}=\\dfrac{\\sqrt{30}}2.$"
+    }
+   ],
+   "hint": "$O,$ $A,$ $B,$ $C$ là bốn đỉnh của một góc tam diện vuông: trực tâm, mặt cầu ngoại tiếp đều có công thức nhanh.",
+   "alt": "Ý b: mặt phẳng quay quanh $AC$ thì khoảng cách từ $O$ lớn nhất bằng khoảng cách từ $O$ đến đường thẳng $AC,$ đạt khi $(P)$ vuông góc với đường vuông góc chung."
+  },
+  {
+   "id": "ck2-12-pct-2526-ds4",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12B17",
+   "tenDang": "Mặt cầu tiếp xúc mặt phẳng và qua hai điểm cố định",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Trong một trò chơi điện tử, người chơi điều khiển một \"Quả cầu năng lượng\" bảo vệ có dạng mặt cầu $(S)$ có bán kính thay đổi. Lõi hệ thống yêu cầu quả cầu này phải thoả mãn đồng thời hai điều kiện: mặt ngoài của quả cầu luôn tiếp xúc với một bức tường năng lượng phẳng $(P)\\colon x+y-2z=0,$ đồng thời mặt cầu luôn đi qua hai điểm cảm biến cố định $M(-1;-1;2),$ $N(1;1;2).$ Gọi $I$ là tâm mặt cầu và $D$ là tiếp điểm của mặt cầu $(S)$ với mặt phẳng $(P).$",
+   "fig": "<svg viewBox=\"0 0 330 180\" width=\"330\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 161.8 L102.2 76 L314.1 76 L221.9 159.8Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.09\" stroke=\"currentColor\" stroke-width=\"1.4\"/><ellipse cx=\"186.1\" cy=\"111.8\" rx=\"46\" ry=\"9\" fill=\"currentColor\" fill-opacity=\"0.13\"/><circle cx=\"161.1\" cy=\"67.7\" r=\"53.8\" fill=\"var(--card,#fff)\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"161.1\" cy=\"67.7\" r=\"53.8\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.16\" stroke=\"currentColor\" stroke-width=\"1.6\"/><ellipse cx=\"161.1\" cy=\"67.7\" rx=\"53.8\" ry=\"16.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.9\"/><line x1=\"46.1\" y1=\"156.4\" x2=\"90.1\" y2=\"128.5\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"90.1\" y1=\"128.5\" x2=\"126.6\" y2=\"107.4\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"126.6\" y1=\"107.4\" x2=\"212.3\" y2=\"51\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"212.3\" y1=\"51\" x2=\"263.7\" y2=\"18.5\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"161.1\" y1=\"67.7\" x2=\"161.1\" y2=\"121.4\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"161.1\" y1=\"67.7\" x2=\"126.6\" y2=\"107.4\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"161.1\" y1=\"67.7\" x2=\"212.3\" y2=\"51\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"90.1\" y1=\"128.5\" x2=\"161.1\" y2=\"121.4\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><circle cx=\"161.1\" cy=\"67.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"157.1\" y=\"62\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">I</text><circle cx=\"161.1\" cy=\"121.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"163.1\" y=\"140.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"126.6\" cy=\"107.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"111.6\" y=\"108.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><circle cx=\"212.3\" cy=\"51\" r=\"2.6\" fill=\"currentColor\"/><text x=\"225.3\" y=\"64.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">N</text><circle cx=\"90.1\" cy=\"128.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"96.1\" y=\"146.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">E</text><text x=\"207.6\" y=\"155.5\" text-anchor=\"middle\" font-size=\"14\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">(P)</text></svg>",
+   "figAlt": "Hình minh hoạ: quả cầu tâm I nằm trên mặt phẳng (P), tiếp xúc (P) tại D. Đường thẳng đi qua hai điểm M, N trên mặt cầu, kéo dài cắt (P) tại E (đoạn ngoài mặt cầu vẽ nét đứt).",
+   "s": [
+    {
+     "x": "${\\overrightarrow{MN}=(2;2;0)}.$",
+     "a": true,
+     "why": "$\\overrightarrow{MN}=(1+1;\\ 1+1;\\ 2-2)=(2;2;0).$"
+    },
+    {
+     "x": "Đường thẳng $MN$ cắt bức tường năng lượng $(P)$ tại điểm $E(2;2;2).$",
+     "a": true,
+     "why": "$MN\\colon(-1+2t;\\ -1+2t;\\ 2).$ Thay vào $(P){:}$ ${4t-2-4=0}$ nên $t=\\dfrac32,$ $E(2;2;2).$"
+    },
+    {
+     "x": "Trong suốt quá trình di chuyển, tâm $I$ của quả cầu năng lượng luôn thuộc mặt phẳng ${(α)\\colon x+y=0}.$",
+     "a": true,
+     "why": "${IM=IN}$ nên $I$ thuộc mặt phẳng trung trực của $MN{:}$ qua trung điểm $(0;0;2),$ pháp tuyến $(1;1;0),$ tức là ${x+y=0}.$"
+    },
+    {
+     "x": "Tâm $I$ của quả cầu năng lượng di chuyển trên một đường cong có diện tích bằng $3π\\sqrt6.$",
+     "a": false,
+     "why": "$ED^2=EM\\cdot EN=3\\sqrt2\\cdot\\sqrt2=6$ nên $D$ chạy trên đường tròn tâm $E,$ bán kính $\\sqrt6$ trong $(P),$ hình tròn này có diện tích $6π.$ $I$ là giao của đường thẳng qua $D$ vuông góc với $(P)$ và mặt phẳng $(α),$ nên $I$ chạy trên một elip. Elip này là hình chiếu của đường tròn theo phương ${\\vec n=(1;1;-2)}$ lên $(α),$ diện tích gấp $\\dfrac{|\\vec n|}{\\sqrt2}=\\sqrt3$ lần, bằng $6\\sqrt3π.$ Cả hai số đều khác $3π\\sqrt6.$"
+    }
+   ],
+   "hint": "Ý b là chìa khoá: $E$ nằm ngoài mặt cầu nên phương tích ${ED^2=EM\\cdot EN}.$",
+   "alt": "$EM=\\sqrt{9+9}=3\\sqrt2,$ $EN=\\sqrt{1+1}=\\sqrt2.$ Đường tròn quỹ tích của $D$ có chu vi $2π\\sqrt6,$ diện tích $6π;$ không có số nào bằng $3π\\sqrt6.$"
+  },
+  {
+   "id": "ck2-12-pct-2526-tln1",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân đọc từ đồ thị và nguyên hàm",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ liên tục có đồ thị như hình dưới. Biết ${F'(x)=f(x)},$ ${∀x\\in[-2;5]}$ và $\\int_{-2}^2 f(x)\\,dx=\\dfrac{29}5.$ Tính ${F(5)-F(-2)}.$",
+   "fig": "<svg viewBox=\"0 0 330 190\" width=\"330\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"48\" y1=\"150\" x2=\"48\" y2=\"78\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"120\" y1=\"78\" x2=\"48\" y2=\"78\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"192\" y1=\"150\" x2=\"192\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"120\" y1=\"42\" x2=\"192\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"300\" y1=\"150\" x2=\"300\" y2=\"114\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"120\" y1=\"114\" x2=\"300\" y2=\"114\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M325.2 150 L316.2 153.4 L316.2 146.6Z\" fill=\"currentColor\"/><line x1=\"15.6\" y1=\"150\" x2=\"316.2\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M120 13.2 L123.4 22.2 L116.6 22.2Z\" fill=\"currentColor\"/><line x1=\"120\" y1=\"178.8\" x2=\"120\" y2=\"22.2\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"321.2\" y=\"167\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"108\" y=\"22.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"129\" y=\"165\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M48 78 L48.9 80.9 L49.7 83.6 L50.6 86.2 L51.4 88.7 L52.3 91 L53.2 93.2 L54 95.3 L54.9 97.3 L55.7 99.2 L56.6 100.9 L57.4 102.6 L58.3 104.1 L59.2 105.5 L60 106.8 L60.9 108 L61.7 109 L62.6 110 L63.5 110.8 L64.3 111.6 L65.2 112.2 L66 112.8 L66.9 113.2 L67.7 113.6 L68.6 113.8 L69.5 114 L70.3 114 L70.3 114 L72.1 113.8 L74 113.2 L75.8 112.3 L77.6 111.1 L79.5 109.6 L81.3 107.9 L83.1 105.9 L84.9 103.8 L86.8 101.5 L88.6 99 L90.4 96.5 L92.3 93.9 L94.1 91.3 L95.9 88.7 L97.7 86.1 L99.6 83.6 L101.4 81.2 L103.2 78.9 L105 76.7 L106.9 74.8 L108.7 73 L110.5 71.5 L112.4 70.3 L114.2 69.4 L116 68.8 L117.8 68.6 L117.8 68.6 L119.8 68.9 L121.7 69.8 L123.7 71.1 L125.6 72.9 L127.5 75 L129.5 77.6 L131.4 80.5 L133.3 83.6 L135.3 87 L137.2 90.5 L139.2 94.2 L141.1 97.9 L143 101.8 L145 105.6 L146.9 109.3 L148.9 113 L150.8 116.6 L152.7 119.9 L154.7 123.1 L156.6 125.9 L158.5 128.5 L160.5 130.7 L162.4 132.4 L164.4 133.8 L166.3 134.6 L168.2 134.9 L168.2 134.9 L169.2 134.7 L170.1 134.4 L171 133.7 L171.9 132.8 L172.8 131.6 L173.7 130.1 L174.6 128.4 L175.6 126.4 L176.5 124.1 L177.4 121.5 L178.3 118.7 L179.2 115.6 L180.1 112.2 L181 108.5 L181.9 104.6 L182.9 100.3 L183.8 95.8 L184.7 91 L185.6 85.9 L186.5 80.5 L187.4 74.8 L188.3 68.9 L189.3 62.6 L190.2 56 L191.1 49.2 L192 42 L300 114\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><text x=\"48\" y=\"166\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−2</text><text x=\"192\" y=\"166\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"300\" y=\"166\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">5</text><text x=\"113\" y=\"47\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"113\" y=\"119\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"126\" y=\"89\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text></svg>",
+   "figAlt": "Đồ thị y = f(x) trên đoạn [−2; 5]: từ điểm (−2; 2) cong xuống tới tung độ 1, lên tới khoảng 2,3 gần trục tung, xuống tới khoảng 0,4 rồi lên điểm (2; 3). Trên [2; 5] là đoạn thẳng từ (2; 3) xuống (5; 1). Có nét đứt dóng các điểm (−2; 2), (2; 3), (5; 1) về hai trục.",
+   "a": 11.8,
+   "hint": "$F(5)-F(-2)=\\int_{-2}^5 f(x)\\,dx,$ tách thành hai đoạn $[-2;2]$ và $[2;5].$",
+   "steps": [
+    "$F(5)-F(-2)=\\int_{-2}^2 f(x)\\,dx+\\int_2^5 f(x)\\,dx.$",
+    "Trên $[2;5],$ đồ thị là đoạn thẳng từ $(2;3)$ đến $(5;1),$ nằm trên trục hoành, nên tích phân bằng diện tích hình thang: $\\dfrac{(3+1)\\cdot3}2=6.$",
+    "$F(5)-F(-2)=5{,}8+6=11{,}8.$"
+   ],
+   "alt": "Phần đường cong trên $[-2;2]$ không cần đọc, đề đã cho tích phân bằng $\\dfrac{29}5=5{,}8.$"
+  },
+  {
+   "id": "ck2-12-pct-2526-tln2",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B17",
+   "tenDang": "Bán kính vùng phủ sóng radar từ thời gian bay qua",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Trong hệ trục toạ độ $Oxyz$ (đơn vị trên các trục là kilomet), một trạm radar được đặt tại điểm $I(1;2;3)$ và có vùng hoạt động được giới hạn bởi một mặt cầu tâm $I,$ bán kính $R.$ Một chiếc máy bay xuất phát từ điểm $A(-5;-3;1),$ chuyển động thẳng đều với vận tốc không đổi 720 km/h và theo hướng vectơ $\\vec u(1;1;0).$ Biết rằng khoảng thời gian máy bay di chuyển trong vùng phủ sóng của radar là 20 giây. Tính bán kính $R$ của vùng phủ sóng đó (đơn vị kilomet, làm tròn kết quả đến hàng phần trăm).",
+   "a": 2.92,
+   "hint": "Đoạn đường bay trong vùng phủ sóng là một dây cung của mặt cầu. Biết độ dài dây và khoảng cách từ tâm đến đường bay thì tính được $R.$",
+   "steps": [
+    "720 km/h ${=0{,}2}$ km/s nên trong 20 giây máy bay bay được 4 km: dây cung dài 4 km.",
+    "${\\overrightarrow{AI}=(6;5;2)},$ $\\big[\\overrightarrow{AI},\\vec u\\big]=(-2;2;1)$ có độ dài $3,$ nên $d(I,AB)=\\dfrac3{\\sqrt2}.$",
+    "$R^2=d^2+\\Big(\\dfrac42\\Big)^2=\\dfrac92+4=8{,}5$ nên ${R=\\sqrt{8{,}5}\\approx2{,}92}$ (km)."
+   ],
+   "alt": "Nhớ đổi 720 km/h ra km/s (chia 3600). Dùng nửa dây cung (2 km), không phải cả dây."
+  },
+  {
+   "id": "ck2-12-pct-2526-tln3",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "12B19",
+   "tenDang": "Công thức Bayes: xét nghiệm dương tính",
+   "mang": "Xác suất",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Giả sử có một loại bệnh mà tỉ lệ người mắc bệnh là $0{,}015\\%.$ Nếu một người mắc bệnh thì xác suất xét nghiệm cho kết quả dương tính là $95\\%,$ nếu một người không mắc bệnh thì xác suất cho kết quả dương tính là $3\\%.$ Khi một người xét nghiệm có kết quả dương tính thì khả năng mắc bệnh của người đó là $a.$ Giá trị $1000a$ (làm tròn đến hàng phần trăm) bằng bao nhiêu?",
+   "a": 4.73,
+   "hint": "Gọi $B{:}$ mắc bệnh, $D{:}$ dương tính. Cần $P(B|D).$",
+   "steps": [
+    "${P(B)=0{,}00015},$ $P(D)=0{,}00015\\cdot0{,}95+0{,}99985\\cdot0{,}03=0{,}0001425+0{,}0299955=0{,}030138.$",
+    "$a=P(B|D)=\\dfrac{0{,}0001425}{0{,}030138}\\approx0{,}0047283.$",
+    "${1000a\\approx4{,}73}.$"
+   ],
+   "alt": "$0{,}015\\%=0{,}00015,$ không phải $0{,}015.$ Dù xét nghiệm khá chính xác, người dương tính vẫn chỉ có khoảng $0{,}47\\%$ khả năng mắc bệnh vì bệnh quá hiếm."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-12-pct-2526-tl1",
+   "t": "tl",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân của tích sin và côsin",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 0.5,
+   "q": "Tính tích phân $\\int_0^{\\fracπ3}\\sin x\\cdot\\cos5x\\,dx.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "$-\\dfrac3{16}$",
+     "steps": [
+      "Biến tích thành tổng: $\\sin x\\cos5x=\\dfrac12(\\sin6x-\\sin4x).$",
+      "$\\int_0^{\\fracπ3}\\sin x\\cos5x\\,dx=\\dfrac12\\Big(-\\dfrac{\\cos6x}6+\\dfrac{\\cos4x}4\\Big)\\Big|_0^{\\fracπ3}.$",
+      "$=\\dfrac12\\Big[\\Big(-\\dfrac16-\\dfrac18\\Big)-\\Big(-\\dfrac16+\\dfrac14\\Big)\\Big]=\\dfrac12\\cdot\\Big(-\\dfrac38\\Big)=-\\dfrac3{16}.$"
+     ],
+     "cham": [
+      0,
+      0.25,
+      0.25
+     ],
+     "dapSo": -0.1875,
+     "donVi": null
+    }
+   ],
+   "hint": "$\\sin a\\cos b=\\dfrac12[\\sin(a+b)+\\sin(a-b)].$",
+   "alt": "$\\sin(x-5x)=\\sin(-4x)=-\\sin4x.$ Tại $x=\\dfracπ3{:}$ ${\\cos2π=1},$ $\\cos\\dfrac{4π}3=-\\dfrac12.$ Hướng dẫn chấm: chỉ ghi đáp số mà không giải thì không có điểm."
+  },
+  {
+   "id": "ck2-12-pct-2526-tl2",
+   "t": "tl",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Mặt phẳng chứa hai đường thẳng song song",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 0.5,
+   "q": "Trong không gian $Oxyz,$ lập phương trình mặt phẳng chứa hai đường thẳng $(Δ_1)\\colon\\begin{cases}x=2-t\\\\y=1+t\\\\z=-2t\\end{cases}$ và $(Δ_2)\\colon\\dfrac{x-1}1=\\dfrac{y+1}{-1}=\\dfrac{z+1}2.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "$5x-y-3z-9=0$",
+     "steps": [
+      "$\\vec u_1=(-1;1;-2),$ $\\vec u_2=(1;-1;2)=-\\vec u_1.$ Điểm $B(1;-1;-1)\\inΔ_2$ không thuộc $Δ_1,$ nên hai đường thẳng song song.",
+      "Lấy ${A(2;1;0)\\inΔ_1}{:}$ $\\overrightarrow{AB}=(-1;-2;-1),$ vectơ pháp tuyến $\\vec n=\\big[\\overrightarrow{AB},\\vec u_1\\big]=(5;-1;-3).$",
+      "Phương trình: $5(x-2)-(y-1)-3z=0,$ tức là $5x-y-3z-9=0.$"
+     ],
+     "cham": [
+      0,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Hai vectơ chỉ phương cùng phương nên không dùng tích có hướng của chúng được. Lấy thêm vectơ nối hai điểm trên hai đường thẳng.",
+   "alt": "Tích có hướng ${[\\vec u_1,\\vec u_2]=\\vec0},$ không làm vectơ pháp tuyến được. Kiểm tra: $B(1;-1;-1){:}$ ${5+1+3-9=0}.$"
+  },
+  {
+   "id": "ck2-12-pct-2526-tl3",
+   "t": "tl",
+   "topic": "Xác suất",
+   "dang": "12B18",
+   "tenDang": "Xác suất có điều kiện từ bảng 2×2: rượu bia và tử vong",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 0.5,
+   "q": "Một nghiên cứu về an toàn giao thông đường bộ đã tiến hành khảo sát trên 20.000 trường hợp người điều khiển phương tiện giao thông gặp sự cố va chạm. Nghiên cứu tập trung vào mối liên hệ giữa việc sử dụng rượu bia (vi phạm nồng độ cồn) và hậu quả dẫn đến tử vong. Kết quả được trình bày trong bảng dữ liệu thống kê 2×2 dưới đây: Chọn ngẫu nhiên 1 người trong số 20000 người đã khảo sát. Xác suất để người lái xe đó tử vong khi xảy ra tai nạn giao thông trong trường hợp có sử dụng rượu bia cao gấp bao nhiêu lần xác suất để người lái xe đó tử vong trong trường hợp không sử dụng rượu bia?",
+   "fig": "<table class=\"qtb\"><tr><th>Có nồng độ cồn</th><th>Có</th><th>Không</th></tr><tr><th>Tử vong</th><td>1200</td><td>800</td></tr><tr><th>Sống sót</th><td>4800</td><td>13200</td></tr></table>",
+   "figAlt": "Bảng số liệu. Có nồng độ cồn: Tử vong; Sống sót. Có: 1200; 4800. Không: 800; 13200.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "Gấp $3{,}5$ lần",
+     "steps": [
+      "Gọi $A{:}$ người đó có sử dụng rượu bia, $B{:}$ người đó tử vong. $P(B|A)=\\dfrac{1200}{6000}=\\dfrac15.$",
+      "$P(B|\\overline A)=\\dfrac{800}{14000}=\\dfrac2{35},$ tỉ số $\\dfrac15:\\dfrac2{35}=\\dfrac{35}{10}=3{,}5$ lần."
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 3.5,
+     "donVi": null
+    }
+   ],
+   "hint": "Mẫu số của mỗi xác suất có điều kiện là tổng của một hàng (có, không dùng rượu bia), không phải 20000.",
+   "alt": "Chia cho 20000 sẽ ra $P(AB),$ không phải $P(B|A).$ Hàng \"Có\": $1200+4800=6000;$ hàng \"Không\": $800+13200=14000.$"
+  }
+ ]
+}

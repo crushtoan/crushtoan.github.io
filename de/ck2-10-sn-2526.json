@@ -1,0 +1,555 @@
+{
+ "id": "ck2-10-sn-2526",
+ "kind": "ck",
+ "grade": 10,
+ "ki": 2,
+ "color": "#0f766e",
+ "title": "CK2 Toán 10 – THPT Sào Nam 2025–2026",
+ "sub": "Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Sào Nam, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "1001",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án theo hướng dẫn chấm của trường, lời giải chi tiết do lớp học biên soạn và đã đối chiếu, khớp hết."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ck2-10-sn-2526-tn1",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Vectơ pháp tuyến từ phương trình tổng quát",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ cho đường thẳng $Δ:3x+2y-9=0.$ Một vectơ pháp tuyến của đường thẳng $Δ$ là",
+   "o": [
+    "${\\vec n=(3;2)}.$",
+    "${\\vec n=(-2;3)}.$",
+    "${\\vec n=(2;3)}.$",
+    "${\\vec n=(2;-3)}.$"
+   ],
+   "a": 0,
+   "hint": "Đường thẳng ${ax+by+c=0}$ có vectơ pháp tuyến $(a;b).$",
+   "steps": [
+    "Vectơ pháp tuyến của $Δ$ là ${\\vec n=(3;2)}.$ Chọn **A**."
+   ],
+   "alt": "$(-2;3)$ và $(2;-3)$ là vectơ chỉ phương của $Δ,$ không phải pháp tuyến."
+  },
+  {
+   "id": "ck2-10-sn-2526-tn2",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B25",
+   "tenDang": "Hệ số của x^k trong khai triển (ax+b)^5",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tìm hệ số của $x^4$ trong khai triển của ${(2x+1)^5}.$",
+   "o": [
+    "$2^5\\cdot C_5^1.$",
+    "$2^4\\cdot C_5^1.$",
+    "$-2^4\\cdot C_5^1.$",
+    "$2^4\\cdot C_5^2.$"
+   ],
+   "a": 1,
+   "hint": "Số hạng tổng quát: $C_5^k(2x)^{5-k}\\cdot1^k.$",
+   "steps": [
+    "Chứa $x^4$ thì ${5-k=4},$ tức là ${k=1}{:}$ số hạng $C_5^1(2x)^4=C_5^1\\cdot2^4x^4.$",
+    "Hệ số là ${2^4\\cdot C_5^1=80}.$ Chọn **B**."
+   ],
+   "alt": "Phương án A dùng nhầm $2^5;$ phương án D dùng nhầm ${k=2}.$"
+  },
+  {
+   "id": "ck2-10-sn-2526-tn3",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Nhận dạng phương trình chính tắc hypebol",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phương trình nào sau đây là phương trình chính tắc của đường hypebol?",
+   "o": [
+    "$\\dfrac{x^2}{16}-\\dfrac{y^2}9=0.$",
+    "$\\dfrac{x^2}4-\\dfrac{y^2}9=-1.$",
+    "$\\dfrac{x^2}9-\\dfrac{y^2}4=1.$",
+    "$\\dfrac{x^2}9+\\dfrac{y^2}4=1.$"
+   ],
+   "a": 2,
+   "hint": "Phương trình chính tắc của hypebol có dạng $\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1.$",
+   "steps": [
+    "Chỉ phương án C có dạng hiệu hai bình phương bằng $1.$ Chọn **C**."
+   ],
+   "alt": "D là elip; A là cặp đường thẳng; B có vế phải $-1$ nên không phải dạng chính tắc."
+  },
+  {
+   "id": "ck2-10-sn-2526-tn4",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B21",
+   "tenDang": "Nhận dạng phương trình đường tròn",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Phương trình nào sau đây là phương trình của một đường tròn?",
+   "o": [
+    "$x^2-y^2+6x-4y+1=0.$",
+    "$x^2+2y^2+6x-4y+2=0.$",
+    "$x^2+y^2+6x-4y+2=0.$",
+    "$x^2+y^2+6xy-4y+2=0.$"
+   ],
+   "a": 2,
+   "hint": "Phương trình đường tròn: hệ số $x^2,$ $y^2$ bằng nhau, không có $xy,$ và ${a^2+b^2-c\\gt0}.$",
+   "steps": [
+    "A có $-y^2,$ B có hệ số $x^2$ và $y^2$ khác nhau, D có số hạng $xy{:}$ đều loại.",
+    "C: ${a=-3},$ ${b=2},$ ${c=2},$ $a^2+b^2-c=11\\gt0$ nên là đường tròn tâm $(-3;2),$ bán kính $\\sqrt{11}.$ Chọn **C**."
+   ],
+   "alt": "Nhớ kiểm tra ${a^2+b^2-c\\gt0},$ không chỉ nhìn hình thức."
+  },
+  {
+   "id": "ck2-10-sn-2526-tn5",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Vectơ chỉ phương từ phương trình tham số",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ cho đường thẳng $Δ\\colon\\begin{cases}x=1-t\\\\y=3+2t\\end{cases}\\!.$ Một vectơ chỉ phương của đường thẳng $Δ$ là",
+   "o": [
+    "${\\vec u=(-1;-3)}.$",
+    "${\\vec u=(1;3)}.$",
+    "${\\vec u=(-2;-4)}.$",
+    "${\\vec u=(-1;2)}.$"
+   ],
+   "a": 3,
+   "hint": "Vectơ chỉ phương là các hệ số của $t.$",
+   "steps": [
+    "Hệ số của $t$ là $-1$ và $2$ nên ${\\vec u=(-1;2)}.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: lấy nhầm điểm $(1;3)$ làm vectơ chỉ phương (phương án B)."
+  },
+  {
+   "id": "ck2-10-sn-2526-tn6",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Quy tắc cộng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Thầy Trung có $6$ cây bút xanh và $7$ cây bút đỏ. Thầy muốn chọn một cây bút bất kỳ trong số đó. Hỏi thầy có bao nhiêu cách chọn?",
+   "o": [
+    "$6.$",
+    "$13.$",
+    "$42.$",
+    "$7.$"
+   ],
+   "a": 1,
+   "hint": "Chọn một cây: hoặc xanh hoặc đỏ, dùng quy tắc cộng.",
+   "steps": [
+    "Số cách chọn: ${6+7=13}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: dùng quy tắc nhân ${6\\cdot7=42}$ (đó là chọn mỗi màu một cây)."
+  },
+  {
+   "id": "ck2-10-sn-2526-tn7",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Công thức hoán vị, chỉnh hợp, tổ hợp",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Mệnh đề nào sau đây <b>sai</b>?",
+   "o": [
+    "$C_n^k=\\dfrac{n!}{k!(n-k)!}$ $(n;k\\in\\mathbb{N};0\\le k\\le n).$",
+    "$A_n^k=\\dfrac{n!}{k!(n-k)!}$ $(n;k\\in\\mathbb{N};1\\le k\\le n).$",
+    "${P_n=n!}$ ${(n\\in\\mathbb{N})}.$",
+    "$A_n^k=\\dfrac{n!}{(n-k)!}$ $(n;k\\in\\mathbb{N};1\\le k\\le n).$"
+   ],
+   "a": 1,
+   "hint": "Nhớ: $A_n^k=\\dfrac{n!}{(n-k)!}$ và $C_n^k=\\dfrac{A_n^k}{k!}.$",
+   "steps": [
+    "Công thức ở B là của $C_n^k,$ không phải $A_n^k.$ Vậy B sai. Chọn **B**."
+   ],
+   "alt": "A, C, D đều đúng; B và D không thể cùng đúng nên chỉ cần so hai phương án này."
+  },
+  {
+   "id": "ck2-10-sn-2526-tn8",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B15",
+   "tenDang": "Tập xác định hàm phân thức",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tập xác định của hàm số $y=\\dfrac{2x+1}{x-9}$ là",
+   "o": [
+    "$D=\\mathbb{R}∖\\left\\{-\\dfrac12\\right\\}\\!.$",
+    "${D=\\mathbb{R}∖\\{3\\}}.$",
+    "${D=\\{9\\}}.$",
+    "${D=\\mathbb{R}∖\\{9\\}}.$"
+   ],
+   "a": 3,
+   "hint": "Mẫu số phải khác $0.$",
+   "steps": [
+    "Điều kiện ${x-9\\ne0\\Leftrightarrow x\\ne9}.$ Vậy ${D=\\mathbb{R}∖\\{9\\}}.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: cho tử bằng $0$ (phương án A) hoặc nhầm ${x^2-9}$ (phương án B)."
+  },
+  {
+   "id": "ck2-10-sn-2526-tn9",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Trục đối xứng của parabol từ đồ thị",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số bậc hai ${y=ax^2+bx+c}$ ${(a\\lt0)}$ có đồ thị như hình dưới. Đường thẳng nào sau đây là trục đối xứng của đồ thị đã cho?",
+   "fig": "<svg viewBox=\"0 0 270 246\" width=\"270\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M262 100 L253 103.4 L253 96.6Z\" fill=\"currentColor\"/><line x1=\"17.2\" y1=\"100\" x2=\"253\" y2=\"100\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M64 5 L67.4 14 L60.6 14Z\" fill=\"currentColor\"/><line x1=\"64\" y1=\"240\" x2=\"64\" y2=\"14\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"258\" y=\"117\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"52\" y=\"14\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"55\" y=\"114\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M53.9 237 L57.3 224.3 L60.6 212.1 L63.9 200.3 L67.3 188.9 L70.6 177.9 L73.9 167.4 L77.3 157.3 L80.6 147.7 L83.9 138.4 L87.3 129.6 L90.6 121.2 L94 113.3 L97.3 105.8 L100.6 98.7 L104 92.1 L107.3 85.8 L110.6 80 L114 74.7 L117.3 69.7 L120.6 65.2 L124 61.1 L127.3 57.5 L130.6 54.3 L134 51.5 L137.3 49.1 L140.7 47.2 L144 45.7 L147.3 44.6 L150.7 44 L154 43.8 L157.3 44 L160.7 44.6 L164 45.7 L167.3 47.2 L170.7 49.1 L174 51.5 L177.4 54.3 L180.7 57.5 L184 61.1 L187.4 65.2 L190.7 69.7 L194 74.7 L197.4 80 L200.7 85.8 L204 92.1 L207.4 98.7 L210.7 105.8 L214 113.3 L217.4 121.2 L220.7 129.6 L224.1 138.4 L227.4 147.7 L230.7 157.3 L234.1 167.4 L237.4 177.9 L240.7 188.9 L244.1 200.3 L247.4 212.1 L250.7 224.3 L254.1 237\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"154\" y1=\"27.5\" x2=\"154\" y2=\"240\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"64\" y1=\"43.8\" x2=\"154\" y2=\"43.8\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><circle cx=\"100\" cy=\"100\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"208\" cy=\"100\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"64\" cy=\"200\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"154\" cy=\"43.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"93\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"217\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text><text x=\"57\" y=\"205\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−4</text><line x1=\"137.5\" y1=\"119\" x2=\"146.5\" y2=\"119\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"142\" y=\"115\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">5</text><text x=\"142\" y=\"131.5\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">2</text><line x1=\"45.5\" y1=\"43.8\" x2=\"54.5\" y2=\"43.8\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"50\" y=\"39.8\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">9</text><text x=\"50\" y=\"56.2\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">4</text></svg>",
+   "figAlt": "Parabol quay bề lõm xuống, đỉnh có hoành độ 5/2 và tung độ 9/4 (có đường gióng nét đứt), cắt trục hoành tại x = 1 và x = 4, cắt trục tung tại y = −4.",
+   "o": [
+    "$y=\\dfrac94.$",
+    "$y=\\dfrac52.$",
+    "$x=\\dfrac52.$",
+    "${x=0}.$"
+   ],
+   "a": 2,
+   "hint": "Trục đối xứng là đường thẳng đứng đi qua đỉnh.",
+   "steps": [
+    "Đỉnh có hoành độ $\\dfrac52$ nên trục đối xứng là $x=\\dfrac52.$ Chọn **C**."
+   ],
+   "alt": "Kiểm tra: $\\dfrac{1+4}2=\\dfrac52$ (trung điểm hai giao điểm với $Ox).$ Phương án A là tung độ đỉnh."
+  },
+  {
+   "id": "ck2-10-sn-2526-tn10",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Hoán vị: lập số có các chữ số khác nhau",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Từ các số $1;2;3$ có thể lập được bao nhiêu số tự nhiên có $3$ chữ số khác nhau?",
+   "o": [
+    "$3.$",
+    "$6.$",
+    "$8.$",
+    "$5.$"
+   ],
+   "a": 1,
+   "hint": "Mỗi số là một cách sắp xếp ba chữ số.",
+   "steps": [
+    "Số các số là ${P_3=3!=6}.$ Chọn **B**."
+   ],
+   "alt": "Nếu chữ số được lặp lại thì có ${3^3=27}$ số, không có trong phương án."
+  },
+  {
+   "id": "ck2-10-sn-2526-tn11",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B17",
+   "tenDang": "Định lí dấu tam thức bậc hai",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tam thức bậc hai $f(x)=ax^2+bx+c$ ${(a\\ne0)},$ ${Δ=b^2-4ac}.$ Mệnh đề nào sau đây đúng?",
+   "o": [
+    "Nếu ${Δ\\le0}$ thì $f(x)$ cùng dấu với hệ số $a$ với mọi ${x\\in\\mathbb{R}}.$",
+    "Nếu ${Δ\\lt0}$ thì $f(x)$ cùng dấu với hệ số $a$ với mọi ${x\\in\\mathbb{R}}.$",
+    "Nếu ${Δ=0}$ thì $f(x)$ cùng dấu với hệ số $a$ với mọi ${x\\in\\mathbb{R}}.$",
+    "Nếu ${Δ\\gt0}$ thì $f(x)$ cùng dấu với hệ số $a$ với mọi ${x\\in\\mathbb{R}}.$"
+   ],
+   "a": 1,
+   "hint": "Khi ${Δ=0}$ thì $f(x)$ bằng $0$ tại nghiệm kép.",
+   "steps": [
+    "${Δ\\lt0}{:}$ $f(x)$ luôn cùng dấu với $a$ với mọi $x.$ Vậy B đúng.",
+    "${Δ=0}{:}$ $f(x)$ cùng dấu $a$ với mọi $x\\ne-\\dfrac b{2a},$ còn tại đó ${f(x)=0};$ nên A, C sai. Chọn **B**."
+   ],
+   "alt": "Bẫy hay gặp: chọn A vì quên điểm $x=-\\dfrac b{2a}$ làm ${f(x)=0}.$"
+  },
+  {
+   "id": "ck2-10-sn-2526-tn12",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Chọn theo hai nhóm: quy tắc nhân tổ hợp",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Bạn Hà có $15$ viên bi xanh và $8$ viên bi đỏ. Hà có bao nhiêu cách chọn ra $6$ viên bi trong đó có $4$ viên bi xanh và $2$ viên bi đỏ?",
+   "o": [
+    "$A_{15}^4\\cdot A_8^2.$",
+    "$C_{15}^4\\cdot C_8^2.$",
+    "$C_8^4\\cdot C_{15}^2.$",
+    "${C_{15}^4+C_8^2}.$"
+   ],
+   "a": 1,
+   "hint": "Chọn xanh rồi chọn đỏ: hai công đoạn liên tiếp, không thứ tự.",
+   "steps": [
+    "Chọn $4$ bi xanh: $C_{15}^4;$ chọn $2$ bi đỏ: $C_8^2.$ Theo quy tắc nhân: $C_{15}^4\\cdot C_8^2.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: dùng chỉnh hợp (A), đảo số lượng (C), hoặc cộng (D)."
+  },
+  {
+   "id": "ck2-10-sn-2526-ds1",
+   "t": "tf",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Khoảng cách, đường tròn tiếp xúc, song song",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ cho điểm $A(1;-2)$ và đường thẳng $Δ:3x-4y+4=0.$",
+   "s": [
+    {
+     "x": "Khoảng cách từ $A$ đến đường thẳng $Δ$ bằng $3.$",
+     "a": true,
+     "why": "$d(A,Δ)=\\dfrac{|3+8+4|}{\\sqrt{9+16}}=\\dfrac{15}5=3.$"
+    },
+    {
+     "x": "Đường tròn tâm $A,$ tiếp xúc với $Δ$ có phương trình là $(x-1)^2+(y+2)^2=6.$",
+     "a": false,
+     "why": "Bán kính ${R=3}$ nên vế phải phải là ${R^2=9}.$"
+    },
+    {
+     "x": "Đường thẳng $d:3x-4y+1=0$ song song với $Δ.$",
+     "a": true,
+     "why": "Cùng vectơ pháp tuyến $(3;-4),$ hệ số tự do khác nhau (${1\\ne4}).$"
+    },
+    {
+     "x": "Điểm $A$ thuộc đường thẳng $Δ.$",
+     "a": false,
+     "why": "$3\\cdot1-4\\cdot(-2)+4=15\\ne0.$"
+    }
+   ],
+   "hint": "Tính $d(A,Δ)$ trước; ý b và ý d dùng lại kết quả này.",
+   "alt": "Ý b: bẫy ghi ${R^2=2R=6}.$ Ý d: nếu ${A\\inΔ}$ thì khoảng cách phải bằng $0,$ mâu thuẫn ý a."
+  },
+  {
+   "id": "ck2-10-sn-2526-ds2",
+   "t": "tf",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Chọn bó hoa: tổ hợp và phần bù",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Bạn Thảo có $6$ bông hoa màu trắng và $8$ bông hoa màu hồng. Thảo cần chọn ra $5$ bông hoa từ số hoa này để kết thành một bó hoa.",
+   "s": [
+    {
+     "x": "Số cách chọn một bó hoa gồm $5$ bông hoa, trong đó có ít nhất một bông màu hồng là $1996$ cách.",
+     "a": true,
+     "why": "Phần bù: $C_{14}^5-C_6^5=2002-6=1996.$"
+    },
+    {
+     "x": "Có thể làm được $48$ bó hoa gồm $5$ bông hoa bất kỳ trong số hoa Thảo có.",
+     "a": false,
+     "why": "Có ${C_{14}^5=2002}$ bó."
+    },
+    {
+     "x": "Số cách chọn một bó hoa gồm $5$ bông hoa đều là hoa màu hồng là $A_8^5$ cách.",
+     "a": false,
+     "why": "Bó hoa không có thứ tự: ${C_8^5=56}$ cách."
+    },
+    {
+     "x": "Số cách chọn một bó hoa gồm $5$ bông hoa, trong đó có $2$ hoa màu trắng và $3$ hoa màu hồng là $C_6^2\\cdot C_8^3$ cách.",
+     "a": true,
+     "why": "Chọn $2$ trắng và $3$ hồng liên tiếp: quy tắc nhân."
+    }
+   ],
+   "hint": "\"Ít nhất một\" thì đếm phần bù.",
+   "alt": "Ý b: ${48=6\\cdot8}$ là chọn một trắng một hồng, không liên quan."
+  },
+  {
+   "id": "ck2-10-sn-2526-tln1",
+   "t": "sa",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Chỉnh hợp: xếp hạng ba vị trí đầu",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Trong một giải đua ngựa gồm $10$ con ngựa, người ta chỉ quan tâm đến $3$ con ngựa: con nhanh nhất, con nhanh nhì và con nhanh thứ ba. Hỏi có bao nhiêu kết quả có thể xảy ra?",
+   "a": 720,
+   "hint": "Nhất, nhì, ba là ba vị trí khác nhau nên có thứ tự.",
+   "steps": [
+    "Số kết quả là $A_{10}^3=10\\cdot9\\cdot8=720.$"
+   ],
+   "alt": "Bẫy: dùng ${C_{10}^3=120},$ bỏ mất thứ tự."
+  },
+  {
+   "id": "ck2-10-sn-2526-tln2",
+   "t": "sa",
+   "topic": "Hình học Oxy",
+   "dang": "10B21",
+   "tenDang": "Bán kính đường tròn dạng chính tắc",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ tìm bán kính của đường tròn $(C):(x+1)^2+y^2=8^2.$",
+   "a": 8,
+   "hint": "Phương trình $(x-a)^2+(y-b)^2=R^2.$",
+   "steps": [
+    "${R^2=8^2}$ nên ${R=8}.$"
+   ],
+   "alt": "Đề viết sẵn $8^2;$ nếu đề là ${=8}$ thì ${R=2\\sqrt2}.$ Đọc kĩ vế phải."
+  },
+  {
+   "id": "ck2-10-sn-2526-tln3",
+   "t": "sa",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Tìm hệ số parabol khi biết đỉnh",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Biết parabol ${y=ax^2+bx+1}$ có đỉnh $(1;4).$ Tìm ${P=2a+3b}.$",
+   "a": 12,
+   "hint": "Đỉnh có hoành độ $-\\dfrac b{2a}$ và thuộc parabol.",
+   "steps": [
+    "$-\\dfrac b{2a}=1\\Rightarrow b=-2a.$",
+    "Đỉnh thuộc parabol: $a+b+1=4\\Rightarrow a+b=3\\Rightarrow-a=3\\Rightarrow a=-3,$ ${b=6}.$",
+    "$P=2\\cdot(-3)+3\\cdot6=12.$"
+   ],
+   "alt": "Kiểm tra: $y=-3x^2+6x+1$ có ${y(1)=4}$ và ${a\\lt0}$ nên $(1;4)$ là đỉnh."
+  },
+  {
+   "id": "ck2-10-sn-2526-tln4",
+   "t": "sa",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Góc giữa hai đường thẳng cho bởi tham số",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ cho hai đường thẳng $d_1\\colon\\begin{cases}x=3-t\\\\y=4-t\\end{cases}$ và $d_2\\colon\\begin{cases}x=1\\\\y=-11-2t\\end{cases}\\!.$ Góc giữa hai đường thẳng $d_1$ và $d_2$ bằng $a^\\circ.$ Tìm $a.$",
+   "a": 45,
+   "hint": "$\\cos(d_1,d_2)=\\dfrac{|\\vec{u_1}\\cdot\\vec{u_2}|}{|\\vec{u_1}|\\cdot|\\vec{u_2}|}.$",
+   "steps": [
+    "${\\vec{u_1}=(-1;-1)},$ ${\\vec{u_2}=(0;-2)},$ ${\\vec{u_1}\\cdot\\vec{u_2}=2}.$",
+    "$\\cos=\\dfrac2{\\sqrt2\\cdot2}=\\dfrac{\\sqrt2}2$ nên góc bằng $45^\\circ.$"
+   ],
+   "alt": "Góc giữa hai đường thẳng luôn từ $0^\\circ$ đến $90^\\circ,$ phải lấy trị tuyệt đối tích vô hướng."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-10-sn-2526-tl1",
+   "t": "tl",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B18",
+   "tenDang": "Phương trình √f(x) = √g(x)",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Giải phương trình $\\sqrt{2x^2+7x+1}=\\sqrt{3x^2+4x-9}.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "${x=5}$",
+     "steps": [
+      "Bình phương hai vế: $2x^2+7x+1=3x^2+4x-9.$",
+      "$\\Leftrightarrow x^2-3x-10=0.$",
+      "${\\Leftrightarrow x=5}$ hoặc ${x=-2}.$",
+      "Thử lại: ${x=5}$ cho hai vế bằng $\\sqrt{86},$ thỏa; ${x=-2}$ cho $2\\cdot4-14+1=-5\\lt0,$ loại. Vậy ${x=5}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Bình phương rồi phải thử lại (hoặc đặt điều kiện một biểu thức không âm).",
+   "alt": "Bẫy: kết luận hai nghiệm mà không thử lại."
+  },
+  {
+   "id": "ck2-10-sn-2526-tl2",
+   "t": "tl",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B25",
+   "tenDang": "Khai triển nhị thức (a−b)^5",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Khai triển đa thức ${(x-2)^5}.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$x^5-10x^4+40x^3-80x^2+80x-32$",
+     "steps": [
+      "$(x-2)^5={x^5}+{5x^4(-2)}+{10x^3(-2)^2}+{10x^2(-2)^3}+{5x(-2)^4}+{(-2)^5}.$",
+      "$=x^5-10x^4+40x^3-80x^2+80x-32.$"
+     ],
+     "cham": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "hint": "Dùng công thức ${(a+b)^5}$ với ${b=-2},$ hệ số $1;5;10;10;5;1.$",
+   "alt": "Kiểm tra: thay ${x=1}$ được ${(-1)^5=-1}$ và $1-10+40-80+80-32=-1.$ Bẫy: dấu xen kẽ sai."
+  },
+  {
+   "id": "ck2-10-sn-2526-tl3",
+   "t": "tl",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Elip: dây cung qua tiêu điểm vuông góc trục lớn",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Ông An có một mảnh đất hình elip với tiêu cự $2\\sqrt3$ (m), hai tiêu điểm là $F_1$ và $F_2,$ khoảng cách hai điểm xa nhất trên mảnh đất là $4$ (m). Ông muốn trồng hoa trang trí trong mảnh đất ấy một khoảng hình tam giác cân $OAB$ như hình dưới, với $O$ là tâm của elip, các điểm $A,$ $B$ nằm trên đường elip sao cho đường thẳng $AB$ vuông góc $F_1F_2$ tại $F_2.$ Tính diện tích đất ông An dùng để trồng hoa (đơn vị m², làm tròn đến hàng phần trăm).",
+   "fig": "<svg viewBox=\"0 0 310 170\" width=\"310\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"155\" cy=\"85\" rx=\"140\" ry=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M155 85 L276.2 50 L276.2 120Z\" fill=\"var(--acc,#f2522e)\" fill-opacity=\"0.28\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"33.8\" y1=\"85\" x2=\"276.2\" y2=\"85\" stroke=\"currentColor\" stroke-width=\"1.1\"/><circle cx=\"33.8\" cy=\"85\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"155\" cy=\"85\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"276.2\" cy=\"85\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"276.2\" cy=\"50\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"276.2\" cy=\"120\" r=\"2.6\" fill=\"currentColor\"/><text x=\"36.8\" y=\"107.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">F<tspan font-size=\"70%\" dy=\"4\">1</tspan><tspan dy=\"-4\">&#8203;</tspan></text><text x=\"150\" y=\"78.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><text x=\"264.2\" y=\"103.6\" text-anchor=\"middle\" font-size=\"14\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">F<tspan font-size=\"70%\" dy=\"4\">2</tspan><tspan dy=\"-4\">&#8203;</tspan></text><text x=\"282.2\" y=\"44.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><text x=\"282.2\" y=\"138.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text></svg>",
+   "figAlt": "Elip nằm ngang, tâm O, hai tiêu điểm F1 (trái) và F2 (phải) nối với nhau bằng đoạn thẳng qua O. A ở trên và B ở dưới trên elip, AB thẳng đứng qua F2. Tam giác OAB tô màu.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "${S\\approx0{,}87}\\ \\mathrm{m}^2$",
+     "steps": [
+      "Chọn hệ trục gốc $O,$ trục hoành chứa $F_1F_2.$ Có ${2a=4},$ ${2c=2\\sqrt3}$ nên ${a=2},$ ${c=\\sqrt3},$ ${b^2=4-3=1}.$ $(E):\\dfrac{x^2}4+\\dfrac{y^2}1=1.$",
+      "$A(\\sqrt3;y_0)$ thuộc $(E){:}$ $\\dfrac34+y_0^2=1\\Rightarrow y_0=\\dfrac12.$",
+      "${AB=2y_0=1}$ (m).",
+      "$S_{OAB}=\\dfrac12\\cdot OF_2\\cdot AB=\\dfrac12\\cdot\\sqrt3\\cdot1=\\dfrac{\\sqrt3}2\\approx0{,}87$ (m²)."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 0.87,
+     "donVi": "m²"
+    }
+   ],
+   "hint": "Khoảng cách hai điểm xa nhất trên elip là độ dài trục lớn $2a.$",
+   "alt": "Bẫy: lấy ${a=4}$ (quên chia đôi) hoặc ${b^2=a^2+c^2}$ như hypebol."
+  }
+ ],
+ "luuY": "Tờ đề không ghi điểm từng phần; hướng dẫn chấm ghi mỗi câu tự luận 1 điểm, nên ba phần đầu chia 3–2–2 theo khung chung."
+}

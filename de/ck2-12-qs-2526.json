@@ -1,0 +1,557 @@
+{
+ "id": "ck2-12-qs-2526",
+ "kind": "ck",
+ "grade": 12,
+ "ki": 2,
+ "color": "#4d7c0f",
+ "title": "CK2 Toán 12 – THPT Quế Sơn 2025–2026",
+ "sub": "Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Quế Sơn, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án và điểm từng bước tự luận theo hướng dẫn chấm của trường, đã tự giải lại và khớp hết. Hướng dẫn chấm chỉ ghi câu đúng sai đúng cả 4 ý được 1 điểm, không ghi điểm từng ý."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ck2-12-qs-2526-tn1",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của hàm luỹ thừa",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tìm họ nguyên hàm của hàm số ${f(x)=4x^3}.$",
+   "o": [
+    "$\\int f(x)\\,dx=3x^2+C.$",
+    "$\\int f(x)\\,dx=\\dfrac{x^4}4+C.$",
+    "$\\int f(x)\\,dx=x^4+C.$",
+    "$\\int f(x)\\,dx=\\dfrac{x^4}2+C.$"
+   ],
+   "a": 2,
+   "hint": "$\\int x^3\\,dx=\\dfrac{x^4}4+C,$ nhân thêm 4.",
+   "steps": [
+    "$\\int4x^3\\,dx=4\\cdot\\dfrac{x^4}4+C=x^4+C.$ Chọn **C**."
+   ],
+   "alt": "B quên hệ số 4; A lấy đạo hàm rồi còn sai hệ số."
+  },
+  {
+   "id": "ck2-12-qs-2526-tn2",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của đạo hàm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ có đạo hàm $f'(x)$ liên tục trên $\\mathbb{R},$ tìm mệnh đề đúng trong các mệnh đề dưới đây.",
+   "o": [
+    "$\\int f(x)\\,dx=f'(x)+C.$",
+    "$\\int f'(x)\\,dx=f(x)+C.$",
+    "$\\int f(x)\\,dx=f'(x).$",
+    "$\\int f'(x)\\,dx=f(x).$"
+   ],
+   "a": 1,
+   "hint": "$f(x)$ là một nguyên hàm của $f'(x).$",
+   "steps": [
+    "$\\int f'(x)\\,dx=f(x)+C.$ Chọn **B**."
+   ],
+   "alt": "D thiếu hằng số $C{:}$ họ nguyên hàm luôn có $+C.$"
+  },
+  {
+   "id": "ck2-12-qs-2526-tn3",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tính chất tích phân: tổ hợp tuyến tính",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Biết ${\\int_1^2f(x)\\,dx=2}$ và ${\\int_1^2g(x)\\,dx=6},$ khi đó $\\int_1^2[5f(x)-g(x)]\\,dx$ bằng",
+   "o": [
+    "$8.$",
+    "$-4.$",
+    "$4.$",
+    "$-8.$"
+   ],
+   "a": 2,
+   "hint": "Tách tích phân, đưa hằng số ra ngoài.",
+   "steps": [
+    "$\\int_1^2[5f(x)-g(x)]\\,dx=5\\cdot2-6=4.$ Chọn **C**."
+   ],
+   "alt": "B là ${2-6},$ quên nhân 5."
+  },
+  {
+   "id": "ck2-12-qs-2526-tn4",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân của tổng có hằng số",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho ${\\int_0^5f(x)\\,dx=3}.$ Giá trị $\\int_0^5[f(x)+3]\\,dx$ bằng",
+   "o": [
+    "$18.$",
+    "$12.$",
+    "$30.$",
+    "$6.$"
+   ],
+   "a": 0,
+   "hint": "$\\int_0^53\\,dx=3\\cdot(5-0)=15.$",
+   "steps": [
+    "$\\int_0^5[f(x)+3]\\,dx=3+15=18.$ Chọn **A**."
+   ],
+   "alt": "D cộng thẳng ${3+3},$ quên nhân độ dài đoạn $[0;5].$"
+  },
+  {
+   "id": "ck2-12-qs-2526-tn5",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Vectơ pháp tuyến của mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ vectơ nào sau đây là vectơ pháp tuyến của mặt phẳng $(P)\\colon x+3y-4z+5=0?$",
+   "o": [
+    "${\\vec{n_1}=(3;4;5)}.$",
+    "${\\vec{n_2}=(1;3;-4)}.$",
+    "${\\vec{n_3}=(1;3;4)}.$",
+    "${\\vec{n_4}=(3;-4;5)}.$"
+   ],
+   "a": 1,
+   "hint": "Đọc hệ số của $x,$ $y,$ $z,$ giữ nguyên dấu.",
+   "steps": [
+    "${\\vec n=(1;3;-4)}.$ Chọn **B**."
+   ],
+   "alt": "C bỏ mất dấu trừ của $-4z.$"
+  },
+  {
+   "id": "ck2-12-qs-2526-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Vectơ chỉ phương của đường thẳng qua hai điểm",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian với hệ toạ độ $Oxyz,$ cho hai điểm $A(1;2;2)$ và $B(2;4;5).$ Biết vectơ ${\\vec u=(1;b;c)}$ là một vectơ chỉ phương của đường thẳng $AB.$ Khi đó giá trị của $c$ bằng bao nhiêu?",
+   "o": [
+    "${c=1}.$",
+    "${c=3}.$",
+    "${c=2}.$",
+    "${c=4}.$"
+   ],
+   "a": 1,
+   "hint": "$\\overrightarrow{AB}$ là một vectơ chỉ phương; so với $\\vec u$ có toạ độ đầu bằng 1.",
+   "steps": [
+    "${\\overrightarrow{AB}=(1;2;3)}$ có toạ độ đầu là 1 nên ${\\vec u=\\overrightarrow{AB}},$ ${b=2},$ ${c=3}.$ Chọn **B**."
+   ],
+   "alt": "C là giá trị của $b,$ không phải $c.$"
+  },
+  {
+   "id": "ck2-12-qs-2526-tn7",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Điểm không thuộc đường thẳng cho bởi phương trình tham số",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian với hệ toạ độ $Oxyz,$ cho đường thẳng $d\\colon\\begin{cases}x=2\\\\y=3+2t\\\\z=4-7t\\end{cases}$ ${(t\\in\\mathbb{R})}.$ Điểm nào sau đây <b>không</b> thuộc đường thẳng $d?$",
+   "o": [
+    "$M(2;3;4).$",
+    "$N(2;5;11).$",
+    "$P(2;1;11).$",
+    "$Q(2;7;-10).$"
+   ],
+   "a": 1,
+   "hint": "Tìm $t$ từ toạ độ $y,$ thay vào $z$ để kiểm tra.",
+   "steps": [
+    "$M{:}$ ${t=0},$ ${z=4},$ thuộc $d.$ $P{:}$ ${t=-1},$ ${z=11},$ thuộc $d.$ $Q{:}$ ${t=2},$ ${z=-10},$ thuộc $d.$",
+    "$N{:}$ ${y=5}$ cho ${t=1},$ khi đó $z=4-7=-3\\ne11.$ Vậy $N∉d.$ Chọn **B**."
+   ],
+   "alt": "$N$ và $P$ cùng có ${z=11};$ chỉ có $P$ ứng với ${t=-1}$ thoả mãn cả $y.$"
+  },
+  {
+   "id": "ck2-12-qs-2526-tn8",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Nhận dạng phương trình chính tắc",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian với hệ toạ độ $Oxyz,$ phương trình nào sau đây là phương trình chính tắc của đường thẳng?",
+   "o": [
+    "$\\dfrac{x-9}7=\\dfrac{y-8}{-1}=\\dfrac{z-6}{-2}.$",
+    "$\\dfrac{x-2}3=\\dfrac{y-1}z=\\dfrac{z-5}4.$",
+    "$\\dfrac{x-6}3=\\dfrac{y-3}4=\\dfrac{z-5}z.$",
+    "$\\dfrac{x-1}y=\\dfrac{y-2}5=\\dfrac{z-3}4.$"
+   ],
+   "a": 0,
+   "hint": "Mẫu số của phương trình chính tắc phải là các hằng số (khác 0).",
+   "steps": [
+    "Chỉ phương án A có ba mẫu số là hằng số $7,$ $-1,$ $-2.$ Chọn **A**."
+   ],
+   "alt": "B, C, D có biến $x,$ $y,$ $z$ ở mẫu số nên không phải phương trình đường thẳng."
+  },
+  {
+   "id": "ck2-12-qs-2526-tn9",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B16",
+   "tenDang": "Công thức côsin góc giữa hai đường thẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian với hệ toạ độ $Oxyz,$ cho hai đường thẳng $d,$ $d'$ có vectơ chỉ phương lần lượt là ${\\vec u=(a;b;c)},$ ${\\overrightarrow{u'}=(a';b';c')}.$ Côsin của góc giữa $d$ và $d'$ bằng",
+   "o": [
+    "$\\footnotesize\\dfrac{aa'+bb'+cc'}{\\sqrt{a^2+b^2+c^2}\\cdot\\sqrt{a'^2+b'^2+c'^2}}.$",
+    "$\\footnotesize\\dfrac{|aa'+bb'+cc'|}{\\sqrt{a^2+b^2+c^2}+\\sqrt{a'^2+b'^2+c'^2}}.$",
+    "$\\footnotesize\\dfrac{|aa'+bb'+cc'|}{\\sqrt{a^2+b^2+c^2}\\cdot\\sqrt{a'^2+b'^2+c'^2}}.$",
+    "$\\footnotesize\\dfrac{|aa'+bb'+cc'|}{\\sqrt{a+b+c}\\cdot\\sqrt{a'+b'+c'}}.$"
+   ],
+   "a": 2,
+   "hint": "Côsin góc giữa hai đường thẳng luôn không âm.",
+   "steps": [
+    "$\\cos(d,d')=\\dfrac{|\\vec u\\cdot\\overrightarrow{u'}|}{|\\vec u|\\cdot|\\overrightarrow{u'}|}{:}$ phương án C. Chọn **C**."
+   ],
+   "alt": "A thiếu trị tuyệt đối, có thể ra số âm (đó là côsin góc giữa hai vectơ)."
+  },
+  {
+   "id": "ck2-12-qs-2526-tn10",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B17",
+   "tenDang": "Phương trình mặt cầu dạng tổng quát",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ phương trình mặt cầu tâm $I(a;b;c),$ bán kính $R$ là",
+   "o": [
+    "${(x-a)^2}+{(y-b)^2}+{(z-c)^2}=R^2.$",
+    "${(x-a)^2}+{(y-b)^2}+{(z-c)^2}=R.$",
+    "${(x+a)^2}+{(y+b)^2}+{(z+c)^2}=R^2.$",
+    "${(x+a)^2}+{(y+b)^2}+{(z+c)^2}=R.$"
+   ],
+   "a": 0,
+   "hint": "Mặt cầu là tập hợp điểm $M$ có ${IM=R},$ bình phương hai vế.",
+   "steps": [
+    "$IM^2=R^2\\Leftrightarrow{(x-a)^2}+{(y-b)^2}+{(z-c)^2}=R^2.$ Chọn **A**."
+   ],
+   "alt": "Vế phải là $R^2,$ trong ngoặc là dấu trừ."
+  },
+  {
+   "id": "ck2-12-qs-2526-tn11",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Phương trình mặt phẳng toạ độ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ phương trình tổng quát của mặt phẳng $(Oxz)$ là",
+   "o": [
+    "${x=0}.$",
+    "${y=0}.$",
+    "${z=0}.$",
+    "${x+z=0}.$"
+   ],
+   "a": 1,
+   "hint": "Mặt phẳng $(Oxz)$ gồm các điểm có tung độ bằng 0.",
+   "steps": [
+    "Mọi điểm của $(Oxz)$ có dạng $(x;0;z)$ nên phương trình là ${y=0}.$ Chọn **B**."
+   ],
+   "alt": "Mặt phẳng chứa hai trục nào thì toạ độ của trục còn lại bằng 0."
+  },
+  {
+   "id": "ck2-12-qs-2526-tn12",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B17",
+   "tenDang": "Phương trình mặt cầu dạng khai triển",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ phương trình của mặt cầu tâm $I(1;2;3),$ bán kính ${R=3}$ là",
+   "o": [
+    "$(S)\\colon x^2+y^2+z^2+2x+4y+6z+5=0.$",
+    "$(S)\\colon x^2+y^2+z^2+2x+4y+6z+11=0.$",
+    "$(S)\\colon x^2+y^2+z^2-2x-4y-6z+5=0.$",
+    "$(S)\\colon x^2+y^2+z^2-2x-4y-6z+11=0.$"
+   ],
+   "a": 2,
+   "hint": "$x^2+y^2+z^2-2ax-2by-2cz+d=0$ với $d=a^2+b^2+c^2-R^2.$",
+   "steps": [
+    "${-2a=-2},$ ${-2b=-4},$ ${-2c=-6}.$",
+    "$d=1+4+9-9=5.$ Phương trình: $x^2+y^2+z^2-2x-4y-6z+5=0.$ Chọn **C**."
+   ],
+   "alt": "D quên trừ $R^2$ ($1+4+9-3=11$ là trừ $R).$ A, B sai dấu hệ số."
+  },
+  {
+   "id": "ck2-12-qs-2526-ds1",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của hàm phân thức và điều kiện ban đầu",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)=\\dfrac{2x^2+x+1}x$ ${(x\\ne0)}.$ Xét tính đúng, sai của các mệnh đề sau.",
+   "s": [
+    {
+     "x": "$f(x)=2x+1+\\dfrac1x.$",
+     "a": true,
+     "why": "Chia từng số hạng của tử cho $x.$"
+    },
+    {
+     "x": "Một nguyên hàm của $f(x)$ là $F(x)=x^2+x+\\ln x.$",
+     "a": false,
+     "why": "$\\ln x$ chỉ xác định khi ${x\\gt0},$ còn $f(x)$ xác định với mọi ${x\\ne0}.$ Một nguyên hàm phải là ${x^2+x+\\ln|x|}.$"
+    },
+    {
+     "x": "Nếu $F(x)$ là một nguyên hàm bất kỳ của $f(x)$ thì $F(x)=x^2+x+\\ln|x|+C,$ ${C\\in\\mathbb{R}}.$",
+     "a": true,
+     "why": "$\\int\\Big(2x+1+\\dfrac1x\\Big)dx=x^2+x+\\ln|x|+C.$"
+    },
+    {
+     "x": "Biết $F(x)$ là một nguyên hàm của $f(x)$ thoả mãn ${F(1)=3}$ thì ${F(2)=7+\\ln2}.$",
+     "a": true,
+     "why": "$F(1)=1+1+0+C=3$ nên ${C=1},$ $F(2)=4+2+\\ln2+1=7+\\ln2.$"
+    }
+   ],
+   "hint": "Tách phân thức thành tổng rồi lấy nguyên hàm từng số hạng.",
+   "alt": "$\\int\\dfrac1x\\,dx=\\ln|x|+C{:}$ trị tuyệt đối là chỗ đề gài ở ý b."
+  },
+  {
+   "id": "ck2-12-qs-2526-ds2",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Vectơ chỉ phương, điểm thuộc, cắt nhau, vuông góc",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian với hệ toạ độ $Oxyz,$ cho điểm $A(1;0;2)$ và hai đường thẳng $d\\colon\\begin{cases}x=1+t\\\\y=t\\\\z=-1+2t\\end{cases}\\!,$ $d'\\colon\\dfrac{x-2}1=\\dfrac{y-1}1=\\dfrac{z-1}{-1}.$",
+   "s": [
+    {
+     "x": "Một vectơ chỉ phương của $d$ là ${\\vec u=(1;0;2)}.$",
+     "a": false,
+     "why": "Vectơ chỉ phương của $d$ là hệ số của $t{:}$ $(1;1;2).$"
+    },
+    {
+     "x": "Điểm $A(1;1;2)$ thuộc đường thẳng $d.$",
+     "a": false,
+     "why": "Từ ${y=1}$ có ${t=1},$ khi đó ${x=2\\ne1}.$"
+    },
+    {
+     "x": "Hai đường thẳng $d,$ $d'$ cắt nhau.",
+     "a": true,
+     "why": "Giải ${1+t=2+s},$ ${t=1+s},$ ${-1+2t=1-s}$ được ${s=0},$ ${t=1};$ giao điểm $(2;1;1).$"
+    },
+    {
+     "x": "Đường thẳng $d'$ vuông góc với đường thẳng $d.$",
+     "a": true,
+     "why": "$(1;1;2)\\cdot(1;1;-1)=1+1-2=0.$"
+    }
+   ],
+   "hint": "Vectơ chỉ phương của $d'$ đọc ở mẫu số: $(1;1;-1).$",
+   "alt": "Ý a gài bằng toạ độ của điểm $A;$ ý b đổi toạ độ điểm thành $(1;1;2),$ khác điểm $A(1;0;2)$ ở đề bài."
+  },
+  {
+   "id": "ck2-12-qs-2526-tln1",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Diện tích hình phẳng dưới parabol",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tính diện tích hình phẳng giới hạn bởi đồ thị của hàm số ${y=x^2+2},$ trục hoành và hai đường thẳng ${x=1},$ ${x=3}$ (làm tròn kết quả đến hàng phần mười).",
+   "a": 12.7,
+   "hint": "Hàm số luôn dương nên diện tích bằng tích phân.",
+   "steps": [
+    "$S=\\int_1^3(x^2+2)\\,dx=\\Big(\\dfrac{x^3}3+2x\\Big)\\Big|_1^3=\\dfrac{26}3+4=\\dfrac{38}3\\approx12{,}7.$"
+   ],
+   "alt": "Đừng quên phần $2x{:}$ chỉ lấy $\\dfrac{26}3\\approx8{,}7$ là sai."
+  },
+  {
+   "id": "ck2-12-qs-2526-tln2",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Diện tích logo giới hạn bởi hai parabol",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Bạn An nhận thiết kế logo hình con mắt (phần được tô đậm trong hình dưới) cho một cơ sở y tế. Logo là hình phẳng giới hạn bởi 2 parabol ${y=f(x)}$ và ${y=g(x)}$ (đơn vị trên mỗi trục toạ độ là dm). Bạn An cần tính diện tích của logo để báo giá cho cơ sở y tế đó trước khi kí hợp đồng. Biết diện tích của logo là $a$ (dm²) (kết quả làm tròn đến hàng phần mười). Giá trị của $a$ bằng bao nhiêu?",
+   "fig": "<svg viewBox=\"0 0 340 226\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M70 98 L73.3 94.1 L76.6 90.3 L79.8 86.6 L83.1 83.1 L86.4 79.7 L89.6 76.4 L92.9 73.3 L96.1 70.3 L99.4 67.4 L102.7 64.7 L105.9 62.1 L109.2 59.6 L112.5 57.3 L115.7 55.1 L119 53 L122.3 51.1 L125.5 49.3 L128.8 47.6 L132.1 46.1 L135.3 44.7 L138.6 43.4 L141.9 42.3 L145.1 41.3 L148.4 40.4 L151.7 39.7 L154.9 39.1 L158.2 38.6 L161.5 38.3 L164.7 38.1 L168 38 L171.3 38.1 L174.5 38.3 L177.8 38.6 L181.1 39.1 L184.3 39.7 L187.6 40.4 L190.9 41.3 L194.1 42.3 L197.4 43.4 L200.7 44.7 L203.9 46.1 L207.2 47.6 L210.5 49.3 L213.7 51.1 L217 53 L220.3 55.1 L223.5 57.3 L226.8 59.6 L230.1 62.1 L233.3 64.7 L236.6 67.4 L239.9 70.3 L243.1 73.3 L246.4 76.4 L249.6 79.7 L252.9 83.1 L256.2 86.6 L259.4 90.3 L262.7 94.1 L266 98 L266 98 L262.7 101.9 L259.4 105.7 L256.2 109.4 L252.9 112.9 L249.6 116.3 L246.4 119.6 L243.1 122.7 L239.9 125.7 L236.6 128.6 L233.3 131.3 L230.1 133.9 L226.8 136.4 L223.5 138.7 L220.3 140.9 L217 143 L213.7 144.9 L210.5 146.7 L207.2 148.4 L203.9 149.9 L200.7 151.3 L197.4 152.6 L194.1 153.7 L190.9 154.7 L187.6 155.6 L184.3 156.3 L181.1 156.9 L177.8 157.4 L174.5 157.7 L171.3 157.9 L168 158 L164.7 157.9 L161.5 157.7 L158.2 157.4 L154.9 156.9 L151.7 156.3 L148.4 155.6 L145.1 154.7 L141.9 153.7 L138.6 152.6 L135.3 151.3 L132.1 149.9 L128.8 148.4 L125.5 146.7 L122.3 144.9 L119 143 L115.7 140.9 L112.5 138.7 L109.2 136.4 L105.9 133.9 L102.7 131.3 L99.4 128.6 L96.1 125.7 L92.9 122.7 L89.6 119.6 L86.4 116.3 L83.1 112.9 L79.8 109.4 L76.6 105.7 L73.3 101.9 L70 98Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.28\"/><path d=\"M328 118 L319 121.4 L319 114.6Z\" fill=\"currentColor\"/><line x1=\"8\" y1=\"118\" x2=\"319\" y2=\"118\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M168 6 L171.4 15 L164.6 15Z\" fill=\"currentColor\"/><line x1=\"168\" y1=\"198\" x2=\"168\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"324\" y=\"135\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"156\" y=\"15\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"159\" y=\"132\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M20 174.9 L24.9 165.9 L29.9 157.3 L34.8 148.9 L39.7 140.8 L44.7 133.1 L49.6 125.6 L54.5 118.5 L59.5 111.6 L64.4 105.1 L69.3 98.8 L74.3 92.9 L79.2 87.3 L84.1 82 L89.1 76.9 L94 72.2 L98.9 67.8 L103.9 63.7 L108.8 59.9 L113.7 56.4 L118.7 53.2 L123.6 50.3 L128.5 47.7 L133.5 45.5 L138.4 43.5 L143.3 41.8 L148.3 40.4 L153.2 39.4 L158.1 38.6 L163.1 38.2 L168 38 L172.9 38.2 L177.9 38.6 L182.8 39.4 L187.7 40.4 L192.7 41.8 L197.6 43.5 L202.5 45.5 L207.5 47.7 L212.4 50.3 L217.3 53.2 L222.3 56.4 L227.2 59.9 L232.1 63.7 L237.1 67.8 L242 72.2 L246.9 76.9 L251.9 82 L256.8 87.3 L261.7 92.9 L266.7 98.8 L271.6 105.1 L276.5 111.6 L281.5 118.5 L286.4 125.6 L291.3 133.1 L296.3 140.8 L301.2 148.9 L306.1 157.3 L311.1 165.9 L316 174.9\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M20 21.1 L24.9 30.1 L29.9 38.7 L34.8 47.1 L39.7 55.2 L44.7 62.9 L49.6 70.4 L54.5 77.5 L59.5 84.4 L64.4 90.9 L69.3 97.2 L74.3 103.1 L79.2 108.7 L84.1 114 L89.1 119.1 L94 123.8 L98.9 128.2 L103.9 132.3 L108.8 136.1 L113.7 139.6 L118.7 142.8 L123.6 145.7 L128.5 148.3 L133.5 150.5 L138.4 152.5 L143.3 154.2 L148.3 155.6 L153.2 156.6 L158.1 157.4 L163.1 157.8 L168 158 L172.9 157.8 L177.9 157.4 L182.8 156.6 L187.7 155.6 L192.7 154.2 L197.6 152.5 L202.5 150.5 L207.5 148.3 L212.4 145.7 L217.3 142.8 L222.3 139.6 L227.2 136.1 L232.1 132.3 L237.1 128.2 L242 123.8 L246.9 119.1 L251.9 114 L256.8 108.7 L261.7 103.1 L266.7 97.2 L271.6 90.9 L276.5 84.4 L281.5 77.5 L286.4 70.4 L291.3 62.9 L296.3 55.2 L301.2 47.1 L306.1 38.7 L311.1 30.1 L316 21.1\" fill=\"none\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"2.2\"/><line x1=\"248\" y1=\"118\" x2=\"248\" y2=\"78\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"168\" y1=\"78\" x2=\"248\" y2=\"78\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><circle cx=\"248\" cy=\"78\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"168\" cy=\"38\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"168\" cy=\"158\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"88\" cy=\"118\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"248\" cy=\"118\" r=\"2.6\" fill=\"currentColor\"/><line x1=\"48\" y1=\"115\" x2=\"48\" y2=\"121\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"288\" y1=\"115\" x2=\"288\" y2=\"121\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"39\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">−3</text><text x=\"81\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">−2</text><text x=\"251\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"295\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"161\" y=\"83\" text-anchor=\"end\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"161\" y=\"34\" text-anchor=\"end\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"161\" y=\"173\" text-anchor=\"end\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"32\" y=\"26.2\" text-anchor=\"start\" font-size=\"15\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y = f(x)</text><text x=\"34\" y=\"179.8\" text-anchor=\"start\" font-size=\"15\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y = g(x)</text></svg>",
+   "figAlt": "Parabol y = g(x) quay bề lõm xuống, đỉnh (0; 2), đi qua điểm (2; 1) (có nét đứt dóng từ (2; 1) xuống trục hoành và sang trục tung), cắt trục hoành giữa 2 và 3. Parabol y = f(x) quay bề lõm lên, đỉnh (0; −1), cắt trục hoành tại −2 và 2. Hai parabol cắt nhau tại hai điểm, phần nằm giữa hai parabol được tô đậm. Trục hoành có vạch −3, −2, O, 2, 3.",
+   "a": 9.8,
+   "hint": "Lập $f,$ $g$ từ đỉnh và một điểm đọc trên hình, tìm hoành độ giao điểm rồi tích phân hiệu.",
+   "steps": [
+    "${f(x)=mx^2-1}$ đi qua $(2;0)$ nên $m=\\dfrac14{:}$ $f(x)=\\dfrac{x^2}4-1.$",
+    "${g(x)=nx^2+2}$ đi qua $(2;1)$ nên $n=-\\dfrac14{:}$ $g(x)=2-\\dfrac{x^2}4.$",
+    "$f(x)=g(x)\\Leftrightarrow\\dfrac{x^2}2=3\\Leftrightarrow x=±\\sqrt6.$",
+    "$a=\\int_{-\\sqrt6}^{\\sqrt6}\\Big(3-\\dfrac{x^2}2\\Big)dx=4\\sqrt6\\approx9{,}8.$"
+   ],
+   "alt": "Hai parabol không cắt nhau tại ${x=±2}$ (đó là giao của $f$ với trục hoành). Lấy cận $±2$ sẽ ra $8,$ sai."
+  },
+  {
+   "id": "ck2-12-qs-2526-tln3",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Mặt phẳng cắt ba tia trục toạ độ các đoạn bằng nhau",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ mặt phẳng $(α)$ đi qua điểm $M(1;1;2)$ và cắt các tia $Ox,$ $Oy,$ $Oz$ các đoạn bằng nhau có phương trình là $x+ay+bz+c=0.$ Tìm giá trị của $c.$",
+   "a": -4,
+   "hint": "Mặt phẳng cắt ba tia các đoạn bằng ${m\\gt0}{:}$ $\\dfrac xm+\\dfrac ym+\\dfrac zm=1.$",
+   "steps": [
+    "${(α)\\colon x+y+z=m};$ qua $M$ nên ${m=1+1+2=4}.$",
+    "$(α)\\colon x+y+z-4=0,$ so với $x+ay+bz+c=0$ được ${a=b=1},$ ${c=-4}.$"
+   ],
+   "alt": "\"Tia\" nên ${m\\gt0};$ nếu chỉ nói \"trục\" thì còn các trường hợp đoạn chắn khác dấu."
+  },
+  {
+   "id": "ck2-12-qs-2526-tln4",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B16",
+   "tenDang": "Góc giữa đường bay và mặt sân bay",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Khi gắn hệ toạ độ $Oxyz$ (đơn vị trên mỗi trục tính theo kilômét) vào một sân bay, mặt phẳng $(Oxy)$ trùng với mặt sân bay. Một máy bay bay theo đường thẳng từ vị trí $A(1;2;3)$ đến vị trí $B(8;8;0).$ Góc giữa đường bay (một phần của đường thẳng $AB)$ và sân bay (một phần của mặt phẳng $(Oxy))$ bằng $α^\\circ$ (kết quả làm tròn đến hàng đơn vị). Giá trị của $α$ bằng bao nhiêu?",
+   "a": 18,
+   "hint": "$\\sinα=\\dfrac{|\\overrightarrow{AB}\\cdot\\vec k|}{|\\overrightarrow{AB}|}$ với ${\\vec k=(0;0;1)}.$",
+   "steps": [
+    "${\\overrightarrow{AB}=(7;6;-3)},$ ${|\\overrightarrow{AB}|=\\sqrt{94}}.$",
+    "$\\sinα=\\dfrac3{\\sqrt{94}}\\approx0{,}3094$ nên ${α\\approx18^\\circ}.$"
+   ],
+   "alt": "Dùng $\\cos$ thay $\\sin$ sẽ ra $72^\\circ,$ đó là góc giữa đường bay và trục thẳng đứng."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-12-qs-2526-tl1",
+   "t": "tl",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân hàm mũ sau khi khai triển bình phương",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Tính tích phân $I=\\int_0^1{(3^x-2)^2}\\,dx.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$I=4-\\dfrac4{\\ln3}$",
+     "steps": [
+      "$I=\\int_0^1(9^x-4\\cdot3^x+4)\\,dx.$",
+      "$=\\Big(\\dfrac{9^x}{\\ln9}-\\dfrac{4\\cdot3^x}{\\ln3}+4x\\Big)\\Big|_0^1.$",
+      "$=\\dfrac8{\\ln9}-\\dfrac8{\\ln3}+4=\\dfrac4{\\ln3}-\\dfrac8{\\ln3}+4,$ tức là $I=4-\\dfrac4{\\ln3}.$"
+     ],
+     "cham": [
+      0.25,
+      0.5,
+      0.25
+     ],
+     "dapSo": 0.359,
+     "donVi": null
+    }
+   ],
+   "hint": "Khai triển ${(3^x-2)^2}=9^x-4\\cdot3^x+4.$",
+   "alt": "${\\ln9=2\\ln3}$ nên $\\dfrac8{\\ln9}=\\dfrac4{\\ln3}.$ ${I\\approx0{,}359}.$"
+  },
+  {
+   "id": "ck2-12-qs-2526-tl2",
+   "t": "tl",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Đường thẳng qua một điểm, vuông góc với mặt phẳng qua ba điểm",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Trong không gian với hệ toạ độ $Oxyz,$ cho ba điểm $A(1;0;0),$ $B(0;2;0),$ $C(1;1;2).$ Viết phương trình chính tắc của đường thẳng đi qua điểm $C$ và vuông góc với mặt phẳng $(ABC).$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$\\dfrac{x-1}4=\\dfrac{y-1}2=\\dfrac{z-2}{-1}$",
+     "steps": [
+      "${\\overrightarrow{AC}=(0;1;2)},$ ${\\overrightarrow{BC}=(1;-1;2)}.$",
+      "Vectơ pháp tuyến của $(ABC){:}$ $\\vec n=\\big[\\overrightarrow{AC},\\overrightarrow{BC}\\big]=(4;2;-1).$",
+      "Đường thẳng cần tìm nhận ${\\vec n=(4;2;-1)}$ làm vectơ chỉ phương.",
+      "Phương trình chính tắc: $\\dfrac{x-1}4=\\dfrac{y-1}2=\\dfrac{z-2}{-1}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Vectơ chỉ phương của đường thẳng vuông góc với mặt phẳng là vectơ pháp tuyến của mặt phẳng đó.",
+   "alt": "Kiểm tra: $(4;2;-1)\\cdot(0;1;2)=0$ và $(4;2;-1)\\cdot(1;-1;2)=0.$"
+  },
+  {
+   "id": "ck2-12-qs-2526-tl3",
+   "t": "tl",
+   "topic": "Hình học Oxyz",
+   "dang": "12B17",
+   "tenDang": "Mặt cầu bên trong khối pha lê lập phương",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Trong khối pha lê hình lập phương $ABCD.A'B'C'D'$ cạnh 8 cm có mặt cầu cách đều các mặt của hình lập phương $ABCD.A'B'C'D'$ một khoảng 1 cm. Chọn hệ trục toạ độ $Oxyz$ sao cho đỉnh $A$ trùng với gốc toạ độ $O,$ đỉnh $B$ thuộc tia $Ox,$ đỉnh $D$ thuộc tia $Oy,$ đỉnh $A'$ thuộc tia $Oz.$ Hãy viết phương trình của mặt cầu bên trong khối pha lê hình lập phương nói trên.",
+   "fig": "<svg viewBox=\"0 0 250 214\" width=\"250\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"24\" y1=\"156\" x2=\"114\" y2=\"134\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"114\" y1=\"134\" x2=\"214\" y2=\"152\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"114\" y1=\"16\" x2=\"114\" y2=\"134\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><circle cx=\"119\" cy=\"98\" r=\"50\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.22\" stroke=\"currentColor\" stroke-width=\"1.4\"/><ellipse cx=\"119\" cy=\"98\" rx=\"50\" ry=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.9\"/><ellipse cx=\"119\" cy=\"98\" rx=\"19\" ry=\"50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.9\"/><path d=\"M92 74 q14 -14 26 -4 q10 9 -4 16 q-16 10 -22 0z M124 92 q16 -10 28 4 q6 14 -8 20 q-20 4 -22 -10z M88 108 q12 -4 16 8 q0 12 -8 12 q-10 -4 -8 -20z\" fill=\"currentColor\" fill-opacity=\"0.22\"/><path d=\"M24 38 L124 62 L214 34 L114 16Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"24\" y1=\"38\" x2=\"24\" y2=\"156\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"124\" y1=\"62\" x2=\"124\" y2=\"180\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"214\" y1=\"34\" x2=\"214\" y2=\"152\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"24\" y1=\"156\" x2=\"124\" y2=\"180\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"124\" y1=\"180\" x2=\"214\" y2=\"152\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>",
+   "figAlt": "Ảnh minh hoạ một khối pha lê hình lập phương trong suốt, bên trong có quả cầu hình địa cầu.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "${(x-4)^2}+{(y-4)^2}+{(z-4)^2}=9$",
+     "steps": [
+      "Hình lập phương có tâm $I(4;4;4).$",
+      "Mặt cầu cách đều các mặt nên có tâm $I(4;4;4).$",
+      "Khoảng cách từ $I$ đến mỗi mặt là 4 cm, mặt cầu cách mặt 1 cm nên bán kính bằng ${4-1=3}.$",
+      "Phương trình mặt cầu: ${(x-4)^2}+{(y-4)^2}+{(z-4)^2}=9.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Điểm cách đều 6 mặt của hình lập phương là tâm hình lập phương.",
+   "alt": "Bán kính là ${4-1=3},$ không phải $1$ hay $4.$ Vế phải là ${R^2=9}.$"
+  }
+ ]
+}

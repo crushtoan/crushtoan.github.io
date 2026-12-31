@@ -1,0 +1,582 @@
+{
+ "id": "ck2-11-qs-2526",
+ "kind": "ck",
+ "grade": 11,
+ "ki": 2,
+ "color": "#be123c",
+ "title": "CK2 Toán 11 – THPT Quế Sơn 2025–2026",
+ "sub": "Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Quế Sơn, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án và hướng dẫn chấm theo bản của trường; lời giải chi tiết tự soạn, đã đối chiếu khớp đáp án của trường."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ck2-11-qs-2526-tn1",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B18",
+   "tenDang": "Tính chất của lũy thừa",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho ${a\\gt0},$ ${m,n\\in\\mathbb{R}}.$ Khẳng định nào sau đây đúng?",
+   "o": [
+    "${a^m+a^n=a^{m+n}}.$",
+    "${a^m\\cdot a^n=a^{m\\cdot n}}.$",
+    "$\\left(a^m\\right)^n=\\left(a^n\\right)^m.$",
+    "$\\dfrac{a^m}{a^n}=a^{\\frac mn}.$"
+   ],
+   "a": 2,
+   "hint": "So từng phương án với các tính chất: nhân thì cộng số mũ, chia thì trừ số mũ, lũy thừa của lũy thừa thì nhân số mũ.",
+   "steps": [
+    "$\\left(a^m\\right)^n=a^{mn}=a^{nm}=\\left(a^n\\right)^m$ nên C đúng.",
+    "A sai (tổng không gộp được), B sai (phải là ${a^{m+n}}),$ D sai (phải là ${a^{m-n}}).$ Chọn **C**."
+   ],
+   "alt": "Câu này đổi “dạng quen” thành phương án C trông lạ mắt; ai chỉ tìm công thức thuộc lòng sẽ không thấy đáp án."
+  },
+  {
+   "id": "ck2-11-qs-2526-tn2",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B19",
+   "tenDang": "Tính chất của lôgarit (tìm khẳng định sai)",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $a,$ $b,$ $c$ là các số thực dương và ${a,b\\ne1}.$ Khẳng định nào sau đây là <b>sai</b>?",
+   "o": [
+    "$\\log_ab\\cdot\\log_ba=1.$",
+    "$\\log_ac=-\\log_ca.$",
+    "$\\log_ac=\\dfrac{\\log_bc}{\\log_ba}.$",
+    "$\\log_a(bc)=\\log_ab+\\log_ac.$"
+   ],
+   "a": 1,
+   "hint": "Thử nhanh với số cụ thể: ${a=2},$ ${c=4}.$",
+   "steps": [
+    "${\\log_24=2}$ còn $-\\log_42=-\\dfrac12,$ khác nhau nên B sai.",
+    "Đúng phải là $\\log_ac=\\dfrac1{\\log_ca}$ (khi ${c\\ne1}).$ Chọn **B**."
+   ],
+   "alt": "A, C, D lần lượt là hệ quả đổi cơ số, công thức đổi cơ số, lôgarit của tích."
+  },
+  {
+   "id": "ck2-11-qs-2526-tn3",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B20",
+   "tenDang": "Nhận dạng đồ thị hàm số lôgarit",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Đồ thị cho ở hình dưới là đồ thị của hàm số nào sau đây?",
+   "fig": "<svg viewBox=\"0 0 230 236\" width=\"230\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M220.6 148 L211.6 151.4 L211.6 144.6Z\" fill=\"currentColor\"/><line x1=\"19\" y1=\"148\" x2=\"211.6\" y2=\"148\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M40 8 L43.4 17 L36.6 17Z\" fill=\"currentColor\"/><line x1=\"40\" y1=\"230\" x2=\"40\" y2=\"17\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"216.6\" y=\"165\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"28\" y=\"17\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"31\" y=\"162\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M44.3 16.3 L47 44.7 L49.7 63.7 L52.5 77.9 L55.2 89.3 L57.9 98.9 L60.7 107 L63.4 114.2 L66.1 120.6 L68.8 126.3 L71.6 131.5 L74.3 136.3 L77 140.7 L79.8 144.8 L82.5 148.7 L85.2 152.3 L87.9 155.6 L90.7 158.8 L93.4 161.9 L96.1 164.7 L98.9 167.5 L101.6 170.1 L104.3 172.6 L107 175 L109.8 177.3 L112.5 179.5 L115.2 181.6 L118 183.7 L120.7 185.7 L123.4 187.6 L126.1 189.5 L128.9 191.3 L131.6 193 L134.3 194.7 L137.1 196.3 L139.8 197.9 L142.5 199.5 L145.2 201 L148 202.5 L150.7 203.9 L153.4 205.3 L156.2 206.7 L158.9 208 L161.6 209.4 L164.3 210.6 L167.1 211.9 L169.8 213.1 L172.5 214.3 L175.3 215.5 L178 216.6 L180.7 217.8 L183.4 218.9 L186.2 220 L188.9 221 L191.6 222.1 L194.4 223.1 L197.1 224.1 L199.8 225.1 L202.5 226.1 L205.3 227.1 L208 228\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"124\" y1=\"148\" x2=\"124\" y2=\"188\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"40\" y1=\"188\" x2=\"124\" y2=\"188\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><circle cx=\"82\" cy=\"148\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"124\" cy=\"188\" r=\"2.6\" fill=\"currentColor\"/><text x=\"76\" y=\"165\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"124\" y=\"141\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"33\" y=\"193\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text></svg>",
+   "figAlt": "Hệ trục Oxy; đường cong nằm bên phải trục Oy, đi xuống từ trái sang phải, rất cao khi x gần 0, cắt trục Ox tại x = 1, đi qua điểm (2; −1) (có đường gióng nét đứt từ x = 2 và y = −1).",
+   "o": [
+    "${y=\\log_2x}.$",
+    "${y=2^x}.$",
+    "${y=\\log_{\\frac12}x}.$",
+    "$y=\\left(\\dfrac12\\right)^x.$"
+   ],
+   "a": 2,
+   "hint": "Đồ thị chỉ nằm bên phải trục tung và cắt trục hoành tại $(1;0){:}$ hàm số lôgarit.",
+   "steps": [
+    "Đồ thị nằm bên phải trục tung, qua $(1;0)$ nên là hàm lôgarit; đi xuống nên cơ số nhỏ hơn $1.$",
+    "Kiểm tra điểm $(2;-1){:}$ ${\\log_{\\frac12}2=-1}.$ Chọn **C**."
+   ],
+   "alt": "Phương án D cũng nghịch biến nhưng là hàm mũ: đồ thị nằm trên trục hoành và qua $(0;1).$"
+  },
+  {
+   "id": "ck2-11-qs-2526-tn4",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B23",
+   "tenDang": "Đếm mặt tam giác vuông của hình chóp",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông tại $B,$ ${SA\\perp(ABC)}$ (tham khảo hình dưới). Có bao nhiêu mặt của hình chóp là tam giác vuông?",
+   "fig": "<svg viewBox=\"0 0 222 246\" width=\"222\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"28\" y1=\"148.2\" x2=\"181.9\" y2=\"148.2\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"28\" y1=\"28\" x2=\"28\" y2=\"148.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"28\" y1=\"28\" x2=\"80.7\" y2=\"221.1\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"28\" y1=\"28\" x2=\"181.9\" y2=\"148.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"28\" y1=\"148.2\" x2=\"80.7\" y2=\"221.1\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"80.7\" y1=\"221.1\" x2=\"181.9\" y2=\"148.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"28\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"24\" y=\"20.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"28\" cy=\"148.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"15\" y=\"156.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"80.7\" cy=\"221.1\" r=\"2.6\" fill=\"currentColor\"/><text x=\"78.7\" y=\"242.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"181.9\" cy=\"148.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"194.9\" y=\"153.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text></svg>",
+   "figAlt": "Hình chóp S.ABC, S ở trên phía trên A, A bên trái, B ở phía dưới, C bên phải. SA, SB, SC, AB, BC nét liền, AC nét đứt.",
+   "o": [
+    "$1.$",
+    "$2.$",
+    "$3.$",
+    "$4.$"
+   ],
+   "a": 3,
+   "hint": "Xét lần lượt bốn mặt $ABC,$ $SAB,$ $SAC,$ $SBC.$",
+   "steps": [
+    "$ABC$ vuông tại $B;$ ${SA\\perp(ABC)}$ nên $SAB,$ $SAC$ vuông tại $A.$",
+    "${BC\\perp AB},$ ${BC\\perp SA}$ nên ${BC\\perp(SAB)},$ suy ra ${BC\\perp SB}{:}$ tam giác $SBC$ vuông tại $B.$",
+    "Cả $4$ mặt đều là tam giác vuông. Chọn **D**."
+   ],
+   "alt": "Hay bỏ sót mặt $SBC$ (vuông tại $B$ nhờ định lí ba đường vuông góc) nên chọn C."
+  },
+  {
+   "id": "ck2-11-qs-2526-tn5",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B24",
+   "tenDang": "Hình chiếu vuông góc của một điểm lên mặt đáy lăng trụ đứng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình lăng trụ đứng $ABC.A'B'C'$ (tham khảo hình dưới). Hình chiếu của điểm $B'$ trên mặt phẳng $(ABC)$ là",
+   "fig": "<svg viewBox=\"0 0 216 240\" width=\"216\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"34\" y1=\"165.9\" x2=\"180.5\" y2=\"165.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"34\" y1=\"26\" x2=\"71\" y2=\"72.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"71\" y1=\"72.2\" x2=\"180.5\" y2=\"27.3\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"26\" x2=\"180.5\" y2=\"27.3\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"165.9\" x2=\"34\" y2=\"26\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"71\" y1=\"212.1\" x2=\"71\" y2=\"72.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"180.5\" y1=\"165.9\" x2=\"180.5\" y2=\"27.3\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"165.9\" x2=\"71\" y2=\"212.1\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"71\" y1=\"212.1\" x2=\"180.5\" y2=\"165.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"34\" cy=\"26\" r=\"2.6\" fill=\"currentColor\"/><text x=\"19\" y=\"27.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text><circle cx=\"71\" cy=\"72.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"57\" y=\"86.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B′</text><circle cx=\"180.5\" cy=\"27.3\" r=\"2.6\" fill=\"currentColor\"/><text x=\"196.5\" y=\"28.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C′</text><circle cx=\"34\" cy=\"165.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"21\" y=\"172.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"71\" cy=\"212.1\" r=\"2.6\" fill=\"currentColor\"/><text x=\"61\" y=\"229.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"180.5\" cy=\"165.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"193.5\" y=\"173.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text></svg>",
+   "figAlt": "Lăng trụ đứng ABC.A'B'C', đáy dưới ABC (A trái, B giữa phía trước, C phải), đáy trên A'B'C'. AC nét đứt.",
+   "o": [
+    "điểm $A.$",
+    "điểm $B.$",
+    "điểm $C.$",
+    "trung điểm của cạnh $AB.$"
+   ],
+   "a": 1,
+   "hint": "Lăng trụ đứng có cạnh bên vuông góc với đáy.",
+   "steps": [
+    "${BB'\\perp(ABC)}$ nên hình chiếu của $B'$ trên $(ABC)$ là $B.$ Chọn **B**."
+   ],
+   "alt": "Với lăng trụ xiên thì kết luận này không còn đúng."
+  },
+  {
+   "id": "ck2-11-qs-2526-tn6",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B23",
+   "tenDang": "Đường thẳng vuông góc với mặt phẳng trong hình chóp",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông, ${SA\\perp(ABCD)}.$ Khẳng định nào sau đây đúng?",
+   "o": [
+    "${AC\\perp(SAB)}.$",
+    "${SC\\perp(SAB)}.$",
+    "${BC\\perp(SAB)}.$",
+    "${BD\\perp(SAB)}.$"
+   ],
+   "a": 2,
+   "hint": "Tìm cạnh đáy vuông góc với hai đường thẳng cắt nhau của $(SAB).$",
+   "steps": [
+    "${BC\\perp AB}$ (hình vuông) và ${BC\\perp SA}$ nên ${BC\\perp(SAB)}.$ Chọn **C**."
+   ],
+   "alt": "$AC,$ $BD$ không vuông góc với $AB$ nên A, D sai."
+  },
+  {
+   "id": "ck2-11-qs-2526-tn7",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B25",
+   "tenDang": "Hai mặt phẳng vuông góc trong hình chóp đều",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp đều $S.ABCD$ (tham khảo hình dưới). Mặt phẳng nào sau đây vuông góc với mặt phẳng $(SBD)?$",
+   "fig": "<svg viewBox=\"0 0 250 224\" width=\"250\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"115.1\" y1=\"28\" x2=\"77.4\" y2=\"139.8\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"115.1\" y1=\"28\" x2=\"122.2\" y2=\"167.8\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"77.4\" y1=\"139.8\" x2=\"28\" y2=\"195.7\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"77.4\" y1=\"139.8\" x2=\"216.5\" y2=\"139.8\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"77.4\" y1=\"139.8\" x2=\"167.1\" y2=\"195.7\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"28\" y1=\"195.7\" x2=\"216.5\" y2=\"139.8\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"115.1\" y1=\"28\" x2=\"28\" y2=\"195.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"115.1\" y1=\"28\" x2=\"167.1\" y2=\"195.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"115.1\" y1=\"28\" x2=\"216.5\" y2=\"139.8\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"28\" y1=\"195.7\" x2=\"167.1\" y2=\"195.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"167.1\" y1=\"195.7\" x2=\"216.5\" y2=\"139.8\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"115.1\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"113.1\" y=\"20.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"77.4\" cy=\"139.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"65.4\" y=\"141.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"28\" cy=\"195.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"19\" y=\"214\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"167.1\" cy=\"195.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"175.1\" y=\"214\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"216.5\" cy=\"139.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"230.5\" y=\"146.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"122.2\" cy=\"167.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"120.2\" y=\"190\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text></svg>",
+   "figAlt": "Hình chóp tứ giác đều S.ABCD, đáy ABCD (B trước trái, C trước phải, D sau phải, A sau trái), tâm O là giao của AC và BD; SO nối từ đỉnh xuống O.",
+   "o": [
+    "$(SBC).$",
+    "$(SAC).$",
+    "$(SCD).$",
+    "$(SAB).$"
+   ],
+   "a": 1,
+   "hint": "Tìm một đường thẳng vuông góc với $(SBD).$",
+   "steps": [
+    "${AC\\perp BD}$ và ${AC\\perp SO}$ (vì ${SO\\perp(ABCD)})$ nên ${AC\\perp(SBD)}.$",
+    "${AC\\subset(SAC)}$ nên ${(SAC)\\perp(SBD)}.$ Chọn **B**."
+   ],
+   "alt": "Ba mặt bên còn lại đều cắt $(SBD)$ theo cạnh bên nhưng không vuông góc."
+  },
+  {
+   "id": "ck2-11-qs-2526-tn8",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B24",
+   "tenDang": "Xác định góc giữa đường thẳng và mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi, ${SA\\perp(ABCD)}.$ Góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$ là góc",
+   "o": [
+    "$\\widehat{SCA}.$",
+    "$\\widehat{BCS}.$",
+    "$\\widehat{SAC}.$",
+    "$\\widehat{ASC}.$"
+   ],
+   "a": 0,
+   "hint": "Hình chiếu của $SC$ lên đáy là $AC.$",
+   "steps": [
+    "${SA\\perp(ABCD)}$ nên hình chiếu của $SC$ là $AC,$ góc cần tìm là $\\widehat{SCA}.$ Chọn **A**."
+   ],
+   "alt": "${\\widehat{SAC}=90^\\circ};$ $\\widehat{ASC}$ là góc giữa $SC$ và $SA.$"
+  },
+  {
+   "id": "ck2-11-qs-2526-tn9",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B26",
+   "tenDang": "Đường vuông góc chung trong hình lập phương",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình lập phương $ABCD.A'B'C'D'$ (tham khảo hình dưới). Đường thẳng nào sau đây là đường vuông góc chung của hai đường thẳng chéo nhau $AB$ và $CC'?$",
+   "fig": "<svg viewBox=\"0 0 248 216\" width=\"248\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"84.7\" y1=\"155.4\" x2=\"34\" y2=\"186.6\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"84.7\" y1=\"155.4\" x2=\"213.4\" y2=\"155.4\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"84.7\" y1=\"155.4\" x2=\"84.7\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"84.7\" y1=\"28\" x2=\"34\" y2=\"59.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"59.2\" x2=\"164\" y2=\"59.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"164\" y1=\"59.2\" x2=\"213.4\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"213.4\" y1=\"28\" x2=\"84.7\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"186.6\" x2=\"34\" y2=\"59.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"164\" y1=\"186.6\" x2=\"164\" y2=\"59.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"213.4\" y1=\"155.4\" x2=\"213.4\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"186.6\" x2=\"164\" y2=\"186.6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"164\" y1=\"186.6\" x2=\"213.4\" y2=\"155.4\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"84.7\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"79.7\" y=\"20.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text><circle cx=\"213.4\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"226.4\" y=\"25.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D′</text><circle cx=\"34\" cy=\"59.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"18\" y=\"63.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B′</text><circle cx=\"164\" cy=\"59.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"177\" y=\"78.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C′</text><circle cx=\"84.7\" cy=\"155.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"73.7\" y=\"154.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"213.4\" cy=\"155.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"227.4\" y=\"161.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"34\" cy=\"186.6\" r=\"2.6\" fill=\"currentColor\"/><text x=\"21\" y=\"195.9\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"164\" cy=\"186.6\" r=\"2.6\" fill=\"currentColor\"/><text x=\"168\" y=\"207.9\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text></svg>",
+   "figAlt": "Hình lập phương ABCD.A'B'C'D', đáy dưới ABCD (B trước trái, C trước phải, D sau phải, A sau trái), đáy trên A'B'C'D'. Các cạnh AB, AD, AA' nét đứt.",
+   "o": [
+    "$AD.$",
+    "$BC.$",
+    "$BB'.$",
+    "$CD.$"
+   ],
+   "a": 1,
+   "hint": "Cần đường thẳng cắt cả $AB$ và $CC',$ vuông góc với cả hai.",
+   "steps": [
+    "$BC$ cắt $AB$ tại $B,$ cắt $CC'$ tại $C.$",
+    "${BC\\perp AB}$ (mặt hình vuông) và ${BC\\perp CC'}.$ Vậy $BC$ là đường vuông góc chung. Chọn **B**."
+   ],
+   "alt": "$BB'$ vuông góc với $AB$ nhưng song song với $CC';$ $AD$ không cắt $CC';$ $CD$ không cắt $AB.$"
+  },
+  {
+   "id": "ck2-11-qs-2526-tn10",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B28",
+   "tenDang": "Định nghĩa biến cố hợp",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hai biến cố $A$ và $B.$ Biến cố <b>hợp</b> của hai biến cố $A$ và $B$ là biến cố nào sau đây?",
+   "o": [
+    "Biến cố xảy ra khi cả $A$ và $B$ cùng xảy ra.",
+    "Biến cố xảy ra khi ít nhất một trong hai biến cố $A$ hoặc $B$ xảy ra.",
+    "Biến cố xảy ra khi chỉ có $A$ xảy ra mà $B$ không xảy ra.",
+    "Biến cố xảy ra khi $A$ và $B$ đều không xảy ra."
+   ],
+   "a": 1,
+   "hint": "Hợp ứng với chữ “hoặc”, tức là ít nhất một biến cố xảy ra.",
+   "steps": [
+    "$A\\cup B$ xảy ra khi ít nhất một trong hai biến cố xảy ra. Chọn **B**."
+   ],
+   "alt": "Phương án A là biến cố giao."
+  },
+  {
+   "id": "ck2-11-qs-2526-tn11",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B28",
+   "tenDang": "Định nghĩa hai biến cố độc lập",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Hai biến cố $A$ và $B$ được gọi là <b>độc lập</b> khi nào?",
+   "o": [
+    "Khi $A$ và $B$ không thể cùng xảy ra.",
+    "Khi việc xảy ra hay không xảy ra của biến cố này không ảnh hưởng đến xác suất xảy ra của biến cố kia.",
+    "Khi ${P(A)=P(B)}.$",
+    "Khi $A$ xảy ra thì $B$ chắc chắn xảy ra."
+   ],
+   "a": 1,
+   "hint": "Độc lập nói về xác suất, không phải về việc có cùng xảy ra được hay không.",
+   "steps": [
+    "Theo định nghĩa: biến cố này xảy ra hay không không làm thay đổi xác suất của biến cố kia. Chọn **B**."
+   ],
+   "alt": "Phương án A là định nghĩa xung khắc, hay bị nhầm với độc lập."
+  },
+  {
+   "id": "ck2-11-qs-2526-tn12",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Công thức nhân cho hai biến cố độc lập",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $A$ và $B$ là $2$ biến cố độc lập. Công thức đúng để tính xác suất của biến cố $A\\cap B$ là công thức nào sau đây?",
+   "o": [
+    "$P(A\\cap B)=P(A)+P(B).$",
+    "$P(A\\cap B)=P(A)-P(B).$",
+    "$P(A\\cap B)=P(A)\\cdot P(B).$",
+    "$P(A\\cap B)=\\dfrac{P(A)}{P(B)}.$"
+   ],
+   "a": 2,
+   "hint": "Độc lập: xác suất của giao bằng tích.",
+   "steps": [
+    "$P(A\\cap B)=P(A)\\cdot P(B).$ Chọn **C**."
+   ],
+   "alt": "Phương án A là công thức cộng cho hai biến cố xung khắc (của $P(A\\cup B)).$"
+  },
+  {
+   "id": "ck2-11-qs-2526-ds1",
+   "t": "tf",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B25",
+   "tenDang": "Góc, hình chiếu, góc nhị diện trong hình chóp có cạnh bên vuông góc với đáy",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a,$ ${SA\\perp(ABCD)}$ và ${SA=a\\sqrt3}$ (tham khảo hình dưới).",
+   "fig": "<svg viewBox=\"0 0 260 218\" width=\"260\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"90.4\" y1=\"28\" x2=\"87.8\" y2=\"137.2\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"87.8\" y1=\"137.2\" x2=\"215.2\" y2=\"138.5\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"87.8\" y1=\"137.2\" x2=\"28\" y2=\"189.2\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"90.4\" y1=\"28\" x2=\"215.2\" y2=\"138.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"90.4\" y1=\"28\" x2=\"152.8\" y2=\"189.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"90.4\" y1=\"28\" x2=\"28\" y2=\"189.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"215.2\" y1=\"138.5\" x2=\"152.8\" y2=\"189.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"152.8\" y1=\"189.2\" x2=\"28\" y2=\"189.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"90.4\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"90.4\" y=\"20.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"87.8\" cy=\"137.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"75.8\" y=\"138.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"215.2\" cy=\"138.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"228.2\" y=\"144.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"152.8\" cy=\"189.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"159.8\" y=\"208.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"28\" cy=\"189.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"16\" y=\"202.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text></svg>",
+   "figAlt": "Hình chóp S.ABCD, S ở trên phía trên A; đáy ABCD vẽ hình bình hành: A trái giữa, B phải phía sau, C phải phía trước, D trái phía trước. SA, AB, AD nét đứt; SB, SC, SD, BC, CD nét liền.",
+   "s": [
+    {
+     "x": "Góc giữa $2$ đường thẳng $SD$ và $AB$ bằng $\\widehat{SDC}.$",
+     "a": true,
+     "why": "${AB\\parallel CD}$ nên $(SD,AB)=(SD,CD).$ ${CD\\perp(SAD)}$ nên ${CD\\perp SD},$ góc này bằng ${\\widehat{SDC}=90^\\circ}.$"
+    },
+    {
+     "x": "Góc giữa đường thẳng $SD$ và mặt phẳng $(ABCD)$ bằng $60^\\circ.$",
+     "a": true,
+     "why": "Góc là $\\widehat{SDA}$ với $\\tan\\widehat{SDA}=\\dfrac{SA}{AD}=\\sqrt3$ nên ${\\widehat{SDA}=60^\\circ}.$"
+    },
+    {
+     "x": "Hình chiếu vuông góc của tam giác $SCD$ trên mặt phẳng $(SAD)$ là tam giác $SAD.$",
+     "a": false,
+     "why": "${CD\\perp(SAD)}$ nên hình chiếu của $C$ là $D.$ Hình chiếu của tam giác $SCD$ là đoạn thẳng $SD,$ không phải tam giác $SAD.$"
+    },
+    {
+     "x": "Gọi $α$ là số đo của góc nhị diện $[S,BD,C],$ ta có ${\\tanα=-\\sqrt6}.$",
+     "a": true,
+     "why": "Gọi $O$ là tâm đáy: ${SO\\perp BD},$ ${CO\\perp BD}$ nên $α=\\widehat{SOC}=180^\\circ-\\widehat{SOA}.$ $\\tan\\widehat{SOA}=\\dfrac{SA}{AO}=\\dfrac{a\\sqrt3}{\\dfrac{a\\sqrt2}2}=\\sqrt6$ nên ${\\tanα=-\\sqrt6}.$"
+    }
+   ],
+   "hint": "Ý c): tìm hình chiếu của từng đỉnh $S,$ $C,$ $D$ trên $(SAD).$ Ý d): góc nhị diện $[S,BD,C]$ là góc tù.",
+   "alt": "Ý a) đúng dù ${\\widehat{SDC}=90^\\circ};$ nhiều bạn tưởng góc phải nhọn nên chọn Sai. Ý d) quên góc tù sẽ chọn ${\\tanα=\\sqrt6}.$"
+  },
+  {
+   "id": "ck2-11-qs-2526-ds2",
+   "t": "tf",
+   "topic": "Xác suất",
+   "dang": "11B28",
+   "tenDang": "Biến cố xung khắc, độc lập, biến cố hợp khi gieo hai xúc xắc",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Gieo hai con xúc xắc cân đối, đồng chất cùng lúc. Xét các biến cố:<br>$A{:}$ “Số chấm xuất hiện trên $2$ con xúc xắc đều là số chẵn”.<br>$B{:}$ “Số chấm xuất hiện trên $2$ con xúc xắc khác tính chẵn lẻ”.<br>$C{:}$ “Tích số chấm xuất hiện trên $2$ con xúc xắc là số chẵn”.",
+   "s": [
+    {
+     "x": "$A$ và $B$ là hai biến cố xung khắc.",
+     "a": true,
+     "why": "$A$ cần cả hai số chẵn, $B$ cần một chẵn một lẻ: không thể cùng xảy ra."
+    },
+    {
+     "x": "$A$ và $B$ là hai biến cố <b>không</b> độc lập.",
+     "a": true,
+     "why": "$P(A)=\\dfrac9{36},$ $P(B)=\\dfrac{18}{36},$ $P(AB)=0\\ne P(A)\\cdot P(B)$ nên không độc lập."
+    },
+    {
+     "x": "${C=A\\cup B}.$",
+     "a": true,
+     "why": "Tích chẵn khi có ít nhất một số chẵn: hoặc cả hai chẵn ($A),$ hoặc đúng một số chẵn ($B).$"
+    },
+    {
+     "x": "$P(C)=\\dfrac12.$",
+     "a": false,
+     "why": "$P(C)=1-P(\\text{cả hai lẻ})=1-\\dfrac9{36}=\\dfrac34.$"
+    }
+   ],
+   "hint": "Xung khắc mà cả hai đều có xác suất dương thì không thể độc lập.",
+   "alt": "Ý b) có chữ “không” in đậm: đọc kĩ trước khi chọn. Ý d) dùng $A,$ $B$ xung khắc: $P(C)=\\dfrac9{36}+\\dfrac{18}{36}=\\dfrac34.$"
+  },
+  {
+   "id": "ck2-11-qs-2526-tln1",
+   "t": "sa",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B21",
+   "tenDang": "Bất phương trình lôgarit thập phân, tìm tập nghiệm",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Biết rằng bất phương trình ${\\log(x-2)\\le3}$ có tập nghiệm là ${S=(a;b]}.$ Tính tổng ${a+b}.$",
+   "a": 1004,
+   "hint": "Điều kiện ${x-2\\gt0};$ $\\log$ là lôgarit cơ số $10.$",
+   "steps": [
+    "$\\log(x-2)\\le3\\Leftrightarrow0\\lt x-2\\le10^3\\Leftrightarrow2\\lt x\\le1002.$",
+    "${a=2},$ ${b=1002}$ nên ${a+b=1004}.$"
+   ],
+   "alt": "Quên điều kiện thì không xác định được $a;$ lấy nhầm ${x-2\\le3}$ sẽ ra ${b=5}.$"
+  },
+  {
+   "id": "ck2-11-qs-2526-tln2",
+   "t": "sa",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B26",
+   "tenDang": "Khoảng cách từ chân đường cao đến mặt bên",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, có ${AD=8},$ ${SA\\perp(ABCD)}$ và ${SA=6}.$ Tính khoảng cách từ điểm $A$ đến mặt phẳng $(SCD).$",
+   "a": 4.8,
+   "hint": "${CD\\perp(SAD)};$ hạ ${AH\\perp SD}$ thì ${AH\\perp(SCD)}.$",
+   "steps": [
+    "${CD\\perp AD},$ ${CD\\perp SA}$ nên ${CD\\perp(SAD)}.$ Kẻ ${AH\\perp SD}$ thì ${AH\\perp(SCD)}.$",
+    "$AH=\\dfrac{SA\\cdot AD}{\\sqrt{SA^2+AD^2}}=\\dfrac{6\\cdot8}{10}=4{,}8.$"
+   ],
+   "alt": "Không cần $AB{:}$ khoảng cách chỉ phụ thuộc $SA$ và $AD.$"
+  },
+  {
+   "id": "ck2-11-qs-2526-tln3",
+   "t": "sa",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B21",
+   "tenDang": "Mô hình tăng trưởng mũ: thời gian dân số tăng gấp đôi",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Biết dân số của một thành phố (tính bằng nghìn người) sau $t$ năm kể từ năm 2020 được cho bởi công thức $P(t)=200\\cdot e^{0{,}03t}.$ Hỏi sau bao nhiêu năm thì dân số của thành phố tăng gấp đôi so với ban đầu (kết quả làm tròn đến hàng phần chục)?",
+   "a": 23.1,
+   "hint": "Gấp đôi ban đầu: $P(t)=2\\cdot200=400.$",
+   "steps": [
+    "$200e^{0{,}03t}=400\\Leftrightarrow e^{0{,}03t}=2.$",
+    "$t=\\dfrac{\\ln2}{0{,}03}\\approx23{,}1$ (năm)."
+   ],
+   "alt": "Số $200$ không ảnh hưởng kết quả: thời gian tăng gấp đôi chỉ phụ thuộc tỉ lệ $0{,}03.$"
+  },
+  {
+   "id": "ck2-11-qs-2526-tln4",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "11B29",
+   "tenDang": "Xác suất xảy ra đúng một trong hai biến cố",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Trong một lớp học, chọn ngẫu nhiên một học sinh. Qua thống kê cho thấy: xác suất để học sinh được chọn chơi giỏi môn Bóng đá là $0{,}6;$ xác suất để học sinh được chọn chơi giỏi môn Bóng rổ là $0{,}5;$ xác suất để học sinh được chọn vừa chơi giỏi môn Bóng đá vừa chơi giỏi môn Bóng rổ là $0{,}35.$ Tính xác suất để học sinh được chọn chỉ chơi giỏi đúng một trong hai môn Bóng đá hoặc Bóng rổ.",
+   "a": 0.4,
+   "hint": "Đúng một môn $=P(A\\cup B)-P(AB).$",
+   "steps": [
+    "$P(A\\cup B)=0{,}6+0{,}5-0{,}35=0{,}75.$",
+    "Đúng một môn: $0{,}75-0{,}35=0{,}4.$"
+   ],
+   "alt": "Đề không nói độc lập nên không được nhân $0{,}6\\cdot0{,}5.$ Trả lời $0{,}75$ là “ít nhất một môn”, bẫy của chữ “chỉ … đúng một”."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-11-qs-2526-tl1",
+   "t": "tl",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B21",
+   "tenDang": "Phương trình mũ đưa về cùng cơ số",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Giải phương trình $4^{x^2+3x-3}=\\left(\\dfrac18\\right)^{x+2}.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "${x=0}$ hoặc $x=-\\dfrac92$",
+     "steps": [
+      "Đưa về cơ số $2{:}$ $2^{2x^2+6x-6}=2^{-3x-6}.$",
+      "$\\Leftrightarrow2x^2+6x-6=-3x-6.$",
+      "${\\Leftrightarrow2x^2+9x=0}.$",
+      "${\\Leftrightarrow x=0}$ hoặc $x=-\\dfrac92.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "${4=2^2},$ $\\dfrac18=2^{-3}.$",
+   "alt": "Sai dấu khi đổi $\\left(\\dfrac18\\right)^{x+2}=2^{-3(x+2)}$ là lỗi hay gặp."
+  },
+  {
+   "id": "ck2-11-qs-2526-tl2",
+   "t": "tl",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Công thức nhân xác suất cho hai biến cố độc lập",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": true,
+   "diem": 0.5,
+   "q": "Trong kì thi học sinh giỏi cấp thành phố, hai học sinh Minh và Huy cùng dự thi môn Toán. Xác suất để bạn Minh đạt giải là $0{,}9;$ xác suất để bạn Huy đạt giải là $0{,}8.$ Biết rằng kết quả thi của hai bạn là độc lập với nhau. Tính xác suất để cả hai bạn Minh và Huy cùng đạt giải.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "$0{,}72$",
+     "steps": [
+      "Gọi $A{:}$ “Minh đạt giải”, $B{:}$ “Huy đạt giải”; $A,$ $B$ độc lập, ${P(A)=0{,}9},$ ${P(B)=0{,}8}.$",
+      "$P(A\\cap B)=0{,}9\\cdot0{,}8=0{,}72.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 0.72,
+     "donVi": null
+    }
+   ],
+   "hint": "Hai biến cố độc lập: nhân xác suất.",
+   "alt": "Phải nêu được hai biến cố độc lập thì mới được nhân."
+  },
+  {
+   "id": "ck2-11-qs-2526-tl3",
+   "t": "tl",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B26",
+   "tenDang": "Thể tích và khoảng cách trong hình chóp tam giác đều",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 1.5,
+   "q": "Cho khối chóp tam giác đều $S.ABC$ có độ dài cạnh đáy bằng $a.$ Góc giữa cạnh bên và mặt đáy bằng $60^\\circ.$",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Tính thể tích khối chóp $S.ABC.$",
+     "diem": 1.0,
+     "dapAn": "$V=\\dfrac{a^3\\sqrt3}{12}$",
+     "steps": [
+      "Gọi $G$ là trọng tâm tam giác $ABC$ thì ${SG\\perp(ABC)},$ $GA$ là hình chiếu của $SA$ nên ${\\widehat{SAG}=60^\\circ}.$",
+      "$V=\\dfrac13S_{ABC}\\cdot SG.$",
+      "$S_{ABC}=\\dfrac{a^2\\sqrt3}4;$ $AG=\\dfrac23\\cdot\\dfrac{a\\sqrt3}2=\\dfrac{a\\sqrt3}3$ nên $SG=AG\\cdot\\tan60^\\circ=a.$",
+      "$V=\\dfrac13\\cdot\\dfrac{a^2\\sqrt3}4\\cdot a=\\dfrac{a^3\\sqrt3}{12}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Tính khoảng cách giữa hai đường thẳng $SC$ và $AB.$",
+     "diem": 0.5,
+     "dapAn": "$\\dfrac{3a}4$",
+     "steps": [
+      "Gọi $M$ là trung điểm $AB.$ ${AB\\perp CM}$ và ${AB\\perp SG}$ nên ${AB\\perp(SCM)}.$ Kẻ ${MK\\perp SC}$ (${K\\in SC})$ thì ${MK\\perp AB},$ nên $MK$ là đoạn vuông góc chung.",
+      "${\\widehat{SCM}=60^\\circ}$ (góc giữa cạnh bên $SC$ và đáy), $CM=\\dfrac{a\\sqrt3}2$ nên $MK=CM\\cdot\\sin60^\\circ=\\dfrac{3a}4.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý b): hình chóp đều nên ${AB\\perp(SCM)};$ đoạn vuông góc chung hạ từ trung điểm $M$ của $AB$ xuống $SC.$",
+   "alt": "Hướng dẫn chấm dùng tính đối xứng: $d(SC,AB)=d(SA,BC)$ rồi tính trên đường cao từ trung điểm $BC;$ kết quả như nhau."
+  }
+ ],
+ "luuY": "Đề không có chương Đạo hàm. Tự luận 1 – 0,5 – 1,5 điểm."
+}

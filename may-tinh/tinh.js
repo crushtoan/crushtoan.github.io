@@ -354,13 +354,14 @@ function daThuc(p){
     let g = uc(p,dh(p)), w = chiaDT(p,g)[0], i = 1;
     while(w.length>1){ const y = uc(w,g), z = chiaDT(w,y)[0]; if(z.length>1) kq.push(...giaiDonGian(z).map(r=>({v:r.v,b:i}))); w = y; g = chiaDT(g,y)[0]; i++; }
   } else kq = giaiDonGian(p);
-  return kq.sort((a,b)=>(a.v.y!==0)-(b.v.y!==0) || a.v.x-b.v.x || b.v.y-a.v.y);
+  const n = p.length-1, trungPhuong = n===4 && p[1].x===0 && p[3].x===0;
+  return kq.sort((a,b)=>(a.v.y!==0)-(b.v.y!==0) || (n>2 ? a.b-b.b : 0) || (trungPhuong ? Math.abs(b.v.x)-Math.abs(a.v.x) || b.v.x-a.v.x : n===4 ? a.v.x-b.v.x : b.v.x-a.v.x) || b.v.y-a.v.y);
 }
 /* Bất phương trình đa thức: dau là '>','<','≥','≤'. Trả về các khoảng [{a,b,ka,kb}], a hoặc b null là vô cực; điểm lẻ có a===b */
 function batPT(p,dau){
   p = bo0(p); const lon = dau==='>'||dau==='≥', bang = dau==='≥'||dau==='≤', dung = x => { const v = tinhDT(p,x).x; return lon ? v>0 : v<0; };
   if(p.length<2){ return (p[0].x===0 ? bang : dung(O)) ? [{a:null,b:null}] : []; }
-  const n = daThuc(p).filter(r=>r.v.y===0).map(r=>r.v), kq = [];
+  const n = daThuc(p).filter(r=>r.v.y===0).map(r=>r.v).sort((a,b)=>a.x-b.x), kq = [];
   const moc = [null,...n,null];
   for(let i=0;i+1<moc.length;i++){
     const a = moc[i], b = moc[i+1], g = !a && !b ? 0 : !a ? b.x-1 : !b ? a.x+1 : (a.x+b.x)/2, ok = dung(so(g)), cuoi = kq[kq.length-1];
@@ -388,11 +389,28 @@ function thongKe(ds){   // [{x,n}]
   if(N>1){ kq.ps1 = div(mul(ps0,n),sub(n,R(1))); kq.dl1 = sqrt(kq.ps1); }
   return kq;
 }
-function hoiQuy(ds){
-  if(ds.length<2) throw loi(MATH);
-  const n = R(ds.length), T = h => ds.reduce((s,d)=>add(s,h(d)),O), sx = T(d=>d.x), sy = T(d=>d.y), sxy = T(d=>mul(d.x,d.y)), sx2 = T(d=>sq(d.x)), sy2 = T(d=>sq(d.y));
-  const xx = sub(mul(n,sx2),sq(sx)), yy = sub(mul(n,sy2),sq(sy)), xy = sub(mul(n,sxy),mul(sx,sy)), b = div(xy,xx), a = div(sub(sy,mul(b,sx)),n);
-  return {n, tbx:div(sx,n), tby:div(sy,n), sx, sy, sx2, sy2, sxy, a, b, r:yy.x===0 ? null : div(xy,sqrt(mul(xx,yy)))};
+function hoiQuy(ds){   // [{x,y,n}]: các tổng và số đặc trưng của hai biến
+  ds = ds.filter(d=>d.n.x>0); if(!ds.length) throw loi(MATH);
+  const T = h => ds.reduce((s,d)=>add(s,mul(d.n,h(d))),O), n = T(()=>R(1)), sx = T(d=>d.x), sy = T(d=>d.y), sxy = T(d=>mul(d.x,d.y)), sx2 = T(d=>sq(d.x)), sy2 = T(d=>sq(d.y)), sx3 = T(d=>mul(sq(d.x),d.x)), sx2y = T(d=>mul(sq(d.x),d.y)), sx4 = T(d=>sq(sq(d.x)));
+  const mot = (s,s2) => { const tb = div(s,n), p = sub(div(s2,n),sq(tb)), ps = p.x<0 ? O : p, ps1 = n.x>1 ? div(mul(ps,n),sub(n,R(1))) : null; return {tb, ps, dl:sqrt(ps), ps1, dl1:ps1 && sqrt(ps1)}; };
+  const X = ds.map(d=>d.x).sort((a,b)=>a.x-b.x), Y = ds.map(d=>d.y).sort((a,b)=>a.x-b.x);
+  return {n, sx, sy, sxy, sx2, sy2, sx3, sx2y, sx4, X:mot(sx,sx2), Y:mot(sy,sy2), minx:X[0], maxx:X[X.length-1], miny:Y[0], maxy:Y[Y.length-1]};
+}
+function hoiQuy7(ds, loai){   // 7 kiểu hồi quy: a+bx, a+bx+cx², a+b·ln x, a·e^(bx), a·b^x, a·x^b, a+b/x
+  const L_ = v => { if(v.x<=0) throw loi(MATH); return ln(v); }, fx = {3:L_,6:L_,7:v=>div(R(1),v)}[loai]||(v=>v), fy = [4,5,6].includes(loai) ? L_ : v=>v;
+  if(loai===2){ const T = h => ds.reduce((s,d)=>add(s,mul(d.n,h(d))),O), P = k => T(d=>k ? mu(d.x,R(k)) : R(1)), Q_ = k => T(d=>k ? mul(mu(d.x,R(k)),d.y) : d.y), k = he([0,1,2].map(i=>[P(i),P(i+1),P(i+2),Q_(i)])); if(k.loai!==1) throw loi(MATH); const [a,b,c] = k.x;
+    return {a, b, c, y:x=>add(a,mul(x,add(b,mul(c,x)))), xs:y=>bac2(c,b,sub(a,y)).map(r=>r.v)}; }
+  const k = hoiQuy(ds.map(d=>({x:fx(d.x), y:fy(d.y), n:d.n}))), xx = sub(mul(k.n,k.sx2),sq(k.sx)), yy = sub(mul(k.n,k.sy2),sq(k.sy)), xy = sub(mul(k.n,k.sxy),mul(k.sx,k.sy)); if(xx.x===0) throw loi(MATH);
+  const B = div(xy,xx), A = div(sub(k.sy,mul(B,k.sx)),k.n), a = [4,5,6].includes(loai) ? so(Math.exp(A.x)) : A, b = loai===5 ? so(Math.exp(B.x)) : B, r = yy.x===0 ? O : div(xy,sqrt(mul(xx,yy)));
+  const nY = v => [4,5,6].includes(loai) ? so(Math.exp(v.x)) : v, nX = v => [3,6].includes(loai) ? so(Math.exp(v.x)) : loai===7 ? div(R(1),v) : v;
+  return {a, b, r, y:x=>nY(add(A,mul(B,fx(x)))), xs:y=>[nX(div(sub(fy(y),A),B))]};
+}
+function ghepNhom(ds){   // [{u,v,n}]: các nhóm [u;v) tần số n; tứ phân vị và mốt theo SGK
+  ds = ds.filter(d=>d.n.x>0 || true); const n = ds.reduce((s,d)=>add(s,d.n),O); if(n.x<=0) throw loi(MATH); const giua = d => div(add(d.u,d.v),R(2));
+  const T = h => ds.reduce((s,d)=>add(s,mul(d.n,h(giua(d)))),O), sx = T(x=>x), sx2 = T(sq), tb = div(sx,n), p = sub(div(sx2,n),sq(tb)), ps = p.x<0 ? O : p, kq = {n, sx, sx2, tb, ps, dl:sqrt(ps)};
+  const q = k => { const m = div(mul(n,R(k)),R(4)); let c = O; for(const d of ds){ const t = add(c,d.n); if(t.x>=m.x && d.n.x>0) return add(d.u,mul(div(sub(m,c),d.n),sub(d.v,d.u))); c = t; } }; kq.q1 = q(1); kq.med = q(2); kq.q3 = q(3);
+  let j = 0; ds.forEach((d,i)=>{ if(d.n.x>ds[j].n.x) j = i; }); const m = ds[j].n, a = sub(m,j ? ds[j-1].n : O), b = sub(m,j+1<ds.length ? ds[j+1].n : O), t = add(a,b); kq.mode = t.x===0 ? giua(ds[j]) : add(ds[j].u,mul(div(a,t),sub(ds[j].v,ds[j].u)));
+  if(n.x>1){ kq.ps1 = div(mul(ps,n),sub(n,R(1))); kq.dl1 = sqrt(kq.ps1); } return kq;
 }
 function phiChuan(z){   // hàm phân phối chuẩn tắc, sai số cỡ 1e-15
   const a = Math.abs(z); if(a>38) return z>0 ? 1 : 0;
@@ -417,6 +435,8 @@ const HAM = {
   'RanInt(':[2,(a,b)=>{ const p = nguyen(a), q = nguyen(b); if(p>q) throw loi(ARG); return R(p+Math.floor(Math.random()*(q-p+1))); }],
   'Pol(':[2,(a,b,m)=>{ const z = phuc(thuc(a),thuc(b)); if(a.x===0 && b.x===0) throw loi(MATH); return {...mag(z), cap:['r',mag(z),'θ',arg(z,m.don)]}; }],
   'Rec(':[2,(a,b,m)=>{ const x = mul(a,cos(b,m.don)), y = mul(a,sin(b,m.don)); return {...x, cap:['x',x,'y',y]}; }],
+  '√(':[1,a=>sqrt(a)], '³√(':[1,a=>canBac(R(3),a)], 'Abs(':[1,a=>mag(a)],
+  'RanABC(':[1,a=>{ const n = nguyen(a); if(n<2 || n>6) throw loi(ARG); const k = Math.floor(Math.random()*n); return {...R(k+1), chu:'ABCDEF'[k]}; }],
   'Arg(':[1,(a,m)=>arg(a,m.don)], 'Conjg(':[1,conj], 'ReP(':[1,Re], 'ImP(':[1,Im],
   'Det(':[1,det], 'Trn(':[1,chuyenVi], 'Angle(':[2,(a,b,m)=>gocVT(a,b,m.don)], 'UnitV(':[1,donViVT]
 };
@@ -424,31 +444,35 @@ const HAM = {
 const BIEN = ['A','B','C','D','E','F','M','x','y','z'];
 const TEN = {...Object.fromEntries(BIEN.map(k=>[k,m=>m.bien[k]||O])), Ans:m=>m.ans, PreAns:m=>m.preans, 'π':()=>PI, 'e':()=>E, 'i':()=>{ if(!phucOn) throw loi(SYN); return I; }, 'Ran#':()=>Q(Math.floor(Math.random()*1000),1000),
   ...Object.fromEntries('ABCD'.split('').flatMap(k=>[['Mat'+k,m=>m.mt['Mat'+k]||(()=>{ throw loi(DIM); })()],['Vct'+k,m=>m.mt['Vct'+k]||(()=>{ throw loi(DIM); })()]]))};
-const CHUSO = /^[0-9.]$/;
+const CHUSO = /^[0-9.]$/, GOP = {'∫(':'int','d/dx(':'diff','Σ(':'sum','Π(':'prod'};   // GOP: viết trên một dòng, đối số đầu là biểu thức theo x
+const he10 = s => { const m = /^(-?)(\d+)(?:\.(\d+))?(?:E(-?\d+))?$/.exec(s), b = m[3]||'', k = Number(m[4]||0)-b.length, t = BigInt(m[1]+m[2]+b); return Math.abs(k)>25 ? so(Number(s)) : k>=0 ? lon(t*10n**BigInt(k)) : tuE([ht(t,10n**BigInt(-k))]); };
 function doc(row){
   let i = 0; const cur = () => row[i], la = t => row[i]===t;
   const khung = r => { if(!r.length) throw loi(SYN); const p = doc(r); if(p.bang) throw loi(SYN); return p.f; };
-  const batDau = t => t!==undefined && (typeof t==='object' ? t.t!=='pow' : CHUSO.test(t) || t in HAM || t in TEN || t==='(' || t.startsWith('hs:'));
+  const batDau = t => t!==undefined && (typeof t==='object' ? t.t!=='pow' : CHUSO.test(t) || t in HAM || t in GOP || t==='⑩' || t in TEN || t==='(' || t.startsWith('hs:'));
   function tong(){ let a = tich(); while(la('+')||la('−')){ const t = row[i++], p = a, q = tich(); a = t==='+' ? m=>add(p(m),q(m)) : m=>sub(p(m),q(m)); } return a; }
   function tich(){ let a = lien(); while(la('×')||la('÷')||la('÷R')||la('·')){ const t = row[i++], p = a, q = lien();
       a = t==='×' ? m=>mul(p(m),q(m)) : t==='÷' ? m=>div(p(m),q(m)) : t==='·' ? m=>dot(p(m),q(m)) : m=>{ const u = p(m), v = q(m); if(nguyen(v)<=0 || nguyen(u)<0) throw loi(MATH); const k = Math.floor(u.x/v.x); return {...R(k), cap:['',R(k),'R',R(u.x-k*v.x)]}; }; } return a; }
   function lien(){ let a = to(); while(batDau(cur())){ const p = a, q = to(); a = m=>mul(p(m),q(m)); } return a; }
-  function to(){ let a = dau(); while(la('nPr')||la('nCr')||la('∠')){ const t = row[i++], p = a, q = dau(); a = t==='∠' ? m=>{ if(!phucOn) throw loi(SYN); const r = p(m), g = q(m); return phuc(mul(r,cos(g,m.don)),mul(r,sin(g,m.don))); } : m=>chinhHop(p(m),q(m),t==='nCr'); } return a; }
+  function to(){ let a = phanSo(); while(la('nPr')||la('nCr')||la('∠')){ const t = row[i++], p = a, q = phanSo(); a = t==='∠' ? m=>{ if(!phucOn) throw loi(SYN); const r = p(m), g = q(m); return phuc(mul(r,cos(g,m.don)),mul(r,sin(g,m.don))); } : m=>chinhHop(p(m),q(m),t==='nCr'); } return a; }
+  function phanSo(){ const d = [dau()]; while(la('⌟')){ i++; d.push(dau()); } if(d.length>3) throw loi(SYN); return d.length===1 ? d[0] : d.length===2 ? m=>div(d[0](m),d[1](m)) : m=>{ const n = d[0](m), p = div(d[1](m),d[2](m)); return n.x<0 ? sub(n,p) : add(n,p); }; }
   function dau(){ if(la('neg')||la('−')){ i++; const p = dau(); return m=>neg(p(m)); } if(la('+')){ i++; return dau(); } return hau(); }
   function hau(){
     let a = goc();
     for(;;){ const t = cur(), p = a;
       if(t && t.t==='pow'){ i++; const q = khung(t.a[0]); a = m=>mu(p(m),q(m)); }
+      else if(t==='²'||t==='³'||t==='⁻¹'){ i++; const q = R(t==='²'?2:t==='³'?3:-1); a = m=>mu(p(m),q); }
+      else if(t==='^('||t==='ˣ√('){ i++; const q = tong(); if(la(')')) i++; else if(cur()!==undefined) throw loi(SYN); a = t==='^(' ? m=>mu(p(m),q(m)) : m=>canBac(p(m),q(m)); }
+      else if(typeof t==='string' && t.startsWith('kt:')){ i++; const k = he10(t.split(':')[2]); a = m=>mul(p(m),k); }
+      else if(typeof t==='string' && t.startsWith('dv:')){ i++; const [,,n,d,c] = t.split(':'); a = m=>add(div(mul(p(m),he10(n)),he10(d)), c ? div(he10(c.split('/')[0]),he10(c.split('/')[1]||'1')) : O); }
       else if(t==='!'){ i++; a = m=>giaiThua(p(m)); }
       else if(t==='%'){ i++; a = m=>div(p(m),R(100)); }
       else if(t==='ᵒ'||t==='ʳ'||t==='ᵍ'){ i++; a = m=>{ const tu = t==='ᵒ'?'D':t==='ʳ'?'R':'G', v = p(m); if(tu===m.don) return v; const vong = {D:R(180),R:PI,G:R(200)}; return div(mul(v,vong[m.don]),vong[tu]); }; }
       else if(t==='°'){ i++; let k = 60, ds = [p]; while(k<=3600 && cur()!==undefined && typeof cur()==='string' && CHUSO.test(cur())){ ds.push(goc()); if(!la('°')) throw loi(SYN); i++; k *= 60; } a = m=>ds.map(f=>f(m)).reduce((s,v,j)=>add(s,div(v,R(60**j))),O); }
       else return a; }
   }
-  function goc(){
-    const t = cur(); if(t===undefined) throw loi(SYN);
-    if(typeof t==='object'){ i++; const b = t.a.map(khung);
-      switch(t.t){
+  const khuonTinh = (ten,b) => {
+      switch(ten){
         case 'frac': return m=>div(b[0](m),b[1](m));
         case 'mix': return m=>{ const n = b[0](m), p = div(b[1](m),b[2](m)); return n.x<0 ? sub(n,p) : add(n,p); };
         case 'sqrt': return m=>sqrt(b[0](m));
@@ -457,8 +481,13 @@ function doc(row){
         case 'abs': return m=>mag(b[0](m));
         case 'int': return m=>{ if(m.sau) throw loi(SYN); const u = thuc(b[1](m)), v = thuc(b[2](m)), f = x=>thuc(b[0]({...m, sau:1, bien:{...m.bien, x:so(x)}})).x; return doan(so(tichPhan(f,u.x,v.x))); };
         case 'diff': return m=>{ if(m.sau) throw loi(SYN); const u = thuc(b[1](m)), f = x=>thuc(b[0]({...m, sau:1, bien:{...m.bien, x:so(x)}})).x; f(u.x); const k = daoHam(f,u.x); return doan(so(Math.abs(k.x)<Math.max(1e-12,k.sai) ? 0 : k.x), Math.max(1e-12,Math.min(k.sai*4,1e-9)), 100); };
-        case 'sum': case 'prod': return m=>{ if(m.sau) throw loi(SYN); const u = nguyen(b[1](m)), v = nguyen(b[2](m)); if(u>v) throw loi(ARG); if(v-u>1e5) throw loi(TIME); let k = R(t.t==='sum'?0:1); for(let j=u;j<=v;j++){ const w = b[0]({...m, sau:1, bien:{...m.bien, x:R(j)}}); k = t.t==='sum' ? add(k,w) : mul(k,w); } return k; };
-      } throw loi(SYN); }
+        case 'sum': case 'prod': return m=>{ if(m.sau) throw loi(SYN); const u = nguyen(b[1](m)), v = nguyen(b[2](m)); if(u>v) throw loi(ARG); if(v-u>1e5) throw loi(TIME); let k = R(ten==='sum'?0:1); for(let j=u;j<=v;j++){ const w = b[0]({...m, sau:1, bien:{...m.bien, x:R(j)}}); k = ten==='sum' ? add(k,w) : mul(k,w); } return k; };
+      } throw loi(SYN); };
+  function goc(){
+    const t = cur(); if(t===undefined) throw loi(SYN);
+    if(typeof t==='object'){ i++; return khuonTinh(t.t,t.a.map(khung)); }
+    if(t in GOP){ i++; const b = [tong()]; while(la(',')){ i++; b.push(tong()); } if(la(')')) i++; else if(cur()!==undefined) throw loi(SYN); if(b.length!==(t==='d/dx(' ? 2 : 3)) throw loi(SYN); return khuonTinh(GOP[t],b); }
+    if(t==='⑩'){ i++; return ()=>R(10); }
     if(CHUSO.test(t)){
       let s = ''; while(typeof cur()==='string' && CHUSO.test(cur())) s += row[i++];
       if(!/^(\d+\.?\d*|\.\d+)$/.test(s)) throw loi(SYN);
@@ -469,7 +498,7 @@ function doc(row){
       if(!(Array.isArray(so_) ? so_ : [so_]).includes(ds.length)) throw loi(SYN); return m=>h(...ds.map(f=>f(m)),...(Array.isArray(so_)?[]:[m])); }
     if(t==='('){ i++; const a = tong(); if(la(')')) i++; else if(cur()!==undefined) throw loi(SYN); return a; }
     if(t in TEN){ i++; return TEN[t]; }
-    if(t.startsWith('hs:')){ i++; const v = so(Number(t.split(':')[2])); return ()=>v; }
+    if(t.startsWith('hs:')){ i++; const v = he10(t.split(':')[2]); return ()=>v; }
     throw loi(SYN);
   }
   const a = tong(); let bang = null;
@@ -479,11 +508,12 @@ function doc(row){
 }
 function tach(row){ const kq = [[]]; for(const t of row) if(t===':') kq.push([]); else kq[kq.length-1].push(t); return kq; }
 function bienTrong(row, ds=new Set(), trong){   // các biến chữ có trong biểu thức; x bên trong ∫, Σ, d/dx không tính
-  for(const t of row) if(typeof t==='object') t.a.forEach((r,k)=>bienTrong(r, ds, trong || (k===0 && ['int','sum','prod','diff'].includes(t.t)))); else if(BIEN.includes(t) && !(t==='x' && trong)) ds.add(t);
+  for(const t of row) if(typeof t==='object') t.a.forEach((r,k)=>bienTrong(r, ds, trong || (k===0 && ['int','sum','prod','diff'].includes(t.t)))); else if(t in GOP) trong = true; else if(BIEN.includes(t) && !(t==='x' && trong)) ds.add(t);
   return ds;
 }
 const chay = (f, may) => { const cu = phucOn; phucOn = !!may.phuc; try{ return f(); }catch(e){ if(e instanceof RangeError) throw loi('Stack ERROR'); throw e; } finally { phucOn = cu; } };
 const tinh = (row, may) => chay(()=>{ const p = doc(row); if(p.bang) throw loi(SYN); const v = p.f(may); if(!v.M && !Number.isFinite(v.x)) throw loi(MATH); return v; }, may);
+function dungSai(row, may){ return chay(()=>{ const p = doc(row); if(!p.bang) throw loi(SYN); return Math.abs(sub(p.f(may),p.bang(may)).x)<1e-11*Math.max(1,Math.abs(p.f(may).x)); }, may); }
 function giai(row, may, x0, an='x'){
   return chay(()=>{ const p = doc(row), f = x => { const m = {...may, bien:{...may.bien, [an]:so(x)}}, a = thuc(p.f(m)).x; return p.bang ? a-thuc(p.bang(m)).x : a; };
     const x = timNghiem(f,x0); let v = doan(so(x),1e-13); let du = 0; try{ du = f(v.x); }catch(e){} if(Math.abs(du)<1e-12) du = 0; return {v, du}; }, may);
@@ -491,19 +521,19 @@ function giai(row, may, x0, an='x'){
 
 /* ---------- Hệ đếm ---------- */
 function heDem(row, co){
-  let i = 0; const dau = row.join('').replace(/neg/g,'−'); const s = dau.replace(/[()]/g,' $& ').replace(/(and|or|xor|\+|−|×|÷)/g,' $1 ').trim().split(/\s+/);
+  let i = 0; const dau = row.join('').replace(/neg/g,'−'); const s = dau.replace(/[()]/g,' $& ').replace(/(xnor|xor|and|or|Not|Neg|\+|−|×|÷)/g,' $1 ').trim().split(/\s+/);
   const M = 2n**32n, gon = v => { v = ((v%M)+M)%M; return v>=M/2n ? v-M : v; };
-  const goc = () => { const t = s[i++]; if(t==='−') return -goc(); if(t==='('){ const v = or(); if(s[i]===')') i++; return v; } if(!t || !(co===16?/^[0-9A-F]+$/:co===10?/^\d+$/:co===8?/^[0-7]+$/:/^[01]+$/).test(t)) throw loi(SYN); const v = BigInt((co===16?'0x':co===8?'0o':co===2?'0b':'')+t); if(v>=M || (co===10 && v>M/2n)) throw loi(MATH); return gon(v); };
+  const goc = () => { const t = s[i++]; if(t==='−' || t==='Neg') return -goc(); if(t==='Not') return ~goc(); const cs = /^([dhbo])(.+)$/.exec(t||''); if(cs){ const c = {d:10,h:16,b:2,o:8}[cs[1]]; return heDem([cs[2]],c); } if(t==='('){ const v = or(); if(s[i]===')') i++; return v; } if(!t || !(co===16?/^[0-9A-F]+$/:co===10?/^\d+$/:co===8?/^[0-7]+$/:/^[01]+$/).test(t)) throw loi(SYN); const v = BigInt((co===16?'0x':co===8?'0o':co===2?'0b':'')+t); if(v>=M || (co===10 && v>M/2n)) throw loi(MATH); return gon(v); };
   const nh = () => { let a = goc(); while(s[i]==='×'||s[i]==='÷'){ const t = s[i++], b = goc(); if(t==='÷' && b===0n) throw loi(MATH); a = t==='×' ? a*b : a/b; } return a; };
   const cg = () => { let a = nh(); while(s[i]==='+'||s[i]==='−') a = s[i++]==='+' ? a+nh() : a-nh(); return a; };
   const an = () => { let a = cg(); while(s[i]==='and'){ i++; a &= cg(); } return a; };
-  const or = () => { let a = an(); while(s[i]==='or'||s[i]==='xor') a = s[i++]==='or' ? a|an() : a^an(); return a; };
+  const or = () => { let a = an(); while(s[i]==='or'||s[i]==='xor'||s[i]==='xnor'){ const t = s[i++], b = an(); a = t==='or' ? a|b : t==='xor' ? a^b : ~(a^b); } return a; };
   if(!row.length) throw loi(SYN); const v = or(); if(i<s.length) throw loi(SYN); if(v>=M/2n || v<-M/2n) throw loi(MATH); return v;
 }
-const vietHe = (v,co) => { if(co===10) return String(v).replace('-','−'); return (v<0n ? v+2n**32n : v).toString(co).toUpperCase(); };
+const vietHe = (v,co) => { if(co===10) return String(v).replace('-','−'); const t = (v<0n ? v+2n**32n : v).toString(co).toUpperCase().padStart(co===2?32:co===8?11:8,'0'); return co===2 ? `<span class="nhi">${t.replace(/(.{4})(?=.)/g,'$1 ').replace(/^(.{19}) /,'$1<br>')}</span>` : t; };
 
 /* ---------- Viết kết quả ---------- */
-const PHAY = {v:','};   // dấu thập phân
+const PHAY = {v:'.'};   // dấu thập phân
 const muCao = n => `<span class="mm">×10<sup>${String(n).replace('-','−')}</sup></span>`;
 function thapPhan(x, may){   // may.so: ['Norm',1|2] | ['Fix',n] | ['Sci',n]
   const [k,n] = may.so, a = Math.abs(x), v = s => s.replace('-','−').replace('.',PHAY.v);
@@ -516,7 +546,8 @@ function thapPhan(x, may){   // may.so: ['Norm',1|2] | ['Fix',n] | ['Sci',n]
   const nguyen = Math.floor(b).toString().length, chu = b<1 ? Math.min(20,9-Math.floor(Math.log10(b))) : 10-nguyen;
   return v(p.toFixed(Math.max(0,Math.min(20,b<1&&n===2 ? Math.min(chu,12) : chu))).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,''));
 }
-const ps = (a,b) => `<span class="ps"><span>${a}</span><span>${b}</span></span>`;
+const DONG = {v:false};   // true: viết kết quả trên một dòng, kiểu 1⌟3
+const ps = (a,b) => DONG.v ? `${a}⌟${b}` : `<span class="ps"><span>${a}</span><span>${b}</span></span>`;
 const canHT = s => `<span class="cn"><span class="cs">√</span><span class="ct">${s}</span></span>`;
 const vietPi = k => k===0 ? '' : 'π'+(k>1 ? `<sup>${k}</sup>` : '');
 function dungHTML(e, hon){   // dạng đúng → chữ, null nếu quá dài thì hiện thập phân
@@ -526,23 +557,33 @@ function dungHTML(e, hon){   // dạng đúng → chữ, null nếu quá dài th
   if(ds.reduce((s,t)=>s+String(abs(t.n)).length,0)+(d===1n?0:String(d).length)>10) return null;
   const mot = t => { const a = abs(t.n), duoi = (t.r>1?canHT(t.r):'')+vietPi(t.k); return (a===1n && duoi ? '' : a)+duoi; };
   if(ds.length===1){ const am = ds[0].n<0n ? '−' : '';
+    if(DONG.v && (ds[0].r>1 || ds[0].k)) return null;
     if(d===1n) return am+mot(ds[0]);
-    if(hon && ds[0].r===1 && ds[0].k===0 && abs(ds[0].n)>d){ const a = abs(ds[0].n); return am+(a/d)+ps(a%d,d); }
+    if(hon && ds[0].r===1 && ds[0].k===0 && abs(ds[0].n)>d){ const a = abs(ds[0].n); return am+(a/d)+(DONG.v?'⌟':'')+ps(a%d,d); }
+    if(ds[0].k && ds[0].r===1) return am+ps(abs(ds[0].n),d)+vietPi(ds[0].k);
     return am+ps(mot(ds[0]),d); }
-  if(ds[0].n<0n && ds[1].n>0n) ds.reverse();
+  if(DONG.v) return null;
+  if(ds[0].r>1 && ds[1].r===1 && !ds[1].k) ds.reverse();
   const tu = (ds[0].n<0n?'−':'')+mot(ds[0])+(ds[1].n<0n?'−':'+')+mot(ds[1]);
   return d===1n ? tu : ps(tu,d);
 }
 /* kieu: 'dung' dạng đúng nếu có, 'tp' thập phân, 'hon' hỗn số, 'dms' độ phút giây */
 function viet(v, may, kieu='dung'){
   if(v.M) return `<span class="mt">${v.M.map(r=>`<span class="mr">${r.map(c=>`<span>${viet(c,may,kieu)}</span>`).join('')}</span>`).join('')}</span>`;
-  if(v.cap) return v.cap[0]==='' ? `${viet(v.cap[1],may,kieu)}<small> dư </small>${viet(v.cap[3],may,kieu)}` : `${v.cap[0]}=${viet(v.cap[1],may,kieu)}<small>; </small>${v.cap[2]}=${viet(v.cap[3],may,kieu)}`;
-  if(kieu==='dms' && v.y===0){ let g = Math.round(Math.abs(v.x)*3600*100)/100; if(g<3.6e10){ const d = Math.floor(g/3600), p = Math.floor((g-d*3600)/60), s = Math.round((g-d*3600-p*60)*100)/100; return `${v.x<0?'−':''}${d}°${p}′${String(s).replace('.',PHAY.v)}″`; } }
+  if(v.cap) return v.cap[0]==='' ? `${viet(v.cap[1],may,kieu)},R=${viet(v.cap[3],may,kieu)}` : `${v.cap[0]}=${viet(v.cap[1],may,kieu)},${v.cap[2]}=${viet(v.cap[3],may,kieu)}`;
+  if(v.chu) return v.chu;
+  if(kieu==='th' && v.y===0){ const t = tuanHoan(v); if(t) return t; }
+  if(kieu==='dms' && v.y===0){ let g = Math.round(Math.abs(v.x)*3600*100)/100; if(g<3.6e10){ const d = Math.floor(g/3600), p = Math.floor((g-d*3600)/60), s = Math.round((g-d*3600-p*60)*100)/100; return `${v.x<0?'−':''}${d}°${p}'${String(s).replace('.',PHAY.v)}"`; } }
   const mot = (x,e) => (kieu==='tp' ? null : dungHTML(e,kieu==='hon')) ?? thapPhan(x,may);
   if(v.y===0) return mot(v.x,v.e);
   if(may.cuc && kieu!=='tp0') return `${viet(mag(v),may,kieu)}∠${viet(arg(v,may.don),may,kieu)}`;
   let b = mot(Math.abs(v.y), v.f && (v.y<0 ? eNeg(v.f) : v.f)); if(b==='1') b = '';
   return (v.x===0 ? '' : mot(v.x,v.e))+(v.y<0 ? '−' : v.x===0 ? '' : '+')+b+'<i>i</i>';
+}
+function tuanHoan(v){   // số thập phân vô hạn tuần hoàn, 1/6 → 0.1(6); null nếu là số thập phân hữu hạn hoặc không phải phân số
+  if(!v.e || v.e.length!==1 || v.e[0].r!==1 || v.e[0].k) return null; let {n,d} = v.e[0]; const am = n<0n; n = abs(n); let k = d; for(const p of [2n,5n]) while(k%p===0n) k /= p; if(k===1n) return null;
+  let r = n%d, s = ''; const gap = new Map(); while(!gap.has(r)){ if(gap.size>60) return null; gap.set(r,s.length); r *= 10n; s += r/d; r %= d; }
+  const i = gap.get(r); return `${am?'−':''}${n/d}${PHAY.v}${s.slice(0,i)}<i class="ck">(</i>${s.slice(i)}<i class="ck">)</i>`;
 }
 const coHai = (v,may) => v.M ? v.M.some(r=>r.some(c=>coHai(c,may))) : v.cap ? coHai(v.cap[1],may)||coHai(v.cap[3],may) : viet(v,may)!==viet(v,may,'tp');   // có cả dạng đúng và thập phân khác nhau
 function kyThuat(x, lech, may){ const e = x===0 ? 0 : Math.floor(Math.log10(Math.abs(x))/3)*3+lech*3; return String(Number((x/10**e).toPrecision(10))).replace('-','−').replace('.',PHAY.v)+muCao(e); }
@@ -550,5 +591,5 @@ function kyThuat(x, lech, may){ const e = x===0 ? 0 : Math.floor(Math.log10(Math
 const cat_ = v => v.M ? {M:v.M.map(r=>r.map(cat_)), vec:v.vec} : {x:v.x, e:v.e&&v.e.map(t=>[String(t.n),String(t.d),t.r,t.k]), y:v.y, f:v.f&&v.f.map(t=>[String(t.n),String(t.d),t.r,t.k])};
 const lay_ = o => o.M ? {M:o.M.map(r=>r.map(lay_)), ...(o.vec?{vec:true}:{})} : {x:o.x, e:o.e&&o.e.map(([n,d,r,k])=>({n:BigInt(n),d:BigInt(d),r,k})), y:o.y||0, f:o.f&&o.f.map(([n,d,r,k])=>({n:BigInt(n),d:BigInt(d),r,k}))};
 
-return {loi, so, R, Q, O, PI, E, add, sub, mul, div, neg, sq, sqrt, mag, mu, dot, cross, vec, det, doan, sin, cos, asin, acos, gocVT, thuc, nguyen, daThuc, dh, tinhDT, batPT, he, thongKe, hoiQuy, phiChuan, chuanNguoc, nhiThuc, poisson, phanTich, doc, tach, tinh, giai, bienTrong, heDem, vietHe, viet, thapPhan, coHai, kyThuat, PHAY, BIEN, HAM, cat:cat_, lay:lay_, chay};
+return {loi, so, R, Q, O, PI, E, add, sub, mul, div, neg, sq, sqrt, mag, mu, dot, cross, vec, det, doan, sin, cos, asin, acos, gocVT, thuc, nguyen, daThuc, dh, tinhDT, batPT, he, thongKe, hoiQuy, phiChuan, chuanNguoc, nhiThuc, poisson, phanTich, doc, tach, tinh, giai, dungSai, tuanHoan, DONG, ghepNhom, hoiQuy7, bienTrong, heDem, vietHe, viet, thapPhan, coHai, kyThuat, PHAY, BIEN, HAM, cat:cat_, lay:lay_, chay};
 })();

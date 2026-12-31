@@ -1,0 +1,571 @@
+{
+ "id": "ck2-11-sn-2526",
+ "kind": "ck",
+ "grade": 11,
+ "ki": 2,
+ "color": "#0f766e",
+ "title": "CK2 Toán 11 – THPT Sào Nam 2025–2026",
+ "sub": "Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Sào Nam, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "1001",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án và hướng dẫn chấm tự luận theo bản của trường; lời giải chi tiết tự soạn, đã đối chiếu khớp đáp án của trường."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ck2-11-sn-2526-tn1",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B18",
+   "tenDang": "Viết căn thức dưới dạng lũy thừa với số mũ hữu tỉ",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho biểu thức ${P=\\sqrt[7]{b^{22}}}$ với ${b\\gt0}.$ Khẳng định nào sau đây đúng?",
+   "o": [
+    "${P=b^{29}}.$",
+    "${P=b^{\\frac{22}7}}.$",
+    "${P=b^{154}}.$",
+    "${P=b^{\\frac7{22}}}.$"
+   ],
+   "a": 1,
+   "hint": "${\\sqrt[n]{b^m}=b^{\\frac mn}}{:}$ số mũ của biểu thức trong căn ở trên tử, chỉ số căn ở dưới mẫu.",
+   "steps": [
+    "$P=\\sqrt[7]{b^{22}}=b^{\\frac{22}7}.$ Chọn **B**."
+   ],
+   "alt": "Phương án D đảo ngược tử và mẫu; A, C là cộng, nhân hai số."
+  },
+  {
+   "id": "ck2-11-sn-2526-tn2",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Công thức nhân cho hai biến cố độc lập",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $A,$ $B$ là hai biến cố độc lập của một phép thử. Mệnh đề nào sau đây đúng?",
+   "o": [
+    "$P(AB)=P(A)-P(B).$",
+    "$P(AB)=P(A)+P(B).$",
+    "$P(AB)=P(A)\\cdot P(B).$",
+    "$P(AB)=1-P(A)\\cdot P(B).$"
+   ],
+   "a": 2,
+   "hint": "Độc lập thì xác suất của giao bằng tích các xác suất.",
+   "steps": [
+    "$A,$ $B$ độc lập nên $P(AB)=P(A)\\cdot P(B).$ Chọn **C**."
+   ],
+   "alt": "Phương án D là xác suất của biến cố đối của $AB,$ không phải $P(AB).$"
+  },
+  {
+   "id": "ck2-11-sn-2526-tn3",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B21",
+   "tenDang": "Phương trình mũ cơ bản",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phương trình ${4^{x-1}=16}$ có nghiệm",
+   "o": [
+    "${x=4}.$",
+    "${x=3}.$",
+    "${x=2}.$",
+    "${x=17}.$"
+   ],
+   "a": 1,
+   "hint": "Đưa $16$ về lũy thừa cơ số $4.$",
+   "steps": [
+    "$4^{x-1}=4^2\\Leftrightarrow x-1=2\\Leftrightarrow x=3.$ Chọn **B**."
+   ],
+   "alt": "Phương án C quên cộng $1;$ D lấy ${16+1}.$"
+  },
+  {
+   "id": "ck2-11-sn-2526-tn4",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B28",
+   "tenDang": "Đếm số phần tử của biến cố giao",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Một hộp chứa $33$ quả cầu cùng kích thước được đánh số từ $1$ đến $33.$ Chọn ngẫu nhiên $1$ quả cầu từ hộp. Gọi $A$ là biến cố “Số ghi trên quả cầu được chọn là một số lẻ”, $B$ là biến cố “Số ghi trên quả cầu được chọn là số chia hết cho $7\\text{”}.$ Xác định số phần tử của biến cố $AB.$",
+   "o": [
+    "$2.$",
+    "$7.$",
+    "$6.$",
+    "$3.$"
+   ],
+   "a": 0,
+   "hint": "$AB{:}$ số vừa lẻ vừa chia hết cho $7.$",
+   "steps": [
+    "Các số chia hết cho $7$ từ $1$ đến $33{:}$ $7,$ $14,$ $21,$ $28.$",
+    "Trong đó số lẻ là $7$ và $21.$ Vậy ${n(AB)=2}.$ Chọn **A**."
+   ],
+   "alt": "Phương án C, D đếm nhầm thành số phần tử của $B$ hoặc chưa bỏ số chẵn."
+  },
+  {
+   "id": "ck2-11-sn-2526-tn5",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B27",
+   "tenDang": "Thể tích khối lăng trụ đứng có đáy tam giác vuông cân",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho lăng trụ đứng $ABC.A'B'C'$ có $∆ABC$ là tam giác vuông cân tại $A,$ ${AB=a\\sqrt3},$ ${AA'=4a},$ gọi $V$ là thể tích khối lăng trụ. Mệnh đề nào sau đây đúng?",
+   "o": [
+    "${V=6a^3}.$",
+    "${V=3a^3}.$",
+    "${V=a^3}.$",
+    "${V=4a^3}.$"
+   ],
+   "a": 0,
+   "hint": "Lăng trụ đứng: chiều cao là cạnh bên $AA'.$",
+   "steps": [
+    "$S_{ABC}=\\dfrac12AB\\cdot AC=\\dfrac12\\cdot3a^2=\\dfrac{3a^2}2.$",
+    "$V=S_{ABC}\\cdot AA'=\\dfrac{3a^2}2\\cdot4a=6a^3.$ Chọn **A**."
+   ],
+   "alt": "Nhân thêm $\\dfrac13$ (nhầm với khối chóp) sẽ ra $2a^3;$ quên $\\dfrac12$ ở diện tích tam giác sẽ ra $12a^3.$"
+  },
+  {
+   "id": "ck2-11-sn-2526-tn6",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B19",
+   "tenDang": "Lôgarit của một thương",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $a$ là số thực dương khác $1.$ Mệnh đề nào sau đây đúng với mọi số thực dương $x,$ $y?$",
+   "o": [
+    "$\\log_a\\dfrac xy=\\log_a(x-y).$",
+    "$\\log_a\\dfrac xy=\\dfrac{\\log_ax}{\\log_ay}.$",
+    "$\\log_a\\dfrac xy=\\log_ax-\\log_ay.$",
+    "$\\log_a\\dfrac xy=\\log_ax+\\log_ay.$"
+   ],
+   "a": 2,
+   "hint": "Lôgarit của một thương bằng hiệu hai lôgarit.",
+   "steps": [
+    "$\\log_a\\dfrac xy=\\log_ax-\\log_ay.$ Chọn **C**."
+   ],
+   "alt": "Phương án D là công thức lôgarit của một tích."
+  },
+  {
+   "id": "ck2-11-sn-2526-tn7",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B27",
+   "tenDang": "Công thức thể tích khối chóp",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Gọi $h,$ $S$ lần lượt là đường cao và diện tích đáy của hình chóp, $V$ là thể tích khối chóp. Mệnh đề nào sau đây đúng?",
+   "o": [
+    "$V=\\dfrac12h\\cdot S.$",
+    "$V=\\dfrac13h\\cdot S.$",
+    "$V=\\dfrac15h\\cdot S.$",
+    "${V=h\\cdot S}.$"
+   ],
+   "a": 1,
+   "hint": "Khối chóp bằng một phần ba khối lăng trụ cùng đáy, cùng chiều cao.",
+   "steps": [
+    "$V=\\dfrac13h\\cdot S.$ Chọn **B**."
+   ],
+   "alt": "Phương án D là thể tích khối lăng trụ."
+  },
+  {
+   "id": "ck2-11-sn-2526-tn8",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B18",
+   "tenDang": "Tính chất của lũy thừa",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho các số thực $a,$ $b,$ $m,$ $n$ ${(a,b\\gt0)}.$ Khẳng định nào sau đây là đúng?",
+   "o": [
+    "$a^m\\cdot a^n=\\left(a^m\\right)^n.$",
+    "${a^m\\cdot a^n=a^{m+n}}.$",
+    "$a^m\\cdot a^n=a^m+a^n.$",
+    "${a^m\\cdot a^n=a^{mn}}.$"
+   ],
+   "a": 1,
+   "hint": "Nhân hai lũy thừa cùng cơ số thì cộng số mũ.",
+   "steps": [
+    "${a^m\\cdot a^n=a^{m+n}}.$ Chọn **B**."
+   ],
+   "alt": "$\\left(a^m\\right)^n=a^{mn}$ là lũy thừa của lũy thừa, không phải tích."
+  },
+  {
+   "id": "ck2-11-sn-2526-tn9",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B19",
+   "tenDang": "Tính lôgarit thập phân của một tích",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho ${0\\lt a\\ne1}$ thỏa mãn ${\\log a=7}.$ Giá trị của $\\log(100a)$ bằng",
+   "o": [
+    "$9.$",
+    "$14.$",
+    "$7.$",
+    "$700.$"
+   ],
+   "a": 0,
+   "hint": "Lôgarit của một tích bằng tổng các lôgarit; ${\\log100=2}.$",
+   "steps": [
+    "$\\log(100a)=\\log100+\\log a=2+7=9.$ Chọn **A**."
+   ],
+   "alt": "Phương án D nhân $100\\cdot7,$ nhầm $\\log(100a)$ với $100\\log a.$"
+  },
+  {
+   "id": "ck2-11-sn-2526-tn10",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B23",
+   "tenDang": "Đường thẳng vuông góc với mặt phẳng trong hình chóp",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác vuông tại $B,$ cạnh bên $SA$ vuông góc với $(ABC)$ (hình dưới). Khẳng định nào sau đây đúng?",
+   "fig": "<svg viewBox=\"0 0 225 245\" width=\"225\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"28\" y1=\"163\" x2=\"195\" y2=\"163\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"28\" y1=\"28\" x2=\"28\" y2=\"163\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"28\" y1=\"28\" x2=\"83\" y2=\"217\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"28\" y1=\"28\" x2=\"195\" y2=\"163\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"28\" y1=\"163\" x2=\"83\" y2=\"217\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"83\" y1=\"217\" x2=\"195\" y2=\"163\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"28\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"28\" y=\"20.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"28\" cy=\"163\" r=\"2.6\" fill=\"currentColor\"/><text x=\"15\" y=\"171.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"83\" cy=\"217\" r=\"2.6\" fill=\"currentColor\"/><text x=\"87\" y=\"237.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"195\" cy=\"163\" r=\"2.6\" fill=\"currentColor\"/><text x=\"208\" y=\"170.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><path d=\"M28 154 L37 154 L37 163\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M77.3 211.4 L84.5 207.9 L90.2 213.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/></svg>",
+   "figAlt": "Hình chóp S.ABC, S ở trên thẳng đứng phía trên A (có kí hiệu góc vuông tại A), A bên trái, B ở phía trước dưới, C bên phải. SA, SB, SC, AB, BC nét liền, AC nét đứt.",
+   "o": [
+    "${SA\\perp SB}.$",
+    "${SB\\perp SC}.$",
+    "${SA\\perp BC}.$",
+    "${AC\\perp BC}.$"
+   ],
+   "a": 2,
+   "hint": "$SA$ vuông góc với mặt phẳng đáy thì vuông góc với mọi đường thẳng nằm trong đáy.",
+   "steps": [
+    "${SA\\perp(ABC)}$ và ${BC\\subset(ABC)}$ nên ${SA\\perp BC}.$ Chọn **C**."
+   ],
+   "alt": "Tam giác vuông tại $B$ nên ${AB\\perp BC},$ không phải ${AC\\perp BC}$ (phương án D)."
+  },
+  {
+   "id": "ck2-11-sn-2526-tn11",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B20",
+   "tenDang": "Tính chất của hàm số mũ",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=2^x}.$ Khẳng định nào sau đây đúng?",
+   "o": [
+    "Hàm số nghịch biến trên $\\mathbb{R}.$",
+    "Hàm số có tập xác định ${D=\\mathbb{R}}.$",
+    "Hàm số có tập xác định ${D=(0;+\\infty)}.$",
+    "Đồ thị hàm số đi qua điểm $A(0;2).$"
+   ],
+   "a": 1,
+   "hint": "Hàm số mũ ${y=a^x}$ xác định trên $\\mathbb{R};$ ${a\\gt1}$ thì đồng biến; đồ thị luôn đi qua $(0;1).$",
+   "steps": [
+    "${y=2^x}$ có tập xác định $\\mathbb{R}.$ Chọn B.",
+    "Cơ số ${2\\gt1}$ nên đồng biến (A sai); ${2^0=1}$ nên đồ thị đi qua $(0;1)$ (D sai). Chọn **B**."
+   ],
+   "alt": "Phương án C là tập xác định của hàm số lôgarit, hay bị nhầm với tập giá trị $(0;+\\infty)$ của hàm số mũ."
+  },
+  {
+   "id": "ck2-11-sn-2526-tn12",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B24",
+   "tenDang": "Xác định góc giữa đường thẳng và mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABC,$ ${SA\\perp(ABC)}$ (hình dưới). Góc giữa đường thẳng $SC$ và mặt phẳng $(ABC)$ là",
+   "fig": "<svg viewBox=\"0 0 290 230\" width=\"290\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"28\" y1=\"143.2\" x2=\"258.4\" y2=\"143.2\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"28\" y1=\"28\" x2=\"28\" y2=\"143.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"28\" y1=\"28\" x2=\"85.6\" y2=\"200.8\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"28\" y1=\"28\" x2=\"258.4\" y2=\"143.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"28\" y1=\"143.2\" x2=\"85.6\" y2=\"200.8\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"85.6\" y1=\"200.8\" x2=\"258.4\" y2=\"143.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"28\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"28\" y=\"20.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"28\" cy=\"143.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"15\" y=\"149.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"85.6\" cy=\"200.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"75.6\" y=\"216.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"258.4\" cy=\"143.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"272.4\" y=\"148.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text></svg>",
+   "figAlt": "Hình chóp S.ABC, S ở trên thẳng đứng phía trên A, A bên trái, B ở phía trước dưới, C bên phải. SA, SB, SC, AB, BC nét liền, AC nét đứt.",
+   "o": [
+    "$\\widehat{SBA}.$",
+    "$\\widehat{SCA}.$",
+    "$\\widehat{SCB}.$",
+    "$\\widehat{CSA}.$"
+   ],
+   "a": 1,
+   "hint": "Tìm hình chiếu vuông góc của $SC$ lên $(ABC).$",
+   "steps": [
+    "${SA\\perp(ABC)}$ nên hình chiếu của $SC$ là $AC.$",
+    "Góc giữa $SC$ và $(ABC)$ là $\\widehat{SCA}.$ Chọn **B**."
+   ],
+   "alt": "Phương án D là góc giữa $SC$ và $SA$ (phụ với góc cần tìm). Phương án A là góc giữa $SB$ và đáy."
+  },
+  {
+   "id": "ck2-11-sn-2526-ds1",
+   "t": "tf",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B25",
+   "tenDang": "Góc giữa hai đường thẳng, góc nhị diện trong hình chóp có đáy cân",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABC$ có ${SA\\perp(ABC)},$ $∆ABC$ cân tại $A.$ Gọi $M,$ $N$ lần lượt là trung điểm của $SC$ và $BC.$ Khi đó",
+   "s": [
+    {
+     "x": "Góc giữa hai đường thẳng $MN$ và $SA$ là góc $\\widehat{SBA}.$",
+     "a": false,
+     "why": "$MN$ là đường trung bình của tam giác $SBC$ nên ${MN\\parallel SB}.$ Do đó $(MN,SA)=(SB,SA)=\\widehat{BSA},$ không phải $\\widehat{SBA}.$"
+    },
+    {
+     "x": "${MN\\perp BC}.$",
+     "a": false,
+     "why": "${MN\\parallel SB}.$ Nếu ${MN\\perp BC}$ thì ${SB\\perp BC},$ kéo theo ${BC\\perp(SAB)}$ và ${BC\\perp AB}.$ Tam giác $ABC$ cân tại $A$ nên góc $B$ nhọn, mâu thuẫn. Vậy ý b sai."
+    },
+    {
+     "x": "Cho ${SA=a\\sqrt3};$ ${AN=a}.$ Góc giữa hai mặt phẳng $(SBC)$ và $(ABC)$ bằng $60^\\circ.$",
+     "a": true,
+     "why": "Tam giác $ABC$ cân tại $A$ nên ${AN\\perp BC};$ ${BC\\perp SA}$ nên ${BC\\perp(SAN)},$ suy ra ${SN\\perp BC}.$ Góc giữa hai mặt phẳng là $\\widehat{SNA}$ với $\\tan\\widehat{SNA}=\\dfrac{SA}{AN}=\\sqrt3,$ nên bằng $60^\\circ.$"
+    },
+    {
+     "x": "${BC\\perp(SAN)}.$",
+     "a": true,
+     "why": "${BC\\perp AN}$ (trung tuyến của tam giác cân cũng là đường cao) và ${BC\\perp SA}$ nên ${BC\\perp(SAN)}.$"
+    }
+   ],
+   "hint": "Thay $MN$ bằng đường thẳng song song với nó. Với nhị diện cạnh $BC,$ tìm hai đường thẳng cùng vuông góc với $BC$ tại $N.$",
+   "alt": "Ý a) đổi đỉnh góc: góc giữa $SB$ và $SA$ có đỉnh $S.$ Ý b) chỉ đúng khi tam giác vuông tại $B,$ còn ở đây tam giác cân tại $A.$"
+  },
+  {
+   "id": "ck2-11-sn-2526-ds2",
+   "t": "tf",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Quy tắc cộng, quy tắc nhân xác suất với hai biến cố độc lập (thực tế)",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Tại vòng chung kết hội khoẻ phù đổng trường trung học phổ thông Sào Nam, vận động viên An thi đấu môn nhảy xa, vận động viên Bình thi đấu môn nhảy cao. Biết rằng xác suất giành huy chương của vận động viên An và vận động viên Bình tương ứng là $0{,}8$ và $0{,}9.$ Gọi $A$ là biến cố “Vận động viên An đạt huy chương” và $B$ là biến cố “Vận động viên Bình đạt huy chương”. Khi đó",
+   "s": [
+    {
+     "x": "Xác suất để có ít nhất một trong hai vận động viên đạt huy chương là $0{,}98.$",
+     "a": true,
+     "why": "$P(A\\cup B)=1-P(\\overline A)\\cdot P(\\overline B)=1-0{,}2\\cdot0{,}1=0{,}98.$"
+    },
+    {
+     "x": "Xác suất để cả $2$ vận động viên đạt huy chương là $0{,}72.$",
+     "a": true,
+     "why": "$P(AB)=0{,}8\\cdot0{,}9=0{,}72.$"
+    },
+    {
+     "x": "Xác suất để cả $2$ vận động viên không đạt huy chương là $0{,}3.$",
+     "a": false,
+     "why": "$P(\\overline A\\,\\overline B)=0{,}2\\cdot0{,}1=0{,}02,$ không phải $0{,}3.$"
+    },
+    {
+     "x": "$A,$ $B$ là $2$ biến cố độc lập.",
+     "a": true,
+     "why": "Hai người thi hai môn khác nhau, kết quả người này không ảnh hưởng người kia nên $A,$ $B$ độc lập."
+    }
+   ],
+   "hint": "Làm ý d) trước: hai biến cố độc lập thì các biến cố đối cũng độc lập, nhân được các xác suất.",
+   "alt": "Ý c) cộng ${0{,}2+0{,}1=0{,}3}$ là sai; phải nhân. Kiểm tra: ${0{,}72+0{,}02+}$ (đúng một người) ${=1},$ với đúng một người là ${0{,}8\\cdot0{,}1}+{0{,}2\\cdot0{,}9}=0{,}26.$"
+  },
+  {
+   "id": "ck2-11-sn-2526-tln1",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "11B29",
+   "tenDang": "Công thức cộng cho hai biến cố xung khắc",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $A,$ $B$ là hai biến cố xung khắc của một phép thử. Biết xác suất $P(A)=\\dfrac13,$ $P(A\\cup B)=\\dfrac12$ và $P(B)=\\dfrac1a.$ Tính ${a^2+1}.$",
+   "a": 37,
+   "hint": "Xung khắc thì $P(A\\cup B)=P(A)+P(B).$",
+   "steps": [
+    "$P(B)=P(A\\cup B)-P(A)=\\dfrac12-\\dfrac13=\\dfrac16$ nên ${a=6}.$",
+    "$a^2+1=36+1=37.$"
+   ],
+   "alt": "Đề hỏi ${a^2+1},$ không hỏi $a{:}$ trả lời $6$ là mất điểm."
+  },
+  {
+   "id": "ck2-11-sn-2526-tln2",
+   "t": "sa",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B27",
+   "tenDang": "Thể tích khối chóp khi biết góc giữa cạnh bên và đáy",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông có cạnh bằng $3,$ $SA$ vuông góc với mặt phẳng đáy. Biết góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$ bằng $45^\\circ.$ Tính thể tích khối chóp $S.ABCD$ (kết quả làm tròn đến hàng phần chục).",
+   "a": 12.7,
+   "hint": "Góc giữa $SC$ và đáy là $\\widehat{SCA};$ góc $45^\\circ$ nên tam giác $SAC$ vuông cân.",
+   "steps": [
+    "${AC=3\\sqrt2};$ ${\\widehat{SCA}=45^\\circ}$ nên ${SA=AC=3\\sqrt2}.$",
+    "$V=\\dfrac13\\cdot9\\cdot3\\sqrt2=9\\sqrt2\\approx12{,}7.$"
+   ],
+   "alt": "Lấy nhầm ${SA=AB=3}$ sẽ ra ${V=9}.$"
+  },
+  {
+   "id": "ck2-11-sn-2526-tln3",
+   "t": "sa",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B26",
+   "tenDang": "Khoảng cách từ đỉnh đến mặt bên của lăng trụ đứng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho lăng trụ đứng $ABC.A'B'C'$ có $∆ABC$ là tam giác vuông cân tại $A,$ ${AB=10\\sqrt2}.$ Tính khoảng cách từ $A$ đến mặt phẳng $(BCC'B').$",
+   "a": 10,
+   "hint": "Mặt bên $(BCC'B')$ vuông góc với đáy theo giao tuyến $BC;$ hạ đường cao từ $A$ xuống $BC.$",
+   "steps": [
+    "Gọi $H$ là trung điểm $BC$ thì ${AH\\perp BC}$ và ${AH\\perp BB'}$ nên ${AH\\perp(BCC'B')}.$",
+    "${BC=AB\\sqrt2=20},$ $AH=\\dfrac{BC}2=10.$"
+   ],
+   "alt": "Không cần chiều cao lăng trụ: khoảng cách chỉ phụ thuộc tam giác đáy."
+  },
+  {
+   "id": "ck2-11-sn-2526-tln4",
+   "t": "sa",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B21",
+   "tenDang": "Phương trình mũ trong bài toán tăng trưởng (bèo phủ mặt nước)",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một người thả một lá bèo vào một chậu nước. Sau $24$ giờ bèo sinh sản phủ kín mặt nước trong chậu. Biết rằng sau mỗi giờ lượng bèo tăng gấp $5$ lần lượng bèo trước đó và tốc độ tăng không đổi. Hỏi sau mấy giờ thì bèo phủ kín $\\dfrac13$ mặt nước trong chậu? (Kết quả làm tròn đến hàng phần chục)",
+   "a": 23.3,
+   "hint": "Lượng bèo sau $t$ giờ tỉ lệ với $5^t.$ Cần $5^t=\\dfrac13\\cdot5^{24}.$",
+   "steps": [
+    "$5^t=\\dfrac{5^{24}}3\\Leftrightarrow t=24-\\log_53.$",
+    "$t=24-\\log_53\\approx24-0{,}683\\approx23{,}3$ (giờ)."
+   ],
+   "alt": "Chia $24$ cho $3$ được $8$ giờ là sai: lượng bèo tăng theo cấp số nhân chứ không tăng đều."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-11-sn-2526-tl1",
+   "t": "tl",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B21",
+   "tenDang": "Bất phương trình mũ có cơ số nhỏ hơn 1",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 0.75,
+   "q": "Giải bất phương trình $\\left(\\dfrac13\\right)^{2x-1}\\ge\\dfrac13.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.75,
+     "dapAn": "${x\\le1}$",
+     "steps": [
+      "$\\left(\\dfrac13\\right)^{2x-1}\\ge\\left(\\dfrac13\\right)^1.$",
+      "Cơ số $\\dfrac13\\lt1$ nên đổi chiều: ${2x-1\\le1}.$",
+      "${\\Leftrightarrow x\\le1}.$ Tập nghiệm ${S=(-\\infty;1]}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Cơ số nhỏ hơn $1$ thì khi so sánh số mũ phải đổi chiều bất đẳng thức.",
+   "alt": "Giữ nguyên chiều sẽ ra ${x\\ge1},$ sai hoàn toàn."
+  },
+  {
+   "id": "ck2-11-sn-2526-tl2",
+   "t": "tl",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Quy tắc nhân xác suất khi lấy bi từ hai hộp",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 0.75,
+   "q": "Có hai hộp đựng các viên bi có cùng kích thước và khối lượng. Hộp I có $3$ bi màu xanh và $7$ bi màu đỏ. Hộp II có $10$ bi màu xanh và $6$ bi màu đỏ. Từ mỗi hộp lấy ngẫu nhiên ra một bi. Tính xác suất để hai bi lấy ra cùng màu đỏ.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.75,
+     "dapAn": "$\\dfrac{21}{80}$",
+     "steps": [
+      "Gọi $A{:}$ “Bi lấy từ hộp I màu đỏ”, $P(A)=\\dfrac7{10}.$",
+      "Gọi $B{:}$ “Bi lấy từ hộp II màu đỏ”, $P(B)=\\dfrac6{16}=\\dfrac38.$",
+      "$A,$ $B$ độc lập nên $P(AB)=\\dfrac7{10}\\cdot\\dfrac38=\\dfrac{21}{80}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 0.2625,
+     "donVi": null
+    }
+   ],
+   "hint": "Lấy ở hai hộp khác nhau nên hai biến cố độc lập.",
+   "alt": "Không gộp hai hộp thành một hộp $26$ viên: hai lần lấy ở hai hộp riêng."
+  },
+  {
+   "id": "ck2-11-sn-2526-tl3",
+   "t": "tl",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B25",
+   "tenDang": "Hai mặt phẳng vuông góc; đoạn vuông góc chung của hai đường thẳng chéo nhau",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 1.5,
+   "q": "Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh $a,$ ${SA\\perp(ABCD)},$ ${SA=a\\sqrt3}.$",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Chứng minh ${(SBC)\\perp(SAB)}.$",
+     "diem": 0.5,
+     "dapAn": "${BC\\perp(SAB)}$ và ${BC\\subset(SBC)}.$",
+     "steps": [
+      "${BC\\perp AB}$ (hình vuông) và ${BC\\perp SA}$ (vì ${SA\\perp(ABCD)})$ nên ${BC\\perp(SAB)}.$",
+      "${BC\\subset(SBC)}$ nên ${(SBC)\\perp(SAB)}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Xác định đoạn vuông góc chung và tính khoảng cách giữa hai đường thẳng $BD$ và $SC.$",
+     "diem": 1.0,
+     "dapAn": "Đoạn vuông góc chung là $OH$ ($O$ là tâm đáy, $H$ là chân đường vuông góc từ $O$ xuống $SC);$ $d=\\dfrac{a\\sqrt{30}}{10}.$",
+     "steps": [
+      "Gọi $O$ là tâm hình vuông. Kẻ ${OH\\perp SC}$ (${H\\in SC}).$",
+      "${BD\\perp AC},$ ${BD\\perp SA}$ nên ${BD\\perp(SAC)},$ suy ra ${BD\\perp OH}.$ Vậy $OH$ là đoạn vuông góc chung của $BD$ và $SC.$",
+      "$∆SAC\\backsim∆OHC$ (hai tam giác vuông chung góc $C)$ nên $\\dfrac{OH}{OC}=\\dfrac{SA}{SC}.$",
+      "$OC=\\dfrac{a\\sqrt2}2,$ $SC=\\sqrt{3a^2+2a^2}=a\\sqrt5,$ nên $OH=\\dfrac{OC\\cdot SA}{SC}=\\dfrac{a\\sqrt{30}}{10}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý b): ${BD\\perp(SAC)}$ nên chỉ cần hạ từ $O$ (giao điểm của $BD$ với mặt phẳng $(SAC))$ một đường vuông góc xuống $SC.$",
+   "alt": "Kiểm tra: $OH=\\dfrac{a\\sqrt2}2\\cdot\\dfrac{a\\sqrt3}{a\\sqrt5}=\\dfrac{a\\sqrt6}{2\\sqrt5}=\\dfrac{a\\sqrt{30}}{10}.$"
+  }
+ ],
+ "luuY": "Đề cuối kì 2 của trường chỉ gồm chương Mũ – lôgarit, Quan hệ vuông góc và Xác suất, không có Đạo hàm. Điểm tự luận theo hướng dẫn chấm: 0,75 – 0,75 – 1,5."
+}

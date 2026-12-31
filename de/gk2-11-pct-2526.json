@@ -1,0 +1,509 @@
+{
+ "id": "gk2-11-pct-2526",
+ "kind": "gk",
+ "grade": 11,
+ "ki": 2,
+ "color": "#7c3aed",
+ "title": "GK2 Toán 11 – THPT Phan Châu Trinh 2025–2026",
+ "sub": "Đề chính thức, mã 132 · THPT Phan Châu Trinh, Đà Nẵng",
+ "min": 60,
+ "n": 13,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Phan Châu Trinh, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "132",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án và hướng dẫn chấm theo bản của trường; lời giải chi tiết tự soạn, đã đối chiếu khớp đáp án của trường."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 3,
+  "tln": 1,
+  "tl": 3,
+  "dsTyLe": [
+   0,
+   0.25,
+   0.5,
+   0.75,
+   1
+  ]
+ },
+ "qs": [
+  {
+   "id": "gk2-11-pct-2526-tn1",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B18",
+   "tenDang": "Rút gọn biểu thức lũy thừa với số mũ thực",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Biểu thức $P=a^{\\sqrt2}\\cdot\\left(\\dfrac1a\\right)^{\\sqrt2-1}$ ${(a\\gt0)}$ được rút gọn bằng",
+   "o": [
+    "$\\dfrac1a.$",
+    "$a.$",
+    "$a^2.$",
+    "$1.$"
+   ],
+   "a": 1,
+   "hint": "Viết $\\dfrac1a=a^{-1}$ rồi cộng số mũ.",
+   "steps": [
+    "$\\left(\\dfrac1a\\right)^{\\sqrt2-1}=a^{-(\\sqrt2-1)}=a^{1-\\sqrt2}.$",
+    "$P=a^{\\sqrt2+1-\\sqrt2}=a.$ Chọn **B**."
+   ],
+   "alt": "Quên đổi dấu số mũ sẽ ra ${a^{2\\sqrt2-1}},$ không có trong phương án."
+  },
+  {
+   "id": "gk2-11-pct-2526-tn2",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B20",
+   "tenDang": "Nhận dạng đồ thị hàm số lôgarit",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Hàm số nào sau đây có đồ thị như hình dưới?",
+   "fig": "<svg viewBox=\"0 0 270 206\" width=\"270\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M253.6 122 L244.6 125.4 L244.6 118.6Z\" fill=\"currentColor\"/><line x1=\"21.8\" y1=\"122\" x2=\"244.6\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M56 9.8 L59.4 18.8 L52.6 18.8Z\" fill=\"currentColor\"/><line x1=\"56\" y1=\"200.2\" x2=\"56\" y2=\"18.8\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"249.6\" y=\"139\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"44\" y=\"18.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"46\" y=\"137\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M59.2 198.3 L62.3 177.7 L65.3 165.5 L68.4 156.7 L71.4 149.9 L74.5 144.3 L77.5 139.6 L80.6 135.5 L83.6 131.9 L86.7 128.6 L89.7 125.7 L92.8 123 L95.8 120.5 L98.9 118.3 L101.9 116.1 L105 114.1 L108 112.3 L111.1 110.5 L114.1 108.8 L117.2 107.3 L120.2 105.8 L123.3 104.3 L126.3 103 L129.4 101.6 L132.4 100.4 L135.5 99.2 L138.5 98 L141.6 96.9 L144.6 95.8 L147.7 94.7 L150.7 93.7 L153.8 92.8 L156.8 91.8 L159.9 90.9 L162.9 90 L166 89.1 L169 88.3 L172.1 87.4 L175.1 86.6 L178.2 85.9 L181.2 85.1 L184.3 84.4 L187.3 83.6 L190.4 82.9 L193.4 82.2 L196.5 81.5 L199.5 80.9 L202.6 80.2 L205.6 79.6 L208.7 79 L211.7 78.4 L214.8 77.8 L217.8 77.2 L220.9 76.6 L223.9 76 L227 75.5 L230 74.9 L233.1 74.4 L236.1 73.8 L239.2 73.3 L242.2 72.8\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"68.7\" y1=\"122\" x2=\"68.7\" y2=\"156\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"56\" y1=\"156\" x2=\"68.7\" y2=\"156\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"170\" y1=\"122\" x2=\"170\" y2=\"88\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"56\" y1=\"88\" x2=\"170\" y2=\"88\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"64.2\" y1=\"103\" x2=\"73.2\" y2=\"103\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"68.7\" y=\"99\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"68.7\" y=\"115.5\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">3</text><line x1=\"94\" y1=\"119.3\" x2=\"94\" y2=\"124.7\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"132\" y1=\"119.3\" x2=\"132\" y2=\"124.7\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"170\" y1=\"119.3\" x2=\"170\" y2=\"124.7\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"208\" y1=\"119.3\" x2=\"208\" y2=\"124.7\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"53\" y1=\"190\" x2=\"59\" y2=\"190\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"53\" y1=\"156\" x2=\"59\" y2=\"156\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"53\" y1=\"88\" x2=\"59\" y2=\"88\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"53\" y1=\"54\" x2=\"59\" y2=\"54\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"97\" y=\"139\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"170\" y=\"138\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"49\" y=\"93\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"49\" y=\"161\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text></svg>",
+   "figAlt": "Đường cong nằm bên phải trục Oy, đi lên từ trái sang phải, đi qua các điểm (1/3; −1), (1; 0) và (3; 1); có nét đứt gióng từ các điểm (1/3; −1), (3; 1) tới hai trục.",
+   "o": [
+    "${y=\\log_3x}.$",
+    "${y=\\log_{\\frac13}x}.$",
+    "${y=3^x}.$",
+    "$y=\\left(\\dfrac13\\right)^x.$"
+   ],
+   "a": 0,
+   "hint": "Đồ thị bên phải trục tung, qua $(1;0){:}$ hàm lôgarit. Đi lên: cơ số lớn hơn $1.$",
+   "steps": [
+    "Đồ thị qua $(1;0)$ và $(3;1),$ đồng biến nên là ${y=\\log_ax}$ với ${a\\gt1}.$",
+    "$\\log_a3=1\\Rightarrow a=3.$ Chọn **A**."
+   ],
+   "alt": "Phương án C cũng đồng biến nhưng là hàm mũ, đồ thị qua $(0;1)$ và nằm trên trục hoành."
+  },
+  {
+   "id": "gk2-11-pct-2526-tn3",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B18",
+   "tenDang": "Lãi kép kì hạn tháng",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Ngân hàng thường tính lãi suất cho khách hàng theo thể thức lãi kép định kì. Anh An gửi tiết kiệm $200$ triệu đồng với lãi suất $5\\%$ một năm. Nếu lãi suất được tính theo thể thức lãi kép kì hạn $1$ tháng thì sau một năm số tiền anh An thu được (cả vốn lẫn lãi) (làm tròn đến hàng phần chục) là",
+   "o": [
+    "$201$ triệu đồng.",
+    "$210{,}3$ triệu đồng.",
+    "$210{,}8$ triệu đồng.",
+    "$210{,}2$ triệu đồng."
+   ],
+   "a": 3,
+   "hint": "Lãi kép kì hạn tháng: lãi suất mỗi kì $\\dfrac{5\\%}{12},$ sau một năm có $12$ kì.",
+   "steps": [
+    "$T=200\\left(1+\\dfrac{0{,}05}{12}\\right)^{12}.$",
+    "${T\\approx210{,}23}$ (triệu đồng) ${\\approx210{,}2}$ triệu đồng. Chọn **D**."
+   ],
+   "alt": "Lãi kép kì hạn năm cho $210$ triệu; lãi kép tháng nhỉnh hơn một chút. Phương án B làm tròn sai."
+  },
+  {
+   "id": "gk2-11-pct-2526-tn4",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B21",
+   "tenDang": "Bất phương trình lôgarit cơ bản",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tập nghiệm của bất phương trình ${\\log_2x\\lt1}$ là",
+   "o": [
+    "$(0;1).$",
+    "$(-\\infty;2).$",
+    "$(0;2).$",
+    "$(-\\infty;1).$"
+   ],
+   "a": 2,
+   "hint": "Nhớ điều kiện ${x\\gt0};$ cơ số ${2\\gt1}$ giữ chiều.",
+   "steps": [
+    "$\\log_2x\\lt1\\Leftrightarrow0\\lt x\\lt2^1=2.$ Chọn **C**."
+   ],
+   "alt": "Phương án B quên điều kiện ${x\\gt0}.$"
+  },
+  {
+   "id": "gk2-11-pct-2526-tn5",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B25",
+   "tenDang": "Tính chất hai mặt phẳng vuông góc (tìm mệnh đề sai)",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Mệnh đề nào sau đây <b>sai</b>?",
+   "o": [
+    "Hai mặt phẳng $(P),$ $(Q)$ vuông góc với nhau có giao tuyến là đường thẳng $a,$ một đường thẳng $b$ nằm trong mặt phẳng $(P)$ và vuông góc với đường thẳng $a$ thì đường thẳng $b$ vuông góc mặt phẳng $(Q).$",
+    "Hai mặt phẳng phân biệt cùng vuông góc với một mặt phẳng thì song song với nhau.",
+    "Hai mặt phẳng phân biệt cùng vuông góc với một đường thẳng thì song song với nhau.",
+    "Mặt phẳng $(P)$ chứa đường thẳng $a$ và $a$ vuông góc mặt phẳng $(Q)$ thì $(P),$ $(Q)$ vuông góc với nhau."
+   ],
+   "a": 1,
+   "hint": "Tìm phản ví dụ trong hình lập phương.",
+   "steps": [
+    "Hai mặt bên kề nhau của hình lập phương cùng vuông góc với mặt đáy nhưng cắt nhau, nên B sai.",
+    "A, C, D là các tính chất đúng trong SGK. Chọn **B**."
+   ],
+   "alt": "Hay nhầm B với C: cùng vuông góc với một đường thẳng thì song song, còn cùng vuông góc với một mặt phẳng thì chưa chắc."
+  },
+  {
+   "id": "gk2-11-pct-2526-tn6",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B22",
+   "tenDang": "Góc giữa hai đường thẳng trong hình lập phương",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình lập phương $ABCD.A'B'C'D'.$ Góc giữa hai đường thẳng $AC$ và $A'B'$ bằng",
+   "fig": "<svg viewBox=\"0 0 250 226\" width=\"250\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"80\" y1=\"154\" x2=\"206\" y2=\"154\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"40\" y1=\"194\" x2=\"80\" y2=\"154\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"80\" y1=\"36\" x2=\"80\" y2=\"154\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"80\" y1=\"36\" x2=\"206\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"206\" y1=\"36\" x2=\"166\" y2=\"76\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"166\" y1=\"76\" x2=\"40\" y2=\"76\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"40\" y1=\"76\" x2=\"80\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"206\" y1=\"154\" x2=\"166\" y2=\"194\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"166\" y1=\"194\" x2=\"40\" y2=\"194\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"206\" y1=\"36\" x2=\"206\" y2=\"154\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"166\" y1=\"76\" x2=\"166\" y2=\"194\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"40\" y1=\"76\" x2=\"40\" y2=\"194\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"80\" cy=\"36\" r=\"2.6\" fill=\"currentColor\"/><text x=\"80\" y=\"29.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"206\" cy=\"36\" r=\"2.6\" fill=\"currentColor\"/><text x=\"212\" y=\"29.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"166\" cy=\"76\" r=\"2.6\" fill=\"currentColor\"/><text x=\"155\" y=\"72.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"40\" cy=\"76\" r=\"2.6\" fill=\"currentColor\"/><text x=\"25\" y=\"79.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"80\" cy=\"154\" r=\"2.6\" fill=\"currentColor\"/><text x=\"68\" y=\"153.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B′</text><circle cx=\"206\" cy=\"154\" r=\"2.6\" fill=\"currentColor\"/><text x=\"221\" y=\"161.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text><circle cx=\"166\" cy=\"194\" r=\"2.6\" fill=\"currentColor\"/><text x=\"170\" y=\"217.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D′</text><circle cx=\"40\" cy=\"194\" r=\"2.6\" fill=\"currentColor\"/><text x=\"32\" y=\"216.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C′</text></svg>",
+   "figAlt": "Hình lập phương, mặt trên ghi B, A (sau), C, D (trước); mặt dưới ghi B', A' (sau), C', D' (trước). Các cạnh khuất B'A', B'C', BB' vẽ nét đứt.",
+   "o": [
+    "$60^\\circ.$",
+    "$30^\\circ.$",
+    "$45^\\circ.$",
+    "$90^\\circ.$"
+   ],
+   "a": 2,
+   "hint": "Thay $A'B'$ bằng đường thẳng song song với nó và đi qua $A.$",
+   "steps": [
+    "${A'B'\\parallel AB}$ nên $(AC,A'B')=(AC,AB)=\\widehat{BAC}.$",
+    "$ABCD$ là hình vuông nên ${\\widehat{BAC}=45^\\circ}.$ Chọn **C**."
+   ],
+   "alt": "Phương án A là góc giữa $AC$ và $AB'$ (tam giác $ACB'$ đều), không phải $A'B'.$"
+  },
+  {
+   "id": "gk2-11-pct-2526-tn7",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B24",
+   "tenDang": "Tính góc giữa đường thẳng và mặt phẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABC$ có $SA$ vuông góc với mặt phẳng $(ABC),$ ${SA=a\\sqrt3},$ ${AB=a}.$ Góc giữa đường thẳng $SB$ và mặt phẳng $(ABC)$ bằng",
+   "fig": "<svg viewBox=\"0 0 250 222\" width=\"250\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"48\" y1=\"132\" x2=\"218\" y2=\"132\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"48\" y1=\"26\" x2=\"48\" y2=\"132\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"48\" y1=\"26\" x2=\"112\" y2=\"192\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"48\" y1=\"26\" x2=\"218\" y2=\"132\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"48\" y1=\"132\" x2=\"112\" y2=\"192\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"112\" y1=\"192\" x2=\"218\" y2=\"132\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"48\" cy=\"26\" r=\"2.6\" fill=\"currentColor\"/><text x=\"48\" y=\"19.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"48\" cy=\"132\" r=\"2.6\" fill=\"currentColor\"/><text x=\"34\" y=\"141.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"112\" cy=\"192\" r=\"2.6\" fill=\"currentColor\"/><text x=\"110\" y=\"215.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"218\" cy=\"132\" r=\"2.6\" fill=\"currentColor\"/><text x=\"232\" y=\"141.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text></svg>",
+   "figAlt": "Hình chóp S.ABC, S ở trên thẳng đứng phía trên A, A bên trái, B ở dưới phía trước, C bên phải. AC nét đứt.",
+   "o": [
+    "$60^\\circ.$",
+    "$30^\\circ.$",
+    "$90^\\circ.$",
+    "$45^\\circ.$"
+   ],
+   "a": 0,
+   "hint": "Góc giữa $SB$ và đáy là $\\widehat{SBA}.$",
+   "steps": [
+    "$AB$ là hình chiếu của $SB$ nên góc cần tìm là $\\widehat{SBA}.$",
+    "$\\tan\\widehat{SBA}=\\dfrac{SA}{AB}=\\sqrt3$ nên ${\\widehat{SBA}=60^\\circ}.$ Chọn **A**."
+   ],
+   "alt": "Lấy $\\tan\\widehat{BSA}$ sẽ ra $30^\\circ$ (phương án B)."
+  },
+  {
+   "id": "gk2-11-pct-2526-tn8",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B24",
+   "tenDang": "Hình chiếu vuông góc của tam giác lên mặt phẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông, $SA$ vuông góc với mặt phẳng $(ABCD).$ Hình chiếu của tam giác $SCD$ trên mặt phẳng $(SAD)$ là",
+   "fig": "<svg viewBox=\"0 0 270 214\" width=\"270\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"98\" y1=\"26\" x2=\"98\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"98\" y1=\"128\" x2=\"38\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"98\" y1=\"128\" x2=\"238\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"98\" y1=\"26\" x2=\"38\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"98\" y1=\"26\" x2=\"178\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"98\" y1=\"26\" x2=\"238\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"38\" y1=\"184\" x2=\"178\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"178\" y1=\"184\" x2=\"238\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"98\" cy=\"26\" r=\"2.6\" fill=\"currentColor\"/><text x=\"98\" y=\"19.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"98\" cy=\"128\" r=\"2.6\" fill=\"currentColor\"/><text x=\"85\" y=\"130.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"38\" cy=\"184\" r=\"2.6\" fill=\"currentColor\"/><text x=\"26\" y=\"199.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"178\" cy=\"184\" r=\"2.6\" fill=\"currentColor\"/><text x=\"186\" y=\"204.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"238\" cy=\"128\" r=\"2.6\" fill=\"currentColor\"/><text x=\"252\" y=\"137.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text></svg>",
+   "figAlt": "Hình chóp S.ABCD, S ở trên phía trên A; A sau trái, B trước trái, C trước phải, D sau phải. SA, AB, AD nét đứt.",
+   "o": [
+    "tam giác $SAD.$",
+    "đoạn thẳng $SD.$",
+    "đoạn thẳng $SA.$",
+    "đoạn thẳng $AD.$"
+   ],
+   "a": 1,
+   "hint": "Tìm hình chiếu của từng đỉnh $S,$ $C,$ $D$ trên $(SAD).$",
+   "steps": [
+    "$S,$ $D$ nằm trên $(SAD)$ nên là hình chiếu của chính nó.",
+    "${CD\\perp AD},$ ${CD\\perp SA}$ nên ${CD\\perp(SAD)}{:}$ hình chiếu của $C$ là $D.$",
+    "Hình chiếu của tam giác $SCD$ là đoạn thẳng $SD.$ Chọn **B**."
+   ],
+   "alt": "Phương án A coi hình chiếu của $C$ là $A,$ sai vì $CA$ không vuông góc với $(SAD).$"
+  },
+  {
+   "id": "gk2-11-pct-2526-ds1",
+   "t": "tf",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B20",
+   "tenDang": "Tính chất, đồ thị hàm số lôgarit cơ số nhỏ hơn 1",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $y=f(x)=\\log_{\\frac12}x.$",
+   "s": [
+    {
+     "x": "Hàm số có tập xác định ${D=[0;+\\infty)}.$",
+     "a": false,
+     "why": "Tập xác định là $(0;+\\infty),$ không chứa $0.$"
+    },
+    {
+     "x": "Hàm số nghịch biến trên khoảng $(0;+\\infty).$",
+     "a": true,
+     "why": "Cơ số $\\dfrac12\\lt1$ nên hàm số nghịch biến trên $(0;+\\infty).$"
+    },
+    {
+     "x": "Đồ thị hàm số cắt đường thẳng ${y=2}$ tại điểm có hoành độ $x=\\dfrac14.$",
+     "a": true,
+     "why": "$\\log_{\\frac12}x=2\\Leftrightarrow x=\\left(\\dfrac12\\right)^2=\\dfrac14.$"
+    },
+    {
+     "x": "Có đúng $4$ điểm hoành độ nguyên thuộc đồ thị hàm số $y=f(x)=\\log_{\\frac12}x$ nằm phía trên đường thẳng ${y=-2}.$",
+     "a": false,
+     "why": "$\\log_{\\frac12}x\\gt-2\\Leftrightarrow0\\lt x\\lt\\left(\\dfrac12\\right)^{-2}=4.$ Hoành độ nguyên: $1,$ $2,$ $3,$ chỉ có $3$ điểm."
+    }
+   ],
+   "hint": "Ý d): cơ số nhỏ hơn $1$ nên khi bỏ lôgarit phải đổi chiều bất đẳng thức.",
+   "alt": "Ý d) đếm cả ${x=4}$ (nằm trên đường thẳng, không phải phía trên) hoặc cả ${x=0}$ là sai."
+  },
+  {
+   "id": "gk2-11-pct-2526-ds2",
+   "t": "tf",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B21",
+   "tenDang": "Mô hình tăng trưởng vi khuẩn f(x) = Ae^{rx}",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Số lượng của một loài vi khuẩn sau $x$ giờ được tính bởi công thức ${f(x)=Ae^{rx}},$ trong đó $A$ là số lượng vi khuẩn ban đầu, $r$ là tỷ lệ tăng trưởng ${(r\\gt0)}.$ Biết số lượng vi khuẩn ban đầu là $1000$ con.",
+   "s": [
+    {
+     "x": "Tỷ lệ tăng trưởng $r=x\\dfrac{\\ln f(x)}{1000}.$",
+     "a": false,
+     "why": "$1000e^{rx}=f(x)\\Leftrightarrow rx=\\ln\\dfrac{f(x)}{1000}\\Leftrightarrow r=\\dfrac1x\\ln\\dfrac{f(x)}{1000},$ khác biểu thức đã cho."
+    },
+    {
+     "x": "Biết sau $8$ giờ số lượng vi khuẩn là $4000$ con, khi đó tỷ lệ tăng trưởng là $\\dfrac{\\ln4}8.$",
+     "a": true,
+     "why": "$1000e^{8r}=4000\\Leftrightarrow e^{8r}=4\\Leftrightarrow r=\\dfrac{\\ln4}8.$"
+    },
+    {
+     "x": "Với tỷ lệ tăng trưởng $15\\%$ thì sau $2$ giờ số lượng vi khuẩn xấp xỉ $1300$ con (đã làm tròn đến hàng đơn vị).",
+     "a": false,
+     "why": "$f(2)=1000e^{0{,}3}\\approx1350$ con, không phải $1300.$"
+    },
+    {
+     "x": "Nếu sau $8$ giờ số lượng vi khuẩn là $4000$ con thì sau khoảng $13$ giờ (đã làm tròn đến hàng đơn vị) thì số lượng vi khuẩn tăng gấp $10$ lần so với số lượng vi khuẩn ban đầu.",
+     "a": true,
+     "why": "$e^{rx}=10\\Leftrightarrow x=\\dfrac{\\ln10}r=\\dfrac{8\\ln10}{\\ln4}\\approx13{,}3,$ làm tròn $13$ giờ."
+    }
+   ],
+   "hint": "Lấy lôgarit nêpe hai vế của ${f(x)=1000e^{rx}}$ để rút $r$ hoặc $x.$",
+   "alt": "Ý c) là bẫy làm tròn: $1000\\cdot(1+0{,}15\\cdot2)=1300$ là tính theo kiểu lãi đơn, sai mô hình."
+  },
+  {
+   "id": "gk2-11-pct-2526-ds3",
+   "t": "tf",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B25",
+   "tenDang": "Quan hệ vuông góc và góc trong lăng trụ đứng đáy tam giác vuông",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình lăng trụ đứng $ABC.A'B'C'$ có đáy là tam giác vuông tại $A,$ ${AC=a},$ ${BC=2a}.$",
+   "fig": "<svg viewBox=\"0 0 250 230\" width=\"250\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"46\" y1=\"160\" x2=\"208\" y2=\"160\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"46\" y1=\"160\" x2=\"104\" y2=\"200\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"104\" y1=\"200\" x2=\"208\" y2=\"160\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"46\" y1=\"32\" x2=\"104\" y2=\"72\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"104\" y1=\"72\" x2=\"208\" y2=\"32\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"46\" y1=\"32\" x2=\"208\" y2=\"32\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"46\" y1=\"160\" x2=\"46\" y2=\"32\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"104\" y1=\"200\" x2=\"104\" y2=\"72\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"208\" y1=\"160\" x2=\"208\" y2=\"32\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"46\" cy=\"160\" r=\"2.6\" fill=\"currentColor\"/><text x=\"33\" y=\"170.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"104\" cy=\"200\" r=\"2.6\" fill=\"currentColor\"/><text x=\"104\" y=\"224.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"208\" cy=\"160\" r=\"2.6\" fill=\"currentColor\"/><text x=\"222\" y=\"170.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"46\" cy=\"32\" r=\"2.6\" fill=\"currentColor\"/><text x=\"32\" y=\"33.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text><circle cx=\"104\" cy=\"72\" r=\"2.6\" fill=\"currentColor\"/><text x=\"117\" y=\"92.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B′</text><circle cx=\"208\" cy=\"32\" r=\"2.6\" fill=\"currentColor\"/><text x=\"223\" y=\"33.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C′</text></svg>",
+   "figAlt": "Lăng trụ đứng ABC.A'B'C', đáy dưới ABC (A trái, B giữa phía trước, C phải), đáy trên A'B'C'. AC nét đứt.",
+   "s": [
+    {
+     "x": "Đường thẳng $BA$ vuông góc với mặt phẳng $(ACC'A').$",
+     "a": true,
+     "why": "${BA\\perp AC}$ (đáy vuông tại $A)$ và ${BA\\perp AA'}$ (lăng trụ đứng) nên ${BA\\perp(ACC'A')}.$"
+    },
+    {
+     "x": "Góc giữa hai đường thẳng $A'C'$ và $BC$ bằng $30^\\circ.$",
+     "a": false,
+     "why": "${A'C'\\parallel AC}$ nên góc bằng $\\widehat{ACB};$ $\\cos\\widehat{ACB}=\\dfrac{AC}{BC}=\\dfrac12$ nên ${\\widehat{ACB}=60^\\circ}.$"
+    },
+    {
+     "x": "Góc giữa đường thẳng $A'C$ và mặt phẳng $(ABC)$ là $\\widehat{A'CA}.$",
+     "a": true,
+     "why": "${AA'\\perp(ABC)}$ nên hình chiếu của $A'C$ là $AC,$ góc là $\\widehat{A'CA}.$"
+    },
+    {
+     "x": "Mặt phẳng $(BB'C'C)$ vuông góc với mặt phẳng $(ACC'A').$",
+     "a": false,
+     "why": "Hai mặt phẳng cắt nhau theo ${CC'\\perp(ABC)},$ góc giữa chúng là ${\\widehat{ACB}=60^\\circ\\ne90^\\circ}.$"
+    }
+   ],
+   "hint": "Hai mặt bên của lăng trụ đứng tạo với nhau góc bằng góc của đáy tại cạnh chung.",
+   "alt": "Ý b) lấy nhầm ${\\widehat{ABC}=30^\\circ}.$ Ý d) chỉ đúng nếu đáy vuông tại $C;$ mặt vuông góc với $(ACC'A')$ là $(ABB'A').$"
+  },
+  {
+   "id": "gk2-11-pct-2526-tln1",
+   "t": "sa",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B19",
+   "tenDang": "Biểu diễn lôgarit theo lôgarit đã cho",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Nếu cho ${\\log_23=a}$ thì $\\log_{12}9=\\dfrac{ma}{n+a}.$ Tổng ${m+n}$ bằng bao nhiêu?",
+   "a": 4,
+   "hint": "Đổi về cơ số $2.$",
+   "steps": [
+    "$\\log_{12}9=\\dfrac{\\log_29}{\\log_212}=\\dfrac{2\\log_23}{2+\\log_23}=\\dfrac{2a}{2+a}.$",
+    "${m=2},$ ${n=2}$ nên ${m+n=4}.$"
+   ],
+   "alt": "$\\log_212=\\log_2(4\\cdot3)=2+a,$ không phải $2a.$"
+  },
+  {
+   "id": "gk2-11-pct-2526-tln2",
+   "t": "sa",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B25",
+   "tenDang": "Góc giữa mặt bên và mặt đáy của hình chóp đều (kim tự tháp)",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Kim tự tháp Khafre ở Ai Cập có dạng là một khối chóp tứ giác đều với độ dài cạnh đáy khoảng 215 m, chiều cao khoảng 136 m. Gọi $φ$ là góc giữa mặt bên và mặt đáy của kim tự tháp. Tính $\\tanφ$ (làm tròn đến hàng phần trăm).",
+   "fig": "<svg viewBox=\"0 0 256 212\" width=\"256\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"129\" y1=\"24\" x2=\"96\" y2=\"138\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"96\" y1=\"138\" x2=\"34\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"96\" y1=\"138\" x2=\"224\" y2=\"134\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"162\" y1=\"180\" x2=\"96\" y2=\"138\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"224\" y1=\"134\" x2=\"34\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"129\" y1=\"24\" x2=\"129\" y2=\"159\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"129\" y1=\"24\" x2=\"34\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"129\" y1=\"24\" x2=\"162\" y2=\"180\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"129\" y1=\"24\" x2=\"224\" y2=\"134\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"184\" x2=\"162\" y2=\"180\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"162\" y1=\"180\" x2=\"224\" y2=\"134\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"129\" cy=\"24\" r=\"2.6\" fill=\"currentColor\"/><text x=\"129\" y=\"18.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"34\" cy=\"184\" r=\"2.6\" fill=\"currentColor\"/><text x=\"22\" y=\"199.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"162\" cy=\"180\" r=\"2.6\" fill=\"currentColor\"/><text x=\"166\" y=\"202.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"224\" cy=\"134\" r=\"2.6\" fill=\"currentColor\"/><text x=\"238\" y=\"143.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"96\" cy=\"138\" r=\"2.6\" fill=\"currentColor\"/><text x=\"85\" y=\"136.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"129\" cy=\"159\" r=\"2.6\" fill=\"currentColor\"/><text x=\"128\" y=\"182.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text></svg>",
+   "figAlt": "Hình chóp tứ giác đều S.ABCD tâm O, D trước trái, A trước phải, B sau phải, C sau trái; SC, CD, CB, AC, BD, SO nét đứt.",
+   "a": 1.27,
+   "hint": "Gọi $M$ là trung điểm một cạnh đáy: ${φ=\\widehat{SMO}}.$",
+   "steps": [
+    "$OM=\\dfrac{215}2=107{,}5$ (m), ${SO=136}$ (m).",
+    "$\\tanφ=\\dfrac{SO}{OM}=\\dfrac{136}{107{,}5}\\approx1{,}27.$"
+   ],
+   "alt": "Chia cho nửa đường chéo thay vì nửa cạnh đáy là tính góc giữa cạnh bên và đáy, ra $0{,}89.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "gk2-11-pct-2526-tl1",
+   "t": "tl",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B21",
+   "tenDang": "Bất phương trình mũ cơ số nhỏ hơn 1",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 0.5,
+   "q": "Giải bất phương trình $\\left(\\dfrac12\\right)^{x-3}\\ge16.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "${S=(-\\infty;-1]}$",
+     "steps": [
+      "$16=\\left(\\dfrac12\\right)^{-4};$ cơ số $\\dfrac12\\lt1$ nên ${x-3\\le-4}.$",
+      "${\\Leftrightarrow x\\le-1}.$ Tập nghiệm ${S=(-\\infty;-1]}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Đưa $16$ về lũy thừa cơ số $\\dfrac12.$",
+   "alt": "Không đổi chiều sẽ ra ${x\\ge-1}.$"
+  },
+  {
+   "id": "gk2-11-pct-2526-tl2",
+   "t": "tl",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B21",
+   "tenDang": "Phương trình mũ trong bài toán khấu hao",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 0.5,
+   "q": "Giả sử giá trị còn lại $V$ (triệu đồng) của một chiếc ô tô nào đó sau $t$ năm được cho bởi công thức $V(t)=700\\cdot(0{,}82)^t.$ Theo mô hình này, sau bao nhiêu năm chiếc xe có giá trị $400$ triệu đồng? (kết quả được tính tròn năm)",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "Khoảng $3$ năm",
+     "steps": [
+      "$700\\cdot0{,}82^t=400\\Leftrightarrow0{,}82^t=\\dfrac47.$",
+      "$t=\\log_{0{,}82}\\dfrac47\\approx2{,}82.$ Vậy sau khoảng $3$ năm."
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 3,
+     "donVi": "năm"
+    }
+   ],
+   "hint": "Lấy lôgarit cơ số $0{,}82.$",
+   "alt": "Hướng dẫn chấm cho điểm cả đáp số $2{,}8$ năm."
+  },
+  {
+   "id": "gk2-11-pct-2526-tl3",
+   "t": "tl",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B25",
+   "tenDang": "Hình chóp có mặt bên vuông góc với đáy: chứng minh vuông góc, góc nhị diện",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 2.0,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thoi cạnh bằng $a,$ ${\\widehat{ABC}=60^\\circ}.$ Mặt bên $SAB$ là tam giác đều và nằm trong mặt phẳng vuông góc với đáy.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Chứng minh đường thẳng $SH$ vuông góc với mặt phẳng $(ABCD)$ với $H$ là trung điểm $AB.$",
+     "diem": 0.75,
+     "dapAn": "${SH\\perp AB},$ $(SAB)\\perp(ABCD)$ theo giao tuyến $AB.$",
+     "steps": [
+      "Tam giác $SAB$ đều, $H$ là trung điểm $AB$ nên ${SH\\perp AB}.$",
+      "$(SAB)\\perp(ABCD)$ và giao tuyến của hai mặt phẳng là $AB.$",
+      "${SH\\subset(SAB)},$ ${SH\\perp AB}$ nên ${SH\\perp(ABCD)}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Chứng minh mặt phẳng $(SCH)$ vuông góc với mặt phẳng $(SAB).$",
+     "diem": 0.75,
+     "dapAn": "${AB\\perp(SCH)}.$",
+     "steps": [
+      "Tam giác $ABC$ có ${BA=BC},$ ${\\widehat{ABC}=60^\\circ}$ nên đều, suy ra ${CH\\perp AB}.$",
+      "Mà ${SH\\perp AB}.$",
+      "Do đó ${AB\\perp(SCH)},$ mà ${AB\\subset(SAB)}$ nên ${(SCH)\\perp(SAB)}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "c",
+     "x": "Tính số đo góc nhị diện $[D,SC,B].$",
+     "diem": 0.5,
+     "dapAn": "${\\approx129{,}23^\\circ}$",
+     "steps": [
+      "${SB=BC=a}$ nên tam giác $SBC$ cân tại $B;$ gọi $E$ là trung điểm $SC$ thì ${BE\\perp SC}.$ Gọi $K$ là trung điểm $SD{:}$ ${EK\\parallel CD}$ và $CD\\parallel AB\\perp(SCH)$ nên ${EK\\perp SC}.$ Góc phẳng nhị diện là $\\widehat{BEK}.$",
+      "$SC=\\sqrt{SH^2+HC^2}=\\dfrac{a\\sqrt6}2,$ $EB=\\dfrac{a\\sqrt{10}}4,$ $EK=\\dfrac a2;$ $SD=\\dfrac{a\\sqrt{10}}2,$ ${BD=a\\sqrt3}$ nên $BK=\\dfrac{a\\sqrt{22}}4.$ $\\cos\\widehat{BEK}=\\dfrac{EB^2+EK^2-BK^2}{2\\cdot EB\\cdot EK}=-\\dfrac{\\sqrt{10}}5,$ suy ra ${\\widehat{BEK}\\approx129{,}23^\\circ}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 129.23,
+     "donVi": "°"
+    }
+   ],
+   "hint": "Ý c): tìm hai tia vuông góc với $SC$ tại cùng một điểm, một tia trong $(SBC),$ một tia trong $(SDC).$ Tam giác $SBC$ cân tại $B$ gợi ý lấy trung điểm $E$ của $SC.$",
+   "alt": "Góc nhị diện này là góc tù, phải dùng định lí côsin chứ không lấy góc nhọn. Có thể kiểm tra bằng toạ độ với $H$ là gốc."
+  }
+ ],
+ "luuY": "Đề 60 phút: 8 câu trắc nghiệm (3 điểm), 3 câu đúng sai, 2 câu trả lời ngắn (1 điểm), tự luận 3 điểm. Tờ đề ghi phần đúng sai “2,0 điểm” nhưng hướng dẫn chấm cho mỗi ý 0,25 điểm (3 điểm cả phần), tổng mới đủ 10, nên lấy theo hướng dẫn chấm."
+}
