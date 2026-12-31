@@ -1,0 +1,506 @@
+{
+ "id": "gk2-10-hv-2526",
+ "kind": "gk",
+ "grade": 10,
+ "ki": 2,
+ "color": "#15803d",
+ "title": "GK2 Toán 10 – THPT Hùng Vương 2025–2026",
+ "sub": "Đề chính thức, mã 1101 · THPT Hùng Vương, Đà Nẵng",
+ "min": 90,
+ "n": 15,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Hùng Vương, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "1101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án theo hướng dẫn chấm của trường, lời giải chi tiết do lớp học biên soạn và đã đối chiếu, khớp hết."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "gk2-10-hv-2526-tn1",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B15",
+   "tenDang": "Hàm số cho bằng bảng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho bảng các giá trị tương ứng của hai đại lượng $x,$ $y.$ Tìm mệnh đề đúng?",
+   "fig": "<table class=\"qtb\"><tr><th>$x$</th><th>$y$</th></tr><tr><th>−5</th><td>−7</td></tr><tr><th>−3</th><td>−8</td></tr><tr><th>−1</th><td>−4</td></tr><tr><th>0</th><td>−1</td></tr><tr><th>1</th><td>3</td></tr><tr><th>2</th><td>2</td></tr><tr><th>5</th><td>7</td></tr><tr><th>8</th><td>12</td></tr><tr><th>9</th><td>15</td></tr></table>",
+   "figAlt": "Bảng số liệu. x: −5; −3; −1; 0; 1; 2; 5; 8; 9. y: −7; −8; −4; −1; 3; 2; 7; 12; 15.",
+   "o": [
+    "${y(-1)=4}.$",
+    "${y(-3)=-8}.$",
+    "${y(8)=3}.$",
+    "${y(0)=1}.$"
+   ],
+   "a": 1,
+   "hint": "Đọc giá trị $y$ ở cùng cột với $x.$",
+   "steps": [
+    "Cột ${x=-3}$ có ${y=-8}.$ Vậy ${y(-3)=-8}.$ Chọn **B**."
+   ],
+   "alt": "A, D sai dấu; C đọc nhầm cột."
+  },
+  {
+   "id": "gk2-10-hv-2526-tn2",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B15",
+   "tenDang": "Tính giá trị hàm số",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $y=f(x)=-(x+1)^2-6x+11.$ Tính giá trị $f(-3)$ bằng",
+   "o": [
+    "$22.$",
+    "$24.$",
+    "$-5.$",
+    "$25.$"
+   ],
+   "a": 3,
+   "hint": "Thay ${x=-3},$ cẩn thận dấu trừ trước bình phương.",
+   "steps": [
+    "$f(-3)=-(-2)^2-6\\cdot(-3)+11=-4+18+11=25.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: tính ${-(-2)^2=+4}$ sẽ ra $33;$ quên đổi dấu $-6\\cdot(-3)$ ra $-11.$"
+  },
+  {
+   "id": "gk2-10-hv-2526-tn3",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Tọa độ đỉnh parabol",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tọa độ đỉnh của parabol $y=-x^2+4x+6$ là",
+   "o": [
+    "$I(1;0).$",
+    "$I(2;10).$",
+    "$I(-1;9).$",
+    "$I(-2;10).$"
+   ],
+   "a": 1,
+   "hint": "$x=-\\dfrac b{2a}$ với ${a=-1}.$",
+   "steps": [
+    "$x=-\\dfrac4{-2}=2,$ $y=-4+8+6=10.$ Đỉnh $I(2;10).$ Chọn **B**."
+   ],
+   "alt": "Bẫy: quên ${a=-1}$ nên ra ${x=-2}$ (D)."
+  },
+  {
+   "id": "gk2-10-hv-2526-tn4",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Dấu a và Δ từ đồ thị parabol",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $y=f(x)=ax^2+bx+c$ có đồ thị như hình dưới. Đặt ${Δ=b^2-4ac},$ tìm dấu của $a$ và $Δ.$",
+   "fig": "<svg viewBox=\"0 0 240 200\" width=\"240\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M223.6 134 L214.6 137.4 L214.6 130.6Z\" fill=\"currentColor\"/><line x1=\"15.7\" y1=\"134\" x2=\"214.6\" y2=\"134\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M52 10.1 L55.4 19.1 L48.6 19.1Z\" fill=\"currentColor\"/><line x1=\"52\" y1=\"188.6\" x2=\"52\" y2=\"19.1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"219.6\" y=\"151\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"40\" y=\"19.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"43\" y=\"148\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M43.8 22.4 L46.7 32.6 L49.7 42.4 L52.6 51.9 L55.6 61.1 L58.5 69.9 L61.5 78.4 L64.4 86.6 L67.4 94.4 L70.3 101.8 L73.3 109 L76.2 115.8 L79.2 122.3 L82.1 128.4 L85.1 134.2 L88.1 139.6 L91 144.8 L94 149.6 L96.9 154 L99.9 158.1 L102.8 161.9 L105.8 165.3 L108.7 168.4 L111.7 171.2 L114.6 173.6 L117.6 175.7 L120.5 177.5 L123.5 178.9 L126.4 180 L129.4 180.7 L132.4 181.2 L135.3 181.2 L138.3 181 L141.2 180.4 L144.2 179.4 L147.1 178.2 L150.1 176.6 L153 174.6 L156 172.4 L158.9 169.7 L161.9 166.8 L164.8 163.5 L167.8 159.9 L170.8 155.9 L173.7 151.6 L176.7 147 L179.6 142 L182.6 136.7 L185.5 131.1 L188.5 125.1 L191.4 118.8 L194.4 112.1 L197.3 105.1 L200.3 97.8 L203.2 90.1 L206.2 82.1 L209.1 73.8 L212.1 65.1 L215.1 56.1 L218 46.8 L221 37.1\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><circle cx=\"52\" cy=\"50\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"85\" cy=\"134\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"184\" cy=\"134\" r=\"2.6\" fill=\"currentColor\"/><text x=\"78\" y=\"150\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"193\" y=\"150\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text><text x=\"44\" y=\"55\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text><text x=\"195.8\" y=\"26.9\" text-anchor=\"end\" font-size=\"15\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y = f(x)</text></svg>",
+   "figAlt": "Parabol quay bề lõm lên, cắt trục tung tại (0; 4), cắt trục hoành tại x = 1 và x = 4, đỉnh nằm dưới trục hoành. Có nhãn y = f(x).",
+   "o": [
+    "${a\\lt0},$ ${Δ\\gt0}.$",
+    "${a\\lt0},$ ${Δ=0}.$",
+    "${a\\gt0},$ ${Δ\\gt0}.$",
+    "${a\\lt0},$ ${Δ\\lt0}.$"
+   ],
+   "a": 2,
+   "hint": "Bề lõm cho dấu $a;$ số giao điểm với $Ox$ cho dấu $Δ.$",
+   "steps": [
+    "Bề lõm quay lên nên ${a\\gt0}.$",
+    "Đồ thị cắt $Ox$ tại hai điểm phân biệt nên ${Δ\\gt0}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: nhìn phần đồ thị dưới trục hoành mà nghĩ ${a\\lt0}.$"
+  },
+  {
+   "id": "gk2-10-hv-2526-tn5",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B17",
+   "tenDang": "Nhận biết tam thức bậc hai",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Biểu thức nào sau đây là tam thức bậc hai?",
+   "o": [
+    "$f(x)=x^4-2x+1.$",
+    "$f(x)=\\dfrac{x^2-1}{2x+3}.$",
+    "$f(x)=-x^2-x+3.$",
+    "$f(x)=\\sqrt{x^2-x+3}.$"
+   ],
+   "a": 2,
+   "hint": "Tam thức bậc hai: ${ax^2+bx+c},$ ${a\\ne0}.$",
+   "steps": [
+    "Chỉ C có dạng đó, với ${a=-1}.$ Chọn **C**."
+   ],
+   "alt": "D có căn, B là phân thức, A bậc bốn."
+  },
+  {
+   "id": "gk2-10-hv-2526-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Vectơ chỉ phương từ phương trình tham số",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng $Oxy,$ một vectơ chỉ phương của đường thẳng $d\\colon\\begin{cases}x=1+2t\\\\y=-1-t\\end{cases}$ là",
+   "o": [
+    "${\\overrightarrow{MN}=(1;2)}.$",
+    "${\\overrightarrow{PQ}=(2;-1)}.$",
+    "${\\overrightarrow{HK}=(1;-1)}.$",
+    "${\\overrightarrow{IG}=(2;1)}.$"
+   ],
+   "a": 1,
+   "hint": "Hệ số của $t.$",
+   "steps": [
+    "${\\vec u=(2;-1)},$ tức là $\\overrightarrow{PQ}.$ Chọn **B**."
+   ],
+   "alt": "Tên vectơ không quan trọng, chỉ xét tọa độ. C lấy nhầm tọa độ điểm $(1;-1).$"
+  },
+  {
+   "id": "gk2-10-hv-2526-tn7",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Nhận biết hai đường thẳng song song",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng $Oxy,$ hai đường thẳng nào sau đây song song với nhau?",
+   "o": [
+    "$Δ_1:x+4y-3=0$ và $Δ_2:x-4y-3=0.$",
+    "$Δ_1:x+4y+3=0$ và $Δ_2:x-4y-3=0.$",
+    "$Δ_1:x+4y+3=0$ và $Δ_2:x+4y+3=0.$",
+    "$Δ_1:x+4y-3=0$ và $Δ_2:x+4y-5=0.$"
+   ],
+   "a": 3,
+   "hint": "Song song: cùng pháp tuyến, khác hệ số tự do.",
+   "steps": [
+    "D: cùng pháp tuyến $(1;4),$ hệ số tự do ${-3\\ne-5}{:}$ song song. Chọn **D**."
+   ],
+   "alt": "C là hai đường trùng nhau; A, B cắt nhau."
+  },
+  {
+   "id": "gk2-10-hv-2526-tn8",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Nhận biết hai đường thẳng cắt nhau",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng $Oxy,$ hai đường thẳng nào sau đây cắt nhau?",
+   "o": [
+    "$Δ_1:x+4y-3=0$ và $Δ_2:x-4y-3=0.$",
+    "$Δ_1:x+4y+3=0$ và $Δ_2:-x-4y-3=0.$",
+    "$Δ_1:x+4y-3=0$ và $Δ_2:x+4y+3=0.$",
+    "$Δ_1:x+4y-3=0$ và $Δ_2:x+4y-3=0.$"
+   ],
+   "a": 0,
+   "hint": "Cắt nhau khi hai pháp tuyến không cùng phương.",
+   "steps": [
+    "A: $(1;4)$ và $(1;-4)$ không cùng phương nên cắt nhau. Chọn **A**."
+   ],
+   "alt": "B: nhân $-1$ được cùng một đường, trùng nhau. C song song, D trùng."
+  },
+  {
+   "id": "gk2-10-hv-2526-tn9",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B21",
+   "tenDang": "Bán kính đường tròn",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng $Oxy,$ đường tròn $(C)$ có phương trình $(x-1)^2+(y+2)^2=5.$ Bán kính của đường tròn $(C)$ là",
+   "o": [
+    "$2.$",
+    "$4.$",
+    "$\\sqrt5.$",
+    "$16.$"
+   ],
+   "a": 2,
+   "hint": "${R^2=5}.$",
+   "steps": [
+    "${R=\\sqrt5}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: lấy luôn $5$ hoặc nhầm tọa độ tâm."
+  },
+  {
+   "id": "gk2-10-hv-2526-ds1",
+   "t": "tf",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B15",
+   "tenDang": "Giá trị, tập xác định, đồng biến, tam thức",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $y=f(x)=\\dfrac{\\sqrt{x+2}}{x-1}+x^2$ và hàm số bậc hai ${y=g(x)}$ có đồ thị là parabol $(P)$ như hình dưới. Xét tính đúng sai của các khẳng định sau.",
+   "fig": "<svg viewBox=\"0 0 260 220\" width=\"260\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"202\" x2=\"12\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"44\" y1=\"202\" x2=\"44\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"76\" y1=\"202\" x2=\"76\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"108\" y1=\"202\" x2=\"108\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"140\" y1=\"202\" x2=\"140\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"172\" y1=\"202\" x2=\"172\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"204\" y1=\"202\" x2=\"204\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"236\" y1=\"202\" x2=\"236\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"12\" y1=\"202\" x2=\"236\" y2=\"202\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"12\" y1=\"170\" x2=\"236\" y2=\"170\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"12\" y1=\"138\" x2=\"236\" y2=\"138\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"12\" y1=\"106\" x2=\"236\" y2=\"106\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"12\" y1=\"74\" x2=\"236\" y2=\"74\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"12\" y1=\"42\" x2=\"236\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><path d=\"M248.8 170 L239.8 173.4 L239.8 166.6Z\" fill=\"currentColor\"/><line x1=\"5.6\" y1=\"170\" x2=\"239.8\" y2=\"170\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M76 10 L79.4 19 L72.6 19Z\" fill=\"currentColor\"/><line x1=\"76\" y1=\"211.6\" x2=\"76\" y2=\"19\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"244.8\" y=\"187\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"64\" y=\"19\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"67\" y=\"184\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M36.3 202.6 L38.7 192 L41.1 181.9 L43.5 172.1 L45.9 162.6 L48.3 153.5 L50.7 144.8 L53 136.4 L55.4 128.3 L57.8 120.7 L60.2 113.4 L62.6 106.4 L65 99.8 L67.4 93.6 L69.8 87.7 L72.2 82.1 L74.5 77 L76.9 72.2 L79.3 67.7 L81.7 63.6 L84.1 59.8 L86.5 56.5 L88.9 53.4 L91.3 50.7 L93.7 48.4 L96.1 46.5 L98.4 44.9 L100.8 43.6 L103.2 42.7 L105.6 42.2 L108 42 L110.4 42.2 L112.8 42.7 L115.2 43.6 L117.6 44.9 L119.9 46.5 L122.3 48.4 L124.7 50.7 L127.1 53.4 L129.5 56.5 L131.9 59.8 L134.3 63.6 L136.7 67.7 L139.1 72.2 L141.5 77 L143.8 82.1 L146.2 87.7 L148.6 93.6 L151 99.8 L153.4 106.4 L155.8 113.4 L158.2 120.7 L160.6 128.3 L163 136.4 L165.3 144.8 L167.7 153.5 L170.1 162.6 L172.5 172.1 L174.9 181.9 L177.3 192 L179.7 202.6\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><text x=\"108\" y=\"185\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"140\" y=\"185\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"204\" y=\"185\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">4</text><text x=\"34\" y=\"185\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"181\" y=\"185\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"70\" y=\"143\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"70\" y=\"111\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"70\" y=\"47\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">4</text><text x=\"66\" y=\"73\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"157.6\" y=\"102.8\" text-anchor=\"start\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">g(x)</text></svg>",
+   "figAlt": "Lưới ô vuông, parabol g(x) quay bề lõm xuống, đỉnh (1; 4), cắt trục tung tại (0; 3), cắt trục hoành tại x = −1 và x = 3.",
+   "s": [
+    {
+     "x": "Giá trị của hàm số ${y=f(x)}$ tại ${x=2}$ là ${f(2)=5}.$",
+     "a": false,
+     "why": "$f(2)=\\dfrac{\\sqrt4}{1}+4=6.$"
+    },
+    {
+     "x": "Tập xác định của hàm số ${y=f(x)}$ là $D=[-2;+\\infty)∖\\{1\\}.$",
+     "a": true,
+     "why": "Điều kiện ${x+2\\ge0}$ và ${x-1\\ne0}.$"
+    },
+    {
+     "x": "Hàm số bậc hai ${y=g(x)}$ đồng biến trên khoảng $(1;+\\infty).$",
+     "a": false,
+     "why": "Trên $(1;+\\infty)$ đồ thị đi xuống nên $g$ nghịch biến."
+    },
+    {
+     "x": "Biểu thức $h(x)=3x^2-2x+1$ là một tam thức bậc hai.",
+     "a": true,
+     "why": "Có dạng ${ax^2+bx+c}$ với ${a=3\\ne0}.$"
+    }
+   ],
+   "hint": "Ý c: đọc chiều của đồ thị bên phải đỉnh.",
+   "alt": "Ý a: bẫy tính ${\\sqrt{2+2}=2}$ rồi quên cộng ${x^2=4}.$"
+  },
+  {
+   "id": "gk2-10-hv-2526-ds2",
+   "t": "tf",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Pháp tuyến, phương trình AB, đường tròn",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ cho hai điểm $A(3;-2),$ $B(1;1)$ và đường thẳng $Δ\\colon\\begin{cases}x=1-5t\\\\y=2+t\\end{cases}\\!.$ Khi đó",
+   "s": [
+    {
+     "x": "Đường thẳng $Δ$ có một vectơ pháp tuyến là ${\\vec n=(-5;1)}.$",
+     "a": false,
+     "why": "$(-5;1)$ là vectơ chỉ phương; vectơ pháp tuyến là $(1;5).$"
+    },
+    {
+     "x": "Đường thẳng $AB$ có phương trình tổng quát là ${3x+2y-5=0}.$",
+     "a": true,
+     "why": "${\\overrightarrow{AB}=(-2;3)},$ pháp tuyến $(3;2){:}$ $3(x-3)+2(y+2)=0\\Leftrightarrow3x+2y-5=0.$"
+    },
+    {
+     "x": "Đường tròn tâm $A$ và đi qua $B$ có bán kính ${R=2}.$",
+     "a": false,
+     "why": "$R=AB=\\sqrt{4+9}=\\sqrt{13}.$"
+    },
+    {
+     "x": "Phương trình đường tròn đường kính $AB$ là $(x-2)^2+\\big(y+\\dfrac12\\big)^2=\\dfrac{13}2.$",
+     "a": false,
+     "why": "Tâm $\\big(2;-\\dfrac12\\big),$ $R=\\dfrac{\\sqrt{13}}2$ nên vế phải là $\\dfrac{13}4.$"
+    }
+   ],
+   "hint": "Đường kính $AB{:}$ tâm là trung điểm, $R=\\dfrac{AB}2.$",
+   "alt": "Ý d: bẫy lấy $R^2=\\dfrac{AB^2}{2}$ thay vì $\\dfrac{AB^2}4.$"
+  },
+  {
+   "id": "gk2-10-hv-2526-tln1",
+   "t": "sa",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B15",
+   "tenDang": "Đọc biểu đồ cột",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Biểu đồ trong hình dưới cho biết tăng trưởng GDP trong $9$ tháng đầu năm trong giai đoạn 2011–2018 của Việt Nam (đơn vị %). Cho biết năm nào tăng trưởng GDP trong $9$ tháng đầu năm trong giai đoạn 2011–2018 là cao nhất?",
+   "fig": "<svg viewBox=\"0 0 350 206\" width=\"350\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"26\" y1=\"176\" x2=\"346\" y2=\"176\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"20\" y=\"180.5\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">0</text><line x1=\"26\" y1=\"136\" x2=\"346\" y2=\"136\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.3\"/><text x=\"20\" y=\"140.5\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2</text><line x1=\"26\" y1=\"96\" x2=\"346\" y2=\"96\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.3\"/><text x=\"20\" y=\"100.5\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">4</text><line x1=\"26\" y1=\"56\" x2=\"346\" y2=\"56\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.3\"/><text x=\"20\" y=\"60.5\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">6</text><line x1=\"26\" y1=\"16\" x2=\"346\" y2=\"16\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.3\"/><text x=\"20\" y=\"20.5\" text-anchor=\"end\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">8</text><path d=\"M33 176 L59 176 L59 55.4 L33 55.4Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"46\" y=\"50.4\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">6,03</text><text x=\"46\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2011</text><path d=\"M73 176 L99 176 L99 74 L73 74Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"86\" y=\"69\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">5,1</text><text x=\"86\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2012</text><path d=\"M113 176 L139 176 L139 73.2 L113 73.2Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"126\" y=\"68.2\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">5,14</text><text x=\"126\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2013</text><path d=\"M153 176 L179 176 L179 65.4 L153 65.4Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"166\" y=\"60.4\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">5,53</text><text x=\"166\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2014</text><path d=\"M193 176 L219 176 L219 45.4 L193 45.4Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"206\" y=\"40.4\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">6,53</text><text x=\"206\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2015</text><path d=\"M233 176 L259 176 L259 56.2 L233 56.2Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"246\" y=\"51.2\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">5,99</text><text x=\"246\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2016</text><path d=\"M273 176 L299 176 L299 47.8 L273 47.8Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"286\" y=\"42.8\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">6,41</text><text x=\"286\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2017</text><path d=\"M313 176 L339 176 L339 36.4 L313 36.4Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"326\" y=\"31.4\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">6,98</text><text x=\"326\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2018</text><text x=\"30\" y=\"9\" text-anchor=\"start\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">(%)</text></svg>",
+   "figAlt": "Biểu đồ cột tăng trưởng GDP 9 tháng đầu năm (%): 2011 là 6,03; 2012 là 5,1; 2013 là 5,14; 2014 là 5,53; 2015 là 6,53; 2016 là 5,99; 2017 là 6,41; 2018 là 6,98.",
+   "a": 2018,
+   "hint": "Tìm cột cao nhất.",
+   "steps": [
+    "Giá trị lớn nhất là $6{,}98\\%$ vào năm $2018.$"
+   ],
+   "alt": "Bẫy: nhầm năm 2015 ($6{,}53\\%)$ vì cột vẽ nổi bật."
+  },
+  {
+   "id": "gk2-10-hv-2526-tln2",
+   "t": "sa",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Parabol cổng chào: hoành độ ứng với độ cao cho trước",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một cổng chào có hình dạng parabol với khoảng cách giữa hai chân cổng là 8 m và chiều cao đỉnh cổng là 5 m. Người ta lắp đặt một số chiếc đèn led chiếu sáng tại vòm cổng chào. Một chiếc đèn led được gắn sao cho độ cao của đèn so với mặt đất bằng 3 m (như hình dưới). Tính khoảng cách từ hình chiếu vuông góc của điểm gắn đèn led này lên mặt đất đến một chân gần nhất của cổng chào. Kết quả được làm tròn đến một chữ số thập phân.",
+   "fig": "<svg viewBox=\"0 0 270 208\" width=\"270\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"28\" y1=\"164\" x2=\"232\" y2=\"164\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M48 164 L50.7 155.1 L53.3 146.6 L56 138.3 L58.7 130.4 L61.3 122.8 L64 115.4 L66.7 108.3 L69.3 101.6 L72 95.1 L74.7 89 L77.3 83.2 L80 77.6 L82.7 72.3 L85.3 67.4 L88 62.8 L90.7 58.4 L93.3 54.4 L96 50.6 L98.7 47.2 L101.3 44 L104 41.2 L106.7 38.6 L109.3 36.3 L112 34.4 L114.7 32.8 L117.3 31.4 L120 30.3 L122.7 29.6 L125.3 29.2 L128 29 L130.7 29.2 L133.3 29.6 L136 30.3 L138.7 31.4 L141.3 32.8 L144 34.4 L146.7 36.3 L149.3 38.6 L152 41.2 L154.7 44 L157.3 47.2 L160 50.6 L162.7 54.4 L165.3 58.4 L168 62.8 L170.7 67.4 L173.3 72.3 L176 77.6 L178.7 83.2 L181.3 89 L184 95.1 L186.7 101.6 L189.3 108.3 L192 115.4 L194.7 122.7 L197.3 130.4 L200 138.3 L202.7 146.6 L205.3 155.1 L208 164\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"3\"/><line x1=\"20\" y1=\"29\" x2=\"128\" y2=\"29\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.5\"/><path d=\"M28 29 L31.4 38 L24.6 38Z\" fill=\"currentColor\"/><path d=\"M28 164 L24.6 155 L31.4 155Z\" fill=\"currentColor\"/><line x1=\"28\" y1=\"155\" x2=\"28\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"21\" y=\"93.8\" text-anchor=\"end\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">5 m</text><line x1=\"48\" y1=\"164\" x2=\"48\" y2=\"192\" stroke=\"currentColor\" stroke-width=\"0.9\" stroke-opacity=\"0.6\"/><line x1=\"208\" y1=\"164\" x2=\"208\" y2=\"192\" stroke=\"currentColor\" stroke-width=\"0.9\" stroke-opacity=\"0.6\"/><path d=\"M208 187 L199 190.4 L199 183.6Z\" fill=\"currentColor\"/><path d=\"M48 187 L57 183.6 L57 190.4Z\" fill=\"currentColor\"/><line x1=\"57\" y1=\"187\" x2=\"199\" y2=\"187\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"128\" y=\"203\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">8 m</text><line x1=\"178.6\" y1=\"164\" x2=\"178.6\" y2=\"83\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><circle cx=\"178.6\" cy=\"83\" r=\"4.2\" fill=\"var(--acc,#f2522e)\"/><text x=\"187.6\" y=\"80\" text-anchor=\"start\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">Đèn led</text><text x=\"172.6\" y=\"126.2\" text-anchor=\"end\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">3 m</text><path d=\"M208 173 L202 175.4 L202 170.6Z\" fill=\"currentColor\"/><path d=\"M178.6 173 L184.6 170.6 L184.6 175.4Z\" fill=\"currentColor\"/><line x1=\"184.6\" y1=\"173\" x2=\"202\" y2=\"173\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"194\" y=\"158\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">?</text></svg>",
+   "figAlt": "Cổng parabol, chiều cao 5 m ghi bên trái, khoảng cách hai chân 8 m ghi bên dưới. Điểm \"Đèn led\" trên vòm bên phải, gióng thẳng đứng nét đứt xuống đất, đoạn gióng ghi 3 m; đoạn từ chân gióng đến chân cổng bên phải ghi dấu \"?\".",
+   "a": 1.5,
+   "hint": "Đặt gốc tọa độ ở trung điểm hai chân cổng.",
+   "steps": [
+    "Parabol qua $(±4;0),$ đỉnh $(0;5){:}$ $y=5-\\dfrac5{16}x^2.$",
+    "$y=3\\Leftrightarrow x^2=\\dfrac{32}5\\Leftrightarrow x\\approx2{,}53.$",
+    "Khoảng cách đến chân gần nhất: ${4-2{,}53\\approx1{,}5}$ (m)."
+   ],
+   "alt": "Bẫy: trả lời $2{,}5$ (khoảng cách đến trục giữa) thay vì đến chân cổng."
+  },
+  {
+   "id": "gk2-10-hv-2526-tln3",
+   "t": "sa",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Giao điểm đường thẳng với trục tung",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ đường thẳng $Δ:2x+3y-12=0$ cắt trục tung tại điểm có tung độ bằng bao nhiêu?",
+   "a": 4,
+   "hint": "Trên trục tung ${x=0}.$",
+   "steps": [
+    "${3y=12\\Rightarrow y=4}.$"
+   ],
+   "alt": "Bẫy: cho ${y=0}$ (đó là giao với trục hoành, ${x=6}).$"
+  },
+  {
+   "id": "gk2-10-hv-2526-tln4",
+   "t": "sa",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Tiếp tuyến của quỹ đạo tròn",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Chuyển động của một vật thể trong khoảng thời gian $180$ phút được thể hiện trong mặt phẳng tọa độ. Theo đó, tại thời điểm $t$ ${(0\\le t\\le180)}$ vật thể ở vị trí có tọa độ $(1+\\sin t^\\circ;3+\\cos t^\\circ).$ Kết thúc quá trình chuyển động thì vật bị văng khỏi quỹ đạo tròn chuyển động và ngay sau đó, trong một khoảng thời gian ngắn vật bay theo hướng tiếp tuyến của đường tròn quỹ đạo. Trong khoảng thời gian ngắn ngay sau khi văng, vật chuyển động trên đường thẳng ${y=a}.$ Tìm $a.$",
+   "a": 2,
+   "hint": "Vị trí cuối là ứng với ${t=180}.$",
+   "steps": [
+    "Quỹ đạo là đường tròn tâm $I(1;3),$ bán kính $1.$ Tại ${t=180}{:}$ vị trí $M(1+0;3-1)=(1;2).$",
+    "${\\overrightarrow{IM}=(0;-1)}$ thẳng đứng, nên tiếp tuyến tại $M$ nằm ngang: ${y=2}.$ Vậy ${a=2}.$"
+   ],
+   "alt": "Bẫy: tính ${\\cos180^\\circ=1}$ nên ra $M(1;4),$ ${a=4}.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "gk2-10-hv-2526-tl1",
+   "t": "tl",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B17",
+   "tenDang": "Xét dấu tam thức bậc hai",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Xét dấu tam thức bậc hai sau: $f(x)=-x^2+2026x-2025.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "${f(x)\\gt0}$ khi ${1\\lt x\\lt2025};$ ${f(x)\\lt0}$ khi ${x\\lt1}$ hoặc ${x\\gt2025}.$",
+     "steps": [
+      "${a=-1\\lt0};$ ${a+b+c=0}$ nên có hai nghiệm ${x_1=1},$ ${x_2=2025}.$",
+      "Bảng xét dấu: $f(x)$ âm, bằng $0$ tại $1,$ dương, bằng $0$ tại $2025,$ âm.",
+      "${f(x)\\gt0}$ với mọi ${x\\in(1;2025)}.$",
+      "${f(x)\\lt0}$ với mọi $x\\in(-\\infty;1)\\cup(2025;+\\infty).$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Nhẩm nghiệm: $-1+2026-2025=0.$",
+   "alt": "Bẫy: quên ${a\\lt0}$ nên lấy dấu ngược."
+  },
+  {
+   "id": "gk2-10-hv-2526-tl2",
+   "t": "tl",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B18",
+   "tenDang": "Phương trình chứa căn: bài toán thời gian di chuyển",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Một ngọn hải đăng đặt tại vị trí $A$ cách bờ biển một khoảng cách ${AB=4}\\ \\mathrm{km}.$ Trên bờ biển có một cái kho ở vị trí $C$ cách $B$ một khoảng là 7 km. Người canh hải đăng có thể chèo thuyền từ $A$ đến vị trí $M$ trên bờ biển với vận tốc 3 km/h rồi đi bộ đến $C$ với vận tốc 5 km/h như hình dưới. Tính khoảng cách từ vị trí $B$ đến $M,$ biết thời gian người đó đi từ $A$ đến $C$ là $148$ phút.",
+   "fig": "<svg viewBox=\"0 0 300 150\" width=\"300\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"14\" y1=\"116\" x2=\"286\" y2=\"116\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"44\" y1=\"28\" x2=\"44\" y2=\"116\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"44\" y1=\"28\" x2=\"110\" y2=\"116\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M44 107 L53 107 L53 116\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><circle cx=\"44\" cy=\"28\" r=\"2.6\" fill=\"currentColor\"/><text x=\"31\" y=\"37.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"44\" cy=\"116\" r=\"2.6\" fill=\"currentColor\"/><text x=\"42\" y=\"141.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"110\" cy=\"116\" r=\"2.6\" fill=\"currentColor\"/><text x=\"112\" y=\"141.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><circle cx=\"262\" cy=\"116\" r=\"2.6\" fill=\"currentColor\"/><text x=\"262\" y=\"141.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text></svg>",
+   "figAlt": "Đường bờ biển nằm ngang có ba điểm B, M, C từ trái sang phải. A ở phía trên B, AB vuông góc bờ biển. Đoạn AM nối chéo.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "${BM=3}\\ \\mathrm{km}$",
+     "steps": [
+      "Gọi ${BM=x}$ ${(0\\lt x\\lt7)};$ ${AM=\\sqrt{16+x^2}},$ ${MC=7-x}.$ Phương trình: $\\dfrac{\\sqrt{16+x^2}}3+\\dfrac{7-x}5=\\dfrac{148}{60}.$",
+      "Biến đổi: $5\\sqrt{16+x^2}=16+3x.$",
+      "Bình phương: $25(16+x^2)=(16+3x)^2\\Leftrightarrow16x^2-96x+144=0\\Leftrightarrow x=3.$",
+      "Thử lại ${x=3}{:}$ $\\dfrac53+\\dfrac45=\\dfrac{37}{15}$ giờ ${=148}$ phút, thỏa. Vậy ${BM=3}\\ \\mathrm{km}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 3,
+     "donVi": "km"
+    }
+   ],
+   "hint": "Đổi $148$ phút sang giờ: $\\dfrac{148}{60}=\\dfrac{37}{15}.$",
+   "alt": "Bẫy: để nguyên $148$ phút mà vận tốc tính theo km/h."
+  },
+  {
+   "id": "gk2-10-hv-2526-tl3",
+   "t": "tl",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Côsin góc hai đường thẳng; đường thẳng song song cách điểm",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Trong mặt phẳng $Oxy,$ cho đường thẳng $Δ$ có phương trình $Δ:3x+4y+5=0$ và hai điểm $A(2;3),$ $B(1;1).$",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Tìm côsin góc giữa đường thẳng $Δ$ và đường thẳng $AB.$",
+     "diem": 0.25,
+     "dapAn": "$\\cos=\\dfrac{2\\sqrt5}{25}$",
+     "steps": [
+      "${\\overrightarrow{AB}=(-1;-2)}$ nên $AB$ có pháp tuyến $(2;-1);$ $\\cos=\\dfrac{|2\\cdot3-1\\cdot4|}{\\sqrt5\\cdot5}=\\dfrac2{5\\sqrt5}=\\dfrac{2\\sqrt5}{25}.$"
+     ],
+     "cham": [
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Viết phương trình đường thẳng $d$ song song với $Δ$ và cách điểm $A$ một khoảng bằng $5.$",
+     "diem": 0.75,
+     "dapAn": "${3x+4y+7=0}$ hoặc ${3x+4y-43=0}$",
+     "steps": [
+      "${d\\parallelΔ}$ nên $d:3x+4y+C=0$ ${(C\\ne5)}.$",
+      "$d(A,d)=\\dfrac{|18+C|}5=5\\Leftrightarrow C=7$ hoặc ${C=-43}.$",
+      "Vậy $d:3x+4y+7=0$ hoặc $d:3x+4y-43=0.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý b: song song thì cùng pháp tuyến; khoảng cách cho phương trình chứa trị tuyệt đối.",
+   "alt": "Bẫy ý b: bỏ trị tuyệt đối nên mất nghiệm ${C=-43}.$"
+  }
+ ],
+ "luuY": "Phần I chỉ có 9 câu (3 điểm). Tờ đề in nhầm tên phần tự luận là \"Phần III\"."
+}

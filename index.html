@@ -909,8 +909,17 @@ for(const [id, grade, color, title, sub, diemTL, n=18, cua] of [
  ['ct12-ltt-2425', 12, '#15803d', 'CK1 Toán 12 – Chuyên Lê Thánh Tông 2024–2025', 'Đề chính thức, mã 135 · THPT chuyên Lê Thánh Tông, Đà Nẵng', 2, 22],
  ['ct12-cva-2425', 12, '#b45309', 'CK1 Toán 12 – THPT Chu Văn An 2024–2025', 'Đề chính thức, mã 001 · THPT Chu Văn An, Đà Nẵng', 3],
 ]) EXAMS.push({id, kind:'ck', grade, ki:1, color, title, sub, min:90, n, bo:'ct', diemTL, cua, file:`/de/${id}.json`, qs:[]});
-/* 13 đề cuối kì 2 chính thức. Mỗi dòng: id, loại ('gk' giữa kì, 'ck' cuối kì), khối, màu, tên đề, dòng phụ, số phút, số câu máy chấm, điểm tự luận, rồi mã đề chính nếu là nút "Luyện thêm". */
+/* 9 đề giữa kì 2, 13 đề cuối kì 2 chính thức. Mỗi dòng: id, loại ('gk' giữa kì, 'ck' cuối kì), khối, màu, tên đề, dòng phụ, số phút, số câu máy chấm, điểm tự luận, rồi mã đề chính nếu là nút "Luyện thêm". */
 for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
+ ['gk2-10-pct-2526', 'gk', 10, '#7c3aed', 'GK2 Toán 10 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 60, 13, 3],
+ ['gk2-10-nth-2526', 'gk', 10, '#b45309', 'GK2 Toán 10 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
+ ['gk2-10-hv-2526', 'gk', 10, '#15803d', 'GK2 Toán 10 – THPT Hùng Vương 2025–2026', 'Đề chính thức, mã 1101 · THPT Hùng Vương, Đà Nẵng', 90, 15, 3],
+ ['gk2-10-sn-2526', 'gk', 10, '#0f766e', 'GK2 Toán 10 – THPT Sào Nam 2025–2026', 'Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng', 90, 18, 3],
+ ['gk2-11-pct-2526', 'gk', 11, '#7c3aed', 'GK2 Toán 11 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 132 · THPT Phan Châu Trinh, Đà Nẵng', 60, 13, 3],
+ ['gk2-11-qs-2526', 'gk', 11, '#b45309', 'GK2 Toán 11 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
+ ['gk2-11-nth-2526', 'gk', 11, '#1d4ed8', 'GK2 Toán 11 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
+ ['gk2-11-hv-2526', 'gk', 11, '#15803d', 'GK2 Toán 11 – THPT Hùng Vương 2025–2026', 'Đề chính thức, mã 1101 · THPT Hùng Vương, Đà Nẵng', 90, 15, 3],
+ ['gk2-11-sn-2526', 'gk', 11, '#0f766e', 'GK2 Toán 11 – THPT Sào Nam 2025–2026', 'Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng', 90, 18, 3],
  ['ck2-10-pct-2526', 'ck', 10, '#7c3aed', 'CK2 Toán 10 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 90, 18, 3],
  ['ck2-10-nth-2526', 'ck', 10, '#b45309', 'CK2 Toán 10 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
  ['ck2-10-sn-2526', 'ck', 10, '#0f766e', 'CK2 Toán 10 – THPT Sào Nam 2025–2026', 'Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng', 90, 18, 3],
@@ -1127,14 +1136,14 @@ const CATS = [
  ]},
  {k:'kt', icon:'📖', t:'Kiểm tra', s:'Kiểm tra định kỳ Toán 10 • 11 • 12'}
 ];
-/* Kiểm tra định kỳ: Lớp → Học kì → Giữa kì / Cuối kì. Cuối kì chia tiếp thành 2 mục.
+/* Kiểm tra định kỳ: Lớp → Học kì → Giữa kì / Cuối kì. Cuối kì chia tiếp thành 2 mục; Giữa kì có đề chính thức thì cũng có mục riêng.
    Đề tự vào đúng chỗ theo kind ('gk' | 'ck'), grade, ki của đề trong EXAMS; đề thi chính thức thì ghi thêm bo:'ct'. */
 const KY = [1,2].flatMap(ki=>[{k:'gk'+ki, kind:'gk', ki, t:'Giữa kì '+ki}, {k:'ck'+ki, kind:'ck', ki, t:'Cuối kì '+ki}]);
 const deKy = (g,p) => EXAMS.filter(e=>e.grade===g && e.kind===p.kind && e.ki===p.ki && !e.cua);
-const mucKy = (g,p) => { const ds = deKy(g,p), it = l => l.length ? l.map(e=>({exam:e.id})) : [{t:'Chưa có đề'}];
-  return p.kind==='gk' ? [{t:'Đề luyện '+p.t.toLowerCase(), s:'Toán '+g, items:it(ds)}] : [
-    {t:'Bộ đề phủ dạng thi', s:'Đủ các dạng hay gặp trong đề '+p.t.toLowerCase(), items:it(ds.filter(e=>e.bo!=='ct'))},
-    {t:'Các đề thi chính thức', s:'Đề '+p.t.toLowerCase()+' các trường đã thi', items:it(ds.filter(e=>e.bo==='ct')), loc:true}]; };
+const mucKy = (g,p) => { const ds = deKy(g,p), it = l => l.length ? l.map(e=>({exam:e.id})) : [{t:'Chưa có đề'}], ct = ds.filter(e=>e.bo==='ct'), on = ds.filter(e=>e.bo!=='ct'), ky = p.t.toLowerCase();
+  const chinh = {t:'Các đề thi chính thức', s:'Đề '+ky+' các trường đã thi', items:it(ct), loc:true};
+  return p.kind==='gk' ? [...(on.length || !ct.length ? [{t:'Đề luyện '+ky, s:'Toán '+g, items:it(on)}] : []), ...(ct.length ? [chinh] : [])] : [
+    {t:'Bộ đề phủ dạng thi', s:'Đủ các dạng hay gặp trong đề '+ky, items:it(on)}, chinh]; };
 const catCha = k => k && k.includes('/') ? k.slice(0,k.lastIndexOf('/')) : null;   // lùi một cấp thư mục: 'kt/10/ck1' → 'kt/10'
 let homeCat = null;   // 'thpt', 'kt', 'kt/10', 'kt/10/ck1'…
 // Địa chỉ từng mục: [chữ sau /?muc=, màn hình, thư mục đề]. Đã gửi link cho học sinh thì đừng đổi chữ. Thêm mục vào CATS thì thêm một dòng.
