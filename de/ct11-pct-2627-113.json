@@ -1,0 +1,641 @@
+{
+ "id": "ct11-pct-2627-113",
+ "kind": "ck",
+ "grade": 11,
+ "ki": 1,
+ "color": "#7c3aed",
+ "title": "CK1 Toán 11 – THPT Phan Châu Trinh (mã 113) 2026–2027",
+ "sub": "Đề chính thức, mã 113 · THPT Phan Châu Trinh, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Phan Châu Trinh, Đà Nẵng",
+ "namHoc": "2026–2027",
+ "maDe": "113",
+ "dapAn": {
+  "nguon": "tu-giai",
+  "ghiChu": "Đáp án và lời giải tự giải, không phải đáp án công bố của trường."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 3,
+  "tln": 1.5,
+  "tl": 2.5
+ },
+ "qs": [
+  {
+   "id": "ct11-pct-2627-113-tn1",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B1",
+   "tenDang": "Hệ thức Chasles với góc lượng giác",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho góc lượng giác $(OA,OB)$ có số đo là $\\dfrac{2\\pi}3,$ góc lượng giác $(OA,OC)$ có số đo là $\\dfrac{4\\pi}3.$ Số đo của các góc lượng giác $(OB,OC)$ là:",
+   "o": [
+    "$\\dfrac\\pi3+k2\\pi,$ ${k\\in\\mathbb{Z}}.$",
+    "$\\dfrac{2\\pi}3+k2\\pi,$ ${k\\in\\mathbb{Z}}.$",
+    "$\\dfrac{7\\pi}3+k2\\pi,$ ${k\\in\\mathbb{Z}}.$",
+    "$-\\dfrac\\pi3+k2\\pi,$ ${k\\in\\mathbb{Z}}.$"
+   ],
+   "a": 1,
+   "hint": "Dùng hệ thức Chasles với ba tia $OA,$ $OB,$ $OC$ rồi rút $(OB,OC)$ ra.",
+   "steps": [
+    "Theo hệ thức Chasles: $(OA,OB)+(OB,OC)=(OA,OC)+k2\\pi.$",
+    "$(OB,OC)=\\dfrac{4\\pi}3-\\dfrac{2\\pi}3+k2\\pi=\\dfrac{2\\pi}3+k2\\pi,$ ${k\\in\\mathbb{Z}}.$ Chọn **B**."
+   ],
+   "alt": "Phương án A và C là cùng một họ góc vì $\\dfrac{7\\pi}3=\\dfrac\\pi3+2\\pi,$ nên loại được cả hai."
+  },
+  {
+   "id": "ct11-pct-2627-113-tn2",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B11",
+   "tenDang": "Giao tuyến của hai mặt phẳng chứa hai đường thẳng song song",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$ là trung điểm của cạnh $SC.$ Giao tuyến của hai mặt phẳng $(ABM)$ và $(SCD)$ là đường thẳng đi qua $M$ và song song với đường thẳng nào sau đây?",
+   "o": [
+    "$SA.$",
+    "$SB.$",
+    "$CD.$",
+    "$AD.$"
+   ],
+   "a": 2,
+   "hint": "Tìm trong mỗi mặt phẳng một đường thẳng sao cho hai đường thẳng đó song song với nhau.",
+   "steps": [
+    "$M$ là điểm chung của $(ABM)$ và $(SCD).$",
+    "${AB\\subset(ABM)},$ ${CD\\subset(SCD)}$ và ${AB\\parallel CD}$ nên giao tuyến đi qua $M$ và song song với $CD.$ Chọn **C**."
+   ],
+   "alt": "Giao tuyến cũng song song với $AB,$ và cắt $SD$ tại trung điểm của $SD.$"
+  },
+  {
+   "id": "ct11-pct-2627-113-tn3",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B3",
+   "tenDang": "Hàm số lượng giác chẵn, lẻ",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các hàm số sau, hàm số nào là hàm số chẵn trên $\\mathbb{R}?$",
+   "o": [
+    "$y=\\sin\\left(\\dfrac\\pi2-x\\right)\\!.$",
+    "${y=\\tan^2x}.$",
+    "${y=\\sin x}.$",
+    "$y=\\sin\\left(x+\\dfrac\\pi6\\right)\\!.$"
+   ],
+   "a": 0,
+   "hint": "Rút gọn phương án A bằng công thức hai góc phụ nhau. Để ý thêm chữ “trên $\\mathbb{R}\\text{”}$ trong đề.",
+   "steps": [
+    "$\\sin\\left(\\dfrac\\pi2-x\\right)=\\cos x,$ là hàm số xác định trên $\\mathbb{R}$ và chẵn. Vậy chọn A.",
+    "${y=\\sin x}$ là hàm số lẻ; $y=\\sin\\left(x+\\dfrac\\pi6\\right)$ không chẵn, không lẻ. Chọn **A**."
+   ],
+   "alt": "${y=\\tan^2x}$ cũng là hàm số chẵn nhưng không xác định tại $x=\\dfrac\\pi2+k\\pi,$ nên không phải hàm số chẵn trên $\\mathbb{R}.$"
+  },
+  {
+   "id": "ct11-pct-2627-113-tn4",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "11B15",
+   "tenDang": "Phép toán về giới hạn của dãy số",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho dãy số $(u_n)$ biết ${\\lim(5+2u_n)=3}.$ Giá trị của $\\lim u_n$ bằng:",
+   "o": [
+    "$-2.$",
+    "$1.$",
+    "$-4.$",
+    "$-1.$"
+   ],
+   "a": 3,
+   "hint": "Viết $u_n$ theo ${5+2u_n}$ rồi lấy giới hạn.",
+   "steps": [
+    "$u_n=\\dfrac{(5+2u_n)-5}2$ nên $\\lim u_n=\\dfrac{3-5}2=-1.$ Chọn **D**."
+   ],
+   "alt": "Lấy ${3-5=-2}$ mà quên chia cho $2$ sẽ ra phương án A. Thử lại: ${5+2\\cdot(-1)=3}.$"
+  },
+  {
+   "id": "ct11-pct-2627-113-tn5",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B4",
+   "tenDang": "Phương trình sin u = sin v",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tất cả nghiệm của phương trình $\\sin2x=\\sin\\dfrac\\pi3$ là ${(k\\in\\mathbb{Z})}{:}$",
+   "o": [
+    "$x=\\dfrac\\pi3+k2\\pi$ hoặc $x=\\dfrac{2\\pi}3+k2\\pi.$",
+    "$x=\\dfrac\\pi6+k2\\pi$ hoặc $x=\\dfrac\\pi3+k2\\pi.$",
+    "$x=\\dfrac\\pi3+k\\pi$ hoặc $x=\\dfrac{2\\pi}3+k\\pi.$",
+    "$x=\\dfrac\\pi6+k\\pi$ hoặc $x=\\dfrac\\pi3+k\\pi.$"
+   ],
+   "a": 3,
+   "hint": "$\\sin u=\\sin v\\Leftrightarrow u=v+k2\\pi$ hoặc ${u=\\pi-v+k2\\pi}.$ Nhớ chia cả $k2\\pi$ khi chia hai vế cho $2.$",
+   "steps": [
+    "$\\sin2x=\\sin\\dfrac\\pi3\\Leftrightarrow2x=\\dfrac\\pi3+k2\\pi$ hoặc $2x=\\pi-\\dfrac\\pi3+k2\\pi=\\dfrac{2\\pi}3+k2\\pi.$",
+    "Chia hai vế cho $2{:}$ $x=\\dfrac\\pi6+k\\pi$ hoặc $x=\\dfrac\\pi3+k\\pi,$ ${k\\in\\mathbb{Z}}.$ Chọn **D**."
+   ],
+   "alt": "Phương án B quên chia $k2\\pi$ cho $2$ nên thiếu nghiệm, ví dụ thiếu $x=\\dfrac{7\\pi}6.$"
+  },
+  {
+   "id": "ct11-pct-2627-113-tn6",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B14",
+   "tenDang": "Hình chiếu song song của một tam giác",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình hộp $ABCD.A'B'C'D'.$ Gọi $M,$ $M'$ lần lượt là trung điểm $BC,$ $B'C'.$ Hình chiếu của $\\Delta A'MD$ qua phép chiếu song song trên $A'B'C'D'$ theo phương chiếu $CC'$ là:",
+   "o": [
+    "$\\Delta A'M'D'.$",
+    "$\\Delta A'B'D'.$",
+    "$\\Delta A'M'B'.$",
+    "$\\Delta AM'D'.$"
+   ],
+   "a": 0,
+   "hint": "Tìm hình chiếu của từng đỉnh. Đỉnh nào đã nằm sẵn trên mặt phẳng chiếu?",
+   "steps": [
+    "$A'\\in(A'B'C'D')$ nên hình chiếu của $A'$ là chính nó.",
+    "${MM'\\parallel CC'}$ và ${DD'\\parallel CC'}$ nên hình chiếu của $M$ là $M',$ hình chiếu của $D$ là $D'.$",
+    "Vậy hình chiếu của $\\Delta A'MD$ là $\\Delta A'M'D'.$ Chọn **A**."
+   ],
+   "alt": "Phương án D có đỉnh $A$ không nằm trên $(A'B'C'D')$ nên loại được ngay."
+  },
+  {
+   "id": "ct11-pct-2627-113-tn7",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B12",
+   "tenDang": "Đường thẳng song song với mặt phẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho tứ diện $ABCD,$ $G$ là trọng tâm $\\Delta ABD$ và $M$ là điểm trên cạnh $BC$ sao cho ${BM=2MC}.$ Đường thẳng $MG$ song song với mặt phẳng nào sau đây?",
+   "o": [
+    "$(ABC).$",
+    "$(ABD).$",
+    "$(BCD).$",
+    "$(ACD).$"
+   ],
+   "a": 3,
+   "hint": "Gọi $N$ là trung điểm của $AD.$ So sánh tỉ số $\\dfrac{BG}{BN}$ với $\\dfrac{BM}{BC}.$",
+   "steps": [
+    "Gọi $N$ là trung điểm của $AD.$ $G$ là trọng tâm tam giác $ABD$ nên $\\dfrac{BG}{BN}=\\dfrac23.$",
+    "${BM=2MC}$ nên $\\dfrac{BM}{BC}=\\dfrac23=\\dfrac{BG}{BN}.$ Suy ra ${MG\\parallel CN}.$",
+    "${CN\\subset(ACD)}$ và ${MG\\mathrel{\\not\\subset}(ACD)}$ nên ${MG\\parallel(ACD)}.$ Chọn **D**."
+   ],
+   "alt": "Loại nhanh: $M$ nằm trên $(ABC)$ và $(BCD),$ còn $G$ nằm trên $(ABD),$ nên $MG$ không song song với ba mặt phẳng này."
+  },
+  {
+   "id": "ct11-pct-2627-113-tn8",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B5",
+   "tenDang": "Nhận biết dãy số tăng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Dãy số $(u_n)$ nào sau đây là dãy số tăng?",
+   "o": [
+    "${u_n=3^{-n}+1}.$",
+    "${u_n=\\sin n}.$",
+    "${u_n=2n-3}.$",
+    "$u_n=\\dfrac{n+2}{n+1}.$"
+   ],
+   "a": 2,
+   "hint": "Xét dấu của hiệu ${u_{n+1}-u_n}.$",
+   "steps": [
+    "Với ${u_n=2n-3}{:}$ $u_{n+1}-u_n=2\\gt0$ với mọi $n$ nên $(u_n)$ là dãy số tăng.",
+    "$u_n=3^{-n}+1=\\dfrac1{3^n}+1$ là dãy số giảm. $u_n=\\dfrac{n+2}{n+1}=1+\\dfrac1{n+1}$ cũng là dãy số giảm.",
+    "${u_n=\\sin n}$ không tăng, không giảm. Chọn **C**."
+   ],
+   "alt": "Để ý số mũ âm ở phương án A: $3^n$ tăng nhưng $3^{-n}$ giảm."
+  },
+  {
+   "id": "ct11-pct-2627-113-tn9",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B2",
+   "tenDang": "Công thức cộng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Đẳng thức nào dưới đây đúng?",
+   "o": [
+    "$\\sin\\left(a+\\dfrac\\pi3\\right)=\\sin a+\\dfrac{\\sqrt3}2.$",
+    "$\\sin\\left(a+\\dfrac\\pi3\\right)=\\dfrac{\\sqrt3}2\\sin a+\\dfrac12\\cos a.$",
+    "$\\sin\\left(a+\\dfrac\\pi3\\right)=\\dfrac{\\sqrt3}2\\sin a-\\dfrac12\\cos a.$",
+    "$\\sin\\left(a+\\dfrac\\pi3\\right)=\\dfrac12\\sin a+\\dfrac{\\sqrt3}2\\cos a.$"
+   ],
+   "a": 3,
+   "hint": "Công thức cộng: $\\sin(a+b)=\\sin a\\cos b+\\cos a\\sin b.$",
+   "steps": [
+    "$\\sin\\left(a+\\dfrac\\pi3\\right)=\\sin a\\cos\\dfrac\\pi3+\\cos a\\sin\\dfrac\\pi3.$",
+    "Vì $\\cos\\dfrac\\pi3=\\dfrac12,$ $\\sin\\dfrac\\pi3=\\dfrac{\\sqrt3}2$ nên $\\sin\\left(a+\\dfrac\\pi3\\right)=\\dfrac12\\sin a+\\dfrac{\\sqrt3}2\\cos a.$ Chọn **D**."
+   ],
+   "alt": "Phương án B đổi chỗ $\\cos\\dfrac\\pi3$ và $\\sin\\dfrac\\pi3.$ Thử nhanh ${a=0}{:}$ vế trái bằng $\\dfrac{\\sqrt3}2,$ loại ngay B và C; thử tiếp $a=\\dfrac{2\\pi}3$ thì loại A."
+  },
+  {
+   "id": "ct11-pct-2627-113-tn10",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "11B15",
+   "tenDang": "Tổng của cấp số nhân lùi vô hạn trong hình học",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho tam giác đều $ABC$ có cạnh bằng $2.$ Nối trung điểm các cạnh của tam giác $ABC$ ta được tam giác đều $A_1B_1C_1;$ tiếp tục nối trung điểm các cạnh của $\\Delta A_1B_1C_1$ ta được tam giác đều $A_2B_2C_2,$ và cứ thế đến vô hạn. Tổng diện tích của tất cả các tam giác đều được tạo thành (kể cả $\\Delta ABC)$ là:",
+   "o": [
+    "$\\dfrac{4\\sqrt3}3.$",
+    "$\\dfrac{4\\sqrt3}2.$",
+    "$\\dfrac{8\\sqrt3}3.$",
+    "$4\\sqrt3.$"
+   ],
+   "a": 0,
+   "hint": "Cạnh giảm một nửa thì diện tích giảm bao nhiêu lần?",
+   "steps": [
+    "Diện tích tam giác $ABC$ là $u_1=\\dfrac{2^2\\cdot\\sqrt3}4=\\sqrt3.$",
+    "Cạnh của tam giác sau bằng nửa cạnh của tam giác trước nên diện tích bằng $\\dfrac14.$ Các diện tích lập thành cấp số nhân lùi vô hạn có $q=\\dfrac14.$",
+    "Tổng diện tích: $S=\\dfrac{u_1}{1-q}=\\sqrt3:\\dfrac34=\\dfrac{4\\sqrt3}3.$ Chọn **A**."
+   ],
+   "alt": "Lấy $q=\\dfrac12$ (tỉ số của hai cạnh) sẽ ra $2\\sqrt3=\\dfrac{4\\sqrt3}2,$ đúng là phương án B."
+  },
+  {
+   "id": "ct11-pct-2627-113-tn11",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B10",
+   "tenDang": "Giao điểm của đường thẳng và mặt phẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho tứ diện $ABCD.$ Gọi $M,$ $N$ lần lượt là trung điểm của hai cạnh $AB,$ $CD$ và $G$ là trọng tâm tam giác $BCD.$ Giao điểm của đường thẳng $AG$ và mặt phẳng $(MCD)$ là:",
+   "o": [
+    "Giao điểm của $AG$ và $MC.$",
+    "Giao điểm của $AG$ và $MD.$",
+    "Trọng tâm của tam giác $ACD.$",
+    "Giao điểm của $AG$ và $MN.$"
+   ],
+   "a": 3,
+   "hint": "Tìm trong $(MCD)$ một đường thẳng cùng nằm trong một mặt phẳng với $AG.$ Để ý $G$ nằm trên $BN.$",
+   "steps": [
+    "$G$ là trọng tâm tam giác $BCD,$ $N$ là trung điểm $CD$ nên ${G\\in BN}.$ Do đó $AG$ và $MN$ cùng nằm trong mặt phẳng $(ABN)$ và cắt nhau tại một điểm $I.$",
+    "${MN\\subset(MCD)}$ nên ${I\\in(MCD)}.$ Vậy $I$ là giao điểm của $AG$ và $(MCD).$ Chọn **D**."
+   ],
+   "alt": "Trên hình vẽ, $AG$ có thể “cắt” $MC$ hoặc $MD$ nhưng chúng không đồng phẳng với $AG$ nên không cắt nhau."
+  },
+  {
+   "id": "ct11-pct-2627-113-tn12",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B13",
+   "tenDang": "Hai mặt phẳng song song trong hình hộp (thực tế)",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một thùng chứa hàng có dạng hình hộp $ABCD.A'B'C'D',$ trong đó đáy dưới là $ABCD$ và đáy trên là $A'B'C'D'.$ Để chia khoang chứa hàng một cách khoa học, người thiết kế lắp một tấm vách ngăn phẳng đi qua góc đáy $A$ và hai góc trần $B',$ $D'.$ Sau đó, họ muốn lắp thêm một tấm vách ngăn thứ hai nằm hoàn toàn song song với tấm vách đầu tiên để tận dụng tối đa không gian. Tấm vách ngăn thứ hai cần đi qua ba góc nào của thùng hàng để song song với mặt phẳng $(AB'D')?$",
+   "o": [
+    "Ba góc $B,$ $D,$ $A'.$",
+    "Ba góc $B,$ $C',$ $D.$",
+    "Ba góc $A',$ $C',$ $C.$",
+    "Ba góc $A,$ $C,$ $D'.$"
+   ],
+   "a": 1,
+   "hint": "Tìm các đường chéo của mặt hộp song song với $B'D'$ và với $AD'.$",
+   "steps": [
+    "$BDD'B'$ là hình bình hành nên ${BD\\parallel B'D'}.$ $ABC'D'$ là hình bình hành nên ${BC'\\parallel AD'}.$",
+    "Mặt phẳng $(BC'D)$ chứa hai đường thẳng cắt nhau $BD,$ $BC'$ cùng song song với $(AB'D')$ nên $(BC'D)\\parallel(AB'D').$ Chọn **B**."
+   ],
+   "alt": "Loại nhanh: mặt phẳng đi qua $A',$ $C',$ $C$ chứa luôn điểm $A;$ mặt phẳng ở D cũng đi qua $A.$ Còn $(BDA')$ cắt $(AB'D')$ vì $A'B$ cắt $AB'.$"
+  },
+  {
+   "id": "ct11-pct-2627-113-ds1",
+   "t": "tf",
+   "topic": "Hình học không gian",
+   "dang": "11B12",
+   "tenDang": "Quan hệ song song trong hình chóp có đáy là hình bình hành",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O.$ Gọi $M,$ $N,$ $P$ lần lượt là trung điểm của các cạnh $SA,$ $SD$ và $AB.$",
+   "fig": "<svg viewBox=\"0 0 330 252\" width=\"330\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"99.5\" y1=\"26\" x2=\"129.1\" y2=\"166.5\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"129.1\" y1=\"166.5\" x2=\"22\" y2=\"227\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"129.1\" y1=\"166.5\" x2=\"304.9\" y2=\"166.5\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"129.1\" y1=\"166.5\" x2=\"197.8\" y2=\"227\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"22\" y1=\"227\" x2=\"304.9\" y2=\"166.5\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"99.5\" y1=\"26\" x2=\"22\" y2=\"227\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"99.5\" y1=\"26\" x2=\"197.8\" y2=\"227\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"99.5\" y1=\"26\" x2=\"304.9\" y2=\"166.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"99.5\" y1=\"26\" x2=\"251.3\" y2=\"196.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"197.8\" y1=\"227\" x2=\"202.2\" y2=\"96.2\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"22\" y1=\"227\" x2=\"197.8\" y2=\"227\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"197.8\" y1=\"227\" x2=\"304.9\" y2=\"166.5\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"99.5\" cy=\"26\" r=\"2.6\" fill=\"currentColor\"/><text x=\"99.5\" y=\"17.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"129.1\" cy=\"166.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"118.1\" y=\"164.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"22\" cy=\"227\" r=\"2.6\" fill=\"currentColor\"/><text x=\"9\" y=\"237.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"197.8\" cy=\"227\" r=\"2.6\" fill=\"currentColor\"/><text x=\"199.8\" y=\"248.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"304.9\" cy=\"166.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"317.9\" y=\"173.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"114.3\" cy=\"96.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"101.3\" y=\"101.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><circle cx=\"202.2\" cy=\"96.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"211.2\" y=\"92.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">N</text><circle cx=\"75.5\" cy=\"196.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"66.5\" y=\"193\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">P</text><circle cx=\"163.4\" cy=\"196.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"163.4\" y=\"217\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><circle cx=\"246.3\" cy=\"166.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"249.3\" y=\"159.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">K</text><circle cx=\"200.7\" cy=\"139.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"213.7\" y=\"142.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">G</text></svg>",
+   "figAlt": "Hình chóp S.ABCD, đáy ABCD là hình bình hành tâm O. A ở phía sau, B phía trước bên trái, C phía trước bên phải, D bên phải. M là trung điểm SA, N là trung điểm SD, P là trung điểm AB, K trên cạnh AD gần D hơn, G là giao điểm của CN với đường trung tuyến kẻ từ S của tam giác SCD. Các cạnh SA, AB, AD và hai đường chéo của đáy vẽ nét đứt.",
+   "s": [
+    {
+     "x": "Đường thẳng $MN$ song song với mặt phẳng $(SBC).$",
+     "a": true,
+     "why": "$MN$ là đường trung bình của tam giác $SAD$ nên ${MN\\parallel AD\\parallel BC}.$ Mà ${MN\\mathrel{\\not\\subset}(SBC)}$ nên ${MN\\parallel(SBC)}.$"
+    },
+    {
+     "x": "Giao tuyến của hai mặt phẳng $(OMN)$ và $(ABCD)$ là đường thẳng đi qua $O$ và song song với $AB.$",
+     "a": false,
+     "why": "$O$ là điểm chung và ${MN\\parallel AD}$ nên giao tuyến đi qua $O$ và song song với $AD,$ không phải $AB.$"
+    },
+    {
+     "x": "Mặt phẳng $(MNP)$ song song với mặt phẳng $(SBC).$",
+     "a": true,
+     "why": "$MP$ là đường trung bình của tam giác $SAB$ nên ${MP\\parallel SB},$ suy ra ${MP\\parallel(SBC)}.$ Hai đường thẳng cắt nhau $MN,$ $MP$ cùng song song với $(SBC)$ nên ${(MNP)\\parallel(SBC)}.$"
+    },
+    {
+     "x": "Gọi $G$ là trọng tâm tam giác $SCD$ và $K$ là điểm thuộc đoạn $AD$ sao cho ${AK=2KD}.$ Khi đó đường thẳng $GK$ song song với mặt phẳng $(SAB).$",
+     "a": true,
+     "why": "Gọi $J,$ $L,$ $H$ lần lượt là trung điểm của $SC,$ $AD,$ $SB.$ ${G\\in DJ}$ và $\\dfrac{DG}{DJ}=\\dfrac23.$ Vì $DK=\\dfrac13AD,$ $DL=\\dfrac12AD$ nên $\\dfrac{DK}{DL}=\\dfrac23.$ Suy ra ${GK\\parallel JL}.$ $JH$ và $AL$ cùng song song và bằng nửa $BC$ nên $ALJH$ là hình bình hành, ${JL\\parallel AH}.$ Vậy ${GK\\parallel AH},$ mà ${AH\\subset(SAB)}$ và ${GK\\mathrel{\\not\\subset}(SAB)}$ nên ${GK\\parallel(SAB)}.$"
+    }
+   ],
+   "hint": "Tìm các đường trung bình của tam giác $SAD,$ $SAB.$ Ở ý d), gọi thêm trung điểm $J$ của $SC,$ trung điểm $L$ của $AD$ và so sánh hai tỉ số trên $DJ,$ $DL.$",
+   "alt": "Ở ý b), giao tuyến chính là đường thẳng $PO,$ vì ${PO\\parallel AD}$ và $(OMN)$ trùng với $(MNP).$"
+  },
+  {
+   "id": "ct11-pct-2627-113-ds2",
+   "t": "tf",
+   "topic": "Giới hạn",
+   "dang": "11B16",
+   "tenDang": "Hàm số cho bởi nhiều công thức, giới hạn một bên và giới hạn ở vô cực (thực tế)",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một công ty viễn thông tính cước 4G như sau: khách hàng trả cố định $50$ nghìn đồng cho tối đa 10 GB đầu tiên trong tháng. Nếu vượt quá 10 GB, mỗi GB phát sinh tính $10$ nghìn đồng (dung lượng lẻ tính theo tỉ lệ thuận). Công ty áp dụng “trần chi phí”: tổng tiền một tháng không vượt quá $150$ nghìn đồng. Khi chạm trần, khách hàng được dùng thêm không giới hạn mà không mất thêm tiền. Gọi $x$ (GB) là dung lượng dùng trong tháng ${(x\\ge0)}$ và $f(x)$ (nghìn đồng) là số tiền phải trả. Với ${x\\gt0},$ gọi $g(x)=\\dfrac{f(x)}x$ là giá trung bình mỗi GB (nghìn đồng/GB).",
+   "s": [
+    {
+     "x": "Hàm số $f(x)$ được cho bởi: ${f(x)=}$ ${\\footnotesize\\begin{cases}50\\text{ khi }0\\le x\\le10\\\\10x{-}50\\text{ khi }10{\\lt}x{\\lt}20\\\\150\\text{ khi }x\\ge20\\end{cases}}.$",
+     "a": true,
+     "why": "Khi $x$ vượt quá $10$ mà chưa chạm trần: $f(x)=50+10(x-10)=10x-50.$ Số tiền chạm trần khi ${10x-50=150},$ tức là ${x=20}.$"
+    },
+    {
+     "x": "${\\displaystyle\\lim_{x\\to10^+}\\dfrac{f(x)-f(10)}{x-10}}$ ${=10}.$",
+     "a": true,
+     "why": "Với ${10\\lt x\\lt20}{:}$ ${f(x)-f(10)}={10x-50}-50={10(x-10)}$ nên ${\\dfrac{f(x)-f(10)}{x-10}=10}.$ Vậy giới hạn bên phải bằng $10.$"
+    },
+    {
+     "x": "Không tồn tại ${\\displaystyle\\lim_{x\\to20}\\dfrac{f(x)-f(20)}{x-20}}.$",
+     "a": true,
+     "why": "Với ${10\\lt x\\lt20}{:}$ ${f(x)-f(20)}={10x-50}-150={10(x-20)}$ nên giới hạn bên trái tại $20$ bằng $10.$ Với ${x\\gt20}{:}$ ${f(x)-f(20)}=150-150=0$ nên giới hạn bên phải bằng $0.$ Hai giới hạn một bên khác nhau nên không tồn tại giới hạn."
+    },
+    {
+     "x": "${\\displaystyle\\lim_{x\\to+\\infty}g(x)=0},$ đồng thời giá trung bình mỗi GB thấp hơn $3$ nghìn đồng/GB khi và chỉ khi ${x\\gt30}.$",
+     "a": false,
+     "why": "Với ${x\\ge20}$ thì $g(x)=\\dfrac{150}x$ nên giới hạn bằng $0$ là đúng. Nhưng $\\dfrac{150}x\\lt3\\Leftrightarrow x\\gt50,$ còn với ${0\\lt x\\lt20}$ thì ${g(x)\\ge5}.$ Vậy ${g(x)\\lt3}$ khi và chỉ khi ${x\\gt50}.$"
+    }
+   ],
+   "hint": "Viết $f(x)$ trên từng khoảng trước. Ở ý c), tính riêng giới hạn bên trái và giới hạn bên phải tại $20.$",
+   "alt": "Ở ý d), vế đầu đúng nhưng vế sau sai thì cả ý sai. Thử ${x=40}{:}$ ${g(40)=3{,}75\\gt3}$ nên ý d) sai."
+  },
+  {
+   "id": "ct11-pct-2627-113-ds3",
+   "t": "tf",
+   "topic": "Thống kê",
+   "dang": "11B9",
+   "tenDang": "Trung vị, mốt, số trung bình, tứ phân vị của mẫu số liệu ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Thời gian tự học mỗi ngày (tính bằng phút) của $40$ học sinh lớp 11A được thống kê trong bảng mẫu số liệu ghép nhóm sau:",
+   "fig": "<table class=\"qtb\"><tr><th>Thời gian (phút)</th><th>Số học sinh</th></tr><tr><th>[30; 50)</th><td>4</td></tr><tr><th>[50; 70)</th><td>10</td></tr><tr><th>[70; 90)</th><td>14</td></tr><tr><th>[90; 110)</th><td>8</td></tr><tr><th>[110; 130)</th><td>4</td></tr></table>",
+   "figAlt": "Bảng số liệu. Thời gian (phút): [30; 50); [50; 70); [70; 90); [90; 110); [110; 130). Số học sinh: 4; 10; 14; 8; 4.",
+   "s": [
+    {
+     "x": "Nhóm chứa trung vị của mẫu số liệu ghép nhóm trên là $[50;70).$",
+     "a": false,
+     "why": "Tần số tích luỹ: $4;$ $14;$ $28;$ $36;$ $40.$ $\\dfrac n2=20$ và ${14\\lt20\\le28}$ nên nhóm chứa trung vị là $[70;90).$"
+    },
+    {
+     "x": "Mốt của mẫu số liệu ghép nhóm trên là ${M_o=80}$ phút.",
+     "a": false,
+     "why": "Nhóm chứa mốt là $[70;90)$ nên $M_o=70+\\dfrac{14-10}{(14-10)+(14-8)}\\cdot20=78$ (phút)."
+    },
+    {
+     "x": "Thời gian tự học trung bình mỗi ngày của học sinh lớp 11A là $79$ phút.",
+     "a": true,
+     "why": "Tổng các tích của tần số với giá trị đại diện: ${4\\cdot40}+{10\\cdot60}+{14\\cdot80}+{8\\cdot100}+{4\\cdot120}=3160.$ Số trung bình là ${\\dfrac{3160}{40}=79}$ (phút)."
+    },
+    {
+     "x": "Giáo viên chủ nhiệm muốn chọn ra $25\\%$ số học sinh có thời gian tự học nhiều nhất lớp để tuyên dương; khi đó ngưỡng thời gian tối thiểu được ước lượng là $95$ phút.",
+     "a": true,
+     "why": "Ngưỡng cần tìm là $Q_3.$ $\\dfrac{3n}4=30$ và ${28\\lt30\\le36}$ nên $Q_3=90+\\dfrac{30-28}8\\cdot20=95$ (phút)."
+    }
+   ],
+   "hint": "Lập tần số tích luỹ trước. Ở ý d), $25\\%$ học sinh tự học nhiều nhất ứng với tứ phân vị thứ mấy?",
+   "alt": "Ở ý b), $80$ là giá trị đại diện của nhóm chứa mốt, không phải mốt."
+  },
+  {
+   "id": "ct11-pct-2627-113-tln1",
+   "t": "sa",
+   "topic": "Lượng giác",
+   "dang": "11B2",
+   "tenDang": "Công thức nhân đôi, tính giá trị lượng giác",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $\\cos2x=-\\dfrac25$ và $\\dfrac\\pi4\\lt x\\lt\\dfrac\\pi2.$ Biết ${\\sin x=\\dfrac{\\sqrt{70}}a}.$ Tính giá trị $a.$",
+   "a": 10,
+   "hint": "$\\cos2x=1-2\\sin^2x.$ Dựa vào khoảng của $x$ để chọn dấu của $\\sin x.$",
+   "steps": [
+    "$\\sin^2x=\\dfrac{1-\\cos2x}2=\\dfrac12\\cdot\\dfrac75=\\dfrac7{10}.$",
+    "Vì $\\dfrac\\pi4\\lt x\\lt\\dfrac\\pi2$ nên ${\\sin x\\gt0}.$ Suy ra ${\\sin x=\\sqrt{\\dfrac7{10}}=\\dfrac{\\sqrt{70}}{10}}.$",
+    "Vậy ${a=10}.$"
+   ],
+   "alt": "Trục căn thức: $\\sqrt{\\dfrac7{10}}=\\sqrt{\\dfrac{70}{100}}=\\dfrac{\\sqrt{70}}{10}.$"
+  },
+  {
+   "id": "ct11-pct-2627-113-tln2",
+   "t": "sa",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B6",
+   "tenDang": "Cấp số cộng: tìm công sai từ tổng rồi tính tổng khác (thực tế)",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một người lập kế hoạch chạy bộ tích lũy cự ly theo từng tuần. Tuần đầu tiên, người đó chạy tổng cộng 12 km. Từ tuần thứ hai trở đi, mỗi tuần người đó chạy nhiều hơn tuần ngay trước đó một quãng đường không đổi. Sau $30$ tuần, tổng quãng đường người đó chạy được là 1230 km. Hỏi sau $12$ tuần đầu tiên, tổng quãng đường người đó chạy được là bao nhiêu ki-lô-mét?",
+   "a": 276,
+   "hint": "Quãng đường mỗi tuần lập thành cấp số cộng có ${u_1=12}.$ Tìm công sai $d$ từ $S_{30}$ rồi mới tính $S_{12}.$",
+   "steps": [
+    "Quãng đường chạy các tuần lập thành cấp số cộng có ${u_1=12},$ công sai $d.$",
+    "$S_{30}=\\dfrac{30(2\\cdot12+29d)}2=1230\\Leftrightarrow24+29d=82\\Leftrightarrow d=2.$",
+    "$S_{12}=\\dfrac{12(2\\cdot12+11\\cdot2)}2=276$ (km)."
+   ],
+   "alt": "Đừng nhầm với quãng đường riêng tuần thứ $12$ là $u_{12}=12+11\\cdot2=34\\ \\mathrm{km}.$ Cũng không chia đều $1230:30\\cdot12=492,$ vì mỗi tuần chạy một khác."
+  },
+  {
+   "id": "ct11-pct-2627-113-tln3",
+   "t": "sa",
+   "topic": "Hình học không gian",
+   "dang": "11B13",
+   "tenDang": "Định lí Thalès trong không gian",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABC$ có ${SA=12},$ ${SB=17},$ ${SC=19}.$ Trên cạnh $SA$ lấy các điểm $A_1,$ $A_2$ sao cho ${SA_1=3},$ ${A_1A_2=5},$ ${A_2A=4}.$ Gọi $(P),$ $(Q)$ là hai mặt phẳng song song với $(ABC)$ lần lượt đi qua $A_1,$ $A_2.$ $(P)$ cắt $SB,$ $SC$ tại $B_1,$ $C_1$ và $(Q)$ cắt $SB,$ $SC$ tại $B_2,$ $C_2.$ Tính tổng độ dài các đoạn thẳng ${B_1B_2+C_2C}$ (làm tròn đến hàng phần chục).",
+   "a": 13.4,
+   "hint": "Ba mặt phẳng song song chắn trên hai cát tuyến bất kì những đoạn thẳng tương ứng tỉ lệ.",
+   "steps": [
+    "$(P),$ $(Q),$ $(ABC)$ đôi một song song nên theo định lí Thalès: ${\\dfrac{B_1B_2}{SB}=\\dfrac{A_1A_2}{SA}=\\dfrac5{12}}.$ Suy ra ${B_1B_2=\\dfrac5{12}\\cdot17=\\dfrac{85}{12}}.$",
+    "Tương tự, ${\\dfrac{C_2C}{SC}=\\dfrac{A_2A}{SA}=\\dfrac4{12}}$ nên $C_2C=\\dfrac13\\cdot19=\\dfrac{19}3.$",
+    "$B_1B_2+C_2C=\\dfrac{85}{12}+\\dfrac{19}3=\\dfrac{161}{12}\\approx13{,}4.$"
+   ],
+   "alt": "Hai đoạn nằm trên hai cạnh khác nhau và ở hai khoảng khác nhau: $B_1B_2$ ứng với ${A_1A_2=5},$ còn $C_2C$ ứng với ${A_2A=4}.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ct11-pct-2627-113-tl1",
+   "t": "tl",
+   "topic": "Giới hạn",
+   "dang": "11B16",
+   "tenDang": "Tốc độ tức thời tính bằng giới hạn (thực tế)",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 0.5,
+   "q": "Một hồ chứa nước đang được bơm thêm nước vào. Lượng nước trong hồ (tính bằng m³) sau $t$ phút kể từ lúc bắt đầu bơm được mô tả bởi công thức: $T(t)=2t^2+10t+50$ ${(t\\gt0)}.$ Tốc độ chảy của nước vào hồ tại thời điểm $t_0$ (tính bằng m³/phút) được xác định bởi giới hạn: ${v(t_0)=\\displaystyle\\lim_{t\\to t_0}\\dfrac{T(t)-T(t_0)}{t-t_0}}.$ Tính tốc độ chảy của nước vào hồ tại thời điểm ${t_0=3}$ phút.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "$22$ m³/phút.",
+     "steps": [
+      "$T(3)=2\\cdot3^2+10\\cdot3+50=98.$",
+      "${v(3)=\\displaystyle\\lim_{t\\to3}\\dfrac{T(t)-98}{t-3}}$ ${=\\displaystyle\\lim_{t\\to3}\\dfrac{2t^2+10t-48}{t-3}}$ ${=\\displaystyle\\lim_{t\\to3}\\dfrac{(t-3)(2t+16)}{t-3}}.$",
+      "${v(3)=\\displaystyle\\lim_{t\\to3}(2t+16)=22}$ (m³/phút)."
+     ],
+     "cham": [
+      0,
+      0.25,
+      0.25
+     ],
+     "dapSo": 22,
+     "donVi": "m³/phút"
+    }
+   ],
+   "hint": "Tính $T(3)$ rồi thay ${t_0=3}$ vào công thức giới hạn. Tử thức có nghiệm ${t=3}$ nên phân tích được thành nhân tử.",
+   "alt": "Kiểm tra phân tích: $(t-3)(2t+16)=2t^2+10t-48.$"
+  },
+  {
+   "id": "ct11-pct-2627-113-tl2",
+   "t": "tl",
+   "topic": "Lượng giác",
+   "dang": "11B4",
+   "tenDang": "Bất phương trình lượng giác trong mô hình vòng quay (thực tế)",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 0.5,
+   "q": "Một vòng quay giải trí có bán kính 50 m, tâm của vòng quay ở độ cao 55 m so với mặt đất. Vòng quay quay đều ngược chiều kim đồng hồ, mỗi vòng hết $15$ phút. Tại thời điểm ${t=0}$ (phút), một hành khách bước vào cabin tại vị trí thấp nhất của vòng quay. Độ cao $h$ (tính bằng mét) của cabin so với mặt đất sau $t$ phút ${(t\\ge0)}$ được mô hình hóa bởi công thức: ${h(t)=55-50\\cos\\left(\\dfrac{2\\pi}{15}t\\right)}.$ Khi cabin ở độ cao từ 80 m trở lên, hành khách có thể quan sát toàn cảnh thành phố. Hỏi trong vòng quay đầu tiên ${0\\le t\\le15},$ tổng thời gian hành khách có thể quan sát toàn cảnh thành phố là bao nhiêu phút?",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "$5$ phút.",
+     "steps": [
+      "$h(t)\\ge80\\Leftrightarrow55-50\\cos\\left(\\dfrac{2\\pi}{15}t\\right)\\ge80$ ${\\Leftrightarrow\\cos\\left(\\dfrac{2\\pi}{15}t\\right)\\le-\\dfrac12}.$",
+      "Với ${0\\le t\\le15}$ thì $0\\le\\dfrac{2\\pi}{15}t\\le2\\pi$ nên ${\\cos\\left(\\dfrac{2\\pi}{15}t\\right)\\le-\\dfrac12}$ ${\\Leftrightarrow\\dfrac{2\\pi}3\\le\\dfrac{2\\pi}{15}t\\le\\dfrac{4\\pi}3}$ ${\\Leftrightarrow5\\le t\\le10}.$",
+      "Tổng thời gian quan sát là ${10-5=5}$ (phút)."
+     ],
+     "cham": [
+      0.25,
+      0,
+      0.25
+     ],
+     "dapSo": 5,
+     "donVi": "phút"
+    }
+   ],
+   "hint": "Giải ${h(t)\\ge80}$ rồi đưa về so sánh $\\cos\\left(\\dfrac{2\\pi}{15}t\\right)$ với $-\\dfrac12.$",
+   "alt": "Không dùng bất phương trình cũng được: giải ${h(t)=80}$ được ${t=5}$ và ${t=10}.$ Cabin lên cao nhất lúc ${t=7{,}5}$ nên giữa hai thời điểm đó cabin cao hơn 80 m."
+  },
+  {
+   "id": "ct11-pct-2627-113-tl3",
+   "t": "tl",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B7",
+   "tenDang": "Tổng của cấp số nhân: số người nhiễm bệnh (thực tế)",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 0.5,
+   "q": "Trên một du thuyền vòng quanh thế giới có khoảng $3070$ du khách, trên du thuyền có một bệnh truyền nhiễm xảy ra rất nhanh. Giả sử có ba người đầu tiên bị bệnh trong tuần đầu tiên của một đợt dịch và mỗi người bị bệnh sẽ lây bệnh cho bốn người vào cuối tuần tiếp theo. Hỏi sau ít nhất bao nhiêu tuần (số tuần là số nguyên dương) thì các du khách đều nhiễm bệnh?",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "$6$ tuần.",
+     "steps": [
+      "Số người mới nhiễm bệnh ở mỗi tuần lập thành cấp số nhân có ${u_1=3},$ ${q=4}.$ Tổng số người nhiễm bệnh sau $n$ tuần là $S_n=\\dfrac{3(4^n-1)}{4-1}=4^n-1.$",
+      "$S_n\\ge3070\\Leftrightarrow4^n\\ge3071.$ Vì $4^5=1024\\lt3071\\lt4^6=4096$ nên ${n\\ge6}.$",
+      "Vậy sau ít nhất $6$ tuần thì các du khách đều nhiễm bệnh."
+     ],
+     "cham": [
+      0.25,
+      0,
+      0.25
+     ],
+     "dapSo": 6,
+     "donVi": "tuần"
+    }
+   ],
+   "hint": "Số người mới nhiễm mỗi tuần gấp $4$ lần tuần trước. Lập tổng $S_n$ rồi so với $3070.$",
+   "alt": "Nếu hiểu là người đã bệnh vẫn tiếp tục lây mỗi tuần thì sau $n$ tuần có ${3\\cdot5^{n-1}}$ người. Vì $3\\cdot5^4=1875\\lt3070\\lt3\\cdot5^5=9375$ nên đáp số vẫn là $6$ tuần."
+  },
+  {
+   "id": "ct11-pct-2627-113-tl4",
+   "t": "tl",
+   "topic": "Hình học không gian",
+   "dang": "11B10",
+   "tenDang": "Giao tuyến, giao điểm và tỉ số diện tích trong hình chóp",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O.$ Gọi $M$ là trung điểm $SC$ và $E$ là trung điểm $BO.$",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Xác định giao tuyến $(SAD)$ và $(SBC),$ $(SAB)$ và $(SEC).$",
+     "diem": 0.5,
+     "dapAn": "$(SAD)\\cap(SBC)$ là đường thẳng đi qua $S,$ song song với $AD.$ $(SAB)\\cap(SEC)=SI$ với ${I=CE\\cap AB}.$",
+     "steps": [
+      "$S$ là điểm chung của $(SAD)$ và $(SBC);$ ${AD\\subset(SAD)},$ ${BC\\subset(SBC)}$ và ${AD\\parallel BC}.$ Vậy giao tuyến của $(SAD)$ và $(SBC)$ là đường thẳng đi qua $S,$ song song với $AD$ và $BC.$",
+      "Trong mặt phẳng $(ABCD),$ gọi $I$ là giao điểm của $CE$ và $AB.$ $S$ và $I$ là hai điểm chung của $(SAB)$ và $(SEC)$ nên $(SAB)\\cap(SEC)=SI.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Gọi $F$ là giao điểm $SD$ với $(AEM).$ Tính tỉ số diện tích của tam giác $FDO$ và diện tích tứ giác $SEOF.$",
+     "diem": 0.5,
+     "dapAn": "$\\dfrac{S_{FDO}}{S_{SEOF}}=\\dfrac23.$",
+     "steps": [
+      "Trong mặt phẳng $(SAC),$ gọi ${H=AM\\cap SO}.$ $AM,$ $SO$ là hai đường trung tuyến của tam giác $SAC$ nên $H$ là trọng tâm, ${SH=2HO}.$",
+      "Trong mặt phẳng $(SBD),$ đường thẳng $EH$ cắt $SD$ tại $F.$ Vì ${EH\\subset(AEM)}$ nên $F$ là giao điểm của $SD$ với $(AEM).$",
+      "Kẻ ${OT\\parallel EF}$ ${(T\\in SD)}.$ Tam giác $SOT$ có ${HF\\parallel OT}$ nên ${SF=2FT}.$ Tam giác $DEF$ có ${OT\\parallel EF}$ và ${DO=2OE}$ nên ${DT=2TF}.$ Suy ra $\\dfrac{SF}{SD}=\\dfrac25,$ $\\dfrac{DF}{SD}=\\dfrac35.$",
+      "Gọi $s$ là diện tích tam giác $SOD,$ cũng bằng diện tích tam giác $SOB.$ Khi đó $S_{FDO}=\\dfrac35s$ và $S_{SEOF}=S_{SEO}+S_{SOF}=\\dfrac12s+\\dfrac25s=\\dfrac9{10}s.$",
+      "Vậy $\\dfrac{S_{FDO}}{S_{SEOF}}=\\dfrac35:\\dfrac9{10}=\\dfrac23.$"
+     ],
+     "cham": [
+      0,
+      0.25,
+      0,
+      0,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý b): $F$ nằm trong mặt phẳng $(SBD).$ Tìm giao điểm $H$ của $AM$ với $SO$ rồi nối $E$ với $H.$",
+   "alt": "Không nối thẳng $M$ với một điểm trên $SD,$ vì cần có điểm $H$ trên $SO$ mới xác định được $F.$ Hai tam giác chung đỉnh $O$ có đáy cùng nằm trên $SD$ thì tỉ số diện tích bằng tỉ số hai đáy."
+  }
+ ],
+ "luuY": "Mã đề khác của cùng buổi thi với đề mã 114, dùng để luyện thêm. Đề có 3 câu đúng sai và 3 câu trả lời ngắn.",
+ "cua": "ct11-pct-2627"
+}
