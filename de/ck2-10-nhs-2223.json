@@ -1,0 +1,975 @@
+{
+ "id": "ck2-10-nhs-2223",
+ "kind": "ck",
+ "grade": 10,
+ "ki": 2,
+ "color": "#0f766e",
+ "title": "CK2 Toán 10 – THPT Ngũ Hành Sơn 2022–2023",
+ "sub": "Đề chính thức, mã 101 · THPT Ngũ Hành Sơn, Đà Nẵng · 35 câu trắc nghiệm + 4 câu tự luận",
+ "min": 90,
+ "n": 35,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Ngũ Hành Sơn, Đà Nẵng",
+ "namHoc": "2022–2023",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Trắc nghiệm theo đáp án của trường (đã so từng câu, khớp hết); trường không công bố hướng dẫn chấm tự luận nên phần tự luận do lớp học tự giải, chia bước 0,25 theo điểm in trên đề. Mỗi câu trắc nghiệm 0,2 điểm.",
+  "chamWeb": true
+ },
+ "diem": {
+  "tn": 7,
+  "ds": 0,
+  "tln": 0,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ck2-10-nhs-2223-tn1",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B15",
+   "tenDang": "Tập xác định hàm có căn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tập xác định của hàm số $y=\\dfrac{\\sqrt{2-x}}{x^2+1}$ là:",
+   "o": [
+    "$\\mathbb{R}.$",
+    "$\\mathbb{R}∖\\{1;-1\\}.$",
+    "$(-\\infty;2]∖\\{-1;1\\}.$",
+    "$(-\\infty;2].$"
+   ],
+   "a": 3,
+   "hint": "Mẫu ${x^2+1\\gt0}$ với mọi $x.$",
+   "steps": [
+    "Chỉ cần ${2-x\\ge0\\Leftrightarrow x\\le2}.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: tưởng mẫu bằng $0$ tại ${x=±1}$ (nhầm với ${x^2-1}).$"
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn2",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B15",
+   "tenDang": "Đọc khoảng đồng biến từ đồ thị",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số có đồ thị như hình dưới. Hàm số đã cho đồng biến trên khoảng",
+   "fig": "<svg viewBox=\"0 0 250 236\" width=\"250\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M246 146 L237 149.4 L237 142.6Z\" fill=\"currentColor\"/><line x1=\"6.6\" y1=\"146\" x2=\"237\" y2=\"146\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M120 10.7 L123.4 19.7 L116.6 19.7Z\" fill=\"currentColor\"/><line x1=\"120\" y1=\"218.6\" x2=\"120\" y2=\"19.7\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"242\" y=\"163\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"108\" y=\"19.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"109\" y=\"161\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M29.7 228.1 L32.7 203.7 L35.7 181.3 L38.7 160.9 L41.7 142.5 L44.6 126 L47.6 111.2 L50.6 98.2 L53.6 86.8 L56.6 77.1 L59.6 68.8 L62.6 62 L65.6 56.5 L68.6 52.4 L71.5 49.5 L74.5 47.7 L77.5 47 L80.5 47.3 L83.5 48.6 L86.5 50.8 L89.5 53.7 L92.5 57.4 L95.5 61.7 L98.4 66.7 L101.4 72.1 L104.4 78 L107.4 84.2 L110.4 90.8 L113.4 97.6 L116.4 104.5 L119.4 111.5 L122.4 118.6 L125.3 125.5 L128.3 132.4 L131.3 139 L134.3 145.4 L137.3 151.5 L140.3 157.1 L143.3 162.3 L146.3 166.8 L149.3 170.8 L152.2 174.1 L155.2 176.6 L158.2 178.2 L161.2 179 L164.2 178.7 L167.2 177.4 L170.2 175 L173.2 171.4 L176.2 166.5 L179.1 160.2 L182.1 152.6 L185.1 143.5 L188.1 132.8 L191.1 120.5 L194.1 106.5 L197.1 90.7 L200.1 73.1 L203.1 53.5 L206.1 32 L209 8.5\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"78\" y1=\"146\" x2=\"78\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"78\" y1=\"47\" x2=\"204\" y2=\"47\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"204\" y1=\"47\" x2=\"204\" y2=\"146\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"36\" y1=\"146\" x2=\"36\" y2=\"179\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"36\" y1=\"179\" x2=\"162\" y2=\"179\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"162\" y1=\"179\" x2=\"162\" y2=\"146\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><circle cx=\"78\" cy=\"47\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"162\" cy=\"179\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"204\" cy=\"47\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"36\" cy=\"179\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"120\" cy=\"113\" r=\"2.6\" fill=\"currentColor\"/><text x=\"27\" y=\"138\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−2</text><text x=\"78\" y=\"163\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"162\" y=\"138\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"207\" y=\"163\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"113\" y=\"63\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"129\" y=\"116\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"113\" y=\"195\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text></svg>",
+   "figAlt": "Đồ thị đi lên tới điểm (−1; 3), đi xuống qua điểm (0; 1) tới điểm (1; −1), rồi đi lên qua điểm (2; 3). Có đường gióng nét đứt từ các điểm (−2; −1), (−1; 3), (1; −1), (2; 3) tới hai trục.",
+   "o": [
+    "$(0;2).$",
+    "$(-\\infty;-1).$",
+    "$(-1;1).$",
+    "$(-1;+\\infty).$"
+   ],
+   "a": 1,
+   "hint": "Đồ thị đi lên trên $(-\\infty;-1)$ và $(1;+\\infty).$",
+   "steps": [
+    "Chỉ B nằm trọn trong khoảng đi lên. Chọn **B**."
+   ],
+   "alt": "Bẫy: C là khoảng nghịch biến."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn3",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Tọa độ đỉnh parabol",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Parabol $y=-x^2+2x+1$ có đỉnh là điểm nào sau đây?",
+   "o": [
+    "$I(2;1).$",
+    "$I(1;2).$",
+    "$I(1;4).$",
+    "$I(-1;0).$"
+   ],
+   "a": 1,
+   "hint": "$x=-\\dfrac b{2a}=1.$",
+   "steps": [
+    "$y(1)=-1+2+1=2.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: tính $y(1)$ sai dấu ra $4.$"
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn4",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Chiều biến thiên hàm bậc hai",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $(P):y=-x^2+x+2.$ Khẳng định nào sau đây là <b>đúng</b>?",
+   "o": [
+    "Hàm số đồng biến trên $\\left(-\\infty;\\tfrac12\\right)$ và nghịch biến trên $\\left(\\tfrac12;+\\infty\\right)\\!.$",
+    "Hàm số nghịch biến trên $\\left(-\\infty;\\tfrac12\\right)$ và đồng biến trên $\\left(\\tfrac12;+\\infty\\right)\\!.$",
+    "Hàm số đồng biến trên $(-\\infty;1)$ và nghịch biến trên $(1;+\\infty).$",
+    "Hàm số nghịch biến trên $(-\\infty;1)$ và đồng biến trên $(1;+\\infty).$"
+   ],
+   "a": 0,
+   "hint": "${a\\lt0}{:}$ đi lên rồi đi xuống.",
+   "steps": [
+    "Đỉnh tại $x=-\\dfrac b{2a}=\\dfrac12{:}$ đồng biến trên $\\left(-\\infty;\\dfrac12\\right)\\!,$ nghịch biến trên $\\left(\\dfrac12;+\\infty\\right)\\!.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: B đảo chiều như ${a\\gt0}.$"
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn5",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Chọn hàm từ đồ thị parabol",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Hàm số nào sau đây có đồ thị như hình dưới?",
+   "fig": "<svg viewBox=\"0 0 230 226\" width=\"230\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M221.8 82 L212.8 85.4 L212.8 78.6Z\" fill=\"currentColor\"/><line x1=\"17.8\" y1=\"82\" x2=\"212.8\" y2=\"82\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M62 10.6 L65.4 19.6 L58.6 19.6Z\" fill=\"currentColor\"/><line x1=\"62\" y1=\"218\" x2=\"62\" y2=\"19.6\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"217.8\" y=\"99\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"50\" y=\"19.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"74\" y=\"97\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M55.2 212.6 L57.7 201.8 L60.2 191.4 L62.7 181.3 L65.2 171.6 L67.7 162.3 L70.2 153.3 L72.7 144.7 L75.1 136.5 L77.6 128.6 L80.1 121.1 L82.6 114 L85.1 107.2 L87.6 100.8 L90.1 94.8 L92.6 89.1 L95.1 83.8 L97.6 78.9 L100.1 74.3 L102.6 70.1 L105.1 66.3 L107.6 62.8 L110.1 59.7 L112.5 57 L115 54.6 L117.5 52.6 L120 50.9 L122.5 49.6 L125 48.7 L127.5 48.2 L130 48 L132.5 48.2 L135 48.7 L137.5 49.6 L140 50.9 L142.5 52.6 L145 54.6 L147.5 57 L149.9 59.7 L152.4 62.8 L154.9 66.3 L157.4 70.1 L159.9 74.3 L162.4 78.9 L164.9 83.8 L167.4 89.1 L169.9 94.8 L172.4 100.8 L174.9 107.2 L177.4 114 L179.9 121.1 L182.4 128.6 L184.9 136.5 L187.3 144.7 L189.8 153.3 L192.3 162.3 L194.8 171.6 L197.3 181.3 L199.8 191.4 L202.3 201.8 L204.8 212.6\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"130\" y1=\"82\" x2=\"130\" y2=\"48\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"62\" y1=\"48\" x2=\"130\" y2=\"48\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><circle cx=\"130\" cy=\"48\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"96\" cy=\"82\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"164\" cy=\"82\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"62\" cy=\"184\" r=\"2.6\" fill=\"currentColor\"/><text x=\"105\" y=\"98\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"130\" y=\"98\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"173\" y=\"75\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"55\" y=\"53\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"55\" y=\"121\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"55\" y=\"155\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−2</text><text x=\"55\" y=\"189\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−3</text><line x1=\"59.3\" y1=\"116\" x2=\"64.7\" y2=\"116\" stroke=\"currentColor\" stroke-width=\"1.1\"/><line x1=\"59.3\" y1=\"150\" x2=\"64.7\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.1\"/></svg>",
+   "figAlt": "Parabol quay bề lõm xuống, đỉnh (2; 1) có đường gióng nét đứt tới hai trục, cắt trục hoành tại x = 1 và x = 3, cắt trục tung tại (0; −3).",
+   "o": [
+    "$y=-x^2+2x-3.$",
+    "$y=-x^2+4x-3.$",
+    "${y=x^2-2x-3}.$",
+    "${y=x^2-4x+3}.$"
+   ],
+   "a": 1,
+   "hint": "${a\\lt0},$ nghiệm $1$ và $3.$",
+   "steps": [
+    "$-(x-1)(x-3)=-x^2+4x-3.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: D có đúng nghiệm nhưng ${a\\gt0}.$"
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn6",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Tìm hệ số từ trục đối xứng và điểm đi qua",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Biết rằng parabol ${y=ax^2+bx+2}$ có trục đối xứng là $x=-\\dfrac32$ và đi qua điểm $M(1;6).$ Giá trị ${T=a-b}$ là",
+   "o": [
+    "${T=10}.$",
+    "${T=4}.$",
+    "${T=-2}.$",
+    "${T=7}.$"
+   ],
+   "a": 2,
+   "hint": "$-\\dfrac b{2a}=-\\dfrac32\\Leftrightarrow b=3a.$",
+   "steps": [
+    "$a+b+2=6\\Leftrightarrow4a=4{:}$ ${a=1},$ ${b=3},$ ${T=-2}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: viết ${b=-3a}$ (sai dấu)."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn7",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B17",
+   "tenDang": "Dấu tam thức từ đồ thị",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=ax^2+bx+c}$ có đồ thị như hình dưới. Mệnh đề nào sau đây <b>đúng</b>?",
+   "fig": "<svg viewBox=\"0 0 220 190\" width=\"220\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M204.2 160 L195.2 163.4 L195.2 156.6Z\" fill=\"currentColor\"/><line x1=\"13.8\" y1=\"160\" x2=\"195.2\" y2=\"160\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M58 13.8 L61.4 22.8 L54.6 22.8Z\" fill=\"currentColor\"/><line x1=\"58\" y1=\"180.4\" x2=\"58\" y2=\"22.8\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"200.2\" y=\"177\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"46\" y=\"22.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"47\" y=\"176\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M34.2 27.8 L36.3 33.9 L38.4 39.8 L40.5 45.5 L42.6 51 L44.7 56.3 L46.8 61.3 L48.9 66.2 L51 70.8 L53.1 75.3 L55.2 79.5 L57.3 83.6 L59.4 87.4 L61.5 91 L63.6 94.4 L65.7 97.6 L67.7 100.6 L69.8 103.4 L71.9 106 L74 108.4 L76.1 110.6 L78.2 112.5 L80.3 114.3 L82.4 115.8 L84.5 117.2 L86.6 118.3 L88.7 119.2 L90.8 120 L92.9 120.5 L95 120.8 L97.1 120.9 L99.2 120.8 L101.3 120.5 L103.4 120 L105.5 119.2 L107.6 118.3 L109.7 117.2 L111.8 115.8 L113.9 114.3 L116 112.5 L118.1 110.6 L120.2 108.4 L122.3 106 L124.4 103.4 L126.5 100.6 L128.6 97.6 L130.6 94.4 L132.7 91 L134.8 87.4 L136.9 83.6 L139 79.5 L141.1 75.3 L143.2 70.8 L145.3 66.2 L147.4 61.3 L149.5 56.3 L151.6 51 L153.7 45.5 L155.8 39.8 L157.9 33.9 L160 27.8\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/></svg>",
+   "figAlt": "Parabol quay bề lõm lên, nằm hoàn toàn phía trên trục hoành, đỉnh ở bên phải trục tung.",
+   "o": [
+    "${y=0,∀x\\in\\mathbb{R}}.$",
+    "${y\\gt0,∀x\\in\\mathbb{R}}.$",
+    "${y\\lt0,∀x\\in\\mathbb{R}}.$",
+    "${y\\le0,∀x\\in\\mathbb{R}}.$"
+   ],
+   "a": 1,
+   "hint": "Đồ thị không chạm trục hoành và nằm trên.",
+   "steps": [
+    "${y\\gt0}$ với mọi $x.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: chọn ${y\\ge0}$ theo thói quen (không có ở đây)."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn8",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B17",
+   "tenDang": "Bảng xét dấu là của biểu thức nào",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Bảng xét dấu sau đây là của biểu thức nào?",
+   "fig": "<svg viewBox=\"0 0 290 76\" width=\"290\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"1\" width=\"288\" height=\"74\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"1\" y1=\"42\" x2=\"289\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"54\" y1=\"1\" x2=\"54\" y2=\"75\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"27\" y=\"26\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"27\" y=\"63\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">f(x)</text><text x=\"80\" y=\"26\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">−∞</text><line x1=\"165.5\" y1=\"21\" x2=\"174.5\" y2=\"21\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"170\" y=\"17\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"170\" y=\"33.5\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"264\" y=\"26\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">+∞</text><text x=\"124\" y=\"63\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">−</text><text x=\"170\" y=\"63\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">0</text><text x=\"216\" y=\"63\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">−</text><text x=\"157\" y=\"26\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">−</text></svg>",
+   "figAlt": "Bảng xét dấu f(x): âm trên khoảng (−∞; −1/2), bằng 0 tại −1/2, âm trên khoảng (−1/2; +∞).",
+   "o": [
+    "$f(x)=-4x^2-4x-1.$",
+    "${f(x)=-2x^2-x}.$",
+    "${f(x)=2x^2+x}.$",
+    "$f(x)=4x^2+4x+1.$"
+   ],
+   "a": 0,
+   "hint": "Nghiệm kép $-\\dfrac12,$ ${a\\lt0}.$",
+   "steps": [
+    "$-4x^2-4x-1=-(2x+1)^2.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: D có nghiệm kép đúng nhưng dương."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn9",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B17",
+   "tenDang": "Bất phương trình nghiệm kép",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tập nghiệm của bất phương trình ${4x^2+4x+1\\le0}$ là:",
+   "o": [
+    "$S=\\left\\{-\\dfrac12\\right\\}\\!.$",
+    "${S=\\varnothing}.$",
+    "$S=\\left\\{\\dfrac12\\right\\}\\!.$",
+    "$\\mathbb{R}∖\\left\\{-\\dfrac12\\right\\}\\!.$"
+   ],
+   "a": 0,
+   "hint": "${(2x+1)^2\\le0}.$",
+   "steps": [
+    "Chỉ xảy ra dấu bằng: $x=-\\dfrac12.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: chọn $\\varnothing$ vì quên dấu bằng."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn10",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B18",
+   "tenDang": "Thử nghiệm phương trình chứa căn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "${x=2}$ là nghiệm của phương trình nào sau đây?",
+   "o": [
+    "${\\sqrt{x^2-2x}=x+1}.$",
+    "$\\sqrt{x^2-x+2}=4-x.$",
+    "$\\sqrt{x^2-3x+2}=1-x.$",
+    "$\\sqrt{x^2-x-2}=x-1.$"
+   ],
+   "a": 1,
+   "hint": "Thay ${x=2}$ vào hai vế.",
+   "steps": [
+    "B: ${\\sqrt4=2=4-2}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: C, D vế trái bằng $0$ nhưng vế phải khác $0.$"
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn11",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B18",
+   "tenDang": "Tích nghiệm phương trình chứa căn",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tích các nghiệm của phương trình $7\\sqrt{2x+1}=4x+8$ là:",
+   "o": [
+    "$P=\\dfrac9{16}.$",
+    "$P=\\dfrac{15}8.$",
+    "$P=\\dfrac{15}{16}.$",
+    "$P=\\dfrac98.$"
+   ],
+   "a": 2,
+   "hint": "Bình phương với điều kiện ${4x+8\\ge0}.$",
+   "steps": [
+    "$49(2x+1)=(4x+8)^2\\Leftrightarrow16x^2-34x+15=0\\Leftrightarrow x=\\dfrac32$ hoặc $x=\\dfrac58$ (đều thỏa).",
+    "Tích $\\dfrac{15}{16}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: không kiểm điều kiện; ở đây may mắn cả hai nghiệm đều nhận."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn12",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Điểm không thuộc đường thẳng tham số",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong hệ trục tọa độ $(Oxy),$ cho đường thẳng $d\\colon\\begin{cases}x=3+2t\\\\y=4-3t\\end{cases}\\!.$ Điểm nào sau đây KHÔNG thuộc $d?$",
+   "o": [
+    "$M(3;4).$",
+    "$N(5;1).$",
+    "$P(-1;2).$",
+    "$Q(-1;10).$"
+   ],
+   "a": 2,
+   "hint": "Tìm $t$ từ $x,$ thay vào $y.$",
+   "steps": [
+    "$P{:}$ $x=-1\\Rightarrow t=-2\\Rightarrow y=10\\ne2.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: chỉ thử $x.$"
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn13",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Phương trình qua điểm có vectơ chỉ phương",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phương trình đường thẳng đi qua điểm $A(-1;2)$ có vectơ chỉ phương ${\\vec u=(3;-2)}$ là",
+   "o": [
+    "${2x+3y+4=0}.$",
+    "${3x-2y+7=0}.$",
+    "${2x+3y-4=0}.$",
+    "${x-2y-7=0}.$"
+   ],
+   "a": 2,
+   "hint": "Pháp tuyến $(2;3).$",
+   "steps": [
+    "$2(x+1)+3(y-2)=0\\Leftrightarrow2x+3y-4=0.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: dùng $\\vec u$ làm pháp tuyến (B)."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn14",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Đường cao trong tam giác",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ cho tam giác $ABC$ với $A(3;-4),$ $B(2;3),$ $C(6;1).$ Viết phương trình tổng quát của đường cao kẻ từ $A$ của tam giác $ABC.$",
+   "o": [
+    "${x+2y-5=0}.$",
+    "${x+2y+5=0}.$",
+    "${2x-y+10=0}.$",
+    "${2x-y-10=0}.$"
+   ],
+   "a": 3,
+   "hint": "Pháp tuyến ${\\overrightarrow{BC}=(4;-2)},$ cùng phương $(2;-1).$",
+   "steps": [
+    "$2(x-3)-(y+4)=0\\Leftrightarrow2x-y-10=0.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: C sai dấu hằng số, không qua $A.$"
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn15",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Tham số để hai đường song song",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Tìm tham số $m$ để hai đường thẳng $d:m^2x-2y+4+m=0$ và ${Δ:2x-y+3=0}$ song song với nhau.",
+   "o": [
+    "${m=4}.$",
+    "${m=2}.$",
+    "${m=-2}.$",
+    "${m=±2}.$"
+   ],
+   "a": 2,
+   "hint": "Song song: hệ số tỉ lệ nhưng hằng số không cùng tỉ lệ.",
+   "steps": [
+    "$\\dfrac{m^2}2=\\dfrac{-2}{-1}\\Rightarrow m=±2.$",
+    "${m=2}{:}$ $d:4x-2y+6=0$ trùng $Δ$ (loại); ${m=-2}{:}$ $d:4x-2y+2=0$ song song. Chọn **C**."
+   ],
+   "alt": "Bẫy: chọn D vì quên loại trường hợp trùng."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn16",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Góc giữa hai đường thẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Góc giữa hai đường thẳng $d:2x+5y-7=0,$ $d':3x-7y+3=0$ bằng",
+   "o": [
+    "$30^\\circ.$",
+    "$135^\\circ.$",
+    "$45^\\circ.$",
+    "$60^\\circ.$"
+   ],
+   "a": 2,
+   "hint": "$\\cosφ=\\dfrac{|6-35|}{\\sqrt{29}\\cdot\\sqrt{58}}.$",
+   "steps": [
+    "$=\\dfrac{29}{29\\sqrt2}=\\dfrac1{\\sqrt2}{:}$ ${φ=45^\\circ}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: B là góc giữa hai vectơ, góc giữa hai đường thẳng không quá $90^\\circ.$"
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn17",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B21",
+   "tenDang": "Tâm và bán kính đường tròn",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tâm và bán kính của đường tròn $x^2+y^2-2x+4y-20=0$ là:",
+   "o": [
+    "$I(1;-2),$ ${R=5}.$",
+    "$I(1;-2),$ ${R=25}.$",
+    "$I(-1;2),$ ${R=5}.$",
+    "$I(-1;2),$ ${R=25}.$"
+   ],
+   "a": 0,
+   "hint": "${a=1},$ ${b=-2},$ ${c=-20}.$",
+   "steps": [
+    "$R=\\sqrt{1+4+20}=5.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: lấy ${R=25}$ (quên căn)."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn18",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B21",
+   "tenDang": "Đường tròn đường kính AB",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Viết phương trình đường tròn đường kính $AB$ với $A(-1;-2),$ $B(-3;0).$",
+   "o": [
+    "$(x-2)^2+(y-1)^2=4.$",
+    "$(x+2)^2+(y+1)^2=4.$",
+    "$(x-2)^2+(y-1)^2=8.$",
+    "$(x+2)^2+(y+1)^2=2.$"
+   ],
+   "a": 3,
+   "hint": "Tâm là trung điểm, $R=\\dfrac{AB}2.$",
+   "steps": [
+    "$I(-2;-1),$ ${AB=2\\sqrt2},$ ${R^2=2}.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: B lấy ${R^2=4},$ quên chia đôi đường kính trước khi bình phương."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn19",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B21",
+   "tenDang": "Tiếp tuyến tại điểm thuộc đường tròn",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho đường tròn $(C):x^2+y^2-2x-4y-4=0$ và điểm $A(1;5).$ Phương trình tiếp tuyến của đường tròn $(C)$ tại điểm $A$ là:",
+   "o": [
+    "${y+5=0}.$",
+    "${y-5=0}.$",
+    "${x+y-5=0}.$",
+    "${x-y-5=0}.$"
+   ],
+   "a": 1,
+   "hint": "Pháp tuyến $\\overrightarrow{IA}.$",
+   "steps": [
+    "$I(1;2),$ ${\\overrightarrow{IA}=(0;3)}{:}$ ${y-5=0}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: A sai dấu, không qua $A.$"
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn20",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Tiêu điểm hypebol",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hypebol $(H)$ có phương trình chính tắc $\\tfrac{x^2}{25}-\\tfrac{y^2}9=1.$ Tiêu điểm của $(H)$ là",
+   "o": [
+    "$F_1\\left(-\\sqrt{34};0\\right)$ và $F_2\\left(\\sqrt{34};0\\right)\\!.$",
+    "$F_1\\left(0;-\\sqrt{34}\\right)$ và $F_2\\left(0;\\sqrt{34}\\right)\\!.$",
+    "$F_1(-4;0)$ và $F_2(4;0).$",
+    "$F_1(0;-4)$ và $F_2(0;4).$"
+   ],
+   "a": 0,
+   "hint": "Hypebol: $c^2=a^2+b^2=34.$",
+   "steps": [
+    "Tiêu điểm trên $Ox{:}$ A. Chọn **A**."
+   ],
+   "alt": "Bẫy: C dùng ${c^2=a^2-b^2}$ như elip."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn21",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Tiêu cự hypebol",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hypebol $(H)$ có phương trình chính tắc ${\\tfrac{x^2}5-\\tfrac{y^2}4=1}.$ Khi đó $(H)$ có tiêu cự là:",
+   "o": [
+    "$1.$",
+    "$6.$",
+    "$2.$",
+    "$8.$"
+   ],
+   "a": 1,
+   "hint": "${c^2=5+4=9}.$",
+   "steps": [
+    "${c=3},$ tiêu cự ${2c=6}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: C lấy ${c^2=5-4}$ như elip."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn22",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Phương trình chính tắc elip",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Phương trình chính tắc của $(E)$ có tiêu cự bằng $6$ và đi qua điểm $A(5;0)$ là",
+   "o": [
+    "$\\dfrac{x^2}{100}+\\dfrac{y^2}{81}=1.$",
+    "$\\dfrac{x^2}{15}+\\dfrac{y^2}{16}=1.$",
+    "$\\dfrac{x^2}{25}+\\dfrac{y^2}9=1.$",
+    "$\\dfrac{x^2}{25}+\\dfrac{y^2}{16}=1.$"
+   ],
+   "a": 3,
+   "hint": "${a=5},$ ${c=3}.$",
+   "steps": [
+    "${b^2=25-9=16}.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: C lấy ${b^2=c^2}.$"
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn23",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Quy tắc cộng chọn bi",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Có $8$ viên bi xanh và $6$ viên bi đỏ. Có bao nhiêu cách chọn ra một viên bi trong các viên bi ấy?",
+   "o": [
+    "$14.$",
+    "$24.$",
+    "$91.$",
+    "$48.$"
+   ],
+   "a": 0,
+   "hint": "Chọn một viên.",
+   "steps": [
+    "${8+6=14}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: nhân thành $48.$"
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn24",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Số hai chữ số đều lẻ",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Có bao nhiêu số tự nhiên có hai chữ số mà cả hai chữ số đó đều là số lẻ?",
+   "o": [
+    "$50.$",
+    "$25.$",
+    "$10.$",
+    "$20.$"
+   ],
+   "a": 1,
+   "hint": "Được lặp.",
+   "steps": [
+    "${5\\cdot5=25}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: bắt khác nhau ra $20.$"
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn25",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Số ba chữ số khác nhau chia hết cho 5",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Có bao nhiêu số tự nhiên có $3$ chữ số khác nhau và chia hết cho $5?$",
+   "o": [
+    "$128.$",
+    "$136.$",
+    "$144.$",
+    "$112.$"
+   ],
+   "a": 1,
+   "hint": "Tách tận cùng $0$ và tận cùng $5.$",
+   "steps": [
+    "Tận cùng $0{:}$ ${9\\cdot8=72};$ tận cùng $5{:}$ ${8\\cdot8=64};$ tổng $136.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: gộp hai trường hợp, quên chữ số đầu khác $0$ khi tận cùng $5$ ($144).$"
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn26",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Hoán vị phân công vị trí",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong kỳ thi THPT Quốc gia tại một điểm thi có $5$ sinh viên tình nguyện được phân công trực hướng dẫn thí sinh ở $5$ vị trí khác nhau. Yêu cầu mỗi vị trí có đúng $1$ sinh viên. Hỏi có bao nhiêu cách phân công vị trí trực cho $5$ người đó?",
+   "o": [
+    "$3125.$",
+    "$80.$",
+    "$120.$",
+    "$625.$"
+   ],
+   "a": 2,
+   "hint": "Hoán vị $5$ người.",
+   "steps": [
+    "${5!=120}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: ${5^5=3125}$ (cho phép trùng vị trí)."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn27",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Chỉnh hợp chọn màu",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Giả sử ta dùng $5$ màu để tô cho $3$ nước khác nhau trên bản đồ và không có màu nào được dùng hai lần. Số các cách để chọn những màu cần dùng là:",
+   "o": [
+    "$A_5^3.$",
+    "$8.$",
+    "$C_5^3.$",
+    "$5^3.$"
+   ],
+   "a": 0,
+   "hint": "Mỗi nước một màu khác nhau, các nước phân biệt nên có thứ tự.",
+   "steps": [
+    "$A_5^3.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: chọn $C_5^3$ vì đọc \"chọn màu\"."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn28",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Tổ hợp chọn 2 học sinh",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Lớp 10A có $20$ học sinh nam và $22$ học sinh nữ. Giáo viên chủ nhiệm cần chọn $2$ học sinh thi cắm hoa do Đoàn trường tổ chức. Hỏi có bao nhiêu cách chọn?",
+   "o": [
+    "$42.$",
+    "$861.$",
+    "$1722.$",
+    "$84.$"
+   ],
+   "a": 1,
+   "hint": "Chọn $2$ trong $42,$ không thứ tự.",
+   "steps": [
+    "${C_{42}^2=861}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: ${A_{42}^2=1722}.$"
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn29",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Chọn nhóm có nhóm trưởng, nhóm phó cố định",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Một lớp có $35$ học sinh có lớp trưởng là An và bí thư là Bình. Giáo viên cần chọn một nhóm $5$ bạn đại diện lớp tham gia một cuộc thi ở trường trong đó nhóm trưởng và nhóm phó được lấy từ hai bạn An và Bình, ba thành viên được lấy từ các học sinh còn lại của lớp. Hỏi giáo viên có bao nhiêu cách lập đội dự thi?",
+   "o": [
+    "$2!C_{33}^3.$",
+    "$2!A_{33}^3.$",
+    "$C_{33}^3.$",
+    "$A_{35}^5.$"
+   ],
+   "a": 0,
+   "hint": "Phân An, Bình vào hai chức: $2!;$ ba thành viên không chức: $C_{33}^3.$",
+   "steps": [
+    "$2!\\cdot C_{33}^3.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: B coi ba thành viên có thứ tự."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn30",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B25",
+   "tenDang": "Khai triển (x−1)⁴",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Khai triển biểu thức ${(x-1)^4},$ ta được kết quả là",
+   "o": [
+    "$x^4+4x^3+6x^2+4x+1.$",
+    "$x^4-4x^3+6x^2-4x+1.$",
+    "$x^4-4x^3-6x^2+4x-1.$",
+    "$x^4+4x^3-6x^2-4x+1.$"
+   ],
+   "a": 1,
+   "hint": "Dấu đan xen.",
+   "steps": [
+    "Hệ số $1;4;6;4;1,$ dấu $+,-,+,-,+.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: A quên dấu trừ."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn31",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B25",
+   "tenDang": "Hệ số x³ trong (1−2x)⁵",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Hệ số của $x^3$ trong khai triển biểu thức ${(1-2x)^5}$ là:",
+   "o": [
+    "$-80.$",
+    "$-20.$",
+    "$20.$",
+    "$80.$"
+   ],
+   "a": 0,
+   "hint": "$C_5^3(-2)^3.$",
+   "steps": [
+    "$10\\cdot(-8)=-80.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: quên dấu ($80)$ hoặc quên lũy thừa của $2$ ($-20,$ nhầm $C_5^3\\cdot(-2)).$"
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn32",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Không gian mẫu lấy liên tiếp hai quả",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Một hộp đựng $1$ quả bóng xanh $(X),$ $1$ quả bóng trắng $(T),$ $1$ quả bóng vàng $(V),$ các quả bóng có kích thước và khối lượng như nhau. Lấy ngẫu nhiên liên tiếp hai quả bóng. Không gian mẫu của phép thử đó là",
+   "o": [
+    "$Ω=\\{XX,TT,VV\\}.$",
+    "${Ω=\\{X,T,V\\}}.$",
+    "$Ω=\\{XX,XT,XV,TT,TV,$ $TX,VV,VT,VX\\}.$",
+    "$Ω=\\{XT,XV,TV,$ $TX,VT,VX\\}.$"
+   ],
+   "a": 3,
+   "hint": "Lấy liên tiếp không hoàn lại, có thứ tự, mỗi màu chỉ một quả.",
+   "steps": [
+    "${3\\cdot2=6}$ kết quả: D. Chọn **D**."
+   ],
+   "alt": "Bẫy: C có $XX,$ $TT,$ $VV$ là lấy có hoàn lại."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn33",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Liệt kê biến cố tổng hai lần gieo",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Gieo một con xúc sắc có $6$ mặt từ $1$ chấm đến $6$ chấm $2$ lần. Biến cố tổng kết quả hai lần gieo không quá $5$ là:",
+   "o": [
+    "$\\{(1;1);(1;2);(2;1);(1;3);$ $(3;1);(1;4);(4;1);(2;2);$ $(2;3);(3;2)\\}.$",
+    "$\\{(1;2);(2;1);(1;3);(3;1);$ $(1;4);(4;1);(2;3);(3;2)\\}.$",
+    "$\\{(1;1);(1;2);(1;3);(1;4);$ $(2;2);(2;3)\\}.$",
+    "$\\{(1;1);(1;2);(2;1);(1;3);$ $(3;1);(2;2)\\}.$"
+   ],
+   "a": 0,
+   "hint": "\"Không quá $5$\" là ${\\le5},$ có thứ tự.",
+   "steps": [
+    "Tổng $2{:}$ $1;$ tổng $3{:}$ $2;$ tổng $4{:}$ $3;$ tổng $5{:}$ $4;$ cộng $10$ kết quả. Chọn **A**."
+   ],
+   "alt": "Bẫy: D chỉ lấy tổng nhỏ hơn $5;$ C bỏ cặp đảo thứ tự."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn34",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B27",
+   "tenDang": "Xác suất cả 3 sách Toán",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trên giá sách có $4$ quyển sách Toán, $3$ quyển sách Vật lý, $2$ quyển sách Hoá học. Lấy ngẫu nhiên $3$ quyển sách trên kệ sách ấy. Tính xác suất để $3$ quyển được lấy ra đều là sách Toán.",
+   "o": [
+    "$\\dfrac27.$",
+    "$\\dfrac1{21}.$",
+    "$\\dfrac{37}{42}.$",
+    "$\\dfrac5{42}.$"
+   ],
+   "a": 1,
+   "hint": "${n(Ω)=C_9^3=84}.$",
+   "steps": [
+    "$P=\\dfrac{C_4^3}{84}=\\dfrac4{84}=\\dfrac1{21}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: dùng $A_4^3$ ở tử mà $C_9^3$ ở mẫu (không cùng cách đếm)."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tn35",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B27",
+   "tenDang": "Xác suất có ít nhất một trong hai bạn",
+   "mang": "Xác suất",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Một nhóm gồm $8$ học sinh trong đó có hai bạn Tài và Đức. Chọn ngẫu nhiên $3$ học sinh từ nhóm học sinh trên. Tính xác suất để trong $3$ học sinh được chọn phải có Tài hay có Đức (có thể có cả hai)?",
+   "o": [
+    "$\\dfrac38.$",
+    "$\\dfrac34.$",
+    "$\\dfrac9{14}.$",
+    "$\\dfrac{15}{28}.$"
+   ],
+   "a": 2,
+   "hint": "Biến cố đối: không có Tài, không có Đức.",
+   "steps": [
+    "$P=1-\\dfrac{C_6^3}{C_8^3}=1-\\dfrac{20}{56}=\\dfrac9{14}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: chỉ đếm trường hợp có đúng một bạn ($\\dfrac{30}{56}=\\dfrac{15}{28}).$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-10-nhs-2223-tl1",
+   "t": "tl",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Lấy bi cùng màu",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Một cái hộp chứa $6$ viên bi xanh, $5$ viên bi trắng, $4$ viên bi đỏ. Hỏi có bao nhiêu cách lấy $3$ viên bi từ hộp, sao cho các viên bi lấy ra cùng màu?",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$34$ cách",
+     "steps": [
+      "Ba viên xanh: ${C_6^3=20}$ cách.",
+      "Ba viên trắng: ${C_5^3=10}$ cách.",
+      "Ba viên đỏ: ${C_4^3=4}$ cách.",
+      "Theo quy tắc cộng: ${20+10+4=34}$ cách."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ba trường hợp rời nhau theo màu.",
+   "alt": "Bẫy: nhân các trường hợp thay vì cộng."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tl2",
+   "t": "tl",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Phương trình đường trung tuyến",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Trong hệ tọa độ $Oxy,$ cho tam giác $ABC$ có $A(1;1),$ $B(-4;7),$ $C(2;-1).$ Viết phương trình tổng quát của đường trung tuyến $AM$ của tam giác $ABC.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "${x+y-2=0}$",
+     "steps": [
+      "$M$ là trung điểm $BC{:}$ $M(-1;3).$",
+      "${\\overrightarrow{AM}=(-2;2)},$ cùng phương $(-1;1).$",
+      "Pháp tuyến ${\\vec n=(1;1)}.$",
+      "$AM:1(x-1)+1(y-1)=0\\Leftrightarrow x+y-2=0.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Trung tuyến đi qua đỉnh và trung điểm cạnh đối diện.",
+   "alt": "Bẫy: lấy trung điểm $AB$ hoặc dùng $\\overrightarrow{AM}$ làm pháp tuyến."
+  },
+  {
+   "id": "ck2-10-nhs-2223-tl3",
+   "t": "tl",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B17",
+   "tenDang": "Tập xác định R, hệ số a chứa tham số",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 0.5,
+   "q": "Tìm $m$ để hàm số $y=\\sqrt{(m-10)x^2-2(m-10)x+1}$ có tập xác định $\\mathbb{R}.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "${10\\le m\\le11}$",
+     "steps": [
+      "Cần $f(x)=(m-10)x^2-2(m-10)x+1\\ge0$ với mọi $x.$ Với ${m=10}{:}$ ${f(x)=1\\gt0},$ nhận.",
+      "Với ${m\\ne10}{:}$ cần ${m-10\\gt0}$ và $Δ'=(m-10)^2-(m-10)\\le0\\Leftrightarrow10\\lt m\\le11.$ Kết hợp: ${10\\le m\\le11}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Hệ số $a$ chứa tham số: xét riêng ${a=0}.$",
+   "alt": "Bẫy: quên trường hợp ${m=10},$ ra ${10\\lt m\\le11}.$"
+  },
+  {
+   "id": "ck2-10-nhs-2223-tl4",
+   "t": "tl",
+   "topic": "Xác suất",
+   "dang": "10B27",
+   "tenDang": "Xác suất số tám chữ số chia hết cho 25",
+   "mang": "Xác suất",
+   "muc": 4,
+   "thucTe": false,
+   "diem": 0.5,
+   "q": "Gọi $S$ là tập hợp tất cả các số tự nhiên có tám chữ số đôi một khác nhau. Chọn ngẫu nhiên một số từ $S.$ Tính xác suất để chọn được số tự nhiên chia hết cho $25.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "$P=\\dfrac{11}{324}$",
+     "steps": [
+      "$n(Ω)=9\\cdot A_9^7=1632960.$ Số chia hết cho $25$ có hai chữ số cuối là $25,$ $50$ hoặc $75$ ($00$ bị loại vì các chữ số khác nhau).",
+      "Đuôi $50{:}$ ${A_8^6=20160};$ đuôi $25$ hoặc $75{:}$ mỗi loại ${7\\cdot A_7^5=17640}.$ Tổng $55440,$ $P=\\dfrac{55440}{1632960}=\\dfrac{11}{324}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Đuôi có chữ số $0$ thì chữ số đầu không bị vướng; đuôi không có $0$ thì chữ số đầu phải khác $0.$",
+   "alt": "Bẫy: quên loại chữ số $0$ ở vị trí đầu khi đuôi là $25,$ $75.$"
+  }
+ ],
+ "luuY": "Phần tự luận: trường không công bố hướng dẫn chấm, đáp số và cách chia điểm là của lớp học."
+}
