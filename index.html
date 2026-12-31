@@ -1215,7 +1215,7 @@ function renderFeed(){
     <button class="btn" data-go="exams">Vào kỳ thi</button></div>
   <div class="loi">${LOI.map(l=>`<button class="card${l.rong?' rong':''}" ${l.go}><span class="bt" aria-hidden="true">${l.icon()}</span><span class="nm">${l.t}</span><span class="meta">${l.s}</span></button>`).join('')}</div>
   <div class="pc-box pc-side"><div data-ins="feed"></div>
-  <div class="card pc-tip"><div class="row">${BUDDY.replace('<svg','<svg style="width:34px;height:34px;flex:none"')}<div><div class="nm">Tớ nhắc cậu</div><div class="meta">Hôm nay</div></div></div>
+  <div class="card pc-tip"><div class="row">${BUDDY.replace('<svg','<svg style="width:34px;height:34px;flex:none"')}<div><div class="nm">Crush nhắc cậu</div><div class="meta">Hôm nay</div></div></div>
     <div class="tip">Muốn đi thi không sai ngu, thì khi học phải nghe Thầy Hoàng giảng và siêng làm BTVN thật cẩn thận</div></div></div>
   <div class="pc-box pc-posts">${POSTS.map(p=>`<div class="card post"><div class="row"><div class="av sm" style="background:${p.c}${p.a?';font-size:10px':''}">${p.a||initials(p.n)}</div><div><div class="nm">${p.n}</div><div class="meta">${p.t}</div></div></div>
     <p>${typeof p.x==='function'?p.x():p.x}</p>
