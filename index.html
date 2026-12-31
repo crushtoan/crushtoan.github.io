@@ -981,6 +981,13 @@ for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
  ['nghi-le-4','#b45309','Nghỉ lễ ngày 4 – Nguyên hàm thực tế','Nguyên hàm trong bài toán thực tế',60,11],
  ['nghi-le-5','#be123c','Nghỉ lễ ngày 5 – Đề tổng hợp','Đề tổng hợp theo cấu trúc thi tốt nghiệp THPT',90,22]
 ].forEach(([id,color,title,sub,min,n])=>EXAMS.push({id, kind:'qg', grade:12, ki:2, color, title, sub, min, n, file:`/de/${id}.json`, qs:[]}));
+/* Bộ đề dạng mới: 100 câu tự soạn theo các kiểu câu trước đây kho đề còn thiếu (tối ưu nhiều bước, truy hồi xác suất, mực nước, đếm trên lưới…). */
+[['thpt-moi-1','qg','#1d4ed8','THPT – Dạng mới, đề số 1','22 câu đủ 3 phần, nhiều câu vận dụng thực tế',90,22],
+ ['thpt-moi-2','qg','#0f766e','THPT – Dạng mới, đề số 2','22 câu đủ 3 phần, nhiều câu vận dụng thực tế',90,22],
+ ['tsa-moi-1','tsa','#7c3aed','TSA – Dạng mới','Tư duy Toán học, 20 câu, 30 phút',30,20],
+ ['hsa-moi-1','hsa','#b45309','HSA – Dạng mới','Toán học và xử lí số liệu, 20 câu, 30 phút',30,20],
+ ['vact-moi-1','vact','#be123c','V-ACT – Dạng mới','Phần Toán học, 16 câu, 20 phút',20,16]
+].forEach(([id,kind,color,title,sub,min,n])=>EXAMS.push({id, kind, grade:12, ki:2, color, title, sub, min, n, file:`/de/${id}.json`, qs:[]}));
 /* Đề vào 10 chính thức: tự luận cả đề, học sinh nộp ảnh bài làm để AI chấm (xem "Đề vào 10" bên dưới). */
 [['2627','2026–2027','#0f766e'],['2526','2025–2026','#7c3aed']].forEach(([nam,ten,color])=>EXAMS.push({id:`ts10-dn-${nam}`, kind:'ts10', grade:10, color, title:`Tuyển sinh 10 Đà Nẵng chính thức năm học ${ten}`, sub:'Đề chính thức môn Toán, tự luận, nộp ảnh cho AI chấm', min:120, n:6, file:`/de/ts10-dn-${nam}.json`, qs:[]}));
 const soCau = e => e.qs.length || e.n;
@@ -1153,14 +1160,14 @@ const streak = () => { const days = new Set(history.map(h=>new Date(h.at).toDate
 const CATS = [
  {k:'thpt', icon:'🎓', t:'THPT', s:'Luyện đề thi tốt nghiệp THPT', subs:[
    {t:'5 ngày nghỉ lễ cùng Toán', s:'Lớp 12: ôn HK1 và nguyên hàm, câu nào cũng có bẫy', mm:1, items:[1,2,3,4,5].map(k=>({exam:`nghi-le-${k}`}))},
-   {t:'Đề luyện theo cấu trúc BGD', s:'Đủ 3 phần: trắc nghiệm, đúng/sai, trả lời ngắn', items:[{exam:'tn25'},{t:'THPT QG – Đề luyện số 2', m:'22 câu · 90 phút'}]},
+   {t:'Đề luyện theo cấu trúc BGD', s:'Đủ 3 phần: trắc nghiệm, đúng/sai, trả lời ngắn', items:[{exam:'tn25'},{exam:'thpt-moi-1'},{exam:'thpt-moi-2'},{t:'THPT QG – Đề luyện số 2', m:'22 câu · 90 phút'}]},
    {t:'Đề thi chính thức các năm', s:'Đề tốt nghiệp THPT các năm trước', items:[{exam:'tn2026-l2'},{exam:'tn2026'},{exam:'tn2025'},{t:'Đề minh họa của Bộ', m:'90 phút'}]},
    {t:'Luyện theo chuyên đề', s:'Ôn từng phần hay gặp trong đề thi', items:[{t:'Ứng dụng đạo hàm, khảo sát hàm số'},{t:'Nguyên hàm – tích phân'},{t:'Hình học Oxyz'},{t:'Xác suất – thống kê'}]}
  ]},
  {k:'dgnl', icon:'🧠', t:'ĐGNL', s:'Luyện đề Đánh giá năng lực', subs:[
-   {t:'HSA – ĐHQG Hà Nội', s:'Phần Toán học và xử lí số liệu', items:[1,2,3,4,5].map(k=>({exam:`hsa-de${k}`}))},
-   {t:'V-ACT – ĐHQG TP.HCM', s:'Phần Toán học', items:[1,2,3,4,5,6].map(k=>({exam:`vact${k}`}))},
-   {t:'TSA – ĐH Bách khoa Hà Nội', s:'Đánh giá tư duy, phần Toán', items:[1,2,3,4,5].map(k=>({exam:`tsa${k}`}))}
+   {t:'HSA – ĐHQG Hà Nội', s:'Phần Toán học và xử lí số liệu', items:[...[1,2,3,4,5].map(k=>({exam:`hsa-de${k}`})),{exam:'hsa-moi-1'}]},
+   {t:'V-ACT – ĐHQG TP.HCM', s:'Phần Toán học', items:[...[1,2,3,4,5,6].map(k=>({exam:`vact${k}`})),{exam:'vact-moi-1'}]},
+   {t:'TSA – ĐH Bách khoa Hà Nội', s:'Đánh giá tư duy, phần Toán', items:[...[1,2,3,4,5].map(k=>({exam:`tsa${k}`})),{exam:'tsa-moi-1'}]}
  ]},
  {k:'ts10', icon:'💡', t:'Tuyển sinh 10', s:'Luyện đề tuyển sinh lớp 10', subs:[
    {t:'Đà Nẵng', s:'Em lấy giấy ra trình bày tự luận như thi thật, rồi chụp ảnh lại nộp cho hệ thống chấm tự động nhé', items:[{exam:'ts10-dn-2627'},{exam:'ts10-dn-2526'}]},
