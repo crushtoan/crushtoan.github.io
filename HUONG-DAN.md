@@ -296,7 +296,7 @@ Máy tính cầm tay của lớp thầy Minh Hoàng, chạy ngay trong web và c
 - 13 chế độ trong MENU: phép tính thường, số phức, hệ đếm, ma trận, vectơ, thống kê, số học (tập hợp, thừa số nguyên tố, ƯCLN, BCNN), bảng giá trị, phương trình và hệ, bất phương trình, đúng/sai, tỉ lệ thức, hình học. Tên và thứ tự ở `TEN_CHE`, việc mỗi chế độ làm ở `MO` trong `may.js`.
 - Bảng phím ở `P` trong `may.js`: mỗi dòng là chữ trên phím, chữ SHIFT, chữ ALPHA rồi việc phải làm.
 - Chữ trên màn hình toàn tiếng Việt, không có mục chọn ngôn ngữ. Tên hàm trong mã giữ như máy mẫu (`PointA`, `Det(`…), chỗ đổi sang tiếng Việt là bảng `VIET` trong `may.js`. Chữ in trên phím giữ như máy thật để học sinh nhận ra phím.
-- Vỏ máy xanh dương, vàng, bạc là kiểu riêng; đừng chỉnh lại cho giống vỏ máy của hãng. Màu ở đầu `may.css`.
+- Vỏ máy xanh dương pastel, phím cam đào là kiểu riêng; đừng chỉnh lại cho giống vỏ máy của hãng. Màu ở đầu `may.css`.
 - Khác máy thật: chạm được vào màn hình để chọn, và gõ được bằng bàn phím máy tính.
 - Chữ trên màn hình là IBM Plex Mono (giấy phép OFL). Thêm hay bớt tệp trong `may-tinh/` thì sửa `ASSETS` và tăng `VERSION` trong `sw.js`.
 - Cài đặt, biến nhớ và các phép tính gần đây nằm trên máy của em (`localStorage`, tên `mh10b` và `mh10bdl`).
