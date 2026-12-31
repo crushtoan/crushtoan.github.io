@@ -1,0 +1,464 @@
+{
+ "id": "vact-moi-1",
+ "kind": "vact",
+ "grade": 12,
+ "ki": 2,
+ "color": "#be123c",
+ "title": "V-ACT – Dạng mới",
+ "sub": "Phần Toán học, 16 câu, 20 phút",
+ "min": 20,
+ "n": 16,
+ "qs": [
+  {
+   "id": "vact-moi-1-tn1",
+   "t": "mc",
+   "topic": "Đại số tổng hợp",
+   "dang": "LV1",
+   "tenDang": "Giá cân bằng thay đổi khi có thuế",
+   "mang": "Phương trình – bất phương trình",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Trên thị trường gạo, người mua chịu giá $p=40-q$ (nghìn đồng/kg) và người bán đòi giá $p=10+2q$ (nghìn đồng/kg), với $q$ (tấn) là lượng gạo giao dịch. Nhà nước thu của người bán 6 nghìn đồng cho mỗi kilôgam nên giá người bán đòi tăng thêm 6. Giá người mua phải trả tăng bao nhiêu nghìn đồng/kg?",
+   "o": [
+    "3",
+    "6",
+    "2",
+    "4"
+   ],
+   "a": 2,
+   "hint": "Tìm giá cân bằng trước và sau khi có thuế.",
+   "steps": [
+    "Trước thuế: $40-q=10+2q$ nên $q=10$, $p=30$.",
+    "Sau thuế: $40-q=16+2q$ nên $q=8$, $p=32$.",
+    "Giá người mua phải trả tăng 2 nghìn đồng/kg. Chọn **C**."
+   ],
+   "alt": "Thuế 6 nghìn đồng nhưng người mua chỉ chịu thêm 2 nghìn, người bán chịu 4 nghìn còn lại."
+  },
+  {
+   "id": "vact-moi-1-tn2",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML4",
+   "tenDang": "Nhiều loa giống nhau và mức âm",
+   "mang": "Mũ – logarit",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Mức cường độ âm được tính theo công thức $L=10\\log\\dfrac I{I_0}$ (dB), trong đó $I$ là cường độ âm, $I_0$ là hằng số. Một chiếc loa tạo ra tại vị trí $M$ mức cường độ âm 70 dB. Cần bao nhiêu chiếc loa giống như vậy, đặt cùng một chỗ, để mức cường độ âm tại $M$ là 80 dB? (Cường độ âm của các loa được cộng lại.)",
+   "o": [
+    "10",
+    "100",
+    "2",
+    "8"
+   ],
+   "a": 0,
+   "hint": "Có $n$ loa thì $I$ được nhân với $n$, còn $L$ thay đổi thế nào?",
+   "steps": [
+    "Với $n$ loa: $L=10\\log\\dfrac{nI}{I_0}=10\\log n+70$.",
+    "$10\\log n+70=80$ nên $\\log n=1$, $n=10$. Chọn **A**."
+   ],
+   "alt": "Hai loa chỉ đưa mức âm lên khoảng 73 dB. Mức âm không cộng trực tiếp, cường độ mới cộng."
+  },
+  {
+   "id": "vact-moi-1-tn3",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "LG3",
+   "tenDang": "Đo chiều cao tháp bằng ba góc nâng",
+   "mang": "Lượng giác – hệ thức lượng",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Ba điểm $A,B,C$ thẳng hàng trên mặt đất phẳng, $B$ là trung điểm của $AC$ và $AB=BC=50$ m. Từ $A,B,C$ nhìn lên đỉnh một ngọn tháp thẳng đứng với các góc nâng lần lượt là $30^\\circ,45^\\circ,45^\\circ$. Bỏ qua chiều cao của mắt, chiều cao của tháp bằng",
+   "o": [
+    "25 m",
+    "50 m",
+    "$25\\sqrt3$ m",
+    "$50\\sqrt3$ m"
+   ],
+   "a": 1,
+   "hint": "Gọi $h$ là chiều cao tháp, tính khoảng cách từ chân tháp đến ba điểm theo $h$ rồi dùng công thức đường trung tuyến.",
+   "steps": [
+    "Gọi $O$ là chân tháp, $h$ là chiều cao: $OA=h\\cot30^\\circ=h\\sqrt3$, $OB=OC=h$.",
+    "$OB$ là đường trung tuyến của tam giác $OAC$: $OA^2+OC^2=2OB^2+\\dfrac{AC^2}2$.",
+    "$3h^2+h^2=2h^2+\\dfrac{100^2}2$ nên $h^2=2500$, $h=50$ (m). Chọn **B**."
+   ],
+   "alt": "Chân tháp $O$ không nằm trên đường thẳng $AC$, đừng vẽ mọi thứ trong một mặt phẳng thẳng đứng."
+  },
+  {
+   "id": "vact-moi-1-tn4",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "TP4",
+   "tenDang": "Lượng nước nhiều nhất trong bể",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một bể đang có 10 lít nước. Nước chảy vào bể với tốc độ không đổi 12 lít/phút và chảy ra với tốc độ $2t$ lít/phút, trong đó $t$ (phút) là thời gian tính từ lúc đầu. Trong quá trình đó, lượng nước trong bể nhiều nhất là bao nhiêu lít?",
+   "o": [
+    "22",
+    "82",
+    "36",
+    "46"
+   ],
+   "a": 3,
+   "hint": "Nước trong bể còn tăng khi tốc độ chảy vào lớn hơn tốc độ chảy ra.",
+   "steps": [
+    "Lượng nước tăng khi $12\\gt2t$, tức là $t\\lt6$, sau đó giảm. Vậy nhiều nhất lúc $t=6$.",
+    "$V(6)=10+\\displaystyle\\int_0^6(12-2t)\\,dt=10+\\left(12t-t^2\\right)\\Big|_0^6=10+36=46$ (lít). Chọn **D**."
+   ],
+   "alt": "36 là phần tăng thêm, quên 10 lít có sẵn. 82 là quên phần nước chảy ra."
+  },
+  {
+   "id": "vact-moi-1-tn5",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS4",
+   "tenDang": "Đếm tiệm cận khi tử có căn và mẫu có nghiệm trùng",
+   "mang": "Tiệm cận",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Đồ thị hàm số $y=\\dfrac{\\sqrt{x+3}-2}{x^2-1}$ có tất cả bao nhiêu đường tiệm cận đứng và tiệm cận ngang?",
+   "o": [
+    "1",
+    "4",
+    "3",
+    "2"
+   ],
+   "a": 3,
+   "hint": "Mẫu bằng 0 tại $x=1$ và $x=-1$. Tử bằng bao nhiêu tại hai điểm đó?",
+   "steps": [
+    "Tập xác định: $x\\ge-3$, $x\\ne\\pm1$. Khi $x\\to+\\infty$ thì $y\\to0$ nên có tiệm cận ngang $y=0$.",
+    "Với $x\\ne1$: $y=\\dfrac{x-1}{(x-1)(x+1)(\\sqrt{x+3}+2)}=\\dfrac1{(x+1)(\\sqrt{x+3}+2)}$.",
+    "Khi $x\\to1$ thì $y\\to\\dfrac18$ nên $x=1$ không là tiệm cận đứng. Khi $x\\to-1^+$ thì $y\\to+\\infty$ nên $x=-1$ là tiệm cận đứng.",
+    "Có tất cả 2 đường tiệm cận. Chọn **D**."
+   ],
+   "alt": "Mẫu bằng 0 chưa đủ để có tiệm cận đứng, phải xem tử có bằng 0 cùng lúc không."
+  },
+  {
+   "id": "vact-moi-1-tn6",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "TP3",
+   "tenDang": "Chiếc lá giữa parabol và ảnh đối xứng qua y = x",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một chiếc lá trang trí được giới hạn bởi parabol $y=\\dfrac{x^2}4$ và ảnh đối xứng của parabol đó qua đường thẳng $y=x$ (phần tô màu trong hình vẽ). Diện tích chiếc lá bằng",
+   "fig": "<svg viewBox=\"0 0 280 250\" width=\"280\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M69.2 195.8 L71.4 179.2 L73.7 172.3 L75.9 167.0 L78.2 162.6 L80.4 158.6 L82.7 155.1 L84.9 151.8 L87.2 148.8 L89.4 145.9 L91.7 143.3 L93.9 140.7 L96.2 138.2 L98.4 135.9 L100.7 133.6 L102.9 131.4 L105.2 129.3 L107.4 127.3 L109.7 125.3 L111.9 123.4 L114.2 121.5 L116.4 119.6 L118.6 117.9 L120.9 116.1 L123.1 114.4 L125.4 112.7 L127.6 111.1 L129.9 109.4 L132.1 107.9 L134.4 106.3 L136.6 104.8 L138.9 103.3 L141.1 101.8 L143.4 100.3 L145.6 98.9 L147.9 97.5 L150.1 96.1 L152.4 94.7 L154.6 93.4 L156.9 92.0 L159.1 90.7 L161.4 89.4 L163.6 88.1 L165.8 86.8 L168.1 85.6 L170.3 84.3 L172.6 83.1 L174.8 81.9 L177.1 80.7 L179.3 79.5 L181.6 78.3 L183.8 77.1 L186.1 76.0 L188.3 74.8 L190.6 73.7 L192.8 72.5 L195.1 71.4 L197.3 70.3 L199.6 69.2 L201.8 68.1 L204.1 67.1 L204.1 67.1 L201.8 71.3 L199.6 75.5 L197.3 79.6 L195.1 83.7 L192.8 87.6 L190.6 91.5 L188.3 95.4 L186.1 99.1 L183.8 102.8 L181.6 106.4 L179.3 109.9 L177.1 113.4 L174.8 116.8 L172.6 120.1 L170.3 123.4 L168.1 126.6 L165.8 129.7 L163.6 132.7 L161.4 135.7 L159.1 138.6 L156.9 141.4 L154.6 144.2 L152.4 146.9 L150.1 149.5 L147.9 152.0 L145.6 154.5 L143.4 156.9 L141.1 159.2 L138.9 161.4 L136.6 163.6 L134.4 165.7 L132.1 167.8 L129.9 169.7 L127.6 171.6 L125.4 173.5 L123.1 175.2 L120.9 176.9 L118.6 178.5 L116.4 180.0 L114.2 181.5 L111.9 182.9 L109.7 184.2 L107.4 185.5 L105.2 186.7 L102.9 187.8 L100.7 188.8 L98.4 189.8 L96.2 190.7 L93.9 191.5 L91.7 192.2 L89.4 192.9 L87.2 193.5 L84.9 194.1 L82.7 194.5 L80.4 194.9 L78.2 195.2 L75.9 195.5 L73.7 195.7 L71.4 195.8 L69.2 195.8Z\" fill=\"rgba(36,83,216,.18)\" stroke=\"none\" stroke-width=\"0\"/><line x1=\"22.0\" y1=\"195.8\" x2=\"258.0\" y2=\"195.8\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"69.2\" y1=\"228.0\" x2=\"69.2\" y2=\"22.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M251.0 191.8 L258.0 195.8 L251.0 199.8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M65.2 29.0 L69.2 22.0 L73.2 29.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"256.0\" y=\"212.8\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">x</text><text x=\"57.2\" y=\"32.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">y</text><text x=\"60.2\" y=\"210.8\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">O</text><line x1=\"204.1\" y1=\"195.8\" x2=\"204.1\" y2=\"67.1\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"69.2\" y1=\"67.1\" x2=\"204.1\" y2=\"67.1\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M28.7 184.2 L30.4 185.1 L32.0 186.0 L33.6 186.9 L35.3 187.7 L36.9 188.4 L38.5 189.1 L40.1 189.8 L41.8 190.5 L43.4 191.1 L45.0 191.7 L46.7 192.2 L48.3 192.7 L49.9 193.2 L51.6 193.6 L53.2 194.0 L54.8 194.3 L56.4 194.7 L58.1 194.9 L59.7 195.2 L61.3 195.4 L63.0 195.5 L64.6 195.7 L66.2 195.7 L67.9 195.8 L69.5 195.8 L71.1 195.8 L72.7 195.7 L74.4 195.6 L76.0 195.5 L77.6 195.3 L79.3 195.1 L80.9 194.8 L82.5 194.6 L84.1 194.2 L85.8 193.9 L87.4 193.5 L89.0 193.0 L90.7 192.6 L92.3 192.0 L93.9 191.5 L95.6 190.9 L97.2 190.3 L98.8 189.6 L100.4 188.9 L102.1 188.2 L103.7 187.4 L105.3 186.6 L107.0 185.7 L108.6 184.8 L110.2 183.9 L111.8 182.9 L113.5 181.9 L115.1 180.9 L116.7 179.8 L118.4 178.7 L120.0 177.5 L121.6 176.4 L123.3 175.1 L124.9 173.9 L126.5 172.6 L128.1 171.2 L129.8 169.8 L131.4 168.4 L133.0 167.0 L134.7 165.5 L136.3 163.9 L137.9 162.4 L139.6 160.8 L141.2 159.1 L142.8 157.5 L144.4 155.7 L146.1 154.0 L147.7 152.2 L149.3 150.4 L151.0 148.5 L152.6 146.6 L154.2 144.6 L155.8 142.7 L157.5 140.6 L159.1 138.6 L160.7 136.5 L162.4 134.4 L164.0 132.2 L165.6 130.0 L167.3 127.7 L168.9 125.5 L170.5 123.1 L172.1 120.8 L173.8 118.4 L175.4 116.0 L177.0 113.5 L178.7 111.0 L180.3 108.4 L181.9 105.9 L183.5 103.2 L185.2 100.6 L186.8 97.9 L188.4 95.2 L190.1 92.4 L191.7 89.6 L193.3 86.7 L195.0 83.9 L196.6 80.9 L198.2 78.0 L199.8 75.0 L201.5 72.0 L203.1 68.9 L204.7 65.8 L206.4 62.6 L208.0 59.4 L209.6 56.2 L211.2 53.0 L212.9 49.7 L214.5 46.3 L216.1 43.0 L217.8 39.6 L219.4 36.1 L221.0 32.6 L222.7 29.1 L224.3 25.5\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M69.2 195.8 L70.7 182.4 L72.1 176.9 L73.6 172.6 L75.0 169.0 L76.5 165.8 L78.0 163.0 L79.4 160.4 L80.9 157.9 L82.3 155.6 L83.8 153.4 L85.3 151.4 L86.7 149.4 L88.2 147.5 L89.7 145.7 L91.1 143.9 L92.6 142.2 L94.0 140.6 L95.5 139.0 L97.0 137.4 L98.4 135.9 L99.9 134.4 L101.3 133.0 L102.8 131.5 L104.3 130.2 L105.7 128.8 L107.2 127.5 L108.6 126.2 L110.1 124.9 L111.6 123.6 L113.0 122.4 L114.5 121.2 L116.0 120.0 L117.4 118.8 L118.9 117.7 L120.3 116.5 L121.8 115.4 L123.3 114.3 L124.7 113.2 L126.2 112.1 L127.6 111.1 L129.1 110.0 L130.6 109.0 L132.0 107.9 L133.5 106.9 L134.9 105.9 L136.4 104.9 L137.9 103.9 L139.3 103.0 L140.8 102.0 L142.2 101.1 L143.7 100.1 L145.2 99.2 L146.6 98.3 L148.1 97.3 L149.6 96.4 L151.0 95.5 L152.5 94.6 L153.9 93.8 L155.4 92.9 L156.9 92.0 L158.3 91.1 L159.8 90.3 L161.2 89.4 L162.7 88.6 L164.2 87.8 L165.6 86.9 L167.1 86.1 L168.5 85.3 L170.0 84.5 L171.5 83.7 L172.9 82.9 L174.4 82.1 L175.8 81.3 L177.3 80.5 L178.8 79.8 L180.2 79.0 L181.7 78.2 L183.2 77.5 L184.6 76.7 L186.1 76.0 L187.5 75.2 L189.0 74.5 L190.5 73.7 L191.9 73.0 L193.4 72.3 L194.8 71.5 L196.3 70.8 L197.8 70.1 L199.2 69.4 L200.7 68.7 L202.1 68.0 L203.6 67.3 L205.1 66.6 L206.5 65.9 L208.0 65.2 L209.5 64.5 L210.9 63.8 L212.4 63.2 L213.8 62.5 L215.3 61.8 L216.8 61.1 L218.2 60.5 L219.7 59.8 L221.1 59.2 L222.6 58.5 L224.1 57.8 L225.5 57.2 L227.0 56.5 L228.4 55.9 L229.9 55.3 L231.4 54.6 L232.8 54.0 L234.3 53.4 L235.7 52.7 L237.2 52.1 L238.7 51.5 L240.1 50.9 L241.6 50.2 L243.1 49.6 L244.5 49.0\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"204.1\" y1=\"192.8\" x2=\"204.1\" y2=\"198.8\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"204.1\" y=\"212.8\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text><line x1=\"66.2\" y1=\"67.1\" x2=\"72.2\" y2=\"67.1\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"62.2\" y=\"72.1\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text></svg>",
+   "figAlt": "Phần mặt phẳng giữa parabol y = x²/4 và ảnh đối xứng của nó qua đường thẳng y = x, từ gốc O đến điểm có toạ độ (4; 4).",
+   "o": [
+    "$8$",
+    "$\\dfrac83$",
+    "$\\dfrac{16}3$",
+    "$\\dfrac{32}3$"
+   ],
+   "a": 2,
+   "hint": "Đường thẳng $y=x$ chia chiếc lá thành hai nửa bằng nhau.",
+   "steps": [
+    "Parabol cắt đường thẳng $y=x$ khi $\\dfrac{x^2}4=x$, tức là $x=0$ hoặc $x=4$.",
+    "Nửa chiếc lá nằm giữa $y=x$ và $y=\\dfrac{x^2}4$: $\\displaystyle\\int_0^4\\left(x-\\dfrac{x^2}4\\right)dx=8-\\dfrac{16}3=\\dfrac83$.",
+    "Cả chiếc lá: $2\\cdot\\dfrac83=\\dfrac{16}3$. Chọn **C**."
+   ],
+   "alt": "$\\dfrac83$ mới là một nửa chiếc lá."
+  },
+  {
+   "id": "vact-moi-1-tn7",
+   "t": "mc",
+   "topic": "Quy hoạch tuyến tính",
+   "dang": "QH1",
+   "tenDang": "Lập hệ điều kiện từ bảng nguyên liệu",
+   "mang": "Quy hoạch tuyến tính",
+   "muc": 1,
+   "thucTe": true,
+   "nhom": [
+    7,
+    8
+   ],
+   "chung": "Một tiệm hoa làm $x$ bó loại lớn và $y$ bó loại nhỏ. Mỗi bó loại lớn cần 3 bông hồng và 2 bông cúc, lãi 4 chục nghìn đồng. Mỗi bó loại nhỏ cần 2 bông hồng và 5 bông cúc, lãi 5 chục nghìn đồng. Tiệm có 25 bông hồng và 34 bông cúc.",
+   "q": "Ngoài điều kiện $x,y\\in\\mathbb N$, hệ điều kiện của $x,y$ là",
+   "o": [
+    "$\\begin{cases}3x+2y\\le34\\\\2x+5y\\le25\\end{cases}$",
+    "$\\begin{cases}3x+2y\\le25\\\\2x+5y\\le34\\end{cases}$",
+    "$\\begin{cases}2x+3y\\le25\\\\5x+2y\\le34\\end{cases}$",
+    "$\\begin{cases}3x+2y\\ge25\\\\2x+5y\\ge34\\end{cases}$"
+   ],
+   "a": 1,
+   "hint": "Viết riêng số bông hồng và số bông cúc cần dùng.",
+   "steps": [
+    "Số bông hồng: $3x+2y$, không quá 25.",
+    "Số bông cúc: $2x+5y$, không quá 34. Chọn **B**."
+   ],
+   "alt": "Mỗi bất phương trình ứng với một loại hoa, không phải một loại bó."
+  },
+  {
+   "id": "vact-moi-1-tn8",
+   "t": "mc",
+   "topic": "Quy hoạch tuyến tính",
+   "dang": "QH2",
+   "tenDang": "Lãi lớn nhất khi số bó là số nguyên",
+   "mang": "Quy hoạch tuyến tính",
+   "muc": 3,
+   "thucTe": true,
+   "nhom": [
+    7,
+    8
+   ],
+   "chung": "Một tiệm hoa làm $x$ bó loại lớn và $y$ bó loại nhỏ. Mỗi bó loại lớn cần 3 bông hồng và 2 bông cúc, lãi 4 chục nghìn đồng. Mỗi bó loại nhỏ cần 2 bông hồng và 5 bông cúc, lãi 5 chục nghìn đồng. Tiệm có 25 bông hồng và 34 bông cúc.",
+   "q": "Số tiền lãi nhiều nhất tiệm có thể thu được là bao nhiêu chục nghìn đồng?",
+   "o": [
+    "40",
+    "41",
+    "44",
+    "42"
+   ],
+   "a": 1,
+   "hint": "Đỉnh của miền nghiệm không nguyên. Thử từng giá trị của $y$.",
+   "steps": [
+    "Lãi $F=4x+5y$. Với mỗi $y$, lấy $x$ lớn nhất thoả mãn cả hai điều kiện.",
+    "$y=6$: $x=2$, $F=38$. $y=5$: $x=4$, $F=41$. $y=4$: $x=5$, $F=40$. $y=3$: $x=6$, $F=39$. $y=2$: $x=7$, $F=38$.",
+    "Các giá trị $y$ còn lại cho $F$ nhỏ hơn 38. Lãi nhiều nhất là 41 khi $x=4$, $y=5$. Chọn **B**."
+   ],
+   "alt": "Tại đỉnh $\\left(\\dfrac{57}{11};\\dfrac{52}{11}\\right)$ thì $F\\approx44{,}4$ nhưng không làm được nửa bó hoa. Làm tròn xuống $(5;4)$ chỉ được 40."
+  },
+  {
+   "id": "vact-moi-1-tn9",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "OZ5",
+   "tenDang": "Hai máy bay lại cách nhau như lúc đầu",
+   "mang": "Hình học Oxyz",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    9,
+    10
+   ],
+   "chung": "Trong không gian $Oxyz$ (đơn vị: km), lúc đầu máy bay thứ nhất ở $A(0;0;1)$ và bay theo hướng của vectơ $\\vec i=(1;0;0)$ với tốc độ 4 km/phút; máy bay thứ hai ở $B(25;0;1)$ và bay theo hướng của vectơ $\\vec j=(0;1;0)$ với tốc độ 3 km/phút. Hai máy bay bay thẳng, giữ nguyên tốc độ.",
+   "q": "Sau bao nhiêu phút thì hai máy bay lại cách nhau 25 km như lúc đầu?",
+   "o": [
+    "6,25",
+    "4",
+    "8",
+    "7"
+   ],
+   "a": 2,
+   "hint": "Viết toạ độ của hai máy bay sau $t$ phút.",
+   "steps": [
+    "Sau $t$ phút, hai máy bay ở $(4t;0;1)$ và $(25;3t;1)$.",
+    "Khoảng cách $d^2=(25-4t)^2+(3t)^2=25t^2-200t+625$.",
+    "$d=25$ khi $25t^2-200t=0$, tức là $t=0$ hoặc $t=8$. Chọn **C**."
+   ],
+   "alt": "6,25 là lúc máy bay thứ nhất bay đến đúng vị trí $B$ ban đầu, không liên quan đến yêu cầu của đề."
+  },
+  {
+   "id": "vact-moi-1-tn10",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "OZ5",
+   "tenDang": "Khoảng cách nhỏ nhất giữa hai máy bay",
+   "mang": "Hình học Oxyz",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    9,
+    10
+   ],
+   "chung": "Trong không gian $Oxyz$ (đơn vị: km), lúc đầu máy bay thứ nhất ở $A(0;0;1)$ và bay theo hướng của vectơ $\\vec i=(1;0;0)$ với tốc độ 4 km/phút; máy bay thứ hai ở $B(25;0;1)$ và bay theo hướng của vectơ $\\vec j=(0;1;0)$ với tốc độ 3 km/phút. Hai máy bay bay thẳng, giữ nguyên tốc độ.",
+   "q": "Khoảng cách nhỏ nhất giữa hai máy bay là bao nhiêu kilômét?",
+   "o": [
+    "20",
+    "15",
+    "9",
+    "12"
+   ],
+   "a": 1,
+   "hint": "Tìm giá trị nhỏ nhất của $d^2$, là hàm bậc hai của $t$.",
+   "steps": [
+    "$d^2=25t^2-200t+625=25(t-4)^2+225$.",
+    "$d$ nhỏ nhất bằng $\\sqrt{225}=15$ (km) khi $t=4$ (phút). Chọn **B**."
+   ],
+   "alt": "Hai đường bay cắt nhau tại $B$ nhưng hai máy bay đến đó vào hai thời điểm khác nhau. Khoảng cách giữa hai vật khác khoảng cách giữa hai đường."
+  },
+  {
+   "id": "vact-moi-1-tn11",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "HK1",
+   "tenDang": "Quan hệ vuông góc sau khi gấp",
+   "mang": "Hình học không gian",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    11,
+    13
+   ],
+   "chung": "Cho tấm bìa hình vuông $ABCD$ cạnh 6 cm. Gọi $M$, $N$ lần lượt là trung điểm của $BC$, $CD$. Gấp tấm bìa theo các đoạn $AM$, $AN$, $MN$ sao cho ba điểm $B,C,D$ trùng nhau tại một điểm $P$, được khối tứ diện $PAMN$.",
+   "chungFig": "<svg viewBox=\"0 0 230 225\" width=\"230\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35.0 25.0 L205.0 25.0 L205.0 195.0 L35.0 195.0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"35.0\" y1=\"195.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"35.0\" y1=\"195.0\" x2=\"120.0\" y2=\"25.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"120.0\" y1=\"25.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"24.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">A</text><text x=\"24.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">B</text><text x=\"216.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">C</text><text x=\"216.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">D</text><text x=\"120.0\" y=\"17.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">M</text><text x=\"217.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">N</text></svg>",
+   "chungFigAlt": "Hình vuông ABCD, A ở góc dưới bên trái, B góc trên bên trái, C góc trên bên phải, D góc dưới bên phải. M là trung điểm BC, N là trung điểm CD, các đoạn AM, AN, MN vẽ nét đứt.",
+   "q": "Khẳng định nào dưới đây đúng?",
+   "o": [
+    "$AM\\perp(PMN)$",
+    "$PM\\perp(AMN)$",
+    "$PA\\perp(AMN)$",
+    "$PA\\perp(PMN)$"
+   ],
+   "a": 3,
+   "hint": "Các góc vuông tại $B,C,D$ của tấm bìa trở thành góc nào của tứ diện?",
+   "steps": [
+    "Góc vuông tại $B$ thành $\\widehat{APM}=90^\\circ$, góc vuông tại $D$ thành $\\widehat{APN}=90^\\circ$.",
+    "$PA\\perp PM$ và $PA\\perp PN$ nên $PA\\perp(PMN)$. Chọn **D**."
+   ],
+   "alt": "Khi gấp giấy, các góc và độ dài nằm trọn trong một mảnh thì không đổi."
+  },
+  {
+   "id": "vact-moi-1-tn12",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "HK4",
+   "tenDang": "Thể tích tứ diện tạo bởi giấy gấp",
+   "mang": "Hình học không gian",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    11,
+    13
+   ],
+   "chung": "Cho tấm bìa hình vuông $ABCD$ cạnh 6 cm. Gọi $M$, $N$ lần lượt là trung điểm của $BC$, $CD$. Gấp tấm bìa theo các đoạn $AM$, $AN$, $MN$ sao cho ba điểm $B,C,D$ trùng nhau tại một điểm $P$, được khối tứ diện $PAMN$.",
+   "chungFig": "<svg viewBox=\"0 0 230 225\" width=\"230\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35.0 25.0 L205.0 25.0 L205.0 195.0 L35.0 195.0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"35.0\" y1=\"195.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"35.0\" y1=\"195.0\" x2=\"120.0\" y2=\"25.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"120.0\" y1=\"25.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"24.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">A</text><text x=\"24.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">B</text><text x=\"216.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">C</text><text x=\"216.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">D</text><text x=\"120.0\" y=\"17.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">M</text><text x=\"217.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">N</text></svg>",
+   "chungFigAlt": "Hình vuông ABCD, A ở góc dưới bên trái, B góc trên bên trái, C góc trên bên phải, D góc dưới bên phải. M là trung điểm BC, N là trung điểm CD, các đoạn AM, AN, MN vẽ nét đứt.",
+   "q": "Thể tích khối tứ diện $PAMN$ bằng",
+   "o": [
+    "9 cm³",
+    "27 cm³",
+    "36 cm³",
+    "18 cm³"
+   ],
+   "a": 0,
+   "hint": "Tính độ dài ba cạnh $PA,PM,PN$ trước khi gấp.",
+   "steps": [
+    "$PA=AB=6$, $PM=BM=3$, $PN=DN=3$ và ba cạnh này đôi một vuông góc (góc vuông tại $C$ thành $\\widehat{MPN}$).",
+    "$V=\\dfrac16\\cdot6\\cdot3\\cdot3=9$ (cm³). Chọn **A**."
+   ],
+   "alt": "Hệ số của tứ diện có ba cạnh đôi một vuông góc là $\\dfrac16$, không phải $\\dfrac13$."
+  },
+  {
+   "id": "vact-moi-1-tn13",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "HK3",
+   "tenDang": "Khoảng cách từ đỉnh gấp đến mặt giấy AMN",
+   "mang": "Hình học không gian",
+   "muc": 3,
+   "thucTe": true,
+   "nhom": [
+    11,
+    13
+   ],
+   "chung": "Cho tấm bìa hình vuông $ABCD$ cạnh 6 cm. Gọi $M$, $N$ lần lượt là trung điểm của $BC$, $CD$. Gấp tấm bìa theo các đoạn $AM$, $AN$, $MN$ sao cho ba điểm $B,C,D$ trùng nhau tại một điểm $P$, được khối tứ diện $PAMN$.",
+   "chungFig": "<svg viewBox=\"0 0 230 225\" width=\"230\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35.0 25.0 L205.0 25.0 L205.0 195.0 L35.0 195.0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"35.0\" y1=\"195.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"35.0\" y1=\"195.0\" x2=\"120.0\" y2=\"25.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"120.0\" y1=\"25.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"24.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">A</text><text x=\"24.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">B</text><text x=\"216.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">C</text><text x=\"216.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">D</text><text x=\"120.0\" y=\"17.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">M</text><text x=\"217.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">N</text></svg>",
+   "chungFigAlt": "Hình vuông ABCD, A ở góc dưới bên trái, B góc trên bên trái, C góc trên bên phải, D góc dưới bên phải. M là trung điểm BC, N là trung điểm CD, các đoạn AM, AN, MN vẽ nét đứt.",
+   "q": "Khoảng cách từ $P$ đến mặt phẳng $(AMN)$ bằng",
+   "o": [
+    "$\\sqrt6$ cm",
+    "1,5 cm",
+    "3 cm",
+    "2 cm"
+   ],
+   "a": 3,
+   "hint": "Diện tích tam giác $AMN$ tính được ngay trên tấm bìa phẳng.",
+   "steps": [
+    "$S_{AMN}=S_{ABCD}-S_{ABM}-S_{MCN}-S_{ADN}=36-9-4{,}5-9=13{,}5$ (cm²).",
+    "$d(P,(AMN))=\\dfrac{3V}{S_{AMN}}=\\dfrac{27}{13{,}5}=2$ (cm). Chọn **D**."
+   ],
+   "alt": "Kiểm tra bằng công thức tam diện vuông: $\\dfrac1{d^2}=\\dfrac1{36}+\\dfrac19+\\dfrac19=\\dfrac14$."
+  },
+  {
+   "id": "vact-moi-1-tn14",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS2",
+   "tenDang": "Trở lại vị trí đầu sau bốn lượt",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    14,
+    16
+   ],
+   "chung": "Một quân cờ đứng ở điểm 0 trên trục số. Mỗi lượt, người chơi tung một đồng xu cân đối và đồng chất: ra mặt ngửa thì quân cờ tiến sang phải 1 đơn vị, ra mặt sấp thì lùi sang trái 1 đơn vị.",
+   "q": "Xác suất để sau 4 lượt quân cờ ở điểm 0 bằng",
+   "o": [
+    "$\\dfrac38$",
+    "$\\dfrac12$",
+    "$\\dfrac1{16}$",
+    "$\\dfrac14$"
+   ],
+   "a": 0,
+   "hint": "Để trở về 0 thì cần mấy lần ngửa, mấy lần sấp?",
+   "steps": [
+    "Cần 2 lần ngửa và 2 lần sấp: $C_4^2=6$ dãy kết quả trong $2^4=16$ dãy.",
+    "Xác suất: $\\dfrac6{16}=\\dfrac38$. Chọn **A**."
+   ],
+   "alt": "Sau 4 lượt quân cờ có thể ở $-4;-2;0;2;4$ nhưng các vị trí này không đồng khả năng."
+  },
+  {
+   "id": "vact-moi-1-tn15",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS4",
+   "tenDang": "Trở về 0 mà chưa từng sang phía âm",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 3,
+   "thucTe": true,
+   "nhom": [
+    14,
+    16
+   ],
+   "chung": "Một quân cờ đứng ở điểm 0 trên trục số. Mỗi lượt, người chơi tung một đồng xu cân đối và đồng chất: ra mặt ngửa thì quân cờ tiến sang phải 1 đơn vị, ra mặt sấp thì lùi sang trái 1 đơn vị.",
+   "q": "Biết sau 4 lượt quân cờ ở điểm 0, xác suất để trong suốt 4 lượt quân cờ không lần nào đến điểm có toạ độ âm bằng",
+   "o": [
+    "$\\dfrac13$",
+    "$\\dfrac12$",
+    "$\\dfrac18$",
+    "$\\dfrac23$"
+   ],
+   "a": 0,
+   "hint": "Liệt kê 6 dãy có 2 ngửa, 2 sấp rồi loại những dãy đi sang phía âm.",
+   "steps": [
+    "Kí hiệu N là ngửa, S là sấp. Sáu dãy đưa quân cờ về 0: NNSS, NSNS, NSSN, SNNS, SNSN, SSNN.",
+    "Không sang phía âm chỉ có NNSS và NSNS, là 2 dãy.",
+    "Xác suất: $\\dfrac26=\\dfrac13$. Chọn **A**."
+   ],
+   "alt": "Đã biết quân cờ về 0 nên không gian mẫu chỉ còn 6 dãy. $\\dfrac18$ là khi chia cho 16."
+  },
+  {
+   "id": "vact-moi-1-tn16",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS2",
+   "tenDang": "Lần đầu tiên chạm điểm 2 ở lượt thứ tư",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 3,
+   "thucTe": true,
+   "nhom": [
+    14,
+    16
+   ],
+   "chung": "Một quân cờ đứng ở điểm 0 trên trục số. Mỗi lượt, người chơi tung một đồng xu cân đối và đồng chất: ra mặt ngửa thì quân cờ tiến sang phải 1 đơn vị, ra mặt sấp thì lùi sang trái 1 đơn vị.",
+   "q": "Xác suất để quân cờ đến điểm 2 lần đầu tiên đúng ở lượt thứ 4 bằng",
+   "o": [
+    "$\\dfrac14$",
+    "$\\dfrac3{16}$",
+    "$\\dfrac18$",
+    "$\\dfrac1{16}$"
+   ],
+   "a": 2,
+   "hint": "Trước lượt thứ 4 quân cờ phải ở điểm 1 và chưa từng đến điểm 2.",
+   "steps": [
+    "Sau 4 lượt ở điểm 2 thì có 3 ngửa, 1 sấp: NNNS, NNSN, NSNN, SNNN.",
+    "NNNS và NNSN đã đến điểm 2 ngay từ lượt thứ 2 nên bị loại. Còn NSNN và SNNN.",
+    "Xác suất: $\\dfrac2{16}=\\dfrac18$. Chọn **C**."
+   ],
+   "alt": "$\\dfrac14$ là xác suất ở điểm 2 sau 4 lượt, chưa xét \"lần đầu tiên\"."
+  }
+ ]
+}
