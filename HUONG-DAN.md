@@ -273,7 +273,7 @@ Bấm vào mục nào thì địa chỉ trên trình duyệt đổi theo mục �
 
 - `/?muc=ky-thi`, `/?muc=thpt`, `/?muc=danh-gia-nang-luc`, `/?muc=tuyen-sinh-10`, `/?muc=kiem-tra`
 - `/?muc=kiem-tra/toan-10`, `/?muc=kiem-tra/toan-10/cuoi-ki-1` (đổi lớp, đổi `giua`/`cuoi`, đổi kì)
-- `/?muc=tinh-diem`
+- `/?muc=tinh-diem`, `/?muc=may-tinh`
 - `/?muc=tuyen-sinh-dai-hoc`, hoặc mở thẳng một trường: `/?muc=tuyen-sinh-dai-hoc&truong=DDK` (đổi `DDK` thành mã trường khác)
 - `/?muc=hoi-crush`, `/?muc=ho-so`, `/?muc=danh-sach-hoc-sinh`, `/?muc=bao-loi` (hai mục cuối chỉ thầy vào được)
 
@@ -290,6 +290,21 @@ Trước khi vào thi, web báo luật. Rời trang lần 1 và lần 2 thì web
 - **Không phát hiện được**: em dùng máy khác, hoặc để cửa sổ khác bên cạnh mà trang thi vẫn hiện.
 - Web giữ màn hình sáng trong lúc thi (máy nào cho phép) để máy không tự tắt màn hình rồi bị tính.
 - Số lần cho phép là `ROI_TOI_DA` trong `index.html`. Đổi số này thì sửa cả lời báo luật trong `moiLam`, và `NHAC_ROI` phải có đủ một câu nhắc cho mỗi lần trước lần cuối. Muốn đổi câu nhắc cũng sửa ở `NHAC_ROI`.
+
+## Máy tính MH-10
+
+Máy tính cầm tay của lớp thầy Minh Hoàng, chạy ngay trong web và chạy được khi mất mạng. Mở ở trang đầu, ở `/?muc=may-tinh`, hoặc bấm nút máy tính cạnh đồng hồ khi đang làm bài. Mở kiểu này không bị tính là rời trang thi.
+
+- Phím, menu, từng màn hình và thứ tự bấm làm theo Flexio Fx799VN để học sinh quen tay cả hai máy. Mã, hình, tên và vỏ máy đều tự làm; không đưa mã, ảnh hay logo của hãng lên web.
+- `may-tinh/tinh.js` là phần tính, `may-tinh/may.js` là phím, menu và màn hình, `may-tinh/may.css` là vỏ máy. Sửa một trong ba tệp thì tăng `MAY_BAN` trong `index.html`.
+- 13 chế độ trong MENU: phép tính thường, số phức, hệ đếm, ma trận, vectơ, thống kê, số học (tập hợp, thừa số nguyên tố, ƯCLN, BCNN), bảng giá trị, phương trình và hệ, bất phương trình, đúng/sai, tỉ lệ thức, hình học. Tên và thứ tự ở `TEN_CHE`, việc mỗi chế độ làm ở `MO` trong `may.js`.
+- Câu hiện khi tắt máy (SHIFT AC) là câu của thầy, nằm trong `veMan` của `may.js`, hiện 4 giây rồi màn hình tắt.
+- Bảng phím ở `P` trong `may.js`: mỗi dòng là chữ trên phím, chữ SHIFT, chữ ALPHA rồi việc phải làm.
+- Chữ trên màn hình toàn tiếng Việt, không có mục chọn ngôn ngữ. Tên hàm trong mã giữ như máy mẫu (`PointA`, `Det(`…), chỗ đổi sang tiếng Việt là bảng `VIET` trong `may.js`. Chữ in trên phím giữ như máy thật để học sinh nhận ra phím.
+- Vỏ máy xanh dương pastel, phím cam đào là kiểu riêng; đừng chỉnh lại cho giống vỏ máy của hãng. Màu ở đầu `may.css`.
+- Khác máy thật: chạm được vào màn hình để chọn, và gõ được bằng bàn phím máy tính.
+- Chữ trên màn hình là IBM Plex Mono (giấy phép OFL). Thêm hay bớt tệp trong `may-tinh/` thì sửa `ASSETS` và tăng `VERSION` trong `sw.js`.
+- Cài đặt, biến nhớ và các phép tính gần đây nằm trên máy của em (`localStorage`, tên `mh10b` và `mh10bdl`).
 
 ## Tính điểm trung bình các môn
 
