@@ -1,0 +1,952 @@
+{
+ "id": "ck2-10-hva-2324",
+ "kind": "ck",
+ "grade": 10,
+ "ki": 2,
+ "color": "#b91c1c",
+ "title": "CK2 Toán 10 – THPT Hòa Vang 2023–2024",
+ "sub": "Đề chính thức, mã 135 · THPT Hòa Vang, Đà Nẵng · 35 câu trắc nghiệm + tự luận",
+ "min": 90,
+ "n": 35,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Hòa Vang, Đà Nẵng",
+ "namHoc": "2023–2024",
+ "maDe": "135",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án theo hướng dẫn chấm của trường, lời giải chi tiết do lớp học biên soạn và đã đối chiếu, khớp hết. Mỗi câu trắc nghiệm 0,2 điểm."
+ },
+ "diem": {
+  "tn": 7,
+  "ds": 0,
+  "tln": 0,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ck2-10-hva-2324-tn1",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B27",
+   "tenDang": "Xác suất lấy ba quyển ba môn khác nhau",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trên giá sách có $5$ quyển sách Toán khác nhau, $4$ quyển sách Lý khác nhau và $3$ quyển sách Hóa khác nhau. Lấy ngẫu nhiên $3$ quyển sách. Tính xác suất để $3$ quyển sách được lấy ra thuộc $3$ môn khác nhau.",
+   "o": [
+    "$\\dfrac8{11}.$",
+    "$\\dfrac3{11}.$",
+    "$\\dfrac1{110}.$",
+    "$\\dfrac{109}{110}.$"
+   ],
+   "a": 1,
+   "hint": "Mỗi môn một quyển.",
+   "steps": [
+    "$n(Ω)=C_{12}^3=220,$ $n(A)=5\\cdot4\\cdot3=60,$ $P=\\dfrac{60}{220}=\\dfrac3{11}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: A là xác suất biến cố đối."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn2",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Chỉnh hợp lập số",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Có bao nhiêu số tự nhiên có ba chữ số khác nhau được lập từ các chữ số $1;2;3;4;5?$",
+   "o": [
+    "$10.$",
+    "$6.$",
+    "$100.$",
+    "$60.$"
+   ],
+   "a": 3,
+   "hint": "Có thứ tự: chỉnh hợp.",
+   "steps": [
+    "${A_5^3=60}.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: dùng tổ hợp ${C_5^3=10}.$"
+  },
+  {
+   "id": "ck2-10-hva-2324-tn3",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Đường chuẩn parabol",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phương trình đường chuẩn của parabol ${(P):y^2=14x}$ là",
+   "o": [
+    "$y=-\\dfrac72.$",
+    "$y=\\dfrac72.$",
+    "$x=-\\dfrac72.$",
+    "$x=\\dfrac72.$"
+   ],
+   "a": 2,
+   "hint": "${2p=14},$ đường chuẩn $x=-\\dfrac p2.$",
+   "steps": [
+    "${p=7},$ đường chuẩn $x=-\\dfrac72.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: viết ${y=…}$ hoặc quên dấu trừ."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn4",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Số phần tử biến cố tổng hai thẻ chẵn",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Lấy ngẫu nhiên $2$ thẻ trong hộp có $50$ tấm thẻ được đánh số từ $1$ đến $50.$ Tính số phần tử của biến cố $A{:}$ \"Tổng số ghi trên $2$ thẻ là số chẵn\".",
+   "o": [
+    "${n(A)=600}.$",
+    "${n(A)=455}.$",
+    "${n(A)=60}.$",
+    "${n(A)=800}.$"
+   ],
+   "a": 0,
+   "hint": "Tổng chẵn khi hai thẻ cùng chẵn hoặc cùng lẻ.",
+   "steps": [
+    "Có $25$ thẻ chẵn, $25$ thẻ lẻ: $n(A)=C_{25}^2+C_{25}^2=300+300=600.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: chỉ tính trường hợp hai thẻ chẵn ($300).$"
+  },
+  {
+   "id": "ck2-10-hva-2324-tn5",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Dạng phương trình chính tắc elip",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ phương trình chính tắc của elip là",
+   "o": [
+    "${y^2=2px}$ ${(p\\gt0)}.$",
+    "$\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$ ${(a\\gt b\\gt0)}.$",
+    "${x^2=2py}$ ${(p\\gt0)}.$",
+    "$\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1$ ${(a\\gt0,b\\gt0)}.$"
+   ],
+   "a": 1,
+   "hint": "Elip có dấu cộng, ${a\\gt b\\gt0}.$",
+   "steps": [
+    "Dạng B. Chọn **B**."
+   ],
+   "alt": "Bẫy: D là hypebol, A là parabol."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Tiêu cự elip đưa về chính tắc",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho đường elip có phương trình $(E):4x^2+25y^2=100.$ Tiêu cự của elip đó là",
+   "o": [
+    "$2\\sqrt{29}.$",
+    "$2\\sqrt{21}.$",
+    "$\\sqrt{21}.$",
+    "$\\sqrt{29}.$"
+   ],
+   "a": 1,
+   "hint": "Chia hai vế cho $100.$",
+   "steps": [
+    "$\\dfrac{x^2}{25}+\\dfrac{y^2}4=1,$ $c=\\sqrt{25-4}=\\sqrt{21},$ tiêu cự $2\\sqrt{21}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: cộng ${25+4}$ như hypebol (A), hoặc trả lời $c$ (C)."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn7",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Quy tắc nhân chọn thực đơn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Một người vào cửa hàng ăn, người đó chọn thực đơn gồm $1$ món ăn trong $5$ món, $1$ loại quả tráng miệng trong $5$ loại quả và một loại nước uống trong $3$ loại nước. Có bao nhiêu cách chọn thực đơn?",
+   "o": [
+    "$13.$",
+    "$25.$",
+    "$15.$",
+    "$75.$"
+   ],
+   "a": 3,
+   "hint": "Ba công đoạn liên tiếp.",
+   "steps": [
+    "${5\\cdot5\\cdot3=75}.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: cộng ${5+5+3=13}.$"
+  },
+  {
+   "id": "ck2-10-hva-2324-tn8",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Vị trí tương đối hai đường thẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Xét vị trí tương đối của hai đường thẳng $d_1:x-2y+1=0$ và $d_2:-3x+6y-10=0.$",
+   "o": [
+    "Trùng nhau.",
+    "Cắt nhau nhưng không vuông góc.",
+    "Vuông góc với nhau.",
+    "Song song."
+   ],
+   "a": 3,
+   "hint": "So tỉ lệ ba hệ số.",
+   "steps": [
+    "$\\dfrac1{-3}=\\dfrac{-2}6\\ne\\dfrac1{-10}$ nên song song. Chọn **D**."
+   ],
+   "alt": "Bẫy: thấy hai hệ số đầu tỉ lệ liền chọn trùng nhau."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn9",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B17",
+   "tenDang": "Dấu tam thức khi delta bằng 0",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Biết tam thức bậc hai $f(x)=ax^2+bx+c$ có ${a\\gt0}$ và ${Δ=b^2-4ac=0}.$ Khẳng định nào dưới đây <b>đúng</b>?",
+   "o": [
+    "${f(x)\\le0},$ ${∀x\\in\\mathbb{R}}.$",
+    "${f(x)\\lt0},$ ${∀x\\in\\mathbb{R}}.$",
+    "${f(x)\\gt0},$ ${∀x\\in\\mathbb{R}}.$",
+    "${f(x)\\ge0},$ ${∀x\\in\\mathbb{R}}.$"
+   ],
+   "a": 3,
+   "hint": "${Δ=0}{:}$ cùng dấu $a,$ bằng $0$ tại nghiệm kép.",
+   "steps": [
+    "${f(x)\\ge0}$ với mọi $x.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: chọn C, quên $f$ bằng $0$ tại nghiệm kép."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn10",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Đường thẳng song song trục Ox",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phương trình tham số của đường thẳng đi qua điểm $A(0;3)$ và song song với trục $Ox$ là",
+   "o": [
+    "$\\begin{cases}x=3\\\\y=t\\end{cases}\\!.$",
+    "$\\begin{cases}x=3+t\\\\y=t\\end{cases}\\!.$",
+    "$\\begin{cases}x=t\\\\y=3\\end{cases}\\!.$",
+    "$\\begin{cases}x=t\\\\y=3+t\\end{cases}\\!.$"
+   ],
+   "a": 2,
+   "hint": "Chỉ phương $(1;0).$",
+   "steps": [
+    "Đường thẳng qua $A(0;3){:}$ ${x=0+t=t},$ ${y=3}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: A song song với $Oy.$"
+  },
+  {
+   "id": "ck2-10-hva-2324-tn11",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Không gian mẫu lấy hai viên bi",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Xét phép thử lấy ngẫu nhiên $2$ viên bi từ hộp chứa $5$ viên bi khác nhau. Số phần tử của không gian mẫu $Ω$ là",
+   "o": [
+    "${n(Ω)=A_5^2}.$",
+    "${n(Ω)=C_5^2}.$",
+    "${n(Ω)=2!}.$",
+    "${n(Ω)=5!}.$"
+   ],
+   "a": 1,
+   "hint": "Lấy cùng lúc, không thứ tự.",
+   "steps": [
+    "${n(Ω)=C_5^2}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: dùng chỉnh hợp."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn12",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Xác suất tổng hai xúc xắc bằng 7",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Gieo hai con xúc xắc cân đối. Xác suất để tổng số chấm trên hai mặt bằng $7$ là",
+   "o": [
+    "$\\dfrac12.$",
+    "$\\dfrac7{12}.$",
+    "$\\dfrac16.$",
+    "$\\dfrac13.$"
+   ],
+   "a": 2,
+   "hint": "Liệt kê các cặp có tổng $7.$",
+   "steps": [
+    "Có $6$ cặp: $(1;6),$ $(2;5),$ $(3;4),$ $(4;3),$ $(5;2),$ $(6;1).$",
+    "Xác suất: $\\dfrac6{36}=\\dfrac16.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: chỉ đếm $3$ cặp không thứ tự."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn13",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Đi và về bằng hai con đường khác nhau, có đường một chiều",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Từ $A$ đến $B$ có $8$ con đường khác nhau, trong đó có $2$ đường một chiều từ $A$ đến $B.$ Một người muốn đi từ $A$ đến $B$ rồi trở về bằng hai con đường khác nhau. Số cách đi và về là",
+   "o": [
+    "$40.$",
+    "$56.$",
+    "$48.$",
+    "$42.$"
+   ],
+   "a": 3,
+   "hint": "Chia trường hợp theo đường đi; đường về không được dùng đường một chiều.",
+   "steps": [
+    "Đi bằng đường một chiều: $2$ cách, về có $6$ cách: $12.$",
+    "Đi bằng đường hai chiều: $6$ cách, về còn $5$ cách: $30.$ Tổng $42.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: tính ${8\\cdot7=56}$ quên đường một chiều không về được."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn14",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Quy tắc nhân chọn bộ đồ",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Bình có $6$ cái áo khác nhau và $7$ cái quần khác nhau. Số cách chọn một bộ đồ gồm $1$ quần và $1$ áo của Bình là?",
+   "o": [
+    "$13.$",
+    "$7.$",
+    "$42.$",
+    "$6.$"
+   ],
+   "a": 2,
+   "hint": "Quy tắc nhân.",
+   "steps": [
+    "${6\\cdot7=42}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: cộng ${6+7}.$"
+  },
+  {
+   "id": "ck2-10-hva-2324-tn15",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Công thức tổ hợp",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Với $k$ và $n$ là hai số nguyên dương tùy ý thỏa mãn ${k\\le n}.$ Mệnh đề nào dưới đây <b>đúng</b>?",
+   "o": [
+    "$A_n^k=\\dfrac{n!}{k!}.$",
+    "$A_n^k=\\dfrac{(n-k)!}{n!}.$",
+    "$C_n^k=\\dfrac{n!}{(n-k)!}.$",
+    "$C_n^k=\\dfrac{n!}{k!(n-k)!}.$"
+   ],
+   "a": 3,
+   "hint": "Tổ hợp có $k!$ dưới mẫu.",
+   "steps": [
+    "Công thức D. Chọn **D**."
+   ],
+   "alt": "Bẫy: C là công thức chỉnh hợp gán nhầm tên."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn16",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Xếp 6 học sinh vào 10 chỗ",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Số cách sắp $6$ học sinh vào một bàn dài có $10$ chỗ ngồi là",
+   "o": [
+    "$C_{10}^6.$",
+    "$6A_{10}^6.$",
+    "$6!.$",
+    "$A_{10}^6.$"
+   ],
+   "a": 3,
+   "hint": "Chọn $6$ chỗ có thứ tự.",
+   "steps": [
+    "$A_{10}^6.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: dùng $C_{10}^6$ (quên thứ tự người)."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn17",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B17",
+   "tenDang": "Bất phương trình bậc hai nghiệm kép",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tập nghiệm $S$ của bất phương trình ${x^2-4x+4\\gt0}$ là",
+   "o": [
+    "${S=(2;+\\infty)}.$",
+    "${S=\\mathbb{R}}.$",
+    "${S=\\mathbb{R}∖\\{2\\}}.$",
+    "${S=\\{2\\}}.$"
+   ],
+   "a": 2,
+   "hint": "${(x-2)^2\\gt0}.$",
+   "steps": [
+    "Đúng với mọi ${x\\ne2}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: chọn $\\mathbb{R},$ quên tại ${x=2}$ biểu thức bằng $0.$"
+  },
+  {
+   "id": "ck2-10-hva-2324-tn18",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B21",
+   "tenDang": "Nhận biết phương trình đường tròn",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong các phương trình sau, phương trình nào là phương trình đường tròn?",
+   "o": [
+    "$x^2+y^2-6x+4y+13=0.$",
+    "$x^2+y^2+2x-4y+9=0.$",
+    "$2x^2+2y^2-6x-4y-1=0.$",
+    "$2x^2+y^2+2x-3y+9=0.$"
+   ],
+   "a": 2,
+   "hint": "Đưa hệ số $x^2$ về $1,$ kiểm ${a^2+b^2-c\\gt0}.$",
+   "steps": [
+    "C: $x^2+y^2-3x-2y-\\dfrac12=0,$ $\\dfrac94+1+\\dfrac12\\gt0.$ A: ${9+4-13=0};$ B: ${1+4-9\\lt0};$ D hệ số khác nhau. Chọn **C**."
+   ],
+   "alt": "Bẫy: loại C vì hệ số $2,$ chọn A (bán kính $0).$"
+  },
+  {
+   "id": "ck2-10-hva-2324-tn19",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B15",
+   "tenDang": "Tập xác định có căn ở mẫu",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tập xác định của hàm số $y=\\dfrac1{\\sqrt{x-1}}$ là",
+   "o": [
+    "${D=\\mathbb{R}∖\\{1\\}}.$",
+    "${D=[1;+\\infty)}.$",
+    "${D=(1;+\\infty)}.$",
+    "${D=(-\\infty;1)}.$"
+   ],
+   "a": 2,
+   "hint": "Căn ở mẫu nên biểu thức dưới căn dương.",
+   "steps": [
+    "${x-1\\gt0\\Leftrightarrow x\\gt1}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: lấy cả ${x=1}$ (B)."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn20",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Xếp hàng cùng giới đứng cạnh nhau",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Một tổ có $7$ bạn nam và $3$ bạn nữ. Số cách sắp xếp $10$ bạn trên thành một hàng dọc sao cho các bạn cùng giới thì đứng cạnh nhau là",
+   "o": [
+    "$60680.$",
+    "$60480.$",
+    "$60580.$",
+    "$60488.$"
+   ],
+   "a": 1,
+   "hint": "Hai khối nam, nữ đổi chỗ được.",
+   "steps": [
+    "$2!\\cdot7!\\cdot3!=2\\cdot5040\\cdot6=60480.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: quên nhân $2$ (đổi chỗ hai khối), ra $30240.$"
+  },
+  {
+   "id": "ck2-10-hva-2324-tn21",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Nhận biết hàm số bậc hai",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các hàm số sau, hàm nào là hàm bậc hai?",
+   "o": [
+    "${y=2}.$",
+    "${y=4x-3}.$",
+    "$y=2x^3-2x^2-1.$",
+    "${y=-2x^2+1}.$"
+   ],
+   "a": 3,
+   "hint": "Bậc cao nhất là $2.$",
+   "steps": [
+    "${y=-2x^2+1}.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: C có $x^2$ nhưng bậc $3.$"
+  },
+  {
+   "id": "ck2-10-hva-2324-tn22",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B17",
+   "tenDang": "Đọc bảng xét dấu, bất phương trình không nghiêm ngặt",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Biết tam thức bậc hai $f(x)$ có bảng xét dấu như hình dưới. Tập nghiệm của bất phương trình ${f(x)\\ge0}$ là",
+   "fig": "<svg viewBox=\"0 0 310 64\" width=\"310\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"1\" width=\"308\" height=\"62\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"1\" y1=\"30\" x2=\"309\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"54\" y1=\"1\" x2=\"54\" y2=\"63\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"27\" y=\"20\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"27\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">f(x)</text><text x=\"76\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">−∞</text><text x=\"142\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">0</text><text x=\"218\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"288\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">+∞</text><text x=\"109\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">−</text><text x=\"142\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">0</text><text x=\"180\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">+</text><text x=\"218\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">0</text><text x=\"254\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">−</text></svg>",
+   "figAlt": "Bảng xét dấu f(x): âm trên khoảng (−∞; 0), bằng 0 tại 0, dương trên khoảng (0; 2), bằng 0 tại 2, âm trên khoảng (2; +∞).",
+   "o": [
+    "$(-\\infty;0]\\cup[2;+\\infty).$",
+    "$[0;2].$",
+    "$(0;2).$",
+    "$(-\\infty;0)\\cup(2;+\\infty).$"
+   ],
+   "a": 1,
+   "hint": "Lấy khoảng mang dấu $+$ và cả hai nghiệm.",
+   "steps": [
+    "$f(x)\\ge0\\Leftrightarrow x\\in[0;2].$ Chọn **B**."
+   ],
+   "alt": "Bẫy: bỏ dấu bằng (C)."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn23",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Số đoạn thẳng từ 10 điểm",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Có bao nhiêu đoạn thẳng được tạo thành từ $10$ điểm phân biệt khác nhau?",
+   "o": [
+    "$35.$",
+    "$55.$",
+    "$90.$",
+    "$45.$"
+   ],
+   "a": 3,
+   "hint": "Mỗi đoạn ứng với một cặp điểm không thứ tự.",
+   "steps": [
+    "${C_{10}^2=45}.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: dùng ${A_{10}^2=90}.$"
+  },
+  {
+   "id": "ck2-10-hva-2324-tn24",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B21",
+   "tenDang": "Phương trình đường tròn biết tâm, bán kính",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phương trình của đường tròn có tâm $I(1;2)$ và có bán kính ${R=5}$ là",
+   "o": [
+    "$(x+1)^2+(y+2)^2=5.$",
+    "$(x-1)^2+(y-2)^2=25.$",
+    "$(x+1)^2+(y+2)^2=25.$",
+    "$(x-1)^2+(y-2)^2=5.$"
+   ],
+   "a": 1,
+   "hint": "Vế phải $R^2.$",
+   "steps": [
+    "$(x-1)^2+(y-2)^2=25.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: vế phải $5$ (D)."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn25",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Quy tắc cộng chọn giáo viên",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tổ Toán của một trường THPT có $9$ giáo viên nam và $6$ giáo viên nữ. Hỏi có bao nhiêu cách chọn một giáo viên trong tổ đi thi giáo viên dạy giỏi cấp trường?",
+   "o": [
+    "$15.$",
+    "$54.$",
+    "$9.$",
+    "$6.$"
+   ],
+   "a": 0,
+   "hint": "Chọn một người: quy tắc cộng.",
+   "steps": [
+    "${9+6=15}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: nhân ${9\\cdot6=54}.$"
+  },
+  {
+   "id": "ck2-10-hva-2324-tn26",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Xác suất số chấm không quá 4",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Gieo một con xúc xắc cân đối. Xác suất để số chấm xuất hiện trên con xúc xắc nhỏ hơn hoặc bằng $4$ là",
+   "o": [
+    "$\\dfrac12.$",
+    "$\\dfrac23.$",
+    "$\\dfrac13.$",
+    "$\\dfrac16.$"
+   ],
+   "a": 1,
+   "hint": "Biến cố $\\{1;2;3;4\\}.$",
+   "steps": [
+    "$P=\\dfrac46=\\dfrac23.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: quên mặt $4$ (A)."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn27",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Chọn ban cán sự có đúng một nam",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Lớp 10A có $35$ học sinh, trong đó có $15$ học sinh nam và $20$ học sinh nữ. Hỏi cô giáo có bao nhiêu cách chọn một ban cán sự lớp gồm $1$ lớp trưởng, $1$ lớp phó và $1$ thủ quỹ (mỗi người chỉ làm $1$ chức vụ) sao cho trong đó có đúng $1$ học sinh nam?",
+   "o": [
+    "$17100.$",
+    "$6545.$",
+    "$39270.$",
+    "$2850.$"
+   ],
+   "a": 0,
+   "hint": "Chọn người rồi phân chức vụ.",
+   "steps": [
+    "Chọn $1$ nam, $2$ nữ: $15\\cdot C_{20}^2=2850;$ phân $3$ chức vụ: ${3!=6}.$ Có $17100$ cách. Chọn **A**."
+   ],
+   "alt": "Bẫy: quên phân chức vụ, ra $2850$ (D)."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn28",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Số có 5 chữ số chia hết cho 10",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Số các số tự nhiên gồm $5$ chữ số chia hết cho $10$ là",
+   "o": [
+    "$12070.$",
+    "$3260.$",
+    "$3168.$",
+    "$9000.$"
+   ],
+   "a": 3,
+   "hint": "Chữ số hàng đơn vị là $0;$ các chữ số không cần khác nhau.",
+   "steps": [
+    "$9\\cdot10\\cdot10\\cdot10\\cdot1=9000.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: hiểu nhầm các chữ số phải khác nhau ($9\\cdot8\\cdot7\\cdot6=3024).$"
+  },
+  {
+   "id": "ck2-10-hva-2324-tn29",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B27",
+   "tenDang": "Xác suất có ít nhất một nữ",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Chi đoàn lớp 10A có $20$ đoàn viên trong đó có $12$ đoàn viên nam và $8$ đoàn viên nữ. Tính xác suất chọn $3$ đoàn viên sao cho có ít nhất $1$ đoàn viên nữ.",
+   "o": [
+    "$\\dfrac{46}{57}.$",
+    "$\\dfrac{11}7.$",
+    "$\\dfrac{251}{285}.$",
+    "$\\dfrac{110}{570}.$"
+   ],
+   "a": 0,
+   "hint": "Biến cố đối: cả ba là nam.",
+   "steps": [
+    "$1-\\dfrac{C_{12}^3}{C_{20}^3}=1-\\dfrac{220}{1140}=\\dfrac{46}{57}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: B lớn hơn $1$ nên loại ngay; D là xác suất biến cố đối."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn30",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B26",
+   "tenDang": "Gieo đồng xu hai lần, hai mặt khác nhau",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Gieo một đồng xu cân đối và đồng chất $2$ lần. Xác suất để hai lần gieo xuất hiện mặt khác nhau là",
+   "o": [
+    "$\\dfrac13.$",
+    "$\\dfrac12.$",
+    "$\\dfrac34.$",
+    "$\\dfrac14.$"
+   ],
+   "a": 1,
+   "hint": "$Ω=\\{SS,SN,NS,NN\\}.$",
+   "steps": [
+    "Biến cố $\\{SN,NS\\}{:}$ $\\dfrac24=\\dfrac12.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: coi $SN,$ $NS$ là một kết quả, ra $\\dfrac13.$"
+  },
+  {
+   "id": "ck2-10-hva-2324-tn31",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Vectơ chỉ phương từ phương trình tham số",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ cho đường thẳng $d\\colon\\begin{cases}x=2-4t\\\\y=-3+5t\\end{cases}\\!.$ Vectơ nào sau đây là một vectơ chỉ phương của đường thẳng $d?$",
+   "o": [
+    "${\\vec u=(4;5)}.$",
+    "${\\vec u=(5;4)}.$",
+    "${\\vec u=(2;-3)}.$",
+    "${\\vec u=(-4;5)}.$"
+   ],
+   "a": 3,
+   "hint": "Hệ số của $t.$",
+   "steps": [
+    "${\\vec u=(-4;5)}.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: C lấy tọa độ điểm; A quên dấu trừ."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn32",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Phương trình đường thẳng qua hai điểm",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ cho hai điểm $A(1;2)$ và $B(-1;-1).$ Phương trình đường thẳng $AB$ là",
+   "o": [
+    "${2x+3y+8=0}.$",
+    "${2x+3y-8=0}.$",
+    "${3x-2y-1=0}.$",
+    "${3x-2y+1=0}.$"
+   ],
+   "a": 3,
+   "hint": "Thử tọa độ hai điểm.",
+   "steps": [
+    "${\\overrightarrow{AB}=(-2;-3)},$ pháp tuyến $(3;-2){:}$ $3(x-1)-2(y-2)=0\\Leftrightarrow3x-2y+1=0.$ Kiểm tra $B{:}$ ${-3+2+1=0}.$ Chọn **D**."
+   ],
+   "alt": "Bẫy: dùng $\\overrightarrow{AB}$ làm pháp tuyến (A, B); sai dấu hằng số (C)."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn33",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Tham số để đồ thị qua điểm",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tìm $m$ để đồ thị hàm số ${y=4x^2+m-1}$ đi qua điểm $A(1;2).$",
+   "o": [
+    "${m=-4}.$",
+    "${m=1}.$",
+    "${m=-1}.$",
+    "${m=6}.$"
+   ],
+   "a": 2,
+   "hint": "Thay tọa độ điểm.",
+   "steps": [
+    "$2=4+m-1\\Leftrightarrow m=-1.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: chuyển vế sai dấu."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn34",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Tiêu điểm hypebol",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tọa độ các tiêu điểm của hypebol $(H):\\dfrac{x^2}9-\\dfrac{y^2}4=1$ là",
+   "o": [
+    "$F_1(0;-\\sqrt5);$ $F_2(0;\\sqrt5).$",
+    "$F_1(-\\sqrt{13};0);$ $F_2(\\sqrt{13};0).$",
+    "$F_1(0;-\\sqrt{13});$ $F_2(0;\\sqrt{13}).$",
+    "$F_1(-\\sqrt5;0);$ $F_2(\\sqrt5;0).$"
+   ],
+   "a": 1,
+   "hint": "Hypebol: ${c^2=a^2+b^2},$ tiêu điểm trên $Ox.$",
+   "steps": [
+    "${c=\\sqrt{13}}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: dùng ${c^2=a^2-b^2=5}$ (D)."
+  },
+  {
+   "id": "ck2-10-hva-2324-tn35",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "10B27",
+   "tenDang": "Xác suất đúng 2 bi đỏ",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Một hộp chứa $6$ viên bi màu xanh và $4$ viên bi màu đỏ. Lấy ngẫu nhiên $5$ viên bi từ hộp. Tính xác suất để trong $5$ viên bi được lấy ra có đúng $2$ viên bi màu đỏ.",
+   "o": [
+    "$\\dfrac37.$",
+    "$\\dfrac5{21}.$",
+    "$\\dfrac{10}{21}.$",
+    "$\\dfrac5{14}.$"
+   ],
+   "a": 2,
+   "hint": "$2$ đỏ và $3$ xanh.",
+   "steps": [
+    "$\\dfrac{C_4^2C_6^3}{C_{10}^5}=\\dfrac{6\\cdot20}{252}=\\dfrac{10}{21}.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: quên chọn $3$ bi xanh."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-10-hva-2324-tl1",
+   "t": "tl",
+   "topic": "Hình học Oxy",
+   "dang": "10B21",
+   "tenDang": "Đường tròn cắt đường thẳng theo dây cung",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Trong mặt phẳng $Oxy,$ viết phương trình đường tròn $(C)$ có tâm $I(-2;5)$ biết $(C)$ cắt đường thẳng $Δ:4x-3y-2=0$ theo một dây cung có độ dài bằng $8.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$(x+2)^2+(y-5)^2=41$",
+     "steps": [
+      "Gọi $AB$ là dây cung, $H$ là hình chiếu của $I$ lên $AB{:}$ $IH=d(I,Δ)=\\dfrac{|-8-15-2|}5=5.$",
+      "$R^2=AH^2+IH^2=4^2+5^2=41.$",
+      "Phương trình $(C):(x+2)^2+(y-5)^2=41.$"
+     ],
+     "cham": [
+      0.5,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "$H$ là trung điểm dây cung nên ${AH=4}.$",
+   "alt": "Bẫy: lấy ${AH=8}$ (quên chia đôi dây cung), ra ${R^2=89}.$"
+  },
+  {
+   "id": "ck2-10-hva-2324-tl2",
+   "t": "tl",
+   "topic": "Xác suất",
+   "dang": "10B27",
+   "tenDang": "Xác suất chọn có cả nam và nữ",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Một lớp có $25$ học sinh nữ và $20$ học sinh nam. Giáo viên chủ nhiệm cần chọn ra $3$ học sinh để tham gia hoạt động tình nguyện do Đoàn thanh niên tổ chức. Tính xác suất để giáo viên chủ nhiệm chọn được $3$ học sinh trong đó có cả nam và nữ tham gia.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$P(A)=\\dfrac{25}{33}\\approx0{,}76$",
+     "steps": [
+      "Số phần tử không gian mẫu: $n(Ω)=C_{45}^3=14190.$",
+      "Gọi $A$ là biến cố có cả nam và nữ. Một nam, hai nữ: $C_{20}^1C_{25}^2=6000;$ hai nam, một nữ: $C_{20}^2C_{25}^1=4750.$",
+      "$n(A)=6000+4750=10750.$",
+      "$P(A)=\\dfrac{10750}{14190}=\\dfrac{25}{33}\\approx0{,}76.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Có thể dùng biến cố đối: trừ đi trường hợp toàn nam hoặc toàn nữ.",
+   "alt": "Bẫy: chỉ tính một trường hợp (một nam hai nữ)."
+  },
+  {
+   "id": "ck2-10-hva-2324-tl3",
+   "t": "tl",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Hypebol con tàu và tổ hợp chọn đủ ba khối",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Giải các bài toán sau.",
+   "fig": "<svg viewBox=\"0 0 350 226\" width=\"350\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"4\" y1=\"182.7\" x2=\"336.8\" y2=\"182.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"289\" y1=\"34\" x2=\"64.2\" y2=\"182.7\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"289\" y1=\"34\" x2=\"261.8\" y2=\"182.7\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"242.1\" y1=\"123.4\" x2=\"64.2\" y2=\"182.7\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"242.1\" y1=\"123.4\" x2=\"261.8\" y2=\"182.7\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M233.5 126.2 L236.4 134.8 L244.9 131.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><circle cx=\"242.1\" cy=\"123.4\" r=\"3.4\" fill=\"var(--acc,#f2522e)\"/><circle cx=\"64.2\" cy=\"182.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"64.2\" y=\"202\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"261.8\" cy=\"182.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"261.8\" y=\"202\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"289\" cy=\"34\" r=\"2.6\" fill=\"currentColor\"/><text x=\"301\" y=\"43.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">T</text><text x=\"4\" y=\"200.7\" text-anchor=\"start\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">Bờ biển</text><text x=\"232.1\" y=\"114.4\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">Vị trí neo tàu</text><path d=\"M265 16 L313 16 L305 26 L272 26Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.3\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1.3\"/><path d=\"M279 16 L279 8 L297 8 L297 16Z\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1.3\"/><line x1=\"288\" y1=\"8\" x2=\"288\" y2=\"1\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1.6\"/></svg>",
+   "figAlt": "Đường bờ biển nằm ngang đi qua hai trạm A bên trái và B bên phải. Con tàu ở điểm T phía trên, đoạn TA và TB nét liền. Điểm Vị trí neo tàu ở dưới T, nhìn hai trạm A, B dưới góc vuông.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Trên bờ biển có hai trạm quan sát $A$ và $B$ cách nhau 10 km. Người ta điều khiển con tàu đang ở vị trí $T$ đi vào bờ biển sao cho hiệu khoảng cách từ nó đến $A$ và $B$ luôn là $2\\sqrt{10}\\ \\mathrm{km}$ (tham khảo hình trên). Tính khoảng cách từ con tàu đến bờ biển khi tàu được neo lại và góc nhìn từ con tàu đến hai trạm quan sát là $90^\\circ.$",
+     "diem": 0.5,
+     "dapAn": "3 km",
+     "steps": [
+      "Chọn hệ trục với $A(-5;0),$ $B(5;0),$ đơn vị km. ${TA-TB=2\\sqrt{10}}$ nên $T$ thuộc hypebol $\\dfrac{x^2}{10}-\\dfrac{y^2}{15}=1$ (${a^2=10},$ ${c^2=25},$ ${b^2=15}).$",
+      "${\\widehat{ATB}=90^\\circ}$ nên $T$ thuộc đường tròn ${x^2+y^2=25}.$ Giải hệ: ${y^2=9},$ ${|y|=3}.$ Khoảng cách từ tàu đến bờ là 3 km."
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Đội văn nghệ của trường THPT Hòa Vang gồm $18$ học sinh, trong đó có $7$ học sinh khối lớp 12, $6$ học sinh khối lớp 11 và $5$ học sinh khối lớp 10. Tính số cách chọn $7$ học sinh trong đội đi dự thi \"Giai điệu tuổi hồng\" sao cho mỗi khối có ít nhất một học sinh được chọn.",
+     "diem": 0.5,
+     "dapAn": "$28987$ cách",
+     "steps": [
+      "Chọn tùy ý: ${C_{18}^7=31824}.$ Chọn không đủ ba khối: cùng một khối chỉ có thể là khối 12: ${C_7^7=1}.$",
+      "Đúng hai khối: khối 10 và 11: ${C_{11}^7=330};$ khối 10 và 12: $C_{12}^7-C_7^7=791;$ khối 11 và 12: $C_{13}^7-C_7^7=1715.$ Vậy có $31824-(1+330+791+1715)=28987$ cách."
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý a: góc vuông nên tàu nằm trên đường tròn đường kính $AB.$ Ý b: đếm phần bù.",
+   "alt": "Bẫy: ý a lấy ${b^2=a^2-c^2}$ như elip; ý b quên trừ trường hợp chỉ một khối khi đếm hai khối (đếm lặp)."
+  }
+ ],
+ "luuY": "Hướng dẫn chấm ghi câu 38 là 0,5 điểm nhưng gồm hai ý a, b mỗi ý 0,5 điểm (cả câu 1,0 điểm như đề in)."
+}
