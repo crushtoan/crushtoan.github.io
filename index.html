@@ -322,7 +322,7 @@ input.mmi{width:100%;box-sizing:border-box;margin-top:12px;padding:12px;border:2
 .sub .it .btn{flex:none}
 .sub .it.co-them{flex-wrap:wrap}.sub .it.co-them>div{flex:1 1 0;min-width:0}.sub .it .btn.them{flex:1 0 100%}
 .sub .it[hidden],.loc [hidden]{display:none}
-.loc{margin:12px 0 2px}.loc input{display:block;width:100%;min-height:46px;margin-bottom:10px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font-size:16px}
+.loc{margin:12px 0 2px}.loc select{display:block;width:100%;min-height:48px;padding:0 14px;border:2px solid var(--pri);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-weight:600}.loc input{display:block;width:100%;min-height:46px;margin-bottom:10px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font-size:16px}
 .loc .chips{flex-wrap:wrap}.loc .chip{min-height:44px;padding:0 14px}.loc .kq{margin:8px 0 0}.loc .btn{margin-top:8px}
 .fold{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:left;margin-bottom:10px}
 .fold .fi{font-size:26px;line-height:1;flex:none}.fold .ft{flex:1}.fold .ft span{display:block}
@@ -910,7 +910,7 @@ for(const [id, grade, color, title, sub, diemTL, n=18, cua] of [
  ['ct12-ltt-2425', 12, '#15803d', 'CK1 Toán 12 – Chuyên Lê Thánh Tông 2024–2025', 'Đề chính thức, mã 135 · THPT chuyên Lê Thánh Tông, Đà Nẵng', 2, 22],
  ['ct12-cva-2425', 12, '#b45309', 'CK1 Toán 12 – THPT Chu Văn An 2024–2025', 'Đề chính thức, mã 001 · THPT Chu Văn An, Đà Nẵng', 3],
 ]) EXAMS.push({id, kind:'ck', grade, ki:1, color, title, sub, min:90, n, bo:'ct', diemTL, cua, file:`/de/${id}.json`, qs:[]});
-/* 20 đề giữa kì 2, 30 đề cuối kì 2 chính thức. Mỗi dòng: id, loại ('gk' giữa kì, 'ck' cuối kì), khối, màu, tên đề, dòng phụ, số phút, số câu máy chấm, điểm tự luận, rồi mã đề chính nếu là nút "Luyện thêm". */
+/* 24 đề giữa kì 2, 33 đề cuối kì 2 chính thức. Mỗi dòng: id, loại ('gk' giữa kì, 'ck' cuối kì), khối, màu, tên đề, dòng phụ, số phút, số câu máy chấm, điểm tự luận, rồi mã đề chính nếu là nút "Luyện thêm". */
 for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
  ['gk2-10-pct-2526', 'gk', 10, '#7c3aed', 'GK2 Toán 10 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 60, 13, 3],
  ['gk2-10-qs-2526', 'gk', 10, '#be123c', 'GK2 Toán 10 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
@@ -919,7 +919,11 @@ for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
  ['gk2-10-sn-2526', 'gk', 10, '#0f766e', 'GK2 Toán 10 – THPT Sào Nam 2025–2026', 'Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng', 90, 18, 3],
  ['gk2-10-ac-2425', 'gk', 10, '#6d28d9', 'GK2 Toán 10 – THPT Âu Cơ 2024–2025', 'Đề chính thức, mã đề gốc · THPT Âu Cơ (Quảng Nam cũ, nay Đà Nẵng)', 90, 18, 3],
  ['gk2-10-pct-2324', 'gk', 10, '#7c3aed', 'GK2 Toán 10 – THPT Phan Châu Trinh 2023–2024', 'Đề chính thức · THPT Phan Châu Trinh, Đà Nẵng · 20 câu trắc nghiệm + tự luận', 60, 20, 3],
+ ['gk2-10-qs-2324', 'gk', 10, '#0369a1', 'GK2 Toán 10 – THPT Quế Sơn 2023–2024', 'Đề chính thức, mã 101 · THPT Quế Sơn (Quảng Nam cũ, nay Đà Nẵng) · 35 câu trắc nghiệm + tự luận', 90, 35, 3],
+ ['gk2-10-hn-2324', 'gk', 10, '#b45309', 'GK2 Toán 10 – THPT Hồ Nghinh 2023–2024', 'Đề chính thức, mã 101 · THPT Hồ Nghinh (Quảng Nam cũ, nay Đà Nẵng) · 35 câu trắc nghiệm + tự luận', 90, 35, 3],
  ['gk2-10-oik-2324', 'gk', 10, '#0e7490', 'GK2 Toán 10 – THPT Ông Ích Khiêm 2023–2024', 'Đề chính thức, mã 164 · THPT Ông Ích Khiêm, Đà Nẵng · 35 câu trắc nghiệm + tự luận', 90, 35, 3],
+ ['gk2-10-nh-2223', 'gk', 10, '#15803d', 'GK2 Toán 10 – THPT Nguyễn Huệ 2022–2023', 'Đề chính thức, đề gốc số 1 · THPT Nguyễn Huệ (Quảng Nam cũ, nay Đà Nẵng) · 60 phút · 21 câu trắc nghiệm + tự luận', 60, 21, 3],
+ ['gk2-10-ltv-2223', 'gk', 10, '#9d174d', 'GK2 Toán 10 – THPT Lương Thế Vinh 2022–2023', 'Đề chính thức, mã 101 · THPT Lương Thế Vinh (Quảng Nam cũ, nay Đà Nẵng) · 60 phút · 15 câu trắc nghiệm + tự luận', 60, 15, 5],
  ['gk2-11-pct-2526', 'gk', 11, '#7c3aed', 'GK2 Toán 11 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 132 · THPT Phan Châu Trinh, Đà Nẵng', 60, 13, 3],
  ['gk2-11-qs-2526', 'gk', 11, '#b45309', 'GK2 Toán 11 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
  ['gk2-11-nth-2526', 'gk', 11, '#1d4ed8', 'GK2 Toán 11 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
@@ -944,6 +948,9 @@ for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
  ['ck2-10-hva-2324', 'ck', 10, '#b91c1c', 'CK2 Toán 10 – THPT Hòa Vang 2023–2024', 'Đề chính thức, mã 135 · THPT Hòa Vang, Đà Nẵng · 35 câu trắc nghiệm + tự luận', 90, 35, 3],
  ['ck2-10-qs-2324', 'ck', 10, '#0369a1', 'CK2 Toán 10 – THPT Quế Sơn 2023–2024', 'Đề chính thức, mã 101 · THPT Quế Sơn (Quảng Nam cũ, nay Đà Nẵng) · 35 câu trắc nghiệm + tự luận', 90, 35, 3],
  ['ck2-10-tcv-2324', 'ck', 10, '#0f766e', 'CK2 Toán 10 – THPT Trần Cao Vân 2023–2024', 'Đề chính thức, mã 901 · THPT Trần Cao Vân (Quảng Nam cũ, nay Đà Nẵng) · 35 câu trắc nghiệm + tự luận', 90, 35, 3],
+ ['ck2-10-lhp-2324', 'ck', 10, '#7c3aed', 'CK2 Toán 10 – THPT Lê Hồng Phong 2023–2024', 'Đề chính thức, mã 101 · THPT Lê Hồng Phong (Quảng Nam cũ, nay Đà Nẵng) · 35 câu trắc nghiệm + tự luận', 90, 35, 3],
+ ['ck2-10-hht-2223', 'ck', 10, '#be123c', 'CK2 Toán 10 – THPT Hoàng Hoa Thám 2022–2023', 'Đề chính thức, mã 101 · THPT Hoàng Hoa Thám, Đà Nẵng · 25 câu trắc nghiệm + tự luận', 90, 25, 5],
+ ['ck2-10-ltv-2223', 'ck', 10, '#9d174d', 'CK2 Toán 10 – THPT Lương Thế Vinh 2022–2023', 'Đề chính thức, mã 101 · THPT Lương Thế Vinh (Quảng Nam cũ, nay Đà Nẵng) · 60 phút · 15 câu trắc nghiệm + tự luận', 60, 15, 5],
  ['ck2-11-pct-2526', 'ck', 11, '#7c3aed', 'CK2 Toán 11 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 111 · THPT Phan Châu Trinh, Đà Nẵng', 90, 18, 3],
  ['ck2-11-qs-2526', 'ck', 11, '#be123c', 'CK2 Toán 11 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
  ['ck2-11-nth-2526', 'ck', 11, '#1d4ed8', 'CK2 Toán 11 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
@@ -1168,9 +1175,7 @@ const CATS = [
  ]},
  {k:'ts10', icon:'💡', t:'Tuyển sinh 10', s:'Luyện đề tuyển sinh lớp 10', subs:[
    {t:'Đà Nẵng', s:'Em lấy giấy ra trình bày tự luận như thi thật, rồi chụp ảnh lại nộp cho hệ thống chấm tự động nhé', items:[{exam:'ts10-dn-2627'},{exam:'ts10-dn-2526'}]},
-   {t:'Các tỉnh, thành phố khác', s:'Đề chính thức các Sở đã thi, xếp theo tên tỉnh. Phần tự luận nộp ảnh như đề Đà Nẵng', items:TS10_TINH.map(x=>({exam:x[0]})), loc:'tinh'},
-   {t:'Hà Nội', s:'Theo cấu trúc đề của Sở GD&ĐT Hà Nội', items:[{t:'Đề luyện Hà Nội số 1'}]},
-   {t:'TP. Hồ Chí Minh', s:'Theo cấu trúc đề của Sở GD&ĐT TP.HCM', items:[{t:'Đề luyện TP.HCM số 1'}]},
+   {t:'Các tỉnh, thành phố khác', s:'Đề chính thức các Sở đã thi. Em chọn năm học rồi chọn tỉnh', items:TS10_TINH.map(x=>({exam:x[0]})), tinh:true},
    {t:'Trường chuyên', s:'Toán chung và Toán chuyên', items:[{t:'Đề luyện vào lớp 10 chuyên số 1'}]},
    {t:'Đề chung theo cấu trúc mới', s:'Dùng được cho hầu hết các tỉnh', items:[{t:'Đề luyện tuyển sinh 10 số 1'}]}
  ]},
@@ -1284,12 +1289,12 @@ const truongDe = e => e.sub.split(' · ').pop();
 const tuTim = s => khongDau(s).split(/[^a-z0-9]+/).filter(Boolean);
 const vietTat = e => tuTim(truongDe(e).split(',')[0].replace(/THCS và|THPT|chuyên/g,'')).map(w=>w[0]).join('');
 function khopTim(e){
-  const co = [...tuTim(e.title+' '+truongDe(e)+' '+(TINH_CU[e.tinh]||'')), vietTat(e)];
-  return tuTim(locTim).filter(w=>w!=='truong' && !(e.tinh && w==='tinh')).every(w=>co.some(x=>x.startsWith(w)));
+  const co = [...tuTim(e.title+' '+truongDe(e)), vietTat(e)];
+  return tuTim(locTim).filter(w=>w!=='truong').every(w=>co.some(x=>x.startsWith(w)));
 }
-const locHtml = (ds, tinh) => { const tim = tinh ? 'Tìm tỉnh, thành phố' : 'Tìm tên trường', nam = [...new Set(ds.map(namDe).filter(Boolean))].sort().reverse();
+const locHtml = ds => { const nam = [...new Set(ds.map(namDe).filter(Boolean))].sort().reverse();
   if(!nam.includes(locNam)) locNam = '';
-  return `<div class="loc"><input type="search" id="locTim" value="${esc(locTim)}" placeholder="${tim}" aria-label="${tim}" autocomplete="off" enterkeyhint="search">
+  return `<div class="loc"><input type="search" id="locTim" value="${esc(locTim)}" placeholder="Tìm tên trường" aria-label="Tìm tên trường" autocomplete="off" enterkeyhint="search">
     <div class="chips" role="group" aria-label="Năm học">${['',...nam].map(n=>`<button class="chip" data-locnam="${n}" aria-pressed="${n===locNam}">${n||'Tất cả'}</button>`).join('')}</div>
     <p class="meta kq" id="locKq" role="status"></p><button class="btn ghost" id="locHet" data-lochet hidden>Xem ở tất cả các năm</button></div>`; };
 function locDe(){
@@ -1298,20 +1303,34 @@ function locDe(){
   let n = 0;
   ds.forEach(x=>{ const on = khop.includes(x) && (!locNam || namDe(x.e)===locNam); x.el.hidden = !on; if(on) n++; });
   document.querySelectorAll('[data-locnam]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.locnam===locNam));
-  const khac = !n && locNam ? khop.length : 0, noi = ds.some(x=>x.e.tinh) ? 'tỉnh, thành phố' : 'trường';
-  $('#locKq').textContent = n ? `${n} đề` : khac ? `Năm học ${locNam} chưa có đề ${noi} này, các năm khác có ${khac} đề.` : `Chưa có đề của ${noi} này. Em thử gõ ngắn hơn xem.`;
+  const khac = !n && locNam ? khop.length : 0;
+  $('#locKq').textContent = n ? `${n} đề` : khac ? `Năm học ${locNam} chưa có đề trường này, các năm khác có ${khac} đề.` : 'Chưa có đề của trường này. Em thử gõ ngắn hơn xem.';
   $('#locHet').hidden = !khac;
 }
+/* Đề vào 10 các tỉnh: chọn năm học rồi chọn tỉnh. Mặc định năm mới nhất, đủ các tỉnh. Tỉnh em chọn được nhớ cho lần sau. */
+let tinhNam = '';
+const tinhHtml = () => { const nam = [...new Set(TS10_TINH.map(x=>x[2]))].sort().reverse(); if(!nam.includes(tinhNam)) tinhNam = nam[0];
+  return `<div class="loc"><div class="chips" role="group" aria-label="Năm học" style="margin-bottom:10px">${nam.map(n=>`<button class="chip" data-tinhnam="${n}" aria-pressed="${n===tinhNam}">${n}</button>`).join('')}</div><select id="tinhChon" aria-label="Chọn tỉnh, thành phố"></select></div>`; };
+function tinhVe(){
+  const o = $('#tinhChon'); if(!o) return;
+  const co = TS10_TINH.filter(x=>x[2]===tinhNam), chon = co.some(x=>x[1]===store.get('tinh','')) ? store.get('tinh','') : '';
+  o.innerHTML = `<option value="">Tất cả tỉnh, thành phố (${co.length} đề)</option>`+co.map(x=>`<option value="${x[1]}">${x[1]}${TINH_CU[x[1]]?` (gồm ${TINH_CU[x[1]]})`:''}</option>`).join('');
+  o.value = chon;
+  o.closest('.sub').querySelectorAll('.it').forEach(el=>{ const x = co.find(x=>x[0]===el.dataset.de); el.hidden = !x || !!chon && x[1]!==chon; });
+  document.querySelectorAll('[data-tinhnam]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.tinhnam===tinhNam));
+}
+document.addEventListener('change', ev => { if(ev.target.id==='tinhChon'){ store.set('tinh', ev.target.value); tinhVe(); } });
+document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-tinhnam]'); if(b){ tinhNam = b.dataset.tinhnam; tinhVe(); } });
 function renderCat(cat, k){
   if(renderCat.k!==k){ renderCat.k = k; locTim = ''; }   // sang thư mục khác thì bỏ chữ đang tìm, vẫn giữ năm học
   $('#v-exams').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-cat="${catCha(k)||''}" style="padding:0 12px">‹ Quay lại</button></div>
   <h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>
   <div class="pc-box pc-grid2">${cat.subs.map(s=>`<div class="card sub"><h2 style="margin-bottom:2px">${s.t}</h2><div class="meta">${s.s}</div>${s.mm?`<p class="small" style="margin:8px 0 0">🔐 Làm xong mỗi ngày sẽ có một mật mã. Mật mã ngày trước mở khoá ngày sau, đủ 5 ngày sẽ hiện câu thầy nhắn.</p>${mmDai()}`:''}
-    ${s.loc && s.items.length>=LOC_TU ? locHtml(s.items.map(it=>EXAMS.find(x=>x.id===it.exam)), s.loc==='tinh') : ''}${s.items.map(it=>{ const e = it.exam && EXAMS.find(x=>x.id===it.exam);
+    ${s.tinh ? tinhHtml() : s.loc && s.items.length>=LOC_TU ? locHtml(s.items.map(it=>EXAMS.find(x=>x.id===it.exam))) : ''}${s.items.map(it=>{ const e = it.exam && EXAMS.find(x=>x.id===it.exam);
       if(e){ const b=caoNhatDe(e.id), them=EXAMS.filter(x=>x.cua===e.id); return `<div class="it${them.length?' co-them':''}" data-de="${e.id}"><div><div class="nm">${e.title}</div><div class="meta">${soCau(e)} câu · ${e.min} phút${b!==null?` · Cao nhất ${ghiD(b)}`:''}</div></div><button class="btn${mmKhoa(e.id)?' ghost':''}" data-exam="${e.id}">${mmKhoa(e.id)?'🔒 Mở khoá':b!==null?'Làm lại':'Làm bài'}</button>${them.map(x=>{ const c=caoNhatDe(x.id); return `<button class="btn ghost them" data-exam="${x.id}">Luyện thêm ${(x.title.match(/\((mã [^)]+)\)/)||['','mã khác'])[1]}${c!==null?` · Cao nhất ${ghiD(c)}`:''}</button>`; }).join('')}</div>`; }
       return `<div class="it off"><div><div class="nm">${it.t}</div>${it.m?`<div class="meta">${it.m}</div>`:''}</div><span class="tag">Sắp có</span></div>`; }).join('')}
   </div>`).join('')}</div>`;
-  locDe();
+  locDe(); tinhVe();
 }
 
 /* ---------- Danh sách đề ---------- */
