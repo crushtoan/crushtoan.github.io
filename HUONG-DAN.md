@@ -268,6 +268,7 @@ Bấm vào mục nào thì địa chỉ trên trình duyệt đổi theo mục �
 - `/?muc=ky-thi`, `/?muc=thpt`, `/?muc=danh-gia-nang-luc`, `/?muc=tuyen-sinh-10`, `/?muc=kiem-tra`
 - `/?muc=kiem-tra/toan-10`, `/?muc=kiem-tra/toan-10/cuoi-ki-1` (đổi lớp, đổi `giua`/`cuoi`, đổi kì)
 - `/?muc=tinh-diem`, `/?muc=may-tinh`
+- `/?muc=tuyen-sinh-dai-hoc`, hoặc mở thẳng một trường: `/?muc=tuyen-sinh-dai-hoc&truong=DDK` (đổi `DDK` thành mã trường khác)
 - `/?muc=hoi-crush`, `/?muc=ho-so`, `/?muc=danh-sach-hoc-sinh`, `/?muc=bao-loi` (hai mục cuối chỉ thầy vào được)
 
 Danh sách này là `const MUC` trong `index.html`. Link đã gửi đi rồi thì đừng đổi chữ.
@@ -301,6 +302,18 @@ Học sinh chọn lớp (6 đến 12), cấp 3 chọn thêm 4 môn, rồi nhập
 - Lớp 12 có thêm mục Tốt nghiệp, tính điểm xét tốt nghiệp THPT (`tnTinh`, `tnKetQua`) theo Thông tư 24/2024 và Thông tư 13/2026. Quy chế cho kì thi 2027 mới là dự thảo, khi ban hành cần rà lại.
 - Điểm trung bình chung các môn chỉ để tham khảo. Danh hiệu Giỏi, Xuất sắc xét theo số môn từ 8,0 hoặc 9,0.
 - Điểm chỉ nằm trên máy học sinh, không gửi lên kho, thầy không xem được. Đăng xuất thì xoá.
+
+## Tuyển sinh đại học
+
+Học sinh tìm trường theo tên, mã hoặc ngành, xem chỉ tiêu, phương thức, tổ hợp, điểm chuẩn và mốc thời gian. Mở ở Bảng tin hoặc `/?muc=tuyen-sinh-dai-hoc`.
+
+- Toàn bộ số liệu nằm trong `tuyen-sinh/du-lieu.json`, sửa tệp đó là web đổi theo, không phải sửa `index.html`. Sửa xong chạy `node scripts/kiem-tuyen-sinh.mjs` để kiểm lỗi.
+- Mỗi trường có `n27` (tin năm 2027: `tt` là dự kiến hay đã thông báo, `ct` là chỉ tiêu, `pt` là phương thức, `ghi` là ghi chú). Chưa có tin thì để `null`, web tự ghi là chưa có.
+- Mỗi trường phải có ít nhất một nguồn trong `nguon` và ngày xem gần nhất trong `ngay`. Đổi số liệu thì đổi cả nguồn, `ngay` và `capNhat` ở đầu tệp.
+- Trong `nganh`: `th` tổ hợp, `d` điểm chuẩn 2026, `hb` điểm học bạ, `tsa` điểm TSA, `d25` điểm chuẩn 2025, `ct` chỉ tiêu 2026. Trường tính theo thang 100 thì thêm `"thang": 100`.
+- Điểm chuẩn các trường thuộc ĐH Đà Nẵng lấy từ trang tuyển sinh chính thức. Điểm chuẩn các trường khác lấy từ trang tổng hợp, có ghi nguồn ở cuối trang từng trường.
+- `"maTam": 1` là mã tự đặt để làm link vì chưa rõ mã chính thức, web không hiện mã đó cho học sinh.
+- Không lấy tự động từ tuyensinhso.vn vì trang đó không cho phép.
 
 ## Photobook
 
