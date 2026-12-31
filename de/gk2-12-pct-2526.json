@@ -1,0 +1,535 @@
+{
+ "id": "gk2-12-pct-2526",
+ "kind": "gk",
+ "grade": 12,
+ "ki": 2,
+ "color": "#7c3aed",
+ "title": "GK2 Toán 12 – THPT Phan Châu Trinh 2025–2026",
+ "sub": "Đề chính thức, mã 121 · THPT Phan Châu Trinh, Đà Nẵng",
+ "min": 60,
+ "n": 17,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Phan Châu Trinh, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "121",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án và hướng dẫn chấm tự luận theo bản của trường, đã tự giải lại và khớp toàn bộ. Lời giải trắc nghiệm trình bày lại cho dễ đọc."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 4,
+  "tln": 1.5,
+  "tl": 1.5
+ },
+ "qs": [
+  {
+   "id": "gk2-12-pct-2526-tn1",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của hàm mũ e^(kx)",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Họ các nguyên hàm của hàm số $f(x)=\\left(e^x\\right)^2$ là",
+   "o": [
+    "${2xe^{2x}+C}$ với $C$ là hằng số.",
+    "${e^{2x}+C}$ với $C$ là hằng số.",
+    "$\\dfrac12e^{2x}+C$ với $C$ là hằng số.",
+    "${2e^{2x}+C}$ với $C$ là hằng số."
+   ],
+   "a": 2,
+   "hint": "Viết $\\left(e^x\\right)^2=e^{2x}$ rồi dùng $\\int e^{kx}\\,dx=\\dfrac1ke^{kx}+C.$",
+   "steps": [
+    "$\\left(e^x\\right)^2=e^{2x}.$",
+    "$\\int e^{2x}\\,dx=\\dfrac12e^{2x}+C.$ Chọn **C**."
+   ],
+   "alt": "Phương án D là đạo hàm của $e^{2x},$ không phải nguyên hàm. Kiểm tra: $\\left(\\dfrac12e^{2x}\\right)'=e^{2x}.$"
+  },
+  {
+   "id": "gk2-12-pct-2526-tn2",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân trên đoạn ghép, có hệ số",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Biết $\\int_0^2 f(x)\\,dx=-2$ và $\\int_2^5 -2f(x)\\,dx=8.$ Giá trị $\\int_0^5 f(x)\\,dx$ là",
+   "o": [
+    "$-2.$",
+    "$2.$",
+    "$6.$",
+    "$-6.$"
+   ],
+   "a": 3,
+   "hint": "Đưa hệ số $-2$ ra ngoài để tìm $\\int_2^5 f(x)\\,dx,$ rồi cộng hai đoạn.",
+   "steps": [
+    "$\\int_2^5 -2f(x)\\,dx=-2\\int_2^5 f(x)\\,dx=8$ nên $\\int_2^5 f(x)\\,dx=-4.$",
+    "$\\int_0^5 f(x)\\,dx=\\int_0^2 f(x)\\,dx+\\int_2^5 f(x)\\,dx=-2+(-4)=-6.$ Chọn **D**."
+   ],
+   "alt": "Quên chia cho $-2$ sẽ lấy ${-2+8=6}$ (phương án C)."
+  },
+  {
+   "id": "gk2-12-pct-2526-tn3",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Công thức diện tích hình phẳng đọc dấu từ đồ thị",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ liên tục trên $\\mathbb{R}.$ Gọi $S$ là diện tích hình phẳng giới hạn bởi các đường ${y=f(x)},$ ${y=0},$ ${x=-1}$ và ${x=4}$ (như hình dưới). Mệnh đề nào dưới đây <b>đúng</b>?",
+   "fig": "<svg viewBox=\"0 0 290 226\" width=\"290\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><defs><pattern id=\"hPct12g\" width=\"7\" height=\"7\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"currentColor\" stroke-width=\"1\" stroke-opacity=\"0.75\"/></pattern></defs><path d=\"M62 84 L63.8 76.8 L65.6 70 L67.4 63.8 L69.2 58.1 L71 52.8 L72.8 48 L74.6 43.7 L76.4 39.8 L78.2 36.4 L80 33.4 L81.8 30.8 L83.6 28.6 L85.4 26.7 L87.2 25.3 L89 24.2 L90.8 23.5 L92.6 23.2 L94.4 23.1 L96.2 23.4 L98 24 L99.8 24.9 L101.6 26.1 L103.4 27.5 L105.2 29.3 L107 31.3 L108.8 33.5 L110.6 36 L112.4 38.6 L114.2 41.5 L116 44.6 L117.8 47.9 L119.6 51.4 L121.4 55 L123.2 58.8 L125 62.7 L126.8 66.7 L128.6 70.9 L130.4 75.2 L132.2 79.5 L134 84Z\" fill=\"url(#hPct12g)\"/><path d=\"M134 84 L136.7 90.8 L139.4 97.8 L142.1 104.8 L144.8 111.9 L147.5 119.1 L150.2 126.2 L152.9 133.2 L155.6 140.2 L158.3 147 L161 153.6 L163.7 160 L166.4 166.2 L169.1 172.1 L171.8 177.7 L174.5 182.9 L177.2 187.7 L179.9 192 L182.6 195.9 L185.3 199.3 L188 202.1 L190.7 204.4 L193.4 206 L196.1 206.9 L198.8 207.1 L201.5 206.6 L204.2 205.3 L206.9 203.2 L209.6 200.2 L212.3 196.4 L215 191.6 L217.7 185.8 L220.4 179 L223.1 171.2 L225.8 162.3 L228.5 152.3 L231.2 141.1 L233.9 128.7 L236.6 115.1 L239.3 100.2 L242 84Z\" fill=\"url(#hPct12g)\"/><path d=\"M281.6 84 L272.6 87.4 L272.6 80.6Z\" fill=\"currentColor\"/><line x1=\"18.8\" y1=\"84\" x2=\"272.6\" y2=\"84\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M98 3 L101.4 12 L94.6 12Z\" fill=\"currentColor\"/><line x1=\"98\" y1=\"219\" x2=\"98\" y2=\"12\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"277.6\" y=\"101\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"86\" y=\"12\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"89\" y=\"99\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M39.7 220.9 L43.3 192.6 L46.9 166.8 L50.4 143.5 L54 122.5 L57.6 103.8 L61.2 87.4 L64.8 73 L68.4 60.6 L72 50.2 L75.6 41.6 L79.1 34.8 L82.7 29.6 L86.3 26 L89.9 23.8 L93.5 23.1 L97.1 23.7 L100.7 25.4 L104.3 28.3 L107.9 32.3 L111.4 37.2 L115 42.9 L118.6 49.4 L122.2 56.6 L125.8 64.4 L129.4 72.7 L133 81.4 L136.6 90.5 L140.1 99.7 L143.7 109.1 L147.3 118.6 L150.9 128 L154.5 137.3 L158.1 146.4 L161.7 155.2 L165.3 163.6 L168.8 171.6 L172.4 178.9 L176 185.6 L179.6 191.6 L183.2 196.7 L186.8 200.9 L190.4 204.1 L194 206.2 L197.6 207.1 L201.1 206.7 L204.7 205 L208.3 201.8 L211.9 197 L215.5 190.6 L219.1 182.5 L222.7 172.5 L226.3 160.7 L229.8 146.9 L233.4 131 L237 112.9 L240.6 92.5 L244.2 69.8 L247.8 44.7 L251.4 17 L255 -13.3\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><text x=\"51\" y=\"78\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"131\" y=\"101\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"251\" y=\"101\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text></svg>",
+   "figAlt": "Đồ thị y = f(x) dạng bậc ba: đi lên từ dưới bên trái, cắt trục hoành gần x = −1, có một cung lồi nằm trên trục hoành từ x = −1 đến x = 1 (đỉnh ở sát bên trái trục tung), cắt trục hoành tại x = 1, xuống một cung lõm nằm dưới trục hoành từ x = 1 đến x = 4 (đáy gần x = 2,7), cắt trục hoành tại x = 4 rồi đi lên. Phần hình phẳng từ x = −1 đến x = 4 giữa đồ thị và trục hoành được gạch chéo. Trên hình ghi −1, O, 1, 4 và các trục x, y.",
+   "o": [
+    "$S=\\int_{-1}^1 f(x)\\,dx-\\int_1^4 f(x)\\,dx.$",
+    "$S=\\int_{-1}^1 f(x)\\,dx+\\int_1^4 f(x)\\,dx.$",
+    "$S=-\\int_{-1}^1 f(x)\\,dx-\\int_1^4 f(x)\\,dx.$",
+    "$S=-\\int_{-1}^1 f(x)\\,dx+\\int_1^4 f(x)\\,dx.$"
+   ],
+   "a": 0,
+   "hint": "$S=\\int_{-1}^4|f(x)|\\,dx.$ Bỏ dấu giá trị tuyệt đối theo dấu của $f(x)$ trên từng đoạn.",
+   "steps": [
+    "Trên $[-1;1]$ đồ thị nằm trên trục hoành: ${f(x)\\ge0},$ ${|f(x)|=f(x)}.$",
+    "Trên $[1;4]$ đồ thị nằm dưới trục hoành: ${f(x)\\le0},$ ${|f(x)|=-f(x)}.$",
+    "$S=\\int_{-1}^1 f(x)\\,dx-\\int_1^4 f(x)\\,dx.$ Chọn **A**."
+   ],
+   "alt": "Phương án B là $\\int_{-1}^4 f(x)\\,dx{:}$ phần âm và phần dương bù trừ nhau, không phải diện tích."
+  },
+  {
+   "id": "gk2-12-pct-2526-tn4",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Vectơ pháp tuyến của mặt phẳng dạng đoạn chắn",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho mặt phẳng $(P)$ có phương trình $\\dfrac x4+\\dfrac y6+\\dfrac z2-1=0.$ Mặt phẳng $(P)$ có vectơ pháp tuyến là",
+   "o": [
+    "$(4;6;2).$",
+    "$(2;3;1).$",
+    "$(3;2;6).$",
+    "$(3;2;1).$"
+   ],
+   "a": 2,
+   "hint": "Vectơ pháp tuyến là $\\left(\\dfrac14;\\dfrac16;\\dfrac12\\right)\\!;$ nhân với 12 cho gọn.",
+   "steps": [
+    "Nhân hai vế với 12: $3x+2y+6z-12=0.$",
+    "Vectơ pháp tuyến ${\\vec n=(3;2;6)}.$ Chọn **C**."
+   ],
+   "alt": "Phương án A, B lấy nhầm các mẫu số $4;6;2$ (là toạ độ giao điểm với các trục), không phải hệ số của $x, y, z.$"
+  },
+  {
+   "id": "gk2-12-pct-2526-tn5",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Mặt phẳng trung trực của đoạn thẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho hai điểm $A(1;6;-7)$ và $B(3;2;1).$ Phương trình mặt phẳng trung trực của đoạn thẳng $AB$ là phương trình nào trong các phương trình sau?",
+   "o": [
+    "$x-2y+4z+2=0.$",
+    "$x-2y-3z-1=0.$",
+    "$x-2y+3z+17=0.$",
+    "$x-2y+4z+18=0.$"
+   ],
+   "a": 3,
+   "hint": "Mặt phẳng trung trực đi qua trung điểm $I$ của $AB$ và nhận $\\overrightarrow{AB}$ làm vectơ pháp tuyến.",
+   "steps": [
+    "Trung điểm $I(2;4;-3),$ $\\overrightarrow{AB}=(2;-4;8)=2(1;-2;4).$",
+    "Phương trình: $(x-2)-2(y-4)+4(z+3)=0,$ tức là $x-2y+4z+18=0.$ Chọn **D**."
+   ],
+   "alt": "Kiểm tra: $I$ thoả $2-8-12+18=0.$ Phương án A có đúng vectơ pháp tuyến nhưng không qua $I.$"
+  },
+  {
+   "id": "gk2-12-pct-2526-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Mặt phẳng qua một điểm và chứa trục toạ độ",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ phương trình mặt phẳng $(P)$ đi qua điểm $A(1;0;-1)$ và chứa trục $Ox$ có phương trình là",
+   "o": [
+    "${y=0}.$",
+    "${x=0}.$",
+    "${x-y=0}.$",
+    "${y+z=0}.$"
+   ],
+   "a": 0,
+   "hint": "Mặt phẳng chứa trục $Ox$ có dạng ${by+cz=0}.$",
+   "steps": [
+    "Thay $A(1;0;-1){:}$ $b\\cdot0+c\\cdot(-1)=0$ nên ${c=0}.$",
+    "Mặt phẳng là ${y=0},$ tức là mặt phẳng $(Oxz);$ nó chứa cả $Ox$ và $A.$ Chọn **A**."
+   ],
+   "alt": "Phương án D: ${0+(-1)\\ne0}$ nên không qua $A.$ Phương án B là mặt phẳng $(Oyz),$ vuông góc với $Ox.$"
+  },
+  {
+   "id": "gk2-12-pct-2526-tn7",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm thoả điều kiện cho trước",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Gọi $F(x)$ là một nguyên hàm của hàm số ${f(x)=2x+1}$ thoả mãn ${F(1)=1}.$ Khi đó",
+   "o": [
+    "${F(-1)=1}.$",
+    "${F(-1)=2}.$",
+    "${F(-1)=-1}.$",
+    "${F(-1)=0}.$"
+   ],
+   "a": 2,
+   "hint": "Tìm $F(x)=x^2+x+C$ rồi dùng ${F(1)=1}$ để tìm $C.$",
+   "steps": [
+    "$F(x)=x^2+x+C;$ ${F(1)=2+C=1}$ nên ${C=-1}.$",
+    "$F(-1)=1-1-1=-1.$ Chọn **C**."
+   ],
+   "alt": "Cách nhanh: $F(-1)=F(1)-\\int_{-1}^1(2x+1)\\,dx=1-2=-1.$"
+  },
+  {
+   "id": "gk2-12-pct-2526-tn8",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Lợi nhuận biên: thay đổi lợi nhuận bằng tích phân",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Giả sử lợi nhuận biên (tính bằng triệu đồng) của một sản phẩm được mô hình hoá bằng công thức $P'(x)=-0{,}0004x+9{,}3.$ Ở đây $P(x)$ là lợi nhuận (tính bằng triệu đồng) khi bán được $x$ đơn vị sản phẩm. Khi đó sự thay đổi của lợi nhuận khi doanh số tăng từ 100 lên 125 đơn vị sản phẩm là",
+   "o": [
+    "$232{,}325$ triệu đồng.",
+    "$230{,}315$ triệu đồng.",
+    "$321{,}385$ triệu đồng.",
+    "$231{,}375$ triệu đồng."
+   ],
+   "a": 3,
+   "hint": "Sự thay đổi lợi nhuận là $P(125)-P(100)=\\int_{100}^{125}P'(x)\\,dx.$",
+   "steps": [
+    "$\\int_{100}^{125}(-0{,}0004x+9{,}3)\\,dx=\\left(-0{,}0002x^2+9{,}3x\\right)\\Big|_{100}^{125}.$",
+    "$=-0{,}0002(125^2-100^2)+9{,}3\\cdot25=-1{,}125+232{,}5=231{,}375$ (triệu đồng). Chọn **D**."
+   ],
+   "alt": "$125^2-100^2=5625.$ Quên số hạng $-1{,}125$ sẽ ra $232{,}5,$ không có trong phương án."
+  },
+  {
+   "id": "gk2-12-pct-2526-tn9",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Công thức thể tích khối tròn xoay quanh Ox",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Viết công thức tính thể tích $V$ của khối tròn xoay được tạo ra khi quay hình thang cong, giới hạn bởi đồ thị hàm số ${y=f(x)},$ trục $Ox$ và hai đường thẳng ${x=a},$ ${x=b}$ ${(a\\lt b)},$ xung quanh trục $Ox.$",
+   "o": [
+    "$V=\\int_a^b|f(x)|\\,dx.$",
+    "$V=π\\int_a^b f^2(x)\\,dx.$",
+    "$V=\\int_a^b f^2(x)\\,dx.$",
+    "$V=π\\int_a^b f(x)\\,dx.$"
+   ],
+   "a": 1,
+   "hint": "Thiết diện vuông góc với $Ox$ là hình tròn bán kính $|f(x)|,$ diện tích $πf^2(x).$",
+   "steps": [
+    "$V=\\int_a^b πf^2(x)\\,dx=π\\int_a^b f^2(x)\\,dx.$ Chọn **B**."
+   ],
+   "alt": "Phương án A là công thức diện tích hình phẳng; C thiếu $π;$ D thiếu bình phương."
+  },
+  {
+   "id": "gk2-12-pct-2526-tn10",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của hàm lượng giác sin, cos",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Nguyên hàm của hàm số $f(x)=3\\cos x-4\\sin x$ là",
+   "o": [
+    "$3\\sin x-4\\cos x+C.$",
+    "$-3\\sin x-4\\cos x+C.$",
+    "$3\\sin x+4\\cos x+C.$",
+    "$-3\\sin x+4\\cos x+C.$"
+   ],
+   "a": 2,
+   "hint": "$\\int\\cos x\\,dx=\\sin x+C,$ $\\int\\sin x\\,dx=-\\cos x+C.$",
+   "steps": [
+    "$\\int(3\\cos x-4\\sin x)\\,dx=3\\sin x-4(-\\cos x)+C=3\\sin x+4\\cos x+C.$ Chọn **C**."
+   ],
+   "alt": "Phương án A quên dấu trừ của nguyên hàm $\\sin x.$ Kiểm tra: $(3\\sin x+4\\cos x)'=3\\cos x-4\\sin x.$"
+  },
+  {
+   "id": "gk2-12-pct-2526-ds1",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Quãng đường từ vận tốc: máy bay chạy đà",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một máy bay di chuyển ra đến đường băng và bắt đầu chạy đà để cất cánh. Giả sử vận tốc của máy bay khi chạy đà được cho bởi ${v(t)=5+3t}$ (m/s), với $t$ là thời gian kể từ khi máy bay bắt đầu chạy đà. Sau 32 giây thì máy bay cất cánh trên đường băng. Gọi $s(t)$ là quãng đường máy bay di chuyển được sau $t$ giây kể từ lúc bắt đầu chạy đà.",
+   "s": [
+    {
+     "x": "${v(t)=s'(t)}.$",
+     "a": true,
+     "why": "Vận tốc là đạo hàm của quãng đường theo thời gian."
+    },
+    {
+     "x": "$s(t)=\\dfrac32t^2+5t+5.$",
+     "a": false,
+     "why": "$s(t)=\\int(5+3t)\\,dt=\\dfrac32t^2+5t+C,$ mà ${s(0)=0}$ nên ${C=0}{:}$ $s(t)=\\dfrac32t^2+5t.$"
+    },
+    {
+     "x": "Quãng đường máy bay di chuyển được sau 4 giây kể từ khi bắt đầu chạy đà là $s(4).$",
+     "a": true,
+     "why": "Đúng theo cách gọi $s(t);$ $s(4)=24+20=44$ (m)."
+    },
+    {
+     "x": "Quãng đường máy bay đã di chuyển từ khi bắt đầu chạy đà đến khi rời đường băng là 1696 mét.",
+     "a": true,
+     "why": "$s(32)=\\int_0^{32}(5+3t)\\,dt=5\\cdot32+\\dfrac32\\cdot32^2=160+1536=1696$ (m)."
+    }
+   ],
+   "hint": "Quãng đường tính từ lúc bắt đầu chạy đà nên ${s(0)=0},$ từ đó tìm hằng số $C.$",
+   "alt": "Ý b: hằng số $+5$ làm ${s(0)=5\\ne0}.$ Ý d: thời điểm rời đường băng là ${t=32}$ giây."
+  },
+  {
+   "id": "gk2-12-pct-2526-ds2",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Đường thẳng, mặt phẳng: vectơ, vuông góc, giao điểm với (Oxy)",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian toạ độ $Oxyz,$ cho đường thẳng $d\\colon\\dfrac{x-1}{-2}=\\dfrac{y+2}4=\\dfrac{z-2}2$ và mặt phẳng $(P)\\colon x-2y-z+9=0.$",
+   "s": [
+    {
+     "x": "Vectơ có toạ độ $(1;-2;9)$ là một vectơ pháp tuyến của mặt phẳng $(P).$",
+     "a": false,
+     "why": "Vectơ pháp tuyến của $(P)$ là $(1;-2;-1);$ số 9 là hệ số tự do, không thuộc vectơ pháp tuyến."
+    },
+    {
+     "x": "Vectơ có toạ độ $(-2;4;2)$ là một vectơ chỉ phương của đường thẳng $d.$",
+     "a": true,
+     "why": "Đọc từ các mẫu số của phương trình chính tắc."
+    },
+    {
+     "x": "${d\\perp(P)}.$",
+     "a": true,
+     "why": "$\\vec u=(-2;4;2)=-2(1;-2;-1)=-2\\vec n{:}$ vectơ chỉ phương cùng phương với vectơ pháp tuyến nên ${d\\perp(P)}.$"
+    },
+    {
+     "x": "$d$ cắt $(Oxy)$ tại điểm $M(3;-6;0).$",
+     "a": true,
+     "why": "Tham số: ${x=1-2t},$ ${y=-2+4t},$ ${z=2+2t}.$ ${z=0}$ khi ${t=-1},$ khi đó ${x=3},$ ${y=-6}.$"
+    }
+   ],
+   "hint": "Đường thẳng vuông góc mặt phẳng khi vectơ chỉ phương cùng phương với vectơ pháp tuyến.",
+   "alt": "Ý c dễ nhầm với điều kiện song song (${\\vec u\\cdot\\vec n=0}).$ Ở đây $\\vec u\\cdot\\vec n=-2-8-2=-12\\ne0.$"
+  },
+  {
+   "id": "gk2-12-pct-2526-ds3",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân hàm số cho bởi hai công thức",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)=\\begin{cases}x^2-2x & \\text{khi } x\\ge2\\\\x-2 & \\text{khi } x\\lt2\\end{cases}\\!.$ Các mệnh đề sau đây đúng hay sai?",
+   "s": [
+    {
+     "x": "$\\int_1^2 f(x)\\,dx=\\int_1^2(x-2)\\,dx.$",
+     "a": true,
+     "why": "Trên $[1;2),$ ${f(x)=x-2};$ tại ${x=2}$ hai công thức cùng bằng 0 nên $f$ liên tục và đẳng thức đúng."
+    },
+    {
+     "x": "$\\int_2^3 f(x)\\,dx=\\int_2^3(x^2-2x)\\,dx.$",
+     "a": true,
+     "why": "Trên $[2;3],$ ${f(x)=x^2-2x}.$"
+    },
+    {
+     "x": "$\\int_1^3 f(x)\\,dx=\\left(\\dfrac{x^2}2-2x\\right)\\Big|_1^2+\\left(\\dfrac{x^2}2-2x\\right)\\Big|_2^3.$",
+     "a": false,
+     "why": "Đoạn sau phải là nguyên hàm của ${x^2-2x},$ tức là $\\left(\\dfrac{x^3}3-x^2\\right)\\Big|_2^3.$"
+    },
+    {
+     "x": "$\\int_1^3 f(x)\\,dx=\\dfrac56.$",
+     "a": true,
+     "why": "$\\int_1^2(x-2)\\,dx=-2-\\left(-\\dfrac32\\right)=-\\dfrac12;$ $\\int_2^3(x^2-2x)\\,dx=0-\\left(\\dfrac83-4\\right)=\\dfrac43;$ tổng $-\\dfrac12+\\dfrac43=\\dfrac56.$"
+    }
+   ],
+   "hint": "Tách tại ${x=2},$ trên mỗi đoạn dùng đúng công thức của $f.$",
+   "alt": "Ý c dùng cùng một nguyên hàm cho cả hai đoạn, sai ở đoạn $[2;3].$"
+  },
+  {
+   "id": "gk2-12-pct-2526-ds4",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Thể tích vật thể biết diện tích thiết diện hình vuông",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho vật thể $(T)$ giới hạn bởi hai mặt phẳng vuông góc với trục $Ox$ tại các điểm có hoành độ ${x=-1},$ ${x=1}.$ Một mặt phẳng vuông góc với trục $Ox$ tại điểm có hoành độ $x$ ${(-1\\le x\\le1)}$ cắt vật thể $(T)$ theo mặt cắt là một hình vuông có cạnh bằng ${2\\sqrt{1-x^2}}.$",
+   "s": [
+    {
+     "x": "Mặt cắt có diện tích $S(x)$ liên tục trên $[-1;1].$",
+     "a": true,
+     "why": "${S(x)=4(1-x^2)}$ là đa thức nên liên tục."
+    },
+    {
+     "x": "Thể tích vật thể được tính theo công thức $V=π\\int_{-1}^1 S(x)\\,dx.$",
+     "a": false,
+     "why": "$V=\\int_{-1}^1 S(x)\\,dx,$ không có $π.$ $π$ chỉ xuất hiện khi thiết diện là hình tròn."
+    },
+    {
+     "x": "Diện tích của mặt cắt là ${S(x)=2(1-x^2)}.$",
+     "a": false,
+     "why": "Diện tích hình vuông bằng bình phương cạnh: $S(x)=\\left(2\\sqrt{1-x^2}\\right)^2=4(1-x^2).$"
+    },
+    {
+     "x": "Thể tích của vật thể $(T)$ bằng $\\dfrac{16}3.$",
+     "a": true,
+     "why": "$V=\\int_{-1}^1 4(1-x^2)\\,dx=4\\left(x-\\dfrac{x^3}3\\right)\\Big|_{-1}^1=4\\cdot\\dfrac43=\\dfrac{16}3.$"
+    }
+   ],
+   "hint": "Diện tích mặt cắt hình vuông bằng bình phương cạnh; thể tích ${V=\\int_a^b S(x)\\,dx}.$",
+   "alt": "Ý c quên bình phương hệ số 2. Ý b là bẫy thêm $π.$"
+  },
+  {
+   "id": "gk2-12-pct-2526-tln1",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm hàm mũ thoả điều kiện, tính giá trị lôgarit",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Biết rằng $F(x)$ là một nguyên hàm của hàm số ${f(x)=e^{3x+1}}$ và thoả mãn $F(0)=\\dfrac e3.$ Giá trị của $\\ln^3[3F(1)]$ bằng bao nhiêu?",
+   "a": 64,
+   "hint": "$F(x)=\\dfrac13e^{3x+1}+C,$ dùng $F(0)=\\dfrac e3$ để tìm $C.$",
+   "steps": [
+    "$F(x)=\\dfrac13e^{3x+1}+C;$ $F(0)=\\dfrac e3+C=\\dfrac e3$ nên ${C=0}.$",
+    "${3F(1)=e^4},$ ${\\ln[3F(1)]=4}.$",
+    "$\\ln^3[3F(1)]=4^3=64.$"
+   ],
+   "alt": "$\\ln^3 a$ là $(\\ln a)^3,$ không phải $\\ln(a^3)$ (bằng 12)."
+  },
+  {
+   "id": "gk2-12-pct-2526-tln2",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tính chất tuyến tính của tích phân",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $\\int_{-1}^2 f(x)\\,dx=2$ và $\\int_{-1}^2 g(x)\\,dx=-1.$ Tính tích phân $I=\\int_{-1}^2[x+2f(x)-3g(x)]\\,dx.$",
+   "a": 8.5,
+   "hint": "Tách thành ba tích phân, đưa hằng số ra ngoài.",
+   "steps": [
+    "$\\int_{-1}^2 x\\,dx=\\dfrac{x^2}2\\Big|_{-1}^2=2-\\dfrac12=\\dfrac32.$",
+    "$I=\\dfrac32+2\\cdot2-3\\cdot(-1)=1{,}5+4+3=8{,}5.$"
+   ],
+   "alt": "Đừng quên tích phân của $x,$ và $-3\\cdot(-1)=+3.$"
+  },
+  {
+   "id": "gk2-12-pct-2526-tln3",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Thể tích khối tròn xoay của y = √x",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tính thể tích khối tròn xoay sinh ra khi quay quanh trục $Ox$ hình phẳng giới hạn bởi đồ thị hàm số ${y=\\sqrt x},$ trục hoành và hai đường thẳng ${x=0},$ ${x=1}$ (làm tròn đến hàng phần trăm).",
+   "a": 1.57,
+   "hint": "$V=π\\int_0^1\\left(\\sqrt x\\right)^2\\,dx.$",
+   "steps": [
+    "$V=π\\int_0^1 x\\,dx=π\\cdot\\dfrac12=\\dfracπ2.$",
+    "$\\dfracπ2\\approx1{,}5708\\approx1{,}57.$"
+   ],
+   "alt": "Quên $π$ sẽ ra $0{,}5.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "gk2-12-pct-2526-tl1",
+   "t": "tl",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Diện tích sân chơi giới hạn bởi hai parabol trong hình chữ nhật",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Kiến trúc sư thiết kế một khu sinh hoạt cộng đồng có dạng hình chữ nhật với chiều rộng và chiều dài lần lượt là 60 m và 80 m. Trong đó, phần được tô màu đậm là sân chơi, phần còn lại để trồng hoa. Mỗi phần trồng hoa có đường biên cong là một phần của parabol với đỉnh thuộc một trục đối xứng của hình chữ nhật (trục này vuông góc với chiều rộng) và khoảng cách từ đỉnh đó đến trung điểm cạnh tương ứng của hình chữ nhật bằng 20 m (xem hình dưới). Diện tích của phần sân chơi là bao nhiêu mét vuông?",
+   "fig": "<svg viewBox=\"0 0 230 236\" width=\"230\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 12 L38 17.2 L42 22.1 L45.9 26.7 L49.9 31.1 L53.9 35.2 L57.9 39 L61.8 42.6 L65.8 45.9 L69.8 49 L73.8 51.8 L77.7 54.3 L81.7 56.5 L85.7 58.5 L89.7 60.2 L93.6 61.7 L97.6 62.9 L101.6 63.8 L105.5 64.5 L109.5 64.9 L113.5 65 L117.5 64.9 L121.5 64.5 L125.4 63.8 L129.4 62.9 L133.4 61.7 L137.3 60.2 L141.3 58.5 L145.3 56.5 L149.3 54.3 L153.2 51.8 L157.2 49 L161.2 45.9 L165.2 42.6 L169.2 39 L173.1 35.2 L177.1 31.1 L181.1 26.7 L185.1 22.1 L189 17.2 L193 12 L193 224 L189 218.8 L185.1 213.9 L181.1 209.3 L177.1 204.9 L173.1 200.8 L169.2 197 L165.2 193.4 L161.2 190.1 L157.2 187 L153.2 184.2 L149.3 181.7 L145.3 179.5 L141.3 177.5 L137.3 175.8 L133.4 174.3 L129.4 173.1 L125.4 172.2 L121.5 171.5 L117.5 171.1 L113.5 171 L109.5 171.1 L105.5 171.5 L101.6 172.2 L97.6 173.1 L93.6 174.3 L89.7 175.8 L85.7 177.5 L81.7 179.5 L77.7 181.7 L73.8 184.2 L69.8 187 L65.8 190.1 L61.8 193.4 L57.9 197 L53.9 200.8 L49.9 204.9 L45.9 209.3 L42 213.9 L38 218.8 L34 224Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.2\"/><path d=\"M34 12 L193 12 L193 224 L34 224Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M34 12 L38 17.2 L42 22.1 L45.9 26.7 L49.9 31.1 L53.9 35.2 L57.9 39 L61.8 42.6 L65.8 45.9 L69.8 49 L73.8 51.8 L77.7 54.3 L81.7 56.5 L85.7 58.5 L89.7 60.2 L93.6 61.7 L97.6 62.9 L101.6 63.8 L105.5 64.5 L109.5 64.9 L113.5 65 L117.5 64.9 L121.5 64.5 L125.4 63.8 L129.4 62.9 L133.4 61.7 L137.3 60.2 L141.3 58.5 L145.3 56.5 L149.3 54.3 L153.2 51.8 L157.2 49 L161.2 45.9 L165.2 42.6 L169.2 39 L173.1 35.2 L177.1 31.1 L181.1 26.7 L185.1 22.1 L189 17.2 L193 12\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M34 224 L38 218.8 L42 213.9 L45.9 209.3 L49.9 204.9 L53.9 200.8 L57.9 197 L61.8 193.4 L65.8 190.1 L69.8 187 L73.8 184.2 L77.7 181.7 L81.7 179.5 L85.7 177.5 L89.7 175.8 L93.6 174.3 L97.6 173.1 L101.6 172.2 L105.5 171.5 L109.5 171.1 L113.5 171 L117.5 171.1 L121.5 171.5 L125.4 172.2 L129.4 173.1 L133.4 174.3 L137.3 175.8 L141.3 177.5 L145.3 179.5 L149.3 181.7 L153.2 184.2 L157.2 187 L161.2 190.1 L165.2 193.4 L169.2 197 L173.1 200.8 L177.1 204.9 L181.1 209.3 L185.1 213.9 L189 218.8 L193 224\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M113.5 65 L110.8 58 L116.2 58Z\" fill=\"currentColor\"/><path d=\"M113.5 12 L116.2 19 L110.8 19Z\" fill=\"currentColor\"/><line x1=\"113.5\" y1=\"19\" x2=\"113.5\" y2=\"58\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M113.5 224 L110.8 217 L116.2 217Z\" fill=\"currentColor\"/><path d=\"M113.5 171 L116.2 178 L110.8 178Z\" fill=\"currentColor\"/><line x1=\"113.5\" y1=\"178\" x2=\"113.5\" y2=\"217\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"120.5\" y=\"39\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">20 m</text><text x=\"120.5\" y=\"207\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">20 m</text></svg>",
+   "figAlt": "Hình chữ nhật đứng, cạnh ngang (chiều rộng) 60 m, cạnh đứng (chiều dài) 80 m, phần bên trong tô màu đậm. Ở cạnh trên có một cung parabol võng xuống, hai đầu cung là hai đỉnh trên của hình chữ nhật, đỉnh cung ở chính giữa, cách trung điểm cạnh trên 20 m (có mũi tên ghi 20 m). Ở cạnh dưới có một cung parabol vồng lên, hai đầu là hai đỉnh dưới, đỉnh cung cách trung điểm cạnh dưới 20 m (mũi tên ghi 20 m). Hai phần giữa cung và cạnh (màu trắng) là bồn hoa.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$3200\\text{ m}^2$",
+     "steps": [
+      "Đặt hệ trục $Oxy$ với $O$ là một đỉnh dưới của hình chữ nhật, cạnh dưới nằm trên $Ox.$ Parabol phía dưới ${y=ax^2+bx+c}$ qua $O(0;0),$ $I(30;20),$ $A(60;0){:}$ ${c=0},$ ${900a+30b=20},$ ${3600a+60b=0},$ nên $a=-\\dfrac1{45},$ $b=\\dfrac43.$",
+      "Diện tích bồn hoa phía dưới: $S_{hoa}=\\int_0^{60}\\left(-\\dfrac1{45}x^2+\\dfrac43x\\right)\\,dx$ (parabol nằm trên $Ox$ trên $[0;60]).$",
+      "$S_{hoa}=\\left(-\\dfrac{x^3}{135}+\\dfrac{2x^2}3\\right)\\Big|_0^{60}=-1600+2400=800\\text{ (m}^2).$",
+      "Hai bồn hoa bằng nhau nên diện tích sân chơi là $S=60\\cdot80-2\\cdot800=3200\\text{ (m}^2).$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 3200,
+     "donVi": null
+    }
+   ],
+   "hint": "Hai bồn hoa đối xứng nên chỉ cần tính một bồn: diện tích giới hạn bởi một parabol và dây cung dài 60 m.",
+   "alt": "Cách nhanh: diện tích \"viên phân\" parabol bằng $\\dfrac23$ diện tích hình chữ nhật bao nó: $\\dfrac23\\cdot60\\cdot20=800.$ Hướng dẫn chấm: học sinh chỉ bấm máy tính phần tính diện tích thì tối đa 0,75 điểm; cách khác đúng vẫn cho điểm tối đa."
+  },
+  {
+   "id": "gk2-12-pct-2526-tl2",
+   "t": "tl",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Mặt phẳng qua gốc toạ độ, vuông góc mặt phẳng và song song đường thẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 0.5,
+   "q": "Trong không gian với hệ toạ độ $Oxyz,$ cho mặt phẳng $(P)\\colon x-2y+2z-3=0$ và đường thẳng $d\\colon\\dfrac{x+2}{-1}=\\dfrac y{-2}=\\dfrac{z-4}3.$ Viết phương trình mặt phẳng $(α)$ đi qua gốc toạ độ $O,$ vuông góc với $(P)$ và song song với $d.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "${2x+5y+4z=0}$",
+     "steps": [
+      "$(P)$ có ${\\vec n_P=(1;-2;2)},$ $d$ có $\\vec u_d=(-1;-2;3).$",
+      "$(α)$ qua $O,$ có vectơ pháp tuyến $\\vec n_α=\\big[\\vec n_P,\\vec u_d\\big]=(-2;-5;-4),$ nên $(α)\\colon2x+5y+4z=0.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Vectơ pháp tuyến của $(α)$ vuông góc với cả $\\vec n_P$ và $\\vec u_d,$ nên lấy tích có hướng của chúng.",
+   "alt": "Kiểm tra $d$ không nằm trong $(α){:}$ điểm ${(-2;0;4)\\in d}$ cho $2\\cdot(-2)+0+4\\cdot4=12\\ne0,$ nên $d$ song song với $(α).$"
+  }
+ ],
+ "luuY": "Đề 60 phút: 10 câu trắc nghiệm (3 điểm, mỗi câu 0,3 điểm), 4 câu đúng sai (4 điểm), 3 câu trả lời ngắn (1,5 điểm), tự luận 2 câu (1,0 và 0,5 điểm)."
+}

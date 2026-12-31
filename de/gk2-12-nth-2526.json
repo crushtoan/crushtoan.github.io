@@ -1,0 +1,587 @@
+{
+ "id": "gk2-12-nth-2526",
+ "kind": "gk",
+ "grade": 12,
+ "ki": 2,
+ "color": "#a21caf",
+ "title": "GK2 Toán 12 – THPT Núi Thành 2025–2026",
+ "sub": "Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Núi Thành, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "1001",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án và hướng dẫn chấm tự luận theo bản của trường, đã tự giải lại và khớp toàn bộ. Lời giải trắc nghiệm trình bày lại cho dễ đọc."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "gk2-12-nth-2526-tn1",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Thể tích vật thể biết diện tích thiết diện",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho một vật thể giới hạn bởi hai mặt phẳng vuông góc với trục $Ox$ tại các điểm có hoành độ ${x=0},$ ${x=3}.$ Khi cắt vật thể bởi mặt phẳng vuông góc với trục $Ox$ tại điểm có hoành độ là $x$ ${(0\\le x\\le3)}$ ta được mặt cắt có diện tích $S(x)$ liên tục trên $[0;3].$ Thể tích của vật thể đó bằng",
+   "o": [
+    "$V=π\\int_0^3 S(x)\\,dx.$",
+    "$V=π\\int_0^3[S(x)]^2\\,dx.$",
+    "$V=\\int_0^3[S(x)]^2\\,dx.$",
+    "${V=\\int_0^3 S(x)\\,dx}.$"
+   ],
+   "a": 3,
+   "hint": "Thể tích bằng tích phân của diện tích thiết diện.",
+   "steps": [
+    "$V=\\int_a^b S(x)\\,dx=\\int_0^3 S(x)\\,dx.$ Chọn **D**."
+   ],
+   "alt": "Không có $π,$ không bình phương: $π$ chỉ xuất hiện khi thiết diện là hình tròn và đã nằm sẵn trong $S(x).$"
+  },
+  {
+   "id": "gk2-12-nth-2526-tn2",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Định nghĩa nguyên hàm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $F(x)$ là một nguyên hàm của hàm số $f(x)$ trên tập $K.$ Khẳng định nào sau đây <b>đúng</b>?",
+   "o": [
+    "$\\int F(x)\\,dx=f(x)+C,$ ${∀x\\in K}.$",
+    "${F'(x)=f(x)},$ ${∀x\\in K}.$",
+    "${\\int f(x)\\,dx=F(x)},$ ${∀x\\in K}.$",
+    "${f'(x)=F(x)},$ ${∀x\\in K}.$"
+   ],
+   "a": 1,
+   "hint": "$F$ là nguyên hàm của $f$ khi ${F'=f}.$",
+   "steps": [
+    "Theo định nghĩa, ${F'(x)=f(x)}$ với mọi ${x\\in K}.$ Chọn **B**."
+   ],
+   "alt": "C thiếu hằng số $C;$ A, D đảo vai trò của $F$ và $f.$"
+  },
+  {
+   "id": "gk2-12-nth-2526-tn3",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của hàm mũ cơ số a",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Nguyên hàm của hàm số ${f(x)=5^x}$ là",
+   "o": [
+    "$\\dfrac{\\ln5}{5^x}+C.$",
+    "$\\dfrac{5^x}{\\ln5}+C.$",
+    "${5^x\\ln5+C}.$",
+    "${5^x+C}.$"
+   ],
+   "a": 1,
+   "hint": "$\\int a^x\\,dx=\\dfrac{a^x}{\\ln a}+C.$",
+   "steps": [
+    "$\\int5^x\\,dx=\\dfrac{5^x}{\\ln5}+C.$ Chọn **B**."
+   ],
+   "alt": "C là đạo hàm của $5^x.$ Kiểm tra: $\\left(\\dfrac{5^x}{\\ln5}\\right)'=5^x.$"
+  },
+  {
+   "id": "gk2-12-nth-2526-tn4",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân của đạo hàm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ có đạo hàm liên tục trên đoạn $[a;b]$ và ${f(a)=-1};$ ${f(b)=3}.$ Khi đó $\\int_a^b f'(x)\\,dx$ bằng",
+   "o": [
+    "$-3.$",
+    "$4.$",
+    "$-4.$",
+    "$2.$"
+   ],
+   "a": 1,
+   "hint": "$\\int_a^b f'(x)\\,dx=f(b)-f(a).$",
+   "steps": [
+    "$\\int_a^b f'(x)\\,dx=3-(-1)=4.$ Chọn **B**."
+   ],
+   "alt": "Trừ ngược ra $-4;$ cộng ra $2.$"
+  },
+  {
+   "id": "gk2-12-nth-2526-tn5",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Công thức diện tích hình phẳng",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ liên tục trên đoạn $[a;b].$ Diện tích $S$ của hình phẳng được giới hạn bởi đồ thị hàm số ${y=f(x)},$ trục $Ox$ và các đường thẳng ${x=a},$ ${x=b}$ ${(a\\lt b)}$ là",
+   "o": [
+    "$S=π\\int_a^b f(x)\\,dx.$",
+    "$S=π\\int_a^b f^2(x)\\,dx.$",
+    "$S=\\int_a^b|f(x)|\\,dx.$",
+    "${S=\\int_a^b f(x)\\,dx}.$"
+   ],
+   "a": 2,
+   "hint": "Diện tích luôn không âm: lấy trị tuyệt đối của $f(x).$",
+   "steps": [
+    "$S=\\int_a^b|f(x)|\\,dx.$ Chọn **C**."
+   ],
+   "alt": "D sai khi $f$ đổi dấu; B là công thức thể tích."
+  },
+  {
+   "id": "gk2-12-nth-2526-tn6",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của 1/sin²x",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Nguyên hàm của hàm $f(x)=\\dfrac1{\\sin^2x}$ ${(x\\ne kπ, k\\in\\mathbb{Z})}$ là",
+   "o": [
+    "${\\cot x+C}.$",
+    "${-\\cot x+C}.$",
+    "${\\tan x+C}.$",
+    "${-\\tan x+C}.$"
+   ],
+   "a": 1,
+   "hint": "$(\\cot x)'=-\\dfrac1{\\sin^2x}.$",
+   "steps": [
+    "$\\int\\dfrac1{\\sin^2x}\\,dx=-\\cot x+C.$ Chọn **B**."
+   ],
+   "alt": "Dễ nhầm với $\\int\\dfrac1{\\cos^2x}\\,dx=\\tan x+C.$"
+  },
+  {
+   "id": "gk2-12-nth-2526-tn7",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Đưa hằng số ra ngoài tích phân",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $\\int_{-1}^1 f(x)\\,dx=-2,$ khi đó $\\int_{-1}^1 5f(x)\\,dx$ bằng",
+   "o": [
+    "$-8.$",
+    "$1.$",
+    "$-6.$",
+    "$-10.$"
+   ],
+   "a": 3,
+   "hint": "$\\int_a^b kf(x)\\,dx=k\\int_a^b f(x)\\,dx.$",
+   "steps": [
+    "$\\int_{-1}^1 5f(x)\\,dx=5\\cdot(-2)=-10.$ Chọn **D**."
+   ],
+   "alt": "Không phải cộng 5 (B) hay trừ (A, C)."
+  },
+  {
+   "id": "gk2-12-nth-2526-tn8",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Công thức Newton – Leibniz trên đoạn [0; 3]",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Biết $F(x)$ là một nguyên hàm của $f(x)$ trên $[0;3].$ Khẳng định nào sau đây <b>đúng</b>?",
+   "o": [
+    "$\\int_0^3 f(x)\\,dx=F(0)+F(3).$",
+    "$\\int_0^3 f(x)\\,dx=F(3)-F(0).$",
+    "$\\int_0^3 F(x)\\,dx=f(3)-f(0).$",
+    "$\\int_0^3 f(x)\\,dx=F(0)-F(3).$"
+   ],
+   "a": 1,
+   "hint": "Cận trên trừ cận dưới.",
+   "steps": [
+    "$\\int_0^3 f(x)\\,dx=F(3)-F(0).$ Chọn **B**."
+   ],
+   "alt": "D trừ ngược; C đảo vai trò $F$ và $f.$"
+  },
+  {
+   "id": "gk2-12-nth-2526-tn9",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tính chất tích phân: tìm khẳng định sai",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ liên tục trên $[a;b].$ Khẳng định nào sau đây <b>sai</b>?",
+   "o": [
+    "$\\int_a^b f(x)\\,dx=-\\int_b^a f(x)\\,dx.$",
+    "$\\int_a^b f(x)\\,dx=\\int_a^c f(x)\\,dx+\\int_b^c f(x)\\,dx$ ${(a\\lt c\\lt b)}.$",
+    "$\\int_a^b[f(x)+g(x)]\\,dx=\\int_a^b f(x)\\,dx+\\int_a^b g(x)\\,dx.$",
+    "$\\int_a^b f(x)\\,dx=\\int_a^b f(y)\\,dy.$"
+   ],
+   "a": 1,
+   "hint": "Tính chất cộng đoạn: $\\int_a^b f(x)\\,dx=\\int_a^c f(x)\\,dx+\\int_c^b f(x)\\,dx.$",
+   "steps": [
+    "B viết $\\int_b^c f(x)\\,dx$ thay cho $\\int_c^b f(x)\\,dx$ nên sai (hai tích phân này trái dấu).",
+    "A, C, D đúng (D: tích phân không phụ thuộc tên biến). Chọn **B**."
+   ],
+   "alt": "Đọc kĩ thứ tự cận ở số hạng thứ hai."
+  },
+  {
+   "id": "gk2-12-nth-2526-tn10",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Tính chất nguyên hàm: tìm mệnh đề sai",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $f(x),$ $g(x)$ là hai hàm số xác định và liên tục trên tập $K.$ Trong các mệnh đề sau, mệnh đề nào <b>sai</b>?",
+   "o": [
+    "$\\int[f(x)-g(x)]\\,dx=\\int f(x)\\,dx-\\int g(x)\\,dx.$",
+    "$\\int kf(x)\\,dx=k\\int f(x)\\,dx$ ${(k\\in\\mathbb{R}, k\\ne0)}.$",
+    "$\\int[f(x)+g(x)]\\,dx=\\int f(x)\\,dx+\\int g(x)\\,dx.$",
+    "$\\int[f(x)\\cdot g(x)]\\,dx=f(x)\\cdot\\int g(x)\\,dx.$"
+   ],
+   "a": 3,
+   "hint": "Không có quy tắc nguyên hàm của tích theo kiểu đưa một thừa số ra ngoài.",
+   "steps": [
+    "A, B, C là các tính chất đúng.",
+    "D sai: chỉ được đưa hằng số ra ngoài dấu nguyên hàm, không đưa hàm số $f(x)$ ra ngoài. Chọn **D**."
+   ],
+   "alt": "Ví dụ ${f(x)=x},$ ${g(x)=1}{:}$ $\\int x\\,dx=\\dfrac{x^2}2+C,$ còn $x\\int1\\,dx$ cho $x^2.$"
+  },
+  {
+   "id": "gk2-12-nth-2526-tn11",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Diện tích giữa đường thẳng và parabol trên đoạn cho trước",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Diện tích hình phẳng được giới hạn bởi các đường ${y=3x-2},$ ${y=x^2},$ ${x=-1},$ ${x=3}$ được tính bởi",
+   "o": [
+    "$\\int_{-1}^3|x^2+3x-2|\\,dx.$",
+    "$\\int_{-1}^3|-x^2+3x-2|\\,dx.$",
+    "$\\int_{-1}^3(-x^2+3x-2)\\,dx.$",
+    "$\\int_{-1}^3(x^2+3x-2)\\,dx.$"
+   ],
+   "a": 1,
+   "hint": "$S=\\int_a^b|f(x)-g(x)|\\,dx.$",
+   "steps": [
+    "Hiệu hai hàm: $(3x-2)-x^2=-x^2+3x-2.$",
+    "$S=\\int_{-1}^3|-x^2+3x-2|\\,dx.$ Chọn **B**."
+   ],
+   "alt": "Phương án C bỏ trị tuyệt đối: sai vì ${-x^2+3x-2}$ đổi dấu tại ${x=1}$ và ${x=2}.$ A, D viết sai dấu hiệu hai hàm."
+  },
+  {
+   "id": "gk2-12-nth-2526-tn12",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Công thức thể tích khối tròn xoay",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ liên tục, nhận giá trị dương trên đoạn $[a;b].$ Xét hình phẳng $(H)$ giới hạn bởi đồ thị hàm số ${y=f(x)},$ trục hoành và hai đường thẳng ${x=a},$ ${x=b}.$ Khối tròn xoay được tạo thành khi quay hình phẳng $(H)$ quanh trục $Ox$ có thể tích là",
+   "o": [
+    "$V=π\\int_a^b|f(x)|\\,dx.$",
+    "$V=π^2\\int_a^b f(x)\\,dx.$",
+    "$V=π^2\\int_a^b[f(x)]^2\\,dx.$",
+    "$V=π\\int_a^b[f(x)]^2\\,dx.$"
+   ],
+   "a": 3,
+   "hint": "Thiết diện là hình tròn bán kính $f(x).$",
+   "steps": [
+    "$V=π\\int_a^b[f(x)]^2\\,dx.$ Chọn **D**."
+   ],
+   "alt": "$π$ không bình phương (B, C sai); A thiếu bình phương của $f.$"
+  },
+  {
+   "id": "gk2-12-nth-2526-ds1",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm: lượng giác, mũ, điều kiện ban đầu",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $F(x)$ là một nguyên hàm của hàm $f(x).$",
+   "s": [
+    {
+     "x": "$\\int\\cos x\\,dx=-\\sin x+C.$",
+     "a": false,
+     "why": "$\\int\\cos x\\,dx=\\sin x+C.$"
+    },
+    {
+     "x": "Nếu ${F(x)=e^{2x}}$ thì $\\int\\left[f(x)-\\dfrac1x\\right]dx=e^{2x}-\\ln|x|+C$ ${(x\\ne0)}.$",
+     "a": true,
+     "why": "$\\int f(x)\\,dx=F(x)+C=e^{2x}+C,$ $\\int\\dfrac1x\\,dx=\\ln|x|+C.$"
+    },
+    {
+     "x": "$\\int f'(x)\\,dx=f(x)+C.$",
+     "a": true,
+     "why": "$f(x)$ là một nguyên hàm của $f'(x).$"
+    },
+    {
+     "x": "Nếu ${f(x)=e^x-2x}$ và ${F(0)=-2}$ thì ${F(1)=e-1}.$",
+     "a": false,
+     "why": "$F(x)=e^x-x^2+C,$ $F(0)=1+C=-2$ nên ${C=-3},$ $F(1)=e-1-3=e-4.$"
+    }
+   ],
+   "hint": "Ý d: tìm $C$ từ $F(0),$ chú ý ${e^0=1}.$",
+   "alt": "Ý d: quên ${e^0=1}$ (lấy ${F(0)=C})$ sẽ ra ${C=-2}$ và ${F(1)=e-3},$ vẫn khác ${e-1}.$ Ý a: dấu trừ thuộc về nguyên hàm của $\\sin x.$"
+  },
+  {
+   "id": "gk2-12-nth-2526-ds2",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân: dấu, tuyến tính, đổi cận",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Xét tính đúng sai của các mệnh đề sau.",
+   "s": [
+    {
+     "x": "Tích phân $\\int_1^2\\dfrac{-3}{x^3}\\,dx$ có giá trị bằng $\\dfrac98.$",
+     "a": false,
+     "why": "$\\int_1^2\\dfrac{-3}{x^3}\\,dx=\\dfrac3{2x^2}\\Big|_1^2=\\dfrac38-\\dfrac32=-\\dfrac98.$"
+    },
+    {
+     "x": "Nếu $\\int_{-3}^1 f(x)\\,dx=-2$ thì $\\int_{-3}^1[2-5f(x)]\\,dx$ bằng 18.",
+     "a": true,
+     "why": "$\\int_{-3}^1 2\\,dx-5\\int_{-3}^1 f(x)\\,dx=2\\cdot4-5\\cdot(-2)=8+10=18.$"
+    },
+    {
+     "x": "$\\int_a^b\\sin x\\,dx=\\cos b-\\cos a$ (với ${a\\lt b}).$",
+     "a": false,
+     "why": "$\\int_a^b\\sin x\\,dx=(-\\cos x)\\Big|_a^b=\\cos a-\\cos b.$"
+    },
+    {
+     "x": "Nếu ${\\int_0^4 f(x)\\,dx=6}$ và $\\int_1^4 f(y)\\,dy=-5$ thì $\\int_1^0 f(t)\\,dt$ bằng 11.",
+     "a": false,
+     "why": "$\\int_0^1 f=\\int_0^4 f-\\int_1^4 f=6-(-5)=11,$ nên $\\int_1^0 f(t)\\,dt=-11.$"
+    }
+   ],
+   "hint": "Tích phân không phụ thuộc tên biến; đổi chỗ hai cận thì đổi dấu.",
+   "alt": "Ý a: hàm $\\dfrac{-3}{x^3}\\lt0$ trên $[1;2]$ nên tích phân phải âm. Ý b: $\\int_{-3}^1 2\\,dx=2\\cdot4$ (độ dài đoạn là 4). Ý d: bẫy cận $\\int_1^0 f(t)\\,dt.$"
+  },
+  {
+   "id": "gk2-12-nth-2526-tln1",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Tìm hệ số của nguyên hàm thoả điều kiện",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số ${f(x)=8x^3-3}.$ Gọi hàm số $F(x)=ax^b+cx+d$ là một nguyên hàm của hàm số $f(x)$ thoả ${F(0)=-5}.$ Tính ${a+b+c+d}.$",
+   "a": -2,
+   "hint": "Tìm $F(x)=2x^4-3x+C,$ so sánh với dạng ${ax^b+cx+d}.$",
+   "steps": [
+    "$F(x)=\\int(8x^3-3)\\,dx=2x^4-3x+C;$ ${F(0)=C=-5}.$",
+    "${a=2},$ ${b=4},$ ${c=-3},$ ${d=-5}.$",
+    "$a+b+c+d=2+4-3-5=-2.$"
+   ],
+   "alt": "$b$ là số mũ, bằng 4 (không phải 3)."
+  },
+  {
+   "id": "gk2-12-nth-2526-tln2",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân đọc từ đồ thị và tích phân hình học (một phần tư hình tròn)",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ liên tục trên đoạn $[0;5]$ và có đồ thị như hình dưới. Tích phân $\\int_0^5\\left(\\sqrt{25-x^2}+3f(x)\\right)dx=\\dfrac abπ+c$ (với ${a, b, c\\in\\mathbb{Z}},$ $\\dfrac ab$ là phân số tối giản). Tính ${a+b+c}.$",
+   "fig": "<svg viewBox=\"0 0 280 232\" width=\"280\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"32\" y1=\"216\" x2=\"32\" y2=\"46\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"66\" y1=\"216\" x2=\"66\" y2=\"46\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"100\" y1=\"216\" x2=\"100\" y2=\"46\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"134\" y1=\"216\" x2=\"134\" y2=\"46\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"168\" y1=\"216\" x2=\"168\" y2=\"46\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"202\" y1=\"216\" x2=\"202\" y2=\"46\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"236\" y1=\"216\" x2=\"236\" y2=\"46\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"32\" y1=\"216\" x2=\"236\" y2=\"216\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"32\" y1=\"182\" x2=\"236\" y2=\"182\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"32\" y1=\"148\" x2=\"236\" y2=\"148\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"32\" y1=\"114\" x2=\"236\" y2=\"114\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"32\" y1=\"80\" x2=\"236\" y2=\"80\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><line x1=\"32\" y1=\"46\" x2=\"236\" y2=\"46\" stroke=\"currentColor\" stroke-width=\"0.8\" stroke-opacity=\"0.28\"/><path d=\"M270 182 L261 185.4 L261 178.6Z\" fill=\"currentColor\"/><line x1=\"15\" y1=\"182\" x2=\"261\" y2=\"182\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M66 12 L69.4 21 L62.6 21Z\" fill=\"currentColor\"/><line x1=\"66\" y1=\"226.2\" x2=\"66\" y2=\"21\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"266\" y=\"199\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"54\" y=\"21\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"55\" y=\"198\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><line x1=\"236\" y1=\"182\" x2=\"236\" y2=\"46\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"66\" y1=\"46\" x2=\"236\" y2=\"46\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"168\" y1=\"182\" x2=\"168\" y2=\"114\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M66 114 L168 114 L236 46\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><circle cx=\"66\" cy=\"114\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"168\" cy=\"114\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"236\" cy=\"46\" r=\"2.6\" fill=\"currentColor\"/><text x=\"168\" y=\"198\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"236\" y=\"198\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">5</text><text x=\"59\" y=\"119\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"59\" y=\"51\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text><text x=\"120.4\" y=\"106\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y = f(x)</text></svg>",
+   "figAlt": "Lưới ô vuông, mỗi ô 1 đơn vị. Đồ thị y = f(x) trên [0; 5]: đoạn nằm ngang y = 2 từ điểm (0; 2) trên trục tung đến điểm (3; 2), rồi đoạn thẳng đi lên từ (3; 2) đến (5; 4). Có nét đứt dóng từ (3; 2) xuống x = 3, từ (5; 4) xuống x = 5 và sang trục tung tại 4. Trục tung ghi 2, 4; trục hoành ghi O, 3, 5; nhãn y = f(x) ở trên đoạn nằm ngang.",
+   "a": 65,
+   "hint": "${\\int_0^5\\sqrt{25-x^2}\\,dx}$ là diện tích một phần tư hình tròn bán kính 5; $\\int_0^5 f(x)\\,dx$ là diện tích hình dưới đồ thị.",
+   "steps": [
+    "$\\int_0^5\\sqrt{25-x^2}\\,dx=\\dfrac14\\cdotπ\\cdot5^2=\\dfrac{25}4π.$",
+    "$\\int_0^5 f(x)\\,dx=2\\cdot3+\\dfrac{(2+4)\\cdot2}2=6+6=12,$ nên $3\\int_0^5 f(x)\\,dx=36.$",
+    "Tích phân bằng $\\dfrac{25}4π+36{:}$ ${a=25},$ ${b=4},$ ${c=36},$ ${a+b+c=65}.$"
+   ],
+   "alt": "${y=\\sqrt{25-x^2}}$ là nửa trên đường tròn tâm $O$ bán kính 5; trên $[0;5]$ chỉ là một phần tư. Quên nhân 3 sẽ ra ${c=12}.$"
+  },
+  {
+   "id": "gk2-12-nth-2526-tln3",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Thể tích khối tròn xoay của y = 2/cos x",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Thể tích của khối tròn xoay tạo thành khi quay hình phẳng giới hạn bởi đồ thị hàm số $y=\\dfrac2{\\cos x},$ trục hoành và các đường thẳng ${x=0},$ $x=\\dfracπ4$ quanh trục hoành bằng $mπ$ (với ${m\\in\\mathbb{Z}}).$ Tính $m.$",
+   "a": 4,
+   "hint": "$V=π\\int_0^{\\fracπ4}\\dfrac4{\\cos^2x}\\,dx.$",
+   "steps": [
+    "$V=4π\\int_0^{\\fracπ4}\\dfrac1{\\cos^2x}\\,dx=4π\\tan x\\Big|_0^{\\fracπ4}=4π(1-0)=4π.$",
+    "${m=4}.$"
+   ],
+   "alt": "Quên bình phương: $\\int\\dfrac2{\\cos x}\\,dx$ không phải nguyên hàm cơ bản."
+  },
+  {
+   "id": "gk2-12-nth-2526-tln4",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Thể tích đồ lưu niệm gồm khối chỏm cầu và khối trụ",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Trong chuyến du xuân đầu năm, bạn An có mua một số đồ lưu niệm. Về nhà bạn An lấy ra một món đồ khá quen thuộc và dự định tính thể tích của nó. Món đồ bạn An lấy ra dự định tính bằng thuỷ tinh cân đối dính liền nhau gồm 2 phần: phần trên là khối chỏm cầu và phần đế là khối trụ. Biết phần khối trụ có chiều cao 9 cm, đường kính đáy 5,4 cm; khối chỏm cầu là một phần của khối cầu chứa đường tròn lớn của khối cầu và chu vi đường tròn lớn bằng $9π\\ \\mathrm{cm},$ hình tròn thiết diện của khối chỏm cầu và mặt đáy của khối trụ có đường kính 5 cm (như hình dưới). Em hãy giúp bạn An tính thể tích đồ lưu niệm này (đơn vị cm³, không làm tròn kết quả các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng đơn vị).",
+   "fig": "<svg viewBox=\"0 0 230 300\" width=\"230\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M33 92 A82 25 0 0 1 197 92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M33 92 A82 25 0 0 0 197 92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M165 157 A82 82 0 1 0 65 157\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"/><circle cx=\"115\" cy=\"92\" r=\"2.6\" fill=\"currentColor\"/><text x=\"115\" y=\"111\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">chu vi 9π cm</text><path d=\"M47 157 A68 20 0 0 1 183 157\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M47 157 A68 20 0 0 0 183 157\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M65 157 A50 13 0 0 1 165 157\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M65 157 A50 13 0 0 0 165 157\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"157\" x2=\"165\" y2=\"157\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text x=\"115\" y=\"153\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">5 cm</text><circle cx=\"115\" cy=\"157\" r=\"2.6\" fill=\"currentColor\"/><line x1=\"47\" y1=\"157\" x2=\"47\" y2=\"268\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"183\" y1=\"157\" x2=\"183\" y2=\"268\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M47 268 A68 20 0 0 1 183 268\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M47 268 A68 20 0 0 0 183 268\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"47\" y1=\"268\" x2=\"183\" y2=\"268\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"115\" y1=\"157\" x2=\"115\" y2=\"268\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><circle cx=\"115\" cy=\"268\" r=\"2.6\" fill=\"currentColor\"/><text x=\"109\" y=\"220\" text-anchor=\"end\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">9 cm</text><text x=\"115\" y=\"283\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">5,4 cm</text></svg>",
+   "figAlt": "Hình vẽ một khối cầu đặt trên một khối trụ đứng. Khối cầu có đường tròn lớn nằm ngang vẽ nét đứt ghi \"chu vi 9π cm\", tâm là một chấm. Chỗ khối cầu tiếp giáp mặt trên khối trụ là một hình tròn (vẽ elip) ghi đường kính 5 cm. Khối trụ cao 9 cm (nét đứt đứng ở giữa), đáy dưới là elip ghi đường kính 5,4 cm.",
+   "a": 580,
+   "hint": "Thể tích = thể tích khối trụ + thể tích khối chỏm cầu (phần cầu lớn hơn nửa khối cầu, có chiều cao ${h=R+\\sqrt{R^2-r^2}}).$",
+   "steps": [
+    "Khối trụ: bán kính đáy 2,7 cm, $V_1=π\\cdot2{,}7^2\\cdot9=65{,}61π.$",
+    "Khối cầu: ${2πR=9π}$ nên ${R=4{,}5}\\ \\mathrm{cm}.$ Mặt cắt có bán kính ${r=2{,}5}\\ \\mathrm{cm},$ cách tâm $\\sqrt{4{,}5^2-2{,}5^2}=\\sqrt{14}\\ \\mathrm{cm}.$ Chỏm cầu chứa đường tròn lớn nên chiều cao ${h=4{,}5+\\sqrt{14}}.$",
+    "$V_2=πh^2\\left(R-\\dfrac h3\\right)\\approx374{,}03;$ $V=V_1+V_2\\approx206{,}12+374{,}03\\approx580$ (cm³)."
+   ],
+   "alt": "Công thức thể tích chỏm cầu: $V=πh^2\\left(R-\\dfrac h3\\right)\\!.$ Lấy nhầm chỏm nhỏ ${h=4{,}5-\\sqrt{14}}$ sẽ ra kết quả nhỏ hơn rất nhiều. Bán kính trụ là 2,7 cm, khác bán kính mặt cắt 2,5 cm."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "gk2-12-nth-2526-tl1",
+   "t": "tl",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm lượng giác – mũ và tích phân của 2/x trên đoạn âm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Câu này gồm hai ý độc lập.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Tìm $\\int\\left(\\cos x-3^x\\right)dx.$",
+     "diem": 0.5,
+     "dapAn": "$\\sin x-\\dfrac{3^x}{\\ln3}+C$",
+     "steps": [
+      "$\\int\\cos x\\,dx=\\sin x.$",
+      "$\\int3^x\\,dx=\\dfrac{3^x}{\\ln3},$ nên $\\int\\left(\\cos x-3^x\\right)dx=\\sin x-\\dfrac{3^x}{\\ln3}+C.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Tính $\\int_{-3}^{-1}\\dfrac2x\\,dx.$",
+     "diem": 0.5,
+     "dapAn": "$-2\\ln3$",
+     "steps": [
+      "$\\int_{-3}^{-1}\\dfrac2x\\,dx=2\\ln|x|\\Big|_{-3}^{-1}.$",
+      "$=2(\\ln1-\\ln3)=-2\\ln3.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": -2.1972,
+     "donVi": null
+    }
+   ],
+   "hint": "Ý b: nguyên hàm của $\\dfrac1x$ là $\\ln|x|,$ cận âm vẫn dùng được nhờ trị tuyệt đối.",
+   "alt": "Ý b: viết $\\ln x$ (không có trị tuyệt đối) thì không thay được cận âm. Kết quả âm là hợp lí vì $\\dfrac2x\\lt0$ trên $[-3;-1].$"
+  },
+  {
+   "id": "gk2-12-nth-2526-tl2",
+   "t": "tl",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Chi phí biên và lợi nhuận tối đa sản xuất chiếu cói",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Một gia đình sản xuất chiếu cói ở Nga Sơn – Thanh Hoá mỗi ngày sản xuất được $x$ chiếc chiếu với hàm chi phí là $C(x),$ ${(0\\le x\\le20)}.$ Chi phí biên để sản xuất $x$ chiếc chiếu (tính bằng nghìn đồng) cho bởi hàm số $C'(x)=3x^2-4x+10.$ Biết rằng chi phí cố định ban đầu để sản xuất là 500 nghìn đồng.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Tính chi phí để gia đình này sản xuất 15 chiếc chiếu mỗi ngày.",
+     "diem": 0.5,
+     "dapAn": "$3575$ nghìn đồng",
+     "steps": [
+      "$C(x)=\\int(3x^2-4x+10)\\,dx=x^3-2x^2+10x+C_0;$ chi phí ban đầu ${C(0)=500}$ nên ${C_0=500}{:}$ $C(x)=x^3-2x^2+10x+500.$",
+      "Chi phí sản xuất 15 chiếc: $C(15)=3375-450+150+500=3575$ (nghìn đồng)."
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 3575,
+     "donVi": null
+    },
+    {
+     "nhan": "b",
+     "x": "Giả sử gia đình này bán hết chiếu mỗi ngày với giá 270 nghìn đồng / chiếc chiếu. Tính lợi nhuận tối đa theo đơn vị nghìn đồng mà gia đình đó thu được.",
+     "diem": 0.5,
+     "dapAn": "$1300$ nghìn đồng",
+     "steps": [
+      "Lợi nhuận $L(x)=270x-C(x)=-x^3+2x^2+260x-500,$ ${0\\le x\\le20}.$",
+      "$L'(x)=-3x^2+4x+260=0\\Leftrightarrow x=10$ hoặc $x=-\\dfrac{26}3$ (loại). ${L(0)=-500},$ ${L(10)=1300},$ ${L(20)=-2500},$ nên lợi nhuận tối đa là 1300 nghìn đồng (khi sản xuất 10 chiếc)."
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 1300,
+     "donVi": null
+    }
+   ],
+   "hint": "Chi phí là nguyên hàm của chi phí biên, hằng số tìm từ chi phí cố định ${C(0)=500}.$",
+   "alt": "Ý b: so sánh cả giá trị tại hai đầu mút ${x=0},$ ${x=20}.$ Lợi nhuận = doanh thu − chi phí, doanh thu $270x.$"
+  },
+  {
+   "id": "gk2-12-nth-2526-tl3",
+   "t": "tl",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Diện tích hình phẳng giới hạn bởi parabol, hyperbol, đường thẳng đứng và trục hoành",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Tính diện tích hình phẳng giới hạn bởi các đường ${y=2x^2},$ $y=\\dfrac2x,$ ${x=4},$ trục hoành.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$S=\\dfrac23+4\\ln2$",
+     "steps": [
+      "Vẽ đồ thị các hàm số trên cùng một hệ trục toạ độ: hình phẳng nằm phía trên trục hoành, bên trái giới hạn bởi parabol ${y=2x^2},$ bên phải là hyperbol $y=\\dfrac2x$ và đường thẳng ${x=4}.$",
+      "Hoành độ giao điểm: ${2x^2=0\\Leftrightarrow x=0};$ $2x^2=\\dfrac2x\\Leftrightarrow x=1;$ và ${x=4}.$",
+      "$S=\\int_0^1 2x^2\\,dx+\\int_1^4\\dfrac2x\\,dx=\\dfrac23+2\\ln4=\\dfrac23+4\\ln2$ (đvdt)."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.5
+     ],
+     "dapSo": 3.4393,
+     "donVi": null
+    }
+   ],
+   "hint": "Hình phẳng chia làm hai phần tại ${x=1}{:}$ trên $[0;1]$ dưới parabol, trên $[1;4]$ dưới hyperbol.",
+   "alt": "Không lấy $\\int_0^4|2x^2-\\dfrac2x|\\,dx{:}$ đề có trục hoành làm biên, hình phẳng nằm dưới đường thấp hơn trong hai đường. $\\dfrac2x$ không xác định tại ${x=0}.$"
+  }
+ ],
+ "luuY": "Tờ đề chỉ ghi mỗi câu đúng sai 1 điểm. Phần còn lại suy từ hướng dẫn chấm: tự luận 3 câu mỗi câu 1 điểm, nên trắc nghiệm 3 điểm, trả lời ngắn 2 điểm."
+}

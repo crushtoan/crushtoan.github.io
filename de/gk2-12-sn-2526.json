@@ -1,0 +1,557 @@
+{
+ "id": "gk2-12-sn-2526",
+ "kind": "gk",
+ "grade": 12,
+ "ki": 2,
+ "color": "#0f766e",
+ "title": "GK2 Toán 12 – THPT Sào Nam 2025–2026",
+ "sub": "Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Sào Nam, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "1001",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án và hướng dẫn chấm tự luận theo bản của trường, đã tự giải lại và khớp toàn bộ. Lời giải trắc nghiệm trình bày lại cho dễ đọc."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "gk2-12-sn-2526-tn1",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Định nghĩa nguyên hàm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Nếu hàm số $F(x)$ là một nguyên hàm của hàm số $f(x)$ trên khoảng $K$ thì",
+   "o": [
+    "${F'(x)=f(x)},$ ${∀x\\in K}.$",
+    "${F'(x)=f'(x)},$ ${∀x\\in K}.$",
+    "${f'(x)=F(x)},$ ${∀x\\in K}.$",
+    "${F'(x)=-f(x)},$ ${∀x\\in K}.$"
+   ],
+   "a": 0,
+   "hint": "Nguyên hàm là hàm số mà đạo hàm của nó bằng $f(x).$",
+   "steps": [
+    "Theo định nghĩa, $F(x)$ là một nguyên hàm của $f(x)$ trên $K$ khi ${F'(x)=f(x)}$ với mọi ${x\\in K}.$ Chọn **A**."
+   ],
+   "alt": "Phương án C đảo vai trò: đó là \"$F$ là đạo hàm của $f$\"."
+  },
+  {
+   "id": "gk2-12-sn-2526-tn2",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Công thức thể tích khối tròn xoay quanh Ox",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ liên tục trên $[a;b].$ Viết công thức tính thể tích $V$ của khối tròn xoay được tạo ra khi quay hình thang cong giới hạn bởi đồ thị hàm số ${y=f(x)},$ trục $Ox$ và hai đường thẳng ${x=a},$ ${x=b}$ ${(a\\lt b)}$ xung quanh trục $Ox.$",
+   "o": [
+    "$V=\\int_a^b f^2(x)\\,dx.$",
+    "$V=π\\int_a^b f^2(x)\\,dx.$",
+    "$V=π\\int_a^b f(x)\\,dx.$",
+    "$V=\\int_a^b|f(x)|\\,dx.$"
+   ],
+   "a": 1,
+   "hint": "Thiết diện vuông góc với $Ox$ là hình tròn bán kính $|f(x)|.$",
+   "steps": [
+    "Diện tích thiết diện ${S(x)=πf^2(x)},$ nên $V=π\\int_a^b f^2(x)\\,dx.$ Chọn **B**."
+   ],
+   "alt": "Phương án A thiếu $π,$ C thiếu bình phương, D là công thức diện tích."
+  },
+  {
+   "id": "gk2-12-sn-2526-tn3",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Kiểm tra điểm thuộc mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho mặt phẳng $(P)\\colon3x-2y+z-5=0.$ Điểm nào dưới đây thuộc $(P)?$",
+   "o": [
+    "$Q(3;-2;1).$",
+    "$N(1;1;6).$",
+    "$P(0;0;-5).$",
+    "$M(1;1;4).$"
+   ],
+   "a": 3,
+   "hint": "Thay toạ độ từng điểm vào vế trái, điểm nào cho kết quả 0 thì thuộc $(P).$",
+   "steps": [
+    "$M(1;1;4){:}$ ${3-2+4-5=0},$ nên ${M\\in(P)}.$",
+    "$Q{:}$ ${9+4+1-5=9};$ $N{:}$ ${3-2+6-5=2};$ $P{:}$ ${-5-5=-10},$ đều khác 0. Chọn **D**."
+   ],
+   "alt": "Phương án C dễ chọn nhầm vì thấy số $-5$ trùng hệ số tự do, nhưng ${z=-5}$ cho $-5-5=-10\\ne0.$"
+  },
+  {
+   "id": "gk2-12-sn-2526-tn4",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân của đạo hàm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ có đạo hàm liên tục trên đoạn $[1;3]$ thoả mãn ${f(1)=-2}$ và ${f(3)=5}.$ Tính $I=\\int_1^3 f'(x)\\,dx.$",
+   "o": [
+    "${I=7}.$",
+    "${I=11}.$",
+    "${I=2}.$",
+    "${I=18}.$"
+   ],
+   "a": 0,
+   "hint": "$\\int_a^b f'(x)\\,dx=f(b)-f(a).$",
+   "steps": [
+    "$I=f(3)-f(1)=5-(-2)=7.$ Chọn **A**."
+   ],
+   "alt": "Lấy ${f(3)+f(1)=3}$ hoặc quên dấu trừ của $-2$ là sai thường gặp."
+  },
+  {
+   "id": "gk2-12-sn-2526-tn5",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Đưa hằng số ra ngoài tích phân",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Biết ${\\int_1^2 f(x)\\,dx=2}.$ Khi đó, $\\int_1^2 2f(x)\\,dx$ bằng",
+   "o": [
+    "$4.$",
+    "$-2.$",
+    "$2.$",
+    "$6.$"
+   ],
+   "a": 0,
+   "hint": "$\\int_a^b kf(x)\\,dx=k\\int_a^b f(x)\\,dx.$",
+   "steps": [
+    "$\\int_1^2 2f(x)\\,dx=2\\cdot2=4.$ Chọn **A**."
+   ],
+   "alt": "Không phải cộng thêm 2 (phương án C, D)."
+  },
+  {
+   "id": "gk2-12-sn-2526-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Vectơ pháp tuyến khi phương trình thiếu một biến",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ mặt phẳng $(P)\\colon3x-4y-5=0$ có một vectơ pháp tuyến là",
+   "o": [
+    "${\\vec n=(3;-4;0)}.$",
+    "${\\vec n=(3;-4;-5)}.$",
+    "${\\vec n=(2;-1;-3)}.$",
+    "${\\vec n=(3;4;0)}.$"
+   ],
+   "a": 0,
+   "hint": "Phương trình thiếu $z$ nghĩa là hệ số của $z$ bằng 0.",
+   "steps": [
+    "$(P)\\colon3x-4y+0z-5=0$ có ${\\vec n=(3;-4;0)}.$ Chọn **A**."
+   ],
+   "alt": "Phương án B lấy nhầm hệ số tự do $-5$ làm toạ độ thứ ba."
+  },
+  {
+   "id": "gk2-12-sn-2526-tn7",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Công thức diện tích hình phẳng giới hạn bởi đồ thị và trục hoành",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ liên tục trên $[a;b].$ Diện tích hình phẳng $(H)$ giới hạn bởi đồ thị hàm số ${y=f(x)},$ trục hoành và hai đường thẳng ${x=a},$ ${x=b}$ ${(a\\lt b)}$ được tính theo công thức",
+   "o": [
+    "$S=π\\left|\\int_a^b f(x)\\,dx\\right|\\!.$",
+    "${S=\\int_a^b f(x)\\,dx}.$",
+    "$S=π\\int_a^b[f(x)]^2\\,dx.$",
+    "$S=\\int_a^b|f(x)|\\,dx.$"
+   ],
+   "a": 3,
+   "hint": "Diện tích luôn không âm nên phải lấy trị tuyệt đối của $f(x)$ trong dấu tích phân.",
+   "steps": [
+    "$S=\\int_a^b|f(x)|\\,dx.$ Chọn **D**."
+   ],
+   "alt": "Phương án B sai khi $f(x)$ đổi dấu; C là công thức thể tích; A có $π$ thừa."
+  },
+  {
+   "id": "gk2-12-sn-2526-tn8",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của hàm luỹ thừa",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "$\\int x^5\\,dx$ bằng",
+   "o": [
+    "$\\dfrac{x^4}4+C.$",
+    "${x^5+C}.$",
+    "$\\dfrac{x^5}5+C.$",
+    "$\\dfrac{x^6}6+C.$"
+   ],
+   "a": 3,
+   "hint": "$\\int x^α\\,dx=\\dfrac{x^{α+1}}{α+1}+C$ ${(α\\ne-1)}.$",
+   "steps": [
+    "$\\int x^5\\,dx=\\dfrac{x^6}6+C.$ Chọn **D**."
+   ],
+   "alt": "Kiểm tra: $\\left(\\dfrac{x^6}6\\right)'=x^5.$"
+  },
+  {
+   "id": "gk2-12-sn-2526-tn9",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tính chất tích phân: tìm khẳng định sai",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $f(x)$ là hàm số có đạo hàm và liên tục trên $[a;b],$ $F(x)$ là một nguyên hàm của $f(x).$ Khẳng định nào sau đây là <b>sai</b>?",
+   "o": [
+    "${\\int_a^a f(x)\\,dx=0}.$",
+    "$\\int_a^b f(x)\\,dx=F(b)-F(a).$",
+    "$\\int_a^b f(x)\\,dx=-\\int_b^a f(x)\\,dx.$",
+    "$\\int_a^b f(x)\\,dx=f(b)-f(a).$"
+   ],
+   "a": 3,
+   "hint": "Công thức Newton – Leibniz dùng nguyên hàm $F,$ không dùng chính $f.$",
+   "steps": [
+    "A, B, C là các tính chất đúng của tích phân.",
+    "D sai: $f(b)-f(a)=\\int_a^b f'(x)\\,dx,$ không phải $\\int_a^b f(x)\\,dx.$ Chọn **D**."
+   ],
+   "alt": "Câu hỏi chọn khẳng định sai. Đề cho $f$ có đạo hàm để gài phương án D."
+  },
+  {
+   "id": "gk2-12-sn-2526-tn10",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Khoảng cách từ điểm đến mặt phẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho điểm $M(2;-3;-1)$ và mặt phẳng $(P)\\colon x-2y+2z-7=0.$ Khoảng cách từ điểm $M$ đến mặt phẳng $(P)$ bằng",
+   "o": [
+    "$\\dfrac{13\\sqrt{14}}{14}.$",
+    "$\\dfrac13.$",
+    "$-\\dfrac13.$",
+    "$\\dfrac{13}3.$"
+   ],
+   "a": 1,
+   "hint": "$d(M,(P))=\\dfrac{|ax_0+by_0+cz_0+d|}{\\sqrt{a^2+b^2+c^2}}.$",
+   "steps": [
+    "Tử số: $|2+6-2-7|=|-1|=1;$ mẫu số: ${\\sqrt{1+4+4}=3}.$",
+    "$d(M,(P))=\\dfrac13.$ Chọn **B**."
+   ],
+   "alt": "Khoảng cách không âm nên loại C (quên trị tuyệt đối). Nhầm dấu ở tích $-2\\cdot(-3)$ (lấy thành $-6)$ sẽ ra $\\dfrac{13}3.$"
+  },
+  {
+   "id": "gk2-12-sn-2526-tn11",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Tính chất nguyên hàm: tìm khẳng định sai",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hai hàm số $f(x),$ $g(x)$ liên tục trên $\\mathbb{R}.$ Tìm khẳng định <b>sai</b> trong các khẳng định sau:",
+   "o": [
+    "$\\int[f(x)+g(x)]\\,dx=\\int f(x)\\,dx+\\int g(x)\\,dx.$",
+    "$\\int[f(x)-g(x)]\\,dx=\\int f(x)\\,dx-\\int g(x)\\,dx.$",
+    "$\\int[f(x)\\cdot g(x)]\\,dx=\\int f(x)\\,dx\\cdot\\int g(x)\\,dx.$",
+    "$\\int kf(x)\\,dx=k\\int f(x)\\,dx$ với $k$ là hằng số khác 0."
+   ],
+   "a": 2,
+   "hint": "Nguyên hàm có tính chất cộng, trừ và đưa hằng số ra ngoài, nhưng không có tính chất nhân.",
+   "steps": [
+    "Ví dụ ${f=g=1}{:}$ ${\\int1\\,dx=x+C},$ còn $\\int1\\,dx\\cdot\\int1\\,dx$ cho $x^2,$ không bằng nhau.",
+    "Vậy C sai. Chọn **C**."
+   ],
+   "alt": "Giống đạo hàm: đạo hàm của tích không bằng tích các đạo hàm."
+  },
+  {
+   "id": "gk2-12-sn-2526-tn12",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Nhận dạng phương trình tổng quát của mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các phương trình sau, phương trình nào là phương trình tổng quát của mặt phẳng?",
+   "o": [
+    "$x^2+y+2z-1=0.$",
+    "$x-y^2+2z-7=0.$",
+    "${x-yz-5=0}.$",
+    "${2x-z+5=0}.$"
+   ],
+   "a": 3,
+   "hint": "Phương trình mặt phẳng có dạng $ax+by+cz+d=0$ với $a, b, c$ không đồng thời bằng 0: chỉ có bậc nhất của $x, y, z.$",
+   "steps": [
+    "A có $x^2,$ B có $y^2,$ C có tích $yz{:}$ không phải bậc nhất.",
+    "D: $2x+0y-z+5=0$ là phương trình mặt phẳng. Chọn **D**."
+   ],
+   "alt": "Phương trình thiếu $y$ vẫn là mặt phẳng (song song với trục $Oy).$"
+  },
+  {
+   "id": "gk2-12-sn-2526-ds1",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tính chất tích phân trên các đoạn liền kề",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho ${\\int_4^5 f(x)\\,dx=3},$ ${\\int_5^8 f(x)\\,dx=7}$ và ${\\int_5^8 g(x)\\,dx=2}.$",
+   "s": [
+    {
+     "x": "$\\int_4^8 f(x)\\,dx=10.$",
+     "a": true,
+     "why": "$\\int_4^8 f(x)\\,dx=\\int_4^5 f(x)\\,dx+\\int_5^8 f(x)\\,dx=3+7=10.$"
+    },
+    {
+     "x": "$\\int_5^8[f(x)-g(x)+1]\\,dx=6.$",
+     "a": false,
+     "why": "$\\int_5^8[f(x)-g(x)+1]\\,dx=7-2+\\int_5^8 1\\,dx=5+3=8.$"
+    },
+    {
+     "x": "${F(8)-F(5)=3}$ với $F(x)$ là một nguyên hàm của hàm số $f(x).$",
+     "a": false,
+     "why": "$F(8)-F(5)=\\int_5^8 f(x)\\,dx=7.$"
+    },
+    {
+     "x": "$\\int_4^8[3x^2+x-f(x)]\\,dx=462.$",
+     "a": true,
+     "why": "$\\int_4^8(3x^2+x)\\,dx=\\left(x^3+\\dfrac{x^2}2\\right)\\Big|_4^8=(512+32)-(64+8)=472;$ trừ $\\int_4^8 f(x)\\,dx=10$ được $462.$"
+    }
+   ],
+   "hint": "Dùng tính chất cộng đoạn và tính chất tuyến tính; tích phân của hằng số 1 trên $[5;8]$ bằng độ dài đoạn.",
+   "alt": "Ý b: quên ${\\int_5^8 1\\,dx=3}$ sẽ ra $5.$ Ý c: ${F(8)-F(5)}$ ứng với đoạn $[5;8]$ (bằng 7), không phải $[4;5].$"
+  },
+  {
+   "id": "gk2-12-sn-2526-ds2",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Mặt phẳng đoạn chắn, vuông góc, chứa trục, trung trực",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho $A(2;0;0),$ $B(0;2;0),$ $C(0;0;3).$ Xét tính đúng sai của các khẳng định sau:",
+   "s": [
+    {
+     "x": "Mặt phẳng $(ABC)$ có phương trình là $\\dfrac x2+\\dfrac y2+\\dfrac z3=0.$",
+     "a": false,
+     "why": "Phương trình đoạn chắn có vế phải bằng 1: $\\dfrac x2+\\dfrac y2+\\dfrac z3=1.$ Phương trình đã cho đi qua gốc $O,$ không qua $A.$"
+    },
+    {
+     "x": "Mặt phẳng $(ABC)$ vuông góc với mặt phẳng $(P)\\colon3x-5y+3z-1=0.$",
+     "a": true,
+     "why": "$(ABC)\\colon3x+3y+2z-6=0$ có ${\\vec n=(3;3;2)};$ $\\vec n\\cdot\\vec n_P=9-15+6=0$ nên hai mặt phẳng vuông góc."
+    },
+    {
+     "x": "Mặt phẳng $(Q)$ đi qua điểm $M(1;-2;5)$ và chứa trục $Oy$ có phương trình là ${5x-z=0}.$",
+     "a": true,
+     "why": "Mặt phẳng chứa $Oy$ có dạng ${ax+cz=0};$ qua $M{:}$ ${a+5c=0},$ chọn ${c=-1},$ ${a=5}{:}$ ${5x-z=0}.$"
+    },
+    {
+     "x": "Mặt phẳng trung trực của đoạn thẳng $AB$ có một vectơ pháp tuyến là ${\\vec n=(-2;2;0)}.$",
+     "a": true,
+     "why": "Vectơ pháp tuyến của mặt phẳng trung trực là ${\\overrightarrow{AB}=(-2;2;0)}.$"
+    }
+   ],
+   "hint": "Mặt phẳng qua $A(a;0;0),$ $B(0;b;0),$ $C(0;0;c){:}$ $\\dfrac xa+\\dfrac yb+\\dfrac zc=1.$ Hai mặt phẳng vuông góc khi tích vô hướng hai vectơ pháp tuyến bằng 0.",
+   "alt": "Ý a là bẫy vế phải bằng 0. Ý c: kiểm tra $M{:}$ ${5\\cdot1-5=0}.$"
+  },
+  {
+   "id": "gk2-12-sn-2526-tln1",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Mặt phẳng qua một điểm, song song mặt phẳng cho trước",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho mặt phẳng $(P)$ có phương trình $-x+6y+7z+34=0.$ Mặt phẳng $(Q)$ đi qua điểm $M(3;-3;2)$ và song song với $(P)$ có phương trình dạng $-x+ay+bz+c=0.$ Tính ${a+b+c}.$",
+   "a": 20,
+   "hint": "${(Q)\\parallel(P)}$ nên $(Q)$ có cùng vectơ pháp tuyến $(-1;6;7).$",
+   "steps": [
+    "$(Q)\\colon-x+6y+7z+c=0,$ nên ${a=6},$ ${b=7}.$",
+    "Qua $M(3;-3;2){:}$ $-3-18+14+c=0$ nên ${c=7}.$",
+    "$a+b+c=6+7+7=20.$"
+   ],
+   "alt": "${c=7\\ne34}$ nên $(Q)$ không trùng $(P),$ đúng là song song."
+  },
+  {
+   "id": "gk2-12-sn-2526-tln2",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Mặt phẳng qua hai điểm, vuông góc mặt phẳng cho trước",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho hai điểm $A(1;0;3),$ $B(2;-1;4).$ Gọi $(β)$ là mặt phẳng đi qua $A,$ $B$ và vuông góc với mặt phẳng $(α)\\colon x+4y-2z+1=0.$ Một vectơ pháp tuyến của mặt phẳng $(β)$ là ${\\vec n=(-2;b;c)}.$ Tính giá trị của ${T=b+c}.$",
+   "a": 8,
+   "hint": "Vectơ pháp tuyến của $(β)$ vuông góc với $\\overrightarrow{AB}$ và với $\\vec n_α.$",
+   "steps": [
+    "${\\overrightarrow{AB}=(1;-1;1)},$ ${\\vec n_α=(1;4;-2)}.$",
+    "$\\big[\\overrightarrow{AB},\\vec n_α\\big]=\\big((-1)(-2)-1\\cdot4;\\ 1\\cdot1-1\\cdot(-2);\\ 1\\cdot4-(-1)\\cdot1\\big)=(-2;3;5).$",
+    "Có đúng toạ độ đầu bằng $-2$ nên ${b=3},$ ${c=5},$ ${T=8}.$"
+   ],
+   "alt": "Nếu tính tích có hướng theo thứ tự ngược $[\\vec n_α,\\overrightarrow{AB}]=(2;-3;-5)$ thì nhân $-1$ để toạ độ đầu là $-2.$"
+  },
+  {
+   "id": "gk2-12-sn-2526-tln3",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm thoả điều kiện, tính giá trị tại π",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $y=f(x)=\\cos x+2x$ có nguyên hàm là $F(x).$ Biết ${F(0)=3},$ tính $F(π)$ (làm tròn đến hàng phần chục).",
+   "a": 12.9,
+   "hint": "$F(x)=\\sin x+x^2+C,$ dùng ${F(0)=3}$ để tìm $C.$",
+   "steps": [
+    "$F(x)=\\sin x+x^2+C;$ ${F(0)=C=3}.$",
+    "$F(π)=\\sinπ+π^2+3=π^2+3\\approx12{,}87\\approx12{,}9.$"
+   ],
+   "alt": "Nguyên hàm của $\\cos x$ là $\\sin x$ (không phải $-\\sin x);$ ${\\sin0=\\sinπ=0}.$"
+  },
+  {
+   "id": "gk2-12-sn-2526-tln4",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Diện tích hình phẳng giữa parabol và đường thẳng",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tính diện tích $S$ của hình phẳng giới hạn bởi các đường ${y=x^2+2x},$ ${y=x+6}$ (làm tròn đến hàng phần chục).",
+   "a": 20.8,
+   "hint": "Tìm hoành độ giao điểm, rồi tích phân trị tuyệt đối của hiệu hai hàm.",
+   "steps": [
+    "$x^2+2x=x+6\\Leftrightarrow x^2+x-6=0\\Leftrightarrow x=-3$ hoặc ${x=2}.$",
+    "Trên $[-3;2]{:}$ ${x+6\\ge x^2+2x},$ nên $S=\\int_{-3}^2(-x^2-x+6)\\,dx=\\left(-\\dfrac{x^3}3-\\dfrac{x^2}2+6x\\right)\\Big|_{-3}^2=\\dfrac{22}3-\\left(-\\dfrac{27}2\\right)=\\dfrac{125}6.$",
+    "$S=\\dfrac{125}6\\approx20{,}83\\approx20{,}8.$"
+   ],
+   "alt": "Kiểm tra nhanh: parabol và đường thẳng cắt tại $x_1, x_2$ thì $S=\\dfrac{|a|(x_2-x_1)^3}6=\\dfrac{5^3}6.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "gk2-12-sn-2526-tl1",
+   "t": "tl",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của tổng hàm mũ, 1/x và luỹ thừa",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Tìm $\\int\\left(e^x+\\dfrac1x+x^2\\right)dx.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$e^x+\\ln|x|+\\dfrac{x^3}3+C$",
+     "steps": [
+      "${\\int e^x\\,dx=e^x},$ $\\int\\dfrac1x\\,dx=\\ln|x|.$",
+      "$\\int x^2\\,dx=\\dfrac{x^3}3,$ cộng hằng số $C{:}$ $\\int\\left(e^x+\\dfrac1x+x^2\\right)dx=e^x+\\ln|x|+\\dfrac{x^3}3+C.$"
+     ],
+     "cham": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "hint": "Tách thành ba nguyên hàm cơ bản.",
+   "alt": "Hướng dẫn chấm cho mỗi ý 0,25 điểm ($e^x,$ $\\ln|x|,$ $\\dfrac{x^3}3,$ $C).$ Hay sai: viết $\\ln x$ thay vì $\\ln|x|,$ hoặc quên $+C.$"
+  },
+  {
+   "id": "gk2-12-sn-2526-tl2",
+   "t": "tl",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Mặt phẳng vuông góc đường thẳng AB, cách điểm cho trước một khoảng",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Trong không gian $Oxyz,$ cho hai điểm $A(1;2;-1)$ và $B(2;4;-1).$ Viết phương trình mặt phẳng $(α)$ vuông góc với đường thẳng $AB$ đồng thời cách điểm $M(-3;1;5)$ một khoảng bằng $\\sqrt5.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "${x+2y+6=0}$ và ${x+2y-4=0}$",
+     "steps": [
+      "${(α)\\perp AB}$ nên có vectơ pháp tuyến ${\\overrightarrow{AB}=(1;2;0)}.$",
+      "Phương trình $(α)$ có dạng ${x+2y+d=0}.$",
+      "$d(M,(α))=\\sqrt5\\Leftrightarrow\\dfrac{|-3+2+d|}{\\sqrt{1^2+2^2}}=\\sqrt5\\Leftrightarrow|d-1|=5\\Leftrightarrow d=6$ hoặc ${d=-4}.$",
+      "Có hai mặt phẳng: ${x+2y+6=0}$ và ${x+2y-4=0}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Chưa biết điểm đi qua, nên viết dạng có tham số $d$ rồi dùng điều kiện khoảng cách.",
+   "alt": "Phương trình ${|d-1|=5}$ có hai nghiệm, đừng bỏ sót một mặt phẳng."
+  },
+  {
+   "id": "gk2-12-sn-2526-tl3",
+   "t": "tl",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Thể tích cái trống có thiết diện dọc là parabol",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Trường THPT X có một cái trống trường có bán kính các đáy là 30 cm, thiết diện vuông góc với trục và cách đều hai đáy có diện tích là $1600π$ (cm²), chiều dài của trống là 1 m. Biết rằng mặt phẳng chứa trục $MN$ cắt mặt xung quanh của trống theo giao tuyến là các đường parabol. Hỏi thể tích của cái trống là bao nhiêu dm³ (làm tròn đến hàng đơn vị)?",
+   "fig": "<svg viewBox=\"0 0 330 214\" width=\"330\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"62\" cy=\"107\" rx=\"24\" ry=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><ellipse cx=\"262\" cy=\"107\" rx=\"24\" ry=\"70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M62 37 L67 35 L72 33.2 L77 31.5 L82 29.8 L87 28.2 L92 26.8 L97 25.5 L102 24.2 L107 23 L112 22 L117 21 L122 20.2 L127 19.5 L132 18.8 L137 18.2 L142 17.8 L147 17.5 L152 17.2 L157 17 L162 17 L167 17 L172 17.2 L177 17.5 L182 17.8 L187 18.2 L192 18.8 L197 19.5 L202 20.2 L207 21 L212 22 L217 23 L222 24.2 L227 25.5 L232 26.8 L237 28.2 L242 29.8 L247 31.5 L252 33.2 L257 35 L262 37\" fill=\"none\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"2.4\"/><path d=\"M62 177 L67 178.9 L72 180.8 L77 182.6 L82 184.2 L87 185.8 L92 187.2 L97 188.6 L102 189.8 L107 190.9 L112 192 L117 192.9 L122 193.8 L127 194.6 L132 195.2 L137 195.8 L142 196.2 L147 196.6 L152 196.8 L157 196.9 L162 197 L167 196.9 L172 196.8 L177 196.6 L182 196.2 L187 195.8 L192 195.2 L197 194.6 L202 193.8 L207 192.9 L212 192 L217 190.9 L222 189.8 L227 188.6 L232 187.2 L237 185.8 L242 184.2 L247 182.6 L252 180.8 L257 178.9 L262 177\" fill=\"none\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"2.4\"/><line x1=\"62\" y1=\"107\" x2=\"62\" y2=\"37\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"262\" y1=\"107\" x2=\"262\" y2=\"37\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><path d=\"M262 107 L253 110.4 L253 103.6Z\" fill=\"currentColor\"/><path d=\"M62 107 L71 103.6 L71 110.4Z\" fill=\"currentColor\"/><line x1=\"71\" y1=\"107\" x2=\"253\" y2=\"107\" stroke=\"currentColor\" stroke-width=\"1.3\"/><circle cx=\"62\" cy=\"107\" r=\"2.6\" fill=\"currentColor\"/><text x=\"62\" y=\"128.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><circle cx=\"262\" cy=\"107\" r=\"2.6\" fill=\"currentColor\"/><text x=\"262\" y=\"128.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">N</text><circle cx=\"62\" cy=\"37\" r=\"2.6\" fill=\"currentColor\"/><text x=\"54\" y=\"30.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"262\" cy=\"37\" r=\"2.6\" fill=\"currentColor\"/><text x=\"270\" y=\"30.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><text x=\"162\" y=\"99\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1 m</text><rect x=\"65\" y=\"65.3\" width=\"40.4\" height=\"14.6\" fill=\"var(--card,#fff)\"/><text x=\"67\" y=\"76\" text-anchor=\"start\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">30 cm</text><rect x=\"218.6\" y=\"65.3\" width=\"40.4\" height=\"14.6\" fill=\"var(--card,#fff)\"/><text x=\"257\" y=\"76\" text-anchor=\"end\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">30 cm</text></svg>",
+   "figAlt": "Hình vẽ cái trống nằm ngang: hai đáy là hai hình elip (hình tròn nhìn nghiêng) ở bên trái và bên phải, tâm lần lượt là M (trái) và N (phải), MN = 1 m có mũi tên hai đầu. Từ M kẻ nét đứt lên điểm B trên đáy trái, ghi 30 cm; từ N kẻ nét đứt lên điểm A trên đáy phải, ghi 30 cm. Mép trên nối B với A và mép dưới nối hai đáy là hai cung parabol màu đỏ phình ra ở giữa.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "425 dm³",
+     "steps": [
+      "Thiết diện giữa là hình tròn bán kính $r{:}$ ${πr^2=1600π}$ nên ${r=40}\\ \\mathrm{cm}.$",
+      "Chọn hệ trục $Oxy$ với $O$ là trung điểm $MN,$ $Ox$ theo trục $MN.$ Parabol ${y=ax^2+b}$ có đỉnh $I(0;40),$ qua $A(50;30){:}$ ${b=40},$ ${2500a+40=30},$ nên $a=-\\dfrac1{250},$ $y=-\\dfrac1{250}x^2+40.$",
+      "$V=π\\int_{-50}^{50}\\left(-\\dfrac1{250}x^2+40\\right)^2dx$ $=\\dfrac{406000π}3$ $\\approx425\\,162\\text{ (cm}^3)$ ${\\approx425\\text{ (dm}^3)}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.5
+     ],
+     "dapSo": 425,
+     "donVi": null
+    }
+   ],
+   "hint": "Quay cung parabol quanh trục $MN$ được mặt xung quanh của trống, nên thể tích là thể tích khối tròn xoay.",
+   "alt": "Đổi đơn vị: ${1\\text{ dm}^3=1000\\text{ cm}^3}.$ Bán kính giữa là 40 cm, suy từ diện tích $1600π,$ không phải 30 cm. Khai triển: $\\left(40-\\dfrac{x^2}{250}\\right)^2=1600-\\dfrac{8x^2}{25}+\\dfrac{x^4}{62500}.$"
+  }
+ ],
+ "luuY": "Tờ đề không ghi điểm. Điểm từng phần lấy theo ma trận của trường (trắc nghiệm 3, đúng sai 2, trả lời ngắn 2, tự luận 3 điểm); điểm từng bước tự luận theo hướng dẫn chấm."
+}
