@@ -910,7 +910,7 @@ for(const [id, grade, color, title, sub, diemTL, n=18, cua] of [
  ['ct12-ltt-2425', 12, '#15803d', 'CK1 Toán 12 – Chuyên Lê Thánh Tông 2024–2025', 'Đề chính thức, mã 135 · THPT chuyên Lê Thánh Tông, Đà Nẵng', 2, 22],
  ['ct12-cva-2425', 12, '#b45309', 'CK1 Toán 12 – THPT Chu Văn An 2024–2025', 'Đề chính thức, mã 001 · THPT Chu Văn An, Đà Nẵng', 3],
 ]) EXAMS.push({id, kind:'ck', grade, ki:1, color, title, sub, min:90, n, bo:'ct', diemTL, cua, file:`/de/${id}.json`, qs:[]});
-/* 17 đề giữa kì 2, 23 đề cuối kì 2 chính thức. Mỗi dòng: id, loại ('gk' giữa kì, 'ck' cuối kì), khối, màu, tên đề, dòng phụ, số phút, số câu máy chấm, điểm tự luận, rồi mã đề chính nếu là nút "Luyện thêm". */
+/* 20 đề giữa kì 2, 30 đề cuối kì 2 chính thức. Mỗi dòng: id, loại ('gk' giữa kì, 'ck' cuối kì), khối, màu, tên đề, dòng phụ, số phút, số câu máy chấm, điểm tự luận, rồi mã đề chính nếu là nút "Luyện thêm". */
 for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
  ['gk2-10-pct-2526', 'gk', 10, '#7c3aed', 'GK2 Toán 10 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 60, 13, 3],
  ['gk2-10-qs-2526', 'gk', 10, '#be123c', 'GK2 Toán 10 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
@@ -918,6 +918,8 @@ for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
  ['gk2-10-hv-2526', 'gk', 10, '#15803d', 'GK2 Toán 10 – THPT Hùng Vương 2025–2026', 'Đề chính thức, mã 1101 · THPT Hùng Vương, Đà Nẵng', 90, 15, 3],
  ['gk2-10-sn-2526', 'gk', 10, '#0f766e', 'GK2 Toán 10 – THPT Sào Nam 2025–2026', 'Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng', 90, 18, 3],
  ['gk2-10-ac-2425', 'gk', 10, '#6d28d9', 'GK2 Toán 10 – THPT Âu Cơ 2024–2025', 'Đề chính thức, mã đề gốc · THPT Âu Cơ (Quảng Nam cũ, nay Đà Nẵng)', 90, 18, 3],
+ ['gk2-10-pct-2324', 'gk', 10, '#7c3aed', 'GK2 Toán 10 – THPT Phan Châu Trinh 2023–2024', 'Đề chính thức · THPT Phan Châu Trinh, Đà Nẵng · 20 câu trắc nghiệm + tự luận', 60, 20, 3],
+ ['gk2-10-oik-2324', 'gk', 10, '#0e7490', 'GK2 Toán 10 – THPT Ông Ích Khiêm 2023–2024', 'Đề chính thức, mã 164 · THPT Ông Ích Khiêm, Đà Nẵng · 35 câu trắc nghiệm + tự luận', 90, 35, 3],
  ['gk2-11-pct-2526', 'gk', 11, '#7c3aed', 'GK2 Toán 11 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 132 · THPT Phan Châu Trinh, Đà Nẵng', 60, 13, 3],
  ['gk2-11-qs-2526', 'gk', 11, '#b45309', 'GK2 Toán 11 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
  ['gk2-11-nth-2526', 'gk', 11, '#1d4ed8', 'GK2 Toán 11 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
@@ -929,6 +931,7 @@ for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
  ['gk2-12-nth-2526', 'gk', 12, '#a21caf', 'GK2 Toán 12 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
  ['gk2-12-hv-2526', 'gk', 12, '#be123c', 'GK2 Toán 12 – THPT Hùng Vương 2025–2026', 'Đề chính thức, mã 1211 · THPT Hùng Vương, Đà Nẵng', 90, 15, 3],
  ['gk2-12-sn-2526', 'gk', 12, '#0f766e', 'GK2 Toán 12 – THPT Sào Nam 2025–2026', 'Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng', 90, 18, 3],
+ ['gk2-12-ac-2425', 'gk', 12, '#6d28d9', 'GK2 Toán 12 – THPT Âu Cơ 2024–2025', 'Đề chính thức, mã đề gốc · THPT Âu Cơ, Quảng Nam (nay Đà Nẵng)', 90, 18, 3],
  ['ck2-10-pct-2526', 'ck', 10, '#7c3aed', 'CK2 Toán 10 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 90, 18, 3],
  ['ck2-10-qs-2526', 'ck', 10, '#be123c', 'CK2 Toán 10 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 102 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
  ['ck2-10-nth-2526', 'ck', 10, '#b45309', 'CK2 Toán 10 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
@@ -938,6 +941,9 @@ for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
  ['ck2-10-ltt-2425', 'ck', 10, '#be123c', 'CK2 Toán 10 – THPT chuyên Lê Thánh Tông 2024–2025', 'Đề chính thức, mã 132 · THPT chuyên Lê Thánh Tông (Hội An, Quảng Nam cũ)', 90, 18, 3],
  ['ck2-10-nhs-2425', 'ck', 10, '#b45309', 'CK2 Toán 10 – THPT Ngũ Hành Sơn 2024–2025', 'Đề chính thức, mã 301 · THPT Ngũ Hành Sơn, Đà Nẵng', 90, 18, 3],
  ['ck2-10-hn-2425', 'ck', 10, '#15803d', 'CK2 Toán 10 – THPT Hồ Nghinh 2024–2025', 'Đề chính thức, mã 101 · THPT Hồ Nghinh (Quảng Nam cũ, nay Đà Nẵng)', 90, 18, 3],
+ ['ck2-10-hva-2324', 'ck', 10, '#b91c1c', 'CK2 Toán 10 – THPT Hòa Vang 2023–2024', 'Đề chính thức, mã 135 · THPT Hòa Vang, Đà Nẵng · 35 câu trắc nghiệm + tự luận', 90, 35, 3],
+ ['ck2-10-qs-2324', 'ck', 10, '#0369a1', 'CK2 Toán 10 – THPT Quế Sơn 2023–2024', 'Đề chính thức, mã 101 · THPT Quế Sơn (Quảng Nam cũ, nay Đà Nẵng) · 35 câu trắc nghiệm + tự luận', 90, 35, 3],
+ ['ck2-10-tcv-2324', 'ck', 10, '#0f766e', 'CK2 Toán 10 – THPT Trần Cao Vân 2023–2024', 'Đề chính thức, mã 901 · THPT Trần Cao Vân (Quảng Nam cũ, nay Đà Nẵng) · 35 câu trắc nghiệm + tự luận', 90, 35, 3],
  ['ck2-11-pct-2526', 'ck', 11, '#7c3aed', 'CK2 Toán 11 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 111 · THPT Phan Châu Trinh, Đà Nẵng', 90, 18, 3],
  ['ck2-11-qs-2526', 'ck', 11, '#be123c', 'CK2 Toán 11 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
  ['ck2-11-nth-2526', 'ck', 11, '#1d4ed8', 'CK2 Toán 11 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
@@ -952,6 +958,10 @@ for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
  ['ck2-12-qs-2526', 'ck', 12, '#4d7c0f', 'CK2 Toán 12 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
  ['ck2-12-nth-2526', 'ck', 12, '#a21caf', 'CK2 Toán 12 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
  ['ck2-12-ddt-2526', 'ck', 12, '#b45309', 'CK2 Toán 12 – THPT Đỗ Đăng Tuyển 2025–2026', 'Đề chính thức, mã 101 · THPT Đỗ Đăng Tuyển, Đà Nẵng', 90, 18, 3],
+ ['ck2-12-qs-2425', 'ck', 12, '#9a3412', 'CK2 Toán 12 – THPT Quế Sơn 2024–2025', 'Đề chính thức, mã 101 · THPT Quế Sơn, Quảng Nam (nay Đà Nẵng)', 90, 18, 3],
+ ['ck2-12-ltt-2425', 'ck', 12, '#0e7490', 'CK2 Toán 12 – THPT chuyên Lê Thánh Tông 2024–2025', 'Đề chính thức, mã 138 · THPT chuyên Lê Thánh Tông, Quảng Nam (nay Đà Nẵng)', 90, 22, 2],
+ ['ck2-12-nhs-2425', 'ck', 12, '#0369a1', 'CK2 Toán 12 – THPT Ngũ Hành Sơn 2024–2025', 'Đề chính thức, mã 101 · THPT Ngũ Hành Sơn, Đà Nẵng', 90, 18, 3],
+ ['ck2-12-hn-2425', 'ck', 12, '#4d7c0f', 'CK2 Toán 12 – THPT Hồ Nghinh 2024–2025', 'Đề chính thức, mã 101 · THPT Hồ Nghinh, Quảng Nam (nay Đà Nẵng)', 90, 18, 3],
 ]) EXAMS.push({id, kind, grade, ki:2, color, title, sub, min, n, bo:'ct', diemTL, cua, file:`/de/${id}.json`, qs:[]});
 /* 3 đề tốt nghiệp THPT chính thức của Bộ: 12 câu Phần I, 4 câu Phần II, 6 câu Phần III, chấm theo thang của Bộ. */
 [['tn2026-l2','#b45309','Đề chính thức TN THPT 2026 – Lần 2','Đề của Bộ GD&ĐT, mã 0110, thi lại tại điểm thi THPT chuyên Tuyên Quang'],
