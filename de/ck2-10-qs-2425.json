@@ -530,15 +530,17 @@
      "dapAn": "$8120$ cách",
      "steps": [
       "Chọn tổ trưởng và tổ phó trong $8$ nam (có thứ tự): ${A_8^2=56}$ cách.",
-      "Còn $6$ nam, $5$ nữ; chọn $3$ tổ viên có ít nhất $1$ nữ. Một nữ, hai nam: ${5\\cdot C_6^2=75};$ hai nữ, một nam: ${6\\cdot C_5^2=60};$ ba nữ: ${C_5^3=10}.$",
-      "Có $75+60+10=145$ cách chọn tổ viên.",
-      "Vậy có ${56\\cdot145=8120}$ cách."
+      "Còn $6$ nam, $5$ nữ; chọn $3$ tổ viên có ít nhất $1$ nữ. Chọn $1$ nữ và $2$ nam: ${5\\cdot C_6^2=75}$ cách.",
+      "Chọn $2$ nữ và $1$ nam: ${6\\cdot C_5^2=60}$ cách.",
+      "Chọn $3$ nữ: ${C_5^3=10}$ cách.",
+      "Vậy có $56\\cdot(75+60+10)=56\\cdot145=8120$ cách."
      ],
      "cham": [
-      0.25,
-      0.25,
-      0.25,
-      0.25
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
      ],
      "dapSo": 8120,
      "donVi": null
@@ -547,6 +549,5 @@
    "hint": "Chọn chức vụ trước (có thứ tự), rồi chọn tổ viên; hoặc lấy $C_{11}^3-C_6^3=145.$",
    "alt": "Bẫy: dùng $C_8^2$ cho tổ trưởng, tổ phó (quên thứ tự) ra $4060;$ hoặc chọn tổ viên từ cả $8$ nam."
   }
- ],
- "luuY": "Tự luận câu 3: hướng dẫn chấm của trường chia 5 bước, mỗi bước 0,2 điểm; ở đây gộp thành 4 bước 0,25 điểm."
+ ]
 }
