@@ -418,6 +418,13 @@ html:has(body.exam-mode){overscroll-behavior-y:contain}
 .ts-b{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}.ts-b th{font-size:12.5px;color:var(--mut);font-weight:600;text-align:right;padding:6px 0 6px 10px;vertical-align:bottom;border-bottom:1px solid var(--line)}.ts-b th:first-child{text-align:left;padding-left:0}
 .ts-b td{padding:9px 0 9px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;font-variant-numeric:tabular-nums;max-width:112px}.ts-b td:first-child{text-align:left;padding-left:0;max-width:none}.ts-b td.d{font-weight:700}.ts-b .meta{display:block;overflow-wrap:anywhere;margin-top:2px}.ts-b tr[hidden]{display:none}.ts-b small{white-space:nowrap;font-weight:400;font-size:12.5px;color:var(--mut)}
 #v-ts a:not(.btn){color:var(--pri)}
+.tv-vao{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;border:1px solid var(--pri)!important}.tv-vao .nm{display:block;font-size:17px}.tv-vao .meta{display:block;margin-top:3px}.tv-vao i{flex:none;font-style:normal;font-size:24px;color:var(--pri)}
+.tv-f .chips{flex-wrap:wrap;gap:8px;overflow:visible;padding:0}.tv-f .chip{min-height:44px;padding:0 14px}.tv-f .chip[aria-pressed=true]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}.tv-f .chip:disabled{opacity:.45}.tv-f .co{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;background:var(--bg);font-weight:600;font-size:14.5px;color:var(--mut)}
+#v-ts .tv-f>.card,#tvKq>.card{margin:0 0 12px}#v-ts summary::before{content:"›";margin-right:8px;font-size:18px;transition:transform .15s}#v-ts details[open]>summary::before{transform:rotate(90deg)}
+.tv-f .ts-tim{margin:0}.tv-f .meta{margin:0 0 10px;line-height:1.5}.tv-f .meta.sau{margin:10px 0 0}
+#v-ts ul.tv-pt{list-style:none;padding:0;margin:10px 0 0;font-size:15px}#v-ts .tv-pt li{position:relative;padding:0 0 0 24px;margin:7px 0}.tv-pt li::before{content:"–";position:absolute;left:4px;color:var(--mut)}.tv-pt li.ok::before{content:"✓";left:2px;font-weight:700;color:var(--ok)}.tv-pt li.them::before{content:"+";left:3px;font-weight:700;color:var(--acc)}.tv-pt li.ro::before{content:"?";left:4px;font-weight:700}.tv-pt .meta,.ts-chu{display:block;font-size:14px;line-height:1.5;color:var(--mut)}
+.tv-pt .can{display:block;font-weight:600;font-size:14px}.tv-t .nm{font-size:17px;font-weight:700}.tv-t .tag.them{background:var(--accsoft);color:var(--ink)}.tv-hop{margin:10px 0 0;font-size:15px;line-height:1.5}
+.tv-dong{display:block;width:100%;text-align:left;padding:10px 0;border-top:1px solid var(--line)}.tv-dong .nm,.tv-dong .meta{display:block}#v-ts h2.tv-h{margin:20px 4px 10px}
 .ts-lk{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ts-lk a{text-decoration:none}
 .ts-ng{display:block;width:100%;text-align:left;padding:10px 0;border-top:1px solid var(--line)}.ts-ng:first-of-type{border-top:0}.ts-ng .nm,.ts-ng .meta{display:block}
 .ph-hang{display:grid;gap:4px}.ph-hang+.ph-hang{margin-top:12px}
@@ -1162,6 +1169,7 @@ function diaChi(){
   else if(v==='photo') u = '/?photobook';
   else if(v==='duel'){ if(duel && duel.foe && readDuelLink(new URLSearchParams(location.search))) return; u = '/?dau'; }   // giữ nguyên lời thách của bạn
   else if(v==='ts' && tsMa) u = '/?muc=tuyen-sinh-dai-hoc&truong='+tsMa;
+  else if(v==='ts' && tsTv) u = '/?muc=tu-van-tuyen-sinh';
   else if(v!=='feed'){ const m = MUC.find(x=>x[1]===v && (v!=='exams' || x[2]===homeCat)); if(m) u = '/?muc='+m[0]; }
   if(location.pathname+location.search+location.hash!==u) try{ window.history.replaceState(window.history.state, '', u); }catch(e){}
 }
@@ -1269,7 +1277,7 @@ let homeCat = null;   // 'thpt', 'kt', 'kt/10', 'kt/10/ck1'…
 // Địa chỉ từng mục: [chữ sau /?muc=, màn hình, thư mục đề]. Đã gửi link cho học sinh thì đừng đổi chữ. Thêm mục vào CATS thì thêm một dòng.
 const MUC = [['ky-thi','exams',null], ['thpt','exams','thpt'], ['danh-gia-nang-luc','exams','dgnl'], ['tuyen-sinh-10','exams','ts10'], ['kiem-tra','exams','kt'],
   ...[10,11,12].flatMap(g=>[[`kiem-tra/toan-${g}`,'exams',`kt/${g}`], ...KY.map(p=>[`kiem-tra/toan-${g}/${p.kind==='gk'?'giua':'cuoi'}-ki-${p.ki}`,'exams',`kt/${g}/${p.k}`])]),
-  ['hoi-crush','chat'], ['ho-so','me'], ['tinh-diem','phay'], ['may-tinh','may'], ['tuyen-sinh-dai-hoc','ts'], ['danh-sach-hoc-sinh','class'], ['bao-loi','bao']];
+  ['hoi-crush','chat'], ['ho-so','me'], ['tinh-diem','phay'], ['may-tinh','may'], ['tuyen-sinh-dai-hoc','ts'], ['tu-van-tuyen-sinh','ts'], ['danh-sach-hoc-sinh','class'], ['bao-loi','bao']];
 /* Lời nhắn của Bố iu, Mẹ iu: mỗi tháng một nhóm câu bám theo năm học, mỗi ngày hiện một câu, hết nhóm thì quay lại câu đầu.
    Quanh Tết Âm lịch (7 ngày trước đến 6 ngày sau mùng 1) dùng nhóm 'tet'. Thêm năm mới thì thêm ngày mùng 1 vào MUNG1. */
 const MUNG1 = {2027:[2,6], 2028:[1,26], 2029:[2,13]};
@@ -2466,7 +2474,7 @@ async function openFromLink(){
   else {
     if(muc){
       if(muc[1]==='class' || muc[1]==='bao'){ choLop = muc[1]; go('me'); }
-      else if(muc[1]!=='chat' || !await moLaiChat()){ if(muc[1]==='exams') homeCat = muc[2]; if(muc[1]==='phay') openPhay(); else if(muc[1]==='ts') openTS(q.get('truong')); else go(muc[1]); }
+      else if(muc[1]!=='chat' || !await moLaiChat()){ if(muc[1]==='exams') homeCat = muc[2]; if(muc[1]==='phay') openPhay(); else if(muc[0]==='tu-van-tuyen-sinh') openTV(); else if(muc[1]==='ts') openTS(q.get('truong')); else go(muc[1]); }
     }
     const t = baiDo();
     if(t && (!e || e.id===t.id)) hoiTiep(t);
@@ -3081,20 +3089,25 @@ const phMau = v => v===null ? 'trong' : v>=80 ? 'm3' : v>=65 ? 'm2' : v>=50 ? 'm
 /* ---------- Tuyển sinh đại học ----------
    Số liệu nằm trong tuyen-sinh/du-lieu.json, sửa ở đó là trang đổi theo. Sửa xong chạy: node scripts/kiem-tuyen-sinh.mjs
    Trường chưa có tin năm 2027 thì để "n27": null, trang tự ghi là chưa có. */
-let tsData = null, tsMa = '';
+let tsData = null, tsMa = '', tsTv = false, tsCuon = 0;   // tsTv: đang ở trang Tư vấn cùng Crush
 const ts = {tim:'', kv:'', nhom:''}, TS_KV = ['Đà Nẵng','Hà Nội','TP.HCM'];
 async function taiTS(){
   if(tsData) return tsData;
-  const u = '/tuyen-sinh/du-lieu.json', kho = 'tuyen-sinh';
+  const [d, tv] = await Promise.all([taiTep('/tuyen-sinh/du-lieu.json'), taiTep('/tuyen-sinh/tu-van.json')]);
+  tvData = tv; return tsData = d;
+}
+async function taiTep(u){
+  const kho = 'tuyen-sinh';
   try{
     const r = await fetch(u, {cache:'no-cache', signal:AbortSignal.timeout(15000)}); if(!r.ok) throw 0;
     const ban = r.clone(), d = await r.json();
     try{ await (await caches.open(kho)).put(u, ban); }catch(e){}
-    return tsData = d;
-  }catch(e){ let cu; try{ cu = await (await caches.open(kho)).match(u); }catch(e){} if(cu) return tsData = await cu.json(); throw e; }   // mất mạng thì xem bản đã lưu
+    return d;
+  }catch(e){ let cu; try{ cu = await (await caches.open(kho)).match(u); }catch(e){} if(cu) return await cu.json(); throw e; }   // mất mạng thì xem bản đã lưu
 }
-function openTS(ma){ tsMa = /^[A-Z]{3}$/.test(ma||'') ? ma : ''; go('ts'); }
-function moTS(ma){ tsMa = ma; go('ts'); }
+function openTS(ma){ tsTv = false; tsMa = /^[A-Z]{3}$/.test(ma||'') ? ma : ''; go('ts'); }
+function moTS(ma){ const y = scrollY; if(ma && !tsMa) tsCuon = y; tsMa = ma; go('ts'); if(!ma) window.scrollTo(0, tsCuon); }   // xem xong một trường thì về đúng chỗ cũ trong danh sách
+function openTV(){ tvSo = 8; tsMa = ''; tsTv = true; go('ts'); }
 async function renderTS(){
   const v = $('#v-ts');
   if(!tsData){
@@ -3102,7 +3115,7 @@ async function renderTS(){
     try{ await taiTS(); }catch(e){ v.innerHTML = '<h1 style="margin:6px 4px 4px">Tuyển sinh đại học</h1><div class="card"><p style="margin:0 0 12px">Chưa tải được thông tin các trường. Em kiểm tra mạng rồi thử lại.</p><button class="btn" data-tslai>Tải lại</button></div>'; return; }
   }
   const t = tsMa && tsData.truong.find(x=>x.ma===tsMa);
-  if(t) tsChiTiet(t); else { if(tsMa){ tsMa = ''; if(v.classList.contains('on')) diaChi(); } tsTrang(); }
+  if(t) tsChiTiet(t); else { if(tsMa){ tsMa = ''; if(v.classList.contains('on')) diaChi(); } tsTv ? tvTrang() : tsTrang(); }
 }
 const tsLink = (u,t,cls) => /^https:\/\//.test(u||'') ? `<a ${cls?`class="${cls}" `:''}href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
 const tsDiem = s => s ? esc(s).replace(/\), /g,')<br>').replace(/\(.*?\)/g,'<small>$&</small>') : '–';   // "28,75 (A00), 27,75 (còn lại)" thành hai dòng
@@ -3116,6 +3129,7 @@ function tsTrang(){
   const nay = new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10), moc = tsData.moc.filter(m=>m.den>=nay);
   const dong = m => `<div class="ts-moc"><b>${esc(m.n)}</b><span>${esc(m.t)}${m.dk?' <span class="muted">(dự kiến)</span>':''}</span></div>`;
   $('#v-ts').innerHTML = `<h1 style="margin:6px 4px 4px">Tuyển sinh đại học</h1><p class="muted" style="margin:0 4px 14px">${tsData.truong.length} trường, cập nhật ngày ${esc(tsData.capNhat)}</p>
+  <button class="card tv-vao" data-tv="mo"><span><span class="nm">Tư vấn cùng Crush</span><span class="meta">Chọn môn và phương thức em dự định thi, xem trường nào nhận trong năm 2027</span></span><i aria-hidden="true">›</i></button>
   <div class="ts-tim"><input type="search" id="tsTim" value="${esc(ts.tim)}" placeholder="Tên trường, mã trường hoặc ngành" aria-label="Tìm trường hoặc ngành" autocomplete="off" enterkeyhint="search">
     <div class="chips" role="group" aria-label="Khu vực">${['',...TS_KV].map(k=>`<button class="chip" data-tskv="${k}">${k||'Tất cả'}</button>`).join('')}</div>
     <select id="tsNhom" aria-label="Nhóm trường"><option value="">Mọi nhóm trường</option>${[...new Set(tsData.truong.map(t=>t.nhom))].map(n=>`<option${n===ts.nhom?' selected':''}>${esc(n)}</option>`).join('')}</select></div>
@@ -3145,10 +3159,10 @@ function tsChiTiet(t){
   const n = t.n27, co = k => t.nganh.some(x=>x[k]), ds = a => `<ol>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
   const cot = [['d',co('hb')||co('tsa')?'Thi THPT 2026':'Điểm chuẩn 2026'],['tsa','TSA 2026'],['hb','Học bạ 2026'],['d25','Điểm chuẩn 2025'],['ct','Chỉ tiêu 2026']].filter(c=>co(c[0]));
   const quan = t.nhom==='Quân đội, công an';
-  $('#v-ts').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-tstruong="" style="padding:0 12px">‹ Các trường</button></div>
+  $('#v-ts').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-tstruong="" style="padding:0 12px">‹ ${tsTv?'Kết quả tư vấn':'Các trường'}</button></div>
   <h1 style="margin:0 4px 2px">${esc(t.ten)}</h1><p class="muted" style="margin:0 4px 12px">${t.maTam?'':`Mã trường ${esc(t.ma)} · `}${esc(t.kv)} · ${esc(t.loai)}</p>
   <div class="card"><div class="ts-dau"><h2>Tuyển sinh năm 2027</h2><span class="tag${n?' moi':''}">${n?esc(n.tt[0].toUpperCase()+n.tt.slice(1)):'Chưa có'}</span></div>
-    ${n?`${n.ct?`<p class="ts-so"><b>${esc(n.ct)}</b> chỉ tiêu</p>`:''}${n.pt&&n.pt.length?`<p class="meta" style="margin:8px 0 2px">Phương thức</p>${ds(n.pt)}`:''}${n.ghi?`<p style="margin:10px 0 0;line-height:1.5">${esc(n.ghi)}</p>`:''}${!n.ct&&!quan?'<p class="meta" style="margin:10px 0 0">Chưa tìm thấy tổng chỉ tiêu năm 2027.</p>':''}`
+    ${n?`${n.ct?`<p class="ts-so"><b>${esc(n.ct)}</b> chỉ tiêu</p>`:''}${n.pt&&n.pt.length?`<p class="meta" style="margin:8px 0 2px">Phương thức</p><ol>${n.pt.map(x=>{ const c = tvData.nhan[x]; return `<li>${esc(x)}${c&&c.c?`<span class="ts-chu">${esc(c.c)}</span>`:''}</li>`; }).join('')}</ol>`:''}${n.ghi?`<p style="margin:10px 0 0;line-height:1.5">${esc(n.ghi)}</p>`:''}${!n.ct&&!quan?'<p class="meta" style="margin:10px 0 0">Chưa tìm thấy tổng chỉ tiêu năm 2027.</p>':''}`
        :'<p style="margin:0;line-height:1.5">Chưa tìm thấy thông tin năm 2027 của trường. Phần dưới là của năm 2026, dùng để tham khảo.</p>'}
     <div class="ts-lk">${tsLink(t.web,'Mở trang của trường','btn')}${t.sdt?`<a class="btn plain" href="tel:${esc(t.sdt.replace(/\D/g,''))}">Gọi ${esc(t.sdt)}</a>`:''}</div></div>
   ${t.pt26||t.ct26||t.hp||t.ghi?`<div class="card"><h2>Năm 2026</h2>${t.ct26?`<p class="ts-so"><b>${esc(t.ct26)}</b> chỉ tiêu</p>`:''}${t.pt26?`<p class="meta" style="margin:8px 0 2px">Phương thức</p>${ds(t.pt26)}`:''}${t.hp?`<p style="margin:10px 0 0;line-height:1.5"><b>Học phí:</b> ${esc(t.hp)}</p>`:''}${t.ghi?`<p class="muted" style="margin:10px 0 0;line-height:1.5">${esc(t.ghi)}</p>`:''}</div>`:''}
@@ -3162,6 +3176,126 @@ function tsLocNganh(q){
   const w = tuTim(q); let con = 0;
   document.querySelectorAll('.ts-b tbody tr').forEach(r=>{ const co = tuTim(r.cells[0].textContent); r.hidden = !w.every(x=>co.some(y=>y.startsWith(x))); if(!r.hidden) con++; });
   $('#tsHet').hidden = con>0;
+}
+/* ---------- Tư vấn cùng Crush (/?muc=tu-van-tuyen-sinh) ----------
+   Em chọn môn và phương thức, trang đối chiếu với phương thức NĂM 2027 của từng trường. Không dùng AI để đối chiếu.
+   Nhãn của từng phương thức, môn của từng tổ hợp, chú thích: tuyen-sinh/tu-van.json. Nhãn: "a+b" là cần cả hai, "?a" là có thể gồm a nhưng trường chưa nói rõ. */
+let tvData = null, tvSo = 8;   // tvSo: số trường đang hiện
+const tv = {mon:[], pt:['thpt'], kv:'', ng:'', ...store.get('tuVan', {})};
+const TV_MON = {'Lí':'Vật lí','Hóa':'Hóa học','Sinh':'Sinh học','Sử':'Lịch sử','Địa':'Địa lí',KTPL:'Kinh tế và pháp luật',Tin:'Tin học',CNCN:'Công nghệ công nghiệp',CNNN:'Công nghệ nông nghiệp',Anh:'Tiếng Anh',Trung:'Tiếng Trung','Nhật':'Tiếng Nhật','Hàn':'Tiếng Hàn','Pháp':'Tiếng Pháp',Nga:'Tiếng Nga','Đức':'Tiếng Đức'};
+const TV_CHUNG = [['CNCN','CNNN'], ['Anh','Trung','Nhật','Hàn','Pháp','Nga','Đức']];   // mỗi nhóm chỉ thi được một môn
+const TV_THEM = {chuyen:'diện học sinh hệ chuyên', alevel:'chứng chỉ A-Level hoặc tương đương'};
+const tvTen = m => TV_THEM[m] || (tvData.phuongThuc.find(p=>p.ma===m)||{n:m}).n;
+const tvNoi = a => a.length<2 ? a.join('') : a.slice(0,-1).join(', ')+' và '+a.at(-1);
+// Một phương thức của trường so với các phương thức em chọn: 'ok' dùng được, 'them' cần thêm điều kiện, 'ro' trường chưa nói rõ, '' không liên quan.
+function tvPt(p){
+  const n = tvData.nhan[p] || {m:[]}, co = x => tv.pt.includes(x); let hay = null, ro = false;
+  for(const m of n.m){
+    if(m[0]==='?'){ if(co(m.slice(1))) ro = true; continue; }
+    const g = m.split('+'); if(!g.some(co)) continue;
+    const thieu = g.filter(x=>!co(x)), them = thieu.filter(x=>x!=='thpt' && x!=='hb'), kem = thieu.filter(x=>x==='thpt' || x==='hb');   // điểm thi và học bạ thì em nào cũng có
+    if(!hay || them.length*9+kem.length < hay.them.length*9+hay.kem.length) hay = {them, kem, g};
+  }
+  return {p, c:n.c, ...(hay||{them:[],kem:[],g:[]}), l:hay ? (hay.them.length?'them':'ok') : ro ? 'ro' : ''};
+}
+function tvToHop(){ const co = new Set(['Toán','Văn',...tv.mon,...(tv.pt.includes('nk')?['NK']:[])]); return new Set(Object.keys(tvData.toHop).filter(k=>tvData.toHop[k].split(',').every(m=>co.has(m)))); }
+function tvXet(t, th){
+  const pt = ((t.n27&&t.n27.pt)||[]).map(tvPt), co = l => pt.some(x=>x.l===l), w = tuTim(tv.ng);
+  const nganh = w.length ? t.nganh.filter(n=>{ const c = tuTim(n.ten); return w.every(x=>c.some(y=>y.startsWith(x))); }) : t.nganh;
+  const theoMon = tv.mon.length===2 && pt.some(x=>(x.l==='ok'||x.l==='them') && x.g.some(m=>['thpt','hb','vsat'].includes(m)));
+  const ma = n => (n.th||'').split(',').map(x=>x.trim()).filter(Boolean);
+  const hop = theoMon ? nganh.map(n=>({n, m:ma(n).filter(x=>th.has(x))})).filter(x=>x.m.length) : [];
+  const chua = theoMon ? nganh.filter(n=>!ma(n).some(x=>th.has(x)) && (!ma(n).length || ma(n).some(x=>!tvData.toHop[x]))).length : 0;
+  return {t, pt, l:!pt.length?'chua':co('ok')?'ok':co('them')?'them':co('ro')?'ro':'khong', nganh, theoMon, hop, chua};
+}
+function tvKq(){
+  const th = tvToHop(), ds = tsData.truong.filter(t=>!tv.kv || t.kv===tv.kv).map(t=>tvXet(t,th)), nhan = ds.filter(x=>x.l==='ok'||x.l==='them'), bo = tuTim(tv.ng).length ? nhan.filter(x=>!x.nganh.length) : [];
+  const lech = x => x.theoMon && x.nganh.length && !x.hop.length && !x.chua ? 2 : 0;   // nhận phương thức nhưng không ngành nào hợp môn thì xếp cuối
+  return {th, bo, nhan:nhan.filter(x=>!bo.includes(x)).map((x,i)=>({x,i,h:lech(x)+(x.l==='them'?1:0)})).sort((a,b)=>a.h-b.h||a.i-b.i).map(o=>o.x), khong:ds.filter(x=>x.l==='khong'), chua:ds.filter(x=>x.l==='chua'||x.l==='ro')};
+}
+function tvTrang(){
+  $('#v-ts').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-tv="ds" style="padding:0 12px">‹ Tuyển sinh đại học</button></div>
+  <h1 style="margin:0 4px 4px">Tư vấn cùng Crush</h1><p class="muted" style="margin:0 4px 14px;line-height:1.5">Em chọn môn và phương thức dự định thi để xem trường nào nhận. Kết quả theo phương thức các trường công bố cho năm 2027.</p>
+  <div id="tvF" class="tv-f"></div><div id="tvKq"></div>
+  <div class="card"><h2>Chú thích các phương thức</h2>${tvData.phuongThuc.map(p=>`<details><summary>${esc(p.n)}</summary><p style="margin:0 0 6px;line-height:1.55">${esc(p.la)}</p><p style="margin:0 0 6px;line-height:1.55">${esc(p.hop)}</p><p style="margin:0 0 6px;line-height:1.55"><b>Thời gian:</b> ${esc(p.lich)}</p>${p.ng?`<p class="meta" style="margin:0 0 10px">Nguồn: ${p.ng.map(x=>tsLink(x.u,x.t)).join('; ')}</p>`:''}</details>`).join('')}</div>
+  <p class="meta" style="margin:14px 4px 0">Thông tin do lớp học tổng hợp, cập nhật ngày ${esc(tsData.capNhat)}. Danh sách ngành, tổ hợp và điểm chuẩn là của năm 2026, dùng để tham khảo. Trước khi đăng ký, em cần xem lại đề án năm 2027 trên trang của trường.</p>`;
+  tvForm(); tvVe();
+}
+function tvForm(){
+  const nut = (k,v,t,on,tat) => `<button class="chip" data-tv="${k}" data-v="${esc(v)}" aria-pressed="${on}" ${tat?'disabled':''}>${esc(t)}</button>`, du = tv.mon.length===2;
+  const mon = k => nut('mon', k, TV_MON[k], tv.mon.includes(k), !tv.mon.includes(k) && du), nn = TV_CHUNG[1].slice(1);
+  $('#tvF').innerHTML = `<div class="card"><div class="ts-dau"><h2>1. Môn em dự định thi</h2><b class="meta" role="status">Đã chọn ${tv.mon.length}/2</b></div><p class="meta">Toán và Ngữ văn là môn bắt buộc. Em chọn thêm 2 môn, bấm lại để bỏ chọn.</p>
+    <div class="chips" role="group" aria-label="Môn tự chọn"><span class="co">Toán</span><span class="co">Ngữ văn</span>${Object.keys(TV_MON).filter(k=>!nn.includes(k)).map(mon).join('')}</div>
+    <details ${tv.mon.some(m=>nn.includes(m))?'open':''}><summary>Ngoại ngữ khác</summary><div class="chips">${nn.map(mon).join('')}</div></details></div>
+  <div class="card"><h2>2. Phương thức em dự định dùng</h2><p class="meta">Chọn một hoặc nhiều. Chưa rõ phương thức nào, em xem phần chú thích ở cuối trang.</p>
+    <div class="chips" role="group" aria-label="Phương thức">${tvData.phuongThuc.map(p=>nut('pt', p.ma, p.n, tv.pt.includes(p.ma))).join('')}</div></div>
+  <div class="card"><h2>3. Khu vực và ngành (không bắt buộc)</h2><div class="ts-tim"><div class="chips" role="group" aria-label="Khu vực">${['',...TS_KV].map(k=>nut('kv', k, k||'Tất cả', tv.kv===k)).join('')}</div>
+    <input type="search" id="tvNganh" value="${esc(tv.ng)}" placeholder="Tên ngành, như Kế toán" aria-label="Ngành em quan tâm" autocomplete="off" enterkeyhint="search"></div></div>`;
+}
+function tvBam(k, v){
+  if(k==='mo'){ openTV(); return; } if(k==='ds'){ openTS(); return; } if(k==='hoi'){ tvHoi(); return; } if(k==='them'){ tvSo = 99; tvVe(); return; }
+  tvSo = 8;
+  if(k==='kv') tv.kv = v;
+  if(k==='pt') tv.pt = tv.pt.includes(v) ? tv.pt.filter(x=>x!==v) : [...tv.pt, v];
+  if(k==='mon'){ const nh = TV_CHUNG.find(g=>g.includes(v)) || [v]; tv.mon = tv.mon.includes(v) ? tv.mon.filter(x=>x!==v) : [...tv.mon.filter(x=>!nh.includes(x)), v].slice(0,2); }
+  tvForm(); tvVe();
+  const o = [...document.querySelectorAll(`#tvF [data-tv="${k}"]`)].find(b=>b.dataset.v===v); if(o) o.focus({preventScroll:true});
+}
+const tvLi = x => `<li class="${x.l}">${esc(x.p)}${x.them.length?`<span class="can">Em cần thêm: ${esc(tvNoi(x.them.map(tvTen)))}</span>`:''}${x.c?`<span class="meta">${esc(x.c)}</span>`:x.kem.length?`<span class="meta">Tính cùng ${esc(tvNoi(x.kem.map(m=>m==='hb'?'học bạ':'điểm thi tốt nghiệp THPT')))}.</span>`:''}</li>`;
+function tvThe(x){
+  const t = x.t, n = t.n27, dung = x.pt.filter(p=>p.l), khac = x.pt.filter(p=>!p.l), ng = tuTim(tv.ng).length;
+  const dong = !x.theoMon ? '' : !t.nganh.length ? 'Chưa có danh sách ngành để đối chiếu môn.' : x.hop.length ? '' : x.chua ? `Chưa rõ tổ hợp của ${x.chua===x.nganh.length?'các ngành này':`${x.chua} ngành`}, em xem trên trang của trường.` : 'Hai môn em chọn chưa hợp với tổ hợp của ngành nào trong danh sách năm 2026.';
+  return `<article class="card tv-t"><div class="ts-dau"><span class="nm">${esc(t.ten)}</span><span class="tag ${x.l==='ok'?'moi':'them'}">${x.l==='ok'?'Có nhận':'Cần thêm điều kiện'}</span></div>
+   <span class="meta">${t.maTam?'':`Mã ${esc(t.ma)} · `}${esc(t.kv)} · Năm 2027: ${esc(n.tt)}</span>
+   <ul class="tv-pt">${dung.map(tvLi).join('')}</ul>${n.ghi?`<p class="ts-chu" style="margin:8px 0 0">${esc(n.ghi)}</p>`:''}
+   ${khac.length?`<details><summary>${khac.length} phương thức khác của trường</summary><ul class="tv-pt" style="margin-top:0">${khac.map(tvLi).join('')}</ul></details>`:''}
+   ${x.hop.length?`<details><summary>${x.hop.length}/${x.nganh.length} ngành${ng?' em tìm':''} hợp với môn em chọn</summary><table class="ts-b" style="margin-top:0"><thead><tr><th scope="col">Ngành, tổ hợp của em</th><th scope="col">Điểm chuẩn 2026</th></tr></thead><tbody>${x.hop.map(h=>`<tr><td>${esc(h.n.ten)}<span class="meta">${esc(h.m.join(', '))}</span></td><td class="d">${tsDiem(h.n.d)}</td></tr>`).join('')}</tbody></table>${t.thang?`<p class="meta" style="margin:8px 0 0">Trường tính theo ${tsThang(t)}.</p>`:''}${x.chua?`<p class="meta" style="margin:8px 0 0">Còn ${x.chua} ngành chưa rõ tổ hợp.</p>`:''}</details>`:dong?`<p class="tv-hop">${dong}</p>`:''}
+   ${!x.theoMon&&ng?`<p class="tv-hop">Ngành phù hợp: ${esc(x.nganh.slice(0,4).map(n=>n.ten).join(', '))}${x.nganh.length>4?` và ${x.nganh.length-4} ngành khác`:''}.</p>`:''}
+   <button class="btn plain block" style="margin-top:12px" data-tstruong="${esc(t.ma)}">Xem trường này</button></article>`;
+}
+function tvVe(){
+  store.set('tuVan', tv);
+  const o = $('#tvKq'); if(!o) return;
+  if(!tv.pt.length){ o.innerHTML = '<div class="card"><p role="status" style="margin:0">Em chọn ít nhất một phương thức để xem kết quả.</p></div>'; return; }
+  const k = tvKq(), thm = [...k.th].filter(m=>m.length<5 && m!=='D08').map(m=>`${m} (${tvData.toHop[m].split(',').map(x=>x==='NK'?'năng khiếu':x).join(', ')})`), theoMon = tv.pt.some(m=>['thpt','hb','vsat','nk'].includes(m));
+  const dong = (x,s) => `<button class="tv-dong" data-tstruong="${esc(x.t.ma)}"><span class="nm">${esc(x.t.ten)}</span><span class="meta">${esc(s)}</span></button>`;
+  const lydo = x => x.l==='ro' ? `${x.pt.filter(p=>p.l==='ro').map(p=>p.p).join(', ')}: trường chưa nói rõ gồm những gì` : x.t.n27 ? 'Đã có tin năm 2027, chưa rõ phương thức' : 'Chưa tìm thấy thông báo năm 2027';
+  o.innerHTML = `<h2 class="tv-h" role="status">${k.nhan.length?`${k.nhan.length} trường có phương thức em chọn`:'Chưa thấy trường nào có phương thức em chọn'}</h2>
+  ${theoMon?`<p class="meta" style="margin:0 4px 12px;line-height:1.5">${tv.mon.length===2?(thm.length?`Tổ hợp em xét được: ${esc(thm.join('; '))}.`:'Bốn môn này chưa khớp tổ hợp nào trong bảng.'):'Em chọn đủ 2 môn để biết ngành nào hợp với tổ hợp của mình.'}${tv.pt.includes('hb')&&tv.mon.length===2?' Khi xét học bạ, em có thể dùng thêm môn đã học ở trường, nên số ngành thực tế có thể nhiều hơn.':''}</p>`:''}
+  ${k.nhan.length||k.chua.length?'<button class="btn block" data-tv="hoi" style="margin-bottom:12px">Hỏi Crush về kết quả này</button>':''}
+  ${k.nhan.slice(0,tvSo).map(tvThe).join('')}${k.nhan.length>tvSo?`<button class="btn plain block" data-tv="them" style="margin-bottom:12px">Xem thêm ${k.nhan.length-tvSo} trường</button>`:''}
+  ${k.bo.length?`<div class="card"><h2>Chưa thấy ngành em tìm</h2><p class="meta" style="margin:0 0 6px">Các trường này có phương thức em chọn, nhưng danh sách ngành ở đây chưa có ngành khớp.</p>${k.bo.map(x=>dong(x, x.t.nganh.length?`${x.t.nganh.length} ngành trong danh sách`:'Chưa có danh sách ngành')).join('')}</div>`:''}
+  ${k.chua.length?`<div class="card"><h2>Chưa đủ thông tin năm 2027</h2><p class="meta" style="margin:0 0 6px">Chưa đủ thông tin để kết luận trường có nhận hay không. Em chờ thông báo của trường.</p>${k.chua.map(x=>dong(x,lydo(x))).join('')}</div>`:''}
+  ${k.khong.length?`<div class="card"><h2>Không thấy phương thức em chọn</h2><p class="meta" style="margin:0 0 6px">Các trường này đã có phương thức năm 2027, trong đó không có phương thức em chọn.</p>${k.khong.map(x=>dong(x, x.pt.map(p=>p.p).join('; '))).join('')}</div>`:''}`;
+}
+// Hỏi tiếp Crush: chỉ được dùng đúng kết quả đang hiện trên trang.
+function tvHoi(){
+  const k = tvKq(), mon = ['Toán','Ngữ văn',...tv.mon.map(m=>TV_MON[m])], pt = tv.pt.map(tvTen);
+  const dau = `Bạn là "Crush", bạn học thân thiện trong ứng dụng "Thi Điểm Cao". Xưng "tớ", gọi học sinh là "cậu". Lúc này cậu ấy hỏi về tuyển sinh đại học năm 2027 ở Việt Nam.
+Quy tắc bắt buộc:
+- Chỉ dùng DỮ LIỆU bên dưới. Không tự thêm trường, phương thức, ngày thi, điểm hay quy định. Dữ liệu không có thì nói "tớ chưa có thông tin này" và khuyên cậu ấy xem trang của trường.
+- Trường ghi "chưa có thông tin" nghĩa là chưa biết, KHÔNG được nói là trường không nhận.
+- Trường đã có danh sách phương thức mà không có phương thức được hỏi thì nói "không thấy trong phương thức năm 2027 của trường".
+- Phương thức là của năm 2027. Điểm chuẩn là của năm 2026, chỉ để tham khảo. Không hứa đỗ, không đoán điểm chuẩn 2027.
+- Muốn khuyên cụ thể thì hỏi lại điểm mạnh, ngành thích, điều kiện đi lại. Quyết định là của cậu ấy, nên bàn thêm với bố mẹ, thầy cô.
+- Học sinh có thể là trẻ vị thành niên: không tán tỉnh, không nói chuyện yêu đương. Cậu ấy buồn hay áp lực thì an ủi và khuyên nói chuyện với người lớn tin cậy.
+- Trả lời tiếng Việt, dưới 200 từ, được dùng **in đậm** và gạch đầu dòng, không dùng bảng hay tiêu đề.
+
+DỮ LIỆU (cập nhật ${tsData.capNhat})
+Môn dự định thi: ${mon.join(', ')}${tv.mon.length<2?' (chưa chọn đủ môn tự chọn)':''}. Phương thức chọn: ${pt.join(', ')||'chưa chọn'}. Khu vực: ${tv.kv||'tất cả'}.${tv.ng?` Ngành quan tâm: ${tv.ng.slice(0,60)}.`:''}
+Chú thích phương thức:
+${tvData.phuongThuc.filter(p=>tv.pt.includes(p.ma)||['thpt','hb','vact','tsa'].includes(p.ma)).map(p=>`- ${p.n}: ${p.la} ${p.hop} Thời gian: ${p.lich}`).join('\n')}
+`;
+  const cuoi = `\nChưa có thông tin 2027: ${k.chua.map(x=>x.t.ten).join('; ')||'không có'}.\nKhông thấy phương thức đã chọn: ${k.khong.map(x=>x.t.ten).join('; ')||'không có'}.`;
+  let ds = 'Trường có phương thức đã chọn:', bo = 0;
+  for(const x of k.nhan){
+    const s = `\n- ${x.t.ten} (${x.t.kv}, ${x.t.n27.tt}): ${x.pt.map(p=>p.p+(p.them.length?` [cần thêm ${tvNoi(p.them.map(tvTen))}]`:'')).join('; ')}.${x.t.n27.ghi?' '+x.t.n27.ghi.slice(0,220):''}${x.hop.length?` Hợp môn ${x.hop.length}/${x.nganh.length} ngành, như ${x.hop.slice(0,3).map(h=>`${h.n.ten} ${h.n.d||''}`.trim()).join('; ')}${x.t.thang?` (${tsThang(x.t)})`:''}.`:''}`;
+    if(dau.length+ds.length+s.length+cuoi.length > 11500) bo++; else ds += s;
+  }
+  if(bo) ds += `\n(Còn ${bo} trường nữa không ghi ở đây, khuyên cậu ấy chọn khu vực hoặc ngành để thu gọn.)`;
+  chat = {ctx:null, tv:true, msgs:[], step:0, altN:0, simQ:false, hist:[], busy:false, img:null, sys:dau+ds+cuoi};
+  go('chat');
+  saySan('(Học sinh vừa mở phần tư vấn.)', `Tớ xem kết quả của cậu rồi nè: **${k.nhan.length} trường** có phương thức cậu chọn (${pt.join(', ')||'chưa chọn'})${k.chua.length?`, còn ${k.chua.length} trường chưa đủ thông tin năm 2027`:''}.\n\nCậu thích ngành nào, và môn nào là thế mạnh của cậu? Kể tớ nghe rồi tụi mình cùng thu gọn lại nhé.`);
 }
 function openPhay(){
   if(!phTab) phTab = [8,9,10,11,0].includes(new Date().getMonth()) ? 1 : 2;   // tháng 9 đến tháng 1 là kì 1
@@ -3443,14 +3577,15 @@ function say(t){ chat.msgs.push({r:'bot', t}); renderChat(); }
 function saySan(hoi, dap){ chat.hist.push({role:'user', content:hoi}, {role:'assistant', content:dap}); say(dap); }
 function me(t, img){ chat.msgs.push({r:'me', t, img}); renderChat(); }
 function quick(){
+  if(chat.tv) return ai ? ['Tớ nên ưu tiên phương thức nào?','So sánh các trường này giúp tớ','Từ giờ tớ cần chuẩn bị gì?'] : [];
   if(!chat.ctx) return ai?[`Giải thích lại ${({10:'vectơ',11:'cấp số cộng'})[lopCuaToi()]||'đạo hàm'} giúp tớ`,'Mẹo làm phần Đúng/Sai','Tớ hay sai dấu, làm sao?']:['Làm đề Cuối kì lớp 10','Làm đề Cuối kì lớp 12'];
   return ['Gợi ý thêm','Tớ chưa hiểu','Xem lời giải từng bước','Cho tớ bài tương tự'];
 }
 // Giữ cuộc trò chuyện trong phiên của tab để tải lại trang không mất. Ảnh nặng nên không giữ.
 function luuChat(){
   if(chat.busy) return;
-  const {ctx:c, msgs, hist, step, altN, simQ, sys, daGiai} = chat;
-  phien.set('chat', {step, altN, simQ, sys, daGiai, ctx:c && {id:c.e.id, k:c.k, a:c.a, g:c.g}, msgs:msgs.map(m=>({r:m.r, t:m.t||'(ảnh đề bài)'})), hist:hist.map(({role,content})=>({role,content}))});
+  const {ctx:c, msgs, hist, step, altN, simQ, sys, daGiai, tv} = chat;
+  phien.set('chat', {step, altN, simQ, sys, daGiai, tv, ctx:c && {id:c.e.id, k:c.k, a:c.a, g:c.g}, msgs:msgs.map(m=>({r:m.r, t:m.t||'(ảnh đề bài)'})), hist:hist.map(({role,content})=>({role,content}))});
 }
 async function moLaiChat(){
   const d = phien.get('chat'); if(!d) return false;
@@ -3467,12 +3602,12 @@ function renderChat(){
      ${c.q.t==='mc'||c.q.t==='ms'?`<div class="small muted" style="margin-top:6px">${c.q.o.map((o,i)=>`<b>${L[i]}.</b> ${o}`).join('&emsp;')}</div>`:''}
      ${c.q.t==='tf'?`<div class="small" style="margin-top:6px">${c.q.s.map((s,i)=>`<div>${'abcd'[i]}) ${s.x}</div>`).join('')}</div>`:''}${nutBao(c.e,c.k+1)}</div>`:''}
    <div class="pc-box pc-chat"><div class="mode">${ai?'Crush dùng AI để trả lời, đôi khi có thể nhầm, cậu kiểm tra lại nhé.':'Crush đang dùng lời giảng soạn sẵn.'}</div>
-   ${ai&&!c?`<div class="lop" role="group" aria-label="Cậu học lớp mấy"><span>${lopCuaToi()?'Tớ học lớp':'Cậu học lớp mấy?'}</span>${[10,11,12].map(k=>`<button data-lop="${k}" aria-pressed="${k===lopCuaToi()}" ${chat.busy?'disabled':''}>${k}</button>`).join('')}</div>`:''}
+   ${chat.tv?'<button class="btn plain" data-tv="mo" style="margin:0 0 10px;padding:0 12px">‹ Kết quả tư vấn</button>':''}${ai&&!c&&!chat.tv?`<div class="lop" role="group" aria-label="Cậu học lớp mấy"><span>${lopCuaToi()?'Tớ học lớp':'Cậu học lớp mấy?'}</span>${[10,11,12].map(k=>`<button data-lop="${k}" aria-pressed="${k===lopCuaToi()}" ${chat.busy?'disabled':''}>${k}</button>`).join('')}</div>`:''}
    <div class="msgs" id="msgs">${chat.msgs.map(m=> m.r==='bot'
       ? `<div class="botrow">${BUDDY}<div class="m bot ${m.typing?'typing':''}">${fmtText(m.t)}</div></div>`
       : `<div class="m me">${m.img?`<img class="shot" src="${m.img}" alt="Ảnh đề bài">`:''}${m.t?fmtText(m.t):''}</div>`).join('')}</div>
    <div class="qr">${quick().map(t=>`<button data-qr="${esc(t)}" ${chat.busy?'disabled':''}>${esc(t)}</button>`).join('')}</div>
-   <form class="composer" id="composer"><div class="imgprev" id="imgPrev"></div>${ai?`<button type="button" class="attach" id="btnImg" aria-label="Gửi ảnh đề bài" title="Chụp hoặc chọn ảnh đề bài" ${chat.busy?'disabled':''}>${ICON.cam}</button><input type="file" id="imgIn" accept="image/*" hidden>`:''}<input id="chatIn" placeholder="${chat.simQ?'Gõ đáp số của cậu…':chat.img?'Thêm lời nhắn (không bắt buộc)…':ai?'Hỏi Crush hoặc gửi ảnh đề…':'Hỏi Crush…'}" autocomplete="off" aria-label="Tin nhắn"><button aria-label="Gửi">${ICON.send}</button></form>
+   <form class="composer" id="composer"><div class="imgprev" id="imgPrev"></div>${ai?`<button type="button" class="attach" id="btnImg" aria-label="Gửi ảnh đề bài" title="Chụp hoặc chọn ảnh đề bài" ${chat.busy?'disabled':''}>${ICON.cam}</button><input type="file" id="imgIn" accept="image/*" hidden>`:''}<input id="chatIn" placeholder="${chat.simQ?'Gõ đáp số của cậu…':chat.img?'Thêm lời nhắn (không bắt buộc)…':chat.tv?'Hỏi về trường, phương thức…':ai?'Hỏi Crush hoặc gửi ảnh đề…':'Hỏi Crush…'}" autocomplete="off" aria-label="Tin nhắn"><button aria-label="Gửi">${ICON.send}</button></form>
   </div></div>`;
   math($('#v-chat'));
   showImgPrev();
@@ -3482,6 +3617,7 @@ function userSays(t){
   t = t.trim(); if(chat.busy) return;
   if(chat.img && ai){ const img = chat.img; chat.img = null; me(t, img); store.set('asked', store.get('asked',0)+1); return askAI(t, img); }
   if(!t) return;
+  if(chat.tv && !ai){ me(t); say('Tớ chưa kết nối được để trả lời câu này. Cậu xem chú thích từng trường ở trang kết quả nhé.'); return; }
   if(!chat.ctx && /đề|thi/i.test(t) && !ai){ me(t); const id=/ĐGNL|năng lực/i.test(t)?'hsa-de1':/QG|quốc/i.test(t)?'tn25':/12/.test(t)?'c12':/11/.test(t)?'c11':'c10'; say('Ok, vào đề luôn! Làm xong nhớ quay lại đây nhé.'); setTimeout(()=>startExam(id),700); return; }
   me(t); store.set('asked', store.get('asked',0)+1);
   if(ai && chat.ctx){
@@ -3565,7 +3701,7 @@ async function askAI(t, img){
   // Bài khó AI phải nháp lâu: báo cho học sinh biết là vẫn đang làm.
   const cho = [[8000,'Crush đang nháp và tính thử…'],[30000,'Bài này hơi khó, Crush đang kiểm tra lại từng bước…']].map(([ms,chu]) => setTimeout(()=>{ if(!m.typing) return; m.t = chu; const b = bubble(); if(b && b.classList.contains('typing')) b.textContent = chu; }, ms));
   try{
-    const res = await ai(chat.hist, {system: chat.sys, hoc: hocGi(), cache:false, onText:({text})=>{ m.t=text; m.typing=false; const b=bubble(); if(b){ b.classList.remove('typing'); b.innerHTML=fmtText(text); } }});
+    const res = await ai(chat.hist, {system: chat.sys, hoc: hocGi(), viec: chat.tv ? 'tuyen-sinh' : undefined, cache:false, onText:({text})=>{ m.t=text; m.typing=false; const b=bubble(); if(b){ b.classList.remove('typing'); b.innerHTML=fmtText(text); } }});
     cho.forEach(clearTimeout);
     m.t = res.text; m.typing=false; chat.hist.push({role:'assistant', content:res.text});
   }catch(err){
@@ -4019,6 +4155,8 @@ window.addEventListener('popstate', () => {
   if(take){ askQuit(); return; }
   if(v==='exams' && homeCat){ homeCat = catCha(homeCat); renderExams(); window.scrollTo(0,0); holdBack(); return; }
   if(v==='ts' && tsMa){ moTS(''); return; }
+  if(v==='ts' && tsTv){ openTS(); return; }
+  if(v==='chat' && chat && chat.tv){ openTV(); return; }
   if(v!=='feed') go('feed');
 });
 function askQuit(){ modal(`<h2>Thoát bài thi?</h2><p class="muted" style="margin:0">${take.bai?(take.e.toanTN?'Câu đã chọn':take.e.coTN?'Câu đã chọn và ảnh đã thêm':'Ảnh đã thêm')+' được giữ trên máy này, em vào lại làm tiếp được. Đồng hồ vẫn chạy.'+(!conLai(bai)?'':layRoi(bai).n+1>=ROI_TOI_DA ? ` Em đã rời trang ${layRoi(bai).n} lần, thoát rồi vào lại là bài tự nộp.` : ' Thoát cũng tính là một lần rời trang.'):'Bài làm sẽ không được lưu.'}</p><div class="row"><button class="btn plain" data-close>Ở lại</button><button class="btn" id="doQuit" style="background:var(--bad);color:#fff">Thoát</button></div>`); }
@@ -4046,6 +4184,7 @@ document.addEventListener('click', ev => {
   if(d.cat!==undefined){ homeCat=d.cat||null; renderExams(); window.scrollTo(0,0); return; }
   if(d.locnam!==undefined){ locNam = d.locnam; locDe(); return; }
   if(d.tstruong!==undefined){ moTS(d.tstruong); return; }
+  if(d.tv){ tvBam(d.tv, d.v); return; }
   if(d.tskv!==undefined){ ts.kv = d.tskv; tsVe(); return; }
   if(d.tslai!==undefined){ tsData = null; renderTS(); return; }
   if(d.lochet!==undefined){ locNam = ''; locDe(); $('#locTim').focus(); return; }
@@ -4100,7 +4239,7 @@ document.addEventListener('drop', ev => { const t=ev.target.closest&&ev.target.c
 document.addEventListener('click', ev => { if(ev.target.closest('#doQuit')){ closeModal(); clearInterval(tick); boThi(); take=null; go('exams'); } });
 document.addEventListener('input', ev => { if(take && !take.bai && ev.target.classList.contains('sa')){ take.ans[take.i]=ev.target.value; luuThi(); const nb=document.querySelector(`.qnav [data-jump="${take.i}"]`); if(nb) nb.classList.toggle('done', ev.target.value.trim()!==''); } });
 document.addEventListener('submit', ev => { if(ev.target.id==='authForm'){ ev.preventDefault(); doAuth(ev.target); return; } if(ev.target.id==='baoForm'){ ev.preventDefault(); guiBao(ev.target); return; } if(ev.target.id==='profForm'){ ev.preventDefault(); saveProfile(ev.target); return; } if(ev.target.id==='composer'){ ev.preventDefault(); const i=$('#chatIn'); const v=i.value; i.value=''; userSays(v); } });
-document.addEventListener('input', ev => { if(ev.target.id==='locTim'){ locTim = ev.target.value; locDe(); } if(ev.target.id==='tsTim'){ ts.tim = ev.target.value; tsVe(); } if(ev.target.id==='tsNganh') tsLocNganh(ev.target.value); });
+document.addEventListener('input', ev => { if(ev.target.id==='locTim'){ locTim = ev.target.value; locDe(); } if(ev.target.id==='tsTim'){ ts.tim = ev.target.value; tsVe(); } if(ev.target.id==='tvNganh'){ tv.ng = ev.target.value; tvSo = 8; tvVe(); } if(ev.target.id==='tsNganh') tsLocNganh(ev.target.value); });
 document.addEventListener('change', ev => { if(ev.target.id==='tsNhom'){ ts.nhom = ev.target.value; tsVe(); } });
 document.addEventListener('input', ev => { if(ev.target.id==='nick') store.set('nick', cleanNick(ev.target.value)); });
 document.addEventListener('change', ev => { if(ev.target.id==='provPick'){ provPick = ev.target.value; renderClass(); } if(ev.target.id==='cardScore') openCard('exam', ev.target.checked); });
@@ -4276,7 +4415,7 @@ async function callAI(hist, opt={}){
   // Chỉ gửi kèm 2 ảnh gần nhất để lần gửi gọn nhẹ; ảnh cũ hơn được thay bằng ghi chú.
   let keep = 2;
   const msgs = hist.slice().reverse().map(m => { if(!m.image) return m; if(keep-- > 0) return m; return {role:m.role, content:(m.content||'')+' [kèm ảnh đề bài đã gửi trước đó]'}; }).reverse();
-  const r = await fetch(API+'/api/chat', {method:'POST', headers, body:JSON.stringify({system:opt.system||'', hoc:opt.hoc, messages:msgs})});
+  const r = await fetch(API+'/api/chat', {method:'POST', headers, body:JSON.stringify({system:opt.system||'', hoc:opt.hoc, viec:opt.viec, messages:msgs})});
   if(!r.ok){
     const j = await r.json().catch(()=>({}));
     const e = new Error(j.error||String(r.status));
