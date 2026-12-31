@@ -1,0 +1,558 @@
+{
+ "id": "ck2-10-qs-2526",
+ "kind": "ck",
+ "grade": 10,
+ "ki": 2,
+ "color": "#be123c",
+ "title": "CK2 Toán 10 – THPT Quế Sơn 2025–2026",
+ "sub": "Đề chính thức, mã 102 · THPT Quế Sơn, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Quế Sơn, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "102",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án theo hướng dẫn chấm của trường, trừ câu 6 trắc nghiệm và câu 3 trả lời ngắn: hướng dẫn chấm tính sai, ở đây sửa lại theo lời giải đúng."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ck2-10-qs-2526-tn1",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B15",
+   "tenDang": "Tập xác định của hàm số",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Hàm số nào sau đây có tập xác định là $\\mathbb{R}?$",
+   "o": [
+    "${y=x^2+1}.$",
+    "$y=\\dfrac1{x-2}.$",
+    "$y=\\dfrac3{\\sqrt{x-2}}.$",
+    "${y=\\sqrt x}.$"
+   ],
+   "a": 0,
+   "hint": "Hàm đa thức xác định với mọi $x.$",
+   "steps": [
+    "${y=x^2+1}$ là đa thức nên có tập xác định $\\mathbb{R}.$",
+    "B cần ${x\\ne2};$ C cần ${x\\gt2};$ D cần ${x\\ge0}.$ Chọn **A**."
+   ],
+   "alt": "Bẫy: nhìn thấy \"+1\" mà nghĩ phải có điều kiện."
+  },
+  {
+   "id": "ck2-10-qs-2526-tn2",
+   "t": "mc",
+   "topic": "Hàm số bậc hai",
+   "dang": "10B16",
+   "tenDang": "Tọa độ đỉnh parabol",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Parabol $(P):y=x^2+4x-3$ có đỉnh là",
+   "o": [
+    "$I(2;1).$",
+    "$I(-2;-7).$",
+    "$I(-2;-3).$",
+    "$I(1;0).$"
+   ],
+   "a": 1,
+   "hint": "Hoành độ đỉnh $x=-\\dfrac b{2a},$ thay vào để tìm tung độ.",
+   "steps": [
+    "$x=-\\dfrac42=-2;$ $y=4-8-3=-7.$ Đỉnh $I(-2;-7).$ Chọn **B**."
+   ],
+   "alt": "Bẫy: phương án C lấy tung độ là hệ số ${c=-3}.$"
+  },
+  {
+   "id": "ck2-10-qs-2526-tn3",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Vectơ chỉ phương từ phương trình tham số",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ cho đường thẳng $Δ\\colon\\begin{cases}x=1+t\\\\y=5-2t\\end{cases}\\!.$ Vectơ nào sau đây là vectơ chỉ phương của đường thẳng $Δ?$",
+   "o": [
+    "${\\vec{u_1}=(2;-1)}.$",
+    "${\\vec{u_2}=(2;1)}.$",
+    "${\\vec{u_3}=(1;-2)}.$",
+    "${\\vec{u_4}=(1;2)}.$"
+   ],
+   "a": 2,
+   "hint": "Vectơ chỉ phương gồm hệ số của $t.$",
+   "steps": [
+    "Hệ số của $t$ là $1$ và $-2{:}$ ${\\vec u=(1;-2)}.$ Chọn **C**."
+   ],
+   "alt": "$(2;1)$ là vectơ pháp tuyến, không phải chỉ phương."
+  },
+  {
+   "id": "ck2-10-qs-2526-tn4",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B21",
+   "tenDang": "Phương trình đường tròn biết tâm, bán kính",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ đường tròn có tâm $I(1;-2)$ và bán kính ${R=2}$ có phương trình là",
+   "o": [
+    "$(x+1)^2+(y-2)^2=4.$",
+    "$(x-1)^2+(y+2)^2=4.$",
+    "$(x+1)^2+(y-2)^2=\\sqrt2.$",
+    "$(x-1)^2+(y+2)^2=\\sqrt2.$"
+   ],
+   "a": 1,
+   "hint": "$(x-a)^2+(y-b)^2=R^2.$",
+   "steps": [
+    "$(x-1)^2+(y+2)^2=2^2=4.$ Chọn **B**."
+   ],
+   "alt": "Vế phải là ${R^2=4}.$ Hai bẫy: lấy căn thay vì bình phương (C, D), hoặc đổi dấu tọa độ tâm (A, C)."
+  },
+  {
+   "id": "ck2-10-qs-2526-tn5",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Nhận dạng phương trình chính tắc elip",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ phương trình nào dưới đây là phương trình chính tắc của elip?",
+   "o": [
+    "$\\dfrac{x^2}{64}+\\dfrac{y^2}{36}=-1.$",
+    "$\\dfrac{x^2}{36}+\\dfrac{y^2}{64}=1.$",
+    "$\\dfrac{x^2}{36}-\\dfrac{y^2}{64}=1.$",
+    "$\\dfrac{x^2}{64}+\\dfrac{y^2}{36}=1.$"
+   ],
+   "a": 3,
+   "hint": "Dạng chính tắc $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$ với ${a\\gt b\\gt0}.$",
+   "steps": [
+    "D có $a^2=64\\gt b^2=36{:}$ đúng dạng. Chọn **D**."
+   ],
+   "alt": "B có mẫu dưới $x^2$ nhỏ hơn mẫu dưới $y^2$ nên không phải dạng chính tắc; C là hypebol."
+  },
+  {
+   "id": "ck2-10-qs-2526-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Tiêu cự hypebol",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ cho hypebol có phương trình chính tắc $\\dfrac{x^2}{64}-\\dfrac{y^2}{36}=1.$ Tiêu cự của hypebol đã cho bằng",
+   "o": [
+    "$16.$",
+    "$12.$",
+    "$20.$",
+    "$4\\sqrt7.$"
+   ],
+   "a": 2,
+   "hint": "Hypebol: ${c^2=a^2+b^2},$ tiêu cự là $2c.$",
+   "steps": [
+    "$c^2=64+36=100$ nên ${c=10},$ tiêu cự ${2c=20}.$",
+    "Lưu ý: hướng dẫn chấm của trường ghi D, đó là kết quả khi dùng nhầm ${c^2=a^2-b^2}$ của elip. Chọn **C**."
+   ],
+   "alt": "Bẫy: dùng công thức elip ra ${c=\\sqrt{28}},$ tiêu cự $4\\sqrt7;$ hoặc quên nhân $2.$"
+  },
+  {
+   "id": "ck2-10-qs-2526-tn7",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "10B22",
+   "tenDang": "Tiêu điểm parabol",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ cho parabol có phương trình chính tắc ${y^2=8x}.$ Tiêu điểm của parabol là",
+   "o": [
+    "$F(2;0).$",
+    "$F(4;0).$",
+    "$F(0;2).$",
+    "$F(0;4).$"
+   ],
+   "a": 0,
+   "hint": "${y^2=2px}$ có tiêu điểm $F\\big(\\dfrac p2;0\\big).$",
+   "steps": [
+    "${2p=8}$ nên ${p=4},$ tiêu điểm $F(2;0).$ Chọn **A**."
+   ],
+   "alt": "Bẫy: lấy ${F(p;0)=(4;0)}.$"
+  },
+  {
+   "id": "ck2-10-qs-2526-tn8",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Quy tắc cộng qua sơ đồ cây",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Bạn Thủy vào một quán bán đồ ăn sáng để ăn sáng, quán có bán các món phở, bún như sơ đồ cây dưới đây. Bạn Thủy có bao nhiêu cách chọn một món để ăn sáng?",
+   "fig": "<svg viewBox=\"0 0 340 180\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><text x=\"8\" y=\"94\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" font-weight=\"700\" fill=\"currentColor\">QUÁN ĂN</text><path d=\"M138 54 L131.7 61.2 L128.5 55.3Z\" fill=\"currentColor\"/><line x1=\"82\" y1=\"84\" x2=\"130.1\" y2=\"58.2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M138 126 L128.5 124.5 L131.9 118.6Z\" fill=\"currentColor\"/><line x1=\"82\" y1=\"94\" x2=\"130.2\" y2=\"121.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"162\" y=\"53\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" font-weight=\"700\" fill=\"currentColor\">PHỞ</text><path d=\"M240 22 L233.1 28.7 L230.4 22.4Z\" fill=\"currentColor\"/><line x1=\"186\" y1=\"45\" x2=\"231.7\" y2=\"25.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"248\" y=\"27\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Phở bò</text><path d=\"M240 68 L230.4 68.9 L232.2 62.3Z\" fill=\"currentColor\"/><line x1=\"186\" y1=\"53\" x2=\"231.3\" y2=\"65.6\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"248\" y=\"73\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Phở gà</text><text x=\"162\" y=\"139\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" font-weight=\"700\" fill=\"currentColor\">BÚN</text><path d=\"M240 112 L232.6 118.2 L230.4 111.8Z\" fill=\"currentColor\"/><line x1=\"186\" y1=\"131\" x2=\"231.5\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"248\" y=\"117\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Bún riêu</text><path d=\"M240 160 L230.4 159.9 L232.8 153.6Z\" fill=\"currentColor\"/><line x1=\"186\" y1=\"139\" x2=\"231.6\" y2=\"156.7\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"248\" y=\"165\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">Bún chả cá</text></svg>",
+   "figAlt": "Sơ đồ cây: QUÁN ĂN tách thành PHỞ và BÚN. PHỞ tách thành Phở bò, Phở gà. BÚN tách thành Bún riêu, Bún chả cá.",
+   "o": [
+    "$4.$",
+    "$8.$",
+    "$6.$",
+    "$2.$"
+   ],
+   "a": 0,
+   "hint": "Chọn một món: phở hoặc bún.",
+   "steps": [
+    "Phở có $2$ món, bún có $2$ món: ${2+2=4}$ cách. Chọn **A**."
+   ],
+   "alt": "Phương án D chỉ đếm hai loại (phở, bún), chưa đếm từng món ở nhánh cuối của sơ đồ cây."
+  },
+  {
+   "id": "ck2-10-qs-2526-tn9",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Quy tắc nhân: chọn một nam một nữ",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Đội văn nghệ nhà trường có $7$ nam và $5$ nữ. Có bao nhiêu cách chọn một nam và một nữ để hát song ca?",
+   "o": [
+    "$35.$",
+    "$12.$",
+    "$C_{12}^2.$",
+    "$A_{12}^2.$"
+   ],
+   "a": 0,
+   "hint": "Chọn nam rồi chọn nữ: quy tắc nhân.",
+   "steps": [
+    "${7\\cdot5=35}$ cách. Chọn **A**."
+   ],
+   "alt": "$C_{12}^2$ có cả cặp hai nam hoặc hai nữ."
+  },
+  {
+   "id": "ck2-10-qs-2526-tn10",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Công thức chỉnh hợp",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Công thức tính số <b>chỉnh hợp</b> chập $k$ của $n$ phần tử là",
+   "o": [
+    "$A_n^k=\\dfrac{n!}{(n-k)!}.$",
+    "$A_n^k=\\dfrac{n!}{(n-k)!\\cdot k!}.$",
+    "$A_n^k=\\dfrac{(n-k)!\\cdot k!}{n!}.$",
+    "$C_n^k=\\dfrac{n!}{(n-k)!\\cdot k!}.$"
+   ],
+   "a": 0,
+   "hint": "Chỉnh hợp có thứ tự nên không chia $k!.$",
+   "steps": [
+    "$A_n^k=\\dfrac{n!}{(n-k)!}.$ Chọn **A**."
+   ],
+   "alt": "D đúng công thức nhưng là tổ hợp, không phải chỉnh hợp."
+  },
+  {
+   "id": "ck2-10-qs-2526-tn11",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Tổ hợp: chọn nhóm không thứ tự",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Có bao nhiêu cách chọn ra $5$ học sinh từ một tổ gồm $15$ học sinh?",
+   "o": [
+    "$75.$",
+    "$C_{15}^5.$",
+    "$A_{15}^5.$",
+    "$20.$"
+   ],
+   "a": 1,
+   "hint": "Chọn nhóm, không phân biệt thứ tự.",
+   "steps": [
+    "Số cách là $C_{15}^5.$ Chọn **B**."
+   ],
+   "alt": "$A_{15}^5$ dùng khi $5$ bạn nhận $5$ nhiệm vụ khác nhau."
+  },
+  {
+   "id": "ck2-10-qs-2526-tn12",
+   "t": "mc",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B25",
+   "tenDang": "Số số hạng trong khai triển",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Khai triển nhị thức Newton của ${(3x+1)^5}$ có bao nhiêu số hạng?",
+   "o": [
+    "$4.$",
+    "$5.$",
+    "$6.$",
+    "$3.$"
+   ],
+   "a": 2,
+   "hint": "${(a+b)^n}$ có ${n+1}$ số hạng.",
+   "steps": [
+    "${n=5}$ nên có $6$ số hạng. Chọn **C**."
+   ],
+   "alt": "Bẫy: trả lời bằng số mũ $5.$"
+  },
+  {
+   "id": "ck2-10-qs-2526-ds1",
+   "t": "tf",
+   "topic": "Hình học Oxy",
+   "dang": "10B21",
+   "tenDang": "Tâm, bán kính, vị trí điểm, tiếp tuyến của đường tròn",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ cho đường tròn $(C):x^2+y^2-2x+4y-4=0.$",
+   "s": [
+    {
+     "x": "Đường tròn $(C)$ có tâm $I(-1;2).$",
+     "a": false,
+     "why": "${-2a=-2},$ ${-2b=4}$ nên tâm $I(1;-2).$"
+    },
+    {
+     "x": "Đường tròn $(C)$ có bán kính ${R=3}.$",
+     "a": true,
+     "why": "$R=\\sqrt{1+4+4}=3.$"
+    },
+    {
+     "x": "Điểm $M(1;-5)$ nằm trong đường tròn.",
+     "a": false,
+     "why": "$IM=|-5+2|=3=R$ nên $M$ nằm trên đường tròn."
+    },
+    {
+     "x": "Đường tròn $(C)$ tiếp xúc với đường thẳng $Δ:3x-4y-20=0.$",
+     "a": false,
+     "why": "$d(I,Δ)=\\dfrac{|3+8-20|}5=\\dfrac95\\ne3.$"
+    }
+   ],
+   "hint": "So sánh khoảng cách từ tâm với bán kính: bằng là trên đường tròn hay tiếp xúc.",
+   "alt": "Ý c: bẫy coi \"không ở ngoài\" là \"ở trong\". Ý a: bẫy không đổi dấu."
+  },
+  {
+   "id": "ck2-10-qs-2526-ds2",
+   "t": "tf",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B25",
+   "tenDang": "Khai triển (x+2)^4, hệ số và tổng hệ số",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Khi khai triển nhị thức Newton của ${(x+2)^4}$ ta được $(x+2)^4=ax^4+bx^3+cx^2+dx+e.$ Khi đó",
+   "s": [
+    {
+     "x": "Số hạng chứa $x^4$ là $2x^4.$",
+     "a": false,
+     "why": "Số hạng chứa $x^4$ là $x^4$ (${a=1}).$"
+    },
+    {
+     "x": "Hệ số của $x^3$ là ${b=6}.$",
+     "a": false,
+     "why": "${b=C_4^1\\cdot2=8}.$"
+    },
+    {
+     "x": "${c\\gt d}.$",
+     "a": false,
+     "why": "$c=C_4^2\\cdot2^2=24,$ $d=C_4^3\\cdot2^3=32$ nên ${c\\lt d}.$"
+    },
+    {
+     "x": "Tổng $a+b+c+d+e=81.$",
+     "a": true,
+     "why": "Thay ${x=1}{:}$ ${(1+2)^4=81}.$"
+    }
+   ],
+   "hint": "$(x+2)^4=x^4+8x^3+24x^2+32x+16.$",
+   "alt": "Ý d: tổng các hệ số bằng giá trị của đa thức tại ${x=1},$ không cần khai triển."
+  },
+  {
+   "id": "ck2-10-qs-2526-tln1",
+   "t": "sa",
+   "topic": "Hình học Oxy",
+   "dang": "10B20",
+   "tenDang": "Góc giữa hai đường thẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ cho $2$ đường thẳng $Δ_1:\\sqrt3x+y-2026=0$ và $Δ_2:x+\\sqrt3y+1=0.$ Biết góc giữa $2$ đường thẳng $Δ_1$ và $Δ_2$ bằng $a^\\circ.$ Giá trị của $a$ bằng bao nhiêu?",
+   "a": 30,
+   "hint": "Dùng hai vectơ pháp tuyến ${\\vec{n_1}=(\\sqrt3;1)},$ ${\\vec{n_2}=(1;\\sqrt3)}.$",
+   "steps": [
+    "$\\cos=\\dfrac{|\\sqrt3+\\sqrt3|}{2\\cdot2}=\\dfrac{\\sqrt3}2.$",
+    "Góc giữa hai đường thẳng bằng $30^\\circ.$"
+   ],
+   "alt": "Bẫy: nhầm $\\dfrac{\\sqrt3}2$ với $\\cos60^\\circ.$"
+  },
+  {
+   "id": "ck2-10-qs-2526-tln2",
+   "t": "sa",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Quy tắc nhân: chọn bộ trang phục",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Bố của bạn An có $4$ chiếc áo, $5$ chiếc quần và $2$ chiếc cà vạt. Bạn An giúp bố chọn một bộ trang phục để đi dự tiệc, gồm $1$ áo, $1$ quần và $1$ cà vạt. Hỏi bạn An có tất cả bao nhiêu cách chọn khác nhau?",
+   "a": 40,
+   "hint": "Chọn lần lượt áo, quần, cà vạt.",
+   "steps": [
+    "${4\\cdot5\\cdot2=40}$ cách."
+   ],
+   "alt": "Bẫy: cộng ${4+5+2=11}.$"
+  },
+  {
+   "id": "ck2-10-qs-2526-tln3",
+   "t": "sa",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Hoán vị có hai người đứng cạnh nhau",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Có tất cả bao nhiêu cách sắp xếp $6$ bạn học sinh trong đó có An và Bình thành một hàng sao cho An và Bình đứng cạnh nhau?",
+   "a": 240,
+   "hint": "Buộc An và Bình thành một khối.",
+   "steps": [
+    "Khối An–Bình cùng $4$ bạn còn lại: $5$ \"phần tử\", xếp ${5!=120}$ cách.",
+    "Trong khối đổi chỗ An, Bình: $2$ cách. Tổng ${2\\cdot120=240}.$",
+    "Lưu ý: hướng dẫn chấm của trường ghi $48,$ ứng với chỉ có $5$ bạn; với $6$ bạn đáp số đúng là $240.$"
+   ],
+   "alt": "Bẫy: quên nhân $2$ (đổi chỗ trong khối) ra $120.$"
+  },
+  {
+   "id": "ck2-10-qs-2526-tln4",
+   "t": "sa",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B25",
+   "tenDang": "Hệ số trong khai triển (ax+b)^4",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tìm hệ số của số hạng chứa $x^3$ trong khai triển nhị thức Newton của ${(2x-3)^4}.$",
+   "a": -96,
+   "hint": "Số hạng tổng quát $C_4^k(2x)^{4-k}(-3)^k;$ chứa $x^3$ thì ${k=1}.$",
+   "steps": [
+    "$C_4^1\\cdot2^3\\cdot(-3)=4\\cdot8\\cdot(-3)=-96.$"
+   ],
+   "alt": "Bẫy: quên dấu âm, ra $96.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-10-qs-2526-tl1",
+   "t": "tl",
+   "topic": "Hình học Oxy",
+   "dang": "10B19",
+   "tenDang": "Phương trình tổng quát qua hai điểm",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Trong mặt phẳng tọa độ $Oxy,$ viết phương trình tổng quát đường thẳng $Δ$ đi qua $2$ điểm $A(1;-4),$ $B(-2;1).$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "${5x+3y+7=0}$",
+     "steps": [
+      "${\\overrightarrow{AB}=(-3;5)}$ là vectơ chỉ phương của $Δ.$",
+      "Vectơ pháp tuyến ${\\vec n=(5;3)}.$",
+      "$Δ$ đi qua $A(1;-4){:}$ $5(x-1)+3(y+4)=0.$",
+      "$\\Leftrightarrow5x+3y+7=0.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Từ vectơ chỉ phương $(a;b)$ suy ra vectơ pháp tuyến $(b;-a)$ hoặc $(-b;a).$",
+   "alt": "Kiểm tra bằng $B{:}$ $5\\cdot(-2)+3\\cdot1+7=0.$ Lưu ý hướng dẫn chấm của trường viết phương trình tham số, nhưng đề hỏi phương trình tổng quát."
+  },
+  {
+   "id": "ck2-10-qs-2526-tl2",
+   "t": "tl",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B23",
+   "tenDang": "Lập số có 4 chữ số khác nhau chia hết cho 5",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Từ các số $0,$ $1,$ $2,$ $3,$ $4,$ $5,$ $6$ có lập được bao nhiêu số tự nhiên có $4$ chữ số khác nhau và chia hết cho $5?$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$220$ số",
+     "steps": [
+      "Gọi số cần lập là $\\overline{abcd},$ chia hết cho $5$ nên ${d\\in\\{0;5\\}}.$",
+      "${d=0}{:}$ $a$ có $6$ cách, $b$ có $5,$ $c$ có $4{:}$ ${6\\cdot5\\cdot4=120}$ số.",
+      "${d=5}{:}$ ${a\\ne0},$ ${a\\ne5}$ nên có $5$ cách, $b$ có $5,$ $c$ có $4{:}$ ${5\\cdot5\\cdot4=100}$ số.",
+      "Tổng: ${120+100=220}$ số."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 220,
+     "donVi": null
+    }
+   ],
+   "hint": "Chia trường hợp theo chữ số tận cùng, vì chữ số $0$ không được đứng đầu.",
+   "alt": "Bẫy: trường hợp ${d=5}$ cho $a$ có $6$ cách (quên loại $0).$"
+  },
+  {
+   "id": "ck2-10-qs-2526-tl3",
+   "t": "tl",
+   "topic": "Đại số tổ hợp",
+   "dang": "10B24",
+   "tenDang": "Chọn đội hình: quy tắc nhân các tổ hợp",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Đội tuyển bóng đá quốc gia Việt Nam hiện có $3$ thủ môn, $7$ hậu vệ, $8$ tiền vệ và $5$ tiền đạo. Khi ra sân thi đấu, huấn luyện viên lựa chọn đội hình theo sơ đồ $2$–$4$–$4,$ bao gồm $1$ thủ môn, $2$ hậu vệ, $4$ tiền vệ và $4$ tiền đạo. Hỏi huấn luyện viên có bao nhiêu cách khác nhau để sắp xếp đội hình ra sân thi đấu?",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$22050$ cách",
+     "steps": [
+      "Chọn $1$ thủ môn: $3$ cách. Chọn $2$ hậu vệ: ${C_7^2=21}$ cách.",
+      "Chọn $4$ tiền vệ: ${C_8^4=70}$ cách.",
+      "Chọn $4$ tiền đạo: ${C_5^4=5}$ cách.",
+      "Theo quy tắc nhân: $3\\cdot21\\cdot70\\cdot5=22050$ cách."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 22050,
+     "donVi": null
+    }
+   ],
+   "hint": "Mỗi vị trí chọn riêng, nhân lại.",
+   "alt": "Bẫy: dùng chỉnh hợp vì nghĩ \"sắp xếp\", nhưng trong cùng tuyến các cầu thủ không phân biệt vai trò."
+  }
+ ],
+ "luuY": "Chọn mã 102 vì mã 101 có câu 2 không phương án nào đúng (đỉnh thật là $(2;-1))$ và câu 5 đáp án trường lệch. Câu 1 tự luận đề hỏi phương trình tổng quát, hướng dẫn chấm lại viết phương trình tham số; ở đây giải đúng câu hỏi."
+}
