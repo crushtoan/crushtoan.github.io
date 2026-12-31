@@ -41,6 +41,8 @@ for (const f of readdirSync(join(nguon, 'de')).filter(x => x.endsWith('.json')).
     }
   };
   if (!/^ts10-[a-z0-9-]{1,30}$/.test(ma) || de.id !== ma) loi.push('mã đề không khớp tên tệp');
+  if (tt.ghiChuBarem) de.ghi = tt.ghiChuBarem;
+  if (de.ghi !== undefined && (typeof de.ghi !== 'string' || /[<>$]/.test(de.ghi))) loi.push('ghi (ghi chú thang điểm) phải là chữ thường');
   if (!Number.isInteger(de.min) || (tt.phut && tt.phut !== de.min)) loi.push(`số phút: tệp đề ${de.min}, index.json ${tt.phut}`);
   if (de.cau.length !== ch.cau.length) loi.push(`số phần: đề ${de.cau.length}, chấm ${ch.cau.length}`);
   const tong = de.cau.reduce((t, c) => t + c.diem, 0);
@@ -52,7 +54,7 @@ for (const f of readdirSync(join(nguon, 'de')).filter(x => x.endsWith('.json')).
     xem(c.de, `${o} đề`);
     const td = g.buoc.reduce((t, b) => t + b.d, 0);
     if (!bang(td, c.diem)) loi.push(`${o}: các bước cộng lại ${td}, câu ${c.diem} điểm`);
-    g.buoc.forEach((b, n) => { xem(b.nd, `${o} bước ${n + 1}`, true); if (!(b.d > 0)) loi.push(`${o} bước ${n + 1}: điểm ${b.d}`); if (!/^[\p{L}\d]{1,8}$/u.test(String(b.y || (c.loai === 'tn' ? 'x' : '')))) loi.push(`${o} bước ${n + 1}: ý "${b.y}"`); });
+    g.buoc.forEach((b, n) => { xem(b.nd, `${o} bước ${n + 1}`, true); if (!(b.d > 0)) loi.push(`${o} bước ${n + 1}: điểm ${b.d}`); if (!/^[\p{L}\d.]{1,8}$/u.test(String(b.y || (c.loai === 'tn' ? 'x' : '')))) loi.push(`${o} bước ${n + 1}: ý "${b.y}"`); });
     if (g.luuY && g.luuY.length) xem(g.luuY, `${o} lưu ý`, true); else if (c.loai !== 'tn') loi.push(`${o}: thiếu luuY`);
     if (c.loai !== 'tn') return;
     if (c.tn.length !== g.buoc.length) { loi.push(`${o}: ${c.tn.length} câu hỏi nhưng ${g.buoc.length} đáp án`); return; }
@@ -72,7 +74,7 @@ for (const f of readdirSync(join(nguon, 'de')).filter(x => x.endsWith('.json')).
   console.log(`\n${ma} (${tt.tinh}): ${n} câu, ${de.min} phút, ${soTN} câu trắc nghiệm`);
   [...new Set(loi)].forEach(x => console.log('  LỖI  ' + x)); [...new Set(nhac)].forEach(x => console.log('  XEM LẠI  ' + x));
   if (loi.length) { hong++; continue; }
-  console.log(` ['${ma}','${tt.tinh}','${String(tt.nam || '').replace('-', '–')}',${de.min},${n},${soTN ? 1 : 0},${/Sở/.test(tt.nguonBarem || '') ? 1 : 0}],\n  '/de/${ma}.json',`);
+  console.log(` ['${ma}','${tt.tinh}','${String(tt.nam || '').replace('-', '–')}',${de.min},${n},${!soTN ? 0 : soTN === n ? 2 : 1},${/Sở/.test(tt.nguonBarem || '') ? 1 : 0}${/không chuyên/i.test(tt.cauTruc || '') ? ",'Đề Toán không chuyên (dùng chung) của kì thi vào trường chuyên'" : ''}],\n  '/de/${ma}.json',`);
   if (!chep) continue;
   writeFileSync(join(goc, 'de', f), JSON.stringify(de, null, 1) + "\n"); writeFileSync(join(goc, 'api/_cham', f), JSON.stringify(ch, null, 1) + "\n");
   for (const h of hinh) copyFileSync(join(nguon, 'de/hinh', h), join(goc, 'de/hinh', h));

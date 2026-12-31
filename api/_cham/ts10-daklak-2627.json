@@ -180,7 +180,8 @@
      "y": "2b",
      "d": 0.25,
      "nd": [
-      "Gọi $k$ là số ghi trên thẻ. Vì $8k = 16 \\cdot \\frac{k}{2} = 4^2 \\cdot \\frac{k}{2}$ nên $8k$ là bình phương của một số tự nhiên khi $\\frac{k}{2}$ là bình phương của một số tự nhiên. Vì $1 \\leq  k \\leq  50$ nên $\\frac{k}{2}$ có thể là 1; 4; 9; 16; 25.",
+      "Gọi $k$ là số ghi trên thẻ ($k$ là số tự nhiên, $1 \\leq  k \\leq  50$) và $8k = n^2$ với $n$ là số tự nhiên. Vì $n^2$ chia hết cho 8 nên $n$ chia hết cho 4. Đặt $n = 4m$ ($m$ là số tự nhiên khác 0), ta có $8k = 16m^2$ hay $k = 2m^2$.",
+      "Vì $1 \\leq  k \\leq  50$ nên $m^2 \\leq  25$, do đó $m$ có thể là 1; 2; 3; 4; 5.",
       "Do đó có 5 kết quả thuận lợi cho biến cố $A$ là 2; 8; 18; 32; 50."
      ]
     },
