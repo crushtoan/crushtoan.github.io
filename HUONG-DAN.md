@@ -1,6 +1,6 @@
 # Đưa "Thi Điểm Cao" lên mạng, miễn phí hoàn toàn
 
-Bạn cần 4 tài khoản miễn phí: **GitHub** (cất mã và hiện trang web tại **crushtoan.github.io**), **Supabase** (đăng nhập + lưu điểm), **Cloudflare** (chatbot AI), **Vercel** (chạy phần máy chủ của chatbot). Không cần thẻ ngân hàng.
+Bạn cần 4 tài khoản miễn phí: **GitHub** (cất mã và cất bản gốc của trang; học sinh vào ở **crushtoan.web.app**), **Supabase** (đăng nhập + lưu điểm), **Cloudflare** (chatbot AI), **Vercel** (chạy phần máy chủ của chatbot). Không cần thẻ ngân hàng.
 
 **Vì sao cần cả Vercel?** GitHub Pages chỉ hiện được trang tĩnh, không chạy được phần máy chủ giữ khoá AI (thư mục `api`). Nên trang web nằm ở `crushtoan.github.io`, còn chatbot gọi sang máy chủ nhỏ ở `crushtoangithubio.vercel.app`. Cả hai lấy mã từ cùng một kho GitHub, sửa một chỗ là cả hai tự cập nhật.
 
@@ -111,7 +111,7 @@ Có khoá này thì gặp bài phải tính toán, Crush hỏi các mẫu AI l�
 
 ## Bước 5. Thử ngay
 
-1. Mở `https://crushtoan.github.io` trên điện thoại.
+1. Mở `https://crushtoan.web.app` trên điện thoại.
 2. Vào tab **Hồ sơ** → **Tạo tài khoản** → điền họ tên, lớp, email, mật khẩu.
 3. Làm một đề, nộp bài, bấm vào câu sai → Crush phải ghi "dùng AI để trả lời".
 4. Vào Supabase → **Table Editor → results**: thấy điểm vừa làm là thành công.
@@ -295,6 +295,7 @@ Làm một lần, xong thì mỗi lần sửa web là địa chỉ này tự c�
 - Link thách có dạng `/dau/?v=…&k=lớp&s=bộ câu&d=số câu đúng&t=thời gian&n=tên`. Trang `dau/index.html` chỉ để Zalo, Facebook hiện ảnh lời thách, rồi chuyển sang trang chính.
 - Kết quả nằm trong link và trên máy học sinh, không cần đăng nhập. Người biết sửa link có thể sửa điểm, nên đừng dùng để trao giải.
 - Ảnh xem trước khi gửi link: `icons/og-trang-chu.png` và `icons/og-dau-toan.png`, cỡ 1200×630.
+- **Nhận diện:** điểm 10, số 0 là Crush (trái tim) đang liếc sang số 1. Hình Crush nằm ở `CRUSH_VE` trong `index.html`; sửa xong chạy `node scripts/ve-bieu-tuong.mjs` để vẽ lại biểu tượng app và ảnh gửi link, rồi tăng số `?v=` sau tên ảnh.
 - `/?de=c12` mở thẳng một đề (đổi `c12` thành mã đề khác).
 
 ## Địa chỉ từng mục và tải lại trang

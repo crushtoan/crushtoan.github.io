@@ -27,9 +27,9 @@ export function gomTep() {
   CHEP.forEach(di);
   return ra.map(p => ({ p, goc: readFileSync(join(GOC, p)) })).map(t => ({ ...t, moi: t.p === 'index.html' ? doiTrang(t.goc) : t.goc }));
 }
-// Để Zalo, Facebook hiện địa chỉ mới khi gửi link trang mới. Ảnh xem trước vẫn lấy từ địa chỉ cũ cho đỡ tốn lượt tải.
+// index.html ghi sẵn crushtoan.web.app để Zalo, Facebook hiện đúng địa chỉ. Đưa lên tên khác (SITE) thì đổi theo.
 function doiTrang(b) {
-  const cu = '<meta property="og:url" content="https://crushtoan.github.io/">', s = b.toString();
+  const cu = '<meta property="og:url" content="https://crushtoan.web.app/">', s = b.toString();
   if (!s.includes(cu)) throw new Error('index.html không còn dòng og:url, sửa lại doiTrang()');
   return Buffer.from(s.replace(cu, `<meta property="og:url" content="https://${SITE}.web.app/">`));
 }
