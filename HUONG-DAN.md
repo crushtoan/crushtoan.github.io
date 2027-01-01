@@ -334,6 +334,7 @@ Học sinh xoay, phóng to hình, kéo thanh số và xem lời giải từng b�
 - Để không lag: chỉ vẽ khi hình thay đổi (để yên thì không vẽ), máy không kịp thì tự giảm độ nét. Nét khuất tự thành nét đứt ở mọi góc nhìn.
 - Thêm bài: thêm một mục vào `BAI` trong `bai.js`, cách ghi nằm ở đầu tệp. Ảnh nhỏ ở danh sách do web tự vẽ. Mã bài (`id`) nằm trên địa chỉ, đã gửi link thì đừng đổi.
 - Sửa số hoặc công thức thì chạy `node scripts/kiem-hinh3d.mjs`: lệnh này tính lại kết quả bằng toạ độ và bằng cách cộng lát rồi so với web.
+- Thêm thư mục mới cho web (như `hinh3d/`) thì phải ghi tên vào `CHEP` trong `scripts/dua-len-web-app.mjs`, không thì crushtoan.web.app thiếu tệp.
 
 ## Tính điểm trung bình các môn
 
