@@ -18,7 +18,7 @@ Trong thư mục này có:
 | `de/gk2-10-…json`, `de/gk2-11-…json`, `de/gk2-12-…json` | 25 đề giữa kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Giữa kì 2 → Các đề thi chính thức) |
 | `de/ck2-10-…json`, `de/ck2-11-…json`, `de/ck2-12-…json` | 28 đề cuối kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Cuối kì 2 → Các đề thi chính thức) |
 | `de/gk1-<trường>-<năm>.json`, `de/ck1-…`, `de/gk2-…`, `de/ck2-…` | 55 đề Toán 9 các trường: 13 giữa kì 1, 19 cuối kì 1, 13 giữa kì 2, 10 cuối kì 2 (Kiểm tra → Toán 9). Cách làm khác lớp 10, 11, 12, xem mục "Đề Toán 6 đến 9" |
-| `de/t6-…json`, `de/t7-…json`, `de/t8-…json` | 114 đề Toán 6, 7, 8 các trường (Toán 6: 11 giữa kì 1, 17 cuối kì 1, 9 giữa kì 2, 4 cuối kì 2; Toán 7: 13 giữa kì 1, 11 cuối kì 1, 10 giữa kì 2, 5 cuối kì 2; Toán 8: 7 giữa kì 1, 16 cuối kì 1, 7 giữa kì 2, 4 cuối kì 2). Cùng cách làm với đề Toán 9 |
+| `de/t6-…json`, `de/t7-…json`, `de/t8-…json` | 115 đề Toán 6, 7, 8 các trường (Toán 6: 11 giữa kì 1, 17 cuối kì 1, 9 giữa kì 2, 4 cuối kì 2; Toán 7: 13 giữa kì 1, 12 cuối kì 1, 10 giữa kì 2, 5 cuối kì 2; Toán 8: 7 giữa kì 1, 16 cuối kì 1, 7 giữa kì 2, 4 cuối kì 2). Cùng cách làm với đề Toán 9 |
 | `de/tn2025.json`, `de/tn2026.json`, `de/tn2026-l2.json` | 3 đề tốt nghiệp THPT chính thức (Kỳ thi → THPT → Đề chính thức các năm) |
 | `de/nghi-le-1.json` … `de/nghi-le-5.json` | 5 ngày nghỉ lễ cùng Toán, lớp 12 (Kỳ thi → THPT → 5 ngày nghỉ lễ cùng Toán). Mật mã ngày trước mở khoá ngày sau (tìm "Mật mã 5 ngày nghỉ lễ" trong `index.html`). Đổi đáp số câu trả lời ngắn thì mật mã phải giữ nguyên chữ |
 | `de/thpt-de1.json` | Đề luyện tốt nghiệp THPT tự soạn, 22 câu, 90 phút (Kỳ thi → THPT → Đề tự luyện → Đề luyện theo cấu trúc BGD) |
