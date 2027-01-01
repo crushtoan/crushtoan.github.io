@@ -330,8 +330,10 @@ Máy tính cầm tay của lớp thầy Minh Hoàng, chạy ngay trong web và c
 
 Học sinh xoay, phóng to hình, kéo thanh số và xem lời giải từng bước. Mở ở trang đầu hoặc `/?muc=hinh-khong-gian`.
 
-- `hinh3d/khung.js` là phần vẽ (WebGL tự viết, không dùng thư viện ngoài), `hinh3d/bai.js` là nội dung từng bài, `hinh3d/hinh3d.js` và `hinh3d/hinh3d.css` là giao diện. Sửa một trong bốn tệp thì tăng `H3_BAN` trong `index.html`.
+- `hinh3d/khung.js` là phần vẽ (WebGL tự viết, không dùng thư viện ngoài), `hinh3d/bai.js` là nội dung từng bài, `hinh3d/hinh3d.js` và `hinh3d/hinh3d.css` là giao diện. Sửa một trong các tệp này (kể cả `tay.js`) thì tăng `H3_BAN` trong `index.html`.
 - Để không lag: chỉ vẽ khi hình thay đổi (để yên thì không vẽ), máy không kịp thì tự giảm độ nét. Nét khuất tự thành nét đứt ở mọi góc nhìn.
+- Nút **Camera** trong từng bài (và nút lớn ở danh sách) đặt hình lên khung cảnh thật: chọn hình khác, kéo số, xem lời giải ngay trên đó. Điện thoại mở camera sau, máy tính mở camera trước, có nút đổi. Hình camera chỉ hiện trên máy của em, không lưu và không gửi đi đâu.
+- Nút **Dùng tay** mặc định tắt. Bật lên mới tải bộ nhận bàn tay (MediaPipe, khoảng 17 MB, nằm trong `vendor/mediapipe/`, lần sau khỏi tải lại). Bộ này chạy ở luồng riêng (`hinh3d/tay.js`) và mỗi lần chỉ xử lý một ảnh nhỏ, nên máy yếu thì bắt tay chậm hơn chứ hình không khựng.
 - Thêm bài: thêm một mục vào `BAI` trong `bai.js`, cách ghi nằm ở đầu tệp. Ảnh nhỏ ở danh sách do web tự vẽ. Mã bài (`id`) nằm trên địa chỉ, đã gửi link thì đừng đổi.
 - Sửa số hoặc công thức thì chạy `node scripts/kiem-hinh3d.mjs`: lệnh này tính lại kết quả bằng toạ độ và bằng cách cộng lát rồi so với web.
 - Thêm thư mục mới cho web (như `hinh3d/`) thì phải ghi tên vào `CHEP` trong `scripts/dua-len-web-app.mjs`, không thì crushtoan.web.app thiếu tệp.
