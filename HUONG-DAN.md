@@ -369,7 +369,7 @@ Nút quả địa cầu ở góc trên đổi giao diện sang Anh, Pháp, Nhậ
 - Mỗi ngày mỗi bài có một số khởi điểm từ 101 đến 299 (hàm `soDau` trong `index.html`), mọi máy thấy giống nhau, rồi cộng lượt học sinh bấm thật.
 - Mỗi tài khoản, hoặc mỗi máy nếu không đăng nhập, được một lượt cho mỗi bài mỗi ngày. Bấm lần nữa là bỏ Thích.
 - Cần chạy đoạn "Nút Thích ở trang đầu" trong `supabase-setup.sql` một lần. Chưa chạy thì nút vẫn bấm được nhưng chỉ nhớ trên máy của em.
-- Đăng nhập tài khoản giáo viên thì dưới mỗi bài có dòng "Lượt bấm thật". Xem từng ngày: Supabase → SQL Editor → `select ngay, bai, count(*) from thich group by 1, 2 order by 1 desc, 2;`
+- Số bấm thật không hiện trên web. Xem từng ngày: Supabase → SQL Editor → `select ngay, bai, count(*) from thich group by 1, 2 order by 1 desc, 2;`
 
 ## Sổ tay của em
 
