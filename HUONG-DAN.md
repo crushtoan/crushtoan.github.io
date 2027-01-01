@@ -326,8 +326,11 @@ Học sinh ghi việc cần làm, đặt mục tiêu và ghi tiền đã tiêu. 
 - **Việc cần làm**: xem theo ngày, tuần, tháng (tuần bắt đầu từ thứ Hai). Việc cũ chưa xong hiện riêng, bấm một nút để chuyển sang hôm nay.
 - **Mục tiêu**: có hạn, có thể đặt con số (30 đề) và đơn vị để web tính phần trăm. Không đặt số thì em tự đánh dấu khi đạt.
 - **Chi tiêu**: tổng theo ngày, tuần, tháng, biểu đồ từng ngày, chia theo loại, mức chi tối đa. Gõ `25k`, `25.000`, `1tr2` đều hiểu; số dưới 1.000 hiểu là nghìn đồng (hàm `tien`).
-- Dữ liệu chỉ nằm trên máy học sinh (`localStorage`, tên `ocb_soTay`), không gửi lên kho, thầy không xem được. Đổi máy hoặc xoá dữ liệu trình duyệt là mất.
-- Mỗi tài khoản một cuốn trên cùng máy. Đăng xuất thì sổ ẩn đi, đăng nhập lại thì hiện lại. Ghi lúc chưa đăng nhập rồi đăng nhập thì chuyển vào sổ của tài khoản. Xoá tài khoản thì xoá sổ.
+- **Em đã đăng nhập**: sổ lưu trong tài khoản (bảng `so_tay`), đổi máy vẫn còn, mất mạng vẫn ghi được rồi tự gửi sau. Hai máy cùng sửa một dòng thì giữ lần sửa sau. Đăng xuất thì bản trên máy được xoá khi đã gửi đủ.
+- **Em chưa đăng nhập**: sổ chỉ nằm trên máy (`localStorage`, tên `ocb_soTay`), đổi máy hoặc xoá dữ liệu trình duyệt là mất. Đăng nhập sau thì sổ chuyển vào tài khoản.
+- Trang của thầy không hiện sổ của các em, tài khoản giáo viên cũng không đọc được qua web. Người quản trị kho Supabase vẫn mở bảng xem được.
+- Kho đã tạo từ trước phải chạy thêm đoạn cuối của `supabase-setup.sql` (từ dòng "Sổ tay của em"). Chưa chạy thì sổ vẫn dùng được nhưng chỉ nằm trên máy; chạy xong thì lần sau em mở sổ, web tự gửi lên.
+- Mỗi em tối đa 5000 dòng (`dong_bo_so_tay`). Xoá tài khoản thì xoá luôn sổ.
 - Mã nằm trong `so-tay/`. Sửa thì tăng `ST_BAN` trong `index.html`. Loại chi tiêu ở `LOAI`.
 
 ## Tuyển sinh đại học

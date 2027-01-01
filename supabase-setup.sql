@@ -252,3 +252,48 @@ notify pgrst, 'reload schema';
 alter table public.results add column if not exists bai jsonb check (pg_column_size(bai) <= 4000);
 grant update (bai) on public.results to authenticated;
 notify pgrst, 'reload schema';
+
+/* ---------- Sổ tay của em (việc cần làm, mục tiêu, chi tiêu) ----------
+   Kho đã tạo từ trước chỉ cần chạy từ đây đến hết tệp. Chạy lại nhiều lần không mất dữ liệu.
+   Mỗi dòng là một việc, một mục tiêu hoặc một khoản chi. Web không đọc thẳng bảng này được, kể cả tài khoản giáo viên:
+   mỗi em chỉ gửi và lấy sổ của chính mình qua hàm dong_bo_so_tay. Khách không đăng nhập thì sổ chỉ nằm trên máy. */
+create table if not exists public.so_tay (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  id      text not null check (id ~ '^[a-z0-9-]{1,24}$'),
+  loai    text not null check (loai in ('v','m','c','hm')),
+  du      jsonb check (octet_length(du::text) <= 2000),   -- trống là em đã xoá
+  u       bigint not null,                                -- lúc em sửa, tính bằng mili giây
+  stt     bigint not null,                                -- thứ tự kho nhận, để máy khác chỉ lấy phần mới
+  primary key (user_id, id)
+);
+create index if not exists so_tay_stt_idx on public.so_tay (user_id, stt);
+alter table public.so_tay enable row level security;
+revoke all on public.so_tay from anon, authenticated;
+
+-- Nhận phần em vừa sửa, trả phần mới hơn số thứ tự "tu". Hai máy cùng sửa một dòng thì lần sửa sau được giữ.
+-- Mỗi lần gửi tối đa 200 dòng, mỗi em tối đa 5000 dòng.
+create or replace function public.dong_bo_so_tay(tu bigint, muc jsonb) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare ai uuid := (select auth.uid()); n bigint; cu int; ra jsonb; den bigint; dem int;
+  tran bigint := (extract(epoch from now()) * 1000)::bigint + 60000;   -- máy để sai giờ thì không được ghi giờ tương lai
+begin
+  if ai is null then raise exception 'chua_dang_nhap' using errcode = '42501'; end if;
+  if tu is null or muc is null or jsonb_typeof(muc) <> 'array' or jsonb_array_length(muc) > 200 then raise exception 'du_lieu_sai' using errcode = '22023'; end if;
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(ai::text, 7));   -- hai máy gửi cùng lúc thì lần lượt từng máy
+  select coalesce(max(stt), 0), count(*) into n, cu from public.so_tay where user_id = ai;
+  insert into public.so_tay as s (user_id, id, loai, du, u, stt)
+    select ai, x.id, x.loai, x.du, x.u, n + row_number() over (order by x.id) from (
+      select distinct on (b->>'id') b->>'id' as id, b->>'l' as loai, nullif(b->'d', 'null'::jsonb) as du, least((b->>'u')::bigint, tran) as u
+      from jsonb_array_elements(muc) b order by b->>'id', (b->>'u')::bigint desc) x
+  on conflict (user_id, id) do update set loai = excluded.loai, du = excluded.du, u = excluded.u, stt = excluded.stt where excluded.u > s.u;
+  select count(*) into dem from public.so_tay where user_id = ai;
+  if dem > 5000 and dem > cu then raise exception 'so_day'; end if;
+  with trang as (select * from public.so_tay where user_id = ai and stt > tu order by stt limit 1000)
+  select coalesce(max(stt), tu), count(*) into den, dem from trang;
+  select coalesce(jsonb_agg(jsonb_build_object('id', s.id, 'l', s.loai, 'd', s.du, 'u', s.u)), '[]'::jsonb) into ra
+    from public.so_tay s where s.user_id = ai and ((s.stt > tu and s.stt <= den) or s.id in (select b->>'id' from jsonb_array_elements(muc) b));
+  return jsonb_build_object('muc', ra, 'den', den, 'con', dem = 1000);
+end $$;
+revoke execute on function public.dong_bo_so_tay(bigint, jsonb) from public, anon, authenticated;
+grant execute on function public.dong_bo_so_tay(bigint, jsonb) to authenticated;
+notify pgrst, 'reload schema';

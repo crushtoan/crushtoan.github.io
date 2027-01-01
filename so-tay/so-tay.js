@@ -1,6 +1,7 @@
 /* Sổ tay của em: việc cần làm, mục tiêu, chi tiêu.
-   Dữ liệu chỉ nằm trên máy (localStorage 'ocb_soTay'), mỗi tài khoản một cuốn, không gửi lên máy chủ nào.
-   {[mã tài khoản, khách là '']: {v:[việc], m:[mục tiêu], c:[khoản chi], hm:{n,t,h}}}
+   Sổ nằm trên máy (localStorage 'ocb_soTay'), mỗi tài khoản một cuốn. Em đã đăng nhập thì sổ còn được lưu lên tài khoản (bảng so_tay).
+   {[mã tài khoản, khách là '']: {v:[việc], m:[mục tiêu], c:[khoản chi], hm:{n,t,h}, k, tu}}
+   k[id] = [lúc sửa, 1 nếu chưa gửi lên]; có trong k mà không có trong sổ là đã xoá. tu: đã lấy từ kho tới số thứ tự nào
    việc {id,t,k:'n'|'t'|'h',d:'2027-01-01' là ngày đầu của ngày/tuần/tháng đó,x: lúc làm xong}
    mục tiêu {id,t,han,dich,co,dv,x}; khoản chi {id,a: số đồng,l: loại,n: ghi chú,d: ngày}
    Sửa tệp trong so-tay/ thì tăng ST_BAN trong index.html. */
@@ -22,17 +23,57 @@ const THU = ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Th�
 
 /* ---------- Lưu ---------- */
 const docKho = () => { try{ return JSON.parse(localStorage.getItem(KHO)) || {}; }catch(e){ return {}; } };
-const ai = () => { try{ return localStorage.getItem(AI) || ''; }catch(e){ return ''; } };
-const so = () => Object.assign({v:[], m:[], c:[], hm:{}}, docKho()[ai()]);
+const ai = () => { try{ return JSON.parse(localStorage.getItem(AI)) || ''; }catch(e){ return ''; } };
+const so = () => Object.assign({v:[], m:[], c:[], hm:{}, k:{}, tu:0}, docKho()[ai()]);
+// Trải sổ thành {id: {l: loại, d: nội dung}} để so và gửi từng dòng
+const trai = s => { const r = {}; for(const l of ['v','m','c']) s[l].forEach(x=>{ r[x.id] = {l, d:{...x}}; }); for(const q in s.hm) r['hm-'+q] = {l:'hm', d:{a:s.hm[q]}}; return r; };
 let ui = null, xinGiu = false;
 // Đọc lại kho ngay trước khi ghi, để hai tab cùng mở không ghi đè lên nhau
 function ghi(f){
-  const k = docKho(), s = so(); f(s); k[ai()] = s;
+  const k = docKho(), s = so(), truoc = ai() && trai(s); f(s); k[ai()] = s;
+  if(truoc){ const sau = trai(s); for(const id of new Set([...Object.keys(truoc), ...Object.keys(sau)])) if(JSON.stringify(truoc[id])!==JSON.stringify(sau[id])) s.k[id] = [Math.max(Date.now(), ((s.k[id]||[0])[0])+1), 1, (sau[id]||truoc[id]).l]; }
   try{ localStorage.setItem(KHO, JSON.stringify(k)); }catch(e){ ui.toast('Máy không lưu được. Em kiểm tra bộ nhớ, hoặc tắt chế độ ẩn danh.'); return false; }
   if(!xinGiu && navigator.storage && navigator.storage.persist){ xinGiu = true; navigator.storage.persist().catch(()=>{}); }
-  return true;
+  henGui(); return true;
 }
 const ma = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+
+/* ---------- Lưu lên tài khoản ----------
+   Gửi các dòng vừa sửa, nhận các dòng máy khác đã sửa. Lỗi thì sổ vẫn nằm trên máy, lần sau gửi tiếp. */
+let dangGui = null, gui2 = false, hen = 0, kq = '';   // kq: '' chưa biết | 'ok' | 'loi'
+function henGui(){ clearTimeout(hen); hen = setTimeout(dongBo, 1200); }
+function dongBo(){ clearTimeout(hen); hen = 0; if(dangGui){ gui2 = true; return dangGui; } return dangGui = lamDongBo().catch(e=>{ console.warn(e); kq = 'loi'; }).finally(()=>{ dangGui = null; ghiChu(); if(gui2){ gui2 = false; dongBo(); } }); }
+async function lamDongBo(){
+  const id = ai(); if(!ui || !id || ui.uid()!==id) return;
+  for(let lan = 0; lan<60; lan++){
+    const s = so(), t = trai(s), k = s.k;
+    for(const i in t) if(!k[i]) k[i] = [t[i].l==='hm' ? 1 : Date.now(), 1, t[i].l];   // ghi lúc chưa đăng nhập; mức chi thì ưu tiên mức đã có trong tài khoản
+    const gui = Object.keys(k).filter(i=>k[i][1]).slice(0,200);
+    const muc = gui.map(i=>({id:i, l:k[i][2], d:t[i]?t[i].d:null, u:k[i][0]}));
+    const r = await ui.gui(s.tu, muc);
+    const kho = docKho(), m = kho[id]; if(ui.uid()!==id) return;   // vừa đăng xuất thì thôi
+    const moi = Object.assign({v:[], m:[], c:[], hm:{}, k:{}, tu:0}, m), cu = trai(moi), co = Object.fromEntries(muc.map(x=>[x.id,x.u]));
+    for(const x of r.muc){
+      const g = moi.k[x.id];
+      if(g && g[1] && g[0]!==co[x.id]) continue;   // em vừa sửa tiếp trong lúc đang gửi: giữ bản trên máy, vòng sau gửi
+      if(x.l==='hm'){ const q = x.id.slice(3); if(x.d) moi.hm[q] = x.d.a; else delete moi.hm[q]; }
+      else { moi[x.l] = moi[x.l].filter(y=>y.id!==x.id); if(x.d) moi[x.l].push(x.d); }
+      if(x.d) moi.k[x.id] = [x.u, 0, x.l]; else delete moi.k[x.id];
+    }
+    for(const l of ['v','m','c']) moi[l].sort((a,b)=>a.id<b.id?-1:1);   // id tăng theo lúc ghi
+    for(const i of Object.keys(cu)) if(!moi.k[i] && trai(moi)[i]) moi.k[i] = [cu[i].l==='hm'?1:Date.now(), 1, cu[i].l];
+    moi.tu = r.den; kho[id] = moi; localStorage.setItem(KHO, JSON.stringify(kho));
+    kq = 'ok'; if(JSON.stringify(cu)!==JSON.stringify(trai(moi))) veSau();
+    if(!r.con && !Object.values(moi.k).some(x=>x[1])) return;
+  }
+}
+const nutDN = '<button type="button" class="linkbtn" data-go="me">Đăng nhập</button>';
+function loiGhiChu(){
+  if(ai()) return kq==='loi' ? 'Chưa lưu sổ lên tài khoản được. Sổ vẫn nằm trên máy này, lát nữa web tự gửi lại.' : 'Sổ lưu trong tài khoản của em, qua máy khác đăng nhập là thấy. Trang của thầy Hoàng không hiện sổ này.';
+  const ip = /iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone;
+  return `Em chưa đăng nhập nên sổ chỉ nằm trên máy này, đổi máy hoặc xoá dữ liệu trình duyệt là mất. ${nutDN} để giữ sổ trong tài khoản nha.${ip?' Trên iPhone, lâu không mở web là Safari có thể tự xoá sổ.':''}`;
+}
+function ghiChu(){ const e = o && o.querySelector('.st-rieng'); if(e) e.innerHTML = loiGhiChu(); }
 
 /* ---------- Ngày, tuần, tháng (tuần bắt đầu từ thứ Hai) ---------- */
 const hai = n => String(n).padStart(2,'0');
@@ -132,10 +173,14 @@ function veTien(){
 const TAB = [['viec','Việc cần làm'],['muc','Mục tiêu'],['tien','Chi tiêu']];
 function ve(){
   if(!o) return;
-  const ip = /iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone;
   o.innerHTML = `<div class="st-bia"><h1>Sổ tay của em</h1><p>Ghi việc cần làm, đặt mục tiêu, coi lại tiền mình tiêu.</p>${seg('tab',TAB,tab,'Mục trong sổ')}</div>${tab==='viec'?veViec():tab==='muc'?veMuc():veTien()}
-  <p class="st-rieng">Sổ chỉ nằm trên máy này, web không gửi đi đâu nên thầy Hoàng cũng không xem được. Đổi máy hoặc xoá dữ liệu trình duyệt là mất sổ nha.${ip?' Trên iPhone, em thêm web vào màn hình chính rồi hãy ghi ở đó, kẻo lâu không mở là Safari tự xoá.':''}</p>`;
+  <p class="st-rieng">${loiGhiChu()}</p>`;
 }
+
+// Vẽ lại do có dữ liệu mới từ nơi khác: em đang gõ ở ô thêm việc thì đợi gõ xong, kẻo mất dấu đang gõ dở
+let choVe = false;
+function veSau(){ if(!dangXem()) return; if(document.activeElement && document.activeElement.id==='stViec') choVe = true; else ve(); }
+document.addEventListener('focusout', ev => { if(ev.target.id==='stViec' && choVe) setTimeout(()=>{ if(choVe){ choVe = false; veSau(); } }, 300); });
 
 /* ---------- Các bảng nhập ---------- */
 const nutDuoi = co => `<div class="row">${co?nut('xoa','','Xoá','class="btn plain xoa"'):'<button type="button" class="btn plain" data-close>Để sau</button>'}<button class="btn">Lưu</button></div>`;
@@ -236,8 +281,10 @@ document.addEventListener('input', ev => {
 });
 document.addEventListener('toggle', ev => { if(ev.target.classList && ev.target.classList.contains('st-tre')) treMo = ev.target.open; }, true);
 const dangXem = () => o && o.classList.contains('on');
-window.addEventListener('storage', ev => { if((ev.key===KHO || ev.key===AI) && dangXem()) ve(); });
-document.addEventListener('visibilitychange', () => { if(!document.hidden && dangXem()) ve(); });   // mở lại sau nửa đêm thì sang ngày mới
+window.addEventListener('storage', ev => { if((ev.key===KHO || ev.key===AI) && dangXem()) veSau(); });
+document.addEventListener('visibilitychange', () => { if(document.hidden){ if(hen) dongBo(); } else if(dangXem()){ veSau(); dongBo(); } });   // mở lại sau nửa đêm thì sang ngày mới
+window.addEventListener('online', () => setTimeout(dongBo, 1500));
 
-window.SoTay = { mo(el, t, x){ o = el; ui = x; tab = t; ve(); }, ve, tien };
+let nguoi = null;
+window.SoTay = { mo(el, t, x){ const nhu = o===el && tab===t && nguoi===ai() && el.firstChild; if(nguoi!==ai()) kq = ''; o = el; ui = x; tab = t; nguoi = ai(); if(nhu) veSau(); else ve(); dongBo(); }, dongBo, tien };
 })();

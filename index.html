@@ -1229,13 +1229,14 @@ function renderMay(){
 function moMay(){ $('#mayNoi').hidden = false; ganMay($('#mayNoi .may-o')); holdBack(); }
 function dongMay(){ $('#mayNoi').hidden = true; }
 /* ---------- Sổ tay của em (so-tay/): việc cần làm, mục tiêu, chi tiêu ----------
-   Chỉ nằm trên máy, mỗi tài khoản một cuốn. Sửa tệp trong so-tay/ thì tăng ST_BAN. */
+   Em đăng nhập thì sổ lưu lên tài khoản (bảng so_tay), khách thì chỉ nằm trên máy. Sửa tệp trong so-tay/ thì tăng ST_BAN. */
 const ST_BAN = 1;
 let stTab = 'viec';
 const taiST = () => taiST.p = taiST.p || Promise.all([nap('link',{rel:'stylesheet',href:'/so-tay/so-tay.css?'+ST_BAN}), nap('script',{src:'/so-tay/so-tay.js?'+ST_BAN})]).catch(e=>{ taiST.p = null; throw e; });
 async function renderST(){
   const v = $('#v-st');
-  try{ await taiST(); SoTay.mo(v, stTab, {modal, closeModal, toast, doiTab(t){ stTab = t; diaChi(); }}); }
+  try{ await taiST(); SoTay.mo(v, stTab, {modal, closeModal, toast, doiTab(t){ stTab = t; diaChi(); }, uid:()=>user && user.id,
+    async gui(tu, muc){ const {data, error} = await sb.rpc('dong_bo_so_tay', {tu, muc}); if(error) throw new Error(error.message); return data; }}); }
   catch(e){ console.warn(e); v.innerHTML = '<p class="muted" style="text-align:center;padding:24px 0">Chưa mở được sổ tay. Em kiểm tra mạng rồi mở lại nhé.</p>'; }
 }
 // Đổi người dùng thì đổi sang sổ của người đó. Việc ghi lúc chưa đăng nhập được chuyển vào sổ của tài khoản.
@@ -1245,8 +1246,11 @@ function doiSoTay(id){
   const k = store.get('soTay', {});
   if(id && !cu && k['']){
     const a = k[''], b = k[id] || {}; k[id] = {v:[...(b.v||[]),...(a.v||[])], m:[...(b.m||[]),...(a.m||[])], c:[...(b.c||[]),...(a.c||[])], hm:{...a.hm,...b.hm}};
+    b.k && (k[id].k = b.k, k[id].tu = b.tu);
     delete k['']; store.set('soTay', k);
   }
+  // Đăng xuất: sổ đã lên tài khoản đủ thì xoá bản trên máy, còn dòng chưa gửi thì giữ lại cho lần đăng nhập sau
+  if(cu && k[cu] && k[cu].tu && Object.keys(k[cu].k).every(i=>!k[cu].k[i][1])){ delete k[cu]; store.set('soTay', k); }
   store.set('soTayAi', id);
 }
 const sessionCon = () => { try{ return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)); }catch(e){ return false; } };
@@ -4408,6 +4412,7 @@ function guiDiem(){
 }
 async function logout(){
   clearTimeout(chamTL.h); await guiDiem();
+  if(window.SoTay) await Promise.race([SoTay.dongBo(), new Promise(ok=>setTimeout(ok,4000))]);
   if(await pushResults()) return sb.auth.signOut({scope:'local'});
   modal(`<h2>Còn bài chưa lưu</h2><p class="muted" style="margin:0">Điểm bài gần đây chưa lên được tài khoản vì mạng yếu. Đăng xuất bây giờ là mất điểm đó.</p><div class="row"><button class="btn" data-close>Để sau</button><button class="btn plain" data-acc="logout!">Vẫn đăng xuất</button></div>`);
 }
