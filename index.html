@@ -735,6 +735,7 @@ for(const [id, grade, color, title, sub, diemTL, n=18, cua] of [
 for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
  ['gk1-11-pct-2627', 'gk', 11, '#0369a1', 'GK1 Toán 11 – THPT Phan Châu Trinh 2026–2027', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 60, 15, 3],
  ['gk1-11-tp-2627', 'gk', 11, '#0f766e', 'GK1 Toán 11 – THPT Trần Phú 2026–2027', 'Đề chính thức, mã 502 · THPT Trần Phú, Đà Nẵng', 90, 18, 3],
+ ['gk1-11-tp-2627-101', 'gk', 11, '#0f766e', 'GK1 Toán 11 – THPT Trần Phú (mã 101) 2026–2027', 'Đề chính thức, mã 101 · THPT Trần Phú, Đà Nẵng', 90, 18, 3, 'gk1-11-tp-2627'],
  ['gk1-11-nt-2526', 'gk', 11, '#0e7490', 'GK1 Toán 11 – THPT Nguyễn Trãi (Hội An) 2025–2026', 'Đề chính thức, mã 101 · THPT Nguyễn Trãi, Hội An, Đà Nẵng', 90, 18, 3],
  ['gk1-11-qs-2526', 'gk', 11, '#7c3aed', 'GK1 Toán 11 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
  ['gk1-11-lttr-2526', 'gk', 11, '#b45309', 'GK1 Toán 11 – THPT Lý Tự Trọng 2025–2026', 'Đề chính thức, mã 101 · THPT Lý Tự Trọng, Đà Nẵng', 90, 18, 3],
@@ -1138,11 +1139,12 @@ Object.entries({
   ct12-tp-2526 ct12-tp-2627 ct12-tph-2627 gk1-10-htk-2425 gk1-10-hv-2425 gk1-10-hva-2425 gk1-10-hva-2526 gk1-10-hva-2627
   gk1-10-ltr-2526 gk1-10-nt-2526 gk1-10-ntb-2526 gk1-10-pbc-2526 gk1-10-pct-2526 gk1-10-pct-2627 gk1-10-qs-2425 gk1-10-qs-2526
   gk1-10-tcv-2425 gk1-10-tp-2627 gk1-10-ttt-2526 gk1-11-htk-2425 gk1-11-hv-2425 gk1-11-hva-2425 gk1-11-lttr-2526 gk1-11-pbc-2526
-  gk1-11-pct-2627 gk1-11-qs-2425 gk1-11-qs-2526 gk1-11-tp-2627 gk1-12-cle-2627 gk1-12-hva-2627 gk1-12-ltr-2526 gk1-12-nk-2627
-  gk1-12-nt-2526 gk1-12-nth-2526 gk1-12-nvt-2627 gk1-12-qs-2526 gk1-12-ttt-2526 gk2-10-ac-2425 gk2-10-hv-2526 gk2-10-hva-2425
-  gk2-10-lqd-2425 gk2-10-nth-2526 gk2-10-pct-2526 gk2-10-qs-2526 gk2-10-sn-2526 gk2-11-nh-2425 gk2-11-pct-2425 gk2-11-pct-2526
-  gk2-11-qs-2526 gk2-11-sn-2526 gk2-12-ac-2425 gk2-12-hv-2526 gk2-12-hva-2425 gk2-12-nth-2526 gk2-12-qs-2526 gk2-12-sn-2526
-  t6-ck1-lytutrong-2425 t7-ck2-nguyenhue-2526 t7-gk1-letrivien-2627 t7-gk2-quethuan-2425 t7-gk2-quethuan-2526 t7-gk2-tranphu-2425 t8-gk2-lytutrong-2526 ts10-khanhhoa-2627`,
+  gk1-11-pct-2627 gk1-11-qs-2425 gk1-11-qs-2526 gk1-11-tp-2627 gk1-11-tp-2627-101 gk1-12-cle-2627 gk1-12-hva-2627 gk1-12-ltr-2526
+  gk1-12-nk-2627 gk1-12-nt-2526 gk1-12-nth-2526 gk1-12-nvt-2627 gk1-12-qs-2526 gk1-12-ttt-2526 gk2-10-ac-2425 gk2-10-hv-2526
+  gk2-10-hva-2425 gk2-10-lqd-2425 gk2-10-nth-2526 gk2-10-pct-2526 gk2-10-qs-2526 gk2-10-sn-2526 gk2-11-nh-2425 gk2-11-pct-2425
+  gk2-11-pct-2526 gk2-11-qs-2526 gk2-11-sn-2526 gk2-12-ac-2425 gk2-12-hv-2526 gk2-12-hva-2425 gk2-12-nth-2526 gk2-12-qs-2526
+  gk2-12-sn-2526 t6-ck1-lytutrong-2425 t7-ck2-nguyenhue-2526 t7-gk1-letrivien-2627 t7-gk2-quethuan-2425 t7-gk2-quethuan-2526 t7-gk2-tranphu-2425 t8-gk2-lytutrong-2526
+  ts10-khanhhoa-2627`,
  4:`
   ck1-11-de1 ck1-ddtuyen-2526 ck1-huynhtkhang-2526 ck1-luongthevinh-2425 ck1-lytutrong-2425 ck1-ndchieu-2627 ck1-nguyentrai-2425 ck2-10-pct-2526
   ck2-11-ddt-2526 ck2-tranhungdao-2425 ct10-lqd-2526 ct10-lqd-2627 ct10-pct-2526 ct10-pct-2627 ct10-ptt-2627 ct11-lqd-2627
