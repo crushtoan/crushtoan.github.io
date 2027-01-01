@@ -891,10 +891,10 @@ for(const t of TUAN_DGNL) for(const [kind,color,ten,sub,min,n,co] of [
  ['vact','#be123c','V-ACT','Phần Toán học, 30 câu, 40 phút',40,30,6]
 ]) for(let i=1;i<=5;i++) EXAMS.push({id:`${kind}-t${t}-${i}`, kind, grade:12, ki:2, color, title:`${ten} – Đề luyện số ${co+(t-1)*5+i}`, sub, min, n, file:`/de/${kind}-t${t}-${i}.json`, qs:[]});
 const deTuan = kind => TUAN_DGNL.flatMap(t=>[1,2,3,4,5].map(i=>({exam:`${kind}-t${t}-${i}`})));
-/* Đề giữa kì, cuối kì Toán 9 chính thức: bày cả đề trên một trang như đề vào 10, nhưng tự luận do học sinh tự chấm theo thang điểm (tu:1), không nộp ảnh, không tốn lượt AI.
-   Thêm đề: node scripts/nhap-ts10.mjs <thư mục> --toan9 --chep, rồi dán dòng in ra vào đây.
-   [mã, trường, năm học, mã đề, số câu kể cả tự luận, điểm tự luận, 1 nếu thang điểm là của trường, 0 nếu web đề xuất] */
-for(const [id,truong,nam,ma,n,diemTL,cuaTruong] of [
+/* Đề giữa kì, cuối kì Toán 6, 7, 8, 9 chính thức: bày cả đề trên một trang như đề vào 10, nhưng tự luận do học sinh tự chấm theo thang điểm (tu:1), không nộp ảnh, không tốn lượt AI.
+   Thêm đề: node scripts/nhap-ts10.mjs <thư mục> --thcs --chep, rồi dán dòng in ra vào đây. Mã đề Toán 6, 7, 8 có t6-, t7-, t8- ở đầu, không có là Toán 9.
+   [mã, trường, năm học, mã đề, số câu kể cả tự luận, điểm tự luận, 1 nếu thang điểm là của trường, 0 nếu web đề xuất, số phút nếu khác 90] */
+for(const [id,truong,nam,ma,n,diemTL,cuaTruong,phut] of [
  ['gk1-hoacuong-2627', 'TH&THCS Hòa Cường', '2026–2027', 'Đề A', 18, 7, 1],
  ['gk1-kimdong-2627', 'THCS Kim Đồng', '2026–2027', 'Đề A', 14, 7, 0],
  ['gk1-ledo-2627', 'THCS Lê Độ', '2026–2027', 'Đề B', 12, 7.5, 0],
@@ -950,7 +950,122 @@ for(const [id,truong,nam,ma,n,diemTL,cuaTruong] of [
  ['ck2-tranhungdao-2425', 'THCS Trần Hưng Đạo (Đại Lộc)', '2024–2025', 'Mã đề A', 16, 7, 1],
  ['ck2-oiduong-2425', 'THCS Ông Ích Đường (Hòa Vang)', '2024–2025', '', 17, 7, 0],
  ['ck2-ddtuyen-2425', 'THCS Đỗ Đăng Tuyển', '2024–2025', '', 14, 7, 0],
-]) EXAMS.push({id, kind:id.slice(0,2), grade:9, ki:Number(id[2]), color:'#0e7490', title:`${id.slice(0,3).toUpperCase()} Toán 9 – ${truong.replace(/ \(.*/,'')} ${nam}`, loai:cuaTruong?'Thang điểm của trường':'Thang điểm web đề xuất', sub:`${/^Đề tham khảo/.test(ma)?ma.replace('Đề tham khảo','Đề tham khảo của trường'):`Đề chính thức${ma?', '+ma[0].toLowerCase()+ma.slice(1):''}`} · ${truong}, Đà Nẵng`, min:90, n, bo:'ct', tu:1, coTN:diemTL<10, diemTL, so:!!cuaTruong, file:`/de/${id}.json`, qs:[]});
+ ['t6-gk1-chuvanan-2627', 'THCS Chu Văn An (Thanh Khê)', '2026–2027', '', 17, 7, 0],
+ ['t6-gk1-hoacuong-2627', 'TH&THCS Hòa Cường', '2026–2027', 'Đề A', 17, 7, 1],
+ ['t6-gk1-huynhtkhang-2627', 'THCS Huỳnh Thúc Kháng (Thanh Khê)', '2026–2027', 'Đề 2', 17, 7, 0],
+ ['t6-gk1-lythuongkiet-2526', 'THCS Lý Thường Kiệt (Hòa Cường)', '2025–2026', 'Đề A', 15, 7, 0],
+ ['t6-gk1-lytutrong-2526', 'THCS Lý Tự Trọng', '2025–2026', '', 18, 7, 1],
+ ['t6-gk1-phuongdong-2526', 'THCS Phương Đông (Trà Liên)', '2025–2026', '', 17, 7, 1],
+ ['t6-gk1-quethuan-2526', 'THCS Quế Thuận (Quế Sơn)', '2025–2026', '', 17, 7, 1],
+ ['t6-gk1-tranquycap-2526', 'THCS Trần Quý Cáp', '2025–2026', '', 19, 7, 1],
+ ['t6-gk1-trungvuong-2526', 'THCS Trưng Vương (Hải Châu)', '2025–2026', '', 16, 7, 0],
+ ['t6-gk1-ngcongtru-2425', 'THCS Nguyễn Công Trứ (Cẩm Lệ)', '2024–2025', 'Đề A', 18, 7, 1],
+ ['t6-gk1-nguyendu-2425', 'THCS Nguyễn Du (Bắc Trà My)', '2024–2025', '', 16, 7, 1],
+ ['t6-ck1-damqtrung-2627', 'THCS Đàm Quang Trung (Hải Vân)', '2026–2027', '', 17, 7, 0],
+ ['t6-ck1-myhoa-2627', 'THCS Mỹ Hòa (Đại Lộc)', '2026–2027', 'Mã đề A', 17, 7, 1],
+ ['t6-ck1-myhoatk-2627', 'THCS Mỹ Hòa (Đại Lộc), đề tham khảo', '2026–2027', 'Đề tham khảo, mã đề A', 17, 7, 1],
+ ['t6-ck1-nguyenhue-2627', 'THCS Nguyễn Huệ', '2026–2027', '', 18, 7, 0],
+ ['t6-ck1-ongichduong-2627', 'THCS Ông Ích Đường (Hòa Vang)', '2026–2027', '', 18, 7, 0],
+ ['t6-ck1-tayson-2627', 'THCS Tây Sơn (Hòa Cường)', '2026–2027', '', 14, 7, 0],
+ ['t6-ck1-huynhtkhang-2526', 'THCS Huỳnh Thúc Kháng (Tam Anh)', '2025–2026', 'Mã đề A', 18, 7, 1],
+ ['t6-ck1-lehongphong-2526', 'THCS Lê Hồng Phong (Hải Châu)', '2025–2026', '', 14, 7, 0],
+ ['t6-ck1-leloi-2526', 'THCS Lê Lợi (Ngũ Hành Sơn)', '2025–2026', '', 17, 7, 0],
+ ['t6-ck1-lythuongkiet-2526', 'THCS Lý Thường Kiệt (Hòa Cường)', '2025–2026', '', 16, 7, 0],
+ ['t6-ck1-ngtmkhai-2526', 'THCS Nguyễn Thị Minh Khai (Thanh Khê)', '2025–2026', '', 19, 7, 0],
+ ['t6-ck1-phuongdong-2526', 'THCS Phương Đông (Trà Liên)', '2025–2026', '', 17, 7, 1],
+ ['t6-ck1-tranquycap-2526', 'THCS Trần Quý Cáp', '2025–2026', '', 18, 7, 1],
+ ['t6-ck1-trungvuong-2526', 'THCS Trưng Vương (Hải Châu)', '2025–2026', '', 17, 7, 0],
+ ['t6-ck1-lytutrong-2425', 'THCS Lý Tự Trọng (Tam Kỳ)', '2024–2025', 'Mã đề A', 15, 7, 1],
+ ['t6-ck1-ngcongtru-2425', 'THCS Nguyễn Công Trứ (Cẩm Lệ)', '2024–2025', '', 17, 7, 1],
+ ['t6-ck1-nguyentrai-2425', 'THCS Nguyễn Trãi (Núi Thành)', '2024–2025', 'Mã đề A', 17, 7, 1],
+ ['t6-gk2-lytutrong-2526', 'THCS Lý Tự Trọng (phường Điện Bàn)', '2025–2026', '', 18, 7, 1],
+ ['t6-gk2-nguyenhue-2526', 'THCS Nguyễn Huệ', '2025–2026', '', 22, 5, 1],
+ ['t6-gk2-quethuan-2526', 'THCS Quế Thuận (Quế Sơn Trung)', '2025–2026', '', 17, 7, 1],
+ ['t6-gk2-trungvuong-2526', 'THCS Trưng Vương (Hải Châu)', '2025–2026', '', 17, 7, 0],
+ ['t6-gk2-ngcongtru-2425', 'THCS Nguyễn Công Trứ (Cẩm Lệ)', '2024–2025', 'Đề B', 18, 7, 1],
+ ['t6-gk2-ngtthuat-2425', 'THCS Nguyễn Thiện Thuật (Cẩm Lệ)', '2024–2025', 'Đề B', 14, 7, 0],
+ ['t6-gk2-nguyentrai-2425', 'THCS Nguyễn Trãi (Núi Thành)', '2024–2025', 'Mã đề A', 17, 7, 1],
+ ['t6-gk2-quethuan-2425', 'THCS Quế Thuận (Quế Sơn)', '2024–2025', '', 17, 7, 1],
+ ['t6-gk2-tranphu-2425', 'THCS Trần Phú (Đại Lộc)', '2024–2025', 'Mã đề A', 17, 7, 1],
+ ['t6-ck2-nguyenhue-2526', 'THCS Nguyễn Huệ', '2025–2026', '', 19, 5, 1],
+ ['t6-ck2-lehongphong-2425', 'TH&THCS Lê Hồng Phong', '2024–2025', 'Mã đề A', 17, 7, 1],
+ ['t6-ck2-ngcongtru-2425', 'THCS Nguyễn Công Trứ (Cẩm Lệ)', '2024–2025', 'Đề 01', 18, 7, 1],
+ ['t6-ck2-tranhungdao-2425', 'THCS Trần Hưng Đạo (Đại Lộc)', '2024–2025', 'Mã đề A', 17, 7, 1],
+ ['t7-gk1-dqtrung-2627', 'THCS Đàm Quang Trung (Hải Vân)', '2026–2027', '', 16, 7, 0],
+ ['t7-gk1-hoacuong-2627', 'TH&amp;THCS Hòa Cường', '2026–2027', 'Đề A', 18, 7, 1],
+ ['t7-gk1-kimdong-2627', 'THCS Kim Đồng (Hải Châu)', '2026–2027', 'Đề A', 14, 7, 0],
+ ['t7-gk1-letrivien-2627', 'THCS Lê Trí Viễn', '2026–2027', '', 15, 7, 1],
+ ['t7-gk1-nguyentrai-2627', 'THCS Nguyễn Trãi (Thanh Khê)', '2026–2027', 'Đề 2', 17, 7, 0],
+ ['t7-gk1-chuvanan-2526', 'THCS Chu Văn An (Thanh Khê)', '2025–2026', 'Đề A', 16, 7, 0],
+ ['t7-gk1-lthonggam-2526', 'THCS Lê Thị Hồng Gấm (Thanh Khê)', '2025–2026', 'Đề B', 17, 7, 0],
+ ['t7-gk1-lytutrong-2526', 'THCS Lý Tự Trọng', '2025–2026', '', 17, 7, 1],
+ ['t7-gk1-phuongdong-2526', 'THCS Phương Đông (Trà Liên)', '2025–2026', '', 17, 7, 1],
+ ['t7-gk1-quethuan-2526', 'THCS Quế Thuận (Quế Sơn)', '2025–2026', 'Đề chính', 18, 7, 1],
+ ['t7-gk1-tranquycap-2526', 'THCS Trần Quý Cáp (Điện Bàn Tây)', '2025–2026', '', 16, 7, 1],
+ ['t7-gk1-trungvuong-2526', 'THCS Trưng Vương (Hải Châu)', '2025–2026', '', 17, 7, 0],
+ ['t7-gk1-ngcongtru-2425', 'THCS Nguyễn Công Trứ (Cẩm Lệ)', '2024–2025', 'Đề A', 17, 7, 1],
+ ['t7-ck1-dqtrung-2627', 'THCS Đàm Quang Trung (Hải Vân)', '2026–2027', '', 16, 7, 0],
+ ['t7-ck1-myhoa-2627', 'THCS Mỹ Hòa (Đại Lộc)', '2026–2027', 'Mã đề A', 17, 7, 1],
+ ['t7-ck1-myhoatk-2627', 'THCS Mỹ Hòa (Đại Lộc)', '2026–2027', 'Đề tham khảo, mã đề A', 17, 7, 1],
+ ['t7-ck1-huynhtkhang-2526', 'THCS Huỳnh Thúc Kháng (Tam Anh)', '2025–2026', 'Mã đề 01', 17, 7, 1],
+ ['t7-ck1-leloi-2526', 'THCS Lê Lợi (Ngũ Hành Sơn)', '2025–2026', '', 17, 7, 0],
+ ['t7-ck1-nguyenhue-2526', 'THCS Nguyễn Huệ', '2025–2026', '', 17, 7, 0],
+ ['t7-ck1-phuongdong-2526', 'THCS Phương Đông (Trà Liên)', '2025–2026', '', 17, 7, 1],
+ ['t7-ck1-tayson-2526', 'THCS Tây Sơn (Hòa Cường)', '2025–2026', '', 14, 7, 0],
+ ['t7-ck1-lytutrong-2425', 'THCS Lý Tự Trọng (Tam Kỳ)', '2024–2025', 'Mã đề A', 17, 7, 1],
+ ['t7-ck1-ngcongtru-2425', 'THCS Nguyễn Công Trứ (Cẩm Lệ)', '2024–2025', 'Đề 01', 17, 7, 1],
+ ['t7-ck1-nguyentrai-2425', 'THCS Nguyễn Trãi (Núi Thành)', '2024–2025', 'Mã đề A', 19, 7, 1],
+ ['t7-gk2-lytutrong-2526', 'THCS Lý Tự Trọng (Điện Bàn)', '2025–2026', '', 17, 7, 1],
+ ['t7-gk2-ncthanh-2526', 'THCS Nguyễn Chí Thanh (Sơn Trà)', '2025–2026', '', 16, 7, 0],
+ ['t7-gk2-nguyenhue-2526', 'THCS Nguyễn Huệ', '2025–2026', '', 20, 5, 1],
+ ['t7-gk2-quethuan-2526', 'THCS Quế Thuận (Quế Sơn)', '2025–2026', '', 15, 7, 1],
+ ['t7-gk2-ngcongtru-2425', 'THCS Nguyễn Công Trứ (Cẩm Lệ)', '2024–2025', 'Đề A', 17, 7, 1],
+ ['t7-gk2-nguyenhue-2425', 'THCS Nguyễn Huệ', '2024–2025', 'Đề A', 17, 7, 0],
+ ['t7-gk2-nguyentrai-2425', 'THCS Nguyễn Trãi (Núi Thành)', '2024–2025', 'Mã đề A', 18, 7, 1],
+ ['t7-gk2-quethuan-2425', 'THCS Quế Thuận (Quế Sơn)', '2024–2025', '', 15, 7, 1, 60],
+ ['t7-gk2-tranphu-2425', 'THCS Trần Phú (Đại Lộc)', '2024–2025', 'Mã đề A', 15, 7, 1],
+ ['t7-gk2-trungvuong-2425', 'THCS Trưng Vương (Hải Châu)', '2024–2025', 'Đề A', 17, 7, 0],
+ ['t7-ck2-nguyenhue-2526', 'THCS Nguyễn Huệ', '2025–2026', '', 18, 5, 1],
+ ['t7-ck2-phuongdong-2526', 'THCS Phương Đông (Trà Liên)', '2025–2026', '', 18, 7, 1],
+ ['t7-ck2-lehongphong-2425', 'TH&THCS Lê Hồng Phong', '2024–2025', 'Mã đề A', 16, 7, 1],
+ ['t7-ck2-ngcongtru-2425', 'THCS Nguyễn Công Trứ (Cẩm Lệ)', '2024–2025', 'Đề 01', 17, 7, 1],
+ ['t7-ck2-tranhungdao-2425', 'THCS Trần Hưng Đạo (Đại Lộc)', '2024–2025', 'Mã đề 001', 17, 7, 1],
+ ['t8-gk1-huynhtkhang-2526', 'THCS Huỳnh Thúc Kháng', '2025–2026', 'Đề 2', 17, 7, 0],
+ ['t8-gk1-lytutrong-2526', 'THCS Lý Tự Trọng', '2025–2026', '', 17, 7, 1],
+ ['t8-gk1-nguyenchon-2526', 'THCS Nguyễn Chơn', '2025–2026', '', 16, 7, 0],
+ ['t8-gk1-phuongdong-2526', 'THCS Phương Đông', '2025–2026', '', 16, 7, 1],
+ ['t8-gk1-quethuan-2526', 'THCS Quế Thuận', '2025–2026', 'Mã đề A', 20, 6, 1],
+ ['t8-gk1-ngcongtru-2425', 'THCS Nguyễn Công Trứ', '2024–2025', '', 18, 7, 1],
+ ['t8-gk1-nguyendu-2425', 'THCS Nguyễn Du (Bắc Trà My)', '2024–2025', '', 18, 7, 1],
+ ['t8-ck1-myhoa-2627', 'THCS Mỹ Hòa', '2026–2027', 'Mã đề A', 18, 7, 1],
+ ['t8-ck1-myhoatk-2627', 'THCS Mỹ Hòa (đề tham khảo)', '2026–2027', 'Đề tham khảo, mã đề A', 18, 7, 1],
+ ['t8-ck1-ngdchieu-2627', 'THCS Nguyễn Đình Chiểu', '2026–2027', '', 17, 7, 0],
+ ['t8-ck1-nguyenhue-2627', 'THCS Nguyễn Huệ', '2026–2027', '', 16, 7, 0],
+ ['t8-ck1-tayson-2627', 'THCS Tây Sơn', '2026–2027', '', 13, 7, 0],
+ ['t8-ck1-dodtuyen-2526', 'THCS Đỗ Đăng Tuyển', '2025–2026', '', 17, 7, 0],
+ ['t8-ck1-huynhtkhang-2526', 'THCS Huỳnh Thúc Kháng (Tam Anh)', '2025–2026', 'Mã đề 1', 18, 7, 1],
+ ['t8-ck1-ngtmkhai-2526', 'THCS Nguyễn Thị Minh Khai', '2025–2026', '', 17, 7, 0],
+ ['t8-ck1-phuongdong-2526', 'THCS Phương Đông', '2025–2026', '', 17, 7, 1],
+ ['t8-ck1-tayson-2526', 'THCS Tây Sơn', '2025–2026', '', 14, 7, 0],
+ ['t8-ck1-tranquycap-2526', 'THCS Trần Quý Cáp', '2025–2026', '', 18, 7, 1],
+ ['t8-ck1-trungvuong-2526', 'THCS Trưng Vương', '2025–2026', '', 17, 7, 0],
+ ['t8-ck1-chuvanan-2425', 'THCS Chu Văn An', '2024–2025', '', 17, 7, 0],
+ ['t8-ck1-lytutrong-2425', 'THCS Lý Tự Trọng', '2024–2025', 'Mã đề A', 16, 7, 1],
+ ['t8-ck1-ngcongtru-2425', 'THCS Nguyễn Công Trứ', '2024–2025', 'Đề 01', 17, 7, 1],
+ ['t8-ck1-nguyentrai-2425', 'THCS Nguyễn Trãi', '2024–2025', 'Mã đề A', 17, 7, 1],
+ ['t8-gk2-lytutrong-2526', 'THCS Lý Tự Trọng', '2025–2026', '', 15, 7, 1],
+ ['t8-gk2-nguyenhue-2526', 'THCS Nguyễn Huệ', '2025–2026', '', 19, 5, 1],
+ ['t8-gk2-quethuan-2526', 'THCS Quế Thuận', '2025–2026', 'Mã đề A', 20, 6, 1],
+ ['t8-gk2-trungvuong-2526', 'THCS Trưng Vương', '2025–2026', '', 17, 7, 0],
+ ['t8-gk2-ngcongtru-2425', 'THCS Nguyễn Công Trứ', '2024–2025', 'Đề A', 16, 7, 1],
+ ['t8-gk2-nguyentrai-2425', 'THCS Nguyễn Trãi', '2024–2025', 'Mã đề A', 16, 7, 1],
+ ['t8-gk2-quethuan-2425', 'THCS Quế Thuận', '2024–2025', 'Mã đề A', 20, 6, 1],
+ ['t8-ck2-nguyenhue-2526', 'THCS Nguyễn Huệ', '2025–2026', '', 22, 5, 1],
+ ['t8-ck2-lehongphong-2425', 'TH&THCS Lê Hồng Phong', '2024–2025', 'Mã đề A', 17, 7, 1],
+ ['t8-ck2-ngcongtru-2425', 'THCS Nguyễn Công Trứ', '2024–2025', 'Đề 02', 18, 7, 1],
+ ['t8-ck2-tranhungdao-2425', 'THCS Trần Hưng Đạo', '2024–2025', 'Mã đề 001', 18, 7, 1],
+]){ const [,lop=9,kind,ki] = /^(?:t(\d)-)?(gk|ck)(\d)/.exec(id);
+ EXAMS.push({id, kind, grade:Number(lop), ki:Number(ki), color:'#0e7490', title:`${kind.toUpperCase()}${ki} Toán ${lop} – ${truong.replace(/ \(.*/,'')} ${nam}`, loai:cuaTruong?'Thang điểm của trường':'Thang điểm web đề xuất', sub:`${/^Đề tham khảo/.test(ma)?ma.replace('Đề tham khảo','Đề tham khảo của trường'):`Đề chính thức${ma?', '+ma[0].toLowerCase()+ma.slice(1):''}`} · ${truong}, Đà Nẵng`, min:phut||90, n, bo:'ct', tu:1, coTN:diemTL<10, diemTL, so:!!cuaTruong, file:`/de/${id}.json`, qs:[]}); }
 /* Đề vào 10 chính thức: tự luận cả đề, học sinh nộp ảnh bài làm để AI chấm (xem "Đề vào 10" bên dưới). */
 [['2627','2026–2027','#0f766e'],['2526','2025–2026','#7c3aed']].forEach(([nam,ten,color])=>EXAMS.push({id:`ts10-dn-${nam}`, kind:'ts10', grade:10, color, title:`Tuyển sinh 10 Đà Nẵng chính thức năm học ${ten}`, sub:'Đề chính thức môn Toán, tự luận, nộp ảnh cho AI chấm', min:120, n:6, file:`/de/ts10-dn-${nam}.json`, qs:[]}));
 /* Đề vào 10 chính thức các tỉnh khác, đưa vào bằng scripts/nhap-ts10.mjs (in sẵn dòng để dán vào đây).
@@ -1025,25 +1140,40 @@ Object.entries({
   gk1-12-nt-2526 gk1-12-nth-2526 gk1-12-nvt-2627 gk1-12-qs-2526 gk1-12-ttt-2526 gk2-10-ac-2425 gk2-10-hv-2526 gk2-10-hva-2425
   gk2-10-lqd-2425 gk2-10-nth-2526 gk2-10-pct-2526 gk2-10-qs-2526 gk2-10-sn-2526 gk2-11-nh-2425 gk2-11-pct-2425 gk2-11-pct-2526
   gk2-11-qs-2526 gk2-11-sn-2526 gk2-12-ac-2425 gk2-12-hv-2526 gk2-12-hva-2425 gk2-12-nth-2526 gk2-12-qs-2526 gk2-12-sn-2526
-  ts10-khanhhoa-2627`,
+  t6-ck1-lytutrong-2425 t7-ck2-nguyenhue-2526 t7-gk1-letrivien-2627 t7-gk2-quethuan-2425 t7-gk2-quethuan-2526 t7-gk2-tranphu-2425 t8-gk2-lytutrong-2526 ts10-khanhhoa-2627`,
  4:`
   ck1-11-de1 ck1-ddtuyen-2526 ck1-huynhtkhang-2526 ck1-luongthevinh-2425 ck1-lytutrong-2425 ck1-ndchieu-2627 ck1-nguyentrai-2425 ck2-10-pct-2526
   ck2-11-ddt-2526 ck2-tranhungdao-2425 ct10-lqd-2526 ct10-lqd-2627 ct10-pct-2526 ct10-pct-2627 ct10-ptt-2627 ct11-lqd-2627
   ct11-pct-2526 ct11-pct-2627 ct11-pct-2627-113 ct11-ppt-2425 ct11-tp-2526 ct11-tp-2627 ct12-cle-2627 ct12-lqd-2627
   ct12-nthien-2627 gk1-10-lqd-2627 gk1-11-nt-2526 gk1-12-lqd-2627 gk1-ledo-2627 gk1-lethihonggam-2526 gk1-luongthevinh-2627 gk1-ngcongtru-2425
-  gk2-lytutrong-2526 gk2-nbkhiem-2526 gk2-quethuan-2425 gk2-quethuan-2526 gk2-tranphu-2425 ts10-cantho-2627 ts10-quangtri-2627`,
+  gk2-lytutrong-2526 gk2-nbkhiem-2526 gk2-quethuan-2425 gk2-quethuan-2526 gk2-tranphu-2425 t6-ck2-nguyenhue-2526 t6-gk1-nguyendu-2425 t6-gk1-trungvuong-2526
+  t6-gk2-nguyenhue-2526 t7-ck1-dqtrung-2627 t7-ck2-lehongphong-2425 t7-gk1-chuvanan-2526 t7-gk1-dqtrung-2627 t7-gk1-tranquycap-2526 t7-gk2-ncthanh-2526 t8-ck1-lytutrong-2425
+  t8-ck1-nguyenhue-2627 t8-ck1-tayson-2627 t8-ck2-nguyenhue-2526 t8-gk1-nguyenchon-2526 t8-gk1-phuongdong-2526 t8-gk1-quethuan-2526 t8-gk2-ngcongtru-2425 t8-gk2-nguyenhue-2526
+  t8-gk2-nguyentrai-2425 t8-gk2-quethuan-2425 t8-gk2-quethuan-2526 ts10-cantho-2627 ts10-quangtri-2627`,
  5:`
   ck1-chuvanan-2526 ck1-dqtrung-2627 ck1-kimdong-2627 ck1-lythuongkiet-2526 ck1-myhoa-2627 ck1-ngcongtru-2425 ck1-ntminhkhai-2526 ck1-tayson-2526
   ck1-tranquycap-2526 ck2-ddtuyen-2425 ck2-nbkhiem-2526 ck2-ngcongtru-2425 ck2-nguyenhue-2526 ck2-oiduong-2425 ck2-pdphung-2526 gk1-kimdong-2627
   gk1-lytutrong-2526 gk1-nguyendu-2425 gk1-nguyentrai-2627 gk1-ngvanlinh-2526 gk1-phuongdong-2526 gk1-quethuan-2526 gk2-chuvanan-2526 gk2-huynhtkhang-2526
-  gk2-ngchithanh-2526 gk2-ngcongtru-2425 gk2-ngthidinh-2526 gk2-nguyentrai-2425 gk2-trungvuong-2425 ts10-angiang-2627 ts10-bacninh-2627 ts10-daklak-2627
-  ts10-gialai-2627 ts10-hanoi-2627 ts10-lamdong-2627 ts10-langson-2627 ts10-nghean-2627 ts10-quangngai-2627`,
+  gk2-ngchithanh-2526 gk2-ngcongtru-2425 gk2-ngthidinh-2526 gk2-nguyentrai-2425 gk2-trungvuong-2425 t6-ck1-damqtrung-2627 t6-ck1-lehongphong-2526 t6-ck1-leloi-2526
+  t6-ck1-myhoa-2627 t6-ck1-myhoatk-2627 t6-ck1-ngcongtru-2425 t6-ck1-nguyentrai-2425 t6-ck1-phuongdong-2526 t6-ck1-tayson-2627 t6-ck1-trungvuong-2526 t6-ck2-lehongphong-2425
+  t6-ck2-tranhungdao-2425 t6-gk1-chuvanan-2627 t6-gk1-hoacuong-2627 t6-gk1-huynhtkhang-2627 t6-gk1-phuongdong-2526 t6-gk1-quethuan-2526 t6-gk2-ngtthuat-2425 t6-gk2-nguyentrai-2425
+  t6-gk2-quethuan-2425 t6-gk2-quethuan-2526 t6-gk2-tranphu-2425 t6-gk2-trungvuong-2526 t7-ck1-huynhtkhang-2526 t7-ck1-leloi-2526 t7-ck1-lytutrong-2425 t7-ck1-myhoa-2627
+  t7-ck1-myhoatk-2627 t7-ck1-ngcongtru-2425 t7-ck1-nguyenhue-2526 t7-ck1-phuongdong-2526 t7-ck1-tayson-2526 t7-ck2-ngcongtru-2425 t7-ck2-tranhungdao-2425 t7-gk1-kimdong-2627
+  t7-gk1-lthonggam-2526 t7-gk1-lytutrong-2526 t7-gk1-ngcongtru-2425 t7-gk1-nguyentrai-2627 t7-gk1-phuongdong-2526 t7-gk1-trungvuong-2526 t7-gk2-lytutrong-2526 t7-gk2-ngcongtru-2425
+  t7-gk2-nguyenhue-2425 t7-gk2-nguyenhue-2526 t7-gk2-trungvuong-2425 t8-ck1-chuvanan-2425 t8-ck1-dodtuyen-2526 t8-ck1-ngcongtru-2425 t8-ck1-ngdchieu-2627 t8-ck1-ngtmkhai-2526
+  t8-ck1-nguyentrai-2425 t8-ck1-phuongdong-2526 t8-ck1-tayson-2526 t8-ck1-trungvuong-2526 t8-ck2-lehongphong-2425 t8-gk1-huynhtkhang-2526 t8-gk1-lytutrong-2526 t8-gk2-trungvuong-2526
+  ts10-angiang-2627 ts10-bacninh-2627 ts10-daklak-2627 ts10-gialai-2627 ts10-hanoi-2627 ts10-lamdong-2627 ts10-langson-2627 ts10-nghean-2627
+  ts10-quangngai-2627`,
  6:`
   ck1-honghinh-2627 ck1-kimdong-2425 ck1-ndchieu-2425 ck1-nghonganh-2627 ck2-chuvanan-2526 ck2-ndchieu-2425 ck2-phuongdong-2526 gk1-hoacuong-2627
-  gk1-tranquycap-2526 gk2-nguyenhue-2526 ts10-dn-2526 ts10-dn-2627 ts10-dongnai-2627 ts10-hatinh-2627 ts10-laichau-2627 ts10-ninhbinh-2627
-  ts10-phutho-2627 ts10-sonla-2627 ts10-vinhlong-2627`,
+  gk1-tranquycap-2526 gk2-nguyenhue-2526 t6-ck1-huynhtkhang-2526 t6-ck1-lythuongkiet-2526 t6-ck1-nguyenhue-2627 t6-ck1-ongichduong-2627 t6-ck1-tranquycap-2526 t6-ck2-ngcongtru-2425
+  t6-gk1-lythuongkiet-2526 t6-gk1-lytutrong-2526 t6-gk1-ngcongtru-2425 t6-gk2-lytutrong-2526 t6-gk2-ngcongtru-2425 t7-ck2-phuongdong-2526 t7-gk1-hoacuong-2627 t7-gk1-quethuan-2526
+  t7-gk2-nguyentrai-2425 t8-ck1-huynhtkhang-2526 t8-ck1-myhoa-2627 t8-ck1-myhoatk-2627 t8-ck1-tranquycap-2526 t8-ck2-ngcongtru-2425 t8-ck2-tranhungdao-2425 t8-gk1-ngcongtru-2425
+  t8-gk1-nguyendu-2425 ts10-dn-2526 ts10-dn-2627 ts10-dongnai-2627 ts10-hatinh-2627 ts10-laichau-2627 ts10-ninhbinh-2627 ts10-phutho-2627
+  ts10-sonla-2627 ts10-vinhlong-2627`,
  7:`
-  ts10-hcm-2627 ts10-hue-2627 ts10-quangninh-2627 ts10-tayninh-2627 ts10-thainguyen-2627 ts10-thanhhoa-2627`
+  t6-ck1-ngtmkhai-2526 t6-gk1-tranquycap-2526 t7-ck1-nguyentrai-2425 ts10-hcm-2627 ts10-hue-2627 ts10-quangninh-2627 ts10-tayninh-2627 ts10-thainguyen-2627
+  ts10-thanhhoa-2627`
 }).forEach(([k,v])=>v.trim().split(/\s+/).forEach(id=>{ SO_TL[id] = Number(k); }));
 /* hết SO_TL */
 /* Thầy quy định: chỗ nào ghi số câu của đề cũng phải ghi TỔNG số câu, đề có tự luận thì mở ngoặc ghi rõ, ví dụ "22 câu (18 câu TN + 4 câu TL)". Luôn dùng chuCau, đừng ghi e.n. */
@@ -1397,10 +1527,11 @@ const CATS = [
      {t:'Đề chung theo cấu trúc mới', s:'Dùng được cho hầu hết các tỉnh', items:[{t:'Đề luyện tuyển sinh 10 số 1'}]}]
  }]},
  {k:'hsg', icon:'🏆', t:'Thi HSG', s:'Luyện đề thi học sinh giỏi', subs:hsgLop()},
- {k:'kt', icon:'📖', t:'Kiểm tra', s:'Kiểm tra định kỳ Toán 9 • 10 • 11 • 12'}
+ {k:'kt', icon:'📖', t:'Kiểm tra', s:'Kiểm tra định kỳ Toán 6 đến Toán 12'}
 ];
-/* Kiểm tra định kỳ: Lớp → Học kì → Giữa kì / Cuối kì. Cuối kì chia tiếp thành 2 mục; Giữa kì có đề chính thức thì cũng có mục riêng.
+/* Kiểm tra định kỳ: trang đầu bày hai mục THCS, THPT, rồi Lớp → Học kì → Giữa kì / Cuối kì. Cuối kì chia tiếp thành 2 mục; Giữa kì có đề chính thức thì cũng có mục riêng.
    Đề tự vào đúng chỗ theo kind ('gk' | 'ck'), grade, ki của đề trong EXAMS; đề thi chính thức thì ghi thêm bo:'ct'. */
+const CAP = [{k:'thcs', t:'THCS', lop:[6,7,8,9]}, {k:'thpt', t:'THPT', lop:[10,11,12]}];
 const KY = [1,2].flatMap(ki=>[{k:'gk'+ki, kind:'gk', ki, t:'Giữa kì '+ki}, {k:'ck'+ki, kind:'ck', ki, t:'Cuối kì '+ki}]);
 const deKy = (g,p) => EXAMS.filter(e=>e.grade===g && e.kind===p.kind && e.ki===p.ki && !e.cua);
 const mucKy = (g,p) => { const ds = deKy(g,p), it = l => l.length ? l.map(e=>({exam:e.id})) : [{t:'Chưa có đề'}], ct = ds.filter(e=>e.bo==='ct'), on = ds.filter(e=>e.bo!=='ct'), ky = p.t.toLowerCase();
@@ -1413,7 +1544,7 @@ let homeCat = null;   // 'thpt', 'thpt/ct', 'dgnl/hsa', 'dgnl/hsa/tl', 'kt', 'kt
 const MUC = [['ky-thi','exams',null], ['thpt','exams','thpt'], ['danh-gia-nang-luc','exams','dgnl'], ['tuyen-sinh-10','exams','ts10'], ['thi-hsg','exams','hsg'], ['kiem-tra','exams','kt'],
   ...[['thpt','thpt'],['danh-gia-nang-luc','dgnl'],['tuyen-sinh-10','ts10']].flatMap(([m,k])=>{ const c = CATS.find(x=>x.k===k);
 return [...c.thi.flatMap(x=>{ const t = x.k?'/'+x.k:''; return [...(t?[[m+t,'exams',k+t]]:[]), ...(x.dang?[[`${m}${t}/dang-toan`,'exams',`${k}${t}/dt`]]:[]), [`${m}${t}/chinh-thuc`,'exams',`${k}${t}/${x.dang?'dt':'ct'}`], [`${m}${t}/tu-luyen`,'exams',`${k}${t}/tl`]]; }), ...(c.them||[]).map(x=>[`${m}/${x.k}`,'exams',`${k}/${x.k}`])]; }),
-  ...[9,10,11,12].flatMap(g=>[[`kiem-tra/toan-${g}`,'exams',`kt/${g}`], ...KY.map(p=>[`kiem-tra/toan-${g}/${p.kind==='gk'?'giua':'cuoi'}-ki-${p.ki}`,'exams',`kt/${g}/${p.k}`])]),
+  ...CAP.map(c=>[`kiem-tra/${c.k}`,'exams',`kt/${c.k}`]), ...CAP.flatMap(c=>c.lop).flatMap(g=>[[`kiem-tra/toan-${g}`,'exams',`kt/${g}`], ...KY.map(p=>[`kiem-tra/toan-${g}/${p.kind==='gk'?'giua':'cuoi'}-ki-${p.ki}`,'exams',`kt/${g}/${p.k}`])]),
   ['hoi-crush','chat'], ['ho-so','me'], ['tinh-diem','phay'], ['may-tinh','may'], ['hinh-khong-gian','h3'], ['so-tay','st','viec'], ['so-tay/muc-tieu','st','muc'], ['so-tay/chi-tieu','st','tien'], ['tuyen-sinh-dai-hoc','ts'], ['tu-van-tuyen-sinh','ts'], ['danh-sach-hoc-sinh','class'], ['bao-loi','bao']];
 /* Lời nhắn của Bố iu, Mẹ iu: mỗi tháng một nhóm câu bám theo năm học, mỗi ngày hiện một câu, hết nhóm thì quay lại câu đầu.
    Quanh Tết Âm lịch (7 ngày trước đến 6 ngày sau mùng 1) dùng nhóm 'tet'. Thêm năm mới thì thêm ngày mùng 1 vào MUNG1. */
@@ -1538,7 +1669,7 @@ function renderFeed(){
   math(v); paintInstall();
 }
 function renderKT(cat){
-  const [,lop,ky] = homeCat.split('/'), g = Number(lop), p = KY.find(x=>x.k===ky);
+  const [,lop,ky] = homeCat.split('/'), cap = CAP.find(c=>c.k===lop), g = cap ? 0 : Number(lop), p = KY.find(x=>x.k===ky);
   if(p){ renderCat({icon:'📂', t:`${p.t} – Toán ${g}`, s:`Kiểm tra › Toán ${g} › Học kì ${p.ki}`, subs:mucKy(g,p)}, homeCat); return; }
   const dem = n => n ? `<span class="tag" style="background:var(--oksoft);color:var(--ok)">${n} đề</span>` : '<span class="tag">Sắp có</span>';
   const dong = (k,t,s,n) => `<button class="card fold" data-cat="${k}"><span class="fi" aria-hidden="true">📁</span><span class="ft"><span class="nm">${t}</span>${s?`<span class="meta">${s}</span>`:''}</span>${dem(n)}<span class="fa" aria-hidden="true">›</span></button>`;
@@ -1547,7 +1678,7 @@ function renderKT(cat){
     ? `<h1 style="margin:0 4px 2px">📂 Toán ${g}</h1><p class="muted" style="margin:0 4px 12px">Kiểm tra › Toán ${g}</p>
       ${[1,2].map(ki=>`<h2 style="margin:16px 4px 8px">Học kì ${ki}</h2><div class="pc-box pc-grid2">${KY.filter(x=>x.ki===ki).map(x=>dong(`kt/${g}/${x.k}`, x.t, x.kind==='ck'?'Bộ đề phủ dạng thi • Các đề thi chính thức':'', deKy(g,x).length)).join('')}</div>`).join('')}`
     : `<h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>
-      <div class="pc-box pc-grid2x">${[9,10,11,12].map(g=>dong(`kt/${g}`, 'Toán '+g, 'Học kì 1 • Học kì 2', tong(g,KY))).join('')}</div>`);
+      ${(cap?[cap]:CAP).map(c=>`<h2 style="margin:16px 4px 8px">${c.t} <span class="meta">Toán ${c.lop[0]} đến ${c.lop.at(-1)}</span></h2><div class="pc-box pc-grid2x">${c.lop.map(g=>dong(`kt/${g}`, 'Toán '+g, 'Học kì 1 • Học kì 2', tong(g,KY))).join('')}</div>`).join('')}`);
 }
 /* Lọc đề chính thức theo năm học và tên trường. Năm học lấy từ cuối tên đề ("… 2026–2027") nên thêm đề năm mới là tự có nút.
    Tìm không cần gõ dấu, nhận cả chữ viết tắt: "phan chau", "pct", "hoi an". Danh sách từ LOC_TU đề trở lên mới hiện phần lọc. */
@@ -2319,7 +2450,7 @@ function tnCau(c, k){
   return c.tn.map((x,n)=>{ const a = bai.chon[k][n], o = `${k}.${n}`;
     const than = x.kieu==='chon' ? x.chon.map((t,i)=>`<button type="button" class="opt" data-tnc="${o}.${i}" aria-pressed="${a===i}" ${khoa}><b>${L[i]}</b><span>${t}</span></button>`).join('')
       : x.kieu==='dungsai' ? x.chon.map((t,i)=>`<div class="tf"><div>${x.chon.length>1?`<span class="lab">${'abcd'[i]})</span>`:''}${t}</div><div class="tfb" role="group" aria-label="Câu ${x.so} ý ${'abcd'[i]}"><button type="button" class="t" data-tnd="${o}.${i}" data-v="1" aria-pressed="${a[i]===true}" ${khoa}>Đúng</button><button type="button" class="f" data-tnd="${o}.${i}" data-v="0" aria-pressed="${a[i]===false}" ${khoa}>Sai</button></div></div>`).join('')
-      : x.chu ? `<div class="sarow kihieu"><input class="sa tnn" data-tnn="${o}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="Câu trả lời" aria-label="Câu trả lời câu ${x.so}" value="${a===null?'':esc(a)}" ${khoa}>${c.giai&&/π/.test(c.giai.buoc[n].dap)?`<button type="button" class="btn plain" data-tnk="π" aria-label="Thêm số pi" ${khoa}>π</button>`:''}${c.giai&&/\\sqrt|\\[gl]eq/.test(c.giai.buoc[n].dap)?[...'√∛≥≤'].map(t=>`<button type="button" class="btn plain" data-tnk="${t}" aria-label="Thêm kí hiệu ${t}" ${khoa}>${t}</button>`).join(''):''}</div>`
+      : x.chu ? `<div class="sarow kihieu"><input class="sa tnn" data-tnn="${o}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" placeholder="Câu trả lời" aria-label="Câu trả lời câu ${x.so}" value="${a===null?'':esc(a)}" ${khoa}>${c.giai&&/π/.test(c.giai.buoc[n].dap)?`<button type="button" class="btn plain" data-tnk="π" aria-label="Thêm số pi" ${khoa}>π</button>`:''}${c.giai&&/\\sqrt|\\[gl]eq/.test(c.giai.buoc[n].dap)?[...'√∛≥≤'].map(t=>`<button type="button" class="btn plain" data-tnk="${t}" aria-label="Thêm kí hiệu ${t}" ${khoa}>${t}</button>`).join(''):''}</div>`
       : `<div class="sarow"><input class="sa tnn" data-tnn="${o}" inputmode="decimal" autocomplete="off" maxlength="20" placeholder="Đáp số, ví dụ 1,5" aria-label="Đáp số câu ${x.so}" value="${a===null?'':esc(a)}" ${khoa}><button type="button" class="btn plain" data-tnk="-" aria-label="Đổi dấu âm, dương" ${khoa}>±</button><button type="button" class="btn plain" data-tnk="/" aria-label="Thêm dấu gạch phân số" ${khoa}>/</button></div>`;
     return `<div class="tncau"><div class="nm">${tenTN(c,x)} <span class="meta">(${diemGhi(c,x.d)})</span></div>${tnDe(x)}${than}</div>`; }).join('');
 }
@@ -2344,9 +2475,9 @@ document.addEventListener('input', ev => { const o = ev.target.dataset && ev.tar
 document.addEventListener('change', ev => { const t = ev.target; if(t.dataset && t.dataset.tnn && t.inputMode==='decimal' && t.value.trim() && !tnSo(t.value)) toast('Ô đáp số chỉ ghi số, ví dụ 12, 1,5 hoặc 3/4, không ghi đơn vị.'); });
 // Kết quả từng câu trắc nghiệm, dựng khi em mở ra vì phần này có thể tới 50 câu
 function tnXem(e, b, k, n){
-  const x = e.cau[k].tn[n], a = b.chon[k][n], s = b.kq[k].giai.buoc[n], da = x.kieu==='dungsai' ? s.dap.split(' ').map(v=>v==='Đ') : null, i0 = x.kieu==='chon' ? 'ABCD'.indexOf(s.dap) : -1;
+  const x = e.cau[k].tn[n], a = b.chon[k][n], s = b.kq[k].giai.buoc[n], da = x.kieu==='dungsai' ? s.dap.split(' ').map(v=>v==='Đ') : null, da0 = x.kieu==='chon' ? tnABCD(s).map(v=>'ABCD'.indexOf(v)) : [];
   const pa = (dung, chon, chu, nhan) => `<p class="pa ${dung?'dung':chon?'sai':''}">${chu}${nhan?` <i>${nhan}</i>`:''}</p>`, v = t => t?'Đúng':'Sai';
-  const than = x.kieu==='chon' ? x.chon.map((t,i)=>pa(i===i0, a===i, `<b>${L[i]}.</b> ${t}`, a===i?(i===i0?'✓ em chọn đúng':'✗ em chọn'):i===i0?'đáp án':'')).join('')
+  const than = x.kieu==='chon' ? x.chon.map((t,i)=>pa(da0.includes(i), a===i, `<b>${L[i]}.</b> ${t}`, a===i?(da0.includes(i)?'✓ em chọn đúng':'✗ em chọn'):da0.includes(i)?'đáp án':'')).join('')
     : x.kieu==='dungsai' ? x.chon.map((t,i)=>pa(a[i]===da[i], true, `${x.chon.length>1?'abcd'[i]+') ':''}${t}`, `${a[i]===da[i]?'✓':'✗'} em ${a[i]===null?'bỏ trống':'chọn '+v(a[i])}${a[i]===da[i]?'':', đáp án '+v(da[i])}`)).join('')
     : `<p>Em ghi: <b>${a===null?'bỏ trống':esc(a)}</b>. Đáp án: <b>${s.dap}</b>.</p>${x.chu&&a!==null&&!tnDung(x,s,a)?'<p class="small muted">Máy chỉ so cách viết với đáp án. Em viết khác mà vẫn đúng thì hỏi thầy để được tính điểm.</p>':''}`;
   return `${tnDe(x)}${than}<div class="tly"><b class="meta">Lời giải</b>${giaiCau(s.nd)}</div>`;
@@ -2411,10 +2542,11 @@ const tnQuy = s => { let t = String(s).replace(/\\d?frac\{((?:[^{}]|\{[^{}]*\})*
   t = t.replace(/^(x;y|s)=/,'').replace(/(\d)[;,]?(?=y=)/,'$1;'); if(!/y=/.test(t)) t = t.replace(/(^|;)x=/g,'$1');
   const m = /^([^≤≥]+)([≤≥])([^≤≥]+)$/.exec(t); return m && m[1]>m[3] ? m[3]+(m[2]==='≤'?'≥':'≤')+m[1] : t; };
 const tnChu = s => tnQuy(s).replace(/[’‘′]/g,"'").replace(/tam giác|[δ∆△]|\s|\.$/g,'').replace(/\bpi\b|pi/g,'π').replace(/,/g,'.').replace(/\^?(²|2)$|(?<=m)\^2$/,'²').replace(/°|độ|cm²/g,'');
+const tnABCD = s => [s.dap, ...(s.dapKhac||[])];   // đề in lỗi, hai phương án cùng đúng thì nhận cả hai
 const tnDung = (x, s, a) => [s.dap, ...(s.dapKhac||[])].some(d=> x.chu ? tnChu(a)===tnChu(d) : Math.abs(num(a)-num(d))<1e-9);
 const chamTu = (c, chon) => c.tn.map((x,n)=>{ const a = chon[n], s = c.giai.buoc[n];
   if(x.kieu==='dungsai'){ const da = s.dap.split(' '), m = da.filter((v,i)=>a[i]===(v==='Đ')).length; return {d:x.thang[m], dung:m===da.length}; }
-  const dung = x.kieu==='chon' ? a===null ? false : 'ABCD'[a]===s.dap : a!==null && tnDung(x, s, a);
+  const dung = x.kieu==='chon' ? a===null ? false : tnABCD(s).includes('ABCD'[a]) : a!==null && tnDung(x, s, a);
   return {d:dung?x.d:0, dung}; });
 function nopTu(e, roi){
   const b = bai, at = Date.now(), may = Math.round(e.cau.reduce((t,c,k)=>t+(laTN(c)?chamTu(c,b.chon[k]).reduce((s,x)=>s+x.d,0):0),0)*1e4)/1e4, max = 10-e.diemTL;
@@ -2438,7 +2570,7 @@ function moTu(e, h){
     ${c.tn.map((x,n)=>`<details class="tnx ${q.buoc[n].dung?'ok':q.buoc[n].d>0?'nua':'no'}" data-tnx="${k}.${n}"><summary>${tenTN(c,x)} <b>${q.buoc[n].dung?'✓':'✗'} ${fmt(q.buoc[n].d)}/${fmt(x.d)}</b></summary></details>`).join('')}${gc(c.ghiChu)}${gc(c.ghiChuSau)}${luuY(c.giai)}${nutBao(e,k+1)}</div>`; };
   const tl = (q,i) => { const c = e.cau[q.k0]; return `<div class="tl" id="tl${i}"><div class="nm">${tenPhan(c,q.k0)} <span class="meta">(${diemGhi(c,c.diem)})</span></div><div class="caude">${deCau(c)}</div>
     <details><summary>Mở lời giải và tự chấm <span class="tag" style="display:inline-block" data-tlc="${i}"></span></summary>
-      ${q.y.map((y,m)=>`<div class="tly">${tenY(y.nhan)?`<b>${tenY(y.nhan)}</b>`:''}${oCham(y).map((o,n)=>{ const id = `${i}.${m}.${n}`; return `<label class="tlo"><span class="tld"><input type="checkbox" data-tl="${id}" data-d="${o.d}" ${da.has(id)?'checked':''}><b>${fmt(o.d)}đ</b></span><span class="tlb">${o.b.join('')}</span></label>`; }).join('')}</div>`).join('')}
+      ${q.y.map((y,m)=>`<div class="tly">${tenY(y.nhan)?`<b>${tenY(y.nhan)}</b>`:''}${oCham(y).map((o,n)=>{ const id = `${i}.${m}.${n}`; return `<label class="tlo"><span class="tld"><input type="checkbox" data-tl="${id}" data-d="${o.d}" ${da.has(id)?'checked':''}><b>${fmt(o.d)}đ</b></span><span class="tlb">${o.b.join('')}</span></label>`; }).join('')}${y.cham.some(d=>d>0)?'':`<div class="tlb">${y.steps.join('')}</div>`}</div>`).join('')}
       ${gc(c.ghiChuSau)}${luuY(c.giai)}<button class="btn ghost block" data-tlall="${i}"></button></details>${nutBao(e,q.k0+1)}</div>`; };
   const ph = co ? Math.max(1, Math.round(lam.u/60)) : 0;
   $('#v-result').innerHTML = `<div class="detl" id="tucham">
