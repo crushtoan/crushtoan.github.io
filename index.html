@@ -1285,7 +1285,7 @@ const POSTS = [
 ];
 /* Nút Thích: số hiện ra = số khởi điểm của ngày (101 đến 299, mọi máy giống nhau) + lượt bấm thật trong ngày, lưu ở bảng thich trong Supabase.
    Sang ngày mới (giờ Việt Nam) thì số khởi điểm đổi và em bấm lại được. Không có mạng thì nhớ trên máy, có mạng gửi sau.
-   thich = {ngay, co:{p1:1} em đang thích, cho:{p1:true} chưa gửi, n:{p1:5} lượt thật của người khác, tong: chỉ giáo viên có} */
+   thich = {ngay, co:{p1:1} em đang thích, cho:{p1:true} chưa gửi, n:{p1:5} lượt thật của người khác} */
 let thich = store.get('thich', null), lechGio = 0, hoiThich = 0, dangThich = false;
 const ngayVN = () => new Date(Date.now()+lechGio+7*36e5).toISOString().slice(0,10);
 function soDau(id, ngay){ let h = 2166136261; for(const c of ngay+id) h = Math.imul(h^c.charCodeAt(0), 16777619); h ^= h>>>15; h = Math.imul(h, 2246822507); h ^= h>>>13; return 101+(h>>>0)%199; }
@@ -1297,8 +1297,6 @@ function veThich(){
     const id = b.dataset.like, the = b.closest('.post');
     b.classList.toggle('liked', !!t.co[id]); b.setAttribute('aria-pressed', !!t.co[id]);
     the.querySelector('.so-thich').textContent = '👍 '+soThich(id);
-    const that = the.querySelector('.that'), co = isTeacher && !!t.tong; that.hidden = !co;
-    if(co) that.textContent = `Lượt bấm thật: ${(t.n[id]||0)+(t.co[id]?1:0)} hôm nay, ${t.tong[id]} tất cả`;
   }
 }
 function bamThich(id){
@@ -1317,14 +1315,13 @@ async function guiThich(){
     const {data, error} = await sb.rpc('bam_thich', {ma, hom:t.ngay, doi:gui});
     if(error) throw new Error(error.message);
     lechGio = data.luc-Date.now();
-    const m = thichNay(), tong = {};
+    const m = thichNay();
     if((user && user.id)!==ai){ hoiThich = 0; return; }   // vừa đổi tài khoản thì hỏi lại
     for(const id in data.bai){
-      const b = data.bai[id]; m.n[id] = b.n-(b.em?1:0); tong[id] = b.tong;
+      const b = data.bai[id]; m.n[id] = b.n-(b.em?1:0);
       if(m.cho[id]===gui[id]) delete m.cho[id];
       if(!(id in m.cho)){ if(b.em) m.co[id] = 1; else delete m.co[id]; }
     }
-    if(isTeacher) m.tong = tong; else delete m.tong;
     store.set('thich', m); veThich();
   }catch(e){ console.warn(e.message); }
   finally{ dangThich = false; if(!hoiThich || (thich && Object.keys(thich.cho).some(k=>thich.cho[k]!==gui[k]))) setTimeout(guiThich, 600); }
@@ -1358,7 +1355,6 @@ function renderFeed(){
   <div class="pc-box pc-posts">${POSTS.map(p=>`<div class="card post"><div class="row"><div class="av sm" style="background:${p.c}${p.a?';font-size:10px':''}">${p.a||initials(p.n)}</div><div><div class="nm">${p.n}</div><div class="meta">${p.t}</div></div></div>
     <p>${typeof p.x==='function'?p.x():p.x}</p>
     <div class="stat"><span class="so-thich"></span><span>${p.m} bình luận</span></div>
-    <div class="meta that" hidden></div>
     <div class="acts"><button data-like="${p.id}">${ICON.like}Thích</button><button data-soon>${ICON.cmt}Bình luận</button><button data-sharesite>${ICON.share}Chia sẻ</button></div></div>`).join('')}</div>`;
   veThich(); guiThich();
   math(v); paintInstall();
