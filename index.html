@@ -661,7 +661,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const math = el => { try { if (window.renderMathInElement) renderMathInElement(el, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false}); } catch(e){} };
 const L = 'ABCD';
-const fmt = n => (Math.round(n*100)/100).toString().replace('.', ',');
+const fmt = n => (Math.abs(n*8-Math.round(n*8))<1e-6 ? Math.round(n*8)/8 : Math.round(n*100)/100).toString().replace('.', ',');   // mốc 0,125 điểm (đề HSG) giữ đủ 3 chữ số, còn lại làm tròn 2 chữ số
 
 /* ---------- Kho đề ---------- */
 const EXAMS = [];
@@ -1117,6 +1117,8 @@ TS10_TRUONG.forEach(([id,truong,nam,min,n,tn,loaiDe])=>EXAMS.push({id, kind:'ts1
 /* Đề thi học sinh giỏi: bày cả trang, HS tự chấm tự luận như đề Toán 9 (tu:1), không tốn lượt AI. Lớp lấy từ mã đề: hsg9-…
    [mã, nơi ra đề, cấp, năm, số phút, số câu kể cả tự luận, điểm tự luận, 1 nếu thang điểm là của ban tổ chức, loại đề ('' là đề chính thức)] */
 const DE_HSG = [
+ ['hsg9-danang-2526', 'Đà Nẵng', 'thành phố', '2025–2026', 150, 5, 10, 1, ''],
+ ['hsg9-danang-2425', 'Đà Nẵng', 'thành phố', '2024–2025', 150, 6, 10, 1, ''],
 ];
 DE_HSG.forEach(([id,noi,cap,nam,min,n,diemTL,so,loaiDe])=>{ const g = Number(id.match(/^hsg(\d+)-/)[1]); EXAMS.push({id, kind:'hsg', grade:g, color:'#7c3aed', title:`${loaiDe?LOAI_DE[loaiDe]+' ':''}HSG Toán ${g} – ${noi.replace(/ \(.*/,'')} ${nam}`, loai:`Cấp ${cap}`, loaiDe, sub:`${loaiDe?LOAI_DE[loaiDe]:'Đề chính thức'} thi học sinh giỏi cấp ${cap} · ${noi}`, min, n, bo:'ct', tu:1, coTN:diemTL<10, diemTL, so:!!so, file:`/de/${id}.json`, qs:[]}); });
 /* SO_TL: số câu tự luận của từng đề, {số câu: các mã đề}. Do scripts/dem-cau.mjs --ghi viết ra, đừng sửa tay. */
@@ -1154,23 +1156,23 @@ Object.entries({
   ck1-chuvanan-2526 ck1-dqtrung-2627 ck1-kimdong-2627 ck1-lythuongkiet-2526 ck1-myhoa-2627 ck1-ngcongtru-2425 ck1-ntminhkhai-2526 ck1-tayson-2526
   ck1-tranquycap-2526 ck2-ddtuyen-2425 ck2-nbkhiem-2526 ck2-ngcongtru-2425 ck2-nguyenhue-2526 ck2-oiduong-2425 ck2-pdphung-2526 gk1-kimdong-2627
   gk1-lytutrong-2526 gk1-nguyendu-2425 gk1-nguyentrai-2627 gk1-ngvanlinh-2526 gk1-phuongdong-2526 gk1-quethuan-2526 gk2-chuvanan-2526 gk2-huynhtkhang-2526
-  gk2-ngchithanh-2526 gk2-ngcongtru-2425 gk2-ngthidinh-2526 gk2-nguyentrai-2425 gk2-trungvuong-2425 t6-ck1-damqtrung-2627 t6-ck1-lehongphong-2526 t6-ck1-leloi-2526
-  t6-ck1-myhoa-2627 t6-ck1-myhoatk-2627 t6-ck1-ngcongtru-2425 t6-ck1-nguyentrai-2425 t6-ck1-phuongdong-2526 t6-ck1-tayson-2627 t6-ck1-trungvuong-2526 t6-ck2-lehongphong-2425
-  t6-ck2-tranhungdao-2425 t6-gk1-chuvanan-2627 t6-gk1-hoacuong-2627 t6-gk1-huynhtkhang-2627 t6-gk1-phuongdong-2526 t6-gk1-quethuan-2526 t6-gk2-ngtthuat-2425 t6-gk2-nguyentrai-2425
-  t6-gk2-quethuan-2425 t6-gk2-quethuan-2526 t6-gk2-tranphu-2425 t6-gk2-trungvuong-2526 t7-ck1-huynhtkhang-2526 t7-ck1-leloi-2526 t7-ck1-lytutrong-2425 t7-ck1-myhoa-2627
-  t7-ck1-myhoatk-2627 t7-ck1-ngcongtru-2425 t7-ck1-nguyenhue-2526 t7-ck1-phuongdong-2526 t7-ck1-tayson-2526 t7-ck2-ngcongtru-2425 t7-ck2-tranhungdao-2425 t7-gk1-kimdong-2627
-  t7-gk1-lthonggam-2526 t7-gk1-lytutrong-2526 t7-gk1-ngcongtru-2425 t7-gk1-nguyentrai-2627 t7-gk1-phuongdong-2526 t7-gk1-trungvuong-2526 t7-gk2-lytutrong-2526 t7-gk2-ngcongtru-2425
-  t7-gk2-nguyenhue-2425 t7-gk2-nguyenhue-2526 t7-gk2-trungvuong-2425 t8-ck1-chuvanan-2425 t8-ck1-dodtuyen-2526 t8-ck1-ngcongtru-2425 t8-ck1-ngdchieu-2627 t8-ck1-ngtmkhai-2526
-  t8-ck1-nguyentrai-2425 t8-ck1-phuongdong-2526 t8-ck1-tayson-2526 t8-ck1-trungvuong-2526 t8-ck2-lehongphong-2425 t8-gk1-huynhtkhang-2526 t8-gk1-lytutrong-2526 t8-gk2-trungvuong-2526
-  ts10-angiang-2627 ts10-bacninh-2627 ts10-daklak-2627 ts10-gialai-2627 ts10-hanoi-2627 ts10-lamdong-2627 ts10-langson-2627 ts10-nghean-2627
-  ts10-quangngai-2627`,
+  gk2-ngchithanh-2526 gk2-ngcongtru-2425 gk2-ngthidinh-2526 gk2-nguyentrai-2425 gk2-trungvuong-2425 hsg9-danang-2526 t6-ck1-damqtrung-2627 t6-ck1-lehongphong-2526
+  t6-ck1-leloi-2526 t6-ck1-myhoa-2627 t6-ck1-myhoatk-2627 t6-ck1-ngcongtru-2425 t6-ck1-nguyentrai-2425 t6-ck1-phuongdong-2526 t6-ck1-tayson-2627 t6-ck1-trungvuong-2526
+  t6-ck2-lehongphong-2425 t6-ck2-tranhungdao-2425 t6-gk1-chuvanan-2627 t6-gk1-hoacuong-2627 t6-gk1-huynhtkhang-2627 t6-gk1-phuongdong-2526 t6-gk1-quethuan-2526 t6-gk2-ngtthuat-2425
+  t6-gk2-nguyentrai-2425 t6-gk2-quethuan-2425 t6-gk2-quethuan-2526 t6-gk2-tranphu-2425 t6-gk2-trungvuong-2526 t7-ck1-huynhtkhang-2526 t7-ck1-leloi-2526 t7-ck1-lytutrong-2425
+  t7-ck1-myhoa-2627 t7-ck1-myhoatk-2627 t7-ck1-ngcongtru-2425 t7-ck1-nguyenhue-2526 t7-ck1-phuongdong-2526 t7-ck1-tayson-2526 t7-ck2-ngcongtru-2425 t7-ck2-tranhungdao-2425
+  t7-gk1-kimdong-2627 t7-gk1-lthonggam-2526 t7-gk1-lytutrong-2526 t7-gk1-ngcongtru-2425 t7-gk1-nguyentrai-2627 t7-gk1-phuongdong-2526 t7-gk1-trungvuong-2526 t7-gk2-lytutrong-2526
+  t7-gk2-ngcongtru-2425 t7-gk2-nguyenhue-2425 t7-gk2-nguyenhue-2526 t7-gk2-trungvuong-2425 t8-ck1-chuvanan-2425 t8-ck1-dodtuyen-2526 t8-ck1-ngcongtru-2425 t8-ck1-ngdchieu-2627
+  t8-ck1-ngtmkhai-2526 t8-ck1-nguyentrai-2425 t8-ck1-phuongdong-2526 t8-ck1-tayson-2526 t8-ck1-trungvuong-2526 t8-ck2-lehongphong-2425 t8-gk1-huynhtkhang-2526 t8-gk1-lytutrong-2526
+  t8-gk2-trungvuong-2526 ts10-angiang-2627 ts10-bacninh-2627 ts10-daklak-2627 ts10-gialai-2627 ts10-hanoi-2627 ts10-lamdong-2627 ts10-langson-2627
+  ts10-nghean-2627 ts10-quangngai-2627`,
  6:`
   ck1-honghinh-2627 ck1-kimdong-2425 ck1-ndchieu-2425 ck1-nghonganh-2627 ck2-chuvanan-2526 ck2-ndchieu-2425 ck2-phuongdong-2526 gk1-hoacuong-2627
-  gk1-tranquycap-2526 gk2-nguyenhue-2526 t6-ck1-huynhtkhang-2526 t6-ck1-lythuongkiet-2526 t6-ck1-nguyenhue-2627 t6-ck1-ongichduong-2627 t6-ck1-tranquycap-2526 t6-ck2-ngcongtru-2425
-  t6-gk1-lythuongkiet-2526 t6-gk1-lytutrong-2526 t6-gk1-ngcongtru-2425 t6-gk2-lytutrong-2526 t6-gk2-ngcongtru-2425 t7-ck2-phuongdong-2526 t7-gk1-hoacuong-2627 t7-gk1-quethuan-2526
-  t7-gk2-nguyentrai-2425 t8-ck1-huynhtkhang-2526 t8-ck1-myhoa-2627 t8-ck1-myhoatk-2627 t8-ck1-tranquycap-2526 t8-ck2-ngcongtru-2425 t8-ck2-tranhungdao-2425 t8-gk1-ngcongtru-2425
-  t8-gk1-nguyendu-2425 ts10-dn-2526 ts10-dn-2627 ts10-dongnai-2627 ts10-hatinh-2627 ts10-laichau-2627 ts10-ninhbinh-2627 ts10-phutho-2627
-  ts10-sonla-2627 ts10-vinhlong-2627`,
+  gk1-tranquycap-2526 gk2-nguyenhue-2526 hsg9-danang-2425 t6-ck1-huynhtkhang-2526 t6-ck1-lythuongkiet-2526 t6-ck1-nguyenhue-2627 t6-ck1-ongichduong-2627 t6-ck1-tranquycap-2526
+  t6-ck2-ngcongtru-2425 t6-gk1-lythuongkiet-2526 t6-gk1-lytutrong-2526 t6-gk1-ngcongtru-2425 t6-gk2-lytutrong-2526 t6-gk2-ngcongtru-2425 t7-ck2-phuongdong-2526 t7-gk1-hoacuong-2627
+  t7-gk1-quethuan-2526 t7-gk2-nguyentrai-2425 t8-ck1-huynhtkhang-2526 t8-ck1-myhoa-2627 t8-ck1-myhoatk-2627 t8-ck1-tranquycap-2526 t8-ck2-ngcongtru-2425 t8-ck2-tranhungdao-2425
+  t8-gk1-ngcongtru-2425 t8-gk1-nguyendu-2425 ts10-dn-2526 ts10-dn-2627 ts10-dongnai-2627 ts10-hatinh-2627 ts10-laichau-2627 ts10-ninhbinh-2627
+  ts10-phutho-2627 ts10-sonla-2627 ts10-vinhlong-2627`,
  7:`
   t6-ck1-ngtmkhai-2526 t6-gk1-tranquycap-2526 t7-ck1-nguyentrai-2425 ts10-hcm-2627 ts10-hue-2627 ts10-quangninh-2627 ts10-tayninh-2627 ts10-thainguyen-2627
   ts10-thanhhoa-2627`

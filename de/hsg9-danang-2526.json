@@ -1,0 +1,576 @@
+{
+ "id": "hsg9-danang-2526",
+ "truong": "Đà Nẵng",
+ "nam": "2025-2026",
+ "min": 150,
+ "ghi": "Điểm từng câu, từng bước theo hướng dẫn chấm của Sở Giáo dục và Đào tạo thành phố Đà Nẵng. Lời giải viết lại chi tiết hơn; phần chứng minh KF song song với AB ở câu 5b giải cách khác với số điểm mỗi mốc giữ nguyên.",
+ "nguonDe": "https://thcs.toanmath.com/2026/03/de-chon-hoc-sinh-gioi-toan-9-nam-2025-2026-so-gddt-da-nang.html",
+ "cau": [
+  {
+   "ten": "Rút gọn biểu thức chứa căn, tính giá trị biểu thức",
+   "diem": 1.5,
+   "de": [
+    "a) Rút gọn biểu thức $A = \\frac{\\sqrt{8}}{1 + \\sqrt{2} - \\sqrt{3}} - \\sqrt{5 - (\\sqrt{6} + \\sqrt{2})\\sqrt{12 - 6\\sqrt{3}}}$.",
+    "b) Cho $a, b$ là hai số thực dương phân biệt thỏa mãn $\\frac{a^2 + b\\sqrt{ab}}{a + \\sqrt{ab}} + \\frac{a\\sqrt{a} - 3a\\sqrt{b} + 2b\\sqrt{a}}{\\sqrt{a} - \\sqrt{b}} = 0$.",
+    "Tính giá trị của biểu thức $B = \\frac{a + b}{a - b}$."
+   ],
+   "nhan": "Câu 1",
+   "giai": {
+    "buoc": [
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "$\\displaystyle \\frac{\\sqrt{8}}{1 + \\sqrt{2} - \\sqrt{3}} = \\frac{2\\sqrt{2}(1 + \\sqrt{2} + \\sqrt{3})}{(1 + \\sqrt{2})^2 - 3} = \\frac{2\\sqrt{2}(1 + \\sqrt{2} + \\sqrt{3})}{2\\sqrt{2}} = 1 + \\sqrt{2} + \\sqrt{3}$"
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "$12 - 6\\sqrt{3} = 9 - 6\\sqrt{3} + 3 = (3 - \\sqrt{3})^2$ nên",
+       "$(\\sqrt{6} + \\sqrt{2})\\sqrt{12 - 6\\sqrt{3}} = \\sqrt{2}(\\sqrt{3} + 1)\\sqrt{(3 - \\sqrt{3})^2}$"
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "$= \\sqrt{2}(\\sqrt{3} + 1)(3 - \\sqrt{3}) = \\sqrt{2} \\cdot 2\\sqrt{3} = 2\\sqrt{6}$"
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "$5 - 2\\sqrt{6} = (\\sqrt{3} - \\sqrt{2})^2$ nên $A = 1 + \\sqrt{2} + \\sqrt{3} - \\sqrt{(\\sqrt{3} - \\sqrt{2})^2} = 1 + \\sqrt{2} + \\sqrt{3} - (\\sqrt{3} - \\sqrt{2})$",
+       "Vậy $A = 1 + 2\\sqrt{2}$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Với $a \\gt  0$; $b \\gt  0$; $a \\neq b$, chia cả tử và mẫu của phân thức thứ nhất cho $\\sqrt{a}$, ta có",
+       "$\\displaystyle \\frac{a^2 + b\\sqrt{ab}}{a + \\sqrt{ab}} + \\frac{a\\sqrt{a} - 3a\\sqrt{b} + 2b\\sqrt{a}}{\\sqrt{a} - \\sqrt{b}} = \\frac{(\\sqrt{a})^3 + (\\sqrt{b})^3}{\\sqrt{a} + \\sqrt{b}} + \\frac{\\sqrt{a}(a - 3\\sqrt{ab} + 2b)}{\\sqrt{a} - \\sqrt{b}}$"
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "$\\displaystyle = \\frac{(\\sqrt{a} + \\sqrt{b})(a - \\sqrt{ab} + b)}{\\sqrt{a} + \\sqrt{b}} + \\frac{\\sqrt{a}(\\sqrt{a} - \\sqrt{b})(\\sqrt{a} - 2\\sqrt{b})}{\\sqrt{a} - \\sqrt{b}}$"
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "$= a - \\sqrt{ab} + b + a - 2\\sqrt{ab} = 2a - 3\\sqrt{ab} + b$"
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "$= (\\sqrt{a} - \\sqrt{b})(2\\sqrt{a} - \\sqrt{b})$"
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Theo giả thiết, $(\\sqrt{a} - \\sqrt{b})(2\\sqrt{a} - \\sqrt{b}) = 0$.",
+       "Vì $a \\neq b$ nên $\\sqrt{a} - \\sqrt{b} \\neq 0$, suy ra $2\\sqrt{a} - \\sqrt{b} = 0$ hay $\\sqrt{b} = 2\\sqrt{a}$. Do đó $b = 4a$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "$\\displaystyle B = \\frac{a + b}{a - b} = \\frac{a + 4a}{a - 4a} = \\frac{5a}{-3a} = -\\frac{5}{3}$",
+       "Vậy $B = -\\frac{5}{3}$."
+      ]
+     }
+    ],
+    "luuY": []
+   }
+  },
+  {
+   "ten": "Không gian mẫu, xác suất của biến cố",
+   "diem": 1.5,
+   "de": [
+    "Một hộp kín đựng 5 quả bóng có cùng khối lượng và kích thước, được đánh số 1;2;3;4;5. Lấy ngẫu nhiên lần lượt hai quả bóng từ hộp, quả bóng được lấy ra lần đầu không trả lại vào hộp. Quan sát hai số ghi trên hai quả bóng được lấy ra.",
+    "a) Mô tả không gian mẫu của phép thử và các kết quả thuận lợi cho biến cố $E$: “Số ghi trên quả bóng được lấy ra lần đầu nhỏ hơn số ghi trên quả bóng được lấy ra lần sau”.",
+    "b) Tính xác suất của biến cố $F$: “Tích hai số ghi trên hai quả bóng được lấy ra là nghiệm của bất phương trình $16 - \\sqrt{5}x \\lt  0$”."
+   ],
+   "nhan": "Câu 2",
+   "giai": {
+    "buoc": [
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Mỗi kết quả của phép thử là một cặp số $(a; b)$, trong đó $a$, $b$ lần lượt là số ghi trên quả bóng được lấy ra lần đầu và lần sau; $a$, $b$ thuộc tập hợp $\\{1; 2; 3; 4; 5\\}$ và $a \\neq b$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Không gian mẫu $\\Omega$ của phép thử gồm 20 phần tử:",
+       "$(1; 2)$; $(1; 3)$; $(1; 4)$; $(1; 5)$; $(2; 1)$; $(2; 3)$; $(2; 4)$; $(2; 5)$;",
+       "$(3; 1)$; $(3; 2)$; $(3; 4)$; $(3; 5)$; $(4; 1)$; $(4; 2)$; $(4; 3)$; $(4; 5)$;",
+       "$(5; 1)$; $(5; 2)$; $(5; 3)$; $(5; 4)$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Có 10 kết quả thuận lợi cho biến cố $E$ là $(1; 2)$; $(1; 3)$; $(1; 4)$; $(1; 5)$; $(2; 3)$; $(2; 4)$; $(2; 5)$; $(3; 4)$; $(3; 5)$; $(4; 5)$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "$16 - \\sqrt{5}x \\lt  0$ nên $\\sqrt{5}x \\gt  16$, suy ra $x \\gt  \\frac{16}{\\sqrt{5}}$.",
+       "Vì $\\frac{16}{\\sqrt{5}} \\approx 7{,}16$ nên biến cố $F$ xảy ra khi tích hai số lớn hơn hoặc bằng 8."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Có 10 kết quả thuận lợi cho biến cố $F$ là $(2; 4)$; $(2; 5)$; $(3; 4)$; $(3; 5)$; $(4; 2)$; $(4; 3)$; $(4; 5)$; $(5; 2)$; $(5; 3)$; $(5; 4)$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Vì lấy bóng ngẫu nhiên nên 20 kết quả của phép thử là đồng khả năng.",
+       "Vậy $P(F) = \\frac{10}{20} = \\frac{1}{2}$."
+      ]
+     }
+    ],
+    "luuY": []
+   }
+  },
+  {
+   "ten": "Phương trình chứa ẩn ở mẫu, bài toán công việc",
+   "diem": 2,
+   "de": [
+    "a) Giải phương trình $\\frac{1}{3x^2} + \\frac{1}{x^2 - 12x + 40} = \\frac{1}{x^2 - 3x + 10}$.",
+    "b) Hai đội công nhân cùng làm một đoạn đường trong 36 ngày thì xong. Nếu đội thứ nhất làm trong 6 ngày và đội thứ hai làm trong 18 ngày thì chỉ hoàn thành được 30% công việc. Hỏi nếu làm riêng thì mỗi đội làm xong đoạn đường đó trong bao lâu? (Giả sử năng suất mỗi đội là không đổi)."
+   ],
+   "nhan": "Câu 3",
+   "giai": {
+    "buoc": [
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "Ta có $x^2 - 12x + 40 = (x - 6)^2 + 4 \\gt  0$ và $x^2 - 3x + 10 = \\left(x - \\frac{3}{2}\\right)^2 + \\frac{31}{4} \\gt  0$ với mọi số thực $x$.",
+       "Điều kiện xác định: $x \\neq 0$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "Quy đồng mẫu vế trái, ta được $\\frac{4(x^2 - 3x + 10)}{3x^2(x^2 - 12x + 40)} = \\frac{1}{x^2 - 3x + 10}$",
+       "$4(x^2 - 3x + 10)^2 = 3x^2(x^2 - 12x + 40)$"
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "Vì $x \\neq 0$, chia hai vế cho $x^4$, ta được",
+       "$\\displaystyle 4\\left(1 - \\frac{3}{x} + \\frac{10}{x^2}\\right)^2 = 3\\left(1 - \\frac{12}{x} + \\frac{40}{x^2}\\right)$"
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "Đặt $t = \\frac{10}{x^2} - \\frac{3}{x}$, phương trình trở thành $4(1 + t)^2 = 3(1 + 4t)$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "$4t^2 - 4t + 1 = 0$",
+       "$(2t - 1)^2 = 0$",
+       "$t = \\frac{1}{2}$"
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "Với $t = \\frac{1}{2}$, ta có $\\frac{10}{x^2} - \\frac{3}{x} = \\frac{1}{2}$",
+       "$20 - 6x = x^2$",
+       "$x^2 + 6x - 20 = 0$"
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Ta có $\\Delta' = 3^2 + 20 = 29 \\gt  0$ nên phương trình có hai nghiệm phân biệt",
+       "$x_1 = -3 + \\sqrt{29}$; $x_2 = -3 - \\sqrt{29}$ (đều thỏa mãn điều kiện).",
+       "Vậy phương trình đã cho có hai nghiệm là $x = -3 + \\sqrt{29}$ và $x = -3 - \\sqrt{29}$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Gọi thời gian đội thứ nhất, đội thứ hai làm một mình xong đoạn đường lần lượt là $x$, $y$ (ngày), điều kiện $x \\gt  36$; $y \\gt  36$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Mỗi ngày đội thứ nhất làm được $\\frac{1}{x}$ (công việc), đội thứ hai làm được $\\frac{1}{y}$ (công việc).",
+       "Hai đội cùng làm trong 36 ngày thì xong nên mỗi ngày hai đội làm được $\\frac{1}{36}$ (công việc). Ta có phương trình $\\frac{1}{x} + \\frac{1}{y} = \\frac{1}{36}$ (1)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Đội thứ nhất làm trong 6 ngày được $\\frac{6}{x}$ (công việc), đội thứ hai làm trong 18 ngày được $\\frac{18}{y}$ (công việc). Khi đó hoàn thành 30% công việc, bằng $\\frac{3}{10}$ công việc, nên $\\frac{6}{x} + \\frac{18}{y} = \\frac{3}{10}$ (2)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Đặt $u = \\frac{1}{x}$; $v = \\frac{1}{y}$ ($u \\gt  0$; $v \\gt  0$). Từ (1) và (2), ta có hệ phương trình $\\begin{cases}u + v = \\frac{1}{36}\\\\6u + 18v = \\frac{3}{10}\\end{cases}$"
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Nhân hai vế của phương trình thứ nhất với 6, ta được $6u + 6v = \\frac{1}{6}$.",
+       "Trừ từng vế phương trình thứ hai cho phương trình này, ta được $12v = \\frac{2}{15}$, suy ra $v = \\frac{1}{90}$.",
+       "Do đó $u = \\frac{1}{36} - \\frac{1}{90} = \\frac{1}{60}$ (thỏa mãn)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Với $u = \\frac{1}{60}$ thì $x = 60$ (thỏa mãn); với $v = \\frac{1}{90}$ thì $y = 90$ (thỏa mãn)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Vậy nếu làm riêng thì đội thứ nhất làm xong đoạn đường trong 60 ngày, đội thứ hai làm xong trong 90 ngày."
+      ]
+     }
+    ],
+    "luuY": []
+   }
+  },
+  {
+   "ten": "Parabol và đường thẳng, giá trị lớn nhất, số nguyên và chia hết",
+   "diem": 1.5,
+   "de": [
+    "a) Trong mặt phẳng tọa độ $Oxy$, cho parabol $(P): y = \\frac{1}{2}x^2$ và đường thẳng $(d): y = x + 4$. Gọi $A, B$ là các giao điểm của $(d)$ và $(P)$, trong đó $A$ có hoành độ âm; $C$ là giao điểm của $(d)$ và trục hoành. Một điểm $M$ thay đổi trên đường tròn tâm $O$, bán kính $OA$. Tìm giá trị lớn nhất của biểu thức $T = \\sqrt{2}MB - MC$.",
+    "b) Cho các số nguyên $a, b, c$ lớn hơn 1 thỏa mãn $a(abc + 2c - b^2) = a + 2b - 3c$. Chứng minh rằng $abc$ là bình phương một số nguyên."
+   ],
+   "nhan": "Câu 4",
+   "giai": {
+    "buoc": [
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "<img src=\"/de/hinh/hsg9-danang-2526-4a-giai.png\" alt=\"Parabol (P), đường thẳng (d) cắt (P) tại A, B và cắt trục hoành tại C; đường tròn tâm O bán kính OA; E(−2; 0); K là giao điểm của tia đối của tia EB với đường tròn\" width=\"320\">",
+       "Phương trình hoành độ giao điểm của $(d)$ và $(P)$ là $\\frac{1}{2}x^2 = x + 4$ hay $x^2 - 2x - 8 = 0$",
+       "$(x + 2)(x - 4) = 0$",
+       "$x = -2$ hoặc $x = 4$",
+       "Vì $A$ có hoành độ âm nên $A(-2; 2)$ và $B(4; 8)$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "Cho $y = 0$, ta được $x = -4$. Vậy $C(-4; 0)$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "Theo định lí Pythagore, $OA = \\sqrt{2^2 + 2^2} = 2\\sqrt{2}$; $OB = \\sqrt{4^2 + 8^2} = 4\\sqrt{5}$. Ta cũng có $OC = 4$.",
+       "Vì $OB \\gt  OA$ và $OC \\gt  OA$ nên $B$, $C$ nằm ngoài đường tròn $(O; OA)$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "Lấy điểm $E(-2; 0)$ thì $OE = 2 \\lt  OA$ nên $E$ nằm trong đường tròn $(O; OA)$.",
+       "Ta có $OM^2 = OA^2 = 8 = OE \\cdot OC$, suy ra $\\frac{OC}{OM} = \\frac{OM}{OE}$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "Khi $M$ không thuộc trục hoành, xét $\\triangle OMC$ và $\\triangle OEM$ có: góc $O$ chung; $\\frac{OC}{OM} = \\frac{OM}{OE}$.",
+       "Do đó $\\triangle OMC \\backsim \\triangle OEM$ (c.g.c), suy ra $\\frac{MC}{EM} = \\frac{OC}{OM} = \\frac{4}{2\\sqrt{2}} = \\sqrt{2}$.",
+       "Khi $M(-2\\sqrt{2}; 0)$ thì $MC = 4 - 2\\sqrt{2}$; $ME = 2\\sqrt{2} - 2$. Khi $M(2\\sqrt{2}; 0)$ thì $MC = 4 + 2\\sqrt{2}$; $ME = 2\\sqrt{2} + 2$. Cả hai trường hợp đều có $MC = \\sqrt{2}ME$.",
+       "Vậy ta luôn có $MC = \\sqrt{2}ME$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "Suy ra $T = \\sqrt{2}MB - \\sqrt{2}ME = \\sqrt{2}(MB - ME) \\leq  \\sqrt{2}BE$ (vì $MB \\leq  ME + BE$).",
+       "Hai điểm $E(-2; 0)$, $B(4; 8)$ cùng với điểm $N(4; 0)$ tạo thành tam giác vuông tại $N$ có $EN = 6$; $BN = 8$ nên $BE = \\sqrt{6^2 + 8^2} = 10$.",
+       "Do đó $T \\leq  10\\sqrt{2}$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "Dấu bằng xảy ra khi $E$ nằm giữa $B$ và $M$, tức là $M$ trùng với giao điểm $K$ của tia đối của tia $EB$ với đường tròn $(O; OA)$. Điểm $K$ tồn tại vì $E$ nằm trong đường tròn.",
+       "Vậy giá trị lớn nhất của $T$ là $10\\sqrt{2}$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Từ giả thiết, ta có $a^2bc + 2ac - ab^2 = a + 2b - 3c$",
+       "$ab^2 + a + 2b = c(a^2b + 2a + 3)$ (*)",
+       "Suy ra $ab^2 + a + 2b$ chia hết cho $a^2b + 2a + 3$.",
+       "Mặt khác, $a(ab^2 + a + 2b) = b(a^2b + 2a + 3) + a^2 - 3b$ nên $a^2 - 3b$ chia hết cho $a^2b + 2a + 3$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Nếu $a^2 - 3b \\gt  0$ thì $0 \\lt  a^2 - 3b \\lt  a^2 \\lt  a^2b + 2a + 3$ nên $a^2 - 3b$ không chia hết cho $a^2b + 2a + 3$ (loại)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Nếu $a^2 - 3b \\lt  0$ thì $0 \\lt  3b - a^2 \\lt  4b$. Vì $a \\geq  2$ nên $4b \\leq  a^2b \\lt  a^2b + 2a + 3$. Do đó $3b - a^2$ không chia hết cho $a^2b + 2a + 3$ (loại)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Vậy $a^2 - 3b = 0$ hay $a^2 = 3b$. Suy ra $a^2$ chia hết cho 3, mà 3 là số nguyên tố nên $a$ chia hết cho 3.",
+       "Đặt $a = 3t$ ($t$ là số nguyên dương) thì $b = 3t^2$. Thay vào (*), ta được $27t^5 + 3t + 6t^2 = c(27t^4 + 6t + 3)$",
+       "$t(27t^4 + 6t + 3) = c(27t^4 + 6t + 3)$",
+       "Suy ra $c = t$. Do đó $abc = 3t \\cdot 3t^2 \\cdot t = 9t^4 = (3t^2)^2$.",
+       "Vậy $abc$ là bình phương của số nguyên $3t^2$."
+      ]
+     }
+    ],
+    "luuY": []
+   }
+  },
+  {
+   "ten": "Nửa đường tròn, tam giác đồng dạng, diện tích tứ giác",
+   "diem": 3.5,
+   "de": [
+    "Cho nửa đường tròn tâm $O$ có đường kính $BC = 2R$. Gọi $H$ là điểm nằm trên đoạn thẳng $OB$ ($H$ không trùng với $O$ và $B$). Đường thẳng vuông góc với $BC$ tại $H$ cắt nửa đường tròn đã cho tại $A$. Gọi $D$ là điểm nằm trên đoạn thẳng $AC$ sao cho $DH = AH$. Đường thẳng $HD$ cắt các đường thẳng $AB$ và $AO$ lần lượt tại $E$ và $I$.",
+    "a) Chứng minh rằng $OA$ vuông góc với $ED$ và $AD^2 = 2DI \\cdot DH$.",
+    "b) Gọi $K$ là giao điểm của $AH$ và $EC$; $F$ là giao điểm của $AO$ và $BD$. Chứng minh rằng tam giác $AKE$ đồng dạng với tam giác $AFD$ và $KF$ song song với $AB$.",
+    "c) Tìm vị trí điểm $H$ trên đoạn thẳng $OB$ sao cho diện tích tứ giác $ABKC$ bằng $\\frac{2\\sqrt{3}R^2}{3}$."
+   ],
+   "nhan": "Câu 5",
+   "giai": {
+    "buoc": [
+     {
+      "y": "Hình",
+      "d": 0.5,
+      "nd": [
+       "Vẽ hình đúng (hình chỉ phục vụ câu a được 0,25 điểm):",
+       "<img src=\"/de/hinh/hsg9-danang-2526-5-giai.png\" alt=\"Nửa đường tròn tâm O đường kính BC, AH vuông góc BC, D thuộc AC với DH = AH, đường thẳng HD cắt AB tại E và cắt AO tại I, K là giao điểm của AH và EC, F là giao điểm của AO và BD\" width=\"430\">"
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "Tam giác $AHD$ có $HA = HD$ nên cân tại $H$, suy ra $\\widehat{HAD} = \\widehat{HDA}$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "Tam giác $AOC$ có $OA = OC$ nên cân tại $O$, suy ra $\\widehat{OAC} = \\widehat{OCA}$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Tam giác $AHC$ vuông tại $H$ nên $\\widehat{HAC} + \\widehat{HCA} = 90^{\\circ}$. Suy ra $\\widehat{HDA} + \\widehat{OAC} = 90^{\\circ}$ hay $\\widehat{IDA} + \\widehat{IAD} = 90^{\\circ}$.",
+       "Do đó $\\widehat{AID} = 90^{\\circ}$. Vậy $OA \\perp ED$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "Ta có $\\widehat{BAC} = 90^{\\circ}$ (góc nội tiếp chắn nửa đường tròn)."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.125,
+      "nd": [
+       "Tam giác $ADE$ vuông tại $A$ nên $\\widehat{AEH} = 90^{\\circ} - \\widehat{HDA}$",
+       "$= 90^{\\circ} - \\widehat{HAD} = \\widehat{EAH}$.",
+       "Do đó tam giác $HAE$ cân tại $H$, suy ra $HE = HA = HD$. Vậy $DE = 2DH$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Xét $\\triangle DIA$ và $\\triangle DAE$ có: $\\widehat{DIA} = \\widehat{DAE} = 90^{\\circ}$; góc $D$ chung.",
+       "Do đó $\\triangle DIA \\backsim \\triangle DAE$ (g.g), suy ra $\\frac{DI}{DA} = \\frac{DA}{DE}$.",
+       "Vậy $AD^2 = DI \\cdot DE = 2DI \\cdot DH$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Ta có $\\widehat{AED} = \\widehat{BAH}$ (chứng minh trên) và $\\widehat{BAH} = \\widehat{ACB}$ (cùng phụ với góc $HAC$), suy ra $\\widehat{AED} = \\widehat{ACB}$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Xét $\\triangle ABC$ và $\\triangle ADE$ có: $\\widehat{BAC} = \\widehat{DAE} = 90^{\\circ}$; $\\widehat{ACB} = \\widehat{AED}$.",
+       "Do đó $\\triangle ABC \\backsim \\triangle ADE$ (g.g), suy ra $\\frac{AB}{AD} = \\frac{AC}{AE}$ (1)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Từ (1) suy ra $\\frac{AD}{AE} = \\frac{AB}{AC}$. Hai tam giác $ADB$ và $AEC$ cùng vuông tại $A$ nên $\\triangle ADB \\backsim \\triangle AEC$ (c.g.c).",
+       "Suy ra $\\widehat{ADB} = \\widehat{AEC}$ hay $\\widehat{ADF} = \\widehat{AEK}$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Mặt khác, $\\widehat{EAK} = \\widehat{BAH} = \\widehat{ACB} = \\widehat{OAC} = \\widehat{FAD}$.",
+       "Xét $\\triangle AKE$ và $\\triangle AFD$ có: $\\widehat{EAK} = \\widehat{FAD}$; $\\widehat{AEK} = \\widehat{ADF}$. Do đó $\\triangle AKE \\backsim \\triangle AFD$ (g.g)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Từ hai tam giác đồng dạng trên và (1), ta có $\\frac{AK}{AF} = \\frac{AE}{AD} = \\frac{AC}{AB}$, suy ra $AK \\cdot AB = AF \\cdot AC$ (2)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Kẻ $KG \\perp AC$ tại $G$. Ta có $\\widehat{KAG} = \\widehat{HAC} = \\widehat{ABC}$ (cùng phụ với góc $BAH$).",
+       "Tam giác $AKG$ vuông tại $G$ nên $AG = AK \\cdot \\cos\\widehat{KAG} = AK \\cdot \\cos\\widehat{ABC} = \\frac{AK \\cdot AB}{BC}$ (3)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Kẻ $FG' \\perp AC$ tại $G'$. Ta có $\\widehat{FAG'} = \\widehat{OAC} = \\widehat{ACB}$.",
+       "Tam giác $AFG'$ vuông tại $G'$ nên $AG' = AF \\cdot \\cos\\widehat{FAG'} = AF \\cdot \\cos\\widehat{ACB} = \\frac{AF \\cdot AC}{BC}$ (4)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.125,
+      "nd": [
+       "Từ (2), (3), (4) suy ra $AG = AG'$. Mà $G$, $G'$ cùng thuộc tia $AC$ nên $G$ trùng $G'$.",
+       "Do đó $K$, $F$ cùng nằm trên đường thẳng vuông góc với $AC$ tại $G$, hay $KF \\perp AC$.",
+       "Mà $AB \\perp AC$ nên $KF \\parallel AB$."
+      ]
+     },
+     {
+      "y": "c",
+      "d": 0.25,
+      "nd": [
+       "Đặt $BH = x$ ($0 \\lt  x \\lt  R$) thì $HC = 2R - x$.",
+       "Gọi $J$ là trung điểm của $AD$. Tam giác $AHD$ cân tại $H$ nên $HJ \\perp AC$.",
+       "$\\triangle AJH \\backsim \\triangle AHC$ (g.g) nên $AH^2 = AJ \\cdot AC$. $\\triangle HBA \\backsim \\triangle HAC$ (g.g) nên $AH^2 = HB \\cdot HC$. $\\triangle CHA \\backsim \\triangle CAB$ (g.g) nên $AC^2 = HC \\cdot BC$.",
+       "Suy ra $\\frac{AD}{AC} = \\frac{2AJ \\cdot AC}{AC^2} = \\frac{2AH^2}{AC^2} = \\frac{2HB \\cdot HC}{HC \\cdot BC} = \\frac{2HB}{BC} = \\frac{x}{R}$. Do đó $\\frac{AD}{DC} = \\frac{x}{R - x}$.",
+       "Gọi $N$ là trung điểm của $BD$ thì $ON$ là đường trung bình của tam giác $BDC$, suy ra $ON \\parallel DC$ và $ON = \\frac{1}{2}DC$.",
+       "Vì $AD \\parallel ON$ nên theo định lí Thalès, $\\frac{AF}{FO} = \\frac{AD}{ON} = \\frac{2AD}{DC} = \\frac{2x}{R - x}$.",
+       "Suy ra $\\frac{AF}{AO} = \\frac{2x}{2x + R - x} = \\frac{2x}{R + x}$. Vậy $AF = \\frac{2Rx}{R + x}$."
+      ]
+     },
+     {
+      "y": "c",
+      "d": 0.25,
+      "nd": [
+       "Tương tự, $\\triangle BHA \\backsim \\triangle BAC$ (g.g) nên $AB^2 = HB \\cdot BC$.",
+       "Ta có $\\frac{AK}{AF} = \\frac{AC}{AB} = \\sqrt{\\frac{AC^2}{AB^2}} = \\sqrt{\\frac{HC \\cdot BC}{HB \\cdot BC}} = \\sqrt{\\frac{2R - x}{x}}$.",
+       "Vậy $AK = \\frac{2Rx}{R + x} \\cdot \\sqrt{\\frac{2R - x}{x}} = \\frac{2R}{R + x}\\sqrt{x(2R - x)}$."
+      ]
+     },
+     {
+      "y": "c",
+      "d": 0.25,
+      "nd": [
+       "Diện tích tứ giác $ABKC$ là",
+       "$\\displaystyle S_{ABKC} = S_{ABC} + S_{KBC} = \\frac{1}{2}AH \\cdot BC + \\frac{1}{2}KH \\cdot BC = \\frac{1}{2}AK \\cdot BC$",
+       "$\\displaystyle = \\frac{1}{2} \\cdot \\frac{2R}{R + x}\\sqrt{x(2R - x)} \\cdot 2R = \\frac{2R^2}{R + x}\\sqrt{x(2R - x)}$"
+      ]
+     },
+     {
+      "y": "c",
+      "d": 0.25,
+      "nd": [
+       "Theo giả thiết, $\\frac{2R^2}{R + x}\\sqrt{x(2R - x)} = \\frac{2\\sqrt{3}R^2}{3}$, suy ra $\\sqrt{3x(2R - x)} = R + x$.",
+       "Bình phương hai vế, ta được $6Rx - 3x^2 = R^2 + 2Rx + x^2$",
+       "$4x^2 - 4Rx + R^2 = 0$",
+       "$(2x - R)^2 = 0$",
+       "$x = \\frac{R}{2}$ (thỏa mãn $0 \\lt  x \\lt  R$).",
+       "Vậy $H$ là trung điểm của đoạn thẳng $OB$."
+      ]
+     }
+    ],
+    "luuY": [
+     "Câu b: hướng dẫn chấm của Sở chứng minh $KF \\parallel AB$ bằng điểm đối xứng của $D$ qua $AO$, cũng 4 mốc, mỗi mốc 0,125 điểm.",
+     "Câu c: học sinh đặt $BH = x$, tính được $AH$ và diện tích tam giác $ABC$ theo $R$ và $x$ thì được 0,25 điểm (theo hướng dẫn chấm)."
+    ]
+   }
+  }
+ ]
+}

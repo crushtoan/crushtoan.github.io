@@ -1,0 +1,477 @@
+{
+ "id": "hsg9-danang-2425",
+ "truong": "Đà Nẵng",
+ "nam": "2024-2025",
+ "min": 150,
+ "ghi": "Điểm từng câu, từng bước theo hướng dẫn chấm của Sở Giáo dục và Đào tạo thành phố Đà Nẵng. Lời giải viết lại chi tiết hơn; câu 5b và câu 6 giải cách khác với số điểm mỗi mốc giữ nguyên.",
+ "nguonDe": "https://thcs.toanmath.com/2025/02/de-thi-hoc-sinh-gioi-toan-9-nam-2024-2025-so-gddt-da-nang.html",
+ "cau": [
+  {
+   "ten": "Rút gọn biểu thức chứa căn, đếm giá trị nguyên",
+   "diem": 1.5,
+   "de": [
+    "Cho biểu thức $P = \\left(\\frac{\\sqrt{x} + 1}{\\sqrt{x}} - \\frac{2}{1 - \\sqrt{x}} + \\frac{x - 3}{x - \\sqrt{x}}\\right) \\cdot \\frac{x\\sqrt{x}}{x + 5\\sqrt{x} + 6}$ (với $x \\gt  0, x \\neq 1$)",
+    "a) Rút gọn biểu thức P.",
+    "b) Có bao nhiêu giá trị nguyên của x để $P \\leq  20$?"
+   ],
+   "nhan": "Câu 1",
+   "giai": {
+    "buoc": [
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Với $x \\gt  0$; $x \\neq 1$, ta có $x - \\sqrt{x} = \\sqrt{x}(\\sqrt{x} - 1)$ và $x + 5\\sqrt{x} + 6 = (\\sqrt{x} + 2)(\\sqrt{x} + 3)$.",
+       "$\\displaystyle P = \\left(\\frac{\\sqrt{x} + 1}{\\sqrt{x}} + \\frac{2}{\\sqrt{x} - 1} + \\frac{x - 3}{\\sqrt{x}(\\sqrt{x} - 1)}\\right) \\cdot \\frac{x\\sqrt{x}}{(\\sqrt{x} + 2)(\\sqrt{x} + 3)}$"
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "$\\displaystyle = \\frac{(\\sqrt{x} + 1)(\\sqrt{x} - 1) + 2\\sqrt{x} + x - 3}{\\sqrt{x}(\\sqrt{x} - 1)} \\cdot \\frac{x\\sqrt{x}}{(\\sqrt{x} + 2)(\\sqrt{x} + 3)}$",
+       "$\\displaystyle = \\frac{2(x + \\sqrt{x} - 2)}{\\sqrt{x}(\\sqrt{x} - 1)} \\cdot \\frac{x\\sqrt{x}}{(\\sqrt{x} + 2)(\\sqrt{x} + 3)}$"
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "$\\displaystyle = \\frac{2(\\sqrt{x} - 1)(\\sqrt{x} + 2)}{\\sqrt{x}(\\sqrt{x} - 1)} \\cdot \\frac{x\\sqrt{x}}{(\\sqrt{x} + 2)(\\sqrt{x} + 3)}$"
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "$\\displaystyle = \\frac{2x}{\\sqrt{x} + 3}$",
+       "Vậy $P = \\frac{2x}{\\sqrt{x} + 3}$ với $x \\gt  0$; $x \\neq 1$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "$P \\leq  20$ hay $\\frac{2x}{\\sqrt{x} + 3} \\leq  20$. Vì $\\sqrt{x} + 3 \\gt  0$ nên $x \\leq  10(\\sqrt{x} + 3)$.",
+       "Suy ra $x - 10\\sqrt{x} + 25 \\leq  55$ hay $(\\sqrt{x} - 5)^2 \\leq  55$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Do đó $5 - \\sqrt{55} \\leq  \\sqrt{x} \\leq  5 + \\sqrt{55}$. Vì $5 - \\sqrt{55} \\lt  0 \\lt  \\sqrt{x}$ nên chỉ cần $\\sqrt{x} \\leq  5 + \\sqrt{55}$, hay $x \\leq  (5 + \\sqrt{55})^2 \\approx 154{,}16$.",
+       "Kết hợp với điều kiện $x \\gt  0$; $x \\neq 1$ và $x$ là số nguyên, ta được $x$ nhận các giá trị 2; 3; ...; 154.",
+       "Vậy có $154 - 2 + 1 = 153$ giá trị nguyên của $x$."
+      ]
+     }
+    ],
+    "luuY": [
+     "Dễ quên loại $x = 1$ nên đếm nhầm thành 154 giá trị."
+    ]
+   }
+  },
+  {
+   "ten": "Không gian mẫu, xác suất của biến cố",
+   "diem": 1.5,
+   "de": [
+    "Cho hai túi I và II, trong đó túi I chứa 6 tấm thẻ được ghi các số 1; 2; 3; 4; 5; 6 và túi II chứa 8 tấm thẻ được ghi các số 0; 1; 2; 3; 4; 5; 6; 7. Rút ngẫu nhiên từ mỗi túi ra một tấm thẻ và ghép thành số có hai chữ số, trong đó chữ số trên tấm thẻ rút từ túi I là chữ số hàng chục.",
+    "a) Mô tả không gian mẫu và các kết quả thuận lợi của biến cố A: “Số tạo thành có tổng các chữ số bằng 6”.",
+    "b) Tính xác suất của biến cố B: “Số tạo thành có chữ số hàng chục nhỏ hơn hai lần chữ số hàng đơn vị”."
+   ],
+   "nhan": "Câu 2",
+   "giai": {
+    "buoc": [
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Không gian mẫu $\\Omega$ gồm các số:",
+       "10; 11; 12; ...; 17; 20; 21; ...; 27; 30; 31; ...; 37;",
+       "40; 41; ...; 47; 50; 51; ...; 57; 60; 61; ...; 67.",
+       "Với mỗi chữ số hàng chục có 8 số nên không gian mẫu có $6 \\cdot 8 = 48$ phần tử."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Các kết quả thuận lợi của biến cố A là: 15; 24; 33; 42; 51; 60."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Vì rút ngẫu nhiên nên các kết quả có thể xảy ra là đồng khả năng.",
+       "Gọi chữ số hàng chục là $a$, chữ số hàng đơn vị là $b$ ($1 \\leq  a \\leq  6$; $0 \\leq  b \\leq  7$). Biến cố B xảy ra khi $a \\lt  2b$. Vì $a \\geq  1$ nên $b \\geq  1$.",
+       "Với $b = 1$ thì $a = 1$, có 1 kết quả thuận lợi là 11.",
+       "Với $b = 2$ thì $a$ bằng 1; 2; 3, có 3 kết quả thuận lợi là 12; 22; 32."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Với $b = 3$ thì $a$ bằng 1; 2; 3; 4; 5, có 5 kết quả thuận lợi là 13; 23; 33; 43; 53."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Với $b$ bằng 4; 5; 6; 7 thì $2b \\geq  8$ nên $a$ nhận cả 6 giá trị 1; 2; 3; 4; 5; 6. Trường hợp này có $4 \\cdot 6 = 24$ kết quả thuận lợi."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Số kết quả thuận lợi cho biến cố B là $1 + 3 + 5 + 24 = 33$.",
+       "Vậy $P(B) = \\frac{33}{48} = \\frac{11}{16}$."
+      ]
+     }
+    ],
+    "luuY": []
+   }
+  },
+  {
+   "ten": "Phương trình chứa căn, bài toán chuyển động",
+   "diem": 2,
+   "de": [
+    "a) Giải phương trình: $5x^2 + (3x - 1)\\sqrt{x^2 - 2x + 5} = 4x + 5$.",
+    "b) Một xe tải đi từ A đến B, quãng đường AB dài 140km. Sau khi xe tải đi được 36 phút, một xe khách bắt đầu đi từ B về A và gặp xe tải sau đó 1 giờ. Tính vận tốc của mỗi xe, biết thời gian xe tải đi từ A đến B nhiều hơn thời gian xe khách đi từ B về A là 28 phút."
+   ],
+   "nhan": "Câu 3",
+   "giai": {
+    "buoc": [
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Vì $x^2 - 2x + 5 = (x - 1)^2 + 4 \\gt  0$ nên phương trình xác định với mọi số thực $x$.",
+       "Nhân hai vế với 2, ta được $10x^2 + 2(3x - 1)\\sqrt{x^2 - 2x + 5} = 8x + 10$",
+       "$(9x^2 - 6x + 1) + 2(3x - 1)\\sqrt{x^2 - 2x + 5} + (x^2 - 2x + 5) = 16$",
+       "$(3x - 1)^2 + 2(3x - 1)\\sqrt{x^2 - 2x + 5} + (x^2 - 2x + 5) = 16$"
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "$\\left(3x - 1 + \\sqrt{x^2 - 2x + 5}\\right)^2 = 16$",
+       "$\\left(3x - 5 + \\sqrt{x^2 - 2x + 5}\\right)\\left(3x + 3 + \\sqrt{x^2 - 2x + 5}\\right) = 0$"
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Trường hợp 1: $3x - 5 + \\sqrt{x^2 - 2x + 5} = 0$ hay $\\sqrt{x^2 - 2x + 5} = 5 - 3x$, với $5 - 3x \\geq  0$ hay $x \\leq  \\frac{5}{3}$.",
+       "Bình phương hai vế, ta được $x^2 - 2x + 5 = (5 - 3x)^2$",
+       "$2x^2 - 7x + 5 = 0$",
+       "$(x - 1)(2x - 5) = 0$",
+       "$x = 1$ (thỏa mãn) hoặc $x = \\frac{5}{2}$ (loại)."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Trường hợp 2: $3x + 3 + \\sqrt{x^2 - 2x + 5} = 0$ hay $\\sqrt{x^2 - 2x + 5} = -3(x + 1)$, với $x + 1 \\leq  0$ hay $x \\leq  -1$.",
+       "Bình phương hai vế, ta được $x^2 - 2x + 5 = 9(x + 1)^2$",
+       "$2x^2 + 5x + 1 = 0$",
+       "Ta có $\\Delta = 5^2 - 4 \\cdot 2 \\cdot 1 = 17 \\gt  0$ nên $x = \\frac{-5 - \\sqrt{17}}{4}$ (thỏa mãn) hoặc $x = \\frac{-5 + \\sqrt{17}}{4}$ (loại vì lớn hơn $-1$).",
+       "Vậy phương trình có hai nghiệm là $x = 1$ và $x = \\frac{-5 - \\sqrt{17}}{4}$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Gọi vận tốc của xe tải và xe khách lần lượt là $x$, $y$ (km/h), điều kiện $x \\gt  0$; $y \\gt  0$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Đến lúc gặp nhau, xe tải đi được 1 giờ 36 phút, bằng $\\frac{8}{5}$ giờ, nên đi được $\\frac{8}{5}x$ (km). Xe khách đi được 1 giờ nên đi được $y$ (km).",
+       "Hai xe đi ngược chiều và gặp nhau nên $\\frac{8}{5}x + y = 140$ (1)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Đổi 28 phút = $\\frac{7}{15}$ giờ. Thời gian xe tải đi hết quãng đường nhiều hơn thời gian xe khách là 28 phút nên",
+       "$\\frac{140}{x} = \\frac{140}{y} + \\frac{7}{15}$ hay $\\frac{1}{x} = \\frac{1}{y} + \\frac{1}{300}$ (2)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Từ (1) suy ra $y = 140 - \\frac{8}{5}x$. Từ (2) suy ra $300y = 300x + xy$.",
+       "Thế $y$ vào, ta được $300\\left(140 - \\frac{8}{5}x\\right) = 300x + x\\left(140 - \\frac{8}{5}x\\right)$",
+       "$x^2 - 575x + 26250 = 0$",
+       "Ta có $\\Delta = 575^2 - 4 \\cdot 26250 = 225625 \\gt  0$, $\\sqrt{\\Delta} = 475$, nên $x_1 = \\frac{575 - 475}{2} = 50$; $x_2 = \\frac{575 + 475}{2} = 525$.",
+       "Với $x = 50$ thì $y = 140 - \\frac{8}{5} \\cdot 50 = 60$ (thỏa mãn).",
+       "Với $x = 525$ thì $y = 140 - \\frac{8}{5} \\cdot 525 = -700$ (loại).",
+       "Vậy vận tốc của xe tải là 50 km/h, vận tốc của xe khách là 60 km/h."
+      ]
+     }
+    ],
+    "luuY": [
+     "Câu a: bình phương hai vế xong phải đối chiếu điều kiện, nếu không sẽ thừa hai nghiệm $\\frac{5}{2}$ và $\\frac{-5 + \\sqrt{17}}{4}$."
+    ]
+   }
+  },
+  {
+   "ten": "Parabol và đường thẳng, định lí Viète, số nguyên và chia hết",
+   "diem": 1.5,
+   "de": [
+    "a) Trong mặt phẳng tọa độ Oxy, cho điểm $A(0; 1)$ và hàm số $y = x^2$ có đồ thị là (P). Một đường thẳng d qua A, cắt (P) tại hai điểm phân biệt B, C và cắt trục hoành tại D sao cho $OB^2 + OC^2 = 10OD^2$. Tính $\\frac{BC}{AD}$.",
+    "b) Cho các số nguyên x, y, z thỏa mãn $x^2 - 3y^2 - z^2 = xy + 3xz - 8yz$.",
+    "Chứng minh rằng $5x + 19y + 15z$ chia hết cho 44."
+   ],
+   "nhan": "Câu 4",
+   "giai": {
+    "buoc": [
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Đường thẳng $d$ đi qua $A(0; 1)$ và cắt $(P)$ tại hai điểm phân biệt nên không trùng với trục tung. Do đó $d$ có phương trình $y = kx + 1$. Vì $d$ cắt trục hoành nên $k \\neq 0$, suy ra $D\\left(-\\frac{1}{k}; 0\\right)$.",
+       "Phương trình hoành độ giao điểm của $d$ và $(P)$ là $x^2 = kx + 1$ hay $x^2 - kx - 1 = 0$.",
+       "Ta có $\\Delta = k^2 + 4 \\gt  0$ nên phương trình luôn có hai nghiệm phân biệt $x_1$, $x_2$.",
+       "<img src=\"/de/hinh/hsg9-danang-2425-4a-giai.png\" alt=\"Parabol y = x², đường thẳng d qua A cắt (P) tại B, C và cắt trục hoành tại D; H, K là hình chiếu của B, C trên trục hoành\" width=\"260\">"
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Gọi tọa độ hai giao điểm là $B(x_1; x_1^2)$, $C(x_2; x_2^2)$ và $H$, $K$ lần lượt là hình chiếu của $B$, $C$ trên trục hoành.",
+       "Theo định lí Pythagore, $OB^2 = OH^2 + BH^2 = x_1^2 + x_1^4$ và $OC^2 = OK^2 + CK^2 = x_2^2 + x_2^4$.",
+       "Theo định lí Viète, $x_1 + x_2 = k$ và $x_1x_2 = -1$, nên $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2 = k^2 + 2$.",
+       "Suy ra $OB^2 + OC^2 = (x_1^2 + x_2^2) + (x_1^2 + x_2^2)^2 - 2(x_1x_2)^2 = (k^2 + 2) + (k^2 + 2)^2 - 2 = (k^2 + 2)^2 + k^2$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Vì $OB^2 + OC^2 = 10OD^2$ nên $(k^2 + 2)^2 + k^2 = \\frac{10}{k^2}$.",
+       "Đặt $t = k^2$ ($t \\gt  0$), ta được $(t + 2)^2 + t = \\frac{10}{t}$",
+       "$t^3 + 5t^2 + 4t - 10 = 0$",
+       "$(t - 1)(t^2 + 6t + 10) = 0$",
+       "Vì $t^2 + 6t + 10 = (t + 3)^2 + 1 \\gt  0$ nên $t = 1$, suy ra $k = 1$ hoặc $k = -1$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Khi đó $(x_1 - x_2)^2 = (x_1 + x_2)^2 - 4x_1x_2 = k^2 + 4 = 5$.",
+       "Lấy điểm $G(x_2; x_1^2)$ thì tam giác $BGC$ vuông tại $G$, có $BG^2 = (x_1 - x_2)^2 = 5$.",
+       "Vì $x_1^2 - x_2^2 = (kx_1 + 1) - (kx_2 + 1) = k(x_1 - x_2)$ nên $CG^2 = k^2(x_1 - x_2)^2 = 5$.",
+       "Suy ra $BC^2 = BG^2 + CG^2 = 10$.",
+       "Tam giác $AOD$ vuông tại $O$ có $OA = 1$; $OD = \\left|-\\frac{1}{k}\\right| = 1$ nên $AD^2 = OA^2 + OD^2 = 2$.",
+       "Do đó $\\frac{BC^2}{AD^2} = \\frac{10}{2} = 5$. Vậy $\\frac{BC}{AD} = \\sqrt{5}$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Nhận xét: nếu hai số nguyên $a$, $b$ có $a^2 + b^2$ chia hết cho 7 thì $a$ và $b$ đều chia hết cho 7.",
+       "Thật vậy, một số nguyên chia cho 7 có thể viết là $7q$; $7q \\pm 1$; $7q \\pm 2$; $7q \\pm 3$ nên bình phương của nó chia cho 7 có số dư tương ứng là 0; 1; 4; 2.",
+       "Nếu có một trong hai số, chẳng hạn $a$, không chia hết cho 7 thì $a^2$ chia cho 7 dư 1; 2 hoặc 4, còn $b^2$ chia cho 7 dư 0; 1; 2 hoặc 4. Tổng hai số dư chỉ có thể là 1; 2; 3; 4; 5; 6; 8, không chia hết cho 7. Điều này trái với giả thiết.",
+       "Vậy $a$ và $b$ đều chia hết cho 7."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Nhân hai vế của đẳng thức đã cho với 2 rồi biến đổi, ta được $(x - y - z)^2 + (x - 2z)^2 = 7(y - z)^2$.",
+       "Đặt $u = x - y - z$; $v = x - 2z$; $w = y - z$ thì $u$, $v$, $w$ là các số nguyên và $u^2 + v^2 = 7w^2$.",
+       "Vì $u^2 + v^2$ chia hết cho 7 nên theo nhận xét, $u = 7u_1$; $v = 7v_1$ với $u_1$, $v_1$ là số nguyên. Thay vào, ta được $7(u_1^2 + v_1^2) = w^2$.",
+       "Do đó $w^2$ chia hết cho 7, mà 7 là số nguyên tố nên $w = 7w_1$ với $w_1$ là số nguyên. Suy ra $u_1^2 + v_1^2 = 7w_1^2$.",
+       "Lặp lại lập luận trên với $u_1$, $v_1$, $w_1$ và cứ tiếp tục như vậy, ta được $u$, $v$, $w$ cùng chia hết cho $7^n$ với mọi số nguyên dương $n$. Một số nguyên khác 0 không thể có tính chất này nên $u = v = w = 0$.",
+       "Suy ra $y = z$ và $x = 2z$. Khi đó $5x + 19y + 15z = 10z + 19z + 15z = 44z$.",
+       "Vậy $5x + 19y + 15z$ chia hết cho 44."
+      ]
+     }
+    ],
+    "luuY": [
+     "Câu b, cách khác trong hướng dẫn chấm: đặt $a = x - 2y$; $b = x - 2z$, biến đổi được $3a^2 - 8ab + b^2 = 0$. Nếu $b \\neq 0$ thì $\\left(\\frac{3a}{b} - 4\\right)^2 = 13$, vô lí vì $\\frac{3a}{b} - 4$ là số hữu tỉ còn $\\sqrt{13}$ là số vô tỉ. Vậy $b = 0$, suy ra $a = 0$ và $x = 2y = 2z$."
+    ]
+   }
+  },
+  {
+   "ten": "Tiếp tuyến của đường tròn, đường tròn nội tiếp, diện tích tam giác",
+   "diem": 2.5,
+   "de": [
+    "Từ điểm A nằm ngoài đường tròn (O), vẽ các tiếp tuyến AB, AC (B, C là tiếp điểm). Trên cung nhỏ $\\overgroup{BC}$ lấy điểm M, tiếp tuyến của (O) tại M cắt AB, AC lần lượt tại E và F, phân giác góc $\\widehat{FEA}$ cắt OA tại I. Gọi K là chân đường vuông góc hạ từ I lên AE.",
+    "a) Chứng minh các điểm O, B, A, C cùng nằm trên một đường tròn và $AK = \\frac{1}{2}(AE + AF - EF)$.",
+    "b) Cho $\\widehat{BAC} = 60^{\\circ}$, OB = 6cm và EF = 7cm. Tính diện tích tam giác MBC."
+   ],
+   "nhan": "Câu 5",
+   "giai": {
+    "buoc": [
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "<img src=\"/de/hinh/hsg9-danang-2425-5-giai.png\" alt=\"Đường tròn tâm O, tiếp tuyến AB, AC, tiếp tuyến tại M cắt AB, AC tại E, F; I là tâm đường tròn nội tiếp tam giác AEF; K, L, P là hình chiếu của I trên AE, EF, AF\" width=\"400\">",
+       "Vì $AB$, $AC$ là tiếp tuyến của $(O)$ tại $B$, $C$ nên $\\widehat{OBA} = \\widehat{OCA} = 90^{\\circ}$.",
+       "Tam giác $OBA$ vuông tại $B$ nên ba điểm $O$, $B$, $A$ cùng thuộc đường tròn đường kính $OA$.",
+       "Tam giác $OCA$ vuông tại $C$ nên ba điểm $O$, $C$, $A$ cùng thuộc đường tròn đường kính $OA$.",
+       "Vậy các điểm $O$, $B$, $A$, $C$ cùng nằm trên đường tròn đường kính $OA$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Gọi $L$, $P$ lần lượt là chân đường vuông góc hạ từ $I$ lên $EF$, $AF$.",
+       "Vì $AB$, $AC$ là hai tiếp tuyến cắt nhau tại $A$ nên $AO$ là tia phân giác của góc $BAC$, suy ra $\\widehat{IAK} = \\widehat{IAP}$.",
+       "$\\triangle AIK = \\triangle AIP$ (cạnh huyền - góc nhọn) nên $IK = IP$ và $AK = AP$.",
+       "$EI$ là tia phân giác của góc $FEA$ nên $\\triangle EIK = \\triangle EIL$ (cạnh huyền - góc nhọn), suy ra $IK = IL$ và $EK = EL$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Suy ra $IL = IP$ (cùng bằng $IK$).",
+       "Do đó $\\triangle FIL = \\triangle FIP$ (cạnh huyền - cạnh góc vuông), suy ra $FL = FP$ và $\\widehat{IFL} = \\widehat{IFP}$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Ta có $2AK = AK + AP = (AE - EK) + (AF - FP)$",
+       "$= AE + AF - (EL + FL) = AE + AF - EF$.",
+       "Vậy $AK = \\frac{1}{2}(AE + AF - EF)$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "$EB$, $EM$ là hai tiếp tuyến của $(O)$ cắt nhau tại $E$ nên $\\widehat{BOE} = \\frac{1}{2}\\widehat{BOM}$ và $\\widehat{OEB} = \\frac{1}{2}\\widehat{BEM}$.",
+       "Góc nội tiếp $BCM$ và góc ở tâm $BOM$ cùng chắn cung nhỏ $BM$ nên $\\widehat{BCM} = \\frac{1}{2}\\widehat{BOM} = \\widehat{BOE}$.",
+       "Tam giác $OBE$ vuông tại $B$ nên $\\widehat{BOE} = 90^{\\circ} - \\widehat{OEB} = 90^{\\circ} - \\frac{1}{2}\\widehat{BEM}$",
+       "$= 90^{\\circ} - \\frac{1}{2}(180^{\\circ} - \\widehat{AEF}) = \\frac{1}{2}\\widehat{AEF} = \\widehat{FEI}$.",
+       "Suy ra $\\widehat{BCM} = \\widehat{FEI}$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Chứng minh tương tự với hai tiếp tuyến $FC$, $FM$ và tia phân giác $FI$ của góc $EFA$, ta được $\\widehat{CBM} = \\widehat{EFI}$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Xét $\\triangle BCM$ và $\\triangle FEI$ có: $\\widehat{BCM} = \\widehat{FEI}$; $\\widehat{CBM} = \\widehat{EFI}$.",
+       "Do đó $\\triangle BCM \\backsim \\triangle FEI$ (g.g), suy ra $\\frac{S_{BCM}}{S_{FEI}} = \\frac{BC^2}{EF^2}$.",
+       "Mà $S_{FEI} = \\frac{1}{2}IL \\cdot EF$ nên $S_{BCM} = \\frac{BC^2}{EF^2} \\cdot \\frac{1}{2}IL \\cdot EF = \\frac{BC^2 \\cdot IL}{2EF}$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Theo tính chất hai tiếp tuyến cắt nhau, $EM = EB$; $FM = FC$; $AB = AC$.",
+       "Suy ra $2AB = AB + AC = (AE + EM) + (AF + FM) = AE + AF + EF$.",
+       "Mà $2AK = AE + AF - EF$ nên $2AB - 2AK = 2EF$, hay $AB - AK = EF = 7$ (cm)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Ta có $\\widehat{OAB} = \\frac{1}{2}\\widehat{BAC} = 30^{\\circ}$. Tam giác $OAB$ vuông tại $B$ nên $AB = \\frac{OB}{\\tan 30^{\\circ}} = 6\\sqrt{3}$ (cm).",
+       "Do đó $AK = AB - 7 = 6\\sqrt{3} - 7$ (cm).",
+       "Tam giác $AIK$ vuông tại $K$ nên $IK = AK \\cdot \\tan 30^{\\circ} = \\frac{6\\sqrt{3} - 7}{\\sqrt{3}} = \\frac{18 - 7\\sqrt{3}}{3}$ (cm).",
+       "Vậy $IL = IK = \\frac{18 - 7\\sqrt{3}}{3}$ (cm)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Tam giác $ABC$ cân tại $A$ có $\\widehat{BAC} = 60^{\\circ}$ nên là tam giác đều, suy ra $BC = AB = 6\\sqrt{3}$ (cm).",
+       "Vậy $S_{MBC} = \\frac{(6\\sqrt{3})^2}{2 \\cdot 7} \\cdot \\frac{18 - 7\\sqrt{3}}{3} = \\frac{18(18 - 7\\sqrt{3})}{7}$ (cm²), khoảng 15,1 cm²."
+      ]
+     }
+    ],
+    "luuY": [
+     "Hướng dẫn chấm của Sở chứng minh $\\widehat{BCM} = \\widehat{FEI}$ bằng cách cộng góc với $FO \\perp CM$ và $OA \\perp BC$. Lời giải trên dùng góc nội tiếp nên gọn hơn, số điểm từng mốc không đổi."
+    ]
+   }
+  },
+  {
+   "ten": "Đường thẳng đi qua điểm cố định",
+   "diem": 1,
+   "de": [
+    "Cho tam giác ABC cân tại A với $\\widehat{BAC} \\gt  90^{\\circ}$. Gọi P là một điểm thay đổi trên cạnh AC (P không trùng A, C). Đường thẳng qua P, vuông góc với đường thẳng AB và cắt đường thẳng BC tại K. Đường thẳng qua K, vuông góc với đường thẳng AC và cắt đường thẳng AB tại Q. Gọi M là trung điểm đoạn thẳng PQ. Chứng minh rằng khi điểm P thay đổi, đường thẳng KM luôn qua một điểm cố định."
+   ],
+   "nhan": "Câu 6",
+   "giai": {
+    "buoc": [
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "<img src=\"/de/hinh/hsg9-danang-2425-6-giai.png\" alt=\"Tam giác ABC cân tại A, P thuộc AC, K thuộc BC, Q thuộc đường thẳng AB; D là đỉnh thứ tư của hình bình hành PDQK, T là giao điểm của hai đường vuông góc tại B và C\" width=\"340\">",
+       "Gọi $T$ là giao điểm của đường thẳng vuông góc với $AB$ tại $B$ và đường thẳng vuông góc với $AC$ tại $C$. Vì $A$, $B$, $C$ cố định nên $T$ cố định.",
+       "Gọi $D$ là giao điểm của đường thẳng vuông góc với $AB$ tại $Q$ và đường thẳng vuông góc với $AC$ tại $P$.",
+       "Ta có $DQ \\parallel PK$ (cùng vuông góc với $AB$) và $DP \\parallel QK$ (cùng vuông góc với $AC$) nên tứ giác $PDQK$ là hình bình hành. Do đó đường thẳng $DK$ đi qua trung điểm $M$ của $PQ$."
+      ]
+     },
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "Gọi $E$ là giao điểm của $KP$ và $AB$, $F$ là giao điểm của $KQ$ và $AC$. Vì $\\widehat{BAC} \\gt  90^{\\circ}$ nên $E$ nằm giữa $B$ và $Q$, $F$ nằm giữa $C$ và $P$.",
+       "$\\triangle KEB \\backsim \\triangle KFC$ (g.g) vì $\\widehat{KEB} = \\widehat{KFC} = 90^{\\circ}$ và $\\widehat{KBE} = \\widehat{KCF}$ (tam giác $ABC$ cân tại $A$). Suy ra $\\frac{BE}{CF} = \\frac{KE}{KF}$.",
+       "$\\triangle KEQ \\backsim \\triangle KFP$ (g.g) vì $\\widehat{KEQ} = \\widehat{KFP} = 90^{\\circ}$ và góc $K$ chung. Suy ra $\\frac{EQ}{FP} = \\frac{KE}{KF}$.",
+       "Do đó $\\frac{BE}{CF} = \\frac{EQ}{FP}$ hay $\\frac{BE}{EQ} = \\frac{CF}{FP}$ (1)."
+      ]
+     },
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "Gọi $K_1$ là giao điểm của đường thẳng $KE$ với đoạn thẳng $TD$, $N$ là giao điểm của $KE$ với $TQ$.",
+       "Ba đường thẳng $TB$, $KE$, $DQ$ song song với nhau (cùng vuông góc với $AB$). Theo định lí Thalès trong các tam giác $TBQ$ và $TQD$, ta có $\\frac{BE}{EQ} = \\frac{TN}{NQ} = \\frac{TK_1}{K_1D}$ (2).",
+       "Gọi $K_2$ là giao điểm của đường thẳng $KF$ với đoạn thẳng $TD$. Ba đường thẳng $TC$, $KF$, $DP$ song song với nhau (cùng vuông góc với $AC$) nên tương tự, $\\frac{CF}{FP} = \\frac{TK_2}{K_2D}$ (3)."
+      ]
+     },
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "Từ (1), (2), (3) suy ra $\\frac{TK_1}{K_1D} = \\frac{TK_2}{K_2D}$. Hai điểm $K_1$, $K_2$ cùng nằm trên đoạn thẳng $TD$ nên $K_1$ trùng $K_2$.",
+       "Điểm này thuộc cả hai đường thẳng $KE$ và $KF$ nên chính là $K$. Do đó $T$, $K$, $D$ thẳng hàng.",
+       "Mà đường thẳng $DK$ đi qua $M$ nên đường thẳng $KM$ đi qua $T$.",
+       "Vậy khi $P$ thay đổi, đường thẳng $KM$ luôn đi qua điểm $T$ cố định."
+      ]
+     }
+    ],
+    "luuY": [
+     "Hướng dẫn chấm của Sở giải cách khác, dùng đường tròn đi qua ba điểm $A$, $P$, $Q$ và phân giác của góc $BAC$, cũng chia 4 mốc, mỗi mốc 0,25 điểm. Cách giải khác mà đúng vẫn được điểm tối đa."
+    ]
+   }
+  }
+ ]
+}
