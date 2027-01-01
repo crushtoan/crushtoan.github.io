@@ -1,0 +1,641 @@
+{
+ "id": "ck1-11-de1",
+ "kind": "ck",
+ "grade": 11,
+ "ki": 1,
+ "color": "#f2522e",
+ "title": "Cuối kì 1 Toán 11 – Đề luyện số 1",
+ "sub": "Đề tự soạn đủ cấu trúc, có phần tự luận",
+ "min": 90,
+ "n": 18,
+ "loai": "Đề tự soạn",
+ "dapAn": {
+  "nguon": "tu-soan",
+  "ghiChu": "Đề và lời giải tự soạn theo sách Kết nối tri thức, Toán 11 tập một."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ck1-11-de1-tn1",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B1",
+   "tenDang": "Độ dài cung tròn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Kim phút của một đồng hồ treo tường dài 12 cm. Trong $25$ phút, đầu mút của kim phút vạch nên một cung tròn có độ dài bằng",
+   "o": [
+    "$\\dfrac{5\\pi}6\\ \\mathrm{cm}.$",
+    "$5\\pi\\ \\mathrm{cm}.$",
+    "$10\\pi\\ \\mathrm{cm}.$",
+    "$20\\pi\\ \\mathrm{cm}.$"
+   ],
+   "a": 2,
+   "hint": "Tính xem trong $25$ phút kim phút quay được góc bao nhiêu rađian, rồi dùng ${l=R\\alpha}.$",
+   "steps": [
+    "Trong $60$ phút, kim phút quay được góc $2\\pi.$ Trong $25$ phút, kim quay được góc có độ lớn $\\alpha=\\dfrac{25}{60}\\cdot2\\pi=\\dfrac{5\\pi}6.$",
+    "Độ dài cung tròn là $l=R\\alpha=12\\cdot\\dfrac{5\\pi}6=10\\pi$ (cm). Chọn **C**."
+   ],
+   "alt": "Phương án A mới là góc quay, chưa nhân với bán kính. Lấy 24 cm làm bán kính sẽ ra phương án D."
+  },
+  {
+   "id": "ck1-11-de1-tn2",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B2",
+   "tenDang": "Công thức nhân đôi",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Với mọi số thực $x,$ biểu thức ${\\sin^24x-\\cos^24x}$ bằng",
+   "o": [
+    "$\\cos8x.$",
+    "$-\\cos8x.$",
+    "$-1.$",
+    "$-\\cos4x.$"
+   ],
+   "a": 1,
+   "hint": "Công thức nhân đôi là $\\cos2a=\\cos^2a-\\sin^2a.$ Để ý thứ tự của hai số hạng trong đề.",
+   "steps": [
+    "$\\sin^24x-\\cos^24x=-\\left(\\cos^24x-\\sin^24x\\right)\\!.$",
+    "Áp dụng $\\cos2a=\\cos^2a-\\sin^2a$ với ${a=4x}{:}$ biểu thức bằng $-\\cos8x.$ Chọn **B**."
+   ],
+   "alt": "Thử nhanh ${x=0}{:}$ biểu thức bằng $-1$ nên loại A. Thử $x=\\dfrac\\pi8{:}$ biểu thức bằng $1$ nên loại C và D."
+  },
+  {
+   "id": "ck1-11-de1-tn3",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B4",
+   "tenDang": "Phương trình lượng giác, trường hợp đặc biệt",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Nghiệm của phương trình $\\sin\\left(x-\\dfrac\\pi6\\right)=1$ là",
+   "o": [
+    "$x=\\dfrac{2\\pi}3+k2\\pi$ ${(k\\in\\mathbb{Z})}.$",
+    "$x=\\dfrac\\pi3+k2\\pi$ ${(k\\in\\mathbb{Z})}.$",
+    "$x=\\dfrac{2\\pi}3+k\\pi$ ${(k\\in\\mathbb{Z})}.$",
+    "$x=\\dfrac\\pi2+k2\\pi$ ${(k\\in\\mathbb{Z})}.$"
+   ],
+   "a": 0,
+   "hint": "$\\sin u=1\\Leftrightarrow u=\\dfrac\\pi2+k2\\pi$ ${(k\\in\\mathbb{Z})}.$",
+   "steps": [
+    "$\\sin\\left(x-\\dfrac\\pi6\\right)=1\\Leftrightarrow x-\\dfrac\\pi6=\\dfrac\\pi2+k2\\pi.$",
+    "Suy ra $x=\\dfrac\\pi2+\\dfrac\\pi6+k2\\pi=\\dfrac{2\\pi}3+k2\\pi$ ${(k\\in\\mathbb{Z})}.$ Chọn **A**."
+   ],
+   "alt": "Quên đổi dấu khi chuyển vế sẽ ra phương án B. Phương án C thừa nghiệm: với $x=\\dfrac{5\\pi}3$ thì $\\sin\\dfrac{3\\pi}2=-1.$"
+  },
+  {
+   "id": "ck1-11-de1-tn4",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B5",
+   "tenDang": "Dãy số bị chặn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các dãy số $(u_n)$ có số hạng tổng quát dưới đây, dãy số nào bị chặn?",
+   "o": [
+    "${u_n=n^2-10n}.$",
+    "${u_n=5-n}.$",
+    "${u_n=(-3)^n}.$",
+    "$u_n=\\dfrac{3n+1}{n+2}.$"
+   ],
+   "a": 3,
+   "hint": "Dãy số bị chặn phải vừa bị chặn trên, vừa bị chặn dưới.",
+   "steps": [
+    "$u_n=\\dfrac{3n+1}{n+2}=3-\\dfrac5{n+2}.$ Vì $0\\lt\\dfrac5{n+2}\\le\\dfrac53$ nên $\\dfrac43\\le u_n\\lt3$ với mọi ${n\\in\\mathbb{N}^*}.$ Dãy số này bị chặn.",
+    "$u_n=n^2-10n=(n-5)^2-25$ bị chặn dưới bởi $-25$ nhưng không bị chặn trên.",
+    "${u_n=5-n}$ không bị chặn dưới; ${u_n=(-3)^n}$ không bị chặn trên, cũng không bị chặn dưới. Chọn **D**."
+   ],
+   "alt": "Dãy ở phương án A và phương án B chỉ bị chặn một phía, nên chưa phải dãy số bị chặn."
+  },
+  {
+   "id": "ck1-11-de1-tn5",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B7",
+   "tenDang": "Công bội của cấp số nhân",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho cấp số nhân $(u_n)$ có ${u_2=6}$ và ${u_5=-162}.$ Công bội của cấp số nhân đó bằng",
+   "o": [
+    "$-3.$",
+    "$3.$",
+    "$-27.$",
+    "$-9.$"
+   ],
+   "a": 0,
+   "hint": "Từ $u_2$ đến $u_5$ phải nhân với $q$ mấy lần?",
+   "steps": [
+    "${u_5=u_2\\cdot q^3}$ nên $q^3=\\dfrac{-162}6=-27.$",
+    "Suy ra ${q=-3}.$ Chọn **A**."
+   ],
+   "alt": "Thử lại: $6;$ $-18;$ $54;$ $-162.$ Phương án C mới là $q^3,$ phương án D là lấy $-27$ chia cho $3.$"
+  },
+  {
+   "id": "ck1-11-de1-tn6",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "11B9",
+   "tenDang": "Nhóm chứa tứ phân vị thứ ba",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Khối lượng cặp sách (đơn vị: kg) của $40$ học sinh lớp 11 được ghi lại ở bảng dưới. Nhóm chứa tứ phân vị thứ ba của mẫu số liệu ghép nhóm này là",
+   "fig": "<table class=\"qtb\"><tr><th>Khối lượng (kg)</th><th>Số học sinh</th></tr><tr><th>[2; 3)</th><td>4</td></tr><tr><th>[3; 4)</th><td>9</td></tr><tr><th>[4; 5)</th><td>16</td></tr><tr><th>[5; 6)</th><td>8</td></tr><tr><th>[6; 7)</th><td>3</td></tr></table>",
+   "figAlt": "Bảng số liệu. Khối lượng (kg): [2; 3); [3; 4); [4; 5); [5; 6); [6; 7). Số học sinh: 4; 9; 16; 8; 3.",
+   "o": [
+    "$[2;3).$",
+    "$[3;4).$",
+    "$[4;5).$",
+    "$[5;6).$"
+   ],
+   "a": 3,
+   "hint": "Tính $\\dfrac{3n}4$ rồi cộng dồn tần số từ nhóm đầu, xem đến nhóm nào thì đủ.",
+   "steps": [
+    "Cỡ mẫu ${n=40}$ nên $\\dfrac{3n}4=30.$",
+    "Cộng dồn ba nhóm đầu: $4+9+16=29\\lt30.$ Cộng thêm nhóm thứ tư: ${29+8=37\\gt30}.$",
+    "Vậy nhóm chứa $Q_3$ là $[5;6).$ Chọn **D**."
+   ],
+   "alt": "Nhóm $[4;5)$ có tần số lớn nhất nên là nhóm chứa mốt. Hết nhóm này mới được $29$ học sinh, còn thiếu $1$ nữa mới đủ $30.$"
+  },
+  {
+   "id": "ck1-11-de1-tn7",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B10",
+   "tenDang": "Giao điểm của đường thẳng và mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tứ diện $ABCD.$ Lấy điểm $M$ trên cạnh $AB$ và điểm $N$ trên cạnh $AC$ sao cho $MN$ không song song với $BC$ (hình dưới). Giao điểm của đường thẳng $MN$ và mặt phẳng $(BCD)$ là giao điểm của $MN$ với đường thẳng nào sau đây?",
+   "fig": "<svg viewBox=\"0 0 256 230\" width=\"256\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"34\" y1=\"150\" x2=\"226\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"120\" y1=\"24\" x2=\"34\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"120\" y1=\"24\" x2=\"110\" y2=\"204\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"120\" y1=\"24\" x2=\"226\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"150\" x2=\"110\" y2=\"204\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"110\" y1=\"204\" x2=\"226\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"120\" cy=\"24\" r=\"2.6\" fill=\"currentColor\"/><text x=\"120\" y=\"17.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"34\" cy=\"150\" r=\"2.6\" fill=\"currentColor\"/><text x=\"21\" y=\"158.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"110\" cy=\"204\" r=\"2.6\" fill=\"currentColor\"/><text x=\"110\" y=\"226.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"226\" cy=\"150\" r=\"2.6\" fill=\"currentColor\"/><text x=\"240\" y=\"158.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"94.2\" cy=\"61.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"80.2\" y=\"63.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><circle cx=\"114\" cy=\"132\" r=\"2.6\" fill=\"currentColor\"/><text x=\"127\" y=\"137.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">N</text><line x1=\"94.2\" y1=\"61.8\" x2=\"114\" y2=\"132\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2\"/></svg>",
+   "figAlt": "Hình tứ diện ABCD, cạnh BD vẽ nét đứt. Điểm M trên cạnh AB gần A, điểm N trên cạnh AC gần C. Đoạn MN nằm trong mặt ABC.",
+   "o": [
+    "$BD.$",
+    "$CD.$",
+    "$BC.$",
+    "$AD.$"
+   ],
+   "a": 2,
+   "hint": "Tìm một đường thẳng của mặt phẳng $(BCD)$ nằm cùng mặt phẳng với $MN.$",
+   "steps": [
+    "$MN$ và $BC$ cùng nằm trong mặt phẳng $(ABC)$ và không song song nên cắt nhau tại một điểm $I.$",
+    "${I\\in BC}$ mà ${BC\\subset(BCD)}$ nên ${I\\in(BCD)}.$ Vậy $I$ là giao điểm của $MN$ và $(BCD).$ Chọn **C**."
+   ],
+   "alt": "$MN$ chéo với cả $BD$ và $CD,$ dù khi kéo dài trên hình vẽ chúng trông như cắt nhau. Đường thẳng $AD$ không nằm trong $(BCD).$"
+  },
+  {
+   "id": "ck1-11-de1-tn8",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B11",
+   "tenDang": "Vị trí tương đối của hai đường thẳng, lí thuyết",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian, mệnh đề nào sau đây đúng?",
+   "o": [
+    "Hai đường thẳng không có điểm chung thì song song với nhau.",
+    "Hai đường thẳng cùng nằm trong một mặt phẳng và không có điểm chung thì song song với nhau.",
+    "Hai đường thẳng cùng song song với một mặt phẳng thì song song với nhau.",
+    "Hai đường thẳng chéo nhau thì cùng nằm trong một mặt phẳng."
+   ],
+   "a": 1,
+   "hint": "Nhớ lại định nghĩa: hai đường thẳng song song cần đủ hai điều kiện nào?",
+   "steps": [
+    "Theo định nghĩa, hai đường thẳng song song là hai đường thẳng đồng phẳng và không có điểm chung. Vậy mệnh đề B đúng.",
+    "A sai vì hai đường thẳng đó còn có thể chéo nhau. C sai vì chúng còn có thể cắt nhau hoặc chéo nhau. D sai vì hai đường thẳng chéo nhau không đồng phẳng. Chọn **B**."
+   ],
+   "alt": "Lấy hình hộp $ABCD.A'B'C'D'$ để thử: $AB$ và $CC'$ không có điểm chung nhưng chéo nhau; $A'B'$ và $B'C'$ cùng song song với $(ABCD)$ nhưng cắt nhau."
+  },
+  {
+   "id": "ck1-11-de1-tn9",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B12",
+   "tenDang": "Đường thẳng song song với mặt phẳng trong hình chóp",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M,$ $N$ lần lượt là trung điểm của các cạnh $SA,$ $SB.$ Đường thẳng $MN$ song song với mặt phẳng nào sau đây?",
+   "o": [
+    "$(SAB).$",
+    "$(SAD).$",
+    "$(SBC).$",
+    "$(SCD).$"
+   ],
+   "a": 3,
+   "hint": "$MN$ song song với những cạnh nào của đáy?",
+   "steps": [
+    "$MN$ là đường trung bình của tam giác $SAB$ nên ${MN\\parallel AB}.$ Mà ${AB\\parallel CD}$ nên ${MN\\parallel CD}.$",
+    "${MN\\mathrel{\\not\\subset}(SCD)},$ ${CD\\subset(SCD)}$ và ${MN\\parallel CD}$ nên ${MN\\parallel(SCD)}.$ Chọn **D**."
+   ],
+   "alt": "$MN$ nằm trong $(SAB)$ nên không song song với $(SAB).$ $MN$ cắt $(SAD)$ tại $M$ và cắt $(SBC)$ tại $N.$"
+  },
+  {
+   "id": "ck1-11-de1-tn10",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "11B14",
+   "tenDang": "Ảnh của một điểm qua phép chiếu song song",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho tứ diện $ABCD.$ Gọi $G$ là trọng tâm của tam giác $ACD.$ Qua phép chiếu song song lên mặt phẳng $(BCD)$ theo phương $AB,$ điểm $G$ biến thành",
+   "o": [
+    "trọng tâm của tam giác $BCD.$",
+    "trung điểm của cạnh $CD.$",
+    "điểm $B.$",
+    "trung điểm của cạnh $BC.$"
+   ],
+   "a": 0,
+   "hint": "Tìm ảnh của ba đỉnh $A,$ $C,$ $D$ trước. Phép chiếu song song giữ nguyên tỉ số của hai đoạn thẳng cùng nằm trên một đường thẳng.",
+   "steps": [
+    "Phép chiếu theo phương $AB$ biến $A$ thành $B.$ Hai điểm $C,$ $D$ thuộc $(BCD)$ nên giữ nguyên, trung điểm $I$ của $CD$ cũng giữ nguyên.",
+    "$G$ thuộc đoạn $AI$ và ${AG=2GI}.$ Ảnh $G'$ của $G$ thuộc đoạn $BI$ và ${BG'=2G'I}.$",
+    "Vậy $G'$ là trọng tâm của tam giác $BCD.$ Chọn **A**."
+   ],
+   "alt": "Trung điểm của $CD$ là ảnh của $G$ khi chiếu theo phương $AG,$ còn điểm $B$ là ảnh của $A.$ Đọc kĩ phương chiếu trước khi chọn."
+  },
+  {
+   "id": "ck1-11-de1-tn11",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "11B15",
+   "tenDang": "Giới hạn của dãy số dạng lũy thừa",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các dãy số có số hạng tổng quát dưới đây, dãy số nào có giới hạn bằng $0?$",
+   "o": [
+    "$u_n=\\left(\\dfrac{\\sqrt5}2\\right)^n.$",
+    "${u_n=(-0{,}99)^n}.$",
+    "$u_n=\\left(\\dfrac\\pi3\\right)^n.$",
+    "$u_n=\\left(\\dfrac{100}{99}\\right)^n.$"
+   ],
+   "a": 1,
+   "hint": "${\\lim q^n=0}$ khi ${|q|\\lt1}.$",
+   "steps": [
+    "$|-0{,}99|=0{,}99\\lt1$ nên $\\lim(-0{,}99)^n=0.$",
+    "$\\dfrac{\\sqrt5}2\\approx1{,}118;$ $\\dfrac\\pi3\\approx1{,}047;$ $\\dfrac{100}{99}\\approx1{,}010$ đều lớn hơn $1$ nên ba dãy số còn lại có giới hạn là $+\\infty.$ Chọn **B**."
+   ],
+   "alt": "Cơ số chỉ hơn $1$ một chút thì dãy vẫn dần tới $+\\infty.$ Dấu trừ của $-0{,}99$ chỉ làm các số hạng đổi dấu luân phiên, khoảng cách tới $0$ vẫn nhỏ dần."
+  },
+  {
+   "id": "ck1-11-de1-tn12",
+   "t": "mc",
+   "topic": "Giới hạn",
+   "dang": "11B16",
+   "tenDang": "Giới hạn một bên bằng vô cực",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Giá trị của $\\displaystyle\\lim_{x\\to3^-}\\dfrac{2x-7}{x-3}$ là",
+   "o": [
+    "$-\\infty.$",
+    "$0.$",
+    "$+\\infty.$",
+    "$2.$"
+   ],
+   "a": 2,
+   "hint": "Xét riêng giới hạn của tử, giới hạn của mẫu và dấu của mẫu khi ${x\\lt3}.$",
+   "steps": [
+    "$\\displaystyle\\lim_{x\\to3^-}(2x-7)=-1\\lt0.$",
+    "$\\displaystyle\\lim_{x\\to3^-}(x-3)=0$ và ${x-3\\lt0}$ với mọi ${x\\lt3}.$",
+    "Tử dần tới một số âm, mẫu dần tới $0$ và mang dấu âm nên giới hạn bằng $+\\infty.$ Chọn **C**."
+   ],
+   "alt": "Thử ${x=2{,}9}{:}$ $\\dfrac{2\\cdot2{,}9-7}{2{,}9-3}=12,$ là số dương. Số $2$ ở phương án D là giới hạn khi ${x\\to+\\infty}.$"
+  },
+  {
+   "id": "ck1-11-de1-ds1",
+   "t": "tf",
+   "topic": "Hình học không gian",
+   "dang": "11B13",
+   "tenDang": "Quan hệ song song trong hình lăng trụ tam giác",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình lăng trụ tam giác $ABC.A'B'C'.$ Gọi $M$ là trung điểm của cạnh $BC$ (hình dưới).",
+   "fig": "<svg viewBox=\"0 0 250 236\" width=\"250\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"46\" y1=\"160\" x2=\"208\" y2=\"160\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"46\" y1=\"160\" x2=\"156\" y2=\"183\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"46\" y1=\"160\" x2=\"208\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"46\" y1=\"160\" x2=\"104\" y2=\"206\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"104\" y1=\"206\" x2=\"208\" y2=\"160\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"46\" y1=\"36\" x2=\"104\" y2=\"82\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"104\" y1=\"82\" x2=\"208\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"46\" y1=\"36\" x2=\"208\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"46\" y1=\"160\" x2=\"46\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"104\" y1=\"206\" x2=\"104\" y2=\"82\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"208\" y1=\"160\" x2=\"208\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"156\" y1=\"183\" x2=\"208\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"46\" y1=\"36\" x2=\"104\" y2=\"206\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"46\" cy=\"160\" r=\"2.6\" fill=\"currentColor\"/><text x=\"33\" y=\"170.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"104\" cy=\"206\" r=\"2.6\" fill=\"currentColor\"/><text x=\"104\" y=\"230.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"208\" cy=\"160\" r=\"2.6\" fill=\"currentColor\"/><text x=\"222\" y=\"170.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"46\" cy=\"36\" r=\"2.6\" fill=\"currentColor\"/><text x=\"32\" y=\"37.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text><circle cx=\"104\" cy=\"82\" r=\"2.6\" fill=\"currentColor\"/><text x=\"90\" y=\"99.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B′</text><circle cx=\"208\" cy=\"36\" r=\"2.6\" fill=\"currentColor\"/><text x=\"223\" y=\"37.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C′</text><circle cx=\"156\" cy=\"183\" r=\"2.6\" fill=\"currentColor\"/><text x=\"165\" y=\"202.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text></svg>",
+   "figAlt": "Hình lăng trụ tam giác ABC.A'B'C', đáy ABC ở dưới, cạnh AC vẽ nét đứt. M là trung điểm của BC. Các đoạn AM, AC', MC' và A'B được vẽ thêm.",
+   "s": [
+    {
+     "x": "Mặt phẳng $(ABC)$ song song với mặt phẳng $(A'B'C').$",
+     "a": true,
+     "why": "Hai mặt đáy của hình lăng trụ nằm trên hai mặt phẳng song song."
+    },
+    {
+     "x": "Giao tuyến của hai mặt phẳng $(AB'C')$ và $(ABC)$ là đường thẳng đi qua $A$ và song song với $AC.$",
+     "a": false,
+     "why": "${B'C'\\parallel BC}$ nên giao tuyến đi qua $A$ và song song với $BC.$ Đường thẳng $AC$ đi qua $A$ nên không thể có đường thẳng nào đi qua $A$ mà song song với $AC.$"
+    },
+    {
+     "x": "Đường thẳng $A'B$ song song với mặt phẳng $(AMC').$",
+     "a": true,
+     "why": "Gọi $I$ là giao điểm của $A'C$ và $AC'$ thì $I$ là trung điểm của $A'C.$ $MI$ là đường trung bình của tam giác $A'BC$ nên ${MI\\parallel A'B}.$ Mà ${MI\\subset(AMC')},$ ${A'B\\mathrel{\\not\\subset}(AMC')}$ nên ${A'B\\parallel(AMC')}.$"
+    },
+    {
+     "x": "Đường thẳng $B'C$ cắt mặt phẳng $(AMC')$ tại điểm $J$ thỏa mãn ${B'J=2JC}.$",
+     "a": true,
+     "why": "Trong mặt phẳng $(BCC'B'),$ gọi $J$ là giao điểm của $B'C$ và $C'M$ thì $J$ là giao điểm của $B'C$ và $(AMC').$ Vì ${MC\\parallel B'C'}$ nên $\\dfrac{JC}{JB'}=\\dfrac{MC}{B'C'}=\\dfrac12,$ tức là ${B'J=2JC}.$"
+    }
+   ],
+   "hint": "Ý b): hai mặt phẳng chứa $B'C'$ và $BC$ song song với nhau. Ý c): gọi $I$ là tâm của hình bình hành $ACC'A'.$ Ý d): làm việc trong mặt phẳng $(BCC'B').$",
+   "alt": "Ý b) chỉ đổi $BC$ thành $AC.$ Gặp câu về giao tuyến, hãy viết rõ hai đường thẳng song song mình đang dùng."
+  },
+  {
+   "id": "ck1-11-de1-ds2",
+   "t": "tf",
+   "topic": "Giới hạn",
+   "dang": "11B17",
+   "tenDang": "Giới hạn và tính liên tục của hàm số cho bởi hai công thức",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số ${f(x)=\\begin{cases}\\dfrac{x^2+x-6}{x-2}&\\text{khi }x\\gt2\\\\x-6+m^2&\\text{khi }x\\le2\\end{cases}}$ với $m$ là tham số.",
+   "s": [
+    {
+     "x": "${\\displaystyle\\lim_{x\\to2^+}f(x)=5}.$",
+     "a": true,
+     "why": "Với ${x\\gt2}{:}$ $f(x)=\\dfrac{(x-2)(x+3)}{x-2}=x+3$ nên $\\displaystyle\\lim_{x\\to2^+}f(x)=2+3=5.$"
+    },
+    {
+     "x": "${\\displaystyle\\lim_{x\\to+\\infty}f(x)=1}.$",
+     "a": false,
+     "why": "Với ${x\\gt2}{:}$ ${f(x)=x+3}$ nên $\\displaystyle\\lim_{x\\to+\\infty}f(x)=+\\infty.$"
+    },
+    {
+     "x": "Khi ${m=1},$ hàm số $f(x)$ không có giới hạn tại ${x=2}.$",
+     "a": true,
+     "why": "Khi ${m=1}{:}$ $\\displaystyle\\lim_{x\\to2^-}f(x)=2-6+1=-3,$ khác $\\displaystyle\\lim_{x\\to2^+}f(x)=5.$ Hai giới hạn một bên khác nhau nên không tồn tại giới hạn tại ${x=2}.$"
+    },
+    {
+     "x": "${m=3}$ là giá trị duy nhất của $m$ để hàm số $f(x)$ liên tục trên $\\mathbb{R}.$",
+     "a": false,
+     "why": "Hàm số liên tục trên từng khoảng $(-\\infty;2)$ và $(2;+\\infty).$ Hàm số liên tục tại ${x=2}$ khi $2-6+m^2=5\\Leftrightarrow m^2=9\\Leftrightarrow m=±3.$ Có hai giá trị của $m.$"
+    }
+   ],
+   "hint": "Rút gọn phân thức trước. Ý d): giải phương trình bậc hai ẩn $m$ cho đủ nghiệm.",
+   "alt": "Ý b): bậc của tử lớn hơn bậc của mẫu nên giới hạn tại vô cực không phải tỉ số hai hệ số. Ý d): chữ “duy nhất” quyết định, đừng quên ${m=-3}.$"
+  },
+  {
+   "id": "ck1-11-de1-tln1",
+   "t": "sa",
+   "topic": "Lượng giác",
+   "dang": "11B4",
+   "tenDang": "Thời điểm mô hình lượng giác đạt một giá trị cho trước",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một camera ở cổng trường quay qua quay lại để quan sát. Tại giây thứ $t$ ${(t\\ge0)},$ góc lệch của camera so với hướng chính giữa là ${\\alpha(t)=60\\cos\\left(\\dfrac{\\pi t}6-\\dfrac{2\\pi}3\\right)}$ (độ), trong đó ${\\alpha(t)\\gt0}$ khi camera lệch sang phải và ${\\alpha(t)\\lt0}$ khi camera lệch sang trái. Nhà xe nằm ở hướng lệch sang phải $30^\\circ.$ Kể từ lúc ${t=0},$ lần thứ ba camera hướng đúng vào nhà xe là ở giây thứ bao nhiêu?",
+   "a": 14,
+   "hint": "Giải ${\\alpha(t)=30},$ lấy đủ hai họ nghiệm rồi xếp các nghiệm không âm từ nhỏ đến lớn.",
+   "steps": [
+    "$\\alpha(t)=30\\Leftrightarrow\\cos\\left(\\dfrac{\\pi t}6-\\dfrac{2\\pi}3\\right)=\\dfrac12\\Leftrightarrow\\dfrac{\\pi t}6-\\dfrac{2\\pi}3=±\\dfrac\\pi3+k2\\pi$ ${(k\\in\\mathbb{Z})}.$",
+    "Họ thứ nhất: $\\dfrac{\\pi t}6=\\pi+k2\\pi$ nên ${t=6+12k}.$",
+    "Họ thứ hai: $\\dfrac{\\pi t}6=\\dfrac\\pi3+k2\\pi$ nên ${t=2+12k}.$",
+    "Các nghiệm không âm xếp theo thứ tự tăng dần: $2;$ $6;$ $14;$ $18;$ … Lần thứ ba là ở giây thứ $14.$"
+   ],
+   "alt": "Chỉ lấy một họ nghiệm thì lần thứ ba sẽ ra $30$ hoặc $26.$ Cứ mỗi $12$ giây, camera đi qua hướng nhà xe hai lần: một lần lúc đi, một lần lúc về."
+  },
+  {
+   "id": "ck1-11-de1-tln2",
+   "t": "sa",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B6",
+   "tenDang": "Tổng các số hạng đầu của cấp số cộng",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho cấp số cộng $(u_n)$ có ${u_1=-20}$ và công sai ${d=3}.$ Gọi $S_n$ là tổng của $n$ số hạng đầu. Tìm số nguyên dương $n$ nhỏ nhất để ${S_n\\gt0}.$",
+   "a": 15,
+   "hint": "Viết $S_n$ theo $n.$ Vì ${n\\gt0}$ nên chỉ cần xét dấu của phần còn lại.",
+   "steps": [
+    "$S_n=\\dfrac n2\\big[2u_1+(n-1)d\\big]=\\dfrac n2(3n-43).$",
+    "Vì ${n\\gt0}$ nên $S_n\\gt0\\Leftrightarrow3n-43\\gt0\\Leftrightarrow n\\gt\\dfrac{43}3\\approx14{,}33.$",
+    "Số nguyên dương $n$ nhỏ nhất là $15.$"
+   ],
+   "alt": "Thử lại: $S_{14}=\\dfrac{14}2(3\\cdot14-43)=-7\\lt0,$ $S_{15}=\\dfrac{15}2(3\\cdot15-43)=15\\gt0.$ Số hạng dương đầu tiên là ${u_8=1},$ nhưng khi đó tổng vẫn còn âm."
+  },
+  {
+   "id": "ck1-11-de1-tln3",
+   "t": "sa",
+   "topic": "Thống kê",
+   "dang": "11B9",
+   "tenDang": "Tìm tần số khi biết số trung bình",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Thời gian học từ vựng tiếng Anh mỗi ngày (đơn vị: phút) của các bạn trong một câu lạc bộ được ghi lại ở bảng dưới, trong đó một ô bị nhòe nên ghi là $x.$ Biết số trung bình của mẫu số liệu ghép nhóm này bằng $40$ phút. Tìm $x.$",
+   "fig": "<table class=\"qtb\"><tr><th>Thời gian (phút)</th><th>Số bạn</th></tr><tr><th>[0; 20)</th><td>6</td></tr><tr><th>[20; 40)</th><td>$x$</td></tr><tr><th>[40; 60)</th><td>11</td></tr><tr><th>[60; 80)</th><td>5</td></tr></table>",
+   "figAlt": "Bảng số liệu. Thời gian (phút): [0; 20); [20; 40); [40; 60); [60; 80). Số bạn: 6; x; 11; 5.",
+   "a": 8,
+   "hint": "Thay mỗi nhóm bằng giá trị đại diện. Cỡ mẫu cũng chứa $x.$",
+   "steps": [
+    "Giá trị đại diện của bốn nhóm lần lượt là $10;$ $30;$ $50;$ $70.$ Cỡ mẫu là $6+x+11+5=x+22.$",
+    "Tổng các tích là $6\\cdot10+30x+11\\cdot50+5\\cdot70=30x+960.$",
+    "$\\dfrac{30x+960}{x+22}=40\\Leftrightarrow30x+960=40x+880\\Leftrightarrow10x=80\\Leftrightarrow x=8.$"
+   ],
+   "alt": "Thử lại với ${x=8}{:}$ cỡ mẫu $30,$ tổng $1200,$ trung bình $\\dfrac{1200}{30}=40.$ Hay quên cộng $x$ vào cỡ mẫu."
+  },
+  {
+   "id": "ck1-11-de1-tln4",
+   "t": "sa",
+   "topic": "Hình học không gian",
+   "dang": "11B10",
+   "tenDang": "Giao điểm của đường thẳng và mặt phẳng, tính độ dài",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$ và ${SC=20}.$ Gọi $M$ là trung điểm của cạnh $SB,$ $N$ là điểm thuộc cạnh $SD$ sao cho ${SN=2ND}.$ Mặt phẳng $(AMN)$ cắt cạnh $SC$ tại điểm $K.$ Tính độ dài đoạn thẳng $KC.$",
+   "a": 12,
+   "hint": "Gọi $I$ là giao điểm của $MN$ và $SO$ thì $K$ là giao điểm của $AI$ và $SC.$ Tính tỉ số $\\dfrac{SO}{SI}$ trong $(SBD)$ rồi dùng nó trong $(SAC).$",
+   "steps": [
+    "Trong $(SBD),$ gọi $I$ là giao điểm của $MN$ và $SO.$ Trong $(SAC),$ $AI$ cắt $SC$ tại $K.$",
+    "Kẻ ${BP\\parallel MN}$ và ${DQ\\parallel MN}$ với $P,$ $Q$ thuộc đường thẳng $SO.$ Theo định lí Thalès: $\\dfrac{SP}{SI}=\\dfrac{SB}{SM}=2$ và $\\dfrac{SQ}{SI}=\\dfrac{SD}{SN}=\\dfrac32.$",
+    "${OB=OD}$ và ${BP\\parallel DQ}$ nên $O$ là trung điểm của $PQ.$ Do đó ${SP+SQ=2SO},$ suy ra $2\\cdot\\dfrac{SO}{SI}=2+\\dfrac32=\\dfrac72.$",
+    "Trong $(SAC),$ kẻ ${CR\\parallel AI}$ với $R$ thuộc đường thẳng $SO.$ $O$ là trung điểm của $AC$ nên cũng là trung điểm của $IR,$ do đó ${SI+SR=2SO}.$",
+    "Theo định lí Thalès: $\\dfrac{SC}{SK}=\\dfrac{SR}{SI}=2\\cdot\\dfrac{SO}{SI}-1=\\dfrac72-1=\\dfrac52.$",
+    "$SK=\\dfrac25\\cdot20=8$ nên $KC=20-8=12.$"
+   ],
+   "alt": "Đề hỏi $KC,$ không hỏi ${SK=8}.$ Công thức kiểm tra nhanh khi đáy là hình bình hành: $\\dfrac{SA}{SA}+\\dfrac{SC}{SK}=\\dfrac{SB}{SM}+\\dfrac{SD}{SN},$ tức là $1+\\dfrac52=2+\\dfrac32.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck1-11-de1-tl1",
+   "t": "tl",
+   "topic": "Giới hạn",
+   "dang": "11B16",
+   "tenDang": "Giới hạn của dãy số và giới hạn của hàm số dạng 0/0",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Tính các giới hạn sau:",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "$\\displaystyle\\lim_{n\\to+\\infty}\\dfrac{4n^2-3n+1}{5-2n^2}.$",
+     "diem": 0.5,
+     "dapAn": "$-2.$",
+     "steps": [
+      "Chia cả tử và mẫu cho $n^2{:}$ $\\dfrac{4n^2-3n+1}{5-2n^2}=\\dfrac{4-\\dfrac3n+\\dfrac1{n^2}}{\\dfrac5{n^2}-2}.$",
+      "Vì $\\lim\\dfrac3n=\\lim\\dfrac1{n^2}=\\lim\\dfrac5{n^2}=0$ nên giới hạn bằng $\\dfrac4{-2}=-2.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": -2,
+     "donVi": null
+    },
+    {
+     "nhan": "b",
+     "x": "$\\displaystyle\\lim_{x\\to-1}\\dfrac{\\sqrt{2x+11}-3}{x^2-x-2}.$",
+     "diem": 0.5,
+     "dapAn": "$-\\dfrac19.$",
+     "steps": [
+      "Nhân lượng liên hợp: ${\\sqrt{2x+11}-3}=\\dfrac{2x+11-9}{\\sqrt{2x+11}+3}=\\dfrac{2(x+1)}{\\sqrt{2x+11}+3}.$",
+      "Phân tích mẫu: $x^2-x-2=(x+1)(x-2).$",
+      "Rút gọn ${x+1}{:}$ giới hạn bằng $\\displaystyle\\lim_{x\\to-1}\\dfrac2{(x-2)\\left(\\sqrt{2x+11}+3\\right)}.$",
+      "Thay ${x=-1}{:}$ $\\dfrac2{(-3)\\cdot6}=-\\dfrac19.$"
+     ],
+     "cham": [
+      0,
+      0.25,
+      0,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý a): chia cho $n^2,$ để ý mẫu viết số trước, $n^2$ sau. Ý b): nhân lượng liên hợp để rút gọn ${x+1}.$",
+   "alt": "Ý a): lấy $4$ chia cho $5$ là nhầm, vì hệ số của $n^2$ ở mẫu là $-2.$ Ý b): bấm máy tại ${x=-0{,}999}$ được khoảng $-0{,}111,$ khớp với $-\\dfrac19.$"
+  },
+  {
+   "id": "ck1-11-de1-tl2",
+   "t": "tl",
+   "topic": "Hình học không gian",
+   "dang": "11B12",
+   "tenDang": "Giao tuyến của hai mặt phẳng, chứng minh đường thẳng song song với mặt phẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$ là trung điểm của cạnh $AD$ và $G$ là trọng tâm của tam giác $SAD.$ Đường thẳng $BM$ cắt đường thẳng $AC$ tại $I.$",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Xác định giao tuyến của hai mặt phẳng $(SBM)$ và $(SAC).$",
+     "diem": 0.5,
+     "dapAn": "${(SBM)\\cap(SAC)=SI}.$",
+     "steps": [
+      "$S$ là điểm chung thứ nhất của $(SBM)$ và $(SAC).$",
+      "${I\\in BM}$ nên ${I\\in(SBM)};$ ${I\\in AC}$ nên ${I\\in(SAC)}.$ Vậy $I$ là điểm chung thứ hai, và ${(SBM)\\cap(SAC)=SI}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Chứng minh rằng đường thẳng $GI$ song song với mặt phẳng $(SBC).$",
+     "diem": 0.5,
+     "dapAn": "${GI\\parallel SB}$ nên ${GI\\parallel(SBC)}.$",
+     "steps": [
+      "${AM\\parallel BC}$ và $AM=\\dfrac12BC$ nên $\\dfrac{IM}{IB}=\\dfrac{AM}{BC}=\\dfrac12,$ suy ra ${\\dfrac{MI}{MB}=\\dfrac13}.$",
+      "$G$ là trọng tâm tam giác $SAD,$ $SM$ là đường trung tuyến nên ${\\dfrac{MG}{MS}=\\dfrac13}.$",
+      "Trong tam giác $SMB$ có ${\\dfrac{MG}{MS}=\\dfrac{MI}{MB}}$ nên ${GI\\parallel SB}.$",
+      "${GI\\mathrel{\\not\\subset}(SBC)},$ ${SB\\subset(SBC)}$ và ${GI\\parallel SB}$ nên ${GI\\parallel(SBC)}.$"
+     ],
+     "cham": [
+      0,
+      0.25,
+      0,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý a): tìm hai điểm chung. Ý b): so sánh hai tỉ số $\\dfrac{MG}{MS}$ và $\\dfrac{MI}{MB}$ trong tam giác $SMB.$",
+   "alt": "Nhớ viết điều kiện ${GI\\mathrel{\\not\\subset}(SBC)},$ thiếu điều kiện này là lập luận chưa đủ. Có thể thấy nhanh $I$ là trọng tâm của tam giác $ABD$ nên $MI=\\dfrac13MB.$"
+  },
+  {
+   "id": "ck1-11-de1-tl3",
+   "t": "tl",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B7",
+   "tenDang": "Tổng của cấp số nhân, nhận định đúng hay sai",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 0.5,
+   "q": "Một trường THPT phát động phong trào góp sách tặng thư viện vùng cao. Tuần thứ nhất nhận được $64$ quyển. Kể từ tuần thứ hai, số sách nhận được mỗi tuần tăng $50\\%$ so với tuần liền trước. Bạn Minh nói: “Sau $7$ tuần, trường mình góp được hơn $2000$ quyển sách”. Bạn Minh nói đúng hay sai? Vì sao?",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "Bạn Minh nói đúng, vì sau $7$ tuần trường góp được $2059$ quyển sách.",
+     "steps": [
+      "Số sách nhận được mỗi tuần lập thành cấp số nhân có ${u_1=64}$ và công bội $q=1+50\\%=1{,}5.$",
+      "Tổng số sách sau $7$ tuần là $S_7=\\dfrac{64\\left(1{,}5^7-1\\right)}{1{,}5-1}=2059$ (quyển). Vì ${2059\\gt2000}$ nên bạn Minh nói đúng."
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 2059,
+     "donVi": "quyển"
+    }
+   ],
+   "hint": "“Sau $7$ tuần” là tổng số sách của cả $7$ tuần, không phải riêng tuần thứ bảy.",
+   "alt": "Cộng từng tuần để kiểm tra: $64+96+144+216+324+486+729=2059.$ Riêng tuần thứ bảy chỉ có $729$ quyển, lấy số này để so với $2000$ là sai."
+  },
+  {
+   "id": "ck1-11-de1-tl4",
+   "t": "tl",
+   "topic": "Giới hạn",
+   "dang": "11B16",
+   "tenDang": "Tốc độ tức thời tính bằng giới hạn",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 0.5,
+   "q": "Một flycam bay thẳng đứng lên từ mặt đất. Sau $t$ giây ${(0\\le t\\le6)},$ flycam ở độ cao ${h(t)=12t-t^2}$ (mét). Tốc độ tức thời của flycam tại thời điểm $t_0$ là $v(t_0)=\\displaystyle\\lim_{t\\to t_0}\\dfrac{h(t)-h(t_0)}{t-t_0}$ (m/s). Khi tốc độ tức thời bằng 4 m/s thì flycam ở độ cao bao nhiêu mét?",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 0.5,
+     "dapAn": "32 mét.",
+     "steps": [
+      "Biến đổi tử: ${h(t)-h(t_0)}={12(t-t_0)-\\left(t^2-t_0^2\\right)}={(t-t_0)(12-t-t_0)}.$",
+      "Suy ra $v(t_0)=\\displaystyle\\lim_{t\\to t_0}{(12-t-t_0)}={12-2t_0}.$",
+      "$12-2t_0=4\\Leftrightarrow t_0=4$ (thỏa mãn ${0\\le t_0\\le6}).$ Độ cao khi đó là $h(4)=12\\cdot4-4^2=32$ (mét)."
+     ],
+     "cham": [
+      0,
+      0.25,
+      0.25
+     ],
+     "dapSo": 32,
+     "donVi": "mét"
+    }
+   ],
+   "hint": "Rút gọn ${t-t_0}$ trong tỉ số rồi mới tính giới hạn. Tìm được $t_0$ thì thay vào $h(t).$",
+   "alt": "${t_0=4}$ mới là thời điểm, đề hỏi độ cao. Kiểm tra nhanh: từ giây $4$ đến giây $4{,}01,$ độ cao tăng khoảng 0,04 m, đúng với tốc độ 4 m/s."
+  }
+ ],
+ "diemTL": 3
+}
