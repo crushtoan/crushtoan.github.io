@@ -88,7 +88,7 @@ for (const f of readdirSync(join(nguon, 'de')).filter(x => x.endsWith('.json') &
   if (!Number.isInteger(de.min) || (tt.phut && tt.phut !== de.min)) loi.push(`số phút: tệp đề ${de.min}, index.json ${tt.phut}`);
   if (de.cau.length !== ch.cau.length) loi.push(`số phần: đề ${de.cau.length}, chấm ${ch.cau.length}`);
   const tong = de.cau.reduce((t, c) => t + c.diem, 0);
-  if (!bang(tong, 10)) loi.push(`tổng điểm cả đề là ${tong}`);
+  if (!bang(tong, 10)) (!T9 && tt.loaiDe && tt.loaiDe !== 'chinh-thuc' ? nhac : loi).push(`tổng điểm cả đề là ${tong}`);   // đề vào 10 của trường có đề in tổng khác 10, web quy về thang 10 khi lưu
   de.cau.forEach((c, k) => {
     const o = c.nhan || `Câu ${k + 1}`, g = ch.cau[k]; if (!g) return;
     if (!c.ten) loi.push(`${o}: thiếu ten`);
@@ -103,7 +103,7 @@ for (const f of readdirSync(join(nguon, 'de')).filter(x => x.endsWith('.json') &
     const td = g.buoc.reduce((t, b) => t + b.d, 0);
     if (!bang(td, c.diem)) loi.push(`${o}: các bước cộng lại ${td}, câu ${c.diem} điểm`);
     g.buoc.forEach((b, n) => { xem(b.nd, `${o} bước ${n + 1}`, true); if (!(b.d > 0) && !(T9 && b.d === 0 && c.loai !== 'tn' && c.ghiChu)) loi.push(`${o} bước ${n + 1}: điểm ${b.d}`); if (!/^[\p{L}\d.]{1,8}$/u.test(String(b.y || (c.loai === 'tn' ? 'x' : '')))) loi.push(`${o} bước ${n + 1}: ý "${b.y}"`); });
-    if (g.luuY && g.luuY.length) xem(g.luuY, `${o} lưu ý`, true); else if (c.loai !== 'tn' && !T9) loi.push(`${o}: thiếu luuY`);
+    if (g.luuY && g.luuY.length) xem(g.luuY, `${o} lưu ý`, true); else if (c.loai !== 'tn' && !T9 && !cuaTr) loi.push(`${o}: thiếu luuY`);   // đề của trường không có hướng dẫn chấm nên luuY được để rỗng
     if (c.loai !== 'tn') return;
     if (c.tn.length !== g.buoc.length) { loi.push(`${o}: ${c.tn.length} câu hỏi nhưng ${g.buoc.length} đáp án`); return; }
     c.tn.forEach((q, n) => {
