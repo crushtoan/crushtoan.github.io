@@ -478,7 +478,7 @@ self.addEventListener('push', ev => {
   let m = {};
   try { m = ev.data.json(); } catch (e) {}
   ev.waitUntil(self.registration.showNotification(m.title || 'Đến giờ ôn bài rồi!', {
-    body: m.body || 'Vào làm một đề với tớ nhé.', icon: '/icons/icon-192.png', badge: '/icons/badge.png', tag: 'nhac-on-bai', lang: 'vi',
+    body: m.body || 'Vào làm một đề với tớ nhé.', icon: '/icons/icon-192.png?v=3', badge: '/icons/badge.png?v=3', tag: 'nhac-on-bai', lang: 'vi',
   }));
 });
 self.addEventListener('notificationclick', ev => {

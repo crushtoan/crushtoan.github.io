@@ -302,6 +302,7 @@ Làm một lần, xong thì mỗi lần sửa web là địa chỉ này tự c�
 - Link thách có dạng `/dau/?v=…&k=lớp&s=bộ câu&d=số câu đúng&t=thời gian&n=tên`. Trang `dau/index.html` chỉ để Zalo, Facebook hiện ảnh lời thách, rồi chuyển sang trang chính.
 - Kết quả nằm trong link và trên máy học sinh, không cần đăng nhập. Người biết sửa link có thể sửa điểm, nên đừng dùng để trao giải.
 - Ảnh xem trước khi gửi link: `icons/og-trang-chu.png` và `icons/og-dau-toan.png`, cỡ 1200×630.
+- **Nhận diện:** mặt Crush cười ra điểm 10 (số 1 chảy thành nụ cười rồi cuộn thành số 0). Hình nằm ở `CRUSH_VE` trong `index.html`; sửa xong chạy `node scripts/ve-bieu-tuong.mjs` để vẽ lại biểu tượng app và ảnh gửi link, rồi tăng số `?v=` sau tên ảnh.
 - `/?de=c12` mở thẳng một đề (đổi `c12` thành mã đề khác).
 
 ## Địa chỉ từng mục và tải lại trang
