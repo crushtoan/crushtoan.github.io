@@ -3,8 +3,8 @@
 // In sẵn các dòng cho TS10_TINH trong index.html và ASSETS trong sw.js. Đề còn LỖI thì không chép.
 // Đề giữa kì, cuối kì Toán 9 (gk2-…, ck2-…) cùng định dạng: thêm --thcs (hoặc --toan9), mã đề Toán 6, 7, 8 có t6-, t7-, t8- ở đầu. Học sinh tự chấm tự luận nên lời giải và thang điểm
 // Đề học sinh giỏi (hsg9-…) cũng dùng --toan9; trong index.json thêm cap, phut. Dòng in ra dán vào DE_HSG.
-// loaiDe trong index.json: "chinh-thuc" (bỏ trống cũng là chính thức), "thi-thu", "de-nghi", "de-xuat". Đề vào 10 của trường (có truong) BẮT BUỘC
-// ghi một trong ba loại sau, thầy quy định; dòng in ra dán vào TS10_TRUONG.
+// loaiDe trong index.json: "chinh-thuc" (bỏ trống cũng là chính thức), "thi-thu", "de-nghi", "de-xuat", "tham-khao". Đề vào 10 của trường (có truong) BẮT BUỘC
+// ghi một trong các loại sau, thầy quy định; dòng in ra dán vào TS10_TRUONG.
 // được gộp vào de/<mã>.json (khoá giai của từng câu), không chép vào api/_cham. Dòng in ra dán vào DE_T9. Chỉ lấy vài đề: --chi=mã1,mã2
 import { copyFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -26,7 +26,7 @@ const CAM = [[/[⇒⇔→←↔∀∃∧∨]|\\(?:Long)?(?:Left|Right|left|right
   [/đạo hàm|vectơ|vec tơ|định lí côsin|định lí cosin|định lí sin(?![a-z])|tam thức|tổ hợp chập|chỉnh hợp|tích phân/i, 'kiến thức cấp 3']];
 // Lời giải chỉ dùng kiến thức đến đúng khối của đề
 const CAM_LOP = {6: /hằng đẳng thức|phương trình|chuyển vế|căn bậc|\\sqrt|giá trị tuyệt đối|Pythagore|đồng dạng/i, 7: /hằng đẳng thức|phương trình|Pythagore|đồng dạng|đường trung bình|tứ giác nội tiếp/i, 8: /căn thức|hệ phương trình|delta|\\Delta\s*=|tứ giác nội tiếp|\\(?:sin|cos|tan|cot)\b/i};
-const LOAI = ['chinh-thuc', 'thi-thu', 'de-nghi', 'de-xuat'];
+const LOAI = ['chinh-thuc', 'thi-thu', 'de-nghi', 'de-xuat', 'tham-khao'];
 let hong = 0;
 const LO_DAP_AN = /đáp án|chọn [A-D]\b|kết quả|khẳng định đúng|khẳng định sai|lời giải|hướng dẫn chấm|chấp nhận|có thể giải|giống nhau/i;   // hai phương án giống nhau thì em biết ngay cả hai đều sai
 function xuatT9(ma, de, ch, tt, hinh, n, soTN, loi, nhac) {
@@ -81,7 +81,7 @@ for (const f of readdirSync(join(nguon, 'de')).filter(x => x.endsWith('.json') &
   if (!MA.test(ma) || de.id !== ma) loi.push('mã đề không khớp tên tệp');
   if (tt.loaiDe && !LOAI.includes(tt.loaiDe)) loi.push(`loaiDe "${tt.loaiDe}": phải là ${LOAI.join(' / ')}`);
   const cuaTr = !T9 && (!!tt.truong || (tt.loaiDe && tt.loaiDe !== 'chinh-thuc'));   // đề vào 10 của trường
-  if (cuaTr && (!tt.truong || !tt.loaiDe || tt.loaiDe === 'chinh-thuc')) loi.push('đề vào 10 của trường phải có truong và loaiDe (thi-thu, de-nghi hoặc de-xuat)');
+  if (cuaTr && (!tt.truong || !tt.loaiDe || tt.loaiDe === 'chinh-thuc')) loi.push('đề vào 10 của trường phải có truong và loaiDe (thi-thu, de-nghi, de-xuat hoặc tham-khao)');
   if (cuaTr && !tt.ghiChuBarem && !de.ghi) loi.push('đề của trường phải có ghiChuBarem, nếu không web sẽ nói thang điểm là của Sở');
   if (tt.ghiChuBarem) de.ghi = tt.ghiChuBarem;
   if (de.ghi !== undefined && (typeof de.ghi !== 'string' || /[<>$]/.test(de.ghi))) loi.push('ghi (ghi chú thang điểm) phải là chữ thường');
