@@ -345,6 +345,18 @@ Học sinh chọn lớp (6 đến 12), cấp 3 chọn thêm 4 môn, rồi nhập
 - Điểm trung bình chung các môn chỉ để tham khảo. Danh hiệu Giỏi, Xuất sắc xét theo số môn từ 8,0 hoặc 9,0.
 - Điểm chỉ nằm trên máy học sinh, không gửi lên kho, thầy không xem được. Đăng xuất thì xoá.
 
+## Ngôn ngữ của web
+
+Nút quả địa cầu ở góc trên đổi giao diện sang Anh, Pháp, Nhật, Trung (giản thể), Hàn. Mặc định luôn là tiếng Việt, chỉ đổi khi học sinh tự chọn, không dò theo ngôn ngữ của máy. Lựa chọn nằm trên máy (`localStorage`, tên `ocb_ngonNgu`), không dính tới ngôn ngữ của máy tính MH-10.
+
+- **Giữ tiếng Việt:** đề thi, đáp án, lời giải, tên đề, tên chủ đề, bài và lời giải của Hình không gian 3D, thông tin riêng của từng trường đại học, trang của thầy, nhận xét của AI khi chấm bài, ảnh chia sẻ và thông báo nhắc ôn bài.
+- **Crush** trả lời theo tiếng em chọn, thuật ngữ quan trọng ghi kèm từ tiếng Việt (hàm `tiengCrush` trong `index.html`). Lời giảng soạn sẵn vẫn là tiếng Việt.
+- `index.html` vẫn viết tiếng Việt như cũ. `ngon-ngu/dich.js` nhìn chữ trên trang rồi thay theo bảng `ngon-ngu/en.json`, `fr.json`, `ja.json`, `zh.json`, `ko.json`. Em dùng tiếng Việt thì không tải các tệp này.
+- **Thêm hay sửa chữ trên web:** câu mới chưa có trong bảng thì hiện tiếng Việt, không hỏng gì. Muốn dịch thì thêm câu đó vào cả 5 bảng: bên trái là câu tiếng Việt y như trên trang, `{0}`, `{1}` là phần thay đổi, `<0>…</0>` là chữ đậm hoặc liên kết. Sửa câu tiếng Việt cũ thì sửa luôn bên trái. Xong tăng `NGON_NGU_BAN` trong `index.html`.
+- Chạy `node scripts/kiem-ngon-ngu.mjs` để soát bảng dịch: thiếu câu ở một thứ tiếng, lệch `{0}`, lệch thẻ.
+- Chỗ nào không muốn dịch thì thêm `translate="no"` vào thẻ.
+- Bản dịch do Claude làm, chưa có người bản ngữ đọc lại.
+
 ## Sổ tay của em
 
 Học sinh ghi việc cần làm, đặt mục tiêu và ghi tiền đã tiêu. Mở ở Bảng tin hoặc `/?muc=so-tay`.

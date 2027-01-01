@@ -12,7 +12,7 @@ const GOC = fileURLToPath(new URL('..', import.meta.url));
 const SITE = process.env.SITE || 'crushtoan';
 const KHO = process.env.KHO || 'https://crushtoan.github.io';
 const API = process.env.HOSTING_API || 'https://firebasehosting.googleapis.com/v1beta1';
-const CHEP = ['index.html', 'sw.js', 'manifest.webmanifest', 'doi-nha.json', 'dau', 'de', 'hinh3d', 'icons', 'may-tinh', 'photobook', 'so-tay', 'tuyen-sinh', 'vendor'];
+const CHEP = ['index.html', 'sw.js', 'manifest.webmanifest', 'doi-nha.json', 'dau', 'de', 'hinh3d', 'icons', 'may-tinh', 'ngon-ngu', 'photobook', 'so-tay', 'tuyen-sinh', 'vendor'];
 const BO = /^vendor\/(mediapipe|tachnen)\//;
 
 const sha = b => createHash('sha256').update(b).digest('hex');
