@@ -1016,7 +1016,7 @@ function go(v){
 }
 /* ---------- Máy tính MH-10 (may-tinh/) ----------
    Mở ở mục riêng (/?muc=may-tinh), hoặc nổi trên bài đang làm để em khỏi rời trang thi. Sửa tệp trong may-tinh/ thì tăng MAY_BAN. */
-const MAY_BAN = 8;
+const MAY_BAN = 9;
 const nap = (the, o) => new Promise((ok,hong)=>{ const e = Object.assign(document.createElement(the), o); e.onload = ok; e.onerror = () => { e.remove(); hong(new Error('chưa tải được '+(o.src||o.href))); }; document.head.append(e); });
 const taiMay = () => taiMay.p = taiMay.p || (async () => {
   try{ await Promise.all([nap('link',{rel:'stylesheet',href:'/may-tinh/may.css?'+MAY_BAN}), nap('script',{src:'/may-tinh/tinh.js?'+MAY_BAN})]); await nap('script',{src:'/may-tinh/may.js?'+MAY_BAN}); }catch(e){ taiMay.p = null; throw e; }
