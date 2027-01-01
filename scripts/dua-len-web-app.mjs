@@ -15,6 +15,8 @@ const API = process.env.HOSTING_API || 'https://firebasehosting.googleapis.com/v
 const CHEP = ['index.html', 'sw.js', 'manifest.webmanifest', 'doi-nha.json', 'dau', 'de', 'hinh3d', 'icons', 'may-tinh', 'ngon-ngu', 'photobook', 'so-tay', 'tuyen-sinh', 'vendor'];
 const BO = /^vendor\/(mediapipe|tachnen)\//;
 
+const BAO_VE = Object.fromEntries(JSON.parse(readFileSync(join(GOC, 'vercel.json'), 'utf8')).headers.find(h => h.source === '/(.*)').headers.map(h => [h.key, h.value]));
+
 const sha = b => createHash('sha256').update(b).digest('hex');
 const ngu = ms => new Promise(ok => setTimeout(ok, ms));
 const bao = t => { console.log(t); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, t + '\n\n'); };
@@ -90,6 +92,8 @@ async function main() {
   const goiNen = new Map(), files = {};
   for (const t of tep) { const z = gzipSync(t.moi, { level: 9 }), h = sha(z); goiNen.set(h, z); files['/' + t.p] = h; }
   const headers = [
+    // Dòng bảo vệ trình duyệt, dùng chung với bản trên Vercel. Trang gọi thêm địa chỉ mới thì thêm vào Content-Security-Policy trong vercel.json.
+    { regex: '.*', headers: BAO_VE },
     { regex: '^/(index\\.html|sw\\.js)?$', headers: { 'Cache-Control': 'no-cache' } },
     // Trang ở địa chỉ cũ hỏi tệp này để biết địa chỉ mới có đang chạy không
     { regex: '^/doi-nha\\.json$', headers: { 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': 'https://crushtoan.github.io' } },
