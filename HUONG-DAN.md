@@ -1,6 +1,6 @@
 # Đưa "Thi Điểm Cao" lên mạng, miễn phí hoàn toàn
 
-Bạn cần 4 tài khoản miễn phí: **GitHub** (cất mã và hiện trang web tại **crushtoan.github.io**), **Supabase** (đăng nhập + lưu điểm), **Cloudflare** (chatbot AI), **Vercel** (chạy phần máy chủ của chatbot). Không cần thẻ ngân hàng.
+Bạn cần 4 tài khoản miễn phí: **GitHub** (cất mã và cất bản gốc của trang; học sinh vào ở **crushtoan.web.app**), **Supabase** (đăng nhập + lưu điểm), **Cloudflare** (chatbot AI), **Vercel** (chạy phần máy chủ của chatbot). Không cần thẻ ngân hàng.
 
 **Vì sao cần cả Vercel?** GitHub Pages chỉ hiện được trang tĩnh, không chạy được phần máy chủ giữ khoá AI (thư mục `api`). Nên trang web nằm ở `crushtoan.github.io`, còn chatbot gọi sang máy chủ nhỏ ở `crushtoangithubio.vercel.app`. Cả hai lấy mã từ cùng một kho GitHub, sửa một chỗ là cả hai tự cập nhật.
 
@@ -111,7 +111,7 @@ Có khoá này thì gặp bài phải tính toán, Crush hỏi các mẫu AI l�
 
 ## Bước 5. Thử ngay
 
-1. Mở `https://crushtoan.github.io` trên điện thoại.
+1. Mở `https://crushtoan.web.app` trên điện thoại.
 2. Vào tab **Hồ sơ** → **Tạo tài khoản** → điền họ tên, lớp, email, mật khẩu.
 3. Làm một đề, nộp bài, bấm vào câu sai → Crush phải ghi "dùng AI để trả lời".
 4. Vào Supabase → **Table Editor → results**: thấy điểm vừa làm là thành công.

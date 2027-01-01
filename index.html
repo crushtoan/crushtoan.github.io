@@ -8,10 +8,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Thi Điểm Cao">
 <meta property="og:locale" content="vi_VN">
-<meta property="og:url" content="https://crushtoan.github.io/">
+<meta property="og:url" content="https://crushtoan.web.app/">
 <meta property="og:title" content="Thi Điểm Cao: thi thử Toán THPT miễn phí">
 <meta property="og:description" content="Thi thử theo cấu trúc BGD, chấm điểm ngay, có Crush giảng từng bước.">
-<meta property="og:image" content="https://crushtoan.github.io/icons/og-trang-chu.png">
+<meta property="og:image" content="https://crushtoan.web.app/icons/og-trang-chu.png?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>
@@ -20,6 +20,7 @@
    App đã cài từ địa chỉ cũ ở lại chạy bình thường. Địa chỉ mới không trả lời (hết hạn mức tháng, mất mạng) thì cũng ở lại địa chỉ cũ. */
 const NHA = {CHUYEN:true, moi:'https://crushtoan.web.app', cu:'https://crushtoan.github.io'};
 NHA.oCu = location.origin===NHA.cu; NHA.oMoi = location.origin===NHA.moi; NHA.ten = 'crushtoan.web.app';
+NHA.goc = NHA.oCu ? NHA.moi : location.origin;   // link gửi cho bạn bè luôn là địa chỉ mới, kể cả từ app cài ở địa chỉ cũ
 NHA.app = matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
 NHA.song = () => fetch(NHA.moi+'/doi-nha.json',{cache:'no-store', signal:AbortSignal.timeout(2500)}).then(r=>r.ok);
 NHA.gz = (kieu, b) => new Response(new Blob([b]).stream().pipeThrough(kieu));
@@ -2097,7 +2098,7 @@ async function mmVeThe(){
   return new Promise(ok=>cv.toBlob(ok,'image/png'));
 }
 let mmAnh = null;   // {src, file}: file chỉ có khi máy gửi được ảnh
-const mmLink = () => location.origin+'/?muc=thpt';
+const mmLink = () => NHA.goc+'/?muc=thpt';
 async function mmThe(){
   const blob = await mmVeThe(), giu = inChatApp || isIOS;
   if(mmAnh) URL.revokeObjectURL(mmAnh.src);
@@ -2530,7 +2531,7 @@ let duelGrade = store.get('duelGrade', 12);
 const sec = t => fmt(t/10);    // thời gian lưu theo phần mười giây
 const beats = (a,b) => a.d!==b.d ? (a.d>b.d?1:-1) : a.t!==b.t ? (a.t<b.t?1:-1) : 0;  // đúng nhiều hơn thắng, bằng nhau thì ai nhanh hơn thắng
 const cleanNick = s => String(s||'').replace(/\s+/g,' ').trim().slice(0,16);
-const duelLink = p => { const n = cleanNick(store.get('nick','')); return `${location.origin}/dau/?`+new URLSearchParams({v:DUEL_V, k:p.grade, s:p.seed.toString(36), d:p.d, t:p.t, ...(n?{n}:{})}); };
+const duelLink = p => { const n = cleanNick(store.get('nick','')); return `${NHA.goc}/dau/?`+new URLSearchParams({v:DUEL_V, k:p.grade, s:p.seed.toString(36), d:p.d, t:p.t, ...(n?{n}:{})}); };
 function readDuelLink(q){
   if(!q.has('k') || !q.has('s')) return null;
   const grade = Number(q.get('k')), seed = parseInt(q.get('s'),36), d = Number(q.get('d')), t = Number(q.get('t'));
@@ -2679,7 +2680,7 @@ async function openCard(kind, show){
   const blob = await drawCard(data);
   if(!blob){ toast('Máy này chưa tạo được thẻ điểm.'); return; }
   if(card) URL.revokeObjectURL(card.src);
-  card = {blob, src:URL.createObjectURL(blob), kind, text:exam?`Tớ vừa làm ${lastRes.e.title} trên Thi Điểm Cao. Cậu thử không?`:'', url:exam?`${location.origin}/?de=${lastRes.e.id}`:''};
+  card = {blob, src:URL.createObjectURL(blob), kind, text:exam?`Tớ vừa làm ${lastRes.e.title} trên Thi Điểm Cao. Cậu thử không?`:'', url:exam?`${NHA.goc}/?de=${lastRes.e.id}`:''};
   const file = new File([blob],'the-diem.png',{type:'image/png'});
   card.file = !!(navigator.canShare && navigator.canShare({files:[file]})) && file;
   modal(`<h2>Thẻ điểm của cậu</h2><img class="card-img" src="${card.src}" alt="${esc(`${data.tag}. ${data.head}. ${data.big} ${data.unit}`)}">
@@ -4413,7 +4414,7 @@ async function installApp(){
     <div class="row">${inChatApp?'<button class="btn plain" data-close>Đóng</button><button class="btn" data-copyurl>Chép địa chỉ</button>':'<button class="btn" data-close>Đã hiểu</button>'}</div>`);
 }
 async function copyUrl(){
-  const url = location.origin + '/';
+  const url = NHA.goc + '/';
   try{ await navigator.clipboard.writeText(url); toast('Đã chép địa chỉ.'); }catch(e){ toast('Địa chỉ: '+url.replace(/^https:\/\/|\/$/g,'')); }
 }
 
@@ -4528,7 +4529,7 @@ document.addEventListener('click', ev => {
   if(d.filter){ filter=d.filter; renderExams(); return; }
   if(d.like){ bamThich(d.like); return; }
   if(d.soon!==undefined){ toast('Tính năng này sắp có nhé.'); return; }
-  if(d.sharesite!==undefined){ shareLink('Thi thử Toán THPT miễn phí, chấm điểm ngay, có Crush giảng từng bước:', location.origin+'/'); return; }
+  if(d.sharesite!==undefined){ shareLink('Thi thử Toán THPT miễn phí, chấm điểm ngay, có Crush giảng từng bước:', NHA.goc+'/'); return; }
   if(d.lop){ const i=$('#chatIn'), v=i?i.value:''; store.set('lop',{k:Number(d.lop), n:namHoc()}); renderChat(); if(v) $('#chatIn').value=v; return; }
   if(d.ph){ phBam(d.ph, d.v); return; }
   if(d.pb){ photoClick(d.pb, d.v); return; }
