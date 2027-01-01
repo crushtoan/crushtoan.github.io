@@ -1,0 +1,339 @@
+{
+ "id": "ck2-ndchieu-2425",
+ "truong": "THCS Nguyễn Đình Chiểu (Thanh Khê)",
+ "nam": "2024-2025",
+ "min": 90,
+ "ghi": "Chưa tìm thấy hướng dẫn chấm công khai của trường. Điểm từng câu theo đề; điểm từng ý, từng bước là đề xuất.",
+ "nguonDe": "https://thcs.toanmath.com/2025/04/de-cuoi-hoc-ki-2-toan-9-nam-2024-2025-truong-thcs-nguyen-dinh-chieu-da-nang.html",
+ "cau": [
+  {
+   "ten": "Parabol và đường thẳng",
+   "diem": 1,
+   "de": [
+    "Cho Parabol (P): $y = 3x^2$ và đường thẳng (d) : $y = x - 2m$ (với m là tham số )",
+    "Vẽ đồ thị hàm số (P) và tìm m sao cho đường thẳng (d) cắt Parabol (P) tại 2 điểm phân biệt."
+   ],
+   "nhan": "Bài 1",
+   "giai": {
+    "buoc": [
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "Bảng giá trị:",
+       "<table class=\"qtb\"><tr><th>$x$</th><th>$-2$</th><th>$-1$</th><th>$0$</th><th>$1$</th><th>$2$</th></tr><tr><th>$y = 3x^2$</th><td>$12$</td><td>$3$</td><td>$0$</td><td>$3$</td><td>$12$</td></tr></table>"
+      ]
+     },
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "Biểu diễn các điểm $(-2; 12)$, $(-1; 3)$, $(0; 0)$, $(1; 3)$, $(2; 12)$ trên mặt phẳng tọa độ $Oxy$ và nối chúng lại, ta được đồ thị $(P)$.",
+       "<img src=\"/de/hinh/gkck-parabol-3x2.png\" alt=\"Đồ thị hàm số y = 3x²\" width=\"250\">"
+      ]
+     },
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "Hoành độ giao điểm của $(P)$ và $(d)$ là nghiệm của phương trình",
+       "$3x^2 = x - 2m$ hay $3x^2 - x + 2m = 0$. (1)",
+       "Ta có $\\Delta = (-1)^2 - 4 \\cdot 3 \\cdot 2m = 1 - 24m$."
+      ]
+     },
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "$(d)$ cắt $(P)$ tại hai điểm phân biệt khi phương trình (1) có hai nghiệm phân biệt, tức là",
+       "$1 - 24m \\gt  0$",
+       "$m \\lt  \\frac{1}{24}$",
+       "Vậy $m \\lt  \\frac{1}{24}$."
+      ]
+     }
+    ],
+    "luuY": []
+   }
+  },
+  {
+   "ten": "Tìm hai số",
+   "diem": 1,
+   "de": [
+    "Tìm hai số biết rằng tổng của chúng bằng 156, nếu lấy số lớn chia số nhỏ thì được thương là 6 và dư là 9."
+   ],
+   "nhan": "Bài 2",
+   "giai": {
+    "buoc": [
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "Gọi số nhỏ là $x$, điều kiện $x$ là số tự nhiên, $x \\gt  9$. Số lớn là $156 - x$."
+      ]
+     },
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "Số lớn chia số nhỏ được thương là 6 và dư là 9 nên ta có phương trình",
+       "$156 - x = 6x + 9$"
+      ]
+     },
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "$7x = 147$",
+       "$x = 21$ (thỏa mãn)"
+      ]
+     },
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "Vậy số nhỏ là 21, số lớn là $156 - 21 = 135$."
+      ]
+     }
+    ],
+    "luuY": [
+     "Số chia phải lớn hơn số dư nên $x \\gt  9$. Có thể gọi hai ẩn và giải bằng hệ phương trình."
+    ]
+   }
+  },
+  {
+   "ten": "Bảng tần số, tần số tương đối ghép nhóm",
+   "diem": 1,
+   "de": [
+    "Thống kê số lần truy cập Internet của 30 người trong một tuần như sau:",
+    "<table class=\"qtb\"><tr><td>85</td><td>81</td><td>65</td><td>58</td><td>47</td><td>30</td><td>51</td><td>89</td><td>85</td><td>42</td></tr><tr><td>55</td><td>37</td><td>31</td><td>82</td><td>63</td><td>33</td><td>44</td><td>88</td><td>77</td><td>57</td></tr><tr><td>44</td><td>74</td><td>63</td><td>67</td><td>46</td><td>73</td><td>52</td><td>53</td><td>47</td><td>35</td></tr></table>",
+    "a) Lập bảng tần số ghép nhóm của mẫu số liệu đó sau khi ghép nhóm theo sáu nhóm sau:",
+    "$[30; 40)$, $[40; 50)$, $[50; 60)$, $[60; 70)$, $[70; 80)$, $[80; 90)$.",
+    "b) Lập bảng tần số tương đối ghép nhóm của mẫu số liệu đó."
+   ],
+   "nhan": "Bài 3",
+   "giai": {
+    "buoc": [
+     {
+      "y": "a",
+      "d": 0.5,
+      "nd": [
+       "Bảng tần số ghép nhóm:",
+       "<table class=\"qtb\"><tr><th>Số lần truy cập</th><th>[30;40)</th><th>[40;50)</th><th>[50;60)</th><th>[60;70)</th><th>[70;80)</th><th>[80;90)</th></tr><tr><th>Tần số</th><td>5</td><td>6</td><td>6</td><td>4</td><td>3</td><td>6</td></tr></table>"
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Tần số tương đối của các nhóm lần lượt là",
+       "$\\frac{5}{30} \\cdot 100\\% \\approx 16{,}67\\%$; $\\frac{6}{30} \\cdot 100\\% = 20\\%$; $\\frac{6}{30} \\cdot 100\\% = 20\\%$; $\\frac{4}{30} \\cdot 100\\% \\approx 13{,}33\\%$; $\\frac{3}{30} \\cdot 100\\% = 10\\%$; $\\frac{6}{30} \\cdot 100\\% = 20\\%$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Bảng tần số tương đối ghép nhóm:",
+       "<table class=\"qtb\"><tr><th>Số lần truy cập</th><th>[30;40)</th><th>[40;50)</th><th>[50;60)</th><th>[60;70)</th><th>[70;80)</th><th>[80;90)</th></tr><tr><th>Tần số tương đối</th><td>16,67%</td><td>20%</td><td>20%</td><td>13,33%</td><td>10%</td><td>20%</td></tr></table>"
+      ]
+     }
+    ],
+    "luuY": []
+   }
+  },
+  {
+   "ten": "Không gian mẫu, xác suất",
+   "diem": 1.5,
+   "de": [
+    "Xét phép thử “Gieo ngẫu nhiên một đồng xu cân đối đồng chất liên tiếp ba lần”",
+    "a) Viết không gian mẫu của phép thử đó.",
+    "b) Tính xác suất cho mỗi biến cố sau:",
+    "A: “Kết quả ba lần gieo là như nhau”",
+    "B: “Mặt sấp xuất hiện ít nhất 2 lần”."
+   ],
+   "nhan": "Bài 4",
+   "giai": {
+    "buoc": [
+     {
+      "y": "a",
+      "d": 0.5,
+      "nd": [
+       "Kí hiệu S là mặt sấp, N là mặt ngửa. Không gian mẫu của phép thử là",
+       "$\\Omega = \\{SSS; SSN; SNS; NSS; SNN; NSN; NNS; NNN\\}$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Không gian mẫu có 8 phần tử. Vì đồng xu cân đối và đồng chất nên các kết quả này là đồng khả năng."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Có 2 kết quả thuận lợi cho biến cố $A$ là $SSS$; $NNN$.",
+       "Vậy $P(A) = \\frac{2}{8} = \\frac{1}{4}$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Có 4 kết quả thuận lợi cho biến cố $B$ là $SSS$; $SSN$; $SNS$; $NSS$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Vậy $P(B) = \\frac{4}{8} = \\frac{1}{2}$."
+      ]
+     }
+    ],
+    "luuY": []
+   }
+  },
+  {
+   "ten": "Góc nội tiếp, số đo cung",
+   "diem": 2,
+   "de": [
+    "Cho hình vẽ, biết $\\widehat{BAC} = 50^{\\circ}, \\widehat{ACD} = 30^{\\circ}$",
+    "<img src=\"/de/hinh/ck2-ndchieu-2425-5.png\" alt=\"Đường tròn tâm O, các điểm A, B, C, D trên đường tròn, AC cắt BD tại H\" width=\"230\">",
+    "a) Tính số đo cung BC.",
+    "b) Tính $\\widehat{BHC}$."
+   ],
+   "nhan": "Bài 5",
+   "giai": {
+    "buoc": [
+     {
+      "y": "a",
+      "d": 0.5,
+      "nd": [
+       "$\\widehat{BAC}$ là góc nội tiếp chắn cung nhỏ $BC$ nên số đo cung nhỏ $BC$ bằng $2\\widehat{BAC}$"
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.5,
+      "nd": [
+       "$= 2 \\cdot 50^{\\circ} = 100^{\\circ}$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.5,
+      "nd": [
+       "Ta có $\\widehat{ABD} = \\widehat{ACD} = 30^{\\circ}$ (hai góc nội tiếp cùng chắn cung $AD$)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.5,
+      "nd": [
+       "$\\widehat{BHC}$ là góc ngoài tại đỉnh $H$ của tam giác $ABH$ nên",
+       "$\\widehat{BHC} = \\widehat{BAH} + \\widehat{ABH} = 50^{\\circ} + 30^{\\circ} = 80^{\\circ}$."
+      ]
+     }
+    ],
+    "luuY": [
+     "Chương trình mới không học công thức góc có đỉnh ở bên trong đường tròn nên dùng góc nội tiếp và góc ngoài của tam giác."
+    ]
+   }
+  },
+  {
+   "ten": "Tiếp tuyến, tứ giác nội tiếp, đường tròn nội tiếp tam giác",
+   "diem": 3.5,
+   "de": [
+    "Cho đường tròn (O;R), lấy điểm M nằm ngoài (O). Vẽ các tiếp tuyến MA; MB với đường tròn (A, B là các tiếp điểm). Gọi H là giao điểm của AB và OM.",
+    "a) Chứng minh : Tứ giác MAOB nội tiếp đường tròn.",
+    "b) Chứng minh : $AH^2 = OH . HM$",
+    "c) Nếu $OM = 2R$, hãy tính bán kính đường tròn nội tiếp tam giác AMB."
+   ],
+   "nhan": "Bài 6",
+   "giai": {
+    "buoc": [
+     {
+      "y": "Hình",
+      "d": 0.5,
+      "nd": [
+       "Vẽ hình đúng:",
+       "<img src=\"/de/hinh/ck2-ndchieu-2425-6-giai.png\" alt=\"Đường tròn tâm O, hai tiếp tuyến MA, MB, H là giao điểm của AB và OM, I là giao điểm của OM với đường tròn\" width=\"330\">"
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Vì $MA$, $MB$ là hai tiếp tuyến của đường tròn $(O)$ tại $A$, $B$ nên $\\widehat{OAM} = \\widehat{OBM} = 90^{\\circ}$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.5,
+      "nd": [
+       "$\\triangle OAM$ vuông tại $A$ nên nội tiếp đường tròn đường kính $OM$.",
+       "$\\triangle OBM$ vuông tại $B$ nên nội tiếp đường tròn đường kính $OM$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Do đó bốn điểm $M$, $A$, $O$, $B$ cùng thuộc đường tròn đường kính $OM$.",
+       "Vậy tứ giác $MAOB$ nội tiếp đường tròn."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Ta có $MA = MB$ (tính chất hai tiếp tuyến cắt nhau) và $OA = OB = R$ nên $OM$ là đường trung trực của $AB$. Suy ra $OM \\perp AB$ tại $H$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.5,
+      "nd": [
+       "Xét $\\triangle AHO$ và $\\triangle MHA$ có:",
+       "$\\widehat{AHO} = \\widehat{MHA} = 90^{\\circ}$; $\\widehat{OAH} = \\widehat{AMH}$ (cùng phụ với $\\widehat{AOM}$).",
+       "Suy ra $\\triangle AHO \\backsim \\triangle MHA$ (g.g)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Suy ra $\\frac{AH}{MH} = \\frac{OH}{AH}$. Vậy $AH^2 = OH \\cdot HM$."
+      ]
+     },
+     {
+      "y": "c",
+      "d": 0.5,
+      "nd": [
+       "Gọi $I$ là giao điểm của đoạn thẳng $OM$ với đường tròn $(O)$.",
+       "$\\triangle OAI$ cân tại $O$ ($OA = OI$) nên $\\widehat{OAI} = \\widehat{OIA}$.",
+       "Mà $\\widehat{IAM} = 90^{\\circ} - \\widehat{OAI}$ (vì $\\widehat{OAM} = 90^{\\circ}$) và $\\widehat{IAH} = 90^{\\circ} - \\widehat{OIA}$ (vì $\\triangle AHI$ vuông tại $H$) nên $\\widehat{IAM} = \\widehat{IAH}$.",
+       "Suy ra $AI$ là tia phân giác của $\\widehat{MAB}$. Lại có $MO$ là tia phân giác của $\\widehat{AMB}$ (tính chất hai tiếp tuyến cắt nhau).",
+       "Do đó $I$ là tâm đường tròn nội tiếp tam giác $AMB$. Vì $IH \\perp AB$ nên bán kính của đường tròn này là $IH$."
+      ]
+     },
+     {
+      "y": "c",
+      "d": 0.5,
+      "nd": [
+       "$\\triangle OAH \\backsim \\triangle OMA$ (g.g) vì $\\widehat{OHA} = \\widehat{OAM} = 90^{\\circ}$ và $\\widehat{AOM}$ chung, suy ra $\\frac{OH}{OA} = \\frac{OA}{OM}$.",
+       "Do đó $OH = \\frac{OA^2}{OM} = \\frac{R^2}{2R} = \\frac{R}{2}$.",
+       "Suy ra $IH = OI - OH = R - \\frac{R}{2} = \\frac{R}{2}$.",
+       "Vậy bán kính đường tròn nội tiếp tam giác $AMB$ là $\\frac{R}{2}$."
+      ]
+     }
+    ],
+    "luuY": [
+     "Ý c: tam giác $AMB$ khi đó là tam giác đều; có thể tính cạnh $AB = R\\sqrt{3}$ rồi dùng $r = \\frac{\\sqrt{3}}{6}AB = \\frac{R}{2}$."
+    ]
+   }
+  }
+ ]
+}
