@@ -46,7 +46,7 @@ function xuatT9(ma, de, ch, tt, hinh, n, soTN, loi, nhac) {
     if (lo.length) {
       c = { ...c, ghiChu: c.ghiChu.filter(x => !lo.includes(x)) }; if (!c.ghiChu.length) delete c.ghiChu;
       const sau = lo.filter(x => { const i = c.loai === 'tn' ? c.tn.findIndex(q => String(q.so) === (/câu (\w+)/i.exec(x) || [])[1]) : -1; if (i < 0) return true; g.buoc[i].nd.push('<i>Lưu ý:</i> ' + x[0].toLowerCase() + x.slice(1)); return false; });
-      if (sau.length) c.ghiChuSau = sau;
+      if (sau.length) c.ghiChuSau = [...(c.ghiChuSau || []), ...sau];
     }
     return { ...c, ...(c.loai === 'tn' ? { tn: c.tn.map((q, i) => q.kieu === 'ngan' && Number.isNaN(soThat(g.buoc[i].dap)) ? { ...q, chu: true } : q) } : {}), giai: { buoc: g.buoc, luuY: g.luuY } }; });
   writeFileSync(join(goc, 'de', ma + '.json'), JSON.stringify({ id: ma, truong: de.truong, nam: de.nam, min: de.min, ghi: de.ghi, nguonDe: ch.nguonDe, cau }, null, 1) + '\n');
@@ -96,9 +96,10 @@ for (const f of readdirSync(join(nguon, 'de')).filter(x => x.endsWith('.json') &
     if (!(c.loai === 'tn' && Array.isArray(c.de) && !c.de.length)) xem(c.de, `${o} đề`);   // có đề trắc nghiệm không in lời dẫn
     if (c.phan !== undefined) xem([c.phan], `${o} tiêu đề phần`);
     if (c.ghiChu !== undefined) xem(c.ghiChu, `${o} ghi chú`);
+    if (c.ghiChuSau !== undefined) xem(c.ghiChuSau, `${o} ghi chú sau khi nộp`);
     if (c.diemDeXuat !== undefined && c.diemDeXuat !== true) loi.push(`${o}: diemDeXuat chỉ nhận true`);
     if (c.nhanCau !== undefined && c.nhanCau !== '') loi.push(`${o}: nhanCau chỉ nhận chuỗi rỗng`);
-    for (const x in c) if (!['ten', 'diem', 'de', 'nhan', 'loai', 'tn', 'phan', 'ghiChu', 'diemDeXuat', 'nhanCau'].includes(x)) loi.push(`${o}: trường lạ ${x}`);
+    for (const x in c) if (!['ten', 'diem', 'de', 'nhan', 'loai', 'tn', 'phan', 'ghiChu', 'diemDeXuat', 'nhanCau', ...(T9 ? ['ghiChuSau'] : [])].includes(x)) loi.push(`${o}: trường lạ ${x}`);
     const td = g.buoc.reduce((t, b) => t + b.d, 0);
     if (!bang(td, c.diem)) loi.push(`${o}: các bước cộng lại ${td}, câu ${c.diem} điểm`);
     g.buoc.forEach((b, n) => { xem(b.nd, `${o} bước ${n + 1}`, true); if (!(b.d > 0) && !(T9 && b.d === 0 && c.loai !== 'tn' && c.ghiChu)) loi.push(`${o} bước ${n + 1}: điểm ${b.d}`); if (!/^[\p{L}\d.]{1,8}$/u.test(String(b.y || (c.loai === 'tn' ? 'x' : '')))) loi.push(`${o} bước ${n + 1}: ý "${b.y}"`); });

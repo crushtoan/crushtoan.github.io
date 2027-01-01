@@ -1119,6 +1119,7 @@ TS10_TRUONG.forEach(([id,truong,nam,min,n,tn,loaiDe])=>EXAMS.push({id, kind:'ts1
 /* Đề thi học sinh giỏi: bày cả trang, HS tự chấm tự luận như đề Toán 9 (tu:1), không tốn lượt AI. Lớp lấy từ mã đề: hsg9-…
    [mã, nơi ra đề, cấp, năm, số phút, số câu kể cả tự luận, điểm tự luận, 1 nếu thang điểm là của ban tổ chức, loại đề ('' là đề chính thức)] */
 const DE_HSG = [
+ ['hsg12-danang-2526', 'Đà Nẵng', 'thành phố', '2025–2026', 90, 22, 0, 1, ''],
  ['hsg9-danang-2526', 'Đà Nẵng', 'thành phố', '2025–2026', 150, 5, 10, 1, ''],
  ['hsg9-danang-2425', 'Đà Nẵng', 'thành phố', '2024–2025', 150, 6, 10, 1, ''],
 ];
@@ -2505,10 +2506,10 @@ function renderBai(){
     <div class="qnav" aria-label="Danh sách câu">${e.cau.map((c,k)=>`<button data-toi="cau${k}" class="${(laTN(c)?bai.chon[k].every(tnXong):bai.anh[k].length)?'done':''}" aria-label="${tenPhan(c,k)}">${laTN(c)?'TN':(/(\d+|[IVX]+)$/.exec(c.nhan||'')||[k+1])[0]}</button>`).join('')}<button data-toi="nopanh" class="toinop">${tuLuan&&!e.tu?'Nộp ảnh':'Nộp bài'}</button></div>
   </div>
   <div class="detl">
-    <p class="small muted" style="margin:12px 4px">${e.cau.some(laTN)?`Phần trắc nghiệm em bấm chọn ngay trên trang, máy tự chấm.${tuLuan?' Phần tự luận em':''}`:'Em'}${e.tu?' làm ra giấy như thi thật. Nộp bài xong em mở lời giải rồi tự tích những bước làm đúng để có điểm tổng.':tuLuan?' làm ra giấy như thi thật, mỗi câu nên viết sang phần giấy riêng. Làm xong thì chụp ảnh từng câu ở cuối trang.':''}${laKhach()?' Em chưa đăng nhập: điểm bài này được gửi cho thầy Hoàng, không kèm tên.':''}</p>
+    <p class="small muted" style="margin:12px 4px">${e.cau.some(laTN)?`Phần trắc nghiệm em bấm chọn ngay trên trang, máy tự chấm.${tuLuan?' Phần tự luận em':''}`:'Em'}${e.tu&&!tuLuan?'':e.tu?' làm ra giấy như thi thật. Nộp bài xong em mở lời giải rồi tự tích những bước làm đúng để có điểm tổng.':tuLuan?' làm ra giấy như thi thật, mỗi câu nên viết sang phần giấy riêng. Làm xong thì chụp ảnh từng câu ở cuối trang.':''}${laKhach()?' Em chưa đăng nhập: điểm bài này được gửi cho thầy Hoàng, không kèm tên.':''}</p>
     ${e.cau.map((c,k)=>`${phanDe(c)}<div class="card caude" id="cau${k}"><div class="nm">${tenThe(c,k)} <span class="meta">(${diemGhi(c,c.diem)})${laTN(c)?` · <span id="tndem${k}">${tnDem(k)}</span>`:''}</span></div>${deCau(c)}${laTN(c)?tnCau(c,k):''}</div>`).join('')}
     <p class="small muted" style="margin:0 4px 12px">Đề chính thức, gõ lại nguyên văn từ bản chụp hoặc bản đăng công khai. Hình cắt từ đề hoặc được vẽ lại nên có thể khác hình gốc đôi chút.${e.ghi?' '+e.ghi:''}</p>
-    <div class="card" id="nopanh">${e.tu?`<h2>Nộp bài</h2><p class="small muted" style="margin:0">Em giữ lại tờ giấy làm tự luận để đối chiếu với lời giải.</p>`:tuLuan?`<h2>Nộp ảnh bài làm</h2>
+    <div class="card" id="nopanh">${e.tu?`<h2>Nộp bài</h2><p class="small muted" style="margin:0">${tuLuan?'Em giữ lại tờ giấy làm tự luận để đối chiếu với lời giải.':'Nộp xong em xem được điểm và lời giải từng câu.'}</p>`:tuLuan?`<h2>Nộp ảnh bài làm</h2>
       <p class="small muted" style="margin:0 0 6px">Chụp thẳng, đủ sáng, rõ chữ. Mỗi câu tối đa ${TOI_DA_ANH} ảnh. Trang nào có bài của hai câu thì thêm vào cả hai câu.</p>
       ${e.cau.map((c,k)=>laTN(c)?'':anhCau(k)).join('')}
       <p class="small muted" style="margin:12px 0 0">Ảnh được gửi tới AI của Cloudflare để chấm, web không lưu lại. Em đừng chụp họ tên hay số báo danh.</p>`:'<h2>Nộp bài</h2>'}
@@ -2518,7 +2519,7 @@ function renderBai(){
 }
 function hoiNop(){
   if(take.e.tu){ const sot = take.e.cau.reduce((t,c,k)=>t+(laTN(c)?bai.chon[k].filter(a=>!tnXong(a)).length:0),0);
-    modal(`<h2>Nộp bài nhé?</h2><p class="muted" style="margin:0">${sot?`Còn <b>${sot} câu</b> trắc nghiệm chưa làm xong. `:''}Nộp rồi thì lời giải hiện ra, em tự chấm phần tự luận.</p><div class="row"><button class="btn plain" data-close>Xem lại</button><button class="btn" id="doNop">Nộp bài</button></div>`); return; }
+    modal(`<h2>Nộp bài nhé?</h2><p class="muted" style="margin:0">${sot?`Còn <b>${sot} câu</b> trắc nghiệm chưa làm xong. `:''}${coTL(take.e)?'Nộp rồi thì lời giải hiện ra, em tự chấm phần tự luận.':'Nộp xong em xem được điểm và lời giải từng câu.'}</p><div class="row"><button class="btn plain" data-close>Xem lại</button><button class="btn" id="doNop">Nộp bài</button></div>`); return; }
   const {cau} = take.e, thieu = cau.map((c,k)=>laTN(c)||bai.anh[k].length?'':tenPhan(c,k).replace(/^Câu /,'')).filter(Boolean), sot = cau.reduce((t,c,k)=>t+(laTN(c)?bai.chon[k].filter(a=>!tnXong(a)).length:0),0);
   if(thieu.length===cau.filter(c=>!laTN(c)).length && !cau.some((c,k)=>laTN(c)&&bai.chon[k].some(coLam))){ toast(cau.some(laTN)?'Em chưa làm câu nào.':'Em thêm ảnh bài làm trước nhé.'); return; }
   modal(`<h2>Nộp bài nhé?</h2><p class="muted" style="margin:0">${sot?`Còn <b>${sot} câu</b> trắc nghiệm chưa làm xong. `:''}${thieu.length?`${/^[\dIVX]/.test(thieu[0])?'Câu ':''}<b>${thieu.join(', ')}</b> chưa có ảnh nên sẽ được 0 điểm.`:cau.some(c=>!laTN(c))?'Đủ ảnh cả đề rồi.':''} ${cau.some(c=>!laTN(c))?'AI chấm lần lượt từng câu tự luận, cả đề mất vài phút.':''}</p>
@@ -2586,10 +2587,10 @@ function moTu(e, h){
   ${sb&&!user?`<div class="card"><div class="nm">Lưu điểm này vào tài khoản?</div><p class="muted small" style="margin:2px 0 10px">Không bắt buộc. Điểm bài này gửi cho thầy Hoàng nhưng không kèm tên. Có tài khoản thì thầy biết là cậu, và đổi máy vẫn còn điểm.</p><button class="btn ghost block" data-acc="signup">Tạo tài khoản miễn phí</button></div>`:''}
   ${co||!e.coTN?'':'<div class="card"><p class="small muted" style="margin:0">Web không còn giữ các câu trắc nghiệm em đã chọn ở bài này nên bên dưới chỉ có đáp án.</p></div>'}
   ${e.cau.map((c,k)=>laTN(c)?tn(c,k):'').join('')}
-  <div class="card" id="tuluan"><h2>Phần tự luận (${diemTL(e)} điểm)</h2>
+  ${!coTL(e)?'':`<div class="card" id="tuluan"><h2>Phần tự luận (${diemTL(e)} điểm)</h2>
     <p class="small muted" style="margin:0 0 4px">Em mở lời giải từng câu, so với bài trên giấy rồi tích những bước làm đúng. Làm cách khác mà đúng thì vẫn tích bước tương ứng. ${e.so?`Điểm từng bước theo hướng dẫn chấm của ${e.kind==='hsg'?'ban tổ chức':'trường'}.`:`Điểm từng bước do web đề xuất, không phải hướng dẫn chấm của ${e.kind==='hsg'?'ban tổ chức':'trường'}.`}</p>
     ${e.tuLuan.map(tl).join('')}
-    <div class="tltong" role="status"><span>Điểm tự luận em tự chấm</span><b id="tlTong"></b></div><div id="tlCuoi"></div><p class="meta" style="margin:8px 0 0">${user?'Điểm tự chấm lưu vào tài khoản của em, thầy Hoàng xem được.':sb?'Điểm tự chấm lưu trên máy này và gửi cho thầy Hoàng, không kèm tên.':'Điểm tự chấm lưu trên máy này.'} Muốn chấm tiếp hoặc xem lại sau, em vào Kỳ thi, mục Đề thi em đã làm.</p></div>
+    <div class="tltong" role="status"><span>Điểm tự luận em tự chấm</span><b id="tlTong"></b></div><div id="tlCuoi"></div><p class="meta" style="margin:8px 0 0">${user?'Điểm tự chấm lưu vào tài khoản của em, thầy Hoàng xem được.':sb?'Điểm tự chấm lưu trên máy này và gửi cho thầy Hoàng, không kèm tên.':'Điểm tự chấm lưu trên máy này.'} Muốn chấm tiếp hoặc xem lại sau, em vào Kỳ thi, mục Đề thi em đã làm.</p></div>`}
   ${theBao(e)}<div class="exfoot"><button class="btn plain" data-go="exams">Về Kỳ thi</button></div></div>`;
   veDiem(); tinhTL(e); math($('#v-result')); window.scrollTo(0,0);
 }

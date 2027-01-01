@@ -216,6 +216,7 @@ Nằm ở **Kỳ thi → Kiểm tra → THCS**. Mã đề Toán 6, 7, 8 có `t6-
 Nằm ở **Kỳ thi → Thi HSG**, chia theo lớp (lấy từ mã đề: `hsg9-danang-2526`). Cách làm bài giống đề Toán 9: cả đề trên một trang, học sinh tự chấm tự luận theo lời giải, không tốn lượt AI.
 
 - **Thêm đề**: cùng định dạng và cùng lệnh với đề Toán 9 (`--toan9`), tổng điểm 10. Trong `index.json`: `truong` là nơi ra đề (ví dụ `Đà Nẵng`), `cap` là `trường`, `phường, xã`, `quận, huyện`, `thành phố`, `tỉnh` hoặc `quốc gia`, `nguonBarem` là `Ban tổ chức` hoặc `Đề xuất`, `loaiDe` như đề vào 10. Dòng in ra dán vào `DE_HSG` trong `index.html` và `ASSETS` trong `sw.js`, tăng `VERSION`, chạy `node scripts/dem-cau.mjs --ghi`.
+- **Đề HSG chỉ có trắc nghiệm** (Toán 12, mã `hsg12-…`): web tự ẩn phần tự luận. Ghi chú chỉ nên đọc sau khi nộp thì để ở `ghiChuSau` của câu.
 
 ## Thẻ phương pháp cho Crush
 
