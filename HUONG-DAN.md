@@ -16,7 +16,7 @@ Trong thư mục này có:
 | `de/ct10-…json`, `de/ct11-…json`, `de/ct12-…json` | 52 đề cuối kì 1 chính thức của các trường, thêm 2 mã đề luyện thêm (Kiểm tra → Toán 10, 11, 12 → Cuối kì 1 → Các đề thi chính thức) |
 | `de/gk2-10-…json`, `de/gk2-11-…json`, `de/gk2-12-…json` | 18 đề giữa kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Giữa kì 2 → Các đề thi chính thức) |
 | `de/ck2-10-…json`, `de/ck2-11-…json`, `de/ck2-12-…json` | 26 đề cuối kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Cuối kì 2 → Các đề thi chính thức) |
-| `de/gk2-<trường>-<năm>.json`, `de/ck2-<trường>-<năm>.json` | 22 đề học kì 2 Toán 9 chính thức: 13 giữa kì, 9 cuối kì (Kiểm tra → Toán 9 → Học kì 2). Cách làm khác lớp 10, 11, 12, xem mục "Đề Toán 9" |
+| `de/gk2-<trường>-<năm>.json`, `de/ck2-<trường>-<năm>.json` | 23 đề học kì 2 Toán 9 chính thức: 13 giữa kì, 10 cuối kì (Kiểm tra → Toán 9 → Học kì 2). Cách làm khác lớp 10, 11, 12, xem mục "Đề Toán 9" |
 | `de/tn2025.json`, `de/tn2026.json`, `de/tn2026-l2.json` | 3 đề tốt nghiệp THPT chính thức (Kỳ thi → THPT → Đề thi chính thức các năm) |
 | `de/nghi-le-1.json` … `de/nghi-le-5.json` | 5 ngày nghỉ lễ cùng Toán, lớp 12 (Kỳ thi → THPT → 5 ngày nghỉ lễ cùng Toán). Mật mã ngày trước mở khoá ngày sau (tìm "Mật mã 5 ngày nghỉ lễ" trong `index.html`). Đổi đáp số câu trả lời ngắn thì mật mã phải giữ nguyên chữ |
 | `de/thpt-de1.json` | Đề luyện tốt nghiệp THPT tự soạn, 22 câu, 90 phút (Kỳ thi → THPT → Đề luyện theo cấu trúc BGD) |
