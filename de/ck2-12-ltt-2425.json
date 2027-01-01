@@ -1,0 +1,624 @@
+{
+ "id": "ck2-12-ltt-2425",
+ "kind": "ck",
+ "grade": 12,
+ "ki": 2,
+ "color": "#0e7490",
+ "title": "CK2 Toán 12 – THPT chuyên Lê Thánh Tông 2024–2025",
+ "sub": "Đề chính thức, mã 138 · THPT chuyên Lê Thánh Tông, Quảng Nam (nay Đà Nẵng)",
+ "min": 90,
+ "n": 22,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT chuyên Lê Thánh Tông, Đà Nẵng",
+ "namHoc": "2024–2025",
+ "maDe": "138",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án trắc nghiệm theo bảng đáp án của trường, tự luận theo hướng dẫn chấm; đã tự giải lại và khớp toàn bộ. Lời giải trắc nghiệm trình bày lại cho dễ đọc."
+ },
+ "diem": {
+  "tn": 4,
+  "ds": 2,
+  "tln": 2,
+  "tl": 2
+ },
+ "qs": [
+  {
+   "id": "ck2-12-ltt-2425-tn1",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Phương trình tham số của trục toạ độ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ đường thẳng chứa trục $Oy$ có phương trình tham số là",
+   "o": [
+    "$\\begin{cases}x=0\\\\y=1\\\\z=t\\end{cases}\\!.$",
+    "$\\begin{cases}x=0\\\\y=t\\\\z=0\\end{cases}\\!.$",
+    "$\\begin{cases}x=t\\\\y=0\\\\z=0\\end{cases}\\!.$",
+    "$\\begin{cases}x=0\\\\y=0\\\\z=t\\end{cases}\\!.$"
+   ],
+   "a": 1,
+   "hint": "Trục $Oy$ đi qua $O(0;0;0),$ có vectơ chỉ phương ${\\vec j=(0;1;0)}.$",
+   "steps": [
+    "${x=0},$ ${y=t},$ ${z=0}.$ Chọn **B**."
+   ],
+   "alt": "C là trục $Ox,$ D là trục $Oz;$ A không đi qua gốc toạ độ."
+  },
+  {
+   "id": "ck2-12-ltt-2425-tn2",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "12B18",
+   "tenDang": "Công thức nhân xác suất",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Nếu $A,$ $B$ là hai biến cố bất kì thì",
+   "o": [
+    "$P(AB)=P(B)\\cdot P(B|A).$",
+    "$P(AB)=P(A)\\cdot P(B).$",
+    "$P(AB)=P(A)\\cdot P(B|A).$",
+    "$P(AB)=P(A)\\cdot P(A|B).$"
+   ],
+   "a": 2,
+   "hint": "Từ $P(B|A)=\\dfrac{P(AB)}{P(A)}$ suy ra $P(AB)=P(A)\\cdot P(B|A).$",
+   "steps": [
+    "Công thức nhân xác suất: $P(AB)=P(A)\\cdot P(B|A)=P(B)\\cdot P(A|B).$ Chọn **C**."
+   ],
+   "alt": "B chỉ đúng khi $A,$ $B$ độc lập; A và D ghép sai cặp."
+  },
+  {
+   "id": "ck2-12-ltt-2425-tn3",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Công thức thể tích khối tròn xoay",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ liên tục, không âm trên $[a;b].$ Thể tích khối tròn xoay được tạo thành khi quay hình phẳng $(H)$ được giới hạn bởi đồ thị hàm số ${y=f(x)},$ trục $Ox$ và hai đường thẳng ${x=a},$ ${x=b}$ xung quanh trục $Ox$ bằng",
+   "o": [
+    "$π\\int_a^b f(x)\\,dx.$",
+    "$π\\int_a^b f^2(x)\\,dx.$",
+    "$2π\\int_a^b f^2(x)\\,dx.$",
+    "$\\int_a^b f^2(x)\\,dx.$"
+   ],
+   "a": 1,
+   "hint": "Thiết diện là hình tròn bán kính $f(x),$ diện tích $π f^2(x).$",
+   "steps": [
+    "$V=π\\int_a^b f^2(x)\\,dx.$",
+    "Lưu ý: đề in “đò thị”, ở đây ghi “đồ thị”. Chọn **B**."
+   ],
+   "alt": "A thiếu bình phương, D thiếu $π.$"
+  },
+  {
+   "id": "ck2-12-ltt-2425-tn4",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B17",
+   "tenDang": "Tâm mặt cầu từ phương trình chính tắc",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho mặt cầu $(S)\\colon(x-1)^2+(y+2)^2+(z-3)^2=16.$ Tâm của $(S)$ có toạ độ là",
+   "o": [
+    "$(-1;-2;-3).$",
+    "$(1;2;3).$",
+    "$(1;-2;3).$",
+    "$(-1;2;-3).$"
+   ],
+   "a": 2,
+   "hint": "$(x-a)^2+(y-b)^2+(z-c)^2=R^2$ có tâm $I(a;b;c).$",
+   "steps": [
+    "$I(1;-2;3).$ Chọn **C**."
+   ],
+   "alt": "D đổi dấu cả ba toạ độ."
+  },
+  {
+   "id": "ck2-12-ltt-2425-tn5",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B17",
+   "tenDang": "Bán kính mặt cầu",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho mặt cầu $(S)\\colon x^2+y^2+(z+2)^2=9.$ Bán kính của $(S)$ bằng",
+   "o": [
+    "$6.$",
+    "$18.$",
+    "$9.$",
+    "$3.$"
+   ],
+   "a": 3,
+   "hint": "Vế phải là $R^2.$",
+   "steps": [
+    "${R^2=9}$ nên ${R=3}.$ Chọn **D**."
+   ],
+   "alt": "C quên khai căn."
+  },
+  {
+   "id": "ck2-12-ltt-2425-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Vectơ pháp tuyến của mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho mặt phẳng $(α)\\colon2x+4y-z+3=0.$ Vectơ nào sau đây là một vectơ pháp tuyến của $(α)?$",
+   "o": [
+    "${\\vec n_2=(2;-4;1)}.$",
+    "${\\vec n_4=(2;4;1)}.$",
+    "${\\vec n_1=(2;4;-1)}.$",
+    "${\\vec n_3=(-2;4;1)}.$"
+   ],
+   "a": 2,
+   "hint": "$Ax+By+Cz+D=0$ có vectơ pháp tuyến $(A;B;C).$",
+   "steps": [
+    "${\\vec n_1=(2;4;-1)}.$ Chọn **C**."
+   ],
+   "alt": "Các phương án khác sai dấu một toạ độ, không cùng phương với $(2;4;-1).$"
+  },
+  {
+   "id": "ck2-12-ltt-2425-tn7",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "12B18",
+   "tenDang": "Xác suất có điều kiện của hai biến cố độc lập",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hai biến cố $A$ và $B$ là hai biến cố độc lập, mệnh đề nào sau đây <b>đúng</b>?",
+   "o": [
+    "${P(A|B)=P(A)}.$",
+    "$P(A|B)=P(B|A).$",
+    "${P(A|B)=P(B)}.$",
+    "${P(A|B)=P(AB)}.$"
+   ],
+   "a": 0,
+   "hint": "Độc lập: việc $B$ xảy ra không làm thay đổi xác suất của $A.$",
+   "steps": [
+    "$P(A|B)=\\dfrac{P(AB)}{P(B)}=\\dfrac{P(A)P(B)}{P(B)}=P(A).$ Chọn **A**."
+   ],
+   "alt": "C nhầm vai trò của $A$ và $B.$"
+  },
+  {
+   "id": "ck2-12-ltt-2425-tn8",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Điểm thuộc đường thẳng chính tắc",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ đường thẳng $d\\colon\\dfrac{x-1}3=\\dfrac{y+2}{-4}=\\dfrac{z-3}{-5}$ đi qua điểm",
+   "o": [
+    "$(1;-2;3).$",
+    "$(3;-4;-5).$",
+    "$(-1;2;-3).$",
+    "$(-3;4;5).$"
+   ],
+   "a": 0,
+   "hint": "$\\dfrac{x-x_0}a=\\dfrac{y-y_0}b=\\dfrac{z-z_0}c$ đi qua $(x_0;y_0;z_0).$",
+   "steps": [
+    "$d$ đi qua $(1;-2;3)$ (cả ba tỉ số bằng 0). Chọn **A**."
+   ],
+   "alt": "B là vectơ chỉ phương; C sai dấu."
+  },
+  {
+   "id": "ck2-12-ltt-2425-tn9",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Vectơ chỉ phương từ phương trình chính tắc",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ vectơ nào sau đây là vectơ chỉ phương của đường thẳng $Δ\\colon\\dfrac{x-5}8=\\dfrac{y-9}6=\\dfrac{z-12}3?$",
+   "o": [
+    "${\\vec u_1=(8;6;3)}.$",
+    "${\\vec u_2=(8;6;-3)}.$",
+    "$\\vec u_3=(-8;6;-3).$",
+    "${\\vec u_4=(5;9;12)}.$"
+   ],
+   "a": 0,
+   "hint": "Vectơ chỉ phương là bộ mẫu số.",
+   "steps": [
+    "${\\vec u_1=(8;6;3)}.$ Chọn **A**."
+   ],
+   "alt": "D là toạ độ điểm $(5;9;12)$ thuộc $Δ.$"
+  },
+  {
+   "id": "ck2-12-ltt-2425-tn10",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Hiệu F(0) − F(1) viết thành tích phân",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $F(x)$ là một nguyên hàm của hàm số $f(x).$ Khi đó hiệu số ${F(0)-F(1)}$ bằng",
+   "o": [
+    "${\\int_0^1-F(x)\\,dx}.$",
+    "$\\int_0^1 F(x)\\,dx.$",
+    "$\\int_0^1 f(x)\\,dx.$",
+    "${\\int_0^1-f(x)\\,dx}.$"
+   ],
+   "a": 3,
+   "hint": "$\\int_0^1 f(x)\\,dx=F(1)-F(0).$",
+   "steps": [
+    "$F(0)-F(1)=-\\int_0^1 f(x)\\,dx=\\int_0^1-f(x)\\,dx.$ Chọn **D**."
+   ],
+   "alt": "C là ${F(1)-F(0)},$ ngược dấu. Tích phân lấy của $f,$ không lấy của $F.$"
+  },
+  {
+   "id": "ck2-12-ltt-2425-tn11",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Diện tích hình phẳng qua đồ thị đổi dấu",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ liên tục trên $\\mathbb{R}$ và có đồ thị như hình dưới. Hình phẳng được tô sọc trong hình có diện tích là",
+   "fig": "<svg viewBox=\"0 0 270 232\" width=\"270\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><defs><pattern id=\"l11a\" width=\"7\" height=\"7\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-opacity=\"0.75\"/></pattern><pattern id=\"l11b\" width=\"7\" height=\"7\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(-45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-opacity=\"0.75\"/></pattern></defs><path d=\"M52 162 L52 162 L53.5 154 L55.1 146.2 L56.6 138.7 L58.2 131.3 L59.7 124.1 L61.2 117.2 L62.8 110.6 L64.3 104.2 L65.8 98 L67.4 92.1 L68.9 86.6 L70.5 81.2 L72 76.2 L73.5 71.6 L75.1 67.2 L76.6 63.2 L78.2 59.5 L79.7 56.1 L81.2 53.1 L82.8 50.5 L84.3 48.2 L85.8 46.4 L87.4 44.9 L88.9 43.9 L90.5 43.2 L92 43 L92 43 L94.3 43.3 L96.6 44.3 L98.9 45.8 L101.2 47.8 L103.5 50.4 L105.8 53.5 L108.2 57 L110.5 60.9 L112.8 65.2 L115.1 69.8 L117.4 74.8 L119.7 80 L122 85.4 L124.3 91.1 L126.6 96.9 L128.9 102.8 L131.2 108.9 L133.5 115 L135.8 121.1 L138.2 127.3 L140.5 133.4 L142.8 139.4 L145.1 145.3 L147.4 151 L149.7 156.6 L152 162 L152 162Z\" fill=\"url(#l11a)\"/><path d=\"M152 162 L152 162 L153 164.3 L154 166.6 L155 168.9 L156 171.2 L157 173.5 L158 175.8 L159 178 L160 180.2 L161 182.4 L162 184.5 L163 186.5 L164 188.5 L165 190.4 L166 192.2 L167 193.9 L168 195.5 L169 197 L170 198.4 L171 199.6 L172 200.7 L173 201.7 L174 202.5 L175 203.1 L176 203.6 L177 203.9 L178 204 L178 204 L178.9 203.9 L179.8 203.8 L180.8 203.5 L181.7 203.2 L182.6 202.7 L183.5 202.1 L184.5 201.4 L185.4 200.6 L186.3 199.6 L187.2 198.6 L188.2 197.3 L189.1 196 L190 194.6 L190.9 192.9 L191.8 191.2 L192.8 189.3 L193.7 187.3 L194.6 185.1 L195.5 182.8 L196.5 180.3 L197.4 177.7 L198.3 174.9 L199.2 171.9 L200.2 168.8 L201.1 165.5 L202 162 L202 162Z\" fill=\"url(#l11b)\"/><path d=\"M264 162 L255 165.4 L255 158.6Z\" fill=\"currentColor\"/><line x1=\"8\" y1=\"162\" x2=\"255\" y2=\"162\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M136 8 L139.4 17 L132.6 17Z\" fill=\"currentColor\"/><line x1=\"136\" y1=\"225\" x2=\"136\" y2=\"17\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"260\" y=\"179\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"124\" y=\"17\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"125\" y=\"178\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><path d=\"M38 221.5 L38.5 218.3 L39.1 215.3 L39.6 212.4 L40.2 209.7 L40.7 207.2 L41.2 204.8 L41.8 202.4 L42.3 200.2 L42.8 198.1 L43.4 196.1 L43.9 194.1 L44.5 192.1 L45 190.2 L45.5 188.3 L46.1 186.4 L46.6 184.5 L47.2 182.6 L47.7 180.7 L48.2 178.6 L48.8 176.6 L49.3 174.4 L49.8 172.2 L50.4 169.8 L50.9 167.4 L51.5 164.7 L52 162 L52 162 L53.5 154 L55.1 146.2 L56.6 138.7 L58.2 131.3 L59.7 124.1 L61.2 117.2 L62.8 110.6 L64.3 104.2 L65.8 98 L67.4 92.1 L68.9 86.6 L70.5 81.2 L72 76.2 L73.5 71.6 L75.1 67.2 L76.6 63.2 L78.2 59.5 L79.7 56.1 L81.2 53.1 L82.8 50.5 L84.3 48.2 L85.8 46.4 L87.4 44.9 L88.9 43.9 L90.5 43.2 L92 43 L92 43 L94.3 43.3 L96.6 44.3 L98.9 45.8 L101.2 47.8 L103.5 50.4 L105.8 53.5 L108.2 57 L110.5 60.9 L112.8 65.2 L115.1 69.8 L117.4 74.8 L119.7 80 L122 85.4 L124.3 91.1 L126.6 96.9 L128.9 102.8 L131.2 108.9 L133.5 115 L135.8 121.1 L138.2 127.3 L140.5 133.4 L142.8 139.4 L145.1 145.3 L147.4 151 L149.7 156.6 L152 162 L152 162 L153 164.3 L154 166.6 L155 168.9 L156 171.2 L157 173.5 L158 175.8 L159 178 L160 180.2 L161 182.4 L162 184.5 L163 186.5 L164 188.5 L165 190.4 L166 192.2 L167 193.9 L168 195.5 L169 197 L170 198.4 L171 199.6 L172 200.7 L173 201.7 L174 202.5 L175 203.1 L176 203.6 L177 203.9 L178 204 L178 204 L178.9 203.9 L179.8 203.8 L180.8 203.5 L181.7 203.2 L182.6 202.7 L183.5 202.1 L184.5 201.4 L185.4 200.6 L186.3 199.6 L187.2 198.6 L188.2 197.3 L189.1 196 L190 194.6 L190.9 192.9 L191.8 191.2 L192.8 189.3 L193.7 187.3 L194.6 185.1 L195.5 182.8 L196.5 180.3 L197.4 177.7 L198.3 174.9 L199.2 171.9 L200.2 168.8 L201.1 165.5 L202 162 L202 162 L203.1 157.8 L204.2 153.5 L205.2 149 L206.3 144.4 L207.4 139.7 L208.5 134.9 L209.5 130 L210.6 124.9 L211.7 119.8 L212.8 114.6 L213.8 109.2 L214.9 103.8 L216 98.2 L217.1 92.6 L218.2 86.8 L219.2 81 L220.3 75.1 L221.4 69.1 L222.5 63.1 L223.5 56.9 L224.6 50.7 L225.7 44.4 L226.8 38 L227.8 31.6 L228.9 25.1 L230 18.5\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><circle cx=\"52\" cy=\"162\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"152\" cy=\"162\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"202\" cy=\"162\" r=\"2.6\" fill=\"currentColor\"/><text x=\"41\" y=\"179\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">a</text><text x=\"160\" y=\"155\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">b</text><text x=\"212\" y=\"179\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">c</text><text x=\"70\" y=\"36\" text-anchor=\"end\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y = f(x)</text></svg>",
+   "figAlt": "Đồ thị y = f(x) đi lên từ dưới bên trái, cắt trục Ox tại a ở bên trái O, lên cao rồi đi xuống cắt Ox tại b ở sát bên phải O, xuống thấp rồi đi lên cắt Ox tại c. Hai phần tô sọc: phần phía trên Ox từ a đến b và phần phía dưới Ox từ b đến c.",
+   "o": [
+    "$-\\int_a^b f(x)\\,dx+\\int_b^c f(x)\\,dx.$",
+    "$\\int_a^b f(x)\\,dx+\\int_b^c f(x)\\,dx.$",
+    "$\\int_a^b f(x)\\,dx-\\int_c^b f(x)\\,dx.$",
+    "$\\int_a^b f(x)\\,dx-\\int_b^c f(x)\\,dx.$"
+   ],
+   "a": 3,
+   "hint": "$S=\\int_a^c|f(x)|\\,dx;$ trên $[a;b]$ có ${f(x)\\ge0},$ trên $[b;c]$ có ${f(x)\\le0}.$",
+   "steps": [
+    "$S=\\int_a^b f(x)\\,dx+\\int_b^c\\bigl(-f(x)\\big)\\,dx=\\int_a^b f(x)\\,dx-\\int_b^c f(x)\\,dx.$ Chọn **D**."
+   ],
+   "alt": "C viết $-\\int_c^b f(x)\\,dx=\\int_b^c f(x)\\,dx,$ tức là thành phương án B, sai vì phần dưới trục cho tích phân âm."
+  },
+  {
+   "id": "ck2-12-ltt-2425-tn12",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Điểm thuộc mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ điểm nào dưới đây thuộc mặt phẳng $(P)\\colon2x-y+z-2=0?$",
+   "o": [
+    "$P(2;-1;-1).$",
+    "$Q(1;-2;2).$",
+    "$N(1;-1;-1).$",
+    "$M(1;1;-1).$"
+   ],
+   "a": 2,
+   "hint": "Thay toạ độ điểm vào phương trình mặt phẳng, bằng 0 thì điểm thuộc mặt phẳng.",
+   "steps": [
+    "$N{:}$ ${2+1-1-2=0}.$",
+    "$P{:}$ ${4+1-1-2=2};$ $Q{:}$ ${2+2+2-2=4};$ $M{:}$ $2-1-1-2=-2,$ đều khác 0. Chọn **C**."
+   ],
+   "alt": "Chú ý dấu khi thay $y$ âm vào $-y.$"
+  },
+  {
+   "id": "ck2-12-ltt-2425-tn13",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B17",
+   "tenDang": "Điểm thuộc mặt cầu",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho mặt cầu $(S)\\colon(x+1)^2+(y-2)^2+(z+3)^2=4.$ Điểm nào sau đây thuộc mặt cầu?",
+   "o": [
+    "$A(1;2;3).$",
+    "$B(1;2;-3).$",
+    "$C(-1;2;-3).$",
+    "$D(1;-2;3).$"
+   ],
+   "a": 1,
+   "hint": "Điểm thuộc mặt cầu khi thay vào phương trình thấy hai vế bằng nhau.",
+   "steps": [
+    "$B{:}$ $(1+1)^2+0^2+0^2=4.$ Chọn **B**."
+   ],
+   "alt": "$C(-1;2;-3)$ là tâm mặt cầu, không thuộc mặt cầu."
+  },
+  {
+   "id": "ck2-12-ltt-2425-tn14",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Vectơ chỉ phương từ phương trình tham số",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho đường thẳng $d\\colon\\begin{cases}x=1-t\\\\y=-2+2t\\\\z=1+t\\end{cases}\\!.$ Vectơ nào dưới đây là vectơ chỉ phương của $d?$",
+   "o": [
+    "${\\vec n=(-1;2;1)}.$",
+    "${\\vec n=(1;-2;1)}.$",
+    "${\\vec n=(1;2;1)}.$",
+    "${\\vec n=(-1;-2;1)}.$"
+   ],
+   "a": 0,
+   "hint": "Vectơ chỉ phương gồm các hệ số của $t.$",
+   "steps": [
+    "${\\vec u=(-1;2;1)}.$ Chọn **A**."
+   ],
+   "alt": "B, C, D sai dấu một toạ độ nên không cùng phương với $(-1;2;1).$"
+  },
+  {
+   "id": "ck2-12-ltt-2425-tn15",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của tổng qua nguyên hàm đã biết",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho biết $F(x)$ là một nguyên hàm của hàm số $f(x).$ Tìm $I=\\int\\big[2f(x)+1\\big]\\,dx.$",
+   "o": [
+    "$I=2xF(x)+1+C.$",
+    "$I=2F(x)+x+C.$",
+    "$I=2xF(x)+x+C.$",
+    "$I=2F(x)+1+C.$"
+   ],
+   "a": 1,
+   "hint": "$\\int k f(x)\\,dx=k\\int f(x)\\,dx,$ ${\\int1\\,dx=x+C}.$",
+   "steps": [
+    "$I=2\\int f(x)\\,dx+\\int1\\,dx=2F(x)+x+C.$ Chọn **B**."
+   ],
+   "alt": "D quên nguyên hàm của 1 là $x.$"
+  },
+  {
+   "id": "ck2-12-ltt-2425-tn16",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Mặt phẳng vuông góc với đường thẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho đường thẳng $d\\colon\\dfrac{x-1}2=\\dfrac{y+2}{-1}=\\dfrac{z+1}1.$ Trong các mặt phẳng dưới đây, tìm một mặt phẳng vuông góc với đường thẳng $d.$",
+   "o": [
+    "$4x-2y-2z-4=0.$",
+    "$2x-2y+2z+4=0.$",
+    "$4x+2y+2z+4=0.$",
+    "$4x-2y+2z+4=0.$"
+   ],
+   "a": 3,
+   "hint": "Mặt phẳng vuông góc với $d$ khi vectơ pháp tuyến cùng phương với ${\\vec u_d=(2;-1;1)}.$",
+   "steps": [
+    "D có $\\vec n=(4;-2;2)=2(2;-1;1).$ Chọn **D**."
+   ],
+   "alt": "A sai dấu hệ số $z;$ B có $(2;-2;2)$ không tỉ lệ với $(2;-1;1).$"
+  },
+  {
+   "id": "ck2-12-ltt-2425-ds1",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Hai điểm và mặt phẳng: vuông góc, mặt phẳng trung trực, đường thẳng, góc",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho hai điểm $A(2;4;1),$ $B(-2;2;-3)$ và mặt phẳng $(P)\\colon x+y+z-3=0.$",
+   "s": [
+    {
+     "x": "Mặt phẳng $(P)$ vuông góc với mặt phẳng ${2x-y-z=0}.$",
+     "a": true,
+     "why": "$(1;1;1)\\cdot(2;-1;-1)=2-1-1=0$ nên hai mặt phẳng vuông góc."
+    },
+    {
+     "x": "Mặt phẳng trung trực $(Q)$ của $AB$ có phương trình là $2x+y+2z-1=0.$",
+     "a": true,
+     "why": "Trung điểm $I(0;3;-1),$ $\\overrightarrow{AB}=(-4;-2;-4)$ cùng phương $(2;1;2).$ $(Q)\\colon2x+(y-3)+2(z+1)=0\\Leftrightarrow2x+y+2z-1=0.$"
+    },
+    {
+     "x": "Phương trình đường thẳng $AB$ là $\\begin{cases}x=2+2t\\\\y=4+t\\\\z=1+2t\\end{cases}\\!.$",
+     "a": true,
+     "why": "Đi qua $A(2;4;1),$ vectơ chỉ phương $(2;1;2)$ cùng phương $\\overrightarrow{AB}.$"
+    },
+    {
+     "x": "Góc giữa đường thẳng $AB$ và mặt phẳng $(P)$ bằng $74{,}3^\\circ$ (kết quả làm tròn đến hàng phần chục).",
+     "a": false,
+     "why": "$\\sinφ=\\dfrac{|2+1+2|}{3\\cdot\\sqrt3}=\\dfrac5{3\\sqrt3}\\approx0{,}9623,$ nên ${φ\\approx74{,}2^\\circ},$ không phải $74{,}3^\\circ.$"
+    }
+   ],
+   "hint": "Mặt phẳng trung trực đi qua trung điểm và nhận $\\overrightarrow{AB}$ làm vectơ pháp tuyến. Góc giữa đường thẳng và mặt phẳng dùng sin.",
+   "alt": "Ý d: bẫy làm tròn, $\\arcsin\\dfrac5{3\\sqrt3}\\approx74{,}21^\\circ.$ Phải bấm máy chính xác rồi mới làm tròn."
+  },
+  {
+   "id": "ck2-12-ltt-2425-ds2",
+   "t": "tf",
+   "topic": "Xác suất",
+   "dang": "12B19",
+   "tenDang": "Xét nghiệm chẩn đoán bệnh: xác suất toàn phần và công thức Bayes",
+   "mang": "Xác suất",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một căn bệnh có 2% dân số mắc phải. Một phương pháp chẩn đoán được phát triển có tỷ lệ chính xác là 99%. Với những người bị bệnh, phương pháp này sẽ đưa ra kết quả dương tính 99% số trường hợp. Với người không mắc bệnh, phương pháp này cũng chẩn đoán đúng 97%. Chọn một người đi kiểm tra.",
+   "s": [
+    {
+     "x": "Xác suất để người đó mắc bệnh khi chưa kiểm tra là $0{,}02.$",
+     "a": true,
+     "why": "Tỉ lệ mắc bệnh trong dân số là 2%."
+    },
+    {
+     "x": "Xác suất kết quả dương tính nếu người đó mắc bệnh là $0{,}99.$",
+     "a": true,
+     "why": "Theo đề, người bị bệnh có kết quả dương tính 99% số trường hợp."
+    },
+    {
+     "x": "Xác suất kết quả dương tính nếu người đó không mắc bệnh là $0{,}01.$",
+     "a": false,
+     "why": "Người không mắc bệnh được chẩn đoán đúng (âm tính) 97% nên dương tính với xác suất ${1-0{,}97=0{,}03}.$"
+    },
+    {
+     "x": "Biết rằng đã có kết quả chẩn đoán là dương tính, xác suất để người đó thực sự bị bệnh là $0{,}25.$",
+     "a": false,
+     "why": "$P(A|B)=\\dfrac{0{,}02\\cdot0{,}99}{0{,}02\\cdot0{,}99+0{,}98\\cdot0{,}03}=\\dfrac{0{,}0198}{0{,}0492}\\approx0{,}40.$ Lưu ý: đề in “chuẩn đoán”, ở đây ghi “chẩn đoán”."
+    }
+   ],
+   "hint": "Gọi $A{:}$ \"người đó mắc bệnh\", $B{:}$ \"kết quả dương tính\". ${P(A)=0{,}02},$ ${P(B|A)=0{,}99},$ ${P(B|\\overline A)=0{,}03}.$",
+   "alt": "Ý c: lấy ${1-0{,}99}$ là nhầm với độ chính xác của người bệnh. Ý d: dùng công thức Bayes, mẫu số là xác suất toàn phần ${P(B)=0{,}0492}.$"
+  },
+  {
+   "id": "ck2-12-ltt-2425-tln1",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Chi phí sơn chi tiết máy: hình tròn lớn trừ bốn phần hình tròn nhỏ",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Trong cơ khí chế tạo, một chi tiết máy hình đĩa tròn có dạng như hình dưới, chi tiết máy nhận $AB$ và $CD$ làm các trục đối xứng. Người ta cần phủ sơn cả hai mặt của chi tiết. Biết rằng đường tròn lớn có bán kính 5 dm, các đường tròn nhỏ đều có bán kính bằng 2 dm, ${AB=CD=4}\\ \\mathrm{dm}$ và chi phí sơn là 82.000 đồng/m². Chi phí để sơn hoàn thiện chi tiết máy bằng bao nhiêu nghìn đồng? (Kết quả làm tròn đến hàng đơn vị).",
+   "fig": "<svg viewBox=\"0 0 256 256\" width=\"256\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M239 173.6 L234.6 174.8 L230.2 175.6 L225.7 176 L221.1 175.9 L216.6 175.4 L212.2 174.5 L207.8 173.2 L203.7 171.5 L199.6 169.4 L195.9 166.9 L192.3 164.1 L189.1 160.9 L186.1 157.5 L183.5 153.8 L181.3 149.8 L179.4 145.7 L177.9 141.4 L176.9 137 L176.2 132.5 L176 128 L176.2 123.5 L176.9 119 L177.9 114.6 L179.4 110.3 L181.3 106.2 L183.5 102.2 L186.1 98.5 L189.1 95.1 L192.3 91.9 L195.9 89.1 L199.6 86.6 L203.7 84.5 L207.8 82.8 L212.2 81.5 L216.6 80.6 L221.1 80.1 L225.7 80 L230.2 80.4 L234.6 81.2 L239 82.4 L237.1 78 L235 73.8 L232.8 69.6 L230.4 65.5 L227.9 61.5 L225.2 57.6 L222.3 53.8 L219.3 50.1 L216.1 46.6 L212.9 43.1 L209.4 39.9 L205.9 36.7 L202.2 33.7 L198.4 30.8 L194.5 28.1 L190.5 25.6 L186.4 23.2 L182.2 21 L178 18.9 L173.6 17 L174.8 21.4 L175.6 25.8 L176 30.3 L175.9 34.9 L175.4 39.4 L174.5 43.8 L173.2 48.2 L171.5 52.3 L169.4 56.4 L166.9 60.1 L164.1 63.7 L160.9 66.9 L157.5 69.9 L153.8 72.5 L149.8 74.7 L145.7 76.6 L141.4 78.1 L137 79.1 L132.5 79.8 L128 80 L123.5 79.8 L119 79.1 L114.6 78.1 L110.3 76.6 L106.2 74.7 L102.2 72.5 L98.5 69.9 L95.1 66.9 L91.9 63.7 L89.1 60.1 L86.6 56.4 L84.5 52.3 L82.8 48.2 L81.5 43.8 L80.6 39.4 L80.1 34.9 L80 30.3 L80.4 25.8 L81.2 21.4 L82.4 17 L78 18.9 L73.8 21 L69.6 23.2 L65.5 25.6 L61.5 28.1 L57.6 30.8 L53.8 33.7 L50.1 36.7 L46.6 39.9 L43.1 43.1 L39.9 46.6 L36.7 50.1 L33.7 53.8 L30.8 57.6 L28.1 61.5 L25.6 65.5 L23.2 69.6 L21 73.8 L18.9 78 L17 82.4 L21.4 81.2 L25.8 80.4 L30.3 80 L34.9 80.1 L39.4 80.6 L43.8 81.5 L48.2 82.8 L52.3 84.5 L56.4 86.6 L60.1 89.1 L63.7 91.9 L66.9 95.1 L69.9 98.5 L72.5 102.2 L74.7 106.2 L76.6 110.3 L78.1 114.6 L79.1 119 L79.8 123.5 L80 128 L79.8 132.5 L79.1 137 L78.1 141.4 L76.6 145.7 L74.7 149.8 L72.5 153.8 L69.9 157.5 L66.9 160.9 L63.7 164.1 L60.1 166.9 L56.4 169.4 L52.3 171.5 L48.2 173.2 L43.8 174.5 L39.4 175.4 L34.9 175.9 L30.3 176 L25.8 175.6 L21.4 174.8 L17 173.6 L18.9 178 L21 182.2 L23.2 186.4 L25.6 190.5 L28.1 194.5 L30.8 198.4 L33.7 202.2 L36.7 205.9 L39.9 209.4 L43.1 212.9 L46.6 216.1 L50.1 219.3 L53.8 222.3 L57.6 225.2 L61.5 227.9 L65.5 230.4 L69.6 232.8 L73.8 235 L78 237.1 L82.4 239 L81.2 234.6 L80.4 230.2 L80 225.7 L80.1 221.1 L80.6 216.6 L81.5 212.2 L82.8 207.8 L84.5 203.7 L86.6 199.6 L89.1 195.9 L91.9 192.3 L95.1 189.1 L98.5 186.1 L102.2 183.5 L106.2 181.3 L110.3 179.4 L114.6 177.9 L119 176.9 L123.5 176.2 L128 176 L132.5 176.2 L137 176.9 L141.4 177.9 L145.7 179.4 L149.8 181.3 L153.8 183.5 L157.5 186.1 L160.9 189.1 L164.1 192.3 L166.9 195.9 L169.4 199.6 L171.5 203.7 L173.2 207.8 L174.5 212.2 L175.4 216.6 L175.9 221.1 L176 225.7 L175.6 230.2 L174.8 234.6 L173.6 239 L178 237.1 L182.2 235 L186.4 232.8 L190.5 230.4 L194.5 227.9 L198.4 225.2 L202.2 222.3 L205.9 219.3 L209.4 216.1 L212.9 212.9 L216.1 209.4 L219.3 205.9 L222.3 202.2 L225.2 198.4 L227.9 194.5 L230.4 190.5 L232.8 186.4 L235 182.2 L237.1 178Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.14\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2\"/><line x1=\"80\" y1=\"128\" x2=\"176\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"128\" y1=\"176\" x2=\"128\" y2=\"80\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><circle cx=\"80\" cy=\"128\" r=\"2.6\" fill=\"currentColor\"/><text x=\"93\" y=\"122.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"176\" cy=\"128\" r=\"2.6\" fill=\"currentColor\"/><text x=\"164\" y=\"122.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"128\" cy=\"176\" r=\"2.6\" fill=\"currentColor\"/><text x=\"141\" y=\"172.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"128\" cy=\"80\" r=\"2.6\" fill=\"currentColor\"/><text x=\"141\" y=\"95.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text></svg>",
+   "figAlt": "Hình tròn lớn bị khoét bốn cung tròn lõm ở trên, dưới, trái, phải. Hai đoạn nét đứt vuông góc nhau tại tâm: đoạn nằm ngang nối A (đáy cung lõm bên trái) với B (đáy cung lõm bên phải), đoạn thẳng đứng nối D (đáy cung lõm phía trên) với C (đáy cung lõm phía dưới).",
+   "a": 65,
+   "hint": "Đặt gốc toạ độ ở tâm $O.$ Đường tròn lớn ${x^2+y^2=25}.$ ${OA=2}$ nên đường tròn nhỏ bên phải có tâm $(4;0),$ bán kính 2. Chi tiết = hình tròn lớn trừ 4 phần chung của nó với 4 hình tròn nhỏ.",
+   "steps": [
+    "Hai đường tròn ${x^2+y^2=25}$ và ${(x-4)^2+y^2=4}$ cắt nhau tại $x=\\dfrac{37}8.$",
+    "Phần chung $S_0=2\\int_2^{\\frac{37}8}\\sqrt{4-(x-4)^2}\\,dx+2\\int_{\\frac{37}8}^5\\sqrt{25-x^2}\\,dx\\approx8{,}7419+0{,}9573\\approx9{,}6992$ (dm²).",
+    "Diện tích một mặt: $S=25π-4S_0\\approx39{,}743$ (dm²) ${\\approx0{,}39743}$ (m²).",
+    "Chi phí sơn hai mặt: $2\\cdot0{,}39743\\cdot82000\\approx65179$ đồng, khoảng 65 nghìn đồng."
+   ],
+   "alt": "Bẫy: quên sơn cả hai mặt sẽ ra khoảng 33 nghìn; trừ cả 4 hình tròn nhỏ (không chỉ phần nằm trong) là sai vì mỗi hình tròn nhỏ nhô ra ngoài hình tròn lớn."
+  },
+  {
+   "id": "ck2-12-ltt-2425-tln2",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Mặt phẳng song song và cách đều một điểm và một mặt phẳng",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$ cho $A(2;0;0),$ $B(0;4;0),$ $C(0;0;6),$ $D(2;4;6).$ Gọi $(P)$ là mặt phẳng song song với $mp(ABC),$ $(P)$ cách đều $D$ và mặt phẳng $(ABC).$ Phương trình của $(P)$ là $ax+by+4z+c=0.$ Tính giá trị của ${2a-4b+c}.$",
+   "a": -48,
+   "hint": "Mặt phẳng song song với $(ABC)$ và cách đều $D,$ $(ABC)$ thì \"nằm giữa\": hệ số tự do là trung bình cộng.",
+   "steps": [
+    "$(ABC)\\colon\\dfrac x2+\\dfrac y4+\\dfrac z6=1\\Leftrightarrow6x+3y+2z-12=0.$",
+    "Tại $D{:}$ $6\\cdot2+3\\cdot4+2\\cdot6=36;$ $(P)\\colon6x+3y+2z-k=0$ với $k=\\dfrac{12+36}2=24.$",
+    "Hệ số của $z$ bằng 4 nên $(P)\\colon12x+6y+4z-48=0{:}$ ${a=12},$ ${b=6},$ ${c=-48}.$",
+    "$2a-4b+c=24-24-48=-48.$"
+   ],
+   "alt": "Phải nhân cả phương trình với 2 để hệ số của $z$ đúng bằng 4 rồi mới đọc $a,$ $b,$ $c.$"
+  },
+  {
+   "id": "ck2-12-ltt-2425-tln3",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B17",
+   "tenDang": "Mặt phẳng song song cắt mặt cầu theo đường tròn có chu vi cho trước",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trong không gian với hệ trục toạ độ $Oxyz,$ cho mặt phẳng $(Q)$ song song với mặt phẳng $(P)\\colon2x-2y+z-17=0.$ Biết mặt phẳng $(Q)$ cắt mặt cầu $(S)\\colon x^2+(y+2)^2+(z-1)^2=25$ theo một đường tròn có chu vi bằng $6π.$ Khi đó phương trình mặt phẳng $(Q)$ có dạng $2x-2y+z+d=0.$ Tính $d.$",
+   "a": 7,
+   "hint": "Chu vi ${2πr=6π}$ nên ${r=3};$ $d\\big(I,(Q)\\big)=\\sqrt{R^2-r^2}.$",
+   "steps": [
+    "$I(0;-2;1),$ ${R=5},$ $d\\big(I,(Q)\\big)=\\sqrt{25-9}=4.$",
+    "$\\dfrac{|0+4+1+d|}3=4\\Leftrightarrow|5+d|=12\\Leftrightarrow d=7$ hoặc ${d=-17}.$",
+    "${d=-17}$ thì $(Q)$ trùng $(P),$ loại. Vậy ${d=7}.$"
+   ],
+   "alt": "Bẫy: quên loại ${d=-17}$ vì $(Q)$ phải song song (không trùng) với $(P).$"
+  },
+  {
+   "id": "ck2-12-ltt-2425-tln4",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "12B18",
+   "tenDang": "Rút thẻ không hoàn lại: xác suất lần thứ hai là số nguyên tố",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Có 50 tấm thẻ kích thước như nhau và đánh số thứ tự lần lượt từ 1 đến 50 (mỗi tấm thẻ chỉ ghi một số nguyên dương, hai thẻ khác nhau ghi hai số khác nhau). Một người lần lượt rút hai thẻ (rút không hoàn lại). Tính xác suất lần thứ hai rút được thẻ ghi số nguyên tố.",
+   "a": 0.3,
+   "hint": "Từ 1 đến 50 có 15 số nguyên tố: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47. Dùng xác suất toàn phần theo kết quả lần rút thứ nhất.",
+   "steps": [
+    "Gọi $A{:}$ \"lần 1 rút được số nguyên tố\", $B{:}$ \"lần 2 rút được số nguyên tố\".",
+    "$P(B)=P(A)P(B|A)+P(\\overline A)P(B|\\overline A)=\\dfrac{15}{50}\\cdot\\dfrac{14}{49}+\\dfrac{35}{50}\\cdot\\dfrac{15}{49}=\\dfrac{15\\cdot49}{50\\cdot49}=0{,}3.$"
+   ],
+   "alt": "Rút không hoàn lại nhưng không biết kết quả lần 1 thì xác suất lần 2 vẫn bằng $\\dfrac{15}{50}.$ Nhớ 1 không phải số nguyên tố."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-12-ltt-2425-tl1",
+   "t": "tl",
+   "topic": "Hình học Oxyz",
+   "dang": "12B17",
+   "tenDang": "Thiên thạch đi qua vùng quan sát hình cầu quanh Trái Đất",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Các thiên thạch có đường kính lớn hơn 150 m và có thể lại gần Trái Đất ở khoảng cách nhỏ hơn 8 000 000 km được coi là những vật thể có khả năng va chạm gây nguy hiểm cho Trái Đất. Để theo dõi những thiên thạch này, người ta đã thiết lập các trạm quan sát các vật thể bay gần Trái Đất. Giả sử có một hệ thống quan sát có khả năng theo dõi các vật thể ở độ cao không vượt quá 10 600 km so với mực nước biển. Coi Trái Đất là khối cầu có bán kính 6400 km. Chọn hệ trục toạ độ $Oxyz$ trong không gian có gốc $O$ tại tâm Trái Đất và đơn vị độ dài trên mỗi trục toạ độ là 1000 km. Một thiên thạch (coi như một hạt) chuyển động với tốc độ không đổi theo một đường thẳng từ điểm $M(2;-32;9)$ đến điểm $N(-1;28;18).$ Khoảng cách giữa vị trí đầu tiên và vị trí cuối cùng mà thiên thạch di chuyển trong phạm vi theo dõi của hệ thống quan sát là bao nhiêu km? (Kết quả làm tròn đến hàng đơn vị).",
+   "fig": "<svg viewBox=\"0 0 330 256\" width=\"330\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"156\" cy=\"132\" r=\"114\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"156\" cy=\"132\" r=\"58\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.16\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"24\" y1=\"36\" x2=\"300\" y2=\"48.4\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1.8\"/><circle cx=\"24\" cy=\"36\" r=\"2.6\" fill=\"currentColor\"/><text x=\"12\" y=\"35.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><circle cx=\"300\" cy=\"48.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"313\" y=\"51.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">N</text><circle cx=\"90.1\" cy=\"39\" r=\"2.6\" fill=\"currentColor\"/><text x=\"84.1\" y=\"31.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><path d=\"M214 132 L207 134.8 L207 129.2Z\" fill=\"currentColor\"/><line x1=\"156\" y1=\"132\" x2=\"207\" y2=\"132\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M270 132 L263 134.8 L263 129.2Z\" fill=\"currentColor\"/><line x1=\"214\" y1=\"132\" x2=\"263\" y2=\"132\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle cx=\"156\" cy=\"132\" r=\"2.6\" fill=\"currentColor\"/><text x=\"183\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">6400 km</text><text x=\"242\" y=\"148\" text-anchor=\"middle\" font-size=\"11\" font-family=\"inherit\" fill=\"currentColor\">10 600 km</text></svg>",
+   "figAlt": "Hai đường tròn đồng tâm: đường tròn nhỏ là Trái Đất, bán kính 6400 km; đường tròn lớn là giới hạn vùng theo dõi, cách mặt đất 10 600 km. Đường thẳng MN ở phía trên cắt đường tròn lớn; M ở ngoài bên trái, A là giao điểm gần M, N ở ngoài bên phải.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$AB=\\sqrt{410}\\approx20{,}248$ (đơn vị), tức khoảng 20248 km",
+     "steps": [
+      "${\\overrightarrow{MN}=(-3;60;9)};$ phương trình tham số $MN{:}$ ${x=2+t},$ ${y=-32-20t},$ ${z=9-3t}.$",
+      "Vùng theo dõi là khối cầu tâm $O,$ bán kính $R=6{,}4+10{,}6=17{:}$ $x^2+y^2+z^2=17^2.$ Thay vào: $(2+t)^2+(-32-20t)^2+(9-3t)^2=17^2\\Leftrightarrow410t^2+1230t+820=0\\Leftrightarrow t=-1$ hoặc ${t=-2}.$",
+      "Giao điểm: ${t=-1}$ cho $A(1;-12;12),$ ${t=-2}$ cho $B(0;8;15).$ Đi từ $M$ ${(t=0)}$ đến $N$ ${(t=-3)}$ thì gặp $A$ trước, nên vị trí đầu tiên là $A,$ vị trí cuối cùng là $B.$",
+      "Khoảng cách: $AB=\\sqrt{1+400+9}=\\sqrt{410}\\approx20{,}248,$ tức khoảng 20248 km."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 20248,
+     "donVi": null
+    }
+   ],
+   "hint": "Độ cao tính từ mặt đất nên bán kính vùng theo dõi là $6400+10600=17000\\ \\mathrm{km},$ tức 17 đơn vị.",
+   "alt": "Bẫy: lấy bán kính 10,6 (quên cộng bán kính Trái Đất). Nhớ đổi đơn vị: 1 đơn vị là 1000 km."
+  },
+  {
+   "id": "ck2-12-ltt-2425-tl2",
+   "t": "tl",
+   "topic": "Xác suất",
+   "dang": "12B19",
+   "tenDang": "Công thức Bayes: học sinh chưa đạt thuộc trường nào",
+   "mang": "Xác suất",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Kỳ thi đánh giá năng lực do ĐHQG TPHCM tổ chức trong đợt 1 vừa qua, có học sinh khối 12 của 2 trường X và Y tham gia. Đề thi có 120 câu, số điểm đạt tối đa là 1200 điểm. Để đánh giá và so sánh kết quả, hai trường đều thống nhất tiêu chí: nếu một học sinh có số điểm nhỏ hơn 500 điểm thì được xếp vào loại <i>chưa đạt</i>, điểm lớn hơn hoặc bằng 500 điểm thì được xếp vào loại <i>đạt yêu cầu</i>. Tỉ lệ <i>chưa đạt</i> yêu cầu của hai trường X và Y lần lượt là 5% và 4%. Một danh sách có lẫn lộn 80 học sinh trường X và 120 học sinh trường Y. Một giáo viên chọn ngẫu nhiên một tên học sinh từ danh sách đó. Giả sử học sinh được chọn ra là học sinh <i>chưa đạt</i> yêu cầu. Xác suất học sinh đó của trường nào là cao hơn?",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$P(A|B)=\\dfrac5{11}\\approx45\\%,$ $P(\\overline A|B)=\\dfrac6{11}\\approx55\\%{:}$ trường Y cao hơn",
+     "steps": [
+      "Gọi $A{:}$ \"học sinh chọn ra là của trường X\", $B{:}$ \"học sinh chọn ra chưa đạt yêu cầu\". $P(A)=\\dfrac{80}{200}=0{,}4;$ ${P(\\overline A)=0{,}6}.$",
+      "${P(B|A)=0{,}05};$ ${P(B|\\overline A)=0{,}04}.$",
+      "Theo công thức Bayes: $P(A|B)=\\dfrac{0{,}4\\cdot0{,}05}{0{,}4\\cdot0{,}05+0{,}6\\cdot0{,}04}=\\dfrac{0{,}02}{0{,}044}=\\dfrac5{11}\\approx45\\%.$",
+      "$P(\\overline A|B)=1-\\dfrac5{11}=\\dfrac6{11}\\approx55\\%.$ Vậy xác suất học sinh đó thuộc trường Y cao hơn."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Vẽ sơ đồ cây: nhánh đầu là trường X $(0{,}4),$ trường Y $(0{,}6);$ nhánh sau là chưa đạt với xác suất $0{,}05$ và $0{,}04.$",
+   "alt": "Bẫy: trường X có tỉ lệ chưa đạt cao hơn (5% so với 4%) nhưng trường Y đông hơn, nên học sinh chưa đạt vẫn dễ thuộc trường Y hơn."
+  }
+ ],
+ "luuY": "Đề có 16 câu trắc nghiệm nhiều phương án. Tờ đề không in điểm, hướng dẫn chấm ghi tự luận 2 điểm (mỗi câu 1 điểm); các phần còn lại lấy theo quy định của Bộ: 16 câu × 0,25 = 4 điểm, đúng sai 2 điểm, trả lời ngắn 4 câu × 0,5 = 2 điểm, đủ 10 điểm."
+}

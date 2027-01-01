@@ -1,0 +1,595 @@
+{
+ "id": "ck2-11-ppt-2425",
+ "kind": "ck",
+ "grade": 11,
+ "ki": 2,
+ "color": "#0369a1",
+ "title": "CK2 Toán 11 – THPT Phạm Phú Thứ 2024–2025",
+ "sub": "Đề chính thức, mã 951 · THPT Phạm Phú Thứ, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Phạm Phú Thứ, Đà Nẵng",
+ "namHoc": "2024–2025",
+ "maDe": "951",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án và hướng dẫn chấm theo bản của trường; lời giải chi tiết tự soạn, đã đối chiếu khớp đáp án của trường."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3,
+  "dsTyLe": [
+   0,
+   0.25,
+   0.5,
+   0.75,
+   1
+  ]
+ },
+ "qs": [
+  {
+   "id": "ck2-11-ppt-2425-tn1",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B25",
+   "tenDang": "Hai mặt phẳng vuông góc trong hình chóp",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật và ${SA\\perp(ABCD)}.$ Mặt phẳng $(SBC)$ vuông góc với mặt phẳng nào sau đây?",
+   "fig": "<svg viewBox=\"0 0 270 214\" width=\"270\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"98\" y1=\"26\" x2=\"98\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"98\" y1=\"128\" x2=\"38\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"98\" y1=\"128\" x2=\"238\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"98\" y1=\"26\" x2=\"38\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"98\" y1=\"26\" x2=\"178\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"98\" y1=\"26\" x2=\"238\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"38\" y1=\"184\" x2=\"178\" y2=\"184\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"178\" y1=\"184\" x2=\"238\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"98\" cy=\"26\" r=\"2.6\" fill=\"currentColor\"/><text x=\"98\" y=\"19.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"98\" cy=\"128\" r=\"2.6\" fill=\"currentColor\"/><text x=\"85\" y=\"130.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"38\" cy=\"184\" r=\"2.6\" fill=\"currentColor\"/><text x=\"26\" y=\"199.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"178\" cy=\"184\" r=\"2.6\" fill=\"currentColor\"/><text x=\"186\" y=\"204.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"238\" cy=\"128\" r=\"2.6\" fill=\"currentColor\"/><text x=\"252\" y=\"137.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><path d=\"M98 119 L107 119 L107 128\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M98 119 L91.4 125.1 L91.4 134.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/></svg>",
+   "figAlt": "Hình chóp S.ABCD, S ở trên A (kí hiệu góc vuông tại A); A sau trái, B trước trái, C trước phải, D sau phải. SA, AB, AD nét đứt.",
+   "o": [
+    "$(ABCD).$",
+    "$(SBD).$",
+    "$(SAC).$",
+    "$(SAB).$"
+   ],
+   "a": 3,
+   "hint": "Tìm đường thẳng trong $(SBC)$ vuông góc với một mặt phẳng.",
+   "steps": [
+    "${BC\\perp AB},$ ${BC\\perp SA}$ nên ${BC\\perp(SAB)};$ ${BC\\subset(SBC)}$ nên ${(SBC)\\perp(SAB)}.$ Chọn **D**."
+   ],
+   "alt": "$(SBC)$ không vuông góc với đáy vì không chứa đường vuông góc với đáy."
+  },
+  {
+   "id": "ck2-11-ppt-2425-tn2",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Quy tắc nhân xác suất cho hai biến cố độc lập",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Trong một cuộc thi bắn súng, xác suất bắn trúng mục tiêu trong mỗi lượt bắn của An và Bình lần lượt là $0{,}6$ và $0{,}3.$ Giả sử việc bắn trúng mục tiêu của An và Bình là hoàn toàn độc lập, tính xác suất để cả An và Bình cùng bắn trúng mục tiêu trong $1$ lượt bắn.",
+   "o": [
+    "$0{,}9.$",
+    "$0{,}5.$",
+    "$0{,}2.$",
+    "$0{,}18.$"
+   ],
+   "a": 3,
+   "hint": "Hai biến cố độc lập: $P(AB)=P(A)\\cdot P(B).$",
+   "steps": [
+    "$P=0{,}6\\cdot0{,}3=0{,}18.$ Chọn **D**."
+   ],
+   "alt": "Cộng hai xác suất ($0{,}9)$ là sai: \"cả hai\" là biến cố giao."
+  },
+  {
+   "id": "ck2-11-ppt-2425-tn3",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B20",
+   "tenDang": "Nhận biết hàm số mũ",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Hàm số nào trong các hàm số sau đây là hàm số mũ?",
+   "o": [
+    "$y=\\dfrac3x.$",
+    "${y=3^x}.$",
+    "${y=x^3}.$",
+    "${y=3x}.$"
+   ],
+   "a": 1,
+   "hint": "Hàm số mũ: biến ở số mũ.",
+   "steps": [
+    "${y=3^x}$ là hàm số mũ cơ số $3.$ Chọn **B**."
+   ],
+   "alt": "${y=x^3}$ là hàm số lũy thừa; ${y=3x}$ là hàm số bậc nhất."
+  },
+  {
+   "id": "ck2-11-ppt-2425-tn4",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B24",
+   "tenDang": "Hình chiếu của đường thẳng lên mặt phẳng trong lăng trụ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình lăng trụ tam giác $ABC.A'B'C'$ có $(ABB'A')$ vuông góc với hai mặt đáy. Hình chiếu của $A'B'$ lên $(ABC)$ là đường thẳng nào sau đây?",
+   "fig": "<svg viewBox=\"0 0 250 172\" width=\"250\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"38\" y1=\"110\" x2=\"185\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"63.2\" y1=\"26\" x2=\"210.2\" y2=\"26\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"210.2\" y1=\"26\" x2=\"115\" y2=\"61\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"63.2\" y1=\"26\" x2=\"115\" y2=\"61\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"63.2\" y1=\"26\" x2=\"38\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"210.2\" y1=\"26\" x2=\"185\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"115\" y1=\"61\" x2=\"89.8\" y2=\"145\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"38\" y1=\"110\" x2=\"89.8\" y2=\"145\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"185\" y1=\"110\" x2=\"89.8\" y2=\"145\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"63.2\" cy=\"26\" r=\"2.6\" fill=\"currentColor\"/><text x=\"50.2\" y=\"26.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"210.2\" cy=\"26\" r=\"2.6\" fill=\"currentColor\"/><text x=\"223.2\" y=\"28.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"115\" cy=\"61\" r=\"2.6\" fill=\"currentColor\"/><text x=\"128\" y=\"75.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"38\" cy=\"110\" r=\"2.6\" fill=\"currentColor\"/><text x=\"22\" y=\"115.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text><circle cx=\"185\" cy=\"110\" r=\"2.6\" fill=\"currentColor\"/><text x=\"202\" y=\"117.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B′</text><circle cx=\"89.8\" cy=\"145\" r=\"2.6\" fill=\"currentColor\"/><text x=\"93.8\" y=\"168.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C′</text></svg>",
+   "figAlt": "Lăng trụ tam giác vẽ ngược: đáy ABC ở trên (A trái, B phải, C giữa phía trước), đáy A'B'C' ở dưới; A'B' nét đứt.",
+   "o": [
+    "$BC.$",
+    "$AB.$",
+    "$A'B.$",
+    "$AC.$"
+   ],
+   "a": 1,
+   "hint": "$(ABB'A')\\perp(ABC)$ theo giao tuyến $AB.$",
+   "steps": [
+    "Hình chiếu của $A',$ $B'$ lên $(ABC)$ nằm trên giao tuyến $AB;$ ${A'B'\\parallel AB}$ nên hình chiếu của $A'B'$ là đường thẳng $AB.$ Chọn **B**."
+   ],
+   "alt": "$A'B$ không nằm trong $(ABC)$ nên không thể là hình chiếu."
+  },
+  {
+   "id": "ck2-11-ppt-2425-tn5",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B29",
+   "tenDang": "Công thức cộng xác suất",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hai biến cố $A,$ $B$ biết $P(A)=\\dfrac14,$ $P(B)=\\dfrac16,$ $P(AB)=\\dfrac18.$ Tính $P(A\\cup B).$",
+   "o": [
+    "$P(A\\cup B)=\\dfrac5{96}.$",
+    "$P(A\\cup B)=\\dfrac{13}{24}.$",
+    "$P(A\\cup B)=\\dfrac5{12}.$",
+    "$P(A\\cup B)=\\dfrac7{24}.$"
+   ],
+   "a": 3,
+   "hint": "$P(A\\cup B)=P(A)+P(B)-P(AB).$",
+   "steps": [
+    "$P(A\\cup B)=\\dfrac6{24}+\\dfrac4{24}-\\dfrac3{24}=\\dfrac7{24}.$ Chọn **D**."
+   ],
+   "alt": "Quên trừ $P(AB)$ sẽ ra $\\dfrac5{12};$ cộng thêm $P(AB)$ sẽ ra $\\dfrac{13}{24}.$"
+  },
+  {
+   "id": "ck2-11-ppt-2425-tn6",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B29",
+   "tenDang": "Xác suất lấy hai quả cầu cùng màu",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Từ một hộp gồm $13$ quả cầu cân đối và đồng chất, trong đó có $8$ quả cầu màu trắng và $5$ quả cầu màu đen. Lấy ngẫu nhiên đồng thời $2$ quả cầu từ hộp. Tính xác suất lấy được $2$ quả cầu cùng màu.",
+   "o": [
+    "$\\dfrac3{13}.$",
+    "$\\dfrac{20}{39}.$",
+    "$\\dfrac{19}{39}.$",
+    "$\\dfrac{70}{1521}.$"
+   ],
+   "a": 2,
+   "hint": "Cùng màu = cùng trắng hoặc cùng đen (hai biến cố xung khắc).",
+   "steps": [
+    "$n(Ω)=C_{13}^2=78;$ $n=C_8^2+C_5^2=28+10=38.$",
+    "$P=\\dfrac{38}{78}=\\dfrac{19}{39}.$ Chọn **C**."
+   ],
+   "alt": "Phương án B là xác suất khác màu ($\\dfrac{40}{78}).$"
+  },
+  {
+   "id": "ck2-11-ppt-2425-tn7",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Định nghĩa hai biến cố độc lập",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Nếu cặp biến cố $A$ và $B$ độc lập thì",
+   "o": [
+    "$P(AB)=P(A)+P(B).$",
+    "$P(AB)=P(A)-P(B).$",
+    "$P(AB)=P(A)\\cdot P(B).$",
+    "$P(AB)\\ne P(A)\\cdot P(B).$"
+   ],
+   "a": 2,
+   "hint": "Quy tắc nhân xác suất.",
+   "steps": [
+    "$A,$ $B$ độc lập thì $P(AB)=P(A)\\cdot P(B).$ Chọn **C**."
+   ],
+   "alt": "Phương án A là công thức cộng cho hai biến cố xung khắc (với $A\\cup B).$"
+  },
+  {
+   "id": "ck2-11-ppt-2425-tn8",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "11B31",
+   "tenDang": "Định nghĩa đạo hàm tại một điểm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ xác định trên $\\mathbb{R}$ và $\\lim\\limits_{x\\to0}\\dfrac{f(x)-f(0)}x=3.$ Giá trị của $f'(0)$ bằng",
+   "o": [
+    "$0.$",
+    "$3.$",
+    "$1.$",
+    "$2.$"
+   ],
+   "a": 1,
+   "hint": "$f'(x_0)=\\lim\\limits_{x\\to x_0}\\dfrac{f(x)-f(x_0)}{x-x_0}$ với ${x_0=0}.$",
+   "steps": [
+    "${f'(0)=3}.$ Chọn **B**."
+   ],
+   "alt": "Không cần biết $f$ cụ thể."
+  },
+  {
+   "id": "ck2-11-ppt-2425-tn9",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B28",
+   "tenDang": "Biến cố hợp",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $A$ và $B$ là hai biến cố. Biến cố: \"$A$ hoặc $B$ xảy ra\" là biến cố nào sau đây?",
+   "o": [
+    "$A\\cup B.$",
+    "$A\\overline B.$",
+    "$AB.$",
+    "$A\\cup\\overline B.$"
+   ],
+   "a": 0,
+   "hint": "\"Hoặc\" là hợp, \"và\" là giao.",
+   "steps": [
+    "\"$A$ hoặc $B$ xảy ra\" là $A\\cup B.$ Chọn **A**."
+   ],
+   "alt": "$AB$ là \"cả $A$ và $B$ cùng xảy ra\"."
+  },
+  {
+   "id": "ck2-11-ppt-2425-tn10",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "11B31",
+   "tenDang": "Ý nghĩa hình học của đạo hàm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ có đồ thị $(C)$ và có đạo hàm tại điểm ${x=x_0}.$ Phương trình tiếp tuyến của $(C)$ tại điểm có hoành độ ${x=x_0}$ có hệ số góc $k$ bằng",
+   "o": [
+    "${k=-x_0}.$",
+    "${k=f'(x_0)}.$",
+    "${k=x_0}.$",
+    "${k=f(x_0)}.$"
+   ],
+   "a": 1,
+   "hint": "Hệ số góc tiếp tuyến bằng đạo hàm tại tiếp điểm.",
+   "steps": [
+    "${k=f'(x_0)}.$ Chọn **B**."
+   ],
+   "alt": "$f(x_0)$ là tung độ tiếp điểm, không phải hệ số góc."
+  },
+  {
+   "id": "ck2-11-ppt-2425-tn11",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B22",
+   "tenDang": "Hai đường thẳng vuông góc trong hình hộp chữ nhật",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình hộp chữ nhật $ABCD.A_1B_1C_1D_1.$ Cặp đường thẳng nào sau đây vuông góc với nhau?",
+   "fig": "<svg viewBox=\"0 0 260 194\" width=\"260\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"84\" y1=\"128\" x2=\"34\" y2=\"166\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"84\" y1=\"128\" x2=\"228\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"84\" y1=\"128\" x2=\"84\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"84\" y1=\"36\" x2=\"228\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"228\" y1=\"36\" x2=\"178\" y2=\"74\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"178\" y1=\"74\" x2=\"34\" y2=\"74\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"74\" x2=\"84\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"166\" x2=\"34\" y2=\"74\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"178\" y1=\"166\" x2=\"178\" y2=\"74\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"228\" y1=\"128\" x2=\"228\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"166\" x2=\"178\" y2=\"166\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"178\" y1=\"166\" x2=\"228\" y2=\"128\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"84\" cy=\"128\" r=\"2.6\" fill=\"currentColor\"/><text x=\"72\" y=\"129.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"228\" cy=\"128\" r=\"2.6\" fill=\"currentColor\"/><text x=\"242\" y=\"136.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"178\" cy=\"166\" r=\"2.6\" fill=\"currentColor\"/><text x=\"184\" y=\"188.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"34\" cy=\"166\" r=\"2.6\" fill=\"currentColor\"/><text x=\"22\" y=\"179.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"84\" cy=\"36\" r=\"2.6\" fill=\"currentColor\"/><text x=\"75\" y=\"29.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A<tspan font-size=\"70%\" dy=\"4\">1</tspan><tspan dy=\"-4\">&#8203;</tspan></text><circle cx=\"228\" cy=\"36\" r=\"2.6\" fill=\"currentColor\"/><text x=\"234\" y=\"28.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D<tspan font-size=\"70%\" dy=\"4\">1</tspan><tspan dy=\"-4\">&#8203;</tspan></text><circle cx=\"178\" cy=\"74\" r=\"2.6\" fill=\"currentColor\"/><text x=\"190\" y=\"92.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C<tspan font-size=\"70%\" dy=\"4\">1</tspan><tspan dy=\"-4\">&#8203;</tspan></text><circle cx=\"34\" cy=\"74\" r=\"2.6\" fill=\"currentColor\"/><text x=\"19\" y=\"74.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B<tspan font-size=\"70%\" dy=\"4\">1</tspan><tspan dy=\"-4\">&#8203;</tspan></text></svg>",
+   "figAlt": "Hình hộp chữ nhật ABCD.A1B1C1D1: đáy dưới B trước trái, C trước phải, D sau phải, A sau trái; mặt trên B1, C1, D1, A1 tương ứng. AB, AD, AA1 nét đứt.",
+   "o": [
+    "$CD$ và $B_1D_1.$",
+    "$AB$ và $A_1C_1.$",
+    "$AD$ và $A_1B_1.$",
+    "$AC$ và $A_1C_1.$"
+   ],
+   "a": 2,
+   "hint": "Thay một đường bằng đường song song cắt đường kia.",
+   "steps": [
+    "${A_1B_1\\parallel AB}$ và ${AB\\perp AD}$ nên ${AD\\perp A_1B_1}.$ Chọn **C**."
+   ],
+   "alt": "${AC\\parallel A_1C_1}$ (góc $0^\\circ);$ A, B là góc giữa cạnh và đường chéo của hình chữ nhật, không vuông."
+  },
+  {
+   "id": "ck2-11-ppt-2425-tn12",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B19",
+   "tenDang": "Kí hiệu lôgarit",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Lôgarit cơ số $5$ của $9$ được kí hiệu là",
+   "o": [
+    "$\\log_95.$",
+    "$\\log_59.$",
+    "$\\log\\left(\\dfrac59\\right)\\!.$",
+    "$\\log\\left(\\dfrac95\\right)\\!.$"
+   ],
+   "a": 1,
+   "hint": "Cơ số viết ở dưới.",
+   "steps": [
+    "Lôgarit cơ số $5$ của $9$ là $\\log_59.$ Chọn **B**."
+   ],
+   "alt": "Phương án A đảo cơ số."
+  },
+  {
+   "id": "ck2-11-ppt-2425-ds1",
+   "t": "tf",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B24",
+   "tenDang": "Hình chóp tam giác đều: đường cao, góc, góc nhị diện, khoảng cách",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp tam giác đều $S.ABC$ và $G$ là trọng tâm tam giác $ABC.$",
+   "fig": "<svg viewBox=\"0 0 270 232\" width=\"270\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"34\" y1=\"146\" x2=\"240\" y2=\"146\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"124\" y1=\"26\" x2=\"124\" y2=\"166\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"34\" y1=\"146\" x2=\"169\" y2=\"176\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"240\" y1=\"146\" x2=\"66\" y2=\"176\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"124\" y1=\"26\" x2=\"34\" y2=\"146\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"124\" y1=\"26\" x2=\"98\" y2=\"206\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"124\" y1=\"26\" x2=\"240\" y2=\"146\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"146\" x2=\"98\" y2=\"206\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"98\" y1=\"206\" x2=\"240\" y2=\"146\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"124\" cy=\"26\" r=\"2.6\" fill=\"currentColor\"/><text x=\"124\" y=\"19.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">S</text><circle cx=\"34\" cy=\"146\" r=\"2.6\" fill=\"currentColor\"/><text x=\"21\" y=\"154.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"98\" cy=\"206\" r=\"2.6\" fill=\"currentColor\"/><text x=\"100\" y=\"229.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"240\" cy=\"146\" r=\"2.6\" fill=\"currentColor\"/><text x=\"254\" y=\"154.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"124\" cy=\"166\" r=\"2.6\" fill=\"currentColor\"/><text x=\"133\" y=\"187.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">G</text></svg>",
+   "figAlt": "Hình chóp tam giác đều S.ABC: S trên cùng, A trái, B trước dưới, C phải; G là trọng tâm đáy, SG và AC nét đứt.",
+   "s": [
+    {
+     "x": "$SG$ vuông góc với mặt phẳng $(ABC).$",
+     "a": true,
+     "why": "Hình chóp đều có chân đường cao là tâm đáy; tam giác đều có tâm trùng trọng tâm $G.$"
+    },
+    {
+     "x": "Góc giữa $SA$ và $(ABC)$ bằng $\\widehat{SAB}.$",
+     "a": false,
+     "why": "Hình chiếu của $SA$ lên $(ABC)$ là $GA,$ nên góc là $\\widehat{SAG},$ không phải $\\widehat{SAB}.$"
+    },
+    {
+     "x": "$\\widehat{SMA}$ là một góc phẳng của góc nhị diện $[S,BC,A],$ trong đó $M$ là trung điểm $BC.$",
+     "a": true,
+     "why": "${AM\\perp BC}$ (trung tuyến tam giác đều), ${SM\\perp BC}$ (tam giác $SBC$ cân) nên $\\widehat{SMA}$ là góc phẳng nhị diện."
+    },
+    {
+     "x": "Khoảng cách từ $S$ đến mặt phẳng $(ABC)$ bằng độ dài đoạn thẳng $SG.$",
+     "a": true,
+     "why": "${SG\\perp(ABC)}$ tại $G.$"
+    }
+   ],
+   "hint": "Ý b): góc giữa đường thẳng và mặt phẳng phải dùng hình chiếu của đường thẳng.",
+   "alt": "Ý b) lấy cạnh đáy $AB$ thay cho hình chiếu $AG.$"
+  },
+  {
+   "id": "ck2-11-ppt-2425-ds2",
+   "t": "tf",
+   "topic": "Đạo hàm",
+   "dang": "11B32",
+   "tenDang": "Vận tốc tức thời, thời điểm vật dừng",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Một vật chuyển động xác định bởi phương trình $s(t)=-t^2+6t+9,$ trong đó $t$ tính bằng giây và $s$ tính bằng mét.",
+   "s": [
+    {
+     "x": "Vận tốc tức thời của vật tại thời điểm ${t\\gt0}$ là: ${v(t)=s'(t)}$ m/s.",
+     "a": true,
+     "why": "Vận tốc tức thời là đạo hàm của quãng đường theo thời gian."
+    },
+    {
+     "x": "Vận tốc tức thời của vật tại thời điểm ${t\\gt0}$ bằng: ${v(t)=-2t+9}$ m/s.",
+     "a": false,
+     "why": "${s'(t)=-2t+6};$ hằng số $9$ có đạo hàm bằng $0.$"
+    },
+    {
+     "x": "Vận tốc tức thời của vật tại thời điểm ${t=2}$ giây bằng $5$ m/s.",
+     "a": false,
+     "why": "$v(2)=-4+6=2$ m/s."
+    },
+    {
+     "x": "Vật dừng lại sau khi đi được $3$ giây.",
+     "a": true,
+     "why": "${v(t)=0\\Leftrightarrow t=3}.$"
+    }
+   ],
+   "hint": "Vật dừng khi vận tốc bằng $0.$",
+   "alt": "Ý b) giữ nguyên hằng số $9$ khi lấy đạo hàm; ý c) lấy $v(2)=-4+9=5$ theo công thức sai đó."
+  },
+  {
+   "id": "ck2-11-ppt-2425-tln1",
+   "t": "sa",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B21",
+   "tenDang": "Nghiệm nguyên của bất phương trình mũ",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Bất phương trình $2^{x-5}\\ge\\dfrac18$ có bao nhiêu nghiệm nguyên dương nhỏ hơn $10?$",
+   "a": 8,
+   "hint": "$\\dfrac18=2^{-3}.$",
+   "steps": [
+    "$2^{x-5}\\ge2^{-3}\\Leftrightarrow x-5\\ge-3\\Leftrightarrow x\\ge2.$",
+    "Nghiệm nguyên dương nhỏ hơn $10{:}$ $2;3;…;9,$ có $8$ số."
+   ],
+   "alt": "Quên dấu bằng (bỏ ${x=2})$ sẽ ra $7.$"
+  },
+  {
+   "id": "ck2-11-ppt-2425-tln2",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "11B29",
+   "tenDang": "Công thức cộng xác suất với số liệu thật",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Kết quả học tập của $500$ học sinh khối 11 trường THPT Phạm Phú Thứ học kì I năm học 2024-2025, trong đó có $82$ học sinh đạt điểm giỏi môn Toán; $76$ học sinh đạt điểm giỏi môn Văn và $35$ học sinh đạt điểm giỏi cả $2$ môn Toán, Văn. Chọn ngẫu nhiên một trong số $500$ học sinh nói trên. Tính xác suất để chọn được học sinh đạt điểm giỏi ít nhất Toán hoặc Văn (làm tròn kết quả đến hàng phần trăm).",
+   "a": 0.25,
+   "hint": "Biến cố hợp, không xung khắc.",
+   "steps": [
+    "$P=\\dfrac{82}{500}+\\dfrac{76}{500}-\\dfrac{35}{500}=\\dfrac{123}{500}=0{,}246\\approx0{,}25.$",
+    "Lưu ý: đề in “đạt điểm giỏi môn cả $2$ môn Toán, Văn”, ở đây bỏ một chữ “môn” in thừa."
+   ],
+   "alt": "Không trừ $35$ sẽ ra ${0{,}316\\approx0{,}32}.$"
+  },
+  {
+   "id": "ck2-11-ppt-2425-tln3",
+   "t": "sa",
+   "topic": "Đạo hàm",
+   "dang": "11B33",
+   "tenDang": "Tiếp tuyến của đồ thị hàm phân thức tại điểm có hoành độ cho trước",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $y=f(x)=\\dfrac{x-1}{x+2}$ có đồ thị $(C).$ Phương trình tiếp tuyến của $(C)$ tại điểm có hoành độ ${x_0=-3}$ có dạng ${y=ax+b}.$ Tính ${a-b}.$",
+   "a": -10,
+   "hint": "$f'(x)=\\dfrac{3}{(x+2)^2}.$",
+   "steps": [
+    "$f(-3)=\\dfrac{-4}{-1}=4;$ $f'(-3)=\\dfrac3{1}=3.$",
+    "Tiếp tuyến: $y=3(x+3)+4=3x+13,$ nên $a-b=3-13=-10.$"
+   ],
+   "alt": "Đề hỏi ${a-b}$ chứ không phải ${a+b=16}.$"
+  },
+  {
+   "id": "ck2-11-ppt-2425-tln4",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Xác suất điểm phần đúng sai khi chọn ngẫu nhiên",
+   "mang": "Xác suất",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Đề thi Tốt nghiệp THPT môn Toán từ năm 2025 gồm $3$ dạng thức trắc nghiệm, trong đó dạng thức II là loại câu hỏi Đúng/Sai gồm $4$ câu hỏi. Mỗi câu hỏi có $4$ ý hỏi, mỗi ý hỏi học sinh chỉ cần trả lời đúng hoặc chỉ trả lời sai; nếu $1$ ý trả lời đúng đáp án thì được $0{,}1$ điểm, đúng $2$ ý được $0{,}25$ điểm, đúng $3$ ý được $0{,}5$ điểm và đúng cả $4$ ý được $1$ điểm. Giả sử một thí sinh làm bài thi này bằng cách chọn phương án ngẫu nhiên để trả lời cho cả $4$ câu hỏi loại Đúng/Sai này. Tính xác suất để học sinh đó được đúng $2$ điểm ở phần trả lời $4$ câu hỏi này (làm tròn kết quả đến hàng phần trăm).",
+   "a": 0.03,
+   "hint": "Mỗi câu: xác suất đúng $k$ ý là $\\dfrac{C_4^k}{16}{:}$ $p_0=\\dfrac1{16},$ $p_1=\\dfrac4{16},$ $p_2=\\dfrac6{16},$ $p_3=\\dfrac4{16},$ $p_4=\\dfrac1{16}.$",
+   "steps": [
+    "Các cách được đúng $2$ điểm từ $4$ câu (điểm mỗi câu thuộc $\\{0;0{,}1;0{,}25;0{,}5;1\\}){:}$ ${1+1+0+0};$ ${1+0{,}5+0{,}5+0};$ $1+0{,}5+0{,}25+0{,}25;$ $0{,}5+0{,}5+0{,}5+0{,}5.$",
+    "${1+1+0+0}{:}$ $\\dfrac{4!}{2!2!}p_4^2p_0^2=\\dfrac{6}{16^4}.$ ${1+0{,}5+0{,}5+0}{:}$ $\\dfrac{4!}{2!}p_4p_3^2p_0=\\dfrac{12\\cdot16}{16^4}=\\dfrac{192}{16^4}.$",
+    "$1+0{,}5+0{,}25+0{,}25{:}$ $\\dfrac{4!}{2!}p_4p_3p_2^2=\\dfrac{12\\cdot144}{16^4}=\\dfrac{1728}{16^4}.$ $0{,}5×4{:}$ $p_3^4=\\dfrac{256}{16^4}.$",
+    "Tổng: $\\dfrac{6+192+1728+256}{65536}=\\dfrac{2182}{65536}\\approx0{,}033\\approx0{,}03.$"
+   ],
+   "alt": "Dễ sót trường hợp $1+0{,}5+0{,}25+0{,}25$ (chiếm phần lớn xác suất)."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-11-ppt-2425-tl1",
+   "t": "tl",
+   "topic": "Đạo hàm",
+   "dang": "11B32",
+   "tenDang": "Tính đạo hàm của đa thức và tích có căn",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Tính đạo hàm của các hàm số sau:",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "$y=\\dfrac13x^3-2x^2;$",
+     "diem": 0.5,
+     "dapAn": "${y'=x^2-4x}$",
+     "steps": [
+      "${y'=x^2-4x}$ (đúng đạo hàm một số hạng được $0{,}25).$"
+     ],
+     "cham": [
+      0.5
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "${y=\\sqrt x\\cdot(x+2)}.$",
+     "diem": 0.5,
+     "dapAn": "$y'=\\dfrac{3x+2}{2\\sqrt x}$",
+     "steps": [
+      "$y'=(\\sqrt x)'\\cdot(x+2)+\\sqrt x\\cdot(x+2)'.$",
+      "$=\\dfrac{x+2}{2\\sqrt x}+\\sqrt x=\\dfrac{3x+2}{2\\sqrt x}$ (không rút gọn vẫn đủ điểm)."
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý b) dùng quy tắc đạo hàm của tích.",
+   "alt": "Ý b) lấy ${(\\sqrt x)'\\cdot(x+2)'}$ là sai quy tắc tích."
+  },
+  {
+   "id": "ck2-11-ppt-2425-tl2",
+   "t": "tl",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Sơ đồ hình cây, xác suất có đúng một biến cố xảy ra",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Các học sinh lớp 11A làm thí nghiệm gieo một giống lúa gồm loại I và loại II. Xác suất để hai loại hạt lúa loại I và II nảy mầm tương ứng là $0{,}95$ và $0{,}84.$ Giả sử việc nảy mầm của hạt lúa loại I và hạt lúa loại II là độc lập với nhau. Dùng sơ đồ hình cây, tính xác suất để có đúng một loại hạt lúa nảy mầm.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$0{,}194$",
+     "steps": [
+      "Gọi $A{:}$ \"hạt lúa loại I nảy mầm\", $B{:}$ \"hạt lúa loại II nảy mầm\".",
+      "$A,$ $B$ độc lập; ${P(A)=0{,}95},$ ${P(B)=0{,}84}.$",
+      "Sơ đồ hình cây: nhánh $A$ $(0{,}95)$ và $\\overline A$ $(0{,}05);$ mỗi nhánh tách tiếp $B$ $(0{,}84)$ và $\\overline B$ $(0{,}16).$",
+      "$P(A\\overline B)+P(\\overline AB)=0{,}95\\cdot0{,}16+0{,}05\\cdot0{,}84=0{,}152+0{,}042=0{,}194.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 0.194,
+     "donVi": null
+    }
+   ],
+   "hint": "\"Đúng một\" gồm hai nhánh: $A\\overline B$ và $\\overline AB.$",
+   "alt": "Tính ${1-P(AB)}$ là \"không cả hai cùng nảy mầm\", gồm cả trường hợp không hạt nào nảy mầm."
+  },
+  {
+   "id": "ck2-11-ppt-2425-tl3",
+   "t": "tl",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B27",
+   "tenDang": "Thể tích khối chóp cụt đều: bể cá và lượng nước",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Một bể cá hình chóp cụt đều, đáy bể là hình vuông có cạnh bằng $20\\,\\text{cm},$ miệng bể là hình vuông có cạnh bằng $30\\,\\text{cm}$ và chiều cao bằng $20\\,\\text{cm}$ (tham khảo hình minh họa).",
+   "fig": "<svg viewBox=\"0 0 284 182\" width=\"284\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M28.3 59.5 L79.1 106.5 L256.1 81.4 L206.4 34.2Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.24\" stroke=\"currentColor\" stroke-width=\"1.1\"/><line x1=\"210.4\" y1=\"14\" x2=\"190.2\" y2=\"114.8\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"61.4\" y1=\"133.8\" x2=\"190.2\" y2=\"114.8\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"190.2\" y1=\"114.8\" x2=\"223.8\" y2=\"149.5\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><path d=\"M20 40.9 L74.9 91.3 L264.2 64.4 L210.4 14Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"20\" y1=\"40.9\" x2=\"61.4\" y2=\"133.8\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"74.9\" y1=\"91.3\" x2=\"96.2\" y2=\"167.4\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"264.2\" y1=\"64.4\" x2=\"223.8\" y2=\"149.5\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"61.4\" y1=\"133.8\" x2=\"96.2\" y2=\"167.4\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"96.2\" y1=\"167.4\" x2=\"223.8\" y2=\"149.5\" stroke=\"currentColor\" stroke-width=\"1.8\"/></svg>",
+   "figAlt": "Bể cá hình chóp cụt tứ giác đều đặt miệng lớn ở trên, đáy nhỏ ở dưới; mặt nước tô xanh là một hình vuông nằm ngang giữa bể. Các cạnh khuất nét đứt.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Tính dung tích của bể cá.",
+     "diem": 0.5,
+     "dapAn": "$\\dfrac{38000}3\\approx12667\\ \\mathrm{cm}^3$",
+     "steps": [
+      "$V=\\dfrac13h\\left(S_1+S_2+\\sqrt{S_1S_2}\\right)$ với ${S_1=20^2},$ ${S_2=30^2},$ ${h=20}.$",
+      "$V=\\dfrac13\\cdot20\\cdot(400+900+600)=\\dfrac{38000}3\\approx12667$ (cm³)."
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 12667,
+     "donVi": "cm³"
+    },
+    {
+     "nhan": "b",
+     "x": "Người ta đổ vào bể một lượng nước, biết bề mặt nước là một hình vuông có cạnh bằng $28\\,\\text{cm}.$ Tính thể tích của lượng nước đã đổ vào.",
+     "diem": 0.5,
+     "dapAn": "$\\dfrac{27904}3\\approx9301{,}3\\ \\mathrm{cm}^3$",
+     "steps": [
+      "Cạnh tăng tuyến tính theo chiều cao: từ $20$ lên 30 cm trên 20 cm cao, nên cạnh 28 cm ứng với mực nước $h'=20\\cdot\\dfrac{28-20}{30-20}=16\\ \\mathrm{cm}.$",
+      "$V_n=\\dfrac13\\cdot16\\cdot(400+784+560)=\\dfrac{27904}3\\approx9301{,}3$ (cm³)."
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ],
+     "dapSo": 9301.3,
+     "donVi": "cm³"
+    }
+   ],
+   "hint": "Ý b): khối nước cũng là chóp cụt đều, đáy dưới cạnh $20,$ đáy trên cạnh $28;$ tìm chiều cao bằng tỉ lệ (định lí Thalès trong mặt chéo).",
+   "alt": "Ý b) giữ nguyên chiều cao 20 cm hoặc lấy tỉ lệ $\\dfrac{28}{30}$ của thể tích là sai."
+  }
+ ],
+ "luuY": "Phần II trường chấm mỗi ý đúng 0,25 điểm. Tự luận mỗi câu 1 điểm; câu 2 có 0,25 điểm cho sơ đồ hình cây. Đề có chương Xác suất và Đạo hàm, không có mũ – lôgarit ở tự luận."
+}

@@ -1,0 +1,553 @@
+{
+ "id": "ck2-11-qs-2425",
+ "kind": "ck",
+ "grade": 11,
+ "ki": 2,
+ "color": "#b45309",
+ "title": "CK2 Toán 11 – THPT Quế Sơn 2024–2025",
+ "sub": "Đề chính thức, mã 101 · THPT Quế Sơn, Quảng Nam (nay Đà Nẵng)",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Quế Sơn, Quảng Nam (nay Đà Nẵng)",
+ "namHoc": "2024–2025",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án và hướng dẫn chấm theo bản của trường; lời giải chi tiết tự soạn, đã đối chiếu khớp đáp án của trường."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ck2-11-qs-2425-tn1",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B18",
+   "tenDang": "Viết biểu thức chứa căn dưới dạng lũy thừa",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Biểu thức $x\\cdot\\sqrt[3]x$ ${(x\\gt0)}$ được viết dưới dạng luỹ thừa với số mũ hữu tỉ là",
+   "o": [
+    "$x^{\\frac23}.$",
+    "$x^{\\frac52}.$",
+    "$x^{\\frac73}.$",
+    "$x^{\\frac43}.$"
+   ],
+   "a": 3,
+   "hint": "${\\sqrt[3]x=x^{\\frac13}}.$",
+   "steps": [
+    "$x\\cdot x^{\\frac13}=x^{1+\\frac13}=x^{\\frac43}.$ Chọn **D**."
+   ],
+   "alt": "Nhân số mũ $1\\cdot\\dfrac13$ sẽ ra $x^{\\frac13}$ (không có trong phương án)."
+  },
+  {
+   "id": "ck2-11-qs-2425-tn2",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B19",
+   "tenDang": "Tính chất của lôgarit",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Với mọi số thực dương $a,$ $b,$ $x,$ $y$ và ${a,b\\ne1},$ mệnh đề nào sau đây <b>sai</b>?",
+   "o": [
+    "$\\log_a(xy)=\\log_a(x)\\log_a(y).$",
+    "$\\log_a(xy)=\\log_ax+\\log_ay.$",
+    "${a^{\\log_ab}=b}.$",
+    "$\\log_a\\dfrac xy=\\log_ax-\\log_ay.$"
+   ],
+   "a": 0,
+   "hint": "Lôgarit của tích là tổng, không phải tích.",
+   "steps": [
+    "$\\log_a(xy)=\\log_ax+\\log_ay$ nên A sai. Chọn **A**."
+   ],
+   "alt": "A và B mâu thuẫn nhau, chỉ một cái đúng."
+  },
+  {
+   "id": "ck2-11-qs-2425-tn3",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B19",
+   "tenDang": "Tổng hai lôgarit cùng cơ số",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Với $a$ là số thực dương tùy ý, ${\\log_23+\\log_2a}$ bằng",
+   "o": [
+    "$\\log_23\\cdot\\log_2a.$",
+    "$\\log_2a^3.$",
+    "${\\log_2(3+a)}.$",
+    "$\\log_2(3a).$"
+   ],
+   "a": 3,
+   "hint": "Tổng các lôgarit cùng cơ số bằng lôgarit của tích.",
+   "steps": [
+    "$\\log_23+\\log_2a=\\log_2(3a).$ Chọn **D**."
+   ],
+   "alt": "Phương án B là $3\\log_2a,$ khác đề."
+  },
+  {
+   "id": "ck2-11-qs-2425-tn4",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B20",
+   "tenDang": "Nhận biết hàm số lôgarit",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các hàm số sau, hàm số nào <b>không</b> phải là hàm số logarit?",
+   "o": [
+    "${y=\\log x}.$",
+    "${y=(x+3)\\ln2}.$",
+    "${y=\\log_{\\sqrt3}x}.$",
+    "${y=\\ln x}.$"
+   ],
+   "a": 1,
+   "hint": "Hàm số lôgarit có biến nằm dưới dấu lôgarit.",
+   "steps": [
+    "${y=(x+3)\\ln2}$ là hàm số bậc nhất ($\\ln2$ là hằng số). Chọn **B**."
+   ],
+   "alt": "Thấy chữ $\\ln$ là chọn nhầm; ở B, $\\ln2$ chỉ là một số."
+  },
+  {
+   "id": "ck2-11-qs-2425-tn5",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B20",
+   "tenDang": "Tập xác định của hàm số lôgarit",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tập xác định $D$ của hàm số ${y=\\log_7(x-3)}$ là",
+   "o": [
+    "${D=\\mathbb{R}\\setminus\\{3\\}}.$",
+    "${D=[3;+\\infty)}.$",
+    "${D=(3;+\\infty)}.$",
+    "${D=(-\\infty;3)}.$"
+   ],
+   "a": 2,
+   "hint": "Biểu thức dưới dấu lôgarit phải dương.",
+   "steps": [
+    "${x-3\\gt0\\Leftrightarrow x\\gt3}.$ Chọn **C**."
+   ],
+   "alt": "Lấy cả ${x=3}$ (phương án B) là sai vì $\\log_70$ không xác định."
+  },
+  {
+   "id": "ck2-11-qs-2425-tn6",
+   "t": "mc",
+   "topic": "Mũ và lôgarit",
+   "dang": "11B21",
+   "tenDang": "Phương trình mũ cơ bản",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Nghiệm của phương trình ${7^x=2}$ là",
+   "o": [
+    "${x=\\log_72}.$",
+    "${x=\\log_27}.$",
+    "$x=\\dfrac27.$",
+    "${x=\\sqrt7}.$"
+   ],
+   "a": 0,
+   "hint": "$a^x=b\\Leftrightarrow x=\\log_ab$ (${b\\gt0}).$",
+   "steps": [
+    "$7^x=2\\Leftrightarrow x=\\log_72.$ Chọn **A**."
+   ],
+   "alt": "Phương án B đảo cơ số."
+  },
+  {
+   "id": "ck2-11-qs-2425-tn7",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B22",
+   "tenDang": "Định nghĩa góc giữa hai đường thẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Góc giữa hai đường thẳng bất kỳ trong không gian là góc giữa:",
+   "o": [
+    "Hai đường thẳng cùng đi qua một điểm và tương ứng song song với hai đường thẳng đó.",
+    "Hai đường thẳng lần lượt vuông góc với hai đường thẳng đó.",
+    "Hai đường thẳng cắt nhau và không song song với hai đường thẳng đó.",
+    "Hai đường thẳng cắt nhau và tương ứng vuông góc với hai đường thẳng đó."
+   ],
+   "a": 0,
+   "hint": "Định nghĩa trong SGK dùng hai đường thẳng song song đi qua một điểm.",
+   "steps": [
+    " Chọn **A**."
+   ],
+   "alt": "B, D đổi \"song song\" thành \"vuông góc\"."
+  },
+  {
+   "id": "ck2-11-qs-2425-tn8",
+   "t": "mc",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B23",
+   "tenDang": "Đường thẳng vuông góc mặt phẳng trong hình chóp đáy chữ nhật",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật và ${SA\\perp(ABCD)}.$ Khẳng định nào sau đây <b>đúng</b>?",
+   "o": [
+    "${AC\\perp(SAB)}.$",
+    "${SC\\perp(SAB)}.$",
+    "${AB\\perp(SAD)}.$",
+    "${BD\\perp(SAB)}.$"
+   ],
+   "a": 2,
+   "hint": "${AB\\perp AD}$ và ${AB\\perp SA}.$",
+   "steps": [
+    "$AB$ vuông góc với hai đường thẳng cắt nhau trong $(SAD)$ nên ${AB\\perp(SAD)}.$ Chọn **C**."
+   ],
+   "alt": "Đáy chữ nhật nên $BD$ không vuông góc với $AC;$ D cũng sai."
+  },
+  {
+   "id": "ck2-11-qs-2425-tn9",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B28",
+   "tenDang": "Nội dung biến cố giao",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Nhân ngày 8/3, GVCN lớp 11A trường THPT Quế Sơn chọn ngẫu nhiên một học sinh trong lớp để tặng quà. Xét hai biến cố $A{:}$ \"Học sinh đó là một học sinh nữ\", biến cố $B{:}$ \"Học sinh đó có tên bắt đầu bằng chữ Q\". Khi đó nội dung của biến cố $A\\cap B$ là",
+   "o": [
+    "Học sinh đó là học sinh nữ và có tên bắt đầu bằng chữ Q.",
+    "Học sinh đó là học sinh nữ hoặc có tên bắt đầu bằng chữ Q.",
+    "Học sinh đó là học sinh nam và có tên bắt đầu bằng chữ Q.",
+    "Học sinh đó là học sinh nam hoặc có tên bắt đầu bằng chữ Q."
+   ],
+   "a": 0,
+   "hint": "Giao là \"và\", hợp là \"hoặc\".",
+   "steps": [
+    "$A\\cap B{:}$ học sinh nữ và tên bắt đầu bằng chữ Q. Chọn **A**."
+   ],
+   "alt": "Phương án B là $A\\cup B.$"
+  },
+  {
+   "id": "ck2-11-qs-2425-tn10",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "11B28",
+   "tenDang": "Số phần tử của biến cố hợp",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Gieo ngẫu nhiên một con xúc xắc cân đối, đồng chất một lần. Xét các biến cố ngẫu nhiên $A{:}$ \"Mặt xuất hiện của xúc xắc có số chấm là số chẵn\"; $B{:}$ \"Mặt xuất hiện của xúc xắc có số chấm là số chia hết cho $3$\". Số phần tử của tập hợp $A\\cup B$ là",
+   "o": [
+    "$2.$",
+    "$5.$",
+    "$3.$",
+    "$4.$"
+   ],
+   "a": 3,
+   "hint": "Liệt kê từng tập hợp.",
+   "steps": [
+    "${A=\\{2;4;6\\}},$ ${B=\\{3;6\\}}$ nên $A\\cup B=\\{2;3;4;6\\}$ có $4$ phần tử. Chọn **D**."
+   ],
+   "alt": "Cộng ${3+2=5}$ là đếm trùng mặt $6.$"
+  },
+  {
+   "id": "ck2-11-qs-2425-tn11",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "11B32",
+   "tenDang": "Đạo hàm của đa thức",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Đạo hàm $y'$ của hàm số ${y=x^2+3x}$ là",
+   "o": [
+    "${y'=2x}.$",
+    "${y'=2x+3}.$",
+    "${y'=2x^2+x}.$",
+    "${y'=2x^2+1}.$"
+   ],
+   "a": 1,
+   "hint": "${(x^n)'=nx^{n-1}},$ ${(3x)'=3}.$",
+   "steps": [
+    "${y'=2x+3}.$ Chọn **B**."
+   ],
+   "alt": "Quên đạo hàm của $3x$ sẽ chọn A."
+  },
+  {
+   "id": "ck2-11-qs-2425-tn12",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "11B31",
+   "tenDang": "Hệ số góc tiếp tuyến tại điểm có hoành độ cho trước",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=x^3-3x+2}$ có đồ thị là $(C).$ Hệ số góc $k$ của tiếp tuyến của đồ thị $(C)$ tại điểm có hoành độ ${x_0=1}$ là",
+   "o": [
+    "${k=3}.$",
+    "${k=1}.$",
+    "${k=0}.$",
+    "${k=6}.$"
+   ],
+   "a": 2,
+   "hint": "${k=y'(x_0)}.$",
+   "steps": [
+    "${y'=3x^2-3},$ ${y'(1)=0}.$ Chọn **C**."
+   ],
+   "alt": "Tính ${y(1)=0}$ cũng ra $0$ nhưng là tình cờ; phải dùng $y'.$"
+  },
+  {
+   "id": "ck2-11-qs-2425-ds1",
+   "t": "tf",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B25",
+   "tenDang": "Hình chóp đáy tam giác đều: đường – mặt, hình chiếu, góc giữa hai mặt phẳng, góc nhị diện",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a.$ Biết $SA=\\dfrac{3a}2$ và $SA$ vuông góc với mặt đáy. Gọi $M$ là trung điểm của $BC$ và $H$ là hình chiếu vuông góc của $A$ lên $SM.$",
+   "s": [
+    {
+     "x": "Đường thẳng $BC$ vuông góc với mặt phẳng $(SAM).$",
+     "a": true,
+     "why": "${BC\\perp AM}$ (trung tuyến tam giác đều) và ${BC\\perp SA}.$"
+    },
+    {
+     "x": "Đường thẳng $SH$ là hình chiếu của đường thẳng $SA$ lên mặt phẳng $(SBC).$",
+     "a": true,
+     "why": "${AH\\perp SM}$ và ${AH\\perp BC}$ (vì ${BC\\perp(SAM)})$ nên ${AH\\perp(SBC)};$ hình chiếu của $A$ là $H,$ của $S$ là $S.$"
+    },
+    {
+     "x": "Góc giữa hai mặt phẳng $(SBC)$ và $(ABC)$ là góc $\\widehat{ASM}.$",
+     "a": false,
+     "why": "Giao tuyến $BC;$ ${AM\\perp BC},$ ${SM\\perp BC}$ nên góc là $\\widehat{SMA},$ không phải $\\widehat{ASM}.$"
+    },
+    {
+     "x": "Góc phẳng nhị diện $[S;BC;A]$ bằng $60^\\circ.$",
+     "a": true,
+     "why": "$\\tan\\widehat{SMA}=\\dfrac{SA}{AM}=\\dfrac{\\dfrac{3a}2}{\\dfrac{a\\sqrt3}2}=\\sqrt3$ nên bằng $60^\\circ.$"
+    }
+   ],
+   "hint": "Góc giữa hai mặt phẳng có đỉnh nằm trên giao tuyến (${M\\in BC}).$",
+   "alt": "Ý c) đặt đỉnh góc tại $S$ là sai."
+  },
+  {
+   "id": "ck2-11-qs-2425-ds2",
+   "t": "tf",
+   "topic": "Xác suất",
+   "dang": "11B29",
+   "tenDang": "Biến cố hợp, xung khắc và xác suất khi gieo xúc xắc hai lần",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Gieo một con xúc xắc cân đối, đồng chất liên tiếp hai lần. Xét các biến cố sau: $A{:}$ \"Số chấm xuất hiện trong hai lần gieo đều là số chẵn\"; $B{:}$ \"Số chấm xuất hiện trong hai lần gieo gồm một số chẵn và một số lẻ\"; $C{:}$ \"Tích số chấm xuất hiện trong hai lần gieo là số chẵn\".",
+   "s": [
+    {
+     "x": "Biến cố $C$ là hợp của hai biến cố $A$ và $B.$",
+     "a": true,
+     "why": "Tích chẵn khi có ít nhất một số chẵn: hai chẵn ($A)$ hoặc một chẵn một lẻ ($B).$"
+    },
+    {
+     "x": "$P(C)=P(A)+P(B).$",
+     "a": true,
+     "why": "$A,$ $B$ xung khắc nên $P(A\\cup B)=P(A)+P(B).$"
+    },
+    {
+     "x": "Xác suất của biến cố $A$ là $\\dfrac16.$",
+     "a": false,
+     "why": "$P(A)=\\dfrac{3\\cdot3}{36}=\\dfrac14.$"
+    },
+    {
+     "x": "${P(AB)=0}.$",
+     "a": true,
+     "why": "$A,$ $B$ không thể cùng xảy ra."
+    }
+   ],
+   "hint": "Ý c): mỗi lần có $3$ mặt chẵn, hai lần có ${3\\cdot3=9}$ kết quả.",
+   "alt": "Ý c) đếm ${3+3=6}$ kết quả sẽ ra $\\dfrac16.$"
+  },
+  {
+   "id": "ck2-11-qs-2425-tln1",
+   "t": "sa",
+   "topic": "Đạo hàm",
+   "dang": "11B32",
+   "tenDang": "Đạo hàm hàm hợp lũy thừa tại một điểm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${f(x)=(x+1)^3}.$ Tính đạo hàm của hàm số $f(x)$ tại điểm ${x_0=1}.$",
+   "a": 12,
+   "hint": "${(u^3)'=3u^2u'}.$",
+   "steps": [
+    "${f'(x)=3(x+1)^2},$ $f'(1)=3\\cdot4=12.$"
+   ],
+   "alt": "Tính ${f(1)=8}$ là giá trị hàm số, không phải đạo hàm."
+  },
+  {
+   "id": "ck2-11-qs-2425-tln2",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "11B30",
+   "tenDang": "Xác suất có ít nhất một biến cố xảy ra (độc lập)",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một chiếc máy có hai động cơ I và II chạy độc lập nhau. Xác suất để động cơ I và II chạy tốt lần lượt là $0{,}8$ và $0{,}7.$ Tính xác suất để có ít nhất một động cơ chạy tốt (lấy kết quả đến hàng phần trăm).",
+   "a": 0.94,
+   "hint": "Dùng biến cố đối: cả hai cùng không chạy tốt.",
+   "steps": [
+    "$P=1-0{,}2\\cdot0{,}3=1-0{,}06=0{,}94.$"
+   ],
+   "alt": "Tính ${0{,}8\\cdot0{,}7=0{,}56}$ là \"cả hai cùng chạy tốt\"."
+  },
+  {
+   "id": "ck2-11-qs-2425-tln3",
+   "t": "sa",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B26",
+   "tenDang": "Khoảng cách từ điểm đến mặt bên hình chóp",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh bằng $3,$ $SA$ vuông góc với mặt phẳng $(ABCD)$ và ${SC=3\\sqrt5}.$ Biết khoảng cách từ $A$ đến mặt phẳng $(SBC)$ là $\\dfrac{a\\sqrt3}b$ (với $\\dfrac ab$ tối giản). Tính ${3a+2b}.$",
+   "a": 13,
+   "hint": "Kẻ ${AK\\perp SB}$ thì ${AK\\perp(SBC)}.$",
+   "steps": [
+    "${AC=3\\sqrt2},$ $SA=\\sqrt{45-18}=3\\sqrt3,$ $SB=\\sqrt{27+9}=6.$",
+    "$AK=\\dfrac{SA\\cdot AB}{SB}=\\dfrac{3\\sqrt3\\cdot3}6=\\dfrac{3\\sqrt3}2,$ nên ${a=3},$ ${b=2}.$",
+    "$3a+2b=9+4=13.$"
+   ],
+   "alt": "Lấy $SA$ từ ${SC^2-AB^2}$ (quên đường chéo) sẽ sai chiều cao."
+  },
+  {
+   "id": "ck2-11-qs-2425-tln4",
+   "t": "sa",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B26",
+   "tenDang": "Khoảng cách giữa hai cạnh đối của tứ diện đều",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho tứ diện đều $ABCD$ có cạnh bằng $4\\sqrt2.$ Tính khoảng cách giữa hai đường thẳng chéo nhau $AB$ và $CD.$",
+   "a": 4,
+   "hint": "Đoạn nối trung điểm $M$ của $AB$ và $N$ của $CD$ là đoạn vuông góc chung.",
+   "steps": [
+    "$AN=\\dfrac{4\\sqrt2\\cdot\\sqrt3}2=2\\sqrt6;$ tam giác $ANB$ cân tại $N$ nên ${MN\\perp AB},$ tương tự ${MN\\perp CD}.$",
+    "$MN=\\sqrt{AN^2-AM^2}=\\sqrt{24-8}=4.$",
+    "Lưu ý: đề in “khoảng cách của giữa đường thẳng chéo nhau”, ở đây ghi “khoảng cách giữa hai đường thẳng chéo nhau”."
+   ],
+   "alt": "Công thức nhanh: khoảng cách hai cạnh đối của tứ diện đều cạnh $x$ là $\\dfrac x{\\sqrt2}.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-11-qs-2425-tl1",
+   "t": "tl",
+   "topic": "Đạo hàm",
+   "dang": "11B33",
+   "tenDang": "Tiếp tuyến biết hệ số góc",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Cho hàm số $y=-x^3+2x-2$ có đồ thị $(C).$ Viết phương trình tiếp tuyến của đồ thị $(C)$ biết tiếp tuyến có hệ số góc bằng ${k=-1}.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "${y=-x}$ và ${y=-x-4}$",
+     "steps": [
+      "${y'=-3x^2+2}.$",
+      "Gọi $M(x_0;y_0)$ là tiếp điểm: $-3x_0^2+2=-1\\Leftrightarrow x_0^2=1\\Leftrightarrow x_0=±1.$",
+      "${x_0=1}{:}$ ${y_0=-1},$ tiếp tuyến $y=-(x-1)-1=-x.$",
+      "${x_0=-1}{:}$ ${y_0=-3},$ tiếp tuyến $y=-(x+1)-3=-x-4.$ Lưu ý: đề in “biết tiếp có hệ số góc”, thiếu chữ “tuyến”."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Biết hệ số góc thì giải ${y'(x_0)=k}$ tìm hoành độ tiếp điểm.",
+   "alt": "Bỏ nghiệm ${x_0=-1}$ sẽ thiếu một tiếp tuyến."
+  },
+  {
+   "id": "ck2-11-qs-2425-tl2",
+   "t": "tl",
+   "topic": "Xác suất",
+   "dang": "11B29",
+   "tenDang": "Công thức cộng xác suất: học sinh giỏi ít nhất một môn",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Lớp 11A có $40$ học sinh, trong đó có $16$ học sinh giỏi Toán, $20$ học sinh giỏi Văn và $12$ học sinh giỏi cả hai môn đó. Chọn ngẫu nhiên một học sinh của lớp. Tính xác suất để chọn được học sinh giỏi ít nhất một trong hai môn Toán hoặc Văn.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$\\dfrac35$",
+     "steps": [
+      "Gọi $A{:}$ \"học sinh đó giỏi Toán\", $B{:}$ \"học sinh đó giỏi Văn\".",
+      "$AB{:}$ \"giỏi cả Toán và Văn\"; $A\\cup B{:}$ \"giỏi ít nhất một trong hai môn\".",
+      "$P(A\\cup B)=P(A)+P(B)-P(AB).$",
+      "$=\\dfrac{16}{40}+\\dfrac{20}{40}-\\dfrac{12}{40}=\\dfrac35.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 0.6,
+     "donVi": null
+    }
+   ],
+   "hint": "$A,$ $B$ không xung khắc nên phải trừ $P(AB).$",
+   "alt": "Cộng thẳng $\\dfrac{36}{40}$ là đếm hai lần $12$ học sinh giỏi cả hai môn."
+  },
+  {
+   "id": "ck2-11-qs-2425-tl3",
+   "t": "tl",
+   "topic": "Quan hệ vuông góc",
+   "dang": "11B27",
+   "tenDang": "Thể tích khối chóp có mặt bên vuông góc đáy, biết góc giữa hai mặt phẳng",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, mặt bên $SAD$ là tam giác đều cạnh $2a$ và nằm trong mặt phẳng vuông góc với mặt phẳng đáy, mặt phẳng $(SBC)$ tạo với mặt phẳng đáy một góc $45^\\circ.$ Tính thể tích khối chóp $S.ABCD.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "${V=2a^3}$",
+     "steps": [
+      "Vẽ hình. Gọi $H$ là trung điểm $AD{:}$ ${SH\\perp AD},$ mà $(SAD)\\perp(ABCD)$ nên ${SH\\perp(ABCD)}.$",
+      "Gọi $I$ là trung điểm $BC{:}$ ${HI\\perp BC},$ ${SI\\perp BC}$ nên góc giữa $(SBC)$ và đáy là ${\\widehat{SIH}=45^\\circ}.$",
+      "${SH=a\\sqrt3},$ $HI=SH\\cot45^\\circ=a\\sqrt3;$ $S_{ABCD}=AD\\cdot HI=2a\\cdot a\\sqrt3=2\\sqrt3a^2.$",
+      "$V=\\dfrac13\\cdot2\\sqrt3a^2\\cdot a\\sqrt3=2a^3.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Mặt bên vuông góc đáy: đường cao của mặt bên (kẻ tới giao tuyến) là đường cao của hình chóp.",
+   "alt": "Không có hình vẽ thì bài không được chấm. Lấy ${HI=SH\\tan45^\\circ}$ vẫn đúng ở đây vì góc $45^\\circ,$ nhưng sai nếu góc khác."
+  }
+ ],
+ "luuY": "Tự luận 3 câu, mỗi câu 1 điểm theo hướng dẫn chấm; câu 3 không có hình vẽ hoặc hình sai thì không chấm. Đề không có hình minh họa."
+}
