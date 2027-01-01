@@ -276,6 +276,7 @@ Bấm vào mục nào thì địa chỉ trên trình duyệt đổi theo mục �
 - `/?muc=ky-thi`, `/?muc=thpt`, `/?muc=danh-gia-nang-luc`, `/?muc=tuyen-sinh-10`, `/?muc=kiem-tra`
 - `/?muc=kiem-tra/toan-10`, `/?muc=kiem-tra/toan-10/cuoi-ki-1` (đổi lớp, đổi `giua`/`cuoi`, đổi kì)
 - `/?muc=tinh-diem`, `/?muc=may-tinh`
+- `/?muc=so-tay` (việc cần làm), `/?muc=so-tay/muc-tieu`, `/?muc=so-tay/chi-tieu`
 - `/?muc=tuyen-sinh-dai-hoc`, hoặc mở thẳng một trường: `/?muc=tuyen-sinh-dai-hoc&truong=DDK` (đổi `DDK` thành mã trường khác)
 - `/?muc=tu-van-tuyen-sinh`: Tư vấn cùng Crush, chọn môn và phương thức để xem trường nào nhận
 - `/?muc=hoi-crush`, `/?muc=ho-so`, `/?muc=danh-sach-hoc-sinh`, `/?muc=bao-loi` (hai mục cuối chỉ thầy vào được)
@@ -317,6 +318,17 @@ Học sinh chọn lớp (6 đến 12), cấp 3 chọn thêm 4 môn, rồi nhập
 - Lớp 12 có thêm mục Tốt nghiệp, tính điểm xét tốt nghiệp THPT (`tnTinh`, `tnKetQua`) theo Thông tư 24/2024 và Thông tư 13/2026. Quy chế cho kì thi 2027 mới là dự thảo, khi ban hành cần rà lại.
 - Điểm trung bình chung các môn chỉ để tham khảo. Danh hiệu Giỏi, Xuất sắc xét theo số môn từ 8,0 hoặc 9,0.
 - Điểm chỉ nằm trên máy học sinh, không gửi lên kho, thầy không xem được. Đăng xuất thì xoá.
+
+## Sổ tay của em
+
+Học sinh ghi việc cần làm, đặt mục tiêu và ghi tiền đã tiêu. Mở ở Bảng tin hoặc `/?muc=so-tay`.
+
+- **Việc cần làm**: xem theo ngày, tuần, tháng (tuần bắt đầu từ thứ Hai). Việc cũ chưa xong hiện riêng, bấm một nút để chuyển sang hôm nay.
+- **Mục tiêu**: có hạn, có thể đặt con số (30 đề) và đơn vị để web tính phần trăm. Không đặt số thì em tự đánh dấu khi đạt.
+- **Chi tiêu**: tổng theo ngày, tuần, tháng, biểu đồ từng ngày, chia theo loại, mức chi tối đa. Gõ `25k`, `25.000`, `1tr2` đều hiểu; số dưới 1.000 hiểu là nghìn đồng (hàm `tien`).
+- Dữ liệu chỉ nằm trên máy học sinh (`localStorage`, tên `ocb_soTay`), không gửi lên kho, thầy không xem được. Đổi máy hoặc xoá dữ liệu trình duyệt là mất.
+- Mỗi tài khoản một cuốn trên cùng máy. Đăng xuất thì sổ ẩn đi, đăng nhập lại thì hiện lại. Ghi lúc chưa đăng nhập rồi đăng nhập thì chuyển vào sổ của tài khoản. Xoá tài khoản thì xoá sổ.
+- Mã nằm trong `so-tay/`. Sửa thì tăng `ST_BAN` trong `index.html`. Loại chi tiêu ở `LOAI`.
 
 ## Tuyển sinh đại học
 

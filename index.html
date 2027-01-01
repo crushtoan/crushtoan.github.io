@@ -27,7 +27,7 @@ NHA.gz = (kieu, b) => new Response(new Blob([b]).stream().pipeThrough(kieu));
 NHA.goi = async () => {
   try{
     const o = {}, ls = localStorage, vao = Object.keys(ls).some(k=>/^sb-.*-auth-token$/.test(k));
-    for(const k of ['hist','tl','bai','may','lop','nick','liked','asked','duelBest','duelDone','duelGrade','insHide','phay']){ const v = ls.getItem('ocb_'+k); if(v && v!=='null') o['ocb_'+k] = JSON.parse(v); }
+    for(const k of ['hist','tl','bai','may','lop','nick','liked','asked','duelBest','duelDone','duelGrade','insHide','phay','soTay','soTayAi']){ const v = ls.getItem('ocb_'+k); if(v && v!=='null') o['ocb_'+k] = JSON.parse(v); }
     for(const k of ['tdc_seen','tdc_day']){ const v = ls.getItem(k); if(v) o[k] = v; }
     if(vao){ delete o.ocb_may; if(o.ocb_hist) o.ocb_hist = o.ocb_hist.filter(h=>!h.sync); }
     if(!Object.keys(o).length) return '';
@@ -508,7 +508,6 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:0;left:12px;right:12p
 .pc-side [data-ins]:empty{display:none}
 .loi{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0}
 .loi .card{padding:16px 18px;display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:14px;align-items:center}.loi .bt{margin:0;grid-row:1/3}.loi .nm{align-self:end}.loi .meta{align-self:start}
-.loi .rong{grid-column:auto}
 #v-feed>.sample{grid-column:1/-1;margin:0}
 /* kỳ thi */
 .cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:28px}
@@ -590,6 +589,7 @@ nav.tabs button:hover{color:var(--pri)}.rq[data-ask]:hover .q,.st:hover .nm{colo
 <section class="view" id="v-duel" aria-label="Đấu Toán 60 giây"></section>
 <section class="view" id="v-photo" aria-label="Photobook"></section>
 <section class="view" id="v-phay" aria-label="Tính điểm trung bình"></section>
+<section class="view" id="v-st" aria-label="Sổ tay của em"></section>
 <section class="view" id="v-may" aria-label="Máy tính MH-10"></section>
 <section class="view" id="v-ts" aria-label="Tuyển sinh đại học"></section>
 <section class="view" id="v-chat" aria-label="Crush"></section>
@@ -1176,7 +1176,7 @@ function diaChi(){
   else if(v==='duel'){ if(duel && duel.foe && readDuelLink(new URLSearchParams(location.search))) return; u = '/?dau'; }   // giữ nguyên lời thách của bạn
   else if(v==='ts' && tsMa) u = '/?muc=tuyen-sinh-dai-hoc&truong='+tsMa;
   else if(v==='ts' && tsTv) u = '/?muc=tu-van-tuyen-sinh';
-  else if(v!=='feed'){ const m = MUC.find(x=>x[1]===v && (v!=='exams' || x[2]===homeCat)); if(m) u = '/?muc='+m[0]; }
+  else if(v!=='feed'){ const m = MUC.find(x=>x[1]===v && (v!=='exams' || x[2]===homeCat) && (v!=='st' || x[2]===stTab)); if(m) u = '/?muc='+m[0]; }
   if(location.pathname+location.search+location.hash!==u) try{ window.history.replaceState(window.history.state, '', u); }catch(e){}
 }
 function go(v){
@@ -1192,6 +1192,7 @@ function go(v){
   if(v==='me') renderMe();
   if(v==='phay') renderPhay();
   if(v==='may') renderMay();
+  if(v==='st') renderST();
   if(v!=='take') dongMay();
   if(v==='ts') renderTS();
   if(v==='class') loadClass();
@@ -1205,8 +1206,8 @@ function go(v){
 /* ---------- Máy tính MH-10 (may-tinh/) ----------
    Mở ở mục riêng (/?muc=may-tinh), hoặc nổi trên bài đang làm để em khỏi rời trang thi. Sửa tệp trong may-tinh/ thì tăng MAY_BAN. */
 const MAY_BAN = 6;
+const nap = (the, o) => new Promise((ok,hong)=>{ const e = Object.assign(document.createElement(the), o); e.onload = ok; e.onerror = () => { e.remove(); hong(new Error('chưa tải được '+(o.src||o.href))); }; document.head.append(e); });
 const taiMay = () => taiMay.p = taiMay.p || (async () => {
-  const nap = (the, o) => new Promise((ok,hong)=>{ const e = Object.assign(document.createElement(the), o); e.onload = ok; e.onerror = () => { e.remove(); hong(new Error('tải máy tính')); }; document.head.append(e); });
   try{ await Promise.all([nap('link',{rel:'stylesheet',href:'/may-tinh/may.css?'+MAY_BAN}), nap('script',{src:'/may-tinh/tinh.js?'+MAY_BAN})]); await nap('script',{src:'/may-tinh/may.js?'+MAY_BAN}); }catch(e){ taiMay.p = null; throw e; }
 })();
 // Bỏ chọn nút vừa bấm, kẻo phím Enter trên bàn phím lại bấm nút đó thay vì phím =
@@ -1227,6 +1228,29 @@ function renderMay(){
 }
 function moMay(){ $('#mayNoi').hidden = false; ganMay($('#mayNoi .may-o')); holdBack(); }
 function dongMay(){ $('#mayNoi').hidden = true; }
+/* ---------- Sổ tay của em (so-tay/): việc cần làm, mục tiêu, chi tiêu ----------
+   Chỉ nằm trên máy, mỗi tài khoản một cuốn. Sửa tệp trong so-tay/ thì tăng ST_BAN. */
+const ST_BAN = 1;
+let stTab = 'viec';
+const taiST = () => taiST.p = taiST.p || Promise.all([nap('link',{rel:'stylesheet',href:'/so-tay/so-tay.css?'+ST_BAN}), nap('script',{src:'/so-tay/so-tay.js?'+ST_BAN})]).catch(e=>{ taiST.p = null; throw e; });
+async function renderST(){
+  const v = $('#v-st');
+  try{ await taiST(); SoTay.mo(v, stTab, {modal, closeModal, toast, doiTab(t){ stTab = t; diaChi(); }}); }
+  catch(e){ console.warn(e); v.innerHTML = '<p class="muted" style="text-align:center;padding:24px 0">Chưa mở được sổ tay. Em kiểm tra mạng rồi mở lại nhé.</p>'; }
+}
+// Đổi người dùng thì đổi sang sổ của người đó. Việc ghi lúc chưa đăng nhập được chuyển vào sổ của tài khoản.
+function doiSoTay(id){
+  const cu = store.get('soTayAi',''); if(id===cu) return;
+  if(!id && authReady && sessionCon()) return;   // mất mạng nên chưa xác nhận được, em vẫn đang đăng nhập
+  const k = store.get('soTay', {});
+  if(id && !cu && k['']){
+    const a = k[''], b = k[id] || {}; k[id] = {v:[...(b.v||[]),...(a.v||[])], m:[...(b.m||[]),...(a.m||[])], c:[...(b.c||[]),...(a.c||[])], hm:{...a.hm,...b.hm}};
+    delete k['']; store.set('soTay', k);
+  }
+  store.set('soTayAi', id);
+}
+const sessionCon = () => { try{ return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)); }catch(e){ return false; } };
+function xoaSoTay(id){ const k = store.get('soTay', {}); delete k[id]; store.set('soTay', k); }
 function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>el.classList.remove('on'),2200); }
 function modal(html){ $('#sheet').innerHTML=html; $('#modal').classList.add('on'); math($('#sheet')); holdBack(); }
 function closeModal(){ $('#modal').classList.remove('on'); }
@@ -1283,7 +1307,7 @@ let homeCat = null;   // 'thpt', 'kt', 'kt/10', 'kt/10/ck1'…
 // Địa chỉ từng mục: [chữ sau /?muc=, màn hình, thư mục đề]. Đã gửi link cho học sinh thì đừng đổi chữ. Thêm mục vào CATS thì thêm một dòng.
 const MUC = [['ky-thi','exams',null], ['thpt','exams','thpt'], ['danh-gia-nang-luc','exams','dgnl'], ['tuyen-sinh-10','exams','ts10'], ['kiem-tra','exams','kt'],
   ...[10,11,12].flatMap(g=>[[`kiem-tra/toan-${g}`,'exams',`kt/${g}`], ...KY.map(p=>[`kiem-tra/toan-${g}/${p.kind==='gk'?'giua':'cuoi'}-ki-${p.ki}`,'exams',`kt/${g}/${p.k}`])]),
-  ['hoi-crush','chat'], ['ho-so','me'], ['tinh-diem','phay'], ['may-tinh','may'], ['tuyen-sinh-dai-hoc','ts'], ['tu-van-tuyen-sinh','ts'], ['danh-sach-hoc-sinh','class'], ['bao-loi','bao']];
+  ['hoi-crush','chat'], ['ho-so','me'], ['tinh-diem','phay'], ['may-tinh','may'], ['so-tay','st','viec'], ['so-tay/muc-tieu','st','muc'], ['so-tay/chi-tieu','st','tien'], ['tuyen-sinh-dai-hoc','ts'], ['tu-van-tuyen-sinh','ts'], ['danh-sach-hoc-sinh','class'], ['bao-loi','bao']];
 /* Lời nhắn của Bố iu, Mẹ iu: mỗi tháng một nhóm câu bám theo năm học, mỗi ngày hiện một câu, hết nhóm thì quay lại câu đầu.
    Quanh Tết Âm lịch (7 ngày trước đến 6 ngày sau mùng 1) dùng nhóm 'tet'. Thêm năm mới thì thêm ngày mùng 1 vào MUNG1. */
 const MUNG1 = {2027:[2,6], 2028:[1,26], 2029:[2,13]};
@@ -1333,6 +1357,7 @@ const LOI = [
  {go:'data-go2="chat"', icon:()=>navIcon('chat'), t:'Hỏi Crush', s:'Giảng từng bước'},
  {go:'data-go2="duel"', icon:()=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>', t:'Đấu Toán', s:'5 câu trong 60 giây'},
  {go:'data-go="me"', icon:()=>navIcon('me'), t:'Hồ sơ', s:'Điểm và tiến bộ'},
+ {go:'data-go2="st"', icon:()=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h13v18H6zM3.5 8h4M3.5 12h4M3.5 16h4M11 9.5l1.5 1.5 3-3M11 16h5"/></svg>', t:'Sổ tay của em', s:'Việc cần làm, mục tiêu, chi tiêu', rong:1},
  {go:'data-go2="phay"', icon:()=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8v3H8zM8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01M16 17.5h.01"/></svg>', t:'Tính điểm', s:'Điểm trung bình môn'},
  {go:'data-go2="may"', icon:()=>ICON.may, t:'Máy tính MH-10', s:'Bấm như máy cầm tay'},
  {go:'data-go2="photo"', icon:()=>ICON.cam, t:'Photobook', s:'Tự chụp, chọn khung rồi lưu ảnh về máy'},
@@ -2480,7 +2505,7 @@ async function openFromLink(){
   else {
     if(muc){
       if(muc[1]==='class' || muc[1]==='bao'){ choLop = muc[1]; go('me'); }
-      else if(muc[1]!=='chat' || !await moLaiChat()){ if(muc[1]==='exams') homeCat = muc[2]; if(muc[1]==='phay') openPhay(); else if(muc[0]==='tu-van-tuyen-sinh') openTV(); else if(muc[1]==='ts') openTS(q.get('truong')); else go(muc[1]); }
+      else if(muc[1]!=='chat' || !await moLaiChat()){ if(muc[1]==='exams') homeCat = muc[2]; if(muc[1]==='st') stTab = muc[2]; if(muc[1]==='phay') openPhay(); else if(muc[0]==='tu-van-tuyen-sinh') openTV(); else if(muc[1]==='ts') openTS(q.get('truong')); else go(muc[1]); }
     }
     const go1 = DE_GO[q.get('de')] || DE_GO[(store.get('thi',null)||{}).id], t = baiDo();
     if(t && (!e || e.id===t.id)) hoiTiep(t);
@@ -3994,7 +4019,7 @@ async function deleteAccount(id){
   const mine = id===user.id;
   let error; try{ ({error} = await sb.rpc('xoa_tai_khoan',{ai:id})); }catch(e){ error = e; }
   if(error){ toast('Chưa xoá được, thử lại nhé.'); return; }
-  closeModal(); toast('Đã xoá tài khoản.');
+  closeModal(); toast('Đã xoá tài khoản.'); xoaSoTay(id);
   if(mine) sb.auth.signOut({scope:'local'}); else loadClass();
 }
 // Tạo tệp Excel thật (.xlsx) ngay trên máy: chữ có dấu không lỗi phông, điểm là số ở mọi cài đặt vùng.
@@ -4389,12 +4414,12 @@ async function logout(){
 function refresh(){
   const on = document.querySelector('section.view.on'); if(!on) return;
   const v = on.id.slice(2);
-  if(v==='feed') renderFeed(); else if(v==='exams') renderExams(); else if(v==='me') renderMe();
+  if(v==='feed') renderFeed(); else if(v==='exams') renderExams(); else if(v==='me') renderMe(); else if(v==='st') renderST();
   else if(v==='chat' && chat && !chat.busy) renderChat();
 }
 async function setUser(s){
   const was = user && user.id, now = (s && s.user) || null;
-  user = now; authReady = true;
+  user = now; authReady = true; doiSoTay(now ? now.id : '');
   if(now && now.id!==was){
     prof = null; isTeacher = false; klass = null;
     try{
