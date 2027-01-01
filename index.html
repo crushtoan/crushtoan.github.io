@@ -87,8 +87,8 @@ if(NGON_NGU!=='vi'){
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1f2b" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/icons/icon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Thi Điểm Cao">
 <link rel="stylesheet" href="/vendor/fonts/be-vietnam-pro.css">
@@ -111,12 +111,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .app{max-width:600px;margin:0 auto;min-height:100%;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 header.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-left,0px)) 10px max(16px,env(safe-area-inset-right,0px));padding-top:max(10px,env(safe-area-inset-top,0px))}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;color:var(--pri);letter-spacing:-.02em;flex:1}
-.logo img{width:34px;height:34px;flex:none}
+.logo svg{width:32px;height:32px;flex:none}
 .ib{width:40px;height:40px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}
 .ib svg{width:20px;height:20px}
 .cho-dich body{visibility:hidden}
 .ib.nn{width:auto;min-width:40px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 10px;font-size:13px;font-weight:700}
-@media(max-width:389px){header.top{gap:6px}.logo{font-size:18px;gap:6px;white-space:nowrap}.logo img{width:29px;height:29px}.ib.nn{padding:0 6px}.ib.nn svg{display:none}}@media(max-width:339px){.logo{font-size:16px}}
+@media(max-width:389px){header.top{gap:6px}.logo{font-size:18px;gap:6px;white-space:nowrap}.logo svg{width:28px;height:28px}.ib.nn{padding:0 6px}.ib.nn svg{display:none}}@media(max-width:339px){.logo{font-size:16px}}
 .nn-ds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.nn-ds .btn[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav.tabs div{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -603,7 +603,7 @@ nav.tabs button:hover{color:var(--pri)}.rq[data-ask]:hover .q,.st:hover .nm{colo
 <body>
 <div class="app">
 <header class="top">
-  <div class="logo"><img src="/icons/icon.svg?v=2" alt="" width="34" height="34">Thi Điểm Cao</div>
+  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2453d8"/><path d="M9 22a11 11 0 0 0 22 0" fill="#fff"/><circle cx="14.5" cy="16" r="2.6" fill="#fff"/><circle cx="25.5" cy="16" r="2.6" fill="#fff"/><path d="M15 25.5q5 4 10 0" stroke="#f2522e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Thi Điểm Cao</div>
   <button class="ib nn" id="btnNgonNgu" aria-label="Chọn ngôn ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><span translate="no" id="nnMa">VI</span></button>
   <button class="ib" id="btnBell" aria-label="Nhắc ôn bài"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
   <button class="ib" id="btnChatTop" aria-label="Crush"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
@@ -1276,23 +1276,7 @@ const ICON = {
  may:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8.5 6h7v3h-7zM9 13h.01M12 13h.01M15 13h.01M9 17h.01M12 17h3"/></svg>',
  send:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20 21 12 3 4v6l12 2-12 2z"/></svg>'
 };
-/* CRUSH */
-// Crush là trái tim đang liếc sang bên (trong biểu tượng, Crush là số 0 của điểm 10). Toạ độ trong khung 100×97, nghiêng -7°.
-// Sửa hình ở đây rồi chạy scripts/ve-bieu-tuong.mjs để biểu tượng app, ảnh gửi link đổi theo.
-const CRUSH_VE = {
-  tim:'M50 91C43 91 4 66 4 34C4 17 16 6 30 6C39 6 46 10 50 16C54 10 61 6 70 6C84 6 96 17 96 34C96 66 57 91 50 91Z',
-  mat:[[34,38],[65,38]], liec:[-6,2], mieng:'M35 66Q51 77 65 62', mau:'#f2522e', den:'#141a27'};
-const crushSvg = (vien=0) => { const c = CRUSH_VE; return `<g transform="rotate(-7 50 50)">${vien?`<path d="${c.tim}" fill="#fff" stroke="#fff" stroke-width="${vien}" stroke-linejoin="round"/>`:''}<path d="${c.tim}" fill="${c.mau}"/>${c.mat.map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="15" ry="17" fill="#fff"/>`).join('')}${c.mat.map(([a,b])=>`<circle cx="${a+c.liec[0]}" cy="${b+c.liec[1]}" r="8.6" fill="${c.den}"/>`).join('')}<path d="${c.mieng}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`; };
-/* HẾT CRUSH */
-const BUDDY = `<svg viewBox="-3 -3 106 102" aria-hidden="true">${crushSvg()}</svg>`;
-// Vẽ Crush có viền trắng lên thẻ ảnh (canvas), rộng w, góc trên trái (a,b)
-function veCrush(x,a,b,w){
-  const c = CRUSH_VE, tim = new Path2D(c.tim); x.save(); x.translate(a,b); x.scale(w/100,w/100); x.translate(50,50); x.rotate(-7*Math.PI/180); x.translate(-50,-50); x.lineJoin = x.lineCap = 'round';
-  x.fillStyle = x.strokeStyle = '#fff'; x.lineWidth = 9; x.stroke(tim); x.fillStyle = c.mau; x.fill(tim);
-  c.mat.forEach(([p,q])=>{ x.fillStyle = '#fff'; x.beginPath(); x.ellipse(p,q,15,17,0,0,7); x.fill(); });
-  c.mat.forEach(([p,q])=>{ x.fillStyle = c.den; x.beginPath(); x.arc(p+c.liec[0],q+c.liec[1],8.6,0,7); x.fill(); });
-  x.lineWidth = 6; x.stroke(new Path2D(c.mieng)); x.restore();
-}
+const BUDDY = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f2522e"/><path d="M9 21a11 11 0 0 0 22 0" fill="#fff"/><circle cx="14.5" cy="15.5" r="2.6" fill="#fff"/><circle cx="25.5" cy="15.5" r="2.6" fill="#fff"/><path d="M15 25q5 4 10 0" stroke="#f2522e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
 const FLAME = '<svg class="flame" viewBox="0 0 120 120" aria-hidden="true"><circle cx="70" cy="58" r="52" fill="#fff" opacity=".1"/><path d="M62 18c6 18 26 26 26 52a28 28 0 0 1-56 0c0-13 7-21 12-27 1 9 5 14 10 15-4-14 2-29 8-40z" fill="#f2522e"/><path d="M60 52c4 10 14 14 14 27a14 14 0 0 1-28 0c0-8 5-12 7-15 1 5 3 7 6 8-2-7 0-14 1-20z" fill="#ffd166"/><path d="M41 72a19 19 0 0 0 8 16" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/></svg>';
 
 /* ---------- Bảng tin ---------- */
@@ -2098,7 +2082,11 @@ async function mmVeThe(){
   x.fillStyle = 'rgba(255,255,255,.08)'; [[990,110,300],[50,1250,270]].forEach(([a,b,r])=>{ x.beginPath(); x.arc(a,b,r,0,7); x.fill(); });
   x.fillStyle = 'rgba(255,255,255,.75)'; ['∫','π','√','Σ','∞'].forEach((k,i)=>{ x.save(); x.translate([110,900,60,960,800][i],[150,205,1315,1310,110][i]); x.rotate([-.2,.2,.15,-.15,.1][i]); x.font = F(600,72); x.fillText(k,0,0); x.restore(); });
   x.fillStyle = '#fff'; x.beginPath(); x.roundRect(70,250,940,850,56); x.fill();
-  veCrush(x,410,70,260);   // Crush ngồi trên mép thẻ
+  x.save(); x.translate(400,110); x.scale(7,7);   // Crush ngồi trên mép thẻ
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(20,20,20.6,0,7); x.fill();
+  x.fillStyle = '#2453d8'; x.beginPath(); x.arc(20,20,19,0,7); x.fill();
+  x.fillStyle = '#fff'; x.fill(new Path2D('M9 21a11 11 0 0 0 22 0')); [14.5,25.5].forEach(a=>{ x.beginPath(); x.arc(a,15.5,2.6,0,7); x.fill(); });
+  x.restore();
   x.textAlign = 'center';
   const chu = (t,y,font,mau,max=860) => { let c = font[1]; x.font = font[0](c); while(x.measureText(t).width>max) x.font = font[0](--c); x.fillStyle = mau; x.fillText(t,540,y); };
   const dam = c => F(800,c), vua = c => F(600,c), [n1,n2] = MM_NOI.split(', ');
@@ -2658,7 +2646,11 @@ async function drawCard(c){
   x.fillStyle='#2453d8'; x.fillRect(0,0,1080,1350);
   x.fillStyle='rgba(255,255,255,.07)'; [[980,120,300],[60,1240,260]].forEach(([a,b,r])=>{ x.beginPath(); x.arc(a,b,r,0,7); x.fill(); });
   x.fillStyle='#fff'; x.beginPath(); x.roundRect(80,250,920,860,56); x.fill();
-  veCrush(x,410,70,260);   // Crush ngồi trên mép thẻ
+  x.save(); x.translate(400,110); x.scale(7,7);   // Crush ngồi trên mép thẻ
+  x.fillStyle='#fff'; x.beginPath(); x.arc(20,20,20.6,0,7); x.fill();
+  x.fillStyle='#f2522e'; x.beginPath(); x.arc(20,20,19,0,7); x.fill();
+  x.fillStyle='#fff'; x.fill(new Path2D('M9 21a11 11 0 0 0 22 0')); [14.5,25.5].forEach(a=>{ x.beginPath(); x.arc(a,15.5,2.6,0,7); x.fill(); });
+  x.restore();
   x.textAlign='center';
   let co = 36; x.font = semi(co); while(x.measureText(c.tag).width>840 && co>24) x.font = semi(--co);   // tên đề dài thì thu nhỏ chữ cho vừa thẻ
   text(c.tag,470,semi(co),'#5b6272');
@@ -4384,7 +4376,7 @@ function paintInstall(){
   if(moiApp){
     document.querySelectorAll('[data-ins]').forEach(el => {
       const feed = el.dataset.ins==='feed';
-      el.innerHTML = feed && Date.now()-store.get('insHide',0) < 14*864e5 ? '' : `<div class="card ins"><img src="/icons/icon-192.png?v=2" alt="" width="52" height="52">
+      el.innerHTML = feed && Date.now()-store.get('insHide',0) < 14*864e5 ? '' : `<div class="card ins"><img src="/icons/icon-192.png" alt="" width="52" height="52">
       <div class="tx"><div class="nm">Có app ở địa chỉ mới</div><div class="meta">crushtoan.web.app. App này vẫn dùng được bình thường</div></div>
       <button class="btn" data-sangnha>Mở</button>${feed?'<button class="x" data-inshide aria-label="Để sau">×</button>':''}</div>`;
     });
@@ -4394,7 +4386,7 @@ function paintInstall(){
   document.querySelectorAll('[data-ins]').forEach(el => {
     const feed = el.dataset.ins==='feed';
     const show = can && !(feed && Date.now()-store.get('insHide',0) < 14*864e5);
-    el.innerHTML = show ? `<div class="card ins"><img src="/icons/icon-192.png?v=2" alt="" width="52" height="52">
+    el.innerHTML = show ? `<div class="card ins"><img src="/icons/icon-192.png" alt="" width="52" height="52">
       <div class="tx"><div class="nm">Cài app vào ${isPC?'máy&nbsp;tính':'điện&nbsp;thoại'}</div><div class="meta">Miễn phí, mở nhanh, mất mạng vẫn làm đề được</div></div>
       <button class="btn" data-install>Cài</button>${feed?'<button class="x" data-inshide aria-label="Để sau">×</button>':''}</div>` : '';
   });

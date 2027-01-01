@@ -1,7 +1,7 @@
 // Giúp "Thi Điểm Cao" cài được như app và mở được khi mất mạng.
 // Sửa đề trong index.html thì KHÔNG cần đụng tệp này: có mạng là app luôn lấy bản mới nhất.
 // Chỉ tăng số VERSION khi thêm/bớt tệp trong danh sách ASSETS.
-const VERSION = 'v98';
+const VERSION = 'v97';
 const CACHE = 'tdc-' + VERSION;
 const PAGE = '/';
 // Ở crushtoan.web.app thì lấy đề, phông chữ… từ địa chỉ cũ, vì chỗ mới chỉ cho tải 10 GB mỗi tháng. Địa chỉ cũ hỏng thì lấy tại chỗ.
@@ -478,7 +478,7 @@ self.addEventListener('push', ev => {
   let m = {};
   try { m = ev.data.json(); } catch (e) {}
   ev.waitUntil(self.registration.showNotification(m.title || 'Đến giờ ôn bài rồi!', {
-    body: m.body || 'Vào làm một đề với tớ nhé.', icon: '/icons/icon-192.png?v=2', badge: '/icons/badge.png?v=2', tag: 'nhac-on-bai', lang: 'vi',
+    body: m.body || 'Vào làm một đề với tớ nhé.', icon: '/icons/icon-192.png', badge: '/icons/badge.png', tag: 'nhac-on-bai', lang: 'vi',
   }));
 });
 self.addEventListener('notificationclick', ev => {
