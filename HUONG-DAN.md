@@ -14,13 +14,15 @@ Trong thư mục này có:
 | `de/hsa-1.json` … `de/hsa-5.json` | 5 đề luyện HSA (Toán học và xử lí số liệu), chỉ tải khi học sinh bấm Làm bài |
 | `de/ck1-10-de1.json`, `de/ck1-11-de1.json`, `de/ck1-12-de1.json` | Đề luyện cuối kì 1 tự soạn đủ cấu trúc, có tự luận (Kiểm tra → Toán 10, 11, 12 → Cuối kì 1 → Bộ đề phủ dạng thi) |
 | `de/ct10-…json`, `de/ct11-…json`, `de/ct12-…json` | 52 đề cuối kì 1 chính thức của các trường, thêm 2 mã đề luyện thêm (Kiểm tra → Toán 10, 11, 12 → Cuối kì 1 → Các đề thi chính thức) |
+| `de/gk1-10-…json`, `de/gk1-11-…json`, `de/gk1-12-…json` | 42 đề giữa kì 1 chính thức của các trường (17 đề Toán 10, 10 đề Toán 11, 15 đề Toán 12), sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11 hoặc 12 → Giữa kì 1 → Các đề thi chính thức) |
 | `de/gk2-10-…json`, `de/gk2-11-…json`, `de/gk2-12-…json` | 18 đề giữa kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Giữa kì 2 → Các đề thi chính thức) |
 | `de/ck2-10-…json`, `de/ck2-11-…json`, `de/ck2-12-…json` | 26 đề cuối kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Cuối kì 2 → Các đề thi chính thức) |
-| `de/gk2-<trường>-<năm>.json`, `de/ck2-<trường>-<năm>.json` | 23 đề học kì 2 Toán 9 chính thức: 13 giữa kì, 10 cuối kì (Kiểm tra → Toán 9 → Học kì 2). Cách làm khác lớp 10, 11, 12, xem mục "Đề Toán 9" |
-| `de/tn2025.json`, `de/tn2026.json`, `de/tn2026-l2.json` | 3 đề tốt nghiệp THPT chính thức (Kỳ thi → THPT → Đề thi chính thức các năm) |
+| `de/gk1-<trường>-<năm>.json`, `de/ck1-…`, `de/gk2-…`, `de/ck2-…` | 55 đề Toán 9 các trường: 13 giữa kì 1, 19 cuối kì 1, 13 giữa kì 2, 10 cuối kì 2 (Kiểm tra → Toán 9). Cách làm khác lớp 10, 11, 12, xem mục "Đề Toán 9" |
+| `de/tn2025.json`, `de/tn2026.json`, `de/tn2026-l2.json` | 3 đề tốt nghiệp THPT chính thức (Kỳ thi → THPT → Đề chính thức các năm) |
 | `de/nghi-le-1.json` … `de/nghi-le-5.json` | 5 ngày nghỉ lễ cùng Toán, lớp 12 (Kỳ thi → THPT → 5 ngày nghỉ lễ cùng Toán). Mật mã ngày trước mở khoá ngày sau (tìm "Mật mã 5 ngày nghỉ lễ" trong `index.html`). Đổi đáp số câu trả lời ngắn thì mật mã phải giữ nguyên chữ |
-| `de/thpt-de1.json` | Đề luyện tốt nghiệp THPT tự soạn, 22 câu, 90 phút (Kỳ thi → THPT → Đề luyện theo cấu trúc BGD) |
+| `de/thpt-de1.json` | Đề luyện tốt nghiệp THPT tự soạn, 22 câu, 90 phút (Kỳ thi → THPT → Đề tự luyện → Đề luyện theo cấu trúc BGD) |
 | `de/thpt-moi-1.json`, `de/thpt-moi-2.json`, `de/tsa-dm-1.json`, `de/hsa-dm-1.json`, `de/vact-dm-1.json` | 5 đề dạng mới tự soạn, đủ số câu theo cấu trúc từng kì thi (THPT nằm ở mục Đề luyện theo cấu trúc BGD, ba đề kia nằm cuối mục HSA, V-ACT, TSA) |
+| `de/tsa-t1-1.json` … `de/vact-t1-5.json` | Đề mới mỗi thứ 6 trong tháng 1/2027, mỗi tuần 5 đề TSA, 5 đề HSA, 5 đề V-ACT tự soạn (`t1` là tuần 1, tên đề đánh số nối tiếp đề luyện đã có). Thêm tuần: sửa `TUAN_DGNL` trong `index.html` và ghi 15 tệp vào `ASSETS` trong `sw.js` |
 | `de/ts10-….json`, `de/hinh/` | Đề vào 10 Đà Nẵng và các tỉnh (chỉ phần đề) và hình vẽ |
 | `scripts/nhap-ts10.mjs` | Kiểm và đưa đề vào 10 mới vào web |
 | `api/_cham/ts10-….json` | Lời giải và thang điểm của đề vào 10, dùng để AI chấm. Học sinh chỉ thấy sau khi nộp bài |
@@ -186,7 +188,7 @@ Học sinh bấm **chuông** ở trên cùng (hoặc thẻ "Nhắc ôn bài mỗ
 
 ## Đề vào 10, AI chấm ảnh bài làm
 
-Nằm ở **Kỳ thi → Tuyển sinh 10**: Đà Nẵng ở trên cùng, bên dưới là mục **Các tỉnh, thành phố khác**, em chọn năm học rồi chọn tỉnh (web nhớ tỉnh em chọn). Năm học và danh sách tỉnh tự lấy từ `TS10_TINH` trong `index.html`. Học sinh xem cả đề, làm ra giấy trong 120 phút, chụp ảnh từng câu (tối đa 3 ảnh mỗi câu) rồi nộp. AI chấm từng bước theo thang điểm, máy chủ tự cộng điểm.
+Nằm ở **Kỳ thi → Tuyển sinh 10 → Đề chính thức các năm**: Đà Nẵng ở trên cùng, bên dưới là mục **Các tỉnh, thành phố khác**, em chọn năm học rồi chọn tỉnh (web nhớ tỉnh em chọn). Năm học và danh sách tỉnh tự lấy từ `TS10_TINH` trong `index.html`. Học sinh xem cả đề, làm ra giấy trong 120 phút, chụp ảnh từng câu (tối đa 3 ảnh mỗi câu) rồi nộp. AI chấm từng bước theo thang điểm, máy chủ tự cộng điểm.
 
 - **AI có thể đọc nhầm hoặc chấm lệch.** Trang kết quả có mục "AI đọc được gì trong ảnh" để em so lại, và nút chụp lại để chấm lại từng câu. Đừng dùng để lấy điểm chính thức.
 - **Dấu ⇔, ⇒**: chỉ nhắc, không trừ điểm. Lời dặn cho AI nằm trong hàm `loiDan` của `api/cham.js`.
@@ -202,7 +204,7 @@ Nằm ở **Kỳ thi → Tuyển sinh 10**: Đà Nẵng ở trên cùng, bên d�
 Nằm ở **Kỳ thi → Kiểm tra → Toán 9**. Cả đề hiện trên một trang như đề vào 10, học sinh bấm chọn phần trắc nghiệm, làm tự luận ra giấy, nộp bài rồi mở lời giải và **tự tích từng bước**. Không nộp ảnh, không tốn lượt AI.
 
 - **Thang điểm**: dòng nhỏ dưới tên đề ghi "Thang điểm của trường" hoặc "Thang điểm web đề xuất", lúc làm bài và lúc xem kết quả có câu nói rõ hơn (khoá `ghi` trong tệp đề).
-- **Một tệp cho mỗi đề**: đề, đáp án, lời giải, điểm từng bước nằm chung trong `de/<mã>.json`, khoá `giai` của từng câu. Các khoá còn lại giống đề vào 10 (xem mục trên). Khác ở chỗ câu đúng sai được có 1, 2 hoặc 4 ý (`thang` có số ý + 1 số), và câu trả lời ngắn có `chu: true` thì nhận chữ như "IAD", "10π cm²", không phân biệt hoa thường, dấu cách, đơn vị.
+- **Một tệp cho mỗi đề**: đề, đáp án, lời giải, điểm từng bước nằm chung trong `de/<mã>.json`, khoá `giai` của từng câu. Các khoá còn lại giống đề vào 10 (xem mục trên). Khác ở chỗ câu đúng sai được có từ 1 đến 4 ý (`thang` có số ý + 1 số), và câu trả lời ngắn có `chu: true` thì nhận chữ như "IAD", "10π cm²", không phân biệt hoa thường, dấu cách, đơn vị. Đáp án là công thức thì viết LaTeX như trong đề, máy tự nhận các cách gõ như `3√5/10`, `3căn5/10`, `x>=-2`, `-2≤x`; ô trả lời có sẵn nút √ ∛ ≥ ≤. Cách viết khác hẳn thì thêm vào `dapKhac`.
 - **Phần đề giữ nguyên văn**, lời của người soạn chỉ để ở `ghiChu`. Ghi chú nào nhắc tới đáp án thì để ở `ghiChuSau` hoặc cuối lời giải của câu, để học sinh chỉ thấy sau khi nộp; lệnh nhập đề tự tách.
 - **Thêm đề mới**: `node scripts/nhap-ts10.mjs <thư mục> --toan9` để kiểm, thêm `--chep` để chép, `--chi=mã1,mã2` nếu chỉ lấy vài đề. Dán dòng in ra vào danh sách Toán 9 trong `index.html` và vào `ASSETS` trong `sw.js`, rồi tăng `VERSION`.
 
@@ -245,7 +247,8 @@ Cách giải từng dạng nằm trong thư mục `the-phuong-phap/`, tệp `.md
 - **Năm học của đề giữa kì, cuối kì** → chỉ đưa đề các trường từ năm học 2024–2025 trở đi, và chỉ đề khớp sách Kết nối tri thức (xem mục lục SGK 3 khối, mỗi khối 2 tập, trước khi chọn). 15 đề trước năm học 2024–2025 đã gỡ ngày 1/1/2027; tên và điểm tự luận còn ở `DE_GO` trong `index.html` để điểm học sinh đã làm vẫn hiện đúng, đừng xoá.
 - **Lọc đề chính thức** → mục có từ 6 đề trở lên tự hiện ô tìm tên trường và các nút năm học. Nút năm học lấy từ cuối tên đề (`… 2026–2027`), tên trường và tỉnh lấy từ phần sau dấu `·` ở dòng phụ, nên thêm đề đúng kiểu cũ là tự lọc được.
 - **Gộp mã đề khác của cùng một đề** → ghi mã đề chính ở cuối dòng khai báo của đề phụ (sau số câu máy chấm), ví dụ `…, 1.5, 19, 'ct12-pct-2627']`. Đề phụ không thành dòng riêng mà hiện nút "Luyện thêm mã …" trong dòng đề chính, điểm lưu riêng. Tên đề phụ có `(mã 223)` đứng trước năm học.
-- **Muốn sửa đề chính thức cuối kì 1** → mỗi đề là một tệp `de/ct….json`; `a` là đáp án đúng (câu trắc nghiệm tính từ 0: 0 là A, 1 là B…). Phần `tuLuan` là câu tự luận, học sinh tự chấm sau khi nộp bài. Mỗi ý có `steps` (các bước giải) và `cham` (điểm của từng bước, viết theo đúng thứ tự). Ví dụ `"cham": [0.25, 0, 0.25]` là hai ô tích 0,25 điểm: ô đầu là bước 1, ô sau gộp bước 2 và 3. Số cuối phải lớn hơn 0. Thang điểm của đề ghi ở `diem`, ví dụ `{"tn":4,"ds":2,"tln":2,"tl":2}`: web lấy điểm cả phần chia đều cho số câu của phần đó. Trường cho điểm từng ý Đúng/Sai khác quy định của Bộ thì ghi thêm `dsTyLe` trong `diem`, gồm 5 số ứng với đúng 0, 1, 2, 3, 4 ý (Bộ là `[0,0.1,0.25,0.5,1]`). Câu nào có điểm khác các câu cùng phần thì ghi `"diem": số điểm` ở từng câu của phần đó. Sửa xong cũng phải tăng `VERSION` trong `sw.js`.
+- **Muốn sửa đề chính thức cuối kì 1** → mỗi đề là một tệp `de/ct….json`; `a` là đáp án đúng (câu trắc nghiệm tính từ 0: 0 là A, 1 là B…). Phần `tuLuan` là câu tự luận, học sinh tự chấm sau khi nộp bài. Mỗi ý có `steps` (các bước giải) và `cham` (điểm của từng bước, viết theo đúng thứ tự). Ví dụ `"cham": [0.25, 0, 0.25]` là hai ô tích 0,25 điểm: ô đầu là bước 1, ô sau gộp bước 2 và 3. Số cuối phải lớn hơn 0. Thang điểm của đề ghi ở `diem`, ví dụ `{"tn":4,"ds":2,"tln":2,"tl":2}`: web lấy điểm cả phần chia đều cho số câu của phần đó. Trường cho điểm từng ý Đúng/Sai khác quy định của Bộ thì ghi thêm `dsTyLe` trong `diem`, gồm 5 số ứng với đúng 0, 1, 2, 3, 4 ý (Bộ là `[0,0.1,0.25,0.5,1]`). Câu nào có điểm khác các câu cùng phần thì ghi `"diem": số điểm` ở từng câu của phần đó. Sửa xong cũng phải tăng `VERSION` trong `sw.js`. Đề không in điểm thì thêm `"deXuat": true` vào `diem`, trang kết quả sẽ ghi là thang đề xuất.
+- **Muốn thêm đề chính thức HSA, V-ACT, TSA** → thêm một dòng vào `EXAMS` trong `index.html` như đề luyện, ghi thêm `ng`, `nguon` và `link` (nếu có). `ng:'ct'` là đề do đơn vị tổ chức thi công bố, `ng:'mh'` là đề minh họa do đơn vị tổ chức thi công bố, `ng:'nho'` là đề thí sinh nhớ lại. Web tự đưa đề vào **Đề chính thức các năm** của kỳ thi đó và hiện dòng Nguồn. Đề nhớ lại đứng nhóm riêng, không đếm là đề chính thức, trước khi làm có dòng báo cho học sinh.
 - **Muốn sửa đề tốt nghiệp THPT chính thức** → câu hỏi nằm trong `de/tn2025.json`, `de/tn2026.json`, `de/tn2026-l2.json`. Trong câu Đúng/Sai, `s` là bốn ý, mỗi ý có `a` (đúng hay sai) và `why` (vì sao). Sửa xong cũng phải tăng `VERSION` trong `sw.js`.
 - **Muốn sửa đề TSA, V-ACT, HSA** → câu hỏi nằm trong `de/tsa-1.json` … `de/tsa-5.json`, `de/vact-1.json` … `de/vact-6.json` và `de/hsa-1.json` … `de/hsa-5.json`. Sửa xong phải tăng số `VERSION` trong `sw.js` lên 1, để máy đã lưu bản cũ nhận đề mới.
 
@@ -298,6 +301,8 @@ Làm một lần, xong thì mỗi lần sửa web là địa chỉ này tự c�
 Bấm vào mục nào thì địa chỉ trên trình duyệt đổi theo mục đó, chép gửi học sinh được:
 
 - `/?muc=ky-thi`, `/?muc=thpt`, `/?muc=danh-gia-nang-luc`, `/?muc=tuyen-sinh-10`, `/?muc=kiem-tra`
+- Mỗi kỳ thi có hai lựa chọn, thêm `/chinh-thuc` hoặc `/tu-luyen` vào cuối: `/?muc=thpt/chinh-thuc`, `/?muc=tuyen-sinh-10/tu-luyen`. ĐGNL thì thêm tên kỳ thi: `/?muc=danh-gia-nang-luc/hsa`, `/?muc=danh-gia-nang-luc/hsa/tu-luyen` (đổi `hsa` thành `vact` hoặc `tsa`)
+- `/?muc=thpt/nghi-le`
 - `/?muc=kiem-tra/toan-10`, `/?muc=kiem-tra/toan-10/cuoi-ki-1` (đổi lớp, đổi `giua`/`cuoi`, đổi kì)
 - `/?muc=tinh-diem`, `/?muc=may-tinh`
 - `/?muc=hinh-khong-gian`, hoặc mở thẳng một bài: `/?muc=hinh-khong-gian&bai=mai-nha`
@@ -370,6 +375,13 @@ Nút quả địa cầu ở góc trên đổi giao diện sang Anh, Pháp, Nhậ
 - Chỗ nào không muốn dịch thì thêm `translate="no"` vào thẻ.
 - Bản dịch do Claude làm, chưa có người bản ngữ đọc lại.
 
+## Nút Thích ở trang đầu
+
+- Mỗi ngày mỗi bài có một số khởi điểm từ 101 đến 299 (hàm `soDau` trong `index.html`), mọi máy thấy giống nhau, rồi cộng lượt học sinh bấm thật.
+- Mỗi tài khoản, hoặc mỗi máy nếu không đăng nhập, được một lượt cho mỗi bài mỗi ngày. Bấm lần nữa là bỏ Thích.
+- Cần chạy đoạn "Nút Thích ở trang đầu" trong `supabase-setup.sql` một lần. Chưa chạy thì nút vẫn bấm được nhưng chỉ nhớ trên máy của em.
+- Số bấm thật không hiện trên web. Xem từng ngày: Supabase → SQL Editor → `select ngay, bai, count(*) from thich group by 1, 2 order by 1 desc, 2;`
+
 ## Sổ tay của em
 
 Học sinh ghi việc cần làm, đặt mục tiêu và ghi tiền đã tiêu. Mở ở Bảng tin hoặc `/?muc=so-tay`.
@@ -392,8 +404,9 @@ Học sinh tìm trường theo tên, mã hoặc ngành, xem chỉ tiêu, phươn
 - Mỗi trường có `n27` (tin năm 2027: `tt` là dự kiến hay đã thông báo, `ct` là chỉ tiêu, `pt` là phương thức, `ghi` là ghi chú). Chưa có tin thì để `null`, web tự ghi là chưa có.
 - **Trường có nhiều cơ sở:** chỉ tiêu và phương thức có thể khác nhau (như Ngoại thương Hà Nội, TP.HCM, Quảng Ninh), nên phải tra riêng từng cơ sở và ghi vào `cs` trong `n27`: `n` là tên cơ sở, `c` là chỗ khác nhau. Con số tính chung cả trường thì ghi rõ là tính chung. Chưa thấy số riêng thì ghi chưa thấy, không lấy số cả trường gán cho một cơ sở. Phương thức chỉ dùng cho một số chương trình thì ghi rõ trong câu phương thức.
 - Mỗi trường phải có ít nhất một nguồn trong `nguon` và ngày xem gần nhất trong `ngay`. Đổi số liệu thì đổi cả nguồn, `ngay` và `capNhat` ở đầu tệp.
-- Trong `nganh`: `th` tổ hợp, `d` điểm chuẩn 2026, `hb` điểm học bạ, `tsa` điểm TSA, `d25` điểm chuẩn 2025, `ct` chỉ tiêu 2026. Trường tính theo thang 100 thì thêm `"thang": 100`.
-- Điểm chuẩn các trường thuộc ĐH Đà Nẵng lấy từ trang tuyển sinh chính thức. Điểm chuẩn các trường khác lấy từ trang tổng hợp, có ghi nguồn ở cuối trang từng trường.
+- Trong `nganh`: `th` tổ hợp, `d` điểm chuẩn 2026, `hb` điểm học bạ, `tsa` điểm TSA, `d25` điểm chuẩn 2025, `ct` chỉ tiêu 2026. Trường tính theo thang 100 thì thêm `"thang": 100`. Trường có ngành dùng thang khác nhau thì `thang` ghi thang lớn nhất, `thangGhi` ghi câu giải thích (xem mã HBT).
+- Khu vực (`kv`) có Đà Nẵng, Huế, Hà Nội, TP.HCM. Thêm khu vực mới thì sửa `TS_KV`, `TS_KVT` trong `index.html` và danh sách trong `scripts/kiem-tuyen-sinh.mjs`.
+- Điểm chuẩn các trường thuộc ĐH Đà Nẵng lấy từ trang tuyển sinh chính thức. Điểm chuẩn các trường thuộc ĐH Huế lấy từ báo Huế ngày nay. Điểm chuẩn các trường khác lấy từ trang tổng hợp, có ghi nguồn ở cuối trang từng trường.
 - `"maTam": 1` là mã tự đặt để làm link vì chưa rõ mã chính thức, web không hiện mã đó cho học sinh.
 - Không lấy tự động từ tuyensinhso.vn vì trang đó không cho phép.
 

@@ -10,7 +10,7 @@ for (const t of d.truong) {
   const bao = s => loi.push(`${t.ma}: ${s}`);
   if (!/^[A-Z]{3}$/.test(t.ma)) bao('mã trường phải là 3 chữ in hoa'); if (ma.has(t.ma)) bao('trùng mã'); ma.add(t.ma);
   for (const k of ['ten', 'kv', 'nhom', 'loai']) if (!t[k]) bao('thiếu ' + k);
-  if (!['Đà Nẵng', 'Hà Nội', 'TP.HCM'].includes(t.kv)) bao('khu vực lạ: ' + t.kv);
+  if (!['Đà Nẵng', 'Huế', 'Hà Nội', 'TP.HCM'].includes(t.kv)) bao('khu vực lạ: ' + t.kv);
   if (!https(t.web)) bao('web phải là link https'); if (!NGAY.test(t.ngay)) bao('ngay sai dạng');
   if (!t.nguon?.length || t.nguon.some(x => !x.t || !https(x.u))) bao('thiếu nguồn hoặc link nguồn');
   if (t.n27 !== null && !(t.n27?.tt && (t.n27.pt === undefined || Array.isArray(t.n27.pt)))) bao('n27 phải là null hoặc có tt, pt là danh sách');

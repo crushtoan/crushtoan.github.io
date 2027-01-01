@@ -257,6 +257,56 @@ alter table public.results add column if not exists bai jsonb check (pg_column_s
 grant update (bai) on public.results to authenticated;
 notify pgrst, 'reload schema';
 
+/* ---------- Nút Thích ở trang đầu ----------
+   Kho đã tạo từ trước chỉ cần chạy đoạn này. Chạy lại nhiều lần không mất dữ liệu.
+   Mỗi dòng là một lượt bấm thật: bài nào, ngày nào, của tài khoản hay của máy nào. Không ai đọc thẳng bảng này qua web được.
+   Số khởi điểm mỗi ngày nằm trong index.html (soDau), không lưu ở đây, nên bảng này luôn là số thật. */
+create table if not exists public.thich (
+  bai     text not null check (bai in ('p1','p2','p3')),
+  ngay    date not null,
+  user_id uuid references auth.users(id) on delete cascade,
+  may     uuid,                                  -- mã ngẫu nhiên của máy, chỉ dùng cho nút Thích
+  check ((user_id is null) <> (may is null)),
+  unique (bai, ngay, user_id),
+  unique (bai, ngay, may)
+);
+create index if not exists thich_user_idx on public.thich (user_id);
+create index if not exists thich_may_idx on public.thich (may);
+alter table public.thich enable row level security;
+revoke all on public.thich from anon, authenticated;
+
+-- Ghi lượt Thích/bỏ Thích (doi: {"p1":true}) của ngày "hom" rồi trả số lượt thật hôm nay. Mỗi tài khoản hoặc mỗi máy một lượt cho mỗi bài mỗi ngày.
+-- Khách: cả web tối đa 3000 lượt/ngày. Giáo viên nhận thêm tổng lượt thật từ trước đến nay.
+create or replace function public.bam_thich(ma uuid, hom date, doi jsonb) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare ai uuid := (select auth.uid()); nay date := (now() at time zone 'Asia/Ho_Chi_Minh')::date; thay boolean := false; ra jsonb;
+begin
+  if ma is null or doi is null or jsonb_typeof(doi) <> 'object' or octet_length(doi::text) > 200 then raise exception 'du_lieu_sai' using errcode = '22023'; end if;
+  if ai is not null then
+    thay := public.is_teacher();
+    -- Em bấm lúc chưa đăng nhập rồi mới đăng nhập: chuyển lượt của máy sang tài khoản, không tính hai lần
+    insert into public.thich (bai, ngay, user_id) select bai, ngay, ai from public.thich where may = ma on conflict do nothing;
+    delete from public.thich where may = ma;
+  end if;
+  if hom = nay then
+    delete from public.thich t where t.ngay = nay and doi->t.bai = 'false'::jsonb and case when ai is null then t.may = ma else t.user_id = ai end;
+    if ai is not null or (select count(*) from public.thich where ngay = nay and may is not null) < 3000 then
+      insert into public.thich (bai, ngay, user_id, may)
+        select b, nay, ai, case when ai is null then ma end from unnest(array['p1','p2','p3']) b where doi->b = 'true'::jsonb
+      on conflict do nothing;
+    end if;
+  end if;
+  select jsonb_object_agg(b, jsonb_build_object(
+      'n', (select count(*) from public.thich where bai = b and ngay = nay),
+      'em', exists (select 1 from public.thich where bai = b and ngay = nay and case when ai is null then may = ma else user_id = ai end),
+      'tong', case when thay then (select count(*) from public.thich where bai = b) end))
+    into ra from unnest(array['p1','p2','p3']) b;
+  return jsonb_build_object('luc', (extract(epoch from now()) * 1000)::bigint, 'bai', ra);
+end $$;
+revoke execute on function public.bam_thich(uuid, date, jsonb) from public, anon, authenticated;
+grant execute on function public.bam_thich(uuid, date, jsonb) to anon, authenticated;
+notify pgrst, 'reload schema';
+
 /* ---------- Sổ tay của em (việc cần làm, mục tiêu, chi tiêu) ----------
    Kho đã tạo từ trước chỉ cần chạy từ đây đến hết tệp. Chạy lại nhiều lần không mất dữ liệu.
    Mỗi dòng là một việc, một mục tiêu hoặc một khoản chi. Web không đọc thẳng bảng này được, kể cả tài khoản giáo viên:

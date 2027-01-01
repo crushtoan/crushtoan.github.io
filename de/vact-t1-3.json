@@ -1,0 +1,851 @@
+{
+ "id": "vact-t1-3",
+ "kind": "vact",
+ "grade": 12,
+ "ki": 2,
+ "color": "#be123c",
+ "title": "V-ACT – Đề luyện số 9",
+ "sub": "Phần Toán học, 30 câu, 40 phút",
+ "min": 40,
+ "n": 30,
+ "qs": [
+  {
+   "id": "vact-t1-3-tn1",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "LG3",
+   "tenDang": "Diện tích tứ giác biết hai đường chéo và góc giữa chúng",
+   "mang": "Lượng giác – hệ thức lượng",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tứ giác lồi $ABCD$ có $AC=12$, $BD=10$ và góc giữa hai đường chéo bằng $30^\\circ$. Diện tích tứ giác bằng",
+   "o": [
+    "120",
+    "30",
+    "$30\\sqrt3$",
+    "60"
+   ],
+   "a": 1,
+   "hint": "Chia tứ giác thành bốn tam giác có chung đỉnh là giao điểm hai đường chéo.",
+   "steps": [
+    "Mỗi tam giác có diện tích $\\dfrac12\\cdot\\text{(hai đoạn)}\\cdot\\sin30^\\circ$, vì $\\sin150^\\circ=\\sin30^\\circ$.",
+    "Cộng lại: $S=\\dfrac12\\cdot AC\\cdot BD\\cdot\\sin30^\\circ=\\dfrac12\\cdot12\\cdot10\\cdot\\dfrac12=30$. Chọn **B**."
+   ],
+   "alt": "Khi hai đường chéo vuông góc thì công thức trở thành $\\dfrac12AC\\cdot BD$ quen thuộc."
+  },
+  {
+   "id": "vact-t1-3-tn2",
+   "t": "mc",
+   "topic": "Đại số tổng hợp",
+   "dang": "PT1",
+   "tenDang": "Bất phương trình bậc hai theo giá trị tuyệt đối của ẩn",
+   "mang": "Phương trình – bất phương trình",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Bất phương trình $x^2-4|x|-12\\lt0$ có bao nhiêu nghiệm nguyên?",
+   "o": [
+    "11",
+    "7",
+    "13",
+    "5"
+   ],
+   "a": 0,
+   "hint": "$x^2=|x|^2$ nên đặt $t=|x|$.",
+   "steps": [
+    "$t^2-4t-12\\lt0\\iff-2\\lt t\\lt6$.",
+    "$t=|x|\\ge0$ nên $|x|\\lt6\\iff-6\\lt x\\lt6$.",
+    "Các số nguyên từ $-5$ đến 5: 11 số. Chọn **A**."
+   ],
+   "alt": "13 là kết quả khi lấy cả hai đầu $\\pm6$, tại đó vế trái bằng 0 nên không thoả mãn."
+  },
+  {
+   "id": "vact-t1-3-tn3",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "LG2",
+   "tenDang": "Từ tổng sin và cos suy ra hiệu",
+   "mang": "Lượng giác – hệ thức lượng",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $\\sin x+\\cos x=\\dfrac75$ với $0\\lt x\\lt\\dfrac\\pi4$. Giá trị của $\\cos x-\\sin x$ bằng",
+   "o": [
+    "$\\dfrac1{25}$",
+    "$\\dfrac15$",
+    "$\\dfrac{12}{25}$",
+    "$-\\dfrac15$"
+   ],
+   "a": 1,
+   "hint": "Bình phương tổng để tìm $2\\sin x\\cos x$.",
+   "steps": [
+    "$1+2\\sin x\\cos x=\\dfrac{49}{25}\\Rightarrow2\\sin x\\cos x=\\dfrac{24}{25}$.",
+    "$(\\cos x-\\sin x)^2=1-\\dfrac{24}{25}=\\dfrac1{25}$.",
+    "$0\\lt x\\lt\\dfrac\\pi4$ nên $\\cos x\\gt\\sin x$: hiệu bằng $\\dfrac15$. Chọn **B**."
+   ],
+   "alt": "Kiểm tra: $\\cos x=\\dfrac45$, $\\sin x=\\dfrac35$."
+  },
+  {
+   "id": "vact-t1-3-tn4",
+   "t": "mc",
+   "topic": "Đại số tổng hợp",
+   "dang": "PT3",
+   "tenDang": "Phương trình có hai căn chứa cùng một tam thức",
+   "mang": "Phương trình – bất phương trình",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tổng bình phương các nghiệm của phương trình $\\sqrt{x^2-3x+3}+\\sqrt{x^2-3x+6}=3$ bằng",
+   "o": [
+    "9",
+    "3",
+    "5",
+    "1"
+   ],
+   "a": 2,
+   "hint": "Đặt $t=x^2-3x+3$.",
+   "steps": [
+    "$\\sqrt t+\\sqrt{t+3}=3$. Vế trái tăng theo $t$ và $t=1$ thoả mãn nên $t=1$ là nghiệm duy nhất.",
+    "$x^2-3x+3=1\\iff x^2-3x+2=0\\iff x=1$ hoặc $x=2$.",
+    "Tổng bình phương: $1+4=5$. Chọn **C**."
+   ],
+   "alt": "Nhân với lượng liên hợp cũng được: hai căn có hiệu các bình phương bằng 3 và tổng bằng 3 nên có hiệu bằng 1."
+  },
+  {
+   "id": "vact-t1-3-tn5",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "TP3",
+   "tenDang": "Phần lợi của người mua tính bằng diện tích",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Giá mà người mua sẵn sàng trả cho kg nho thứ $q$ là $p(q)=36-q^2$ (chục nghìn đồng), $0\\le q\\le6$. Giá bán trên thị trường là 20 chục nghìn đồng/kg. Phần lợi của người mua (chục nghìn đồng) được tính bằng diện tích hình phẳng nằm dưới đồ thị $p=36-q^2$, phía trên đường thẳng $p=20$ và ứng với $q\\ge0$. Diện tích đó bằng",
+   "o": [
+    "$\\dfrac{128}3$",
+    "144",
+    "64",
+    "$\\dfrac{64}3$"
+   ],
+   "a": 0,
+   "hint": "Tìm giao điểm của đồ thị với đường thẳng $p=20$.",
+   "steps": [
+    "$36-q^2=20\\iff q=4$ (vì $q\\ge0$).",
+    "$S=\\displaystyle\\int_0^4(36-q^2-20)dq=\\int_0^4(16-q^2)dq=64-\\dfrac{64}3=\\dfrac{128}3$. Chọn **A**."
+   ],
+   "alt": "Trong kinh tế, đại lượng này gọi là thặng dư tiêu dùng."
+  },
+  {
+   "id": "vact-t1-3-tn6",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML3",
+   "tenDang": "Ba luỹ thừa bằng nhau, biểu diễn một số mũ",
+   "mang": "Mũ – logarit",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho các số thực $x,y,z$ khác 0 thoả mãn $3^x=7^y=21^z$. Hệ thức nào sau đây đúng?",
+   "o": [
+    "$z=\\dfrac{x+y}{xy}$",
+    "$z=\\dfrac{xy}{x+y}$",
+    "$z=x+y$",
+    "$z=xy$"
+   ],
+   "a": 1,
+   "hint": "Gọi giá trị chung là $k$ rồi viết 3, 7, 21 theo $k$.",
+   "steps": [
+    "$3=k^{\\frac1x}$, $7=k^{\\frac1y}$, $21=k^{\\frac1z}$.",
+    "$21=3\\cdot7\\Rightarrow k^{\\frac1z}=k^{\\frac1x+\\frac1y}$.",
+    "$\\dfrac1z=\\dfrac1x+\\dfrac1y=\\dfrac{x+y}{xy}\\Rightarrow z=\\dfrac{xy}{x+y}$. Chọn **B**."
+   ],
+   "alt": "Có thể thử bằng máy tính với $z=1$: $x=\\log_321$, $y=\\log_721$."
+  },
+  {
+   "id": "vact-t1-3-tn7",
+   "t": "mc",
+   "topic": "Lý thuyết đồ thị",
+   "dang": "DT2",
+   "tenDang": "Đóng bớt một lối đi để đi hết và trở về chỗ cũ",
+   "mang": "Lý thuyết đồ thị",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Hình dưới là sơ đồ các lối đi trong một khu triển lãm. Ban tổ chức muốn đóng đúng một lối đi để khách có thể đi qua mỗi lối còn lại đúng một lần rồi trở về điểm xuất phát. Cần đóng lối đi nào?",
+   "fig": "<svg viewBox=\"0 0 340 220\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"60.0\" y1=\"35.0\" x2=\"40.0\" y2=\"170.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"60.0\" y1=\"35.0\" x2=\"175.0\" y2=\"80.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"40.0\" y1=\"170.0\" x2=\"175.0\" y2=\"80.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"40.0\" y1=\"170.0\" x2=\"270.0\" y2=\"180.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"175.0\" y1=\"80.0\" x2=\"270.0\" y2=\"180.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"175.0\" y1=\"80.0\" x2=\"295.0\" y2=\"40.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"295.0\" y1=\"40.0\" x2=\"270.0\" y2=\"180.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><circle cx=\"60\" cy=\"35\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"60\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">A</text><circle cx=\"40\" cy=\"170\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"40\" y=\"175\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">B</text><circle cx=\"175\" cy=\"80\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"175\" y=\"85\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">C</text><circle cx=\"295\" cy=\"40\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"295\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">D</text><circle cx=\"270\" cy=\"180\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"270\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">E</text></svg>",
+   "figAlt": "Sơ đồ năm điểm, các lối đi: AB, AC, BC, BE, CE, CD, DE.",
+   "o": [
+    "$CE$",
+    "$AB$",
+    "$CD$",
+    "$BE$"
+   ],
+   "a": 3,
+   "hint": "Đi được như vậy khi mọi điểm đều là đầu mút của một số chẵn lối đi.",
+   "steps": [
+    "Số lối đi tại mỗi điểm: $A$: 2, $B$: 3, $C$: 4, $D$: 2, $E$: 3.",
+    "Chỉ có $B$ và $E$ là bậc lẻ. Muốn mọi điểm có bậc chẵn thì phải bỏ một lối nối $B$ với $E$.",
+    "Đóng lối $BE$: các bậc thành $2;2;4;2;2$ và các điểm vẫn nối với nhau. Chọn **D**."
+   ],
+   "alt": "Đóng một lối khác thì vẫn còn điểm có bậc lẻ nên không thể trở về chỗ cũ mà đi đúng một lần."
+  },
+  {
+   "id": "vact-t1-3-tn8",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS4",
+   "tenDang": "Hình chữ nhật tạo bởi hai tiệm cận và hai trục toạ độ",
+   "mang": "Tiệm cận",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Hai đường tiệm cận của đồ thị hàm số $y=\\dfrac{(m+1)x+3}{x-m}$ cùng với hai trục toạ độ tạo thành một hình chữ nhật có diện tích bằng 12. Tích tất cả các giá trị của $m$ bằng",
+   "o": [
+    "$-1$",
+    "$-12$",
+    "12",
+    "3"
+   ],
+   "a": 1,
+   "hint": "Hai tiệm cận là $x=m$ và $y=m+1$.",
+   "steps": [
+    "Diện tích hình chữ nhật: $|m|\\cdot|m+1|=12$.",
+    "$m^2+m=12\\iff m=3$ hoặc $m=-4$; $m^2+m=-12$ vô nghiệm.",
+    "Cả hai giá trị đều làm hàm số không suy biến ($-m(m+1)-3\\ne0$). Tích: $3\\cdot(-4)=-12$. Chọn **B**."
+   ],
+   "alt": "Theo định lí Viète, tích hai nghiệm của $m^2+m-12=0$ là $-12$."
+  },
+  {
+   "id": "vact-t1-3-tn9",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "GH2",
+   "tenDang": "Giới hạn dùng định nghĩa đạo hàm với hàm số chưa biết",
+   "mang": "Giới hạn – đạo hàm",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Hàm số $y=f(x)$ có $f(2)=3$ và $f^\\prime(2)=5$. Giá trị của $\\lim\\limits_{x\\to2}\\dfrac{x\\cdot f(2)-2f(x)}{x-2}$ bằng",
+   "o": [
+    "$-2$",
+    "13",
+    "$-7$",
+    "7"
+   ],
+   "a": 2,
+   "hint": "Thêm bớt $2f(2)$ ở tử để xuất hiện $f(x)-f(2)$.",
+   "steps": [
+    "$x\\cdot f(2)-2f(x)=(x-2)f(2)-2\\left[f(x)-f(2)\\right]$.",
+    "Chia cho $x-2$: $f(2)-2\\cdot\\dfrac{f(x)-f(2)}{x-2}$.",
+    "Cho $x\\to2$: $f(2)-2f^\\prime(2)=3-10=-7$. Chọn **C**."
+   ],
+   "alt": "Thử nhanh với hàm cụ thể $f(x)=5x-7$: tử bằng $3x-2(5x-7)=-7(x-2)$, chia cho $x-2$ được $-7$."
+  },
+  {
+   "id": "vact-t1-3-tn10",
+   "t": "mc",
+   "topic": "Lý thuyết đồ thị",
+   "dang": "DT4",
+   "tenDang": "Tuyến đường không có trong phương án nối rẻ nhất",
+   "mang": "Lý thuyết đồ thị",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Bảng dưới đây cho biết chi phí (triệu đồng) kéo dây điện trực tiếp giữa các cặp trong năm trạm $A,B,C,D,E$. Người ta chọn một số tuyến để năm trạm được nối với nhau (trực tiếp hoặc qua trạm khác) với tổng chi phí nhỏ nhất. Tuyến nào không được chọn?",
+   "fig": "<table class=\"qtb\"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><th>A</th><td></td><td>3</td><td>2</td><td>8</td><td>9</td></tr><tr><th>B</th><td>3</td><td></td><td>4</td><td>7</td><td>10</td></tr><tr><th>C</th><td>2</td><td>4</td><td></td><td>6</td><td>7</td></tr><tr><th>D</th><td>8</td><td>7</td><td>6</td><td></td><td>5</td></tr><tr><th>E</th><td>9</td><td>10</td><td>7</td><td>5</td><td></td></tr></table>",
+   "figAlt": "Bảng chi phí: AB 3, AC 2, AD 8, AE 9, BC 4, BD 7, BE 10, CD 6, CE 7, DE 5.",
+   "o": [
+    "$BC$",
+    "$CD$",
+    "$DE$",
+    "$AB$"
+   ],
+   "a": 0,
+   "hint": "Chọn dần từ tuyến rẻ nhất, bỏ qua tuyến tạo thành vòng kín.",
+   "steps": [
+    "Theo thứ tự: $AC$ (2), $AB$ (3), rồi đến $BC$ (4) nhưng $A,B,C$ đã nối với nhau nên bỏ qua.",
+    "Tiếp theo $DE$ (5), $CD$ (6). Lúc này cả năm trạm đã được nối.",
+    "Các tuyến được chọn: $AC$, $AB$, $DE$, $CD$. Tuyến $BC$ không được chọn. Chọn **A**."
+   ],
+   "alt": "Tuyến rẻ chưa chắc đã được chọn: $BC$ rẻ hơn $DE$ và $CD$ nhưng thừa."
+  },
+  {
+   "id": "vact-t1-3-tn11",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "TP1",
+   "tenDang": "Giá trị nhỏ nhất của một tích phân chứa tham số",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Với $m$ là số thực, giá trị nhỏ nhất của $\\displaystyle\\int_0^2(x-m)^2dx$ bằng",
+   "o": [
+    "0",
+    "$\\dfrac23$",
+    "1",
+    "$\\dfrac83$"
+   ],
+   "a": 1,
+   "hint": "Tính tích phân theo $m$ rồi tìm giá trị nhỏ nhất của tam thức bậc hai.",
+   "steps": [
+    "$\\displaystyle\\int_0^2(x^2-2mx+m^2)dx=\\dfrac83-4m+2m^2$.",
+    "$=2(m-1)^2+\\dfrac23\\ge\\dfrac23$.",
+    "Dấu bằng khi $m=1$. Chọn **B**."
+   ],
+   "alt": "Giá trị $m$ tốt nhất là trung điểm của đoạn $[0;2]$, giống như số trung bình làm phương sai nhỏ nhất."
+  },
+  {
+   "id": "vact-t1-3-tn12",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML2",
+   "tenDang": "Phương trình có ẩn ở cả cơ số và số mũ",
+   "mang": "Mũ – logarit",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Tổng tất cả các nghiệm dương của phương trình $x^{\\log_3x}=81$ bằng",
+   "o": [
+    "$\\dfrac{82}9$",
+    "$\\dfrac{10}3$",
+    "81",
+    "9"
+   ],
+   "a": 0,
+   "hint": "Lấy logarit cơ số 3 hai vế.",
+   "steps": [
+    "$\\log_3\\left(x^{\\log_3x}\\right)=\\log_381\\iff\\left(\\log_3x\\right)^2=4$.",
+    "$\\log_3x=2\\iff x=9$ hoặc $\\log_3x=-2\\iff x=\\dfrac19$.",
+    "Tổng: $9+\\dfrac19=\\dfrac{82}9$. Chọn **A**."
+   ],
+   "alt": "Dễ bỏ sót nghiệm $x=\\dfrac19$ vì quên rằng logarit có thể âm."
+  },
+  {
+   "id": "vact-t1-3-tn13",
+   "t": "mc",
+   "topic": "Quy hoạch tuyến tính",
+   "dang": "QH1",
+   "tenDang": "Viết điều kiện về tỉ lệ thành bất phương trình",
+   "mang": "Quy hoạch tuyến tính",
+   "muc": 1,
+   "thucTe": true,
+   "nhom": [
+    13,
+    14
+   ],
+   "chung": "Bác Tư có 200 triệu đồng muốn chia vào hai hình thức: gửi tiết kiệm $x$ triệu đồng (lãi 5%/năm) và mua trái phiếu $y$ triệu đồng (lãi 8%/năm). Để an toàn, số tiền mua trái phiếu không quá 120 triệu đồng và không vượt quá 1,5 lần số tiền gửi tiết kiệm.",
+   "q": "Hệ điều kiện của $x$ và $y$ (ngoài $x\\ge0$, $y\\ge0$) là",
+   "o": [
+    "$\\begin{cases}x+y\\le200\\\\x\\le120\\\\3x-2y\\ge0\\end{cases}$",
+    "$\\begin{cases}x+y\\le200\\\\y\\le120\\\\2x-3y\\ge0\\end{cases}$",
+    "$\\begin{cases}x+y\\ge200\\\\y\\le120\\\\3x-2y\\le0\\end{cases}$",
+    "$\\begin{cases}x+y\\le200\\\\y\\le120\\\\3x-2y\\ge0\\end{cases}$"
+   ],
+   "a": 3,
+   "hint": "Viết điều kiện cuối: $y\\le1{,}5x$.",
+   "steps": [
+    "Tổng số tiền: $x+y\\le200$. Trái phiếu: $y\\le120$.",
+    "$y\\le1{,}5x\\iff2y\\le3x\\iff3x-2y\\ge0$. Chọn **D**."
+   ],
+   "alt": "Thử $x=100$, $y=140$: vượt 120 nên không hợp lệ. Thử $x=40$, $y=60$: $y=1{,}5x$, hợp lệ và thoả mãn hệ đúng."
+  },
+  {
+   "id": "vact-t1-3-tn14",
+   "t": "mc",
+   "topic": "Quy hoạch tuyến tính",
+   "dang": "QH2",
+   "tenDang": "Số tiền lãi lớn nhất khi chia vốn vào hai hình thức",
+   "mang": "Quy hoạch tuyến tính",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    13,
+    14
+   ],
+   "chung": "Bác Tư có 200 triệu đồng muốn chia vào hai hình thức: gửi tiết kiệm $x$ triệu đồng (lãi 5%/năm) và mua trái phiếu $y$ triệu đồng (lãi 8%/năm). Để an toàn, số tiền mua trái phiếu không quá 120 triệu đồng và không vượt quá 1,5 lần số tiền gửi tiết kiệm.",
+   "q": "Số tiền lãi lớn nhất bác Tư có thể nhận sau một năm là bao nhiêu triệu đồng?",
+   "o": [
+    "12,4",
+    "13,6",
+    "10",
+    "16"
+   ],
+   "a": 1,
+   "hint": "Trái phiếu lãi cao hơn nên ưu tiên trái phiếu đến mức cho phép.",
+   "steps": [
+    "Tiền lãi: $F=0{,}05x+0{,}08y$.",
+    "Các đỉnh của miền nghiệm: $(0;0)$, $(200;0)$ và $(80;120)$.",
+    "$F$ lần lượt bằng $0$; $10$; $4+9{,}6=13{,}6$. Lớn nhất 13,6 triệu đồng. Chọn **B**."
+   ],
+   "alt": "Tại $(80;120)$ cả ba điều kiện cùng xảy ra dấu bằng: $80+120=200$ và $120=1{,}5\\cdot80$."
+  },
+  {
+   "id": "vact-t1-3-tn15",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "DS2",
+   "tenDang": "Tổng lương nhiều quý theo cấp số cộng",
+   "mang": "Dãy số",
+   "muc": 1,
+   "thucTe": true,
+   "nhom": [
+    15,
+    16
+   ],
+   "chung": "Khi đi làm, chị Lan được chọn một trong hai cách trả lương. Cách 1: quý đầu tiên 24 triệu đồng, mỗi quý sau tăng thêm 1,2 triệu đồng. Cách 2: năm đầu tiên 98 triệu đồng, mỗi năm sau tăng thêm 20% so với năm liền trước.",
+   "q": "Theo cách 1, tổng tiền lương của 3 năm đầu (12 quý) là",
+   "o": [
+    "374,4 triệu đồng",
+    "288 triệu đồng",
+    "354 triệu đồng",
+    "367,2 triệu đồng"
+   ],
+   "a": 3,
+   "hint": "Tiền lương các quý lập thành cấp số cộng có $u_1=24$, $d=1{,}2$.",
+   "steps": [
+    "$S_{12}=\\dfrac{12}2\\left(2\\cdot24+11\\cdot1{,}2\\right)=6\\cdot61{,}2=367{,}2$ (triệu đồng). Chọn **D**."
+   ],
+   "alt": "Từ quý 1 đến quý 12 chỉ tăng 11 lần."
+  },
+  {
+   "id": "vact-t1-3-tn16",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "DS2",
+   "tenDang": "So sánh tổng lương theo hai cách sau nhiều năm",
+   "mang": "Dãy số",
+   "muc": 3,
+   "thucTe": true,
+   "nhom": [
+    15,
+    16
+   ],
+   "chung": "Khi đi làm, chị Lan được chọn một trong hai cách trả lương. Cách 1: quý đầu tiên 24 triệu đồng, mỗi quý sau tăng thêm 1,2 triệu đồng. Cách 2: năm đầu tiên 98 triệu đồng, mỗi năm sau tăng thêm 20% so với năm liền trước.",
+   "q": "Sau ít nhất bao nhiêu năm thì tổng tiền lương theo cách 2 lớn hơn tổng tiền lương theo cách 1?",
+   "o": [
+    "3 năm",
+    "4 năm",
+    "5 năm",
+    "6 năm"
+   ],
+   "a": 2,
+   "hint": "Tính tổng lương cộng dồn sau từng năm của mỗi cách.",
+   "steps": [
+    "Cách 1, lương từng năm: $103{,}2$; $122{,}4$; $141{,}6$; $160{,}8$; $180$. Cộng dồn: $103{,}2$; $225{,}6$; $367{,}2$; $528$; $708$.",
+    "Cách 2, lương từng năm: $98$; $117{,}6$; $141{,}1$; $169{,}3$; $203{,}2$. Cộng dồn: $98$; $215{,}6$; $356{,}7$; $526{,}1$; $729{,}3$.",
+    "Đến hết năm thứ 5, tổng theo cách 2 mới lớn hơn. Chọn **C**."
+   ],
+   "alt": "Từ năm thứ 4, lương cả năm theo cách 2 đã cao hơn nhưng tổng cộng dồn vẫn còn kém một chút ($526{,}1\\lt528$)."
+  },
+  {
+   "id": "vact-t1-3-tn17",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "OZ5",
+   "tenDang": "Khoảng cách giữa hai đường ống nằm ngang chéo nhau",
+   "mang": "Hình học Oxyz",
+   "muc": 1,
+   "thucTe": true,
+   "nhom": [
+    17,
+    18
+   ],
+   "chung": "Trong không gian $Oxyz$ (đơn vị: mét, mặt đất là mặt phẳng $(Oxy)$), hai đường ống nước thẳng được coi là hai đường thẳng $d_1:\\begin{cases}x=t\\\\y=2t\\\\z=3\\end{cases}$ và $d_2:\\begin{cases}x=1+2s\\\\y=s\\\\z=5\\end{cases}$.",
+   "q": "Khoảng cách giữa hai đường ống bằng",
+   "o": [
+    "5 m",
+    "3 m",
+    "1 m",
+    "2 m"
+   ],
+   "a": 3,
+   "hint": "Hai đường ống đều nằm ngang, ở hai độ cao khác nhau.",
+   "steps": [
+    "$d_1$ nằm trong mặt phẳng $z=3$, $d_2$ nằm trong mặt phẳng $z=5$, hai mặt phẳng này song song.",
+    "Hai đường không song song với nhau nên khoảng cách giữa chúng bằng khoảng cách giữa hai mặt phẳng: $5-3=2$ (m). Chọn **D**."
+   ],
+   "alt": "Không cần dùng công thức tích hỗn tạp vì cả hai cùng vuông góc với phương thẳng đứng."
+  },
+  {
+   "id": "vact-t1-3-tn18",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "OZ5",
+   "tenDang": "Vị trí đặt đoạn ống thẳng đứng nối hai đường ống",
+   "mang": "Hình học Oxyz",
+   "muc": 3,
+   "thucTe": true,
+   "nhom": [
+    17,
+    18
+   ],
+   "chung": "Trong không gian $Oxyz$ (đơn vị: mét, mặt đất là mặt phẳng $(Oxy)$), hai đường ống nước thẳng được coi là hai đường thẳng $d_1:\\begin{cases}x=t\\\\y=2t\\\\z=3\\end{cases}$ và $d_2:\\begin{cases}x=1+2s\\\\y=s\\\\z=5\\end{cases}$.",
+   "q": "Người ta nối hai đường ống bằng một đoạn ống thẳng đứng. Đoạn ống này nằm trên đường thẳng cắt mặt đất tại điểm nào?",
+   "o": [
+    "$\\left(1;2;0\\right)$",
+    "$\\left(-\\dfrac13;-\\dfrac23;0\\right)$",
+    "$\\left(\\dfrac13;\\dfrac23;0\\right)$",
+    "$\\left(0;0;0\\right)$"
+   ],
+   "a": 1,
+   "hint": "Hai đầu đoạn ống có cùng hoành độ và tung độ.",
+   "steps": [
+    "$t=1+2s$ và $2t=s$.",
+    "Thay $s=2t$: $t=1+4t\\iff t=-\\dfrac13$, $s=-\\dfrac23$.",
+    "Hai đầu đoạn ống: $\\left(-\\dfrac13;-\\dfrac23;3\\right)$ và $\\left(-\\dfrac13;-\\dfrac23;5\\right)$, chân đường thẳng đứng là $\\left(-\\dfrac13;-\\dfrac23;0\\right)$. Chọn **B**."
+   ],
+   "alt": "Nhìn từ trên xuống, đây là giao điểm của hai hình chiếu của hai đường ống trên mặt đất."
+  },
+  {
+   "id": "vact-t1-3-tn19",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS4",
+   "tenDang": "Xác suất của giao hai biến cố khi quan sát chim",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 1,
+   "thucTe": true,
+   "nhom": [
+    19,
+    21
+   ],
+   "chung": "Ở một khu bảo tồn, 30% số cò là loài $A$, còn lại là loài $B$. Trong số cò loài $A$, 60% có mào. Trong số cò loài $B$, chỉ 5% có mào. Một người quan sát nhìn thấy ngẫu nhiên một con cò.",
+   "q": "Xác suất để đó là cò loài $A$ và có mào bằng",
+   "o": [
+    "0,035",
+    "0,9",
+    "0,6",
+    "0,18"
+   ],
+   "a": 3,
+   "hint": "Dùng công thức nhân xác suất.",
+   "steps": [
+    "$0{,}3\\cdot0{,}6=0{,}18$. Chọn **D**."
+   ],
+   "alt": "0,035 là xác suất để đó là cò loài $B$ và có mào."
+  },
+  {
+   "id": "vact-t1-3-tn20",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS4",
+   "tenDang": "Nhận dạng loài nhờ một đặc điểm",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    19,
+    21
+   ],
+   "chung": "Ở một khu bảo tồn, 30% số cò là loài $A$, còn lại là loài $B$. Trong số cò loài $A$, 60% có mào. Trong số cò loài $B$, chỉ 5% có mào. Một người quan sát nhìn thấy ngẫu nhiên một con cò.",
+   "q": "Con cò nhìn thấy có mào. Xác suất để nó thuộc loài $A$ gần nhất với giá trị nào?",
+   "o": [
+    "0,84",
+    "0,18",
+    "0,92",
+    "0,6"
+   ],
+   "a": 0,
+   "hint": "Chia xác suất vừa tính cho xác suất gặp một con cò có mào.",
+   "steps": [
+    "Gặp cò có mào: $0{,}18+0{,}7\\cdot0{,}05=0{,}215$.",
+    "Xác suất cần tìm: $\\dfrac{0{,}18}{0{,}215}\\approx0{,}84$. Chọn **A**."
+   ],
+   "alt": "Trước khi biết con cò có mào, khả năng nó thuộc loài $A$ chỉ là 0,3."
+  },
+  {
+   "id": "vact-t1-3-tn21",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS4",
+   "tenDang": "Kết hợp hai đặc điểm độc lập để nhận dạng",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 3,
+   "thucTe": true,
+   "nhom": [
+    19,
+    21
+   ],
+   "chung": "Ở một khu bảo tồn, 30% số cò là loài $A$, còn lại là loài $B$. Trong số cò loài $A$, 60% có mào. Trong số cò loài $B$, chỉ 5% có mào. Một người quan sát nhìn thấy ngẫu nhiên một con cò.",
+   "q": "Vòng trắng quanh mắt có ở 50% số cò loài $A$ và 2% số cò loài $B$. Trong mỗi loài, việc có mào và việc có vòng trắng độc lập với nhau. Nếu con cò vừa có mào vừa có vòng trắng thì xác suất để nó thuộc loài $A$ gần nhất với giá trị nào?",
+   "o": [
+    "0,91",
+    "0,84",
+    "0,99",
+    "0,55"
+   ],
+   "a": 2,
+   "hint": "Tính xác suất có cả hai đặc điểm trong từng loài.",
+   "steps": [
+    "Loài $A$, có cả hai: $0{,}3\\cdot0{,}6\\cdot0{,}5=0{,}09$.",
+    "Loài $B$, có cả hai: $0{,}7\\cdot0{,}05\\cdot0{,}02=0{,}0007$.",
+    "Xác suất: $\\dfrac{0{,}09}{0{,}0907}\\approx0{,}99$. Chọn **C**."
+   ],
+   "alt": "Thêm một đặc điểm thì kết luận chắc chắn hơn nhiều, từ 0,84 lên 0,99."
+  },
+  {
+   "id": "vact-t1-3-tn22",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "OX3",
+   "tenDang": "Điểm nào nằm trong vùng phục vụ của cả hai trạm",
+   "mang": "Toạ độ Oxy",
+   "muc": 1,
+   "thucTe": true,
+   "nhom": [
+    22,
+    24
+   ],
+   "chung": "Trên bản đồ có hệ trục $Oxy$ (đơn vị: km), ba trạm cứu hộ đặt tại $A(0;0)$, $B(8;0)$ và $C(0;6)$. Mỗi trạm phục vụ trong bán kính 5 km.",
+   "q": "Điểm nào dưới đây nằm trong vùng phục vụ của cả trạm $A$ và trạm $C$?",
+   "o": [
+    "$(4;1)$",
+    "$(0;5{,}5)$",
+    "$(4;3{,}5)$",
+    "$(2;3)$"
+   ],
+   "a": 3,
+   "hint": "Tính khoảng cách từ điểm đó đến $A$ và đến $C$, so với 5.",
+   "steps": [
+    "$(2;3)$: cách $A$ và cách $C$ đều bằng $\\sqrt{4+9}=\\sqrt{13}\\approx3{,}6\\lt5$.",
+    "$(4;3{,}5)$ cách $A$ hơn 5,3. $(4;1)$ cách $C$ bằng $\\sqrt{41}\\gt5$. $(0;5{,}5)$ cách $A$ 5,5. Chọn **D**."
+   ],
+   "alt": "Điểm phải thoả mãn đồng thời cả hai bất phương trình."
+  },
+  {
+   "id": "vact-t1-3-tn23",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "OX3",
+   "tenDang": "Điểm cách đều ba trạm",
+   "mang": "Toạ độ Oxy",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    22,
+    24
+   ],
+   "chung": "Trên bản đồ có hệ trục $Oxy$ (đơn vị: km), ba trạm cứu hộ đặt tại $A(0;0)$, $B(8;0)$ và $C(0;6)$. Mỗi trạm phục vụ trong bán kính 5 km.",
+   "q": "Người ta đặt một kho thuốc cách đều ba trạm. Toạ độ của kho thuốc là",
+   "o": [
+    "$(3;4)$",
+    "$\\left(\\dfrac83;2\\right)$",
+    "$(4;3)$",
+    "$\\left(2;2\\right)$"
+   ],
+   "a": 2,
+   "hint": "Tam giác $ABC$ vuông tại $A$.",
+   "steps": [
+    "Điểm cách đều ba đỉnh của tam giác vuông là trung điểm cạnh huyền.",
+    "Trung điểm của $BC$: $\\left(\\dfrac{8+0}2;\\dfrac{0+6}2\\right)=(4;3)$. Chọn **C**."
+   ],
+   "alt": "$\\left(\\dfrac83;2\\right)$ là trọng tâm tam giác, không cách đều ba đỉnh."
+  },
+  {
+   "id": "vact-t1-3-tn24",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "OX3",
+   "tenDang": "Đoạn đường nằm ngoài vùng phục vụ",
+   "mang": "Toạ độ Oxy",
+   "muc": 3,
+   "thucTe": true,
+   "nhom": [
+    22,
+    24
+   ],
+   "chung": "Trên bản đồ có hệ trục $Oxy$ (đơn vị: km), ba trạm cứu hộ đặt tại $A(0;0)$, $B(8;0)$ và $C(0;6)$. Mỗi trạm phục vụ trong bán kính 5 km.",
+   "q": "Một con đường thẳng nối $B$ với $C$. Phần đường từ $B$ đến $C$ không thuộc vùng phục vụ của trạm $A$ dài tổng cộng bao nhiêu ki-lô-mét?",
+   "o": [
+    "3,6",
+    "7,2",
+    "5",
+    "2,8"
+   ],
+   "a": 1,
+   "hint": "Tính độ dài dây cung mà đường thẳng $BC$ cắt đường tròn tâm $A$ bán kính 5.",
+   "steps": [
+    "$BC=10$, khoảng cách từ $A$ đến $BC$: $\\dfrac{6\\cdot8}{10}=4{,}8$.",
+    "Dây cung: $2\\sqrt{25-4{,}8^2}=2\\cdot1{,}4=2{,}8$ (km).",
+    "Chân đường vuông góc cách $C$ là $\\dfrac{36}{10}=3{,}6\\gt1{,}4$ nên dây cung nằm trọn trong đoạn $BC$.",
+    "Phần không được phục vụ: $10-2{,}8=7{,}2$ (km). Chọn **B**."
+   ],
+   "alt": "2,8 km là phần đường được trạm $A$ phục vụ. Đọc kĩ câu hỏi."
+  },
+  {
+   "id": "vact-t1-3-tn25",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "HK3",
+   "tenDang": "Chiều cao của hình chóp cụt đều từ cạnh bên",
+   "mang": "Hình học không gian",
+   "muc": 1,
+   "thucTe": true,
+   "nhom": [
+    25,
+    27
+   ],
+   "chung": "Một chậu cây có dạng hình chóp cụt tứ giác đều: đáy nhỏ là hình vuông cạnh 2 dm đặt trên mặt đất, miệng chậu là hình vuông cạnh 4 dm, mỗi cạnh bên dài $3$ dm (bỏ qua độ dày).",
+   "q": "Chiều cao của chậu bằng",
+   "o": [
+    "$\\sqrt5$ dm",
+    "$3$ dm",
+    "$\\sqrt7$ dm",
+    "$2\\sqrt2$ dm"
+   ],
+   "a": 2,
+   "hint": "Chiếu một cạnh bên xuống mặt đất.",
+   "steps": [
+    "Nửa đường chéo hai đáy: $\\sqrt2$ và $2\\sqrt2$. Hình chiếu của cạnh bên trên mặt đất dài $2\\sqrt2-\\sqrt2=\\sqrt2$.",
+    "Chiều cao: $\\sqrt{3^2-2}=\\sqrt7$ (dm). Chọn **C**."
+   ],
+   "alt": "$2\\sqrt2$ là chiều cao của mỗi mặt bên hình thang: $\\sqrt{9-1}=2\\sqrt2$."
+  },
+  {
+   "id": "vact-t1-3-tn26",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "HK2",
+   "tenDang": "Góc giữa mặt bên của chậu và mặt đất",
+   "mang": "Hình học không gian",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    25,
+    27
+   ],
+   "chung": "Một chậu cây có dạng hình chóp cụt tứ giác đều: đáy nhỏ là hình vuông cạnh 2 dm đặt trên mặt đất, miệng chậu là hình vuông cạnh 4 dm, mỗi cạnh bên dài $3$ dm (bỏ qua độ dày).",
+   "q": "Gọi $\\varphi$ là góc giữa mặt bên của chậu và mặt đất. Giá trị của $\\cos\\varphi$ bằng",
+   "o": [
+    "$\\dfrac13$",
+    "$\\dfrac{\\sqrt2}3$",
+    "$\\dfrac{\\sqrt{14}}4$",
+    "$\\dfrac{\\sqrt2}4$"
+   ],
+   "a": 3,
+   "hint": "Dựng mặt cắt vuông góc với một cạnh đáy, đi qua trung điểm của nó.",
+   "steps": [
+    "Chiều cao mặt bên: $\\sqrt{3^2-1^2}=2\\sqrt2$.",
+    "Hình chiếu của đoạn này trên mặt đất: $\\dfrac{4-2}2=1$.",
+    "$\\cos\\varphi=\\dfrac1{2\\sqrt2}=\\dfrac{\\sqrt2}4$. Chọn **D**."
+   ],
+   "alt": "$\\dfrac{\\sqrt2}3$ là côsin góc giữa cạnh bên và mặt đất."
+  },
+  {
+   "id": "vact-t1-3-tn27",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "HK4",
+   "tenDang": "Lượng đất khi đổ đến nửa chiều cao chậu",
+   "mang": "Hình học không gian",
+   "muc": 3,
+   "thucTe": true,
+   "nhom": [
+    25,
+    27
+   ],
+   "chung": "Một chậu cây có dạng hình chóp cụt tứ giác đều: đáy nhỏ là hình vuông cạnh 2 dm đặt trên mặt đất, miệng chậu là hình vuông cạnh 4 dm, mỗi cạnh bên dài $3$ dm (bỏ qua độ dày).",
+   "q": "Đổ đất vào chậu đến đúng nửa chiều cao. Tỉ số giữa thể tích đất và thể tích chậu bằng",
+   "o": [
+    "$\\dfrac{19}{56}$",
+    "$\\dfrac{37}{56}$",
+    "$\\dfrac12$",
+    "$\\dfrac{9}{28}$"
+   ],
+   "a": 0,
+   "hint": "Mặt đất trong chậu là hình vuông có cạnh bằng trung bình cộng hai cạnh đáy.",
+   "steps": [
+    "Cạnh mặt thoáng: $\\dfrac{2+4}2=3$ (dm).",
+    "Thể tích đất: $\\dfrac13\\cdot\\dfrac h2(4+9+6)=\\dfrac{19h}6$.",
+    "Thể tích chậu: $\\dfrac h3(4+16+8)=\\dfrac{28h}3$.",
+    "Tỉ số: $\\dfrac{19}6\\cdot\\dfrac3{28}=\\dfrac{19}{56}$. Chọn **A**."
+   ],
+   "alt": "Chậu hẹp ở dưới nên nửa chiều cao chứa chưa đến một nửa thể tích."
+  },
+  {
+   "id": "vact-t1-3-tn28",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS8",
+   "tenDang": "Khoảng nghịch biến đọc từ đồ thị đạo hàm",
+   "mang": "Hàm số",
+   "muc": 1,
+   "thucTe": false,
+   "nhom": [
+    28,
+    30
+   ],
+   "chung": "Hàm số $y=f(x)$ có đạo hàm trên $\\mathbb R$ và $f(0)=0$. Đồ thị của hàm số $y=f^\\prime(x)$ là parabol như hình dưới, cắt trục hoành tại $x=1$ và $x=3$.",
+   "chungFig": "<svg viewBox=\"0 0 320 240\" width=\"320\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"22.0\" y1=\"163.9\" x2=\"298.0\" y2=\"163.9\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"68.0\" y1=\"218.0\" x2=\"68.0\" y2=\"22.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M291.0 159.9 L298.0 163.9 L291.0 167.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M64.0 29.0 L68.0 22.0 L72.0 29.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"296.0\" y=\"180.9\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">x</text><text x=\"56.0\" y=\"32.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">y</text><text x=\"59.0\" y=\"178.9\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">O</text><path d=\"M61.1 41.5 L62.8 46.9 L64.5 52.1 L66.2 57.3 L67.9 62.3 L69.6 67.3 L71.3 72.2 L73.0 77.0 L74.7 81.7 L76.5 86.2 L78.2 90.8 L79.9 95.2 L81.6 99.5 L83.3 103.7 L85.0 107.8 L86.7 111.9 L88.4 115.8 L90.1 119.7 L91.8 123.5 L93.5 127.1 L95.2 130.7 L96.9 134.2 L98.6 137.6 L100.3 140.9 L102.0 144.1 L103.7 147.2 L105.5 150.2 L107.2 153.1 L108.9 156.0 L110.6 158.7 L112.3 161.3 L114.0 163.9 L115.7 166.4 L117.4 168.7 L119.1 171.0 L120.8 173.2 L122.5 175.3 L124.2 177.3 L125.9 179.2 L127.6 181.0 L129.3 182.7 L131.0 184.3 L132.7 185.9 L134.5 187.3 L136.2 188.6 L137.9 189.9 L139.6 191.1 L141.3 192.1 L143.0 193.1 L144.7 194.0 L146.4 194.8 L148.1 195.5 L149.8 196.1 L151.5 196.6 L153.2 197.0 L154.9 197.3 L156.6 197.5 L158.3 197.7 L160.0 197.7 L161.7 197.7 L163.5 197.5 L165.2 197.3 L166.9 197.0 L168.6 196.6 L170.3 196.0 L172.0 195.4 L173.7 194.7 L175.4 193.9 L177.1 193.1 L178.8 192.1 L180.5 191.0 L182.2 189.8 L183.9 188.6 L185.6 187.2 L187.3 185.8 L189.0 184.3 L190.7 182.6 L192.4 180.9 L194.2 179.1 L195.9 177.2 L197.6 175.2 L199.3 173.1 L201.0 170.9 L202.7 168.6 L204.4 166.3 L206.1 163.8 L207.8 161.2 L209.5 158.6 L211.2 155.8 L212.9 153.0 L214.6 150.1 L216.3 147.0 L218.0 143.9 L219.7 140.7 L221.4 137.4 L223.2 134.0 L224.9 130.5 L226.6 127.0 L228.3 123.3 L230.0 119.5 L231.7 115.7 L233.4 111.7 L235.1 107.7 L236.8 103.5 L238.5 99.3 L240.2 95.0 L241.9 90.6 L243.6 86.0 L245.3 81.4 L247.0 76.7 L248.7 72.0 L250.4 67.1 L252.2 62.1 L253.9 57.0 L255.6 51.9 L257.3 46.6 L259.0 41.3 L260.7 35.8 L262.4 30.3 L264.1 24.7\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"114.0\" y1=\"160.9\" x2=\"114.0\" y2=\"166.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"114.0\" y=\"180.9\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"206.0\" y1=\"160.9\" x2=\"206.0\" y2=\"166.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"206.0\" y=\"180.9\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><line x1=\"65.0\" y1=\"62.6\" x2=\"71.0\" y2=\"62.6\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"61.0\" y=\"67.6\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"160.0\" y=\"86.2\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">y = f ′(x)</text></svg>",
+   "chungFigAlt": "Đồ thị hàm số y = f′(x) là parabol bề lõm quay lên, cắt trục hoành tại x = 1 và x = 3, cắt trục tung tại 3.",
+   "q": "Hàm số $y=f(x)$ nghịch biến trên khoảng nào dưới đây?",
+   "o": [
+    "$(0;1)$",
+    "$(2;+\\infty)$",
+    "$(1;3)$",
+    "$(-\\infty;2)$"
+   ],
+   "a": 2,
+   "hint": "Tìm khoảng mà đồ thị của $f^\\prime$ nằm dưới trục hoành.",
+   "steps": [
+    "Đồ thị $y=f^\\prime(x)$ nằm dưới trục hoành khi $1\\lt x\\lt3$.",
+    "Vậy $f$ nghịch biến trên $(1;3)$. Chọn **C**."
+   ],
+   "alt": "$(-\\infty;2)$ là khoảng mà $f^\\prime$ giảm, không phải $f$ giảm."
+  },
+  {
+   "id": "vact-t1-3-tn29",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS2",
+   "tenDang": "Điểm cực đại của hàm hợp đọc từ đồ thị đạo hàm",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    28,
+    30
+   ],
+   "chung": "Hàm số $y=f(x)$ có đạo hàm trên $\\mathbb R$ và $f(0)=0$. Đồ thị của hàm số $y=f^\\prime(x)$ là parabol như hình dưới, cắt trục hoành tại $x=1$ và $x=3$.",
+   "chungFig": "<svg viewBox=\"0 0 320 240\" width=\"320\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"22.0\" y1=\"163.9\" x2=\"298.0\" y2=\"163.9\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"68.0\" y1=\"218.0\" x2=\"68.0\" y2=\"22.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M291.0 159.9 L298.0 163.9 L291.0 167.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M64.0 29.0 L68.0 22.0 L72.0 29.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"296.0\" y=\"180.9\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">x</text><text x=\"56.0\" y=\"32.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">y</text><text x=\"59.0\" y=\"178.9\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">O</text><path d=\"M61.1 41.5 L62.8 46.9 L64.5 52.1 L66.2 57.3 L67.9 62.3 L69.6 67.3 L71.3 72.2 L73.0 77.0 L74.7 81.7 L76.5 86.2 L78.2 90.8 L79.9 95.2 L81.6 99.5 L83.3 103.7 L85.0 107.8 L86.7 111.9 L88.4 115.8 L90.1 119.7 L91.8 123.5 L93.5 127.1 L95.2 130.7 L96.9 134.2 L98.6 137.6 L100.3 140.9 L102.0 144.1 L103.7 147.2 L105.5 150.2 L107.2 153.1 L108.9 156.0 L110.6 158.7 L112.3 161.3 L114.0 163.9 L115.7 166.4 L117.4 168.7 L119.1 171.0 L120.8 173.2 L122.5 175.3 L124.2 177.3 L125.9 179.2 L127.6 181.0 L129.3 182.7 L131.0 184.3 L132.7 185.9 L134.5 187.3 L136.2 188.6 L137.9 189.9 L139.6 191.1 L141.3 192.1 L143.0 193.1 L144.7 194.0 L146.4 194.8 L148.1 195.5 L149.8 196.1 L151.5 196.6 L153.2 197.0 L154.9 197.3 L156.6 197.5 L158.3 197.7 L160.0 197.7 L161.7 197.7 L163.5 197.5 L165.2 197.3 L166.9 197.0 L168.6 196.6 L170.3 196.0 L172.0 195.4 L173.7 194.7 L175.4 193.9 L177.1 193.1 L178.8 192.1 L180.5 191.0 L182.2 189.8 L183.9 188.6 L185.6 187.2 L187.3 185.8 L189.0 184.3 L190.7 182.6 L192.4 180.9 L194.2 179.1 L195.9 177.2 L197.6 175.2 L199.3 173.1 L201.0 170.9 L202.7 168.6 L204.4 166.3 L206.1 163.8 L207.8 161.2 L209.5 158.6 L211.2 155.8 L212.9 153.0 L214.6 150.1 L216.3 147.0 L218.0 143.9 L219.7 140.7 L221.4 137.4 L223.2 134.0 L224.9 130.5 L226.6 127.0 L228.3 123.3 L230.0 119.5 L231.7 115.7 L233.4 111.7 L235.1 107.7 L236.8 103.5 L238.5 99.3 L240.2 95.0 L241.9 90.6 L243.6 86.0 L245.3 81.4 L247.0 76.7 L248.7 72.0 L250.4 67.1 L252.2 62.1 L253.9 57.0 L255.6 51.9 L257.3 46.6 L259.0 41.3 L260.7 35.8 L262.4 30.3 L264.1 24.7\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"114.0\" y1=\"160.9\" x2=\"114.0\" y2=\"166.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"114.0\" y=\"180.9\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"206.0\" y1=\"160.9\" x2=\"206.0\" y2=\"166.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"206.0\" y=\"180.9\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><line x1=\"65.0\" y1=\"62.6\" x2=\"71.0\" y2=\"62.6\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"61.0\" y=\"67.6\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"160.0\" y=\"86.2\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">y = f ′(x)</text></svg>",
+   "chungFigAlt": "Đồ thị hàm số y = f′(x) là parabol bề lõm quay lên, cắt trục hoành tại x = 1 và x = 3, cắt trục tung tại 3.",
+   "q": "Hàm số $y=f(2x-1)$ đạt cực đại tại",
+   "o": [
+    "$x=1$",
+    "$x=2$",
+    "$x=0$",
+    "$x=3$"
+   ],
+   "a": 0,
+   "hint": "$y^\\prime=2f^\\prime(2x-1)$.",
+   "steps": [
+    "$y^\\prime=0\\iff2x-1=1$ hoặc $2x-1=3\\iff x=1$ hoặc $x=2$.",
+    "Khi $x$ tăng qua 1, $2x-1$ tăng qua 1 nên $f^\\prime$ đổi dấu từ dương sang âm: cực đại tại $x=1$. Chọn **A**."
+   ],
+   "alt": "$x=2$ là điểm cực tiểu."
+  },
+  {
+   "id": "vact-t1-3-tn30",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS3",
+   "tenDang": "Giá trị lớn nhất của hàm số tìm từ đồ thị đạo hàm",
+   "mang": "Hàm số",
+   "muc": 3,
+   "thucTe": false,
+   "nhom": [
+    28,
+    30
+   ],
+   "chung": "Hàm số $y=f(x)$ có đạo hàm trên $\\mathbb R$ và $f(0)=0$. Đồ thị của hàm số $y=f^\\prime(x)$ là parabol như hình dưới, cắt trục hoành tại $x=1$ và $x=3$.",
+   "chungFig": "<svg viewBox=\"0 0 320 240\" width=\"320\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"22.0\" y1=\"163.9\" x2=\"298.0\" y2=\"163.9\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"68.0\" y1=\"218.0\" x2=\"68.0\" y2=\"22.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M291.0 159.9 L298.0 163.9 L291.0 167.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M64.0 29.0 L68.0 22.0 L72.0 29.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"296.0\" y=\"180.9\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">x</text><text x=\"56.0\" y=\"32.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">y</text><text x=\"59.0\" y=\"178.9\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">O</text><path d=\"M61.1 41.5 L62.8 46.9 L64.5 52.1 L66.2 57.3 L67.9 62.3 L69.6 67.3 L71.3 72.2 L73.0 77.0 L74.7 81.7 L76.5 86.2 L78.2 90.8 L79.9 95.2 L81.6 99.5 L83.3 103.7 L85.0 107.8 L86.7 111.9 L88.4 115.8 L90.1 119.7 L91.8 123.5 L93.5 127.1 L95.2 130.7 L96.9 134.2 L98.6 137.6 L100.3 140.9 L102.0 144.1 L103.7 147.2 L105.5 150.2 L107.2 153.1 L108.9 156.0 L110.6 158.7 L112.3 161.3 L114.0 163.9 L115.7 166.4 L117.4 168.7 L119.1 171.0 L120.8 173.2 L122.5 175.3 L124.2 177.3 L125.9 179.2 L127.6 181.0 L129.3 182.7 L131.0 184.3 L132.7 185.9 L134.5 187.3 L136.2 188.6 L137.9 189.9 L139.6 191.1 L141.3 192.1 L143.0 193.1 L144.7 194.0 L146.4 194.8 L148.1 195.5 L149.8 196.1 L151.5 196.6 L153.2 197.0 L154.9 197.3 L156.6 197.5 L158.3 197.7 L160.0 197.7 L161.7 197.7 L163.5 197.5 L165.2 197.3 L166.9 197.0 L168.6 196.6 L170.3 196.0 L172.0 195.4 L173.7 194.7 L175.4 193.9 L177.1 193.1 L178.8 192.1 L180.5 191.0 L182.2 189.8 L183.9 188.6 L185.6 187.2 L187.3 185.8 L189.0 184.3 L190.7 182.6 L192.4 180.9 L194.2 179.1 L195.9 177.2 L197.6 175.2 L199.3 173.1 L201.0 170.9 L202.7 168.6 L204.4 166.3 L206.1 163.8 L207.8 161.2 L209.5 158.6 L211.2 155.8 L212.9 153.0 L214.6 150.1 L216.3 147.0 L218.0 143.9 L219.7 140.7 L221.4 137.4 L223.2 134.0 L224.9 130.5 L226.6 127.0 L228.3 123.3 L230.0 119.5 L231.7 115.7 L233.4 111.7 L235.1 107.7 L236.8 103.5 L238.5 99.3 L240.2 95.0 L241.9 90.6 L243.6 86.0 L245.3 81.4 L247.0 76.7 L248.7 72.0 L250.4 67.1 L252.2 62.1 L253.9 57.0 L255.6 51.9 L257.3 46.6 L259.0 41.3 L260.7 35.8 L262.4 30.3 L264.1 24.7\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"114.0\" y1=\"160.9\" x2=\"114.0\" y2=\"166.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"114.0\" y=\"180.9\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"206.0\" y1=\"160.9\" x2=\"206.0\" y2=\"166.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"206.0\" y=\"180.9\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><line x1=\"65.0\" y1=\"62.6\" x2=\"71.0\" y2=\"62.6\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"61.0\" y=\"67.6\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"160.0\" y=\"86.2\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">y = f ′(x)</text></svg>",
+   "chungFigAlt": "Đồ thị hàm số y = f′(x) là parabol bề lõm quay lên, cắt trục hoành tại x = 1 và x = 3, cắt trục tung tại 3.",
+   "q": "Biết parabol cắt trục tung tại điểm có tung độ bằng 3. Giá trị lớn nhất của $f(x)$ trên đoạn $[0;3]$ bằng",
+   "o": [
+    "0",
+    "$\\dfrac23$",
+    "$\\dfrac43$",
+    "3"
+   ],
+   "a": 2,
+   "hint": "Viết công thức của $f^\\prime(x)$ rồi lấy nguyên hàm.",
+   "steps": [
+    "$f^\\prime(x)=k(x-1)(x-3)$, $f^\\prime(0)=3k=3\\iff k=1$.",
+    "$f(x)=\\dfrac{x^3}3-2x^2+3x$ (vì $f(0)=0$).",
+    "Trên $[0;3]$: $f(0)=0$, $f(1)=\\dfrac43$, $f(3)=0$. Giá trị lớn nhất bằng $\\dfrac43$. Chọn **C**."
+   ],
+   "alt": "$f(1)$ bằng diện tích phần nằm giữa đồ thị $f^\\prime$ và trục hoành trên $[0;1]$."
+  }
+ ]
+}

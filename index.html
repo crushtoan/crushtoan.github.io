@@ -27,7 +27,7 @@ NHA.gz = (kieu, b) => new Response(new Blob([b]).stream().pipeThrough(kieu));
 NHA.goi = async () => {
   try{
     const o = {}, ls = localStorage, vao = Object.keys(ls).some(k=>/^sb-.*-auth-token$/.test(k));
-    for(const k of ['hist','tl','bai','may','lop','nick','liked','asked','duelBest','duelDone','duelGrade','insHide','phay','soTay','soTayAi','ngonNgu']){ const v = ls.getItem('ocb_'+k); if(v && v!=='null') o['ocb_'+k] = JSON.parse(v); }
+    for(const k of ['hist','tl','bai','may','lop','nick','thich','maThich','asked','duelBest','duelDone','duelGrade','insHide','phay','soTay','soTayAi','ngonNgu']){ const v = ls.getItem('ocb_'+k); if(v && v!=='null') o['ocb_'+k] = JSON.parse(v); }
     for(const k of ['tdc_seen','tdc_day']){ const v = ls.getItem(k); if(v) o[k] = v; }
     if(vao){ delete o.ocb_may; if(o.ocb_hist) o.ocb_hist = o.ocb_hist.filter(h=>!h.sync); }
     if(!Object.keys(o).length) return '';
@@ -74,7 +74,7 @@ NHA.nhan = async s => {
 <script>
 /* Ngôn ngữ của web. Mặc định luôn là tiếng Việt, chỉ đổi khi em tự chọn (nút quả địa cầu), không dò theo máy. Đề thi, lời giải giữ tiếng Việt.
    Chọn tiếng khác thì mới tải ngon-ngu/dich.js và bảng dịch. Sửa tệp trong ngon-ngu/ thì tăng NGON_NGU_BAN. */
-const NGON_NGU_BAN = 4, TIENG = {vi:'Tiếng Việt', en:'English', fr:'Français', ja:'日本語', zh:'中文', ko:'한국어'};
+const NGON_NGU_BAN = 6, TIENG = {vi:'Tiếng Việt', en:'English', fr:'Français', ja:'日本語', zh:'中文', ko:'한국어'};
 const NGON_NGU = (()=>{ try{ const n = JSON.parse(localStorage.getItem('ocb_ngonNgu')); return Object.hasOwn(TIENG, n) ? n : 'vi'; }catch(e){ return 'vi'; } })();
 if(NGON_NGU!=='vi'){
   const h = document.documentElement, s = document.createElement('script');
@@ -204,7 +204,7 @@ h2{font-size:19px;margin:0 0 8px;line-height:1.25}
 .tfb button[aria-pressed=true].f{background:var(--bad);border-color:var(--bad);color:#fff}
 input.sa{width:100%;font-size:20px;font-weight:700;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);text-align:center;letter-spacing:.04em}
 input.sa:focus{border-color:var(--pri);outline:none}
-.sarow{display:flex;gap:8px}.sarow .btn{flex:none;min-width:52px;font-size:20px}
+.sarow{display:flex;gap:8px}.sarow .btn{flex:none;min-width:52px;font-size:20px}.sarow.kihieu:has([data-tnk="√"]){flex-wrap:wrap}.sarow.kihieu:has([data-tnk="√"]) input{flex:1 0 100%}
 .qfig{margin:0 0 14px;overflow-x:auto;text-align:center}.qfig svg{max-width:100%;height:auto}
 .qtb{border-collapse:collapse;margin:0 auto;font-size:15px}.qtb th,.qtb td{border:1px solid var(--line);padding:6px 10px;text-align:center;white-space:nowrap}.qtb th{background:var(--bg);font-weight:600}
 .chung{border-left:4px solid var(--pri);background:var(--bg);border-radius:0 12px 12px 0;padding:10px 14px;margin:0 0 14px;font-size:16px;line-height:1.6}.chung .meta{font-weight:700;margin-bottom:2px}.chung .qfig{margin:10px 0 0}
@@ -337,11 +337,16 @@ input.mmi{width:100%;box-sizing:border-box;margin-top:12px;padding:12px;border:2
 .sub .it{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .sub .it:first-of-type{margin-top:10px}
 .sub .it.off .nm{color:var(--mut)}
-.sub .it .btn{flex:none}
+.sub .it>.btn,.sub .it>.tag{flex:none}
 .sub .it.co-them{flex-wrap:wrap}.sub .it.co-them>div{flex:1 1 0;min-width:0}.sub .it .btn.them{flex:1 0 100%}
 .sub .it[hidden],.loc [hidden]{display:none}
 .loc{margin:12px 0 2px}.loc select{display:block;width:100%;min-height:48px;padding:0 14px;border:2px solid var(--pri);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-weight:600}.loc input{display:block;width:100%;min-height:46px;margin-bottom:10px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font-size:16px}
 .loc .chips{flex-wrap:wrap}.loc .chip{min-height:44px;padding:0 14px}.loc .kq{margin:8px 0 0}.loc .btn{margin-top:8px}
+.hai{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 14px}
+.chon{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 10px 22px;border-radius:14px;text-align:center;color:var(--ink);box-shadow:var(--sh)}.chon.ct{background:var(--accsoft)}.chon.tl{background:var(--soft)}
+.chon .ci{font-size:36px;line-height:1}.chon .nm{flex:1;font-size:18px;line-height:1.3}.ctag{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.chon .tag:not([style]){background:var(--card)}
+.hai-tab{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:560px;margin:0 0 14px;padding:4px;border-radius:14px;background:var(--card);box-shadow:var(--sh)}.hai-tab button{min-height:46px;padding:4px 8px;border-radius:11px;font-weight:700;font-size:15px;line-height:1.25;color:var(--mut)}.hai-tab [aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
+.de-o{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin-top:12px}.de-o button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;border-radius:12px;background:var(--soft);color:var(--pri)}.de-o b{font-size:20px;line-height:1.1}.de-o span{font-size:12.5px;font-weight:700}.de-o .roi{background:var(--oksoft);color:var(--ok)}
 .fold{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:left;margin-bottom:10px}
 .fold .fi{font-size:26px;line-height:1;flex:none}.fold .ft{flex:1}.fold .ft span{display:block}
 .fold .tag{flex:none}.fold .fa{flex:none;font-size:22px;line-height:1;color:var(--mut)}
@@ -524,7 +529,6 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:0;left:12px;right:12p
 .pc-side [data-ins]:empty{display:none}
 .loi{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0}
 .loi .card{padding:16px 18px;display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:14px;align-items:center}.loi .bt{margin:0;grid-row:1/3}.loi .nm{align-self:end}.loi .meta{align-self:start}.loi .rong{grid-column:span 2}
-#v-feed>.sample{grid-column:1/-1;margin:0}
 /* kỳ thi */
 .cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:28px}
 .cat{padding:26px 16px 22px}
@@ -585,7 +589,7 @@ body.exam-mode main{padding-top:20px}
 @media (min-width:1000px) and (hover:hover){
 .btn:not(:disabled):hover{filter:brightness(1.07)}
 .btn.plain:hover,.ib:hover,.chip[aria-pressed=false]:hover,.post .acts button:hover{background:var(--soft)}
-.opt:not(:disabled):hover,.fold:hover,.loi .card:hover,.lienhe a:hover,.qnav button:hover{box-shadow:0 0 0 2px var(--pri)}
+.opt:not(:disabled):hover,.fold:hover,.chon:hover,.de-o button:hover,.loi .card:hover,.lienhe a:hover,.qnav button:hover{box-shadow:0 0 0 2px var(--pri)}
 nav.tabs button:hover{color:var(--pri)}.rq[data-ask]:hover .q,.st:hover .nm{color:var(--pri)}
 }
 </style>
@@ -719,6 +723,51 @@ for(const [id, grade, color, title, sub, diemTL, n=18, cua] of [
  ['ct12-ltt-2425', 12, '#15803d', 'CK1 Toán 12 – Chuyên Lê Thánh Tông 2024–2025', 'Đề chính thức, mã 135 · THPT chuyên Lê Thánh Tông, Đà Nẵng', 2, 22],
  ['ct12-cva-2425', 12, '#b45309', 'CK1 Toán 12 – THPT Chu Văn An 2024–2025', 'Đề chính thức, mã 001 · THPT Chu Văn An, Đà Nẵng', 3],
 ]) EXAMS.push({id, kind:'ck', grade, ki:1, color, title, sub, min:90, n, bo:'ct', diemTL, cua, file:`/de/${id}.json`, qs:[]});
+/* Đề giữa kì 1 chính thức. Mỗi dòng: id, loại, khối, màu, tên đề, dòng phụ, số phút, số câu máy chấm, điểm tự luận, rồi mã đề chính nếu là nút "Luyện thêm". */
+for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
+ ['gk1-11-pct-2627', 'gk', 11, '#0369a1', 'GK1 Toán 11 – THPT Phan Châu Trinh 2026–2027', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 60, 15, 3],
+ ['gk1-11-tp-2627', 'gk', 11, '#0f766e', 'GK1 Toán 11 – THPT Trần Phú 2026–2027', 'Đề chính thức, mã 502 · THPT Trần Phú, Đà Nẵng', 90, 18, 3],
+ ['gk1-11-nt-2526', 'gk', 11, '#0e7490', 'GK1 Toán 11 – THPT Nguyễn Trãi (Hội An) 2025–2026', 'Đề chính thức, mã 101 · THPT Nguyễn Trãi, Hội An, Đà Nẵng', 90, 18, 3],
+ ['gk1-11-qs-2526', 'gk', 11, '#7c3aed', 'GK1 Toán 11 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
+ ['gk1-11-lttr-2526', 'gk', 11, '#b45309', 'GK1 Toán 11 – THPT Lý Tự Trọng 2025–2026', 'Đề chính thức, mã 101 · THPT Lý Tự Trọng, Đà Nẵng', 90, 18, 3],
+ ['gk1-11-pbc-2526', 'gk', 11, '#be123c', 'GK1 Toán 11 – THPT Phan Bội Châu 2025–2026', 'Đề chính thức, mã 0101 · THPT Phan Bội Châu, Đà Nẵng', 60, 12, 3],
+ ['gk1-11-hva-2425', 'gk', 11, '#15803d', 'GK1 Toán 11 – THPT Hòa Vang 2024–2025', 'Đề chính thức, mã 104 · THPT Hòa Vang, Đà Nẵng', 90, 16, 3],
+ ['gk1-11-qs-2425', 'gk', 11, '#be123c', 'GK1 Toán 11 – THPT Quế Sơn 2024–2025', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng (Quảng Nam cũ)', 90, 35, 3],
+ ['gk1-11-hv-2425', 'gk', 11, '#7c3aed', 'GK1 Toán 11 – THPT Hùng Vương 2024–2025', 'Đề chính thức, mã 111 · THPT Hùng Vương, Đà Nẵng (Quảng Nam cũ)', 90, 35, 3],
+ ['gk1-11-htk-2425', 'gk', 11, '#b45309', 'GK1 Toán 11 – THPT Huỳnh Thúc Kháng 2024–2025', 'Đề chính thức, mã 101 · THPT Huỳnh Thúc Kháng, Đà Nẵng (Quảng Nam cũ)', 60, 12, 3],
+ ['gk1-12-lqd-2627', 'gk', 12, '#6d28d9', 'GK1 Toán 12 – THPT chuyên Lê Quý Đôn 2026–2027', 'Đề chính thức, mã 123 · THPT chuyên Lê Quý Đôn, Đà Nẵng', 90, 18, 3],
+ ['gk1-12-pct-2627', 'gk', 12, '#b91c1c', 'GK1 Toán 12 – THPT Phan Châu Trinh 2026–2027', 'Đề chính thức, mã 004 · THPT Phan Châu Trinh, Đà Nẵng', 60, 17, 1.5],
+ ['gk1-12-hva-2627', 'gk', 12, '#15803d', 'GK1 Toán 12 – THPT Hòa Vang 2026–2027', 'Đề chính thức, mã 104 · THPT Hòa Vang, Đà Nẵng', 90, 18, 3],
+ ['gk1-12-nk-2627', 'gk', 12, '#a21caf', 'GK1 Toán 12 – THCS và THPT Nguyễn Khuyến 2026–2027', 'Đề chính thức, mã 079 · THCS và THPT Nguyễn Khuyến, Đà Nẵng', 90, 18, 3],
+ ['gk1-12-nvt-2627', 'gk', 12, '#0369a1', 'GK1 Toán 12 – THPT Nguyễn Văn Thoại 2026–2027', 'Đề chính thức, mã 104 · THPT Nguyễn Văn Thoại, Đà Nẵng', 90, 18, 3],
+ ['gk1-12-cle-2627', 'gk', 12, '#b45309', 'GK1 Toán 12 – THPT Cẩm Lệ 2026–2027', 'Đề chính thức, mã 0439 · THPT Cẩm Lệ, Đà Nẵng', 90, 18, 3],
+ ['gk1-12-ttt-2526', 'gk', 12, '#15803d', 'GK1 Toán 12 – THPT Tôn Thất Tùng 2025–2026', 'Đề chính thức, mã 101 · THPT Tôn Thất Tùng, Đà Nẵng', 90, 18, 3],
+ ['gk1-12-qs-2526', 'gk', 12, '#b45309', 'GK1 Toán 12 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
+ ['gk1-12-nt-2526', 'gk', 12, '#7c3aed', 'GK1 Toán 12 – THPT Nguyễn Trãi (Hội An) 2025–2026', 'Đề chính thức, mã 1101 · THPT Nguyễn Trãi (Hội An), Đà Nẵng', 90, 18, 3],
+ ['gk1-12-nth-2526', 'gk', 12, '#be185d', 'GK1 Toán 12 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
+ ['gk1-12-ltr-2526', 'gk', 12, '#0e7490', 'GK1 Toán 12 – THPT Lý Tự Trọng 2025–2026', 'Đề chính thức, mã 101 · THPT Lý Tự Trọng, Đà Nẵng', 90, 18, 3],
+ ['gk1-12-htk-2425', 'gk', 12, '#0f766e', 'GK1 Toán 12 – THPT Huỳnh Thúc Kháng 2024–2025', 'Đề chính thức, mã 101 · THPT Huỳnh Thúc Kháng, Đà Nẵng (Quảng Nam cũ)', 90, 32, 0],
+ ['gk1-12-hva-2425', 'gk', 12, '#b45309', 'GK1 Toán 12 – THPT Hòa Vang 2024–2025', 'Đề chính thức · THPT Hòa Vang, Đà Nẵng', 90, 22, 0],
+ ['gk1-12-qs-2425', 'gk', 12, '#1d4ed8', 'GK1 Toán 12 – THPT Quế Sơn 2024–2025', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng (Quảng Nam cũ)', 90, 22, 0],
+ ['gk1-12-hv-2425', 'gk', 12, '#7c3aed', 'GK1 Toán 12 – THPT Hùng Vương 2024–2025', 'Đề chính thức, mã 121 · THPT Hùng Vương, Đà Nẵng (Quảng Nam cũ)', 90, 32, 0],
+ ['gk1-10-lqd-2627', 'gk', 10, '#b91c1c', 'GK1 Toán 10 – Chuyên Lê Quý Đôn 2026–2027', 'Đề chính thức, mã 104 · THPT chuyên Lê Quý Đôn, Đà Nẵng', 90, 18, 3],
+ ['gk1-10-pct-2627', 'gk', 10, '#7c3aed', 'GK1 Toán 10 – THPT Phan Châu Trinh 2026–2027', 'Đề chính thức, mã 357 · THPT Phan Châu Trinh, Đà Nẵng', 60, 15, 3],
+ ['gk1-10-tp-2627', 'gk', 10, '#0f766e', 'GK1 Toán 10 – THPT Trần Phú 2026–2027', 'Đề chính thức, mã 930 · THPT Trần Phú, Đà Nẵng', 90, 18, 3],
+ ['gk1-10-hva-2627', 'gk', 10, '#b45309', 'GK1 Toán 10 – THPT Hòa Vang 2026–2027', 'Đề chính thức, mã 246 · THPT Hòa Vang, Đà Nẵng', 90, 18, 3],
+ ['gk1-10-pct-2526', 'gk', 10, '#7c3aed', 'GK1 Toán 10 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 60, 13, 3],
+ ['gk1-10-hva-2526', 'gk', 10, '#b45309', 'GK1 Toán 10 – THPT Hòa Vang 2025–2026', 'Đề chính thức, mã 104 · THPT Hòa Vang, Đà Nẵng', 90, 18, 3],
+ ['gk1-10-ttt-2526', 'gk', 10, '#9333ea', 'GK1 Toán 10 – THPT Tôn Thất Tùng 2025–2026', 'Đề chính thức, mã 101 · THPT Tôn Thất Tùng, Đà Nẵng', 90, 18, 3],
+ ['gk1-10-nt-2526', 'gk', 10, '#a16207', 'GK1 Toán 10 – THPT Nguyễn Trãi 2025–2026', 'Đề chính thức, mã 1001 · THPT Nguyễn Trãi, Hội An, Đà Nẵng', 90, 18, 3],
+ ['gk1-10-qs-2526', 'gk', 10, '#0e7490', 'GK1 Toán 10 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
+ ['gk1-10-pbc-2526', 'gk', 10, '#be123c', 'GK1 Toán 10 – THPT Phan Bội Châu 2025–2026', 'Đề chính thức, mã 0101 · THPT Phan Bội Châu, Đà Nẵng', 60, 12, 3],
+ ['gk1-10-ltr-2526', 'gk', 10, '#0369a1', 'GK1 Toán 10 – THPT Lý Tự Trọng 2025–2026', 'Đề chính thức, mã 101 · THPT Lý Tự Trọng, Đà Nẵng', 90, 18, 3],
+ ['gk1-10-ntb-2526', 'gk', 10, '#4d7c0f', 'GK1 Toán 10 – THPT Nguyễn Thái Bình 2025–2026', 'Đề chính thức, mã 101 · THPT Nguyễn Thái Bình, Đà Nẵng', 90, 18, 3],
+ ['gk1-10-hva-2425', 'gk', 10, '#b45309', 'GK1 Toán 10 – THPT Hòa Vang 2024–2025', 'Đề chính thức, mã 123 · THPT Hòa Vang, Đà Nẵng', 90, 16, 3],
+ ['gk1-10-qs-2425', 'gk', 10, '#0e7490', 'GK1 Toán 10 – THPT Quế Sơn 2024–2025', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng (Quảng Nam cũ)', 90, 35, 3],
+ ['gk1-10-hv-2425', 'gk', 10, '#9f1239', 'GK1 Toán 10 – THPT Hùng Vương 2024–2025', 'Đề chính thức, mã 131 · THPT Hùng Vương, Đà Nẵng (Quảng Nam cũ)', 90, 35, 3],
+ ['gk1-10-tcv-2425', 'gk', 10, '#1d4ed8', 'GK1 Toán 10 – THPT Trần Cao Vân 2024–2025', 'Đề chính thức, mã 101 · THPT Trần Cao Vân, Đà Nẵng (Quảng Nam cũ)', 60, 21, 3],
+ ['gk1-10-htk-2425', 'gk', 10, '#c2410c', 'GK1 Toán 10 – THPT Huỳnh Thúc Kháng 2024–2025', 'Đề chính thức, mã 101 · THPT Huỳnh Thúc Kháng, Đà Nẵng (Quảng Nam cũ)', 60, 12, 3],
+]) EXAMS.push({id, kind, grade, ki:1, color, title, sub, min, n, bo:'ct', diemTL, cua, file:`/de/${id}.json`, qs:[]});
 /* 18 đề giữa kì 2, 26 đề cuối kì 2 chính thức. Mỗi dòng: id, loại ('gk' giữa kì, 'ck' cuối kì), khối, màu, tên đề, dòng phụ, số phút, số câu máy chấm, điểm tự luận, rồi mã đề chính nếu là nút "Luyện thêm". */
 for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
  ['gk2-10-pct-2526', 'gk', 10, '#7c3aed', 'GK2 Toán 10 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 60, 13, 3],
@@ -799,7 +848,7 @@ const deHoacGo = id => EXAMS.find(x=>x.id===id) || DE_GO[id];
 [['tn2026-l2','#b45309','Đề chính thức TN THPT 2026 – Lần 2','Đề của Bộ GD&ĐT, mã 0110, thi lại tại điểm thi THPT chuyên Tuyên Quang'],
  ['tn2026','#0f766e','Đề chính thức TN THPT 2026','Đề của Bộ GD&ĐT, mã 0101'],
  ['tn2025','#1d4ed8','Đề chính thức TN THPT 2025','Đề của Bộ GD&ĐT, mã 0101']
-].forEach(([id,color,title,sub])=>EXAMS.push({id, kind:'qg', grade:12, ki:2, color, title, sub, min:90, n:22, file:`/de/${id}.json`, qs:[]}));
+].forEach(([id,color,title,sub])=>EXAMS.push({id, kind:'qg', grade:12, ki:2, color, title, sub, min:90, n:22, ng:'ct', nguon:sub, file:`/de/${id}.json`, qs:[]}));
 /* 5 ngày nghỉ lễ: ôn HK1 và nguyên hàm. Ngày 1–4 không đủ 22 câu, điểm tự quy về thang 10; ngày 5 đúng cấu trúc đề của Bộ. */
 [['nghi-le-1','#1d4ed8','Nghỉ lễ ngày 1 – Khảo sát hàm số','Khảo sát hàm số: dễ mà không dễ',60,14],
  ['nghi-le-2','#0f766e','Nghỉ lễ ngày 2 – Oxyz và thống kê','Vectơ, tọa độ Oxyz và thống kê',60,15],
@@ -815,11 +864,53 @@ const deHoacGo = id => EXAMS.find(x=>x.id===id) || DE_GO[id];
  ['hsa-dm-1','hsa','#b45309','HSA – Dạng mới, đề số 1','Toán học và xử lí số liệu, 50 câu, 75 phút',75,50],
  ['vact-dm-1','vact','#be123c','V-ACT – Dạng mới, đề số 1','Phần Toán học, 30 câu, 40 phút',40,30]
 ].forEach(([id,kind,color,title,sub,min,n])=>EXAMS.push({id, kind, grade:12, ki:2, color, title, sub, min, n, file:`/de/${id}.json`, qs:[]}));
-/* Đề học kì 2 Toán 9 chính thức: bày cả đề trên một trang như đề vào 10, nhưng tự luận do học sinh tự chấm theo thang điểm (tu:1), không nộp ảnh, không tốn lượt AI.
+/* Đề mới mỗi thứ 6 trong tháng 1/2027: mỗi tuần 5 đề TSA, 5 đề HSA, 5 đề V-ACT tự soạn, mã đề là <kì>-t<tuần>-<số>.
+   Tên đề đánh số nối tiếp các đề luyện đã có: TSA, HSA từ số 6, V-ACT từ số 7. Số cuối mỗi dòng dưới là số đề luyện có trước tuần 1.
+   Thêm tuần mới: ghi số tuần vào đầu TUAN_DGNL, chép 15 tệp vào de/, ghi 15 đường dẫn vào ASSETS trong sw.js. */
+const TUAN_DGNL = [1];
+for(const t of TUAN_DGNL) for(const [kind,color,ten,sub,min,n,co] of [
+ ['tsa','#7c3aed','TSA','Tư duy Toán học, 40 câu, 60 phút',60,40,5],
+ ['hsa','#b45309','HSA','Toán học và xử lí số liệu, 50 câu, 75 phút',75,50,5],
+ ['vact','#be123c','V-ACT','Phần Toán học, 30 câu, 40 phút',40,30,6]
+]) for(let i=1;i<=5;i++) EXAMS.push({id:`${kind}-t${t}-${i}`, kind, grade:12, ki:2, color, title:`${ten} – Đề luyện số ${co+(t-1)*5+i}`, sub, min, n, file:`/de/${kind}-t${t}-${i}.json`, qs:[]});
+const deTuan = kind => TUAN_DGNL.flatMap(t=>[1,2,3,4,5].map(i=>({exam:`${kind}-t${t}-${i}`})));
+/* Đề giữa kì, cuối kì Toán 9 chính thức: bày cả đề trên một trang như đề vào 10, nhưng tự luận do học sinh tự chấm theo thang điểm (tu:1), không nộp ảnh, không tốn lượt AI.
    Thêm đề: node scripts/nhap-ts10.mjs <thư mục> --toan9 --chep, rồi dán dòng in ra vào đây.
    [mã, trường, năm học, mã đề, số câu kể cả tự luận, điểm tự luận, 1 nếu thang điểm là của trường, 0 nếu web đề xuất] */
 for(const [id,truong,nam,ma,n,diemTL,cuaTruong] of [
- ['gk2-chuvanan-2526', 'THCS Chu Văn An (phường Thanh Khê)', '2025–2026', 'Đề chính thức 1', 5, 10, 0],
+ ['gk1-hoacuong-2627', 'TH&THCS Hòa Cường', '2026–2027', 'Đề A', 18, 7, 1],
+ ['gk1-kimdong-2627', 'THCS Kim Đồng', '2026–2027', 'Đề A', 14, 7, 0],
+ ['gk1-ledo-2627', 'THCS Lê Độ', '2026–2027', 'Đề B', 12, 7.5, 0],
+ ['gk1-luongthevinh-2627', 'THCS Lương Thế Vinh', '2026–2027', '', 16, 7, 0],
+ ['gk1-nguyentrai-2627', 'THCS Nguyễn Trãi', '2026–2027', 'Đề 1', 17, 7, 0],
+ ['gk1-lethihonggam-2526', 'THCS Lê Thị Hồng Gấm', '2025–2026', 'Đề B', 16, 7, 0],
+ ['gk1-lytutrong-2526', 'THCS Lý Tự Trọng', '2025–2026', '', 17, 7, 1],
+ ['gk1-ngvanlinh-2526', 'THCS Nguyễn Văn Linh', '2025–2026', 'Đề B', 12, 7, 0],
+ ['gk1-phuongdong-2526', 'THCS Phương Đông (Trà Liên)', '2025–2026', '', 17, 7, 1],
+ ['gk1-quethuan-2526', 'THCS Quế Thuận', '2025–2026', '', 17, 7, 1],
+ ['gk1-tranquycap-2526', 'THCS Trần Quý Cáp', '2025–2026', '', 18, 7, 1],
+ ['gk1-ngcongtru-2425', 'THCS Nguyễn Công Trứ', '2024–2025', 'Đề A', 8, 8, 1],
+ ['gk1-nguyendu-2425', 'THCS Nguyễn Du (Bắc Trà My)', '2024–2025', '', 17, 7, 1],
+ ['ck1-dqtrung-2627', 'THCS Đàm Quang Trung', '2026–2027', '', 17, 7, 0],
+ ['ck1-honghinh-2627', 'THCS Hồ Nghinh', '2026–2027', '', 15, 7, 0],
+ ['ck1-kimdong-2627', 'THCS Kim Đồng', '2026–2027', '', 14, 7, 0],
+ ['ck1-myhoa-2627', 'THCS Mỹ Hòa (Đại Lộc)', '2026–2027', 'Đề tham khảo, mã đề A', 17, 7, 1],
+ ['ck1-ndchieu-2627', 'THCS Nguyễn Đình Chiểu', '2026–2027', '', 11, 7, 0],
+ ['ck1-nghonganh-2627', 'THCS Nguyễn Hồng Ánh', '2026–2027', '', 14, 8, 0],
+ ['ck1-chuvanan-2526', 'THCS Chu Văn An', '2025–2026', '', 14, 7, 0],
+ ['ck1-ddtuyen-2526', 'THCS Đỗ Đăng Tuyển', '2025–2026', '', 14, 7, 0],
+ ['ck1-huynhtkhang-2526', 'THCS Huỳnh Thúc Kháng (Tam Anh)', '2025–2026', 'Mã đề 1', 16, 7, 1],
+ ['ck1-lythuongkiet-2526', 'THCS Lý Thường Kiệt', '2025–2026', '', 13, 7, 0],
+ ['ck1-ntminhkhai-2526', 'THCS Nguyễn Thị Minh Khai', '2025–2026', '', 17, 7, 0],
+ ['ck1-tayson-2526', 'THCS Tây Sơn', '2025–2026', '', 14, 7, 0],
+ ['ck1-tranquycap-2526', 'THCS Trần Quý Cáp', '2025–2026', '', 17, 7, 1],
+ ['ck1-kimdong-2425', 'THCS Kim Đồng', '2024–2025', '', 15, 7, 0],
+ ['ck1-luongthevinh-2425', 'THCS Lương Thế Vinh', '2024–2025', '', 16, 7, 1],
+ ['ck1-lytutrong-2425', 'THCS Lý Tự Trọng (Tam Kỳ)', '2024–2025', 'Đề 1', 14, 7, 1],
+ ['ck1-ndchieu-2425', 'THCS Nguyễn Đình Chiểu', '2024–2025', '', 14, 8, 0],
+ ['ck1-ngcongtru-2425', 'THCS Nguyễn Công Trứ', '2024–2025', 'Đề 1', 9, 8, 1],
+ ['ck1-nguyentrai-2425', 'THCS Nguyễn Trãi (Núi Thành)', '2024–2025', 'Mã đề A', 16, 7, 1],
+ ['gk2-chuvanan-2526', 'THCS Chu Văn An (phường Thanh Khê)', '2025–2026', 'Đề 1', 5, 10, 0],
  ['gk2-huynhtkhang-2526', 'THCS Huỳnh Thúc Kháng (phường Thanh Khê)', '2025–2026', 'Đề 1', 13, 8, 0],
  ['gk2-lytutrong-2526', 'THCS Lý Tự Trọng (phường Điện Bàn)', '2025–2026', '', 16, 7, 1],
  ['gk2-nbkhiem-2526', 'THCS Nguyễn Bỉnh Khiêm (phường Hòa Khánh)', '2025–2026', '', 16, 7, 0],
@@ -842,7 +933,7 @@ for(const [id,truong,nam,ma,n,diemTL,cuaTruong] of [
  ['ck2-tranhungdao-2425', 'THCS Trần Hưng Đạo (Đại Lộc)', '2024–2025', 'Mã đề A', 16, 7, 1],
  ['ck2-oiduong-2425', 'THCS Ông Ích Đường (Hòa Vang)', '2024–2025', '', 17, 7, 0],
  ['ck2-ddtuyen-2425', 'THCS Đỗ Đăng Tuyển', '2024–2025', '', 14, 7, 0],
-]) EXAMS.push({id, kind:id.slice(0,2), grade:9, ki:Number(id[2]), color:'#0e7490', title:`${id.slice(0,3).toUpperCase()} Toán 9 – ${truong.replace(/ \(.*/,'')} ${nam}`, loai:cuaTruong?'Thang điểm của trường':'Thang điểm web đề xuất', sub:`Đề chính thức${ma?', '+ma.toLowerCase():''} · ${truong}, Đà Nẵng`, min:90, n, bo:'ct', tu:1, coTN:diemTL<10, diemTL, so:!!cuaTruong, file:`/de/${id}.json`, qs:[]});
+]) EXAMS.push({id, kind:id.slice(0,2), grade:9, ki:Number(id[2]), color:'#0e7490', title:`${id.slice(0,3).toUpperCase()} Toán 9 – ${truong.replace(/ \(.*/,'')} ${nam}`, loai:cuaTruong?'Thang điểm của trường':'Thang điểm web đề xuất', sub:`${/^Đề tham khảo/.test(ma)?ma.replace('Đề tham khảo','Đề tham khảo của trường'):`Đề chính thức${ma?', '+ma[0].toLowerCase()+ma.slice(1):''}`} · ${truong}, Đà Nẵng`, min:90, n, bo:'ct', tu:1, coTN:diemTL<10, diemTL, so:!!cuaTruong, file:`/de/${id}.json`, qs:[]});
 /* Đề vào 10 chính thức: tự luận cả đề, học sinh nộp ảnh bài làm để AI chấm (xem "Đề vào 10" bên dưới). */
 [['2627','2026–2027','#0f766e'],['2526','2025–2026','#7c3aed']].forEach(([nam,ten,color])=>EXAMS.push({id:`ts10-dn-${nam}`, kind:'ts10', grade:10, color, title:`Tuyển sinh 10 Đà Nẵng chính thức năm học ${ten}`, sub:'Đề chính thức môn Toán, tự luận, nộp ảnh cho AI chấm', min:120, n:6, file:`/de/ts10-dn-${nam}.json`, qs:[]}));
 /* Đề vào 10 chính thức các tỉnh khác, đưa vào bằng scripts/nhap-ts10.mjs (in sẵn dòng để dán vào đây).
@@ -973,7 +1064,6 @@ function duelSet(grade, seed){
 /* ---------- Trạng thái ---------- */
 const store = { get(k,d){ try{ const v=localStorage.getItem('ocb_'+k); return v?JSON.parse(v):d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem('ocb_'+k, JSON.stringify(v)); }catch(e){} } };
 let history = store.get('hist', []);
-let liked = store.get('liked', {});
 let filter = 'all';
 let take = null;      // bài đang làm
 let lastRes = null;   // kết quả vừa nộp
@@ -1135,24 +1225,35 @@ const streak = () => { const days = new Set(history.map(h=>new Date(h.at).toDate
   while(days.has(d.toDateString())){ n++; d.setDate(d.getDate()-1); }
   return n; };
 /* ---------- Chọn kỳ thi ---------- */
+/* Mỗi kỳ thi có hai lựa chọn: ct (đề chính thức các năm) và tl (đề tự luyện), mỗi bên là danh sách các nhóm đề.
+   Đề chính thức ĐGNL tự vào đúng chỗ khi đề trong EXAMS có kind ('hsa' | 'vact' | 'tsa'), nguon (chữ sau "Nguồn:"), link (nếu có) và ng:
+   'ct' đơn vị tổ chức công bố, 'mh' đề minh họa do đơn vị tổ chức công bố, 'nho' thí sinh nhớ lại. Đề 'nho' đứng nhóm riêng, không đếm vào đề chính thức.
+   o:1 là nhóm đề đánh số, bày thành ô cho gọn. */
+const nhomCT = kind => [
+  {ng:'ct', t:'Đề thi chính thức', s:'Do đơn vị tổ chức thi công bố'},
+  {ng:'mh', t:'Đề minh họa, tham khảo', s:'Do đơn vị tổ chức thi công bố'},
+  {ng:'nho', t:'Đề thí sinh nhớ lại', s:'Không phải bản do đơn vị tổ chức thi công bố, có thể khác đề thật'}
+].map(x=>({...x, items:EXAMS.filter(e=>e.kind===kind && e.ng===x.ng).map(e=>({exam:e.id}))})).filter(x=>x.items.length);
+const dgnl = (k,t,s,co) => ({k, t, s, ct:nhomCT(k), tl:[
+  {t:'Đề luyện', o:1, items:[...Array.from({length:co},(_,i)=>({exam:(k==='hsa'?'hsa-de':k)+(i+1)})),...deTuan(k)]},
+  {t:'Đề dạng mới', s:'Nhiều kiểu câu ít gặp ở các đề khác', items:[{exam:k+'-dm-1'}]}]});
 const CATS = [
- {k:'thpt', icon:'🎓', t:'Thi THPT', s:'Luyện đề thi tốt nghiệp THPT', subs:[
-   {t:'5 ngày nghỉ lễ cùng Toán', s:'Lớp 12: ôn HK1 và nguyên hàm, câu nào cũng có bẫy', mm:1, items:[1,2,3,4,5].map(k=>({exam:`nghi-le-${k}`}))},
-   {t:'Đề luyện theo cấu trúc BGD', s:'Đủ 3 phần: trắc nghiệm, đúng/sai, trả lời ngắn', items:[{exam:'thpt-de1'},{exam:'thpt-moi-1'},{exam:'thpt-moi-2'}]},
-   {t:'Đề thi chính thức các năm', s:'Đề tốt nghiệp THPT các năm trước', items:[{exam:'tn2026-l2'},{exam:'tn2026'},{exam:'tn2025'},{t:'Đề minh họa của Bộ', m:'90 phút'}]},
-   {t:'Luyện theo chuyên đề', s:'Ôn từng phần hay gặp trong đề thi', items:[{t:'Ứng dụng đạo hàm, khảo sát hàm số'},{t:'Nguyên hàm – tích phân'},{t:'Hình học Oxyz'},{t:'Xác suất – thống kê'}]}
+ {k:'thpt', icon:'🎓', t:'Thi THPT', s:'Luyện đề thi tốt nghiệp THPT', thi:[{
+   ct:[{t:'Đề thi chính thức', s:'Đề tốt nghiệp THPT các năm trước', items:[{exam:'tn2026-l2'},{exam:'tn2026'},{exam:'tn2025'},{t:'Đề minh họa của Bộ', m:'90 phút'}]}],
+   tl:[{t:'Đề luyện theo cấu trúc BGD', s:'Đủ 3 phần: trắc nghiệm, đúng/sai, trả lời ngắn', items:[{exam:'thpt-de1'},{exam:'thpt-moi-1'},{exam:'thpt-moi-2'}]},
+     {t:'Luyện theo chuyên đề', s:'Ôn từng phần hay gặp trong đề thi', items:[{t:'Ứng dụng đạo hàm, khảo sát hàm số'},{t:'Nguyên hàm – tích phân'},{t:'Hình học Oxyz'},{t:'Xác suất – thống kê'}]}]
+  }], them:[{k:'nghi-le', icon:'🔐', t:'5 ngày nghỉ lễ cùng Toán', s:'Lớp 12: ôn HK1 và nguyên hàm, câu nào cũng có bẫy', mm:1, items:[1,2,3,4,5].map(k=>({exam:`nghi-le-${k}`}))}]},
+ {k:'dgnl', icon:'🧠', t:'Thi ĐGNL', s:'Luyện đề Đánh giá năng lực', thi:[
+   dgnl('hsa','HSA – ĐHQG Hà Nội','Phần Toán học và xử lí số liệu',5),
+   dgnl('vact','V-ACT – ĐHQG TP.HCM','Phần Toán học',6),
+   dgnl('tsa','TSA – ĐH Bách khoa Hà Nội','Đánh giá tư duy, phần Toán',5)
  ]},
- {k:'dgnl', icon:'🧠', t:'Thi ĐGNL', s:'Luyện đề Đánh giá năng lực', subs:[
-   {t:'HSA – ĐHQG Hà Nội', s:'Phần Toán học và xử lí số liệu', items:[...[1,2,3,4,5].map(k=>({exam:`hsa-de${k}`})),{exam:'hsa-dm-1'}]},
-   {t:'V-ACT – ĐHQG TP.HCM', s:'Phần Toán học', items:[...[1,2,3,4,5,6].map(k=>({exam:`vact${k}`})),{exam:'vact-dm-1'}]},
-   {t:'TSA – ĐH Bách khoa Hà Nội', s:'Đánh giá tư duy, phần Toán', items:[...[1,2,3,4,5].map(k=>({exam:`tsa${k}`})),{exam:'tsa-dm-1'}]}
- ]},
- {k:'ts10', icon:'💡', t:'Tuyển sinh 10', s:'Luyện đề tuyển sinh lớp 10', subs:[
-   {t:'Đà Nẵng', s:'Em lấy giấy ra trình bày tự luận như thi thật, rồi chụp ảnh lại nộp cho hệ thống chấm tự động nhé', items:[{exam:'ts10-dn-2627'},{exam:'ts10-dn-2526'}]},
-   {t:'Các tỉnh, thành phố khác', s:'Đề chính thức các Sở đã thi. Em chọn năm học rồi chọn tỉnh', items:TS10_TINH.map(x=>({exam:x[0]})), tinh:true},
-   {t:'Trường chuyên', s:'Toán chung và Toán chuyên', items:[{t:'Đề luyện vào lớp 10 chuyên số 1'}]},
-   {t:'Đề chung theo cấu trúc mới', s:'Dùng được cho hầu hết các tỉnh', items:[{t:'Đề luyện tuyển sinh 10 số 1'}]}
- ]},
+ {k:'ts10', icon:'💡', t:'Tuyển sinh 10', s:'Luyện đề tuyển sinh lớp 10', thi:[{
+   ct:[{t:'Đà Nẵng', s:'Em lấy giấy ra trình bày tự luận như thi thật, rồi chụp ảnh lại nộp cho hệ thống chấm tự động nhé', items:[{exam:'ts10-dn-2627'},{exam:'ts10-dn-2526'}]},
+     {t:'Các tỉnh, thành phố khác', s:'Đề chính thức các Sở đã thi. Em chọn năm học rồi chọn tỉnh', items:TS10_TINH.map(x=>({exam:x[0]})), tinh:true}],
+   tl:[{t:'Trường chuyên', s:'Toán chung và Toán chuyên', items:[{t:'Đề luyện vào lớp 10 chuyên số 1'}]},
+     {t:'Đề chung theo cấu trúc mới', s:'Dùng được cho hầu hết các tỉnh', items:[{t:'Đề luyện tuyển sinh 10 số 1'}]}]
+ }]},
  {k:'kt', icon:'📖', t:'Kiểm tra', s:'Kiểm tra định kỳ Toán 9 • 10 • 11 • 12'}
 ];
 /* Kiểm tra định kỳ: Lớp → Học kì → Giữa kì / Cuối kì. Cuối kì chia tiếp thành 2 mục; Giữa kì có đề chính thức thì cũng có mục riêng.
@@ -1164,9 +1265,11 @@ const mucKy = (g,p) => { const ds = deKy(g,p), it = l => l.length ? l.map(e=>({e
   return p.kind==='gk' ? [...(on.length || !ct.length ? [{t:'Đề luyện '+ky, s:'Toán '+g, items:it(on)}] : []), ...(ct.length ? [chinh] : [])] : [
     {t:'Bộ đề phủ dạng thi', s:'Đủ các dạng hay gặp trong đề '+ky, items:it(on)}, chinh]; };
 const catCha = k => k && k.includes('/') ? k.slice(0,k.lastIndexOf('/')) : null;   // lùi một cấp thư mục: 'kt/10/ck1' → 'kt/10'
-let homeCat = null;   // 'thpt', 'kt', 'kt/10', 'kt/10/ck1'…
+let homeCat = null;   // 'thpt', 'thpt/ct', 'dgnl/hsa', 'dgnl/hsa/tl', 'kt', 'kt/10', 'kt/10/ck1'…
 // Địa chỉ từng mục: [chữ sau /?muc=, màn hình, thư mục đề]. Đã gửi link cho học sinh thì đừng đổi chữ. Thêm mục vào CATS thì thêm một dòng.
 const MUC = [['ky-thi','exams',null], ['thpt','exams','thpt'], ['danh-gia-nang-luc','exams','dgnl'], ['tuyen-sinh-10','exams','ts10'], ['kiem-tra','exams','kt'],
+  ...[['thpt','thpt'],['danh-gia-nang-luc','dgnl'],['tuyen-sinh-10','ts10']].flatMap(([m,k])=>{ const c = CATS.find(x=>x.k===k);
+return [...c.thi.flatMap(x=>{ const t = x.k?'/'+x.k:''; return [...(t?[[m+t,'exams',k+t]]:[]), [`${m}${t}/chinh-thuc`,'exams',`${k}${t}/ct`], [`${m}${t}/tu-luyen`,'exams',`${k}${t}/tl`]]; }), ...(c.them||[]).map(x=>[`${m}/${x.k}`,'exams',`${k}/${x.k}`])]; }),
   ...[9,10,11,12].flatMap(g=>[[`kiem-tra/toan-${g}`,'exams',`kt/${g}`], ...KY.map(p=>[`kiem-tra/toan-${g}/${p.kind==='gk'?'giua':'cuoi'}-ki-${p.ki}`,'exams',`kt/${g}/${p.k}`])]),
   ['hoi-crush','chat'], ['ho-so','me'], ['tinh-diem','phay'], ['may-tinh','may'], ['hinh-khong-gian','h3'], ['so-tay','st','viec'], ['so-tay/muc-tieu','st','muc'], ['so-tay/chi-tieu','st','tien'], ['tuyen-sinh-dai-hoc','ts'], ['tu-van-tuyen-sinh','ts'], ['danh-sach-hoc-sinh','class'], ['bao-loi','bao']];
 /* Lời nhắn của Bố iu, Mẹ iu: mỗi tháng một nhóm câu bám theo năm học, mỗi ngày hiện một câu, hết nhóm thì quay lại câu đầu.
@@ -1212,10 +1315,53 @@ function loiNhan(ai, luc=Date.now()){
   return ds[ngay%ds.length];
 }
 const POSTS = [
- {id:'p1', n:'Thầy Minh Hoàng', c:'#2453d8', t:'2 giờ', x:'Bất kể ngày đêm khi cần cứ ib thầy nha, thầy luôn sẵn sàng giúp đỡ em ❤️', l:128, m:14},
- {id:'p2', n:'Bố iu', a:'DAD', c:'#1f8a4c', t:'5 giờ', x:()=>loiNhan('bo'), l:86, m:21},
- {id:'p3', n:'Mẹ iu', a:'MOM', c:'#d13c78', t:'Hôm qua', x:()=>loiNhan('me'), l:203, m:47}
+ {id:'p1', n:'Thầy Minh Hoàng', c:'#2453d8', t:'2 giờ', x:'Bất kể ngày đêm khi cần cứ ib thầy nha, thầy luôn sẵn sàng giúp đỡ em ❤️', m:14},
+ {id:'p2', n:'Bố iu', a:'DAD', c:'#1f8a4c', t:'5 giờ', x:()=>loiNhan('bo'), m:21},
+ {id:'p3', n:'Mẹ iu', a:'MOM', c:'#d13c78', t:'Hôm qua', x:()=>loiNhan('me'), m:47}
 ];
+/* Nút Thích: số hiện ra = số khởi điểm của ngày (101 đến 299, mọi máy giống nhau) + lượt bấm thật trong ngày, lưu ở bảng thich trong Supabase.
+   Sang ngày mới (giờ Việt Nam) thì số khởi điểm đổi và em bấm lại được. Không có mạng thì nhớ trên máy, có mạng gửi sau.
+   thich = {ngay, co:{p1:1} em đang thích, cho:{p1:true} chưa gửi, n:{p1:5} lượt thật của người khác} */
+let thich = store.get('thich', null), lechGio = 0, hoiThich = 0, dangThich = false;
+const ngayVN = () => new Date(Date.now()+lechGio+7*36e5).toISOString().slice(0,10);
+function soDau(id, ngay){ let h = 2166136261; for(const c of ngay+id) h = Math.imul(h^c.charCodeAt(0), 16777619); h ^= h>>>15; h = Math.imul(h, 2246822507); h ^= h>>>13; return 101+(h>>>0)%199; }
+function thichNay(){ if(!thich || thich.ngay!==ngayVN()){ thich = {ngay:ngayVN(), co:{}, cho:{}, n:{}}; hoiThich = 0; } return thich; }
+const soThich = id => { const t = thichNay(); return soDau(id, t.ngay)+(t.n[id]||0)+(t.co[id]?1:0); };
+function veThich(){
+  const t = thichNay();
+  for(const b of document.querySelectorAll('#v-feed [data-like]')){
+    const id = b.dataset.like, the = b.closest('.post');
+    b.classList.toggle('liked', !!t.co[id]); b.setAttribute('aria-pressed', !!t.co[id]);
+    the.querySelector('.so-thich').textContent = '👍 '+soThich(id);
+  }
+}
+function bamThich(id){
+  const t = thichNay(), on = !t.co[id];
+  if(on) t.co[id] = 1; else delete t.co[id];
+  t.cho[id] = on; store.set('thich', t); veThich();
+  clearTimeout(bamThich.h); bamThich.h = setTimeout(guiThich, 600);   // bấm dồn thì chỉ gửi lần cuối
+}
+async function guiThich(){
+  if(!sb || !authReady || dangThich) return;
+  const t = thichNay(), gui = {...t.cho}, ai = user && user.id;
+  if(!Object.keys(gui).length && Date.now()-hoiThich<60e3) return;
+  let ma = store.get('maThich', null); if(!ma){ ma = [...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join(''); store.set('maThich', ma); }
+  dangThich = true; hoiThich = Date.now();
+  try{
+    const {data, error} = await sb.rpc('bam_thich', {ma, hom:t.ngay, doi:gui});
+    if(error) throw new Error(error.message);
+    lechGio = data.luc-Date.now();
+    const m = thichNay();
+    if((user && user.id)!==ai){ hoiThich = 0; return; }   // vừa đổi tài khoản thì hỏi lại
+    for(const id in data.bai){
+      const b = data.bai[id]; m.n[id] = b.n-(b.em?1:0);
+      if(m.cho[id]===gui[id]) delete m.cho[id];
+      if(!(id in m.cho)){ if(b.em) m.co[id] = 1; else delete m.co[id]; }
+    }
+    store.set('thich', m); veThich();
+  }catch(e){ console.warn(e.message); }
+  finally{ dangThich = false; if(!hoiThich || (thich && Object.keys(thich.cho).some(k=>thich.cho[k]!==gui[k]))) setTimeout(guiThich, 600); }
+}
 /* Trang đầu chỉ có các lối vào, không bày từng đề ra đây; đề nằm trong mục Kỳ thi. */
 const navIcon = k => $(`nav.tabs [data-go="${k}"] svg`).outerHTML;
 const LOI = [
@@ -1244,9 +1390,9 @@ function renderFeed(){
     <div class="tip">Muốn đi thi không sai ngu, thì khi học phải nghe Thầy Hoàng giảng và siêng làm BTVN thật cẩn thận</div></div></div>
   <div class="pc-box pc-posts">${POSTS.map(p=>`<div class="card post"><div class="row"><div class="av sm" style="background:${p.c}${p.a?';font-size:10px':''}">${p.a||initials(p.n)}</div><div><div class="nm">${p.n}</div><div class="meta">${p.t}</div></div></div>
     <p>${typeof p.x==='function'?p.x():p.x}</p>
-    <div class="stat"><span>👍 ${p.l+(liked[p.id]?1:0)}</span><span>${p.m} bình luận</span></div>
-    <div class="acts"><button data-like="${p.id}" class="${liked[p.id]?'liked':''}">${ICON.like}Thích</button><button data-soon>${ICON.cmt}Bình luận</button><button data-sharesite>${ICON.share}Chia sẻ</button></div></div>`).join('')}</div>
-  <p class="sample">Các bài đăng trên là bài mẫu để minh hoạ; tính năng đăng bài sắp có.</p>`;
+    <div class="stat"><span class="so-thich"></span><span>${p.m} bình luận</span></div>
+    <div class="acts"><button data-like="${p.id}">${ICON.like}Thích</button><button data-soon>${ICON.cmt}Bình luận</button><button data-sharesite>${ICON.share}Chia sẻ</button></div></div>`).join('')}</div>`;
+  veThich(); guiThich();
   math(v); paintInstall();
 }
 function renderKT(cat){
@@ -1269,7 +1415,7 @@ const khongDau = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerC
 const namDe = e => (e.title.match(/\d{4}–\d{4}$/)||[''])[0];
 const truongDe = e => e.sub.split(' · ').pop();
 const tuTim = s => khongDau(s).split(/[^a-z0-9]+/).filter(Boolean);
-const vietTat = e => tuTim(truongDe(e).split(',')[0].replace(/THCS( và)?|THPT|chuyên|\(.*/g,'')).map(w=>w[0]).join('');
+const vietTat = e => tuTim(truongDe(e).split(',')[0].replace(/TH&THCS|THCS( và)?|THPT|chuyên|\(.*/g,'')).map(w=>w[0]).join('');
 function khopTim(e){
   const co = [...tuTim(e.title+' '+truongDe(e)), vietTat(e)];
   return tuTim(locTim).filter(w=>w!=='truong').every(w=>co.some(x=>x.startsWith(w)));
@@ -1290,27 +1436,53 @@ function locDe(){
   $('#locHet').hidden = !khac;
 }
 /* Đề vào 10 các tỉnh: chọn năm học rồi chọn tỉnh. Mặc định năm mới nhất, đủ các tỉnh. Tỉnh em chọn được nhớ cho lần sau. */
-let tinhNam = '';
+const TINH_DAU = 6;   // chưa chọn tỉnh thì chỉ bày chừng này đề, còn lại nằm sau nút Xem thêm
+let tinhNam = '', tinhHet = false;
 const tinhHtml = () => { const nam = [...new Set(TS10_TINH.map(x=>x[2]))].sort().reverse(); if(!nam.includes(tinhNam)) tinhNam = nam[0];
   return `<div class="loc"><div class="chips" role="group" aria-label="Năm học" style="margin-bottom:10px">${nam.map(n=>`<button class="chip" data-tinhnam="${n}" aria-pressed="${n===tinhNam}">${n}</button>`).join('')}</div><select id="tinhChon" aria-label="Chọn tỉnh, thành phố"></select></div>`; };
+const tinhThem = '<button class="btn ghost block" id="tinhThem" data-tinhhet style="margin-top:8px" hidden></button>';
 function tinhVe(){
   const o = $('#tinhChon'); if(!o) return;
   const co = TS10_TINH.filter(x=>x[2]===tinhNam), chon = co.some(x=>x[1]===store.get('tinh','')) ? store.get('tinh','') : '';
   o.innerHTML = `<option value="">Tất cả tỉnh, thành phố (${co.length} đề)</option>`+co.map(x=>`<option value="${x[1]}">${x[1]}${TINH_CU[x[1]]?` (gồm ${TINH_CU[x[1]]})`:''}</option>`).join('');
   o.value = chon;
-  o.closest('.sub').querySelectorAll('.it').forEach(el=>{ const x = co.find(x=>x[0]===el.dataset.de); el.hidden = !x || !!chon && x[1]!==chon; });
+  o.closest('.sub').querySelectorAll('.it').forEach(el=>{ const x = co.find(x=>x[0]===el.dataset.de); el.hidden = !x || (chon ? x[1]!==chon : !tinhHet && co.indexOf(x)>=TINH_DAU); });
+  const con = chon || tinhHet ? 0 : co.length-TINH_DAU; $('#tinhThem').hidden = con<=0; $('#tinhThem').textContent = `Xem thêm ${con} tỉnh, thành phố`;
   document.querySelectorAll('[data-tinhnam]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.tinhnam===tinhNam));
 }
 document.addEventListener('change', ev => { if(ev.target.id==='tinhChon'){ store.set('tinh', ev.target.value); tinhVe(); } });
-document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-tinhnam]'); if(b){ tinhNam = b.dataset.tinhnam; tinhVe(); } });
+document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-tinhnam]'); if(b){ tinhNam = b.dataset.tinhnam; tinhVe(); } if(ev.target.id==='tinhThem'){ tinhHet = true; tinhVe(); } });
+/* Đề đánh số ("… số 7") bày thành ô: số đề, đã làm thì thêm điểm cao nhất. Tên đầy đủ hiện khi bấm vào. */
+const chuO = items => { const e = EXAMS.find(x=>x.id===items[0].exam); return `${items.length} đề · ${soCau(e)} câu · ${e.min} phút`; };
+function oHtml(items){
+  const ds = items.map(it=>{ const e = EXAMS.find(x=>x.id===it.exam); return {e, so:e.title.match(/\d+$/)[0], b:caoNhatDe(e.id)}; });
+  return `<div class="de-o">${ds.map(({e,so,b})=>`<button data-exam="${e.id}"${b!==null?' class="roi"':''} aria-label="${esc(e.title)}${b!==null?' · Cao nhất '+ghiD(b):''}"><b>${so}</b>${b!==null?`<span>${ghiD(b)}</span>`:''}</button>`).join('')}</div>
+    ${ds.some(x=>x.b!==null)?'<p class="meta" style="margin:10px 0 0">Ô xanh là đề em đã làm, số nhỏ là điểm cao nhất.</p>':''}`;
+}
+/* Trang một kỳ thi: hai nút Đề chính thức các năm, Đề tự luyện; bấm vào mới bày đề. Nhóm có nhiều kỳ thi (ĐGNL) thì cho chọn kỳ thi trước. */
+const demDe = (ds,nho) => ds.filter(s=>(s.ng==='nho')===!!nho).reduce((n,s)=>n+s.items.filter(it=>it.exam).length,0);
+const tenCT = x => !demDe(x.ct) && demDe(x.ct,1) ? 'Đề các năm đã thi' : 'Đề chính thức các năm';   // chỉ có đề nhớ lại thì không gọi là đề chính thức
+function renderThi(cat){
+  const p = homeCat.slice(cat.k.length+1), ma = x => cat.k+(x.k?'/'+x.k:''), nhan = n => `<span class="tag"${n?' style="background:var(--oksoft);color:var(--ok)"':''}>${n?n+' đề':'Sắp có'}</span>`;
+  const hang = (k,icon,x,n) => `<button class="card fold" data-cat="${k}"><span class="fi" aria-hidden="true">${icon}</span><span class="ft"><span class="nm">${x.t}</span><span class="meta">${x.s}</span></span>${nhan(n)}<span class="fa" aria-hidden="true">›</span></button>`;
+  const them = (cat.them||[]).find(x=>x.k===p); if(them){ renderCat({icon:cat.icon, t:cat.t, s:cat.s, subs:[them]}, homeCat); return; }
+  const l = /(^|\/)(ct|tl)$/.test(p) ? p.slice(-2) : '', x = cat.thi.find(x=>ma(x)===(l?catCha(homeCat):homeCat)), dau = {icon:cat.icon, t:x&&x.t||cat.t, s:x&&x.s||cat.s};
+  if(x && l){ renderCat({...dau, subs:x[l],
+    tren:`<div class="hai-tab" role="group" aria-label="Chọn loại đề">${[['ct',tenCT(x).replace('thức các năm','thức')],['tl','Đề tự luyện']].map(([k,t])=>`<button data-cat="${ma(x)}/${k}" aria-pressed="${k===l}">${t}</button>`).join('')}</div>${x[l].length?'':`<div class="card" style="text-align:center"><p class="muted" style="margin:6px 0 12px">Chưa có đề chính thức của kỳ thi này. Em làm đề tự luyện trước nha!</p><button class="btn" data-cat="${ma(x)}/tl">Xem đề tự luyện</button></div>`}`}, homeCat); return; }
+  const chon = (t,l) => { const n = demDe(x[l]), m = demDe(x[l],1); return `<button class="chon ${l}" data-cat="${ma(x)}/${l}"><span class="ci" aria-hidden="true">${l==='ct'?'🏛️':'✏️'}</span><span class="nm">${t}</span><span class="ctag">${n||!m?nhan(n):''}${m?`<span class="tag">${m} đề nhớ lại</span>`:''}</span></button>`; };
+  $('#v-exams').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-cat="${catCha(homeCat)||''}" style="padding:0 12px">‹ Quay lại</button></div>
+  <h1 style="margin:0 4px 2px">${dau.icon} ${dau.t}</h1><p class="muted" style="margin:0 4px 12px">${dau.s}</p>
+  ${x ? `<div class="hai">${chon(tenCT(x),'ct')}${chon('Đề tự luyện','tl')}</div>` : `<h2 style="margin:16px 4px 8px">Em thi kỳ nào?</h2><div class="pc-box pc-grid2">${cat.thi.map(y=>hang(ma(y),'📝',y,demDe([...y.ct,...y.tl]))).join('')}</div>`}
+  ${(cat.them||[]).map(y=>hang(cat.k+'/'+y.k, y.icon, y, y.items.length)).join('')}`;
+}
 function renderCat(cat, k){
-  if(renderCat.k!==k){ renderCat.k = k; locTim = ''; }   // sang thư mục khác thì bỏ chữ đang tìm, vẫn giữ năm học
+  if(renderCat.k!==k){ renderCat.k = k; locTim = ''; tinhHet = false; }   // sang thư mục khác thì bỏ chữ đang tìm, vẫn giữ năm học
   $('#v-exams').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-cat="${catCha(k)||''}" style="padding:0 12px">‹ Quay lại</button></div>
-  <h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>
-  <div class="pc-box pc-grid2">${cat.subs.map(s=>`<div class="card sub"><h2 style="margin-bottom:2px">${s.t}</h2><div class="meta">${s.s}</div>${s.mm?`<p class="small" style="margin:8px 0 0">🔐 Làm xong mỗi ngày sẽ có một mật mã. Mật mã ngày trước mở khoá ngày sau, đủ 5 ngày sẽ hiện câu thầy nhắn.</p>${mmDai()}`:''}
-    ${s.tinh ? tinhHtml() : s.loc && s.items.length>=LOC_TU ? locHtml(s.items.map(it=>EXAMS.find(x=>x.id===it.exam))) : ''}${s.items.map(it=>{ const e = it.exam && EXAMS.find(x=>x.id===it.exam);
-      if(e){ const b=caoNhatDe(e.id), them=EXAMS.filter(x=>x.cua===e.id); return `<div class="it${them.length?' co-them':''}" data-de="${e.id}"><div><div class="nm">${e.title}</div><div class="meta">${e.loai?e.loai+' · ':''}${soCau(e)} câu · ${e.min} phút${b!==null?` · Cao nhất ${ghiD(b)}`:''}</div></div><button class="btn${mmKhoa(e.id)?' ghost':''}" data-exam="${e.id}">${mmKhoa(e.id)?'🔒 Mở khoá':b!==null?'Làm lại':'Làm bài'}</button>${them.map(x=>{ const c=caoNhatDe(x.id); return `<button class="btn ghost them" data-exam="${x.id}">Luyện thêm ${(x.title.match(/\((mã [^)]+)\)/)||['','mã khác'])[1]}${c!==null?` · Cao nhất ${ghiD(c)}`:''}</button>`; }).join('')}</div>`; }
-      return `<div class="it off"><div><div class="nm">${it.t}</div>${it.m?`<div class="meta">${it.m}</div>`:''}</div><span class="tag">Sắp có</span></div>`; }).join('')}
+  <h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>${cat.tren||''}
+  <div class="pc-box pc-grid2">${cat.subs.map(s=>`<div class="card sub"><h2 style="margin-bottom:2px">${s.t}</h2><div class="meta">${s.o?chuO(s.items):s.s}</div>${s.mm?`<p class="small" style="margin:8px 0 0">🔐 Làm xong mỗi ngày sẽ có một mật mã. Mật mã ngày trước mở khoá ngày sau, đủ 5 ngày sẽ hiện câu thầy nhắn.</p>${mmDai()}`:''}
+    ${s.tinh ? tinhHtml() : s.loc && s.items.length>=LOC_TU ? locHtml(s.items.map(it=>EXAMS.find(x=>x.id===it.exam))) : ''}${s.o ? oHtml(s.items) : s.items.map(it=>{ const e = it.exam && EXAMS.find(x=>x.id===it.exam);
+      if(e){ const b=caoNhatDe(e.id), them=EXAMS.filter(x=>x.cua===e.id); return `<div class="it${them.length?' co-them':''}" data-de="${e.id}"><div><div class="nm">${e.title}</div><div class="meta">${e.loai?e.loai+' · ':''}${soCau(e)} câu · ${e.min} phút${b!==null?` · Cao nhất ${ghiD(b)}`:''}</div>${e.nguon?`<div class="meta">Nguồn: ${esc(e.nguon)}</div>`:''}${e.link?`<a class="meta" href="${esc(e.link)}" target="_blank" rel="noopener">Xem nguồn</a>`:''}</div><button class="btn${mmKhoa(e.id)?' ghost':''}" data-exam="${e.id}">${mmKhoa(e.id)?'🔒 Mở khoá':b!==null?'Làm lại':'Làm bài'}</button>${them.map(x=>{ const c=caoNhatDe(x.id); return `<button class="btn ghost them" data-exam="${x.id}">Luyện thêm ${(x.title.match(/\((mã [^)]+)\)/)||['','mã khác'])[1]}${c!==null?` · Cao nhất ${ghiD(c)}`:''}</button>`; }).join('')}</div>`; }
+      return `<div class="it off"><div><div class="nm">${it.t}</div>${it.m?`<div class="meta">${it.m}</div>`:''}</div><span class="tag">Sắp có</span></div>`; }).join('')}${s.tinh?tinhThem:''}
   </div>`).join('')}</div>`;
   locDe(); tinhVe();
 }
@@ -1324,7 +1496,7 @@ function structBar(e){
 function renderExams(){
   diaChi();
   const cat = homeCat && CATS.find(c=>c.k===homeCat.split('/')[0]);
-  if(cat){ cat.k==='kt' ? renderKT(cat) : renderCat(cat); return; }
+  if(cat){ cat.k==='kt' ? renderKT(cat) : renderThi(cat); return; }
   const done = []; const seen = new Set();
   history.forEach(h=>{ if(!seen.has(h.id)){ seen.add(h.id); done.push(h); } });
   $('#v-exams').innerHTML = `
@@ -1669,7 +1841,7 @@ function theoThang(e,g){
   if(!coTL(e)) return '';
   const cong = t => e.qs.reduce((o,q,k)=>!t||q.t===t?[o[0]+g[k].pts,o[1]+g[k].max]:o,[0,0]), ghi = ([p,m]) => `${fmt(p)}/${fmt(m)}`;
   const phan = [['mc','nhiều lựa chọn'],['tf','đúng sai'],['sa','trả lời ngắn']].filter(([t])=>e.qs.some(q=>q.t===t)).map(([t,ten])=>`${ten} ${ghi(cong(t))}`).join(', ');
-  return `<p class="small muted" style="margin:8px 0 0">Phần trắc nghiệm theo thang điểm của đề: ${phan}.</p>`;
+  return `<p class="small muted" style="margin:8px 0 0">${e.diem&&e.diem.deXuat?'Phần trắc nghiệm theo thang đề xuất, đề không ghi điểm:':'Phần trắc nghiệm theo thang điểm của đề:'} ${phan}.</p>`;
 }
 function submit(auto){
   closeModal(); clearInterval(tick);
@@ -2002,7 +2174,7 @@ function tnCau(c, k){
   return c.tn.map((x,n)=>{ const a = bai.chon[k][n], o = `${k}.${n}`;
     const than = x.kieu==='chon' ? x.chon.map((t,i)=>`<button type="button" class="opt" data-tnc="${o}.${i}" aria-pressed="${a===i}" ${khoa}><b>${L[i]}</b><span>${t}</span></button>`).join('')
       : x.kieu==='dungsai' ? x.chon.map((t,i)=>`<div class="tf"><div>${x.chon.length>1?`<span class="lab">${'abcd'[i]})</span>`:''}${t}</div><div class="tfb" role="group" aria-label="Câu ${x.so} ý ${'abcd'[i]}"><button type="button" class="t" data-tnd="${o}.${i}" data-v="1" aria-pressed="${a[i]===true}" ${khoa}>Đúng</button><button type="button" class="f" data-tnd="${o}.${i}" data-v="0" aria-pressed="${a[i]===false}" ${khoa}>Sai</button></div></div>`).join('')
-      : x.chu ? `<div class="sarow"><input class="sa tnn" data-tnn="${o}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="Câu trả lời" aria-label="Câu trả lời câu ${x.so}" value="${a===null?'':esc(a)}" ${khoa}>${c.giai&&/π/.test(c.giai.buoc[n].dap)?`<button type="button" class="btn plain" data-tnk="π" aria-label="Thêm số pi" ${khoa}>π</button>`:''}</div>`
+      : x.chu ? `<div class="sarow kihieu"><input class="sa tnn" data-tnn="${o}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="Câu trả lời" aria-label="Câu trả lời câu ${x.so}" value="${a===null?'':esc(a)}" ${khoa}>${c.giai&&/π/.test(c.giai.buoc[n].dap)?`<button type="button" class="btn plain" data-tnk="π" aria-label="Thêm số pi" ${khoa}>π</button>`:''}${c.giai&&/\\sqrt|\\[gl]eq/.test(c.giai.buoc[n].dap)?[...'√∛≥≤'].map(t=>`<button type="button" class="btn plain" data-tnk="${t}" aria-label="Thêm kí hiệu ${t}" ${khoa}>${t}</button>`).join(''):''}</div>`
       : `<div class="sarow"><input class="sa tnn" data-tnn="${o}" inputmode="decimal" autocomplete="off" maxlength="20" placeholder="Đáp số, ví dụ 1,5" aria-label="Đáp số câu ${x.so}" value="${a===null?'':esc(a)}" ${khoa}><button type="button" class="btn plain" data-tnk="-" aria-label="Đổi dấu âm, dương" ${khoa}>±</button><button type="button" class="btn plain" data-tnk="/" aria-label="Thêm dấu gạch phân số" ${khoa}>/</button></div>`;
     return `<div class="tncau"><div class="nm">${tenTN(c,x)} <span class="meta">(${diemGhi(c,x.d)})</span></div>${tnDe(x)}${than}</div>`; }).join('');
 }
@@ -2015,6 +2187,7 @@ const tnSo = s => { const t = String(s).trim().replace(/\s/g,'').replace(/[−�
 document.addEventListener('click', ev => {
   const b = ev.target.closest && ev.target.closest('[data-tnc],[data-tnd],[data-tnk]'); if(!b || !bai || !take || !take.bai || !conLai(bai)) return;
   if(b.dataset.tnk){ const i = b.parentNode.querySelector('input'), v = i.value.trim();
+    if('√∛≥≤'.includes(b.dataset.tnk)){ i.setRangeText(b.dataset.tnk, i.selectionStart, i.selectionEnd, 'end'); i.dispatchEvent(new Event('input',{bubbles:true})); i.focus(); return; }
     i.value = b.dataset.tnk==='π' ? v+'π' : b.dataset.tnk==='/' ? (v.includes('/')||!v?v:v+'/') : /^[-−]/.test(v)?v.slice(1):'-'+v; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus(); return; }
   const d = b.dataset, [k,n,i] = (d.tnc||d.tnd).split('.').map(Number), nhom = b.parentNode;
   if(d.tnc) bai.chon[k][n] = bai.chon[k][n]===i ? null : i;   // bấm lại lần nữa để bỏ chọn
@@ -2030,7 +2203,7 @@ function tnXem(e, b, k, n){
   const pa = (dung, chon, chu, nhan) => `<p class="pa ${dung?'dung':chon?'sai':''}">${chu}${nhan?` <i>${nhan}</i>`:''}</p>`, v = t => t?'Đúng':'Sai';
   const than = x.kieu==='chon' ? x.chon.map((t,i)=>pa(i===i0, a===i, `<b>${L[i]}.</b> ${t}`, a===i?(i===i0?'✓ em chọn đúng':'✗ em chọn'):i===i0?'đáp án':'')).join('')
     : x.kieu==='dungsai' ? x.chon.map((t,i)=>pa(a[i]===da[i], true, `${x.chon.length>1?'abcd'[i]+') ':''}${t}`, `${a[i]===da[i]?'✓':'✗'} em ${a[i]===null?'bỏ trống':'chọn '+v(a[i])}${a[i]===da[i]?'':', đáp án '+v(da[i])}`)).join('')
-    : `<p>Em ghi: <b>${a===null?'bỏ trống':esc(a)}</b>. Đáp án: <b>${s.dap}</b>.</p>`;
+    : `<p>Em ghi: <b>${a===null?'bỏ trống':esc(a)}</b>. Đáp án: <b>${s.dap}</b>.</p>${x.chu&&a!==null&&!tnDung(x,s,a)?'<p class="small muted">Máy chỉ so cách viết với đáp án. Em viết khác mà vẫn đúng thì hỏi thầy để được tính điểm.</p>':''}`;
   return `${tnDe(x)}${than}<div class="tly"><b class="meta">Lời giải</b>${giaiCau(s.nd)}</div>`;
 }
 document.addEventListener('toggle', ev => { const d = ev.target; if(!d.open || !d.dataset || !d.dataset.tnx || d.children.length>1 || !bai) return;
@@ -2086,7 +2259,13 @@ async function guiCham(id, k, anh, chon){
 }
 /* Đề bày cả trang mà tự chấm (e.tu, Toán 9): trắc nghiệm chấm ngay trên máy, tự luận học sinh tích từng bước như đề chính thức lớp 10, 11, 12.
    Điểm, phần tự chấm, bài làm lưu chung kho hist, tl, bai với các đề đó, nên trang của thầy và phần đồng bộ không phải đổi gì. */
-const tnChu = s => String(s).toLowerCase().replace(/[’‘′]/g,"'").replace(/tam giác|[δ∆△]|\s|\.$/g,'').replace(/\bpi\b|pi/g,'π').replace(/,/g,'.').replace(/\^?(²|2)$|(?<=m)\^2$/,'²').replace(/°|độ|cm²/g,'');
+/* So câu trả lời bằng chữ: đáp án viết công thức ($\frac{3\sqrt{5}}{10}$) và câu em gõ (3√5/10, 3căn5/10) đưa về cùng một dạng rồi mới so.
+   Chỉ bỏ qua cách viết, không tính giá trị: câu "đưa thừa số vào trong dấu căn" mà chép lại 5√2 vẫn là sai. */
+const tnQuy = s => { let t = String(s).replace(/\\d?frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}/g,'$1/$2').replace(/\\sqrt\[3\]/g,'∛').replace(/\\sqrt/g,'√').replace(/\\geq?|>=|=>/g,'≥').replace(/\\leq?|<=|=</g,'≤').replace(/\^\\circ|\^\{\\circ\}/g,'°').replace(/\\cdot|[*·]/g,'').replace(/[$\\{}()]/g,'')
+    .toLowerCase().replace(/[−–]/g,'-').replace(/căn bậc ba( của)?|căn bậc 3( của)?/g,'∛').replace(/căn( bậc hai)?( của)?/g,'√').replace(/\s+(hoặc|và)\s+|,\s+/g,';').replace(/\s/g,'');
+  t = t.replace(/^(x;y|s)=/,'').replace(/(\d)[;,]?(?=y=)/,'$1;'); if(!/y=/.test(t)) t = t.replace(/(^|;)x=/g,'$1');
+  const m = /^([^≤≥]+)([≤≥])([^≤≥]+)$/.exec(t); return m && m[1]>m[3] ? m[3]+(m[2]==='≤'?'≥':'≤')+m[1] : t; };
+const tnChu = s => tnQuy(s).replace(/[’‘′]/g,"'").replace(/tam giác|[δ∆△]|\s|\.$/g,'').replace(/\bpi\b|pi/g,'π').replace(/,/g,'.').replace(/\^?(²|2)$|(?<=m)\^2$/,'²').replace(/°|độ|cm²/g,'');
 const tnDung = (x, s, a) => [s.dap, ...(s.dapKhac||[])].some(d=> x.chu ? tnChu(a)===tnChu(d) : Math.abs(num(a)-num(d))<1e-9);
 const chamTu = (c, chon) => c.tn.map((x,n)=>{ const a = chon[n], s = c.giai.buoc[n];
   if(x.kieu==='dungsai'){ const da = s.dap.split(' '), m = da.filter((v,i)=>a[i]===(v==='Đ')).length; return {d:x.thang[m], dung:m===da.length}; }
@@ -2440,7 +2619,7 @@ async function openFromLink(){
 // Lời mời trước khi thi, có luật rời trang. Đồng hồ chỉ chạy khi em bấm Bắt đầu.
 function moiLam(e, moi){
   if(mmKhoa(e.id)){ mmHoi(mmNgay(e.id)-1, e.id); return; }
-  modal(`<h2>${e.title}</h2><p class="muted" style="margin:0">${e.sub}. ${soCau(e)} câu, ${e.min} phút.</p>
+  modal(`<h2>${e.title}</h2><p class="muted" style="margin:0">${e.sub}. ${soCau(e)} câu, ${e.min} phút.</p>${e.ng==='nho'?`<p class="muted" style="margin:6px 0 0">Đề này do thí sinh nhớ lại, không phải bản chính thức. Nguồn: ${esc(e.nguon||'chưa rõ')}</p>`:''}
    <div class="luat"><b>Đang thi thì đừng rời trang nha</b><ul><li>Lần 1, lần 2: thầy Hoàng nhắc em.</li><li>Lần 3: bài tự nộp với những ${e.toanTN?'câu đã chọn':e.coTN&&!e.tu?'câu đã chọn và ảnh đã thêm':e.kind==='ts10'?'ảnh đã thêm':'câu đã làm'}.</li></ul>Chuyển tab, mở app khác, nghe điện thoại hay tắt màn hình đều tính. Em bật Không làm phiền trước khi làm.${e.kind==='ts10'&&!e.toanTN?' Lúc bấm Thêm ảnh để chụp hoặc chọn ảnh thì không tính.':''}</div>
    <div class="row"><button class="btn plain" data-close>Để sau</button><button class="btn" data-vao="${e.id}" ${moi?'data-moi="1"':''}>Bắt đầu</button></div>`);
 }
@@ -3131,7 +3310,7 @@ const phMau = v => v===null ? 'trong' : v>=80 ? 'm3' : v>=65 ? 'm2' : v>=50 ? 'm
    Số liệu nằm trong tuyen-sinh/du-lieu.json, sửa ở đó là trang đổi theo. Sửa xong chạy: node scripts/kiem-tuyen-sinh.mjs
    Trường chưa có tin năm 2027 thì để "n27": null, trang tự ghi là chưa có. */
 let tsData = null, tsMa = '', tsTv = false, tsCuon = 0;   // tsTv: đang ở trang Tư vấn cùng Crush
-const ts = {tim:'', kv:'', nhom:''}, TS_KV = ['Đà Nẵng','Hà Nội','TP.HCM'];
+const ts = {tim:'', kv:'', nhom:''}, TS_KV = ['Đà Nẵng','Huế','Hà Nội','TP.HCM'];
 async function taiTS(){
   if(tsData) return tsData;
   const [d, tv] = await Promise.all([taiTep('/tuyen-sinh/du-lieu.json'), taiTep('/tuyen-sinh/tu-van.json')]);
@@ -3162,7 +3341,7 @@ const tsLink = (u,t,cls) => /^https:\/\//.test(u||'') ? `<a ${cls?`class="${cls}
 const tsDiem = s => s ? esc(s).replace(/\), /g,')<br>').replace(/\(.*?\)/g,'<small>$&</small>') : '–';   // "28,75 (A00), 27,75 (còn lại)" thành hai dòng
 const tsCt = (s,b) => { const m = /^(.*?)( \(.*\))?$/.exec(s); return `${b?`<b>${esc(m[1])}</b>`:esc(m[1])} chỉ tiêu${esc(m[2]||'')}`; };   // "560 (riêng Đà Nẵng)" thành "560 chỉ tiêu (riêng Đà Nẵng)"
 const tsCs = n => n && n.cs ? `<p class="meta" style="margin:10px 0 2px">Theo từng cơ sở</p><ul>${n.cs.map(c=>`<li><b>${esc(c.n)}:</b> ${esc(c.c)}</li>`).join('')}</ul>` : '';   // trường nhiều cơ sở thì chỉ tiêu, phương thức có thể khác nhau
-const tsThang = t => t.thang ? `thang ${t.thang}` : 'thang 30';
+const tsThang = t => t.thangGhi ? t.thangGhi : t.thang ? `thang ${t.thang}` : 'thang 30';
 // Điểm thấp nhất và cao nhất của trường. Bỏ các ngành tính chung với điểm năng khiếu.
 function tsKhoang(t){
   const so = t.nganh.filter(n=>!/năng khiếu/.test(n.d||'')).flatMap(n=>(n.d||'').match(/(?<![A-Za-z\d,])\d+(?:,\d+)?/g)||[]).map(x=>[Number(x.replace(',','.')),x]).sort((a,b)=>a[0]-b[0]);
@@ -3184,7 +3363,7 @@ function tsTrang(){
   tsVe();
 }
 const tsTu = s => tuTim(s).filter(w=>!['truong','dai','hoc','dh'].includes(w));
-const TS_KVT = {'Đà Nẵng':'da nang dn', 'Hà Nội':'ha noi hn', 'TP.HCM':'tp hcm ho chi minh sai gon sg'};
+const TS_KVT = {'Đà Nẵng':'da nang dn', 'Huế':'hue', 'Hà Nội':'ha noi hn', 'TP.HCM':'tp hcm ho chi minh sai gon sg'};
 function tsVe(){
   const o = $('#tsKq'); if(!o) return;
   document.querySelectorAll('[data-tskv]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.tskv===ts.kv));
@@ -4237,7 +4416,7 @@ document.addEventListener('click', ev => {
   if(d.tslai!==undefined){ tsData = null; renderTS(); return; }
   if(d.lochet!==undefined){ locNam = ''; locDe(); $('#locTim').focus(); return; }
   if(d.filter){ filter=d.filter; renderExams(); return; }
-  if(d.like){ liked[d.like]=!liked[d.like]; store.set('liked',liked); renderFeed(); return; }
+  if(d.like){ bamThich(d.like); return; }
   if(d.soon!==undefined){ toast('Tính năng này sắp có nhé.'); return; }
   if(d.sharesite!==undefined){ shareLink('Thi thử Toán THPT miễn phí, chấm điểm ngay, có Crush giảng từng bước:', location.origin+'/'); return; }
   if(d.lop){ const i=$('#chatIn'), v=i?i.value:''; store.set('lop',{k:Number(d.lop), n:namHoc()}); renderChat(); if(v) $('#chatIn').value=v; return; }
@@ -4480,7 +4659,7 @@ async function setUser(s){
   const was = user && user.id, now = (s && s.user) || null;
   user = now; authReady = true; doiSoTay(now ? now.id : '');
   if(now && now.id!==was){
-    prof = null; isTeacher = false; canMa = coMa = false; klass = null;
+    prof = null; isTeacher = false; canMa = coMa = false; klass = null; hoiThich = 0;
     try{
       const [p, t] = await Promise.all([sb.from('profiles').select('email,name,cls,school,province').eq('id',now.id).maybeSingle(), sb.rpc('is_teacher'), sb.rpc('ghi_lan_vao')]);
       if(!user || user.id!==now.id) return;
@@ -4503,6 +4682,7 @@ async function setUser(s){
   if(!now && !was) guiDiem();
   if(!now && was){ history = []; store.set('hist', []); tuCham = {}; store.set('tl', {}); baiLam = {}; store.set('bai', {}); store.set('lop', null); store.set('phay', null); ph = {lop:null, ds:{}}; store.set('thi', null); chat = null; phien.set('chat', null); prof = null; isTeacher = false; canMa = coMa = false; klass = null; khach = null; dsBao = null; soBao = 0; if($('#v-class').classList.contains('on') || $('#v-bao').classList.contains('on') || $('#v-phay').classList.contains('on')) go('me'); }
   if((now && now.id)!==was) refresh();   // chỉ vẽ lại khi đổi người, để không xoá chữ đang gõ
+  guiThich();
 }
 async function callAI(hist, opt={}){
   const headers = {'Content-Type':'application/json'};
@@ -4537,7 +4717,7 @@ async function initBackend(){
 initBackend();
 // Mở app lúc mất mạng: nối lại máy chủ khi có mạng hoặc khi vào tab Crush.
 function reconnect(){ if(!connecting && !('chat' in cfg)) initBackend(); }
-window.addEventListener('online', ()=>{ reconnect(); if(sb) guiDiem(); });
+window.addEventListener('online', ()=>{ reconnect(); if(sb){ guiDiem(); guiThich(); } });
 document.addEventListener('visibilitychange', ()=>{ if(document.hidden && sb && chamTL.h){ clearTimeout(chamTL.h); chamTL.h = 0; guiDiem(); } });
 // Đếm lượt truy cập (ẩn danh): mỗi lần mở trang +1 lượt xem; máy mới / lần đầu trong ngày được đếm là 1 người.
 let counted = false;

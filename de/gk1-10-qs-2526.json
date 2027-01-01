@@ -1,0 +1,561 @@
+{
+ "id": "gk1-10-qs-2526",
+ "kind": "gk",
+ "grade": 10,
+ "ki": 1,
+ "color": "#0e7490",
+ "title": "GK1 Toán 10 – THPT Quế Sơn 2025–2026",
+ "sub": "Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Quế Sơn, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đã giải lại từng câu và so với đáp án của trường. Câu 3 và câu 7 trắc nghiệm bảng đáp án mã 101 ghi C là sai, đúng là D và A. Câu 2 đúng sai lấy theo bảng đính chính của trường."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "gk1-10-qs-2526-tn1",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Nhận biết câu không phải mệnh đề",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các câu sau đây câu nào <b>không</b> phải là mệnh đề?",
+   "o": [
+    "Bạn học lớp nào?",
+    "Số $2025$ là số chẵn.",
+    "Quế Sơn là một xã của thành phố Đà Nẵng.",
+    "${7+3=10}.$"
+   ],
+   "a": 0,
+   "hint": "Câu hỏi, câu cảm thán, câu cầu khiến không phải là mệnh đề.",
+   "steps": [
+    "“Bạn học lớp nào?” là câu hỏi nên không phải mệnh đề.",
+    "B là mệnh đề sai, C và D là mệnh đề đúng. Chọn **A**."
+   ],
+   "alt": "Mệnh đề sai vẫn là mệnh đề."
+  },
+  {
+   "id": "gk1-10-qs-2526-tn2",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Phủ định mệnh đề có kí hiệu ∃",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Mệnh đề phủ định của mệnh đề \"$∃x\\in R:x^2+x+1\\lt0$\" là",
+   "o": [
+    "\"$∀x\\in R:x^2+x+1\\gt0$\".",
+    "\"$∃x\\in R:x^2+x+1\\gt0$\".",
+    "\"$∀x\\in R:x^2+x+1\\ge0$\".",
+    "\"$∃x\\in R:x^2+x+1\\ge0$\"."
+   ],
+   "a": 2,
+   "hint": "Đổi $∃$ thành $∀,$ đổi $\\text{“}{\\lt}\\text{”}$ thành $\\text{“}{\\ge}\\text{”}.$",
+   "steps": [
+    "Mệnh đề phủ định là $\\text{“}∀x\\in R:x^2+x+1\\ge0\\text{”}.$ Chọn **C**."
+   ],
+   "alt": "A thiếu dấu bằng: phủ định của $\\text{“}{\\lt}\\text{”}$ là $\\text{“}{\\ge}\\text{”}.$"
+  },
+  {
+   "id": "gk1-10-qs-2526-tn3",
+   "t": "mc",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Dùng đúng kí hiệu ∈ và ⊂",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Với $\\mathbb{N}$ là tập hợp các số tự nhiên. Cách viết nào sau đây là đúng?",
+   "o": [
+    "${6\\subset\\mathbb{N}}.$",
+    "${\\{6\\}\\in\\mathbb{N}}.$",
+    "${\\varnothing\\in\\mathbb{N}}.$",
+    "${\\mathbb{N}\\subset\\mathbb{N}}.$"
+   ],
+   "a": 3,
+   "hint": "Phần tử dùng ${\\in},$ tập hợp con dùng ${\\subset}.$",
+   "steps": [
+    "Mọi tập hợp đều là tập con của chính nó nên ${\\mathbb{N}\\subset\\mathbb{N}}$ đúng.",
+    "$6$ là phần tử nên phải viết ${6\\in\\mathbb{N}};$ $\\{6\\}$ và $\\varnothing$ là tập hợp nên phải viết ${\\{6\\}\\subset\\mathbb{N}},$ ${\\varnothing\\subset\\mathbb{N}}.$ Chọn **D**."
+   ],
+   "alt": "Bảng đáp án của trường ghi C là nhầm: $\\varnothing$ là tập con của $\\mathbb{N},$ không phải một số tự nhiên."
+  },
+  {
+   "id": "gk1-10-qs-2526-tn4",
+   "t": "mc",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Đếm số tập con",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tập hợp ${A=\\{1;2;3\\}}.$ Tập $A$ có bao nhiêu tập con?",
+   "o": [
+    "$6.$",
+    "$7.$",
+    "$8.$",
+    "$5.$"
+   ],
+   "a": 2,
+   "hint": "Tập hợp có $n$ phần tử thì có $2^n$ tập con.",
+   "steps": [
+    "$A$ có $3$ phần tử nên có ${2^3=8}$ tập con. Chọn **C**."
+   ],
+   "alt": "Chọn $7$ là quên tập rỗng hoặc quên chính $A.$"
+  },
+  {
+   "id": "gk1-10-qs-2526-tn5",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B3",
+   "tenDang": "Nhận biết bất phương trình bậc nhất hai ẩn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các bất phương trình sau, bất phương trình nào là bất phương trình bậc nhất hai ẩn?",
+   "o": [
+    "${2x-5y+3z\\le0}.$",
+    "${3x^2+2y-4\\gt0}.$",
+    "${2x^2+5y\\gt3}.$",
+    "${2x+3y\\lt5}.$"
+   ],
+   "a": 3,
+   "hint": "Đúng hai ẩn, số mũ của ẩn bằng $1.$",
+   "steps": [
+    "${2x+3y\\lt5}$ có dạng ${ax+by\\lt c}.$",
+    "A có ba ẩn, B và C có $x^2.$ Chọn **D**."
+   ],
+   "alt": "A bậc nhất nhưng thừa ẩn $z.$"
+  },
+  {
+   "id": "gk1-10-qs-2526-tn6",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B3",
+   "tenDang": "Điểm thuộc miền nghiệm của bất phương trình",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Điểm nào sau đây thuộc miền nghiệm của bất phương trình ${2x+y\\gt3}?$",
+   "o": [
+    "$Q(-1;-3).$",
+    "$M\\big(4;\\dfrac32\\big).$",
+    "$N(1;-4).$",
+    "$P\\big(\\dfrac32;-1\\big).$"
+   ],
+   "a": 1,
+   "hint": "Thay toạ độ từng điểm vào ${2x+y}.$",
+   "steps": [
+    "$M{:}$ $2\\cdot4+\\dfrac32=\\dfrac{19}2\\gt3,$ đúng.",
+    "$Q$ cho $-5,$ $N$ cho $-2,$ $P$ cho $2,$ đều không lớn hơn $3.$ Chọn **B**."
+   ],
+   "alt": "Nhớ thay đúng thứ tự hoành độ, tung độ."
+  },
+  {
+   "id": "gk1-10-qs-2526-tn7",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Nhận biết hệ bất phương trình bậc nhất hai ẩn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Hệ nào sau đây là hệ bất phương trình bậc nhất hai ẩn?",
+   "o": [
+    "$\\begin{cases}2x+y-1\\gt0\\\\x-y+4\\lt0\\end{cases}\\!.$",
+    "$\\begin{cases}2x^2+y-1\\gt0\\\\x-y^2+4\\lt0\\end{cases}\\!.$",
+    "$\\begin{cases}2x.y+y\\gt1\\\\x-y\\lt-4\\end{cases}\\!.$",
+    "$\\begin{cases}x+y^3\\gt1\\\\x-y+z\\lt0\\end{cases}\\!.$"
+   ],
+   "a": 0,
+   "hint": "Mọi bất phương trình trong hệ đều phải bậc nhất, cùng hai ẩn.",
+   "steps": [
+    "Cả hai bất phương trình ở A đều bậc nhất hai ẩn $x,$ $y.$",
+    "B có $x^2$ và $y^2,$ C có tích $x.y,$ D có $y^3$ và ẩn $z.$ Chọn **A**."
+   ],
+   "alt": "Bảng đáp án của trường ghi C là nhầm: $2x.y$ là tích của hai ẩn nên không phải bậc nhất."
+  },
+  {
+   "id": "gk1-10-qs-2526-tn8",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Điểm không thuộc miền nghiệm của hệ",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Điểm nào sau đây <b>không</b> thuộc miền nghiệm của hệ bất phương trình $\\begin{cases}2x+3y-1\\gt0\\\\5x-y+4\\lt0\\end{cases}?$",
+   "o": [
+    "$Q(-1;4).$",
+    "$P(-2;4).$",
+    "$N(-2;1).$",
+    "$M(-3;4).$"
+   ],
+   "a": 2,
+   "hint": "Chỉ cần sai một bất phương trình là không thuộc miền nghiệm.",
+   "steps": [
+    "$N(-2;1){:}$ $2\\cdot(-2)+3\\cdot1-1=-2\\gt0$ là sai. Vậy $N$ không thuộc miền nghiệm.",
+    "Ba điểm còn lại thoả mãn cả hai bất phương trình. Chọn **C**."
+   ],
+   "alt": "$N$ vẫn thoả mãn bất phương trình thứ hai (${-7\\lt0}),$ nên kiểm tra mỗi bất phương trình đó là bỏ sót."
+  },
+  {
+   "id": "gk1-10-qs-2526-tn9",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Giá trị lượng giác của hai góc bù nhau",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho góc $α$ ${(0^\\circ\\ltα\\lt180^\\circ)},$ phát biểu nào sau đây đúng?",
+   "o": [
+    "$\\sin(180^\\circ-α)=\\sinα.$",
+    "$\\cos(180^\\circ-α)=-\\sinα.$",
+    "$\\cos(180^\\circ-α)=\\cosα.$",
+    "$\\cos(180^\\circ-α)=\\sinα.$"
+   ],
+   "a": 0,
+   "hint": "Hai góc bù nhau: sin bằng nhau, côsin đối nhau.",
+   "steps": [
+    "$\\sin(180^\\circ-α)=\\sinα$ và $\\cos(180^\\circ-α)=-\\cosα$ nên chỉ A đúng. Chọn **A**."
+   ],
+   "alt": "C thiếu dấu trừ."
+  },
+  {
+   "id": "gk1-10-qs-2526-tn10",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Dấu của giá trị lượng giác góc tù",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho góc $α$ với ${90^\\circ\\ltα\\lt180^\\circ},$ phát biểu nào sau đây đúng?",
+   "o": [
+    "${\\sinα\\lt0}.$",
+    "${\\cosα\\lt0}.$",
+    "${\\cotα\\gt0}.$",
+    "${\\tanα\\gt0}.$"
+   ],
+   "a": 1,
+   "hint": "Góc tù: sin dương, ba giá trị còn lại âm.",
+   "steps": [
+    "$α$ là góc tù nên ${\\sinα\\gt0},$ còn $\\cosα,$ $\\tanα,$ $\\cotα$ đều âm. Chọn **B**."
+   ],
+   "alt": "Thử ${α=120^\\circ}{:}$ $\\cos120^\\circ=-\\dfrac12.$"
+  },
+  {
+   "id": "gk1-10-qs-2526-tn11",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Nhận biết định lí sin",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong tam giác $ABC,$ $R$ là bán kính đường tròn ngoại tiếp tam giác $ABC,$ phát biểu nào sau đây đúng?",
+   "o": [
+    "$\\dfrac a{\\sin A}=2R.$",
+    "$\\dfrac b{\\sin A}=R.$",
+    "$\\dfrac{2c}{\\sin C}=R.$",
+    "$\\dfrac{\\sin C}c=2R.$"
+   ],
+   "a": 0,
+   "hint": "Định lí sin.",
+   "steps": [
+    "$\\dfrac a{\\sin A}=\\dfrac b{\\sin B}=\\dfrac c{\\sin C}=2R.$ Chọn **A**."
+   ],
+   "alt": "D viết ngược phân số."
+  },
+  {
+   "id": "gk1-10-qs-2526-tn12",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Các công thức diện tích tam giác",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong tam giác $ABC,$ gọi $p,$ $S,$ $R,$ $r$ lần lượt là nửa chu vi, diện tích, bán kính đường tròn ngoại tiếp và bán kính đường tròn nội tiếp của tam giác $ABC,$ phát biểu nào sau đây đúng?",
+   "o": [
+    "$S=\\dfrac12a.c.\\sin B.$",
+    "$S=\\sqrt{(p-a)(p-b)(p-c)}.$",
+    "${S=pR}.$",
+    "$S=\\dfrac{abc}{4r}.$"
+   ],
+   "a": 0,
+   "hint": "Nhớ ${S=pr}$ và $S=\\dfrac{abc}{4R}.$",
+   "steps": [
+    "$S=\\dfrac12ac\\sin B$ vì $B$ là góc xen giữa hai cạnh $a$ và $c.$",
+    "B thiếu thừa số $p$ trong căn; C và D dùng lẫn $R$ với $r.$ Chọn **A**."
+   ],
+   "alt": "$R$ lớn là ngoại tiếp, $r$ nhỏ là nội tiếp."
+  },
+  {
+   "id": "gk1-10-qs-2526-ds1",
+   "t": "tf",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Viết tập hợp số, giao và hợp",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hai tập hợp $A=\\{x\\in\\mathbb{R}\\,|\\,-3\\le x\\lt7\\},$ $B=\\{x\\in\\mathbb{R}\\,|\\,x\\gt-1\\}.$ Các mệnh đề sau đúng hay sai?",
+   "s": [
+    {
+     "x": "${A=[-3;7)}.$",
+     "a": true,
+     "why": "$\\text{“}{\\le}\\text{”}$ lấy đầu mút $-3,$ $\\text{“}{\\lt}\\text{”}$ không lấy $7.$"
+    },
+    {
+     "x": "${B=(-1;+\\infty)}.$",
+     "a": true,
+     "why": "${x\\gt-1}$ không lấy đầu mút $-1.$"
+    },
+    {
+     "x": "$A\\cap B=[-3;-1).$",
+     "a": false,
+     "why": "${A\\cap B=(-1;7)}.$"
+    },
+    {
+     "x": "$A\\cup B=[-3;+\\infty).$",
+     "a": true,
+     "why": "Gộp $[-3;7)$ với $(-1;+\\infty).$"
+    }
+   ],
+   "hint": "Vẽ hai tập hợp trên cùng một trục số.",
+   "alt": "$[-3;-1]$ là $A∖B.$ Ý c vừa lấy nhầm phép toán, vừa sai đầu mút."
+  },
+  {
+   "id": "gk1-10-qs-2526-ds2",
+   "t": "tf",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Định lí côsin và diện tích tam giác",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ có ${b=7},$ ${c=5},$ ${A=120^\\circ}.$ Gọi $S$ là diện tích của tam giác $ABC.$ Các mệnh đề sau đúng hay sai?",
+   "s": [
+    {
+     "x": "$a=b^2+c^2-2b.c.\\cos A.$",
+     "a": false,
+     "why": "Vế trái phải là $a^2{:}$ $a^2=b^2+c^2-2bc\\cos A.$"
+    },
+    {
+     "x": "${a=7}.$",
+     "a": false,
+     "why": "$a^2=49+25-2\\cdot7\\cdot5\\cdot\\big(-\\dfrac12\\big)=109$ nên ${a=\\sqrt{109}}.$"
+    },
+    {
+     "x": "$S=\\dfrac12b.c.\\sin A.$",
+     "a": true,
+     "why": "$A$ là góc xen giữa hai cạnh $b$ và $c.$"
+    },
+    {
+     "x": "${S=35\\sqrt3}.$",
+     "a": false,
+     "why": "$S=\\dfrac12\\cdot7\\cdot5\\cdot\\dfrac{\\sqrt3}2=\\dfrac{35\\sqrt3}4.$"
+    }
+   ],
+   "hint": "Ý a: nhìn kĩ vế trái.",
+   "alt": "Ý a thiếu số mũ $2$ ở vế trái. Chính bảng đáp án đầu tiên của trường cũng ghi nhầm Đúng rồi phải đính chính."
+  },
+  {
+   "id": "gk1-10-qs-2526-tln1",
+   "t": "sa",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Rút gọn bằng góc phụ nhau và góc bù nhau",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho ${\\sin x=0{,}3}.$ Tính giá trị biểu thức $T=\\cos(90^\\circ-x)+\\sin(180^\\circ-x).$",
+   "a": 0.6,
+   "hint": "Đổi cả hai số hạng về $\\sin x.$",
+   "steps": [
+    "$\\cos(90^\\circ-x)=\\sin x$ và $\\sin(180^\\circ-x)=\\sin x.$",
+    "$T=2\\sin x=2\\cdot0{,}3=0{,}6.$"
+   ],
+   "alt": "Góc phụ nhau thì đổi côsin thành sin, góc bù nhau thì giữ nguyên sin."
+  },
+  {
+   "id": "gk1-10-qs-2526-tln2",
+   "t": "sa",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Biết côsin, tính sin",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $\\cos x=\\dfrac45.$ Giá trị $\\sin x$ bằng bao nhiêu?",
+   "a": 0.6,
+   "hint": "$\\sin^2x+\\cos^2x=1.$",
+   "steps": [
+    "$\\sin^2x=1-\\dfrac{16}{25}=\\dfrac9{25}.$",
+    "Góc từ $0^\\circ$ đến $180^\\circ$ có ${\\sin x\\ge0}$ nên $\\sin x=\\dfrac35=0{,}6.$"
+   ],
+   "alt": "Sin của góc trong khoảng từ $0^\\circ$ đến $180^\\circ$ không âm nên bỏ giá trị $-0{,}6.$"
+  },
+  {
+   "id": "gk1-10-qs-2526-tln3",
+   "t": "sa",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Bán kính đường tròn ngoại tiếp: định lí sin",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ có ${a=10},$ ${A=30^\\circ}.$ Tính bán kính đường tròn ngoại tiếp tam giác $ABC.$",
+   "a": 10,
+   "hint": "$\\dfrac a{\\sin A}=2R.$",
+   "steps": [
+    "$2R=\\dfrac{10}{\\sin30^\\circ}=20$ nên ${R=10}.$"
+   ],
+   "alt": "$20$ là đường kính, nhớ chia đôi."
+  },
+  {
+   "id": "gk1-10-qs-2526-tln4",
+   "t": "sa",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Diện tích tam giác biết ba cạnh: công thức Heron",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ có ${a=7},$ ${b=8},$ ${c=9}.$ Tính diện tích tam giác $ABC$ (kết quả làm tròn đến hàng phần chục).",
+   "a": 26.8,
+   "hint": "Tính nửa chu vi $p$ trước.",
+   "steps": [
+    "$p=\\dfrac{7+8+9}2=12.$",
+    "$S=\\sqrt{12\\cdot5\\cdot4\\cdot3}=\\sqrt{720}\\approx26{,}8.$"
+   ],
+   "alt": "$p$ là nửa chu vi, không phải chu vi."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "gk1-10-qs-2526-tl1",
+   "t": "tl",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Bài toán hai tập hợp dùng biểu đồ Ven",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Lớp 10A có $18$ học sinh học giỏi môn Toán và $23$ học sinh học giỏi môn Tiếng Anh. Trong đó có $7$ học sinh học giỏi cả hai môn Toán và Tiếng Anh.",
+   "y": [
+    {
+     "nhan": null,
+     "x": "Hỏi lớp 10A có bao nhiêu học sinh học giỏi ít nhất một trong hai môn Toán hoặc Tiếng Anh.",
+     "diem": 1.0,
+     "dapAn": "$34$ học sinh",
+     "steps": [
+      "Gọi $A$ là tập hợp học sinh giỏi Toán, $B$ là tập hợp học sinh giỏi Tiếng Anh. Khi đó $A\\cup B$ là tập hợp học sinh giỏi ít nhất một môn, $A\\cap B$ là tập hợp học sinh giỏi cả hai môn.",
+      "${n(A)=18},$ ${n(B)=23},$ ${n(A\\cap B)=7}.$",
+      "$n(A\\cup B)=n(A)+n(B)-n(A\\cap B)$",
+      "$n(A\\cup B)=18+23-7=34$ (học sinh)."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 34,
+     "donVi": "học sinh"
+    }
+   ],
+   "hint": "Cộng hai môn lại thì $7$ em giỏi cả hai bị đếm hai lần.",
+   "alt": "Lấy ${18+23=41}$ là quên trừ phần chung."
+  },
+  {
+   "id": "gk1-10-qs-2526-tl2",
+   "t": "tl",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Chiều dài dây điện qua ao và số tiền mua dây",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Anh Nam mua dây điện để kéo điện từ cột điện vào nhà mà từ cột điện vào nhà phải qua một cái ao. Anh Nam không thể đo độ dài dây điện cần mua trực tiếp được nên đã làm như sau: Lấy một điểm $B$ như trong hình và đo được độ dài từ $B$ đến $A$ (nhà) là 15 m, từ $B$ đến $C$ (cột điện) là 18 m và góc ${ABC=120^\\circ}.$",
+   "fig": "<svg viewBox=\"0 0 342 208\" width=\"342\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M109.4 20.9 L237.6 58.9 L230 130.1 L91.3 132.9 L41 78.8Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.2\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"22\" y1=\"115.8\" x2=\"320.3\" y2=\"65.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"22\" y1=\"115.8\" x2=\"168.3\" y2=\"176.7\" stroke=\"currentColor\" stroke-width=\"1.9\"/><line x1=\"168.3\" y1=\"176.7\" x2=\"320.3\" y2=\"65.5\" stroke=\"currentColor\" stroke-width=\"1.9\"/><path d=\"M184.4 164.8 A20 20 0 0 0 149.8 169\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"166.3\" y=\"150.7\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">120°</text><text x=\"88.1\" y=\"163.2\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">15 m</text><text x=\"254.3\" y=\"135.1\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">18 m</text><circle cx=\"22\" cy=\"115.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"14\" y=\"108.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"168.3\" cy=\"176.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"168.3\" y=\"197.9\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"320.3\" cy=\"65.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"328.3\" y=\"58.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text></svg>",
+   "figAlt": "Ao nước hình ngũ giác tô xám. Điểm A (nhà) ở bên trái, điểm C (cột điện) ở bên phải, đoạn AC nét đứt đi qua ao. Điểm B ở phía dưới, BA ghi 15 m, BC ghi 18 m, góc tại B ghi 120°.",
+   "y": [
+    {
+     "nhan": null,
+     "x": "Hãy tính số tiền anh Nam mua dây điện, biết rằng giá mỗi mét dây điện là $20.000$ đồng.",
+     "diem": 1.0,
+     "dapAn": "Khoảng $572.000$ đồng",
+     "steps": [
+      "Định lí côsin trong tam giác $ABC{:}$ $AC^2=AB^2+BC^2-2\\cdot AB\\cdot BC\\cdot\\cos B.$",
+      "$AC^2=15^2+18^2-2\\cdot15\\cdot18\\cdot\\cos120^\\circ=819.$",
+      "$AC=\\sqrt{819}\\approx28{,}62$ (m).",
+      "Số tiền là $\\sqrt{819}\\cdot20000\\approx572364$ (đồng), tức là khoảng $572$ nghìn đồng."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Dây điện kéo thẳng từ $C$ đến $A$ nên cần tính $AC.$",
+   "alt": "$\\cos120^\\circ=-\\dfrac12$ nên $-2\\cdot15\\cdot18\\cdot\\cos120^\\circ=+270.$ Hướng dẫn chấm của trường ghi $572.440$ đồng, tính lại là khoảng $572.364$ đồng."
+  },
+  {
+   "id": "gk1-10-qs-2526-tl3",
+   "t": "tl",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Lãi cao nhất khi sản xuất hai loại sản phẩm",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Một xưởng cơ khí có hai công nhân là An và Bình. Xưởng sản xuất $2$ loại sản phẩm $I$ và $II.$ Để sản xuất được một sản phẩm loại $I$ thì An phải làm việc trong $3$ giờ và Bình phải làm việc trong $2$ giờ. Để sản xuất được một sản phẩm loại $II$ thì An phải làm việc trong $2$ giờ và Bình phải làm việc trong $3$ giờ. Mỗi sản phẩm loại $I$ bán lãi $500$ nghìn đồng, mỗi sản phẩm loại $II$ bán lãi $400$ nghìn đồng. Một người không thể làm đồng thời hai sản phẩm. Biết rằng trong một tháng An không thể làm việc quá $230$ giờ và Bình không thể làm việc quá $220$ giờ.",
+   "y": [
+    {
+     "nhan": null,
+     "x": "Hỏi trong một tháng, xưởng đó nên sản xuất bao nhiêu sản phẩm mỗi loại để có mức lãi cao nhất?",
+     "diem": 1.0,
+     "dapAn": "$50$ sản phẩm loại $I$ và $40$ sản phẩm loại $II.$",
+     "steps": [
+      "Gọi $x,$ $y$ là số sản phẩm loại $I$ và loại $II$ ${(x,y\\in\\mathbb{N})}.$ Giờ làm của An: ${3x+2y\\le230};$ của Bình: ${2x+3y\\le220};$ ${x\\ge0},$ ${y\\ge0}.$ Tiền lãi ${F=500x+400y}$ (nghìn đồng).",
+      "Miền nghiệm là tứ giác $OMNP$ với $O(0;0),$ $M\\big(\\dfrac{230}3;0\\big),$ $N(50;40),$ $P\\big(0;\\dfrac{220}3\\big).$",
+      "Vẽ hai đường thẳng ${3x+2y=230}$ và ${2x+3y=220},$ tô miền nghiệm.",
+      "$F$ tại $O$ bằng $0,$ tại $M$ xấp xỉ $38333,$ tại $N$ bằng $500\\cdot50+400\\cdot40=41000,$ tại $P$ xấp xỉ $29333.$ Vậy nên sản xuất $50$ sản phẩm loại $I$ và $40$ sản phẩm loại $II,$ lãi $41000$ nghìn đồng ($41$ triệu đồng)."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Lập bảng giờ làm của An và của Bình cho từng loại sản phẩm.",
+   "alt": "Lập bất phương trình theo từng người, không theo từng loại sản phẩm."
+  }
+ ],
+ "luuY": "Đề 12 – 2 – 4 và 3 câu tự luận. Trường ở Quế Sơn (Quảng Nam cũ)."
+}

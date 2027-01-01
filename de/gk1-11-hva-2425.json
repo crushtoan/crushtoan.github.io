@@ -1,0 +1,577 @@
+{
+ "id": "gk1-11-hva-2425",
+ "kind": "gk",
+ "grade": 11,
+ "ki": 1,
+ "color": "#15803d",
+ "title": "GK1 Toán 11 – THPT Hòa Vang 2024–2025",
+ "sub": "Đề chính thức, mã 104 · THPT Hòa Vang, Đà Nẵng",
+ "min": 90,
+ "n": 16,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Hòa Vang, Đà Nẵng",
+ "namHoc": "2024–2025",
+ "maDe": "104",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án và hướng dẫn chấm tự luận theo bản của trường; lời giải chi tiết tự soạn, đã đối chiếu khớp đáp án của trường."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 4,
+  "tln": 0,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "gk1-11-hva-2425-tn1",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B2",
+   "tenDang": "Công thức nhân đôi",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các công thức sau công thức nào <b>sai</b>?",
+   "o": [
+    "$\\cos2a=1-2\\sin^2a.$",
+    "$\\cos2a=2\\cos^2a-1.$",
+    "$\\cos2a=\\cos^2a-\\sin^2a.$",
+    "$\\cos2a=\\cos^2a+\\sin^2a.$"
+   ],
+   "a": 3,
+   "hint": "Nhớ ${\\cos^2a+\\sin^2a}$ luôn bằng bao nhiêu.",
+   "steps": [
+    "$\\cos^2a+\\sin^2a=1$ với mọi $a,$ không phải $\\cos2a.$ Vậy D sai.",
+    "Ba công thức còn lại đều là công thức nhân đôi của côsin. Chọn **D**."
+   ],
+   "alt": "Thử ${a=90^\\circ}{:}$ ${\\cos180^\\circ=-1},$ còn vế phải của D bằng $1.$"
+  },
+  {
+   "id": "gk1-11-hva-2425-tn2",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "11B8",
+   "tenDang": "Cỡ mẫu của mẫu số liệu ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Khảo sát thời gian tập thể dục của một số học sinh khối 11 thu được mẫu số liệu ghép nhóm dưới đây. Cỡ mẫu của mẫu số liệu là:",
+   "fig": "<table class=\"qtb\"><tr><th>Thời gian (phút)</th><th>Số học sinh</th></tr><tr><th>[0; 20)</th><td>5</td></tr><tr><th>[20; 40)</th><td>9</td></tr><tr><th>[40; 60)</th><td>12</td></tr><tr><th>[60; 80)</th><td>10</td></tr><tr><th>[80; 100)</th><td>6</td></tr></table>",
+   "figAlt": "Bảng số liệu. Thời gian (phút): [0; 20); [20; 40); [40; 60); [60; 80); [80; 100). Số học sinh: 5; 9; 12; 10; 6.",
+   "o": [
+    "$42.$",
+    "$41.$",
+    "$43.$",
+    "$32.$"
+   ],
+   "a": 0,
+   "hint": "Cộng tất cả các tần số.",
+   "steps": [
+    "$n=5+9+12+10+6=42.$ Chọn **A**."
+   ],
+   "alt": "Cộng lần lượt để khỏi sót: $5;$ $14;$ $26;$ $36;$ $42.$"
+  },
+  {
+   "id": "gk1-11-hva-2425-tn3",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B5",
+   "tenDang": "Tính một số hạng của dãy số",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho dãy số $(u_n)$ với $u_n=\\dfrac{2n^2-1}{n^2+3}.$ Tìm số hạng $u_5.$",
+   "o": [
+    "$u_5=\\dfrac{71}{39}.$",
+    "$u_5=\\dfrac14.$",
+    "$u_5=\\dfrac74.$",
+    "$u_5=\\dfrac{17}{12}.$"
+   ],
+   "a": 2,
+   "hint": "Thay ${n=5}$ vào cả tử và mẫu.",
+   "steps": [
+    "$u_5=\\dfrac{2\\cdot5^2-1}{5^2+3}=\\dfrac{49}{28}=\\dfrac74.$ Chọn **C**."
+   ],
+   "alt": "Phương án A là $u_6,$ phương án D là $u_3.$"
+  },
+  {
+   "id": "gk1-11-hva-2425-tn4",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "11B9",
+   "tenDang": "Nhóm chứa trung vị",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Số nguyện vọng đăng ký vào đại học của các bạn trong một lớp được thống kê trong bảng dưới đây. Nhóm chứa trung vị của mẫu số liệu là",
+   "fig": "<table class=\"qtb\"><tr><th>Số nguyện vọng</th><th>Số học sinh</th></tr><tr><th>[0,5; 3,5)</th><td>5</td></tr><tr><th>[3,5; 6,5)</th><td>18</td></tr><tr><th>[6,5; 9,5)</th><td>13</td></tr><tr><th>[9,5; 12,5)</th><td>7</td></tr></table>",
+   "figAlt": "Bảng số liệu. Số nguyện vọng: [0,5; 3,5); [3,5; 6,5); [6,5; 9,5); [9,5; 12,5). Số học sinh: 5; 18; 13; 7.",
+   "o": [
+    "$[9{,}5;12{,}5).$",
+    "$[3{,}5;6{,}5).$",
+    "$[0{,}5;3{,}5).$",
+    "$[6{,}5;9{,}5).$"
+   ],
+   "a": 1,
+   "hint": "Tính $\\dfrac{n}2$ rồi dò tần số tích luỹ.",
+   "steps": [
+    "$n=5+18+13+7=43$ nên $\\dfrac{n}2=21{,}5.$ Tần số tích luỹ: $5;$ $23;$ $36;$ $43.$",
+    "Nhóm đầu tiên có tần số tích luỹ không nhỏ hơn $21{,}5$ là $[3{,}5;6{,}5).$",
+    "Lưu ý: phương án D đề in $\\text{“}[9{,}5;9{,}5)\\text{”},$ ở đây ghi $\\text{“}[6{,}5;9{,}5)\\text{”}.$ Chọn **B**."
+   ],
+   "alt": "Nhóm chứa trung vị ở đây cũng là nhóm chứa mốt, nhưng hai khái niệm khác nhau."
+  },
+  {
+   "id": "gk1-11-hva-2425-tn5",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "11B8",
+   "tenDang": "Giá trị đại diện của nhóm",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Khảo sát thời gian tập thể dục của một số học sinh khối 11 thu được mẫu số liệu ghép nhóm dưới đây. Giá trị đại diện của nhóm $[20;40)$ là",
+   "fig": "<table class=\"qtb\"><tr><th>Thời gian (phút)</th><th>Số học sinh</th></tr><tr><th>[0; 20)</th><td>5</td></tr><tr><th>[20; 40)</th><td>9</td></tr><tr><th>[40; 60)</th><td>12</td></tr><tr><th>[60; 80)</th><td>10</td></tr><tr><th>[80; 100)</th><td>6</td></tr></table>",
+   "figAlt": "Bảng số liệu. Thời gian (phút): [0; 20); [20; 40); [40; 60); [60; 80); [80; 100). Số học sinh: 5; 9; 12; 10; 6.",
+   "o": [
+    "$30.$",
+    "$25.$",
+    "$35.$",
+    "$40.$"
+   ],
+   "a": 0,
+   "hint": "Lấy trung bình cộng hai đầu mút.",
+   "steps": [
+    "Giá trị đại diện của nhóm $[20;40)$ là $\\dfrac{20+40}2=30.$ Chọn **A**."
+   ],
+   "alt": "Giá trị đại diện không phụ thuộc tần số của nhóm."
+  },
+  {
+   "id": "gk1-11-hva-2425-tn6",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B3",
+   "tenDang": "Đọc khoảng đồng biến từ đồ thị",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=\\cos x}$ có đồ thị là đường cong trong hình dưới. Hàm số đã cho đồng biến trên khoảng nào dưới đây?",
+   "fig": "<svg viewBox=\"0 0 366 150\" width=\"366\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M363.4 76 L354.4 79.4 L354.4 72.6Z\" fill=\"currentColor\"/><line x1=\"25\" y1=\"76\" x2=\"354.4\" y2=\"76\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M145 4.6 L148.4 13.6 L141.6 13.6Z\" fill=\"currentColor\"/><line x1=\"145\" y1=\"143.2\" x2=\"145\" y2=\"13.6\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"359.4\" y=\"93\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"133\" y=\"13.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"136\" y=\"91\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><line x1=\"27.4\" y1=\"34\" x2=\"344.2\" y2=\"34\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"27.4\" y1=\"118\" x2=\"344.2\" y2=\"118\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"69.6\" y1=\"76\" x2=\"69.6\" y2=\"118\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"220.4\" y1=\"76\" x2=\"220.4\" y2=\"118\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"295.8\" y1=\"76\" x2=\"295.8\" y2=\"34\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M25 64.1 L30.3 73.2 L35.6 82.5 L41 91.5 L46.3 99.7 L51.6 106.7 L56.9 112.3 L62.2 116 L67.6 117.8 L72.9 117.6 L78.2 115.3 L83.5 111.1 L88.8 105.2 L94.2 97.9 L99.5 89.4 L104.8 80.4 L110.1 71.1 L115.4 62 L120.8 53.7 L126.1 46.4 L131.4 40.6 L136.7 36.5 L142 34.3 L147.4 34.2 L152.7 36.1 L158 40 L163.3 45.7 L168.6 52.8 L174 61 L179.3 70 L184.6 79.3 L189.9 88.4 L195.2 97 L200.6 104.5 L205.9 110.5 L211.2 115 L216.5 117.5 L221.8 117.9 L227.2 116.3 L232.5 112.8 L237.8 107.4 L243.1 100.5 L248.4 92.4 L253.8 83.5 L259.1 74.3 L264.4 65.1 L269.7 56.4 L275 48.8 L280.4 42.4 L285.7 37.7 L291 34.8 L296.3 34 L301.6 35.2 L307 38.5 L312.3 43.5 L317.6 50.2 L322.9 58.1 L328.2 66.9 L333.6 76.1 L338.9 85.3 L344.2 94.1\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><text x=\"138\" y=\"29\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"139\" y=\"133\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><text x=\"358.6\" y=\"26\" text-anchor=\"end\" font-size=\"14\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y = cos x</text><line x1=\"15.9\" y1=\"96\" x2=\"33.9\" y2=\"96\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"24.9\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">3π</text><text x=\"24.9\" y=\"108.5\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"9.9\" y=\"100.5\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">−</text><line x1=\"111.8\" y1=\"93\" x2=\"120.8\" y2=\"93\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"116.3\" y=\"89\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">π</text><text x=\"116.3\" y=\"105.5\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"105.8\" y=\"97.5\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">−</text><line x1=\"170.2\" y1=\"93\" x2=\"179.2\" y2=\"93\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"174.7\" y=\"89\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">π</text><text x=\"174.7\" y=\"105.5\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2</text><line x1=\"260.1\" y1=\"93\" x2=\"278.1\" y2=\"93\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"269.1\" y=\"89\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">3π</text><text x=\"269.1\" y=\"105.5\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2</text><line x1=\"313.5\" y1=\"93\" x2=\"331.5\" y2=\"93\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"322.5\" y=\"89\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">5π</text><text x=\"322.5\" y=\"105.5\" text-anchor=\"middle\" font-size=\"12\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"59.6\" y=\"70\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">−π</text><text x=\"212.4\" y=\"70\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">π</text><text x=\"295.8\" y=\"92\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">2π</text><circle cx=\"31.9\" cy=\"76\" r=\"2\" fill=\"currentColor\"/><circle cx=\"69.6\" cy=\"76\" r=\"2\" fill=\"currentColor\"/><circle cx=\"107.3\" cy=\"76\" r=\"2\" fill=\"currentColor\"/><circle cx=\"182.7\" cy=\"76\" r=\"2\" fill=\"currentColor\"/><circle cx=\"220.4\" cy=\"76\" r=\"2\" fill=\"currentColor\"/><circle cx=\"258.1\" cy=\"76\" r=\"2\" fill=\"currentColor\"/><circle cx=\"295.8\" cy=\"76\" r=\"2\" fill=\"currentColor\"/><circle cx=\"333.5\" cy=\"76\" r=\"2\" fill=\"currentColor\"/></svg>",
+   "figAlt": "Hệ trục Oxy, đồ thị y = cos x qua điểm (0; 1), cắt trục hoành tại −3π/2, −π/2, π/2, 3π/2, 5π/2; đạt −1 tại −π và π, đạt 1 tại 0 và 2π; hai đường nét đứt y = 1, y = −1 và các đoạn nét đứt gióng tại −π, π, 2π.",
+   "o": [
+    "$(0;π).$",
+    "$\\left(-\\dfrac{π}2;\\dfrac{π}2\\right)\\!.$",
+    "$(π;2π).$",
+    "$\\left(-\\dfrac{3π}2;-π\\right)\\!.$"
+   ],
+   "a": 2,
+   "hint": "Tìm khoảng mà đồ thị đi lên từ trái sang phải.",
+   "steps": [
+    "Từ ${x=π}$ (giá trị $-1)$ đến ${x=2π}$ (giá trị $1)$ đồ thị đi lên, nên hàm số đồng biến trên $(π;2π).$",
+    "Trên $(0;π)$ và $\\left(-\\dfrac{3π}2;-π\\right)$ đồ thị đi xuống; trên $\\left(-\\dfrac{π}2;\\dfrac{π}2\\right)$ đồ thị lên rồi xuống.",
+    "Lưu ý: đề in “Cho đồ thị hàm số ${y=\\cos x}$ có đồ thị là”, ở đây ghi “Cho hàm số ${y=\\cos x}$ có đồ thị là”. Chọn **C**."
+   ],
+   "alt": "Khoảng $\\left(-\\dfrac{π}2;\\dfrac{π}2\\right)$ là khoảng đồng biến của ${y=\\sin x}.$"
+  },
+  {
+   "id": "gk1-11-hva-2425-tn7",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B1",
+   "tenDang": "Đổi độ sang radian",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Số đo theo đơn vị rađian của góc $315^\\circ$ là",
+   "o": [
+    "$\\dfrac{2π}7.$",
+    "$\\dfrac{7π}2.$",
+    "$\\dfrac{4π}7.$",
+    "$\\dfrac{7π}4.$"
+   ],
+   "a": 3,
+   "hint": "Nhân số đo độ với $\\dfrac{π}{180}.$",
+   "steps": [
+    "$315^\\circ=315\\cdot\\dfrac{π}{180}=\\dfrac{7π}4.$ Chọn **D**."
+   ],
+   "alt": "${315^\\circ=360^\\circ-45^\\circ}$ nên ứng với $2π-\\dfrac{π}4=\\dfrac{7π}4.$"
+  },
+  {
+   "id": "gk1-11-hva-2425-tn8",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B6",
+   "tenDang": "Tìm công sai từ số hạng tổng quát",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho một cấp số cộng $(u_n)$ có số hạng tổng quát là ${u_n=3n-5}.$ Công sai $d$ của cấp số cộng trên là:",
+   "o": [
+    "${d=5}.$",
+    "${d=-5}.$",
+    "${d=3}.$",
+    "${d=-3}.$"
+   ],
+   "a": 2,
+   "hint": "Công sai là ${u_{n+1}-u_n}.$",
+   "steps": [
+    "$d=u_2-u_1=(3\\cdot2-5)-(3\\cdot1-5)=1-(-2)=3.$ Chọn **C**."
+   ],
+   "alt": "Với ${u_n=an+b},$ công sai chính là hệ số $a$ của $n.$"
+  },
+  {
+   "id": "gk1-11-hva-2425-tn9",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B2",
+   "tenDang": "Rút gọn biểu thức nhờ công thức cộng",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Rút gọn biểu thức: $\\sin(a-19^\\circ)\\cdot\\cos(a+11^\\circ)-\\sin(a+11^\\circ)\\cdot\\cos(a-19^\\circ),$ ta được",
+   "o": [
+    "$\\sin2a.$",
+    "$\\cos2a.$",
+    "$\\dfrac12.$",
+    "$-\\dfrac12.$"
+   ],
+   "a": 3,
+   "hint": "Đặt ${x=a-19^\\circ},$ ${y=a+11^\\circ}$ thì biểu thức có dạng quen thuộc nào?",
+   "steps": [
+    "Biểu thức có dạng $\\sin x\\cos y-\\sin y\\cos x=\\sin(x-y).$",
+    "$x-y=(a-19^\\circ)-(a+11^\\circ)=-30^\\circ$ nên kết quả là $\\sin(-30^\\circ)=-\\dfrac12.$ Chọn **D**."
+   ],
+   "alt": "Trừ ngược thứ tự sẽ ra $\\sin30^\\circ=\\dfrac12$ (phương án C)."
+  },
+  {
+   "id": "gk1-11-hva-2425-tn10",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B7",
+   "tenDang": "Số hạng đầu và công bội từ số hạng tổng quát",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho cấp số nhân $(u_n)$ biết ${u_n=3^n,∀n\\in\\mathbb{N}^*}.$ Tìm số hạng đầu $u_1$ và công bội $q$ của cấp số nhân trên.",
+   "o": [
+    "${u_1=1;q=3}.$",
+    "${u_1=3;q=3}.$",
+    "${u_1=3;q=-3}.$",
+    "${u_1=-3;q=3}.$"
+   ],
+   "a": 1,
+   "hint": "Thay ${n=1},$ ${n=2}.$",
+   "steps": [
+    "${u_1=3^1=3},$ ${u_2=3^2=9}$ nên $q=\\dfrac93=3.$ Chọn **B**."
+   ],
+   "alt": "Chọn ${u_1=1}$ là nhầm với $3^0.$ Dãy bắt đầu từ ${n=1}.$"
+  },
+  {
+   "id": "gk1-11-hva-2425-tn11",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B4",
+   "tenDang": "Phương trình côsin cơ bản",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Nghiệm của phương trình $\\cos x=\\dfrac12$ là",
+   "o": [
+    "$x=±\\dfrac{π}3+k2π\\ (k\\in\\mathbb{Z}).$",
+    "$x=±\\dfrac{π}4+k2π\\ (k\\in\\mathbb{Z}).$",
+    "$x=±\\dfrac{π}2+k2π\\ (k\\in\\mathbb{Z}).$",
+    "$x=±\\dfrac{π}6+k2π\\ (k\\in\\mathbb{Z}).$"
+   ],
+   "a": 0,
+   "hint": "Góc nào có côsin bằng $\\dfrac12?$",
+   "steps": [
+    "$\\cos\\dfrac{π}3=\\dfrac12$ nên $\\cos x=\\dfrac12\\Leftrightarrow x=±\\dfrac{π}3+k2π$ ${(k\\in\\mathbb{Z})}.$ Chọn **A**."
+   ],
+   "alt": "$\\dfrac{π}6$ là góc có sin bằng $\\dfrac12.$"
+  },
+  {
+   "id": "gk1-11-hva-2425-tn12",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B1",
+   "tenDang": "Số đo của góc lượng giác trên hình",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho góc hình học ${uOv=45^\\circ}.$ Xác định số đo của góc lượng giác $(Ou,Ov)$ trong hình vẽ sau:",
+   "fig": "<svg viewBox=\"0 0 230 150\" width=\"230\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"36\" y1=\"122\" x2=\"206\" y2=\"122\" stroke=\"currentColor\" stroke-width=\"1.9\"/><line x1=\"36\" y1=\"122\" x2=\"138.5\" y2=\"19.5\" stroke=\"currentColor\" stroke-width=\"1.9\"/><path d=\"M68 122 A32 32 0 0 0 63.7 106\" fill=\"none\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.6\"/><path d=\"M58.8 99.6 L67.4 104 L62 108.7Z\" fill=\"var(--acc,#f2522e)\"/><circle cx=\"36\" cy=\"122\" r=\"2.6\" fill=\"currentColor\"/><text x=\"74\" y=\"112.6\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"var(--acc,#f2522e)\">α = 45°</text><text x=\"23\" y=\"131.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><text x=\"203\" y=\"141.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">u</text><text x=\"126.5\" y=\"21.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">v</text></svg>",
+   "figAlt": "Tia Ou nằm ngang sang phải, tia Ov chếch lên phải; cung nhỏ giữa hai tia có mũi tên đi từ tia Ou lên tia Ov, ngược chiều kim đồng hồ, ghi α = 45°.",
+   "o": [
+    "$60^\\circ.$",
+    "$45^\\circ.$",
+    "$-60^\\circ.$",
+    "$-45^\\circ.$"
+   ],
+   "a": 1,
+   "hint": "Mũi tên đi từ $Ou$ đến $Ov$ theo chiều nào?",
+   "steps": [
+    "Mũi tên quay ngược chiều kim đồng hồ, tức là chiều dương, và quét đúng góc $45^\\circ.$ Vậy số đo là $45^\\circ.$ Chọn **B**."
+   ],
+   "alt": "Nếu mũi tên đi từ $Ov$ xuống $Ou$ thì góc lượng giác $(Ov,Ou)$ mới là $-45^\\circ.$"
+  },
+  {
+   "id": "gk1-11-hva-2425-ds1",
+   "t": "tf",
+   "topic": "Lượng giác",
+   "dang": "11B3",
+   "tenDang": "Tính chất của hàm số chứa tang",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=\\tan^2x-1}.$",
+   "s": [
+    {
+     "x": "Tập xác định của hàm số trên là $D=\\mathbb{R}\\setminus\\left\\{\\dfrac{π}2+kπ,k\\in\\mathbb{Z}\\right\\}\\!.$",
+     "a": true,
+     "why": "$\\tan x$ xác định khi ${\\cos x\\ne0},$ tức là $x\\ne\\dfrac{π}2+kπ.$"
+    },
+    {
+     "x": "Hàm số trên là hàm số chẵn.",
+     "a": true,
+     "why": "$\\tan^2(-x)-1=(-\\tan x)^2-1=\\tan^2x-1.$"
+    },
+    {
+     "x": "Tập giá trị của hàm số trên là $[0;+\\infty).$",
+     "a": false,
+     "why": "${\\tan^2x\\ge0}$ nên ${y\\ge-1}.$ Tập giá trị là $[-1;+\\infty).$"
+    },
+    {
+     "x": "Chỉ có duy nhất một giá trị ${x\\in[0;π]}$ sao cho ${y=0}.$",
+     "a": false,
+     "why": "$y=0\\Leftrightarrow\\tan x=±1.$ Trên $[0;π]$ có hai giá trị là $x=\\dfrac{π}4$ và $x=\\dfrac{3π}4.$"
+    }
+   ],
+   "hint": "$\\tan x$ nhận mọi giá trị thực nên $\\tan^2x$ nhận mọi giá trị không âm.",
+   "alt": "Ý d: ${\\tan^2x=1}$ cho cả ${\\tan x=1}$ và ${\\tan x=-1},$ đừng bỏ sót."
+  },
+  {
+   "id": "gk1-11-hva-2425-ds2",
+   "t": "tf",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B7",
+   "tenDang": "Dãy số và cấp số nhân",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho dãy số $(u_n),$ với ${u_n=3^n,∀n\\in\\mathbb{N}^*}.$",
+   "s": [
+    {
+     "x": "${u_4\\lt100}.$",
+     "a": true,
+     "why": "$u_4=3^4=81\\lt100.$"
+    },
+    {
+     "x": "$\\dfrac{u_1+u_9}2=u_5.$",
+     "a": false,
+     "why": "$(u_n)$ là cấp số nhân nên ${u_1\\cdot u_9=u_5^2},$ không phải trung bình cộng. Cụ thể $\\dfrac{3+19683}2=9843$ còn ${u_5=243}.$"
+    },
+    {
+     "x": "Dãy số tăng và bị chặn.",
+     "a": false,
+     "why": "Dãy số tăng nhưng $3^n$ lớn tuỳ ý nên không bị chặn trên."
+    },
+    {
+     "x": "$1+u_1+u_2+…+u_{2024}=\\dfrac{u_{2024}-1}2.$",
+     "a": false,
+     "why": "Tổng gồm $2025$ số hạng của cấp số nhân có số hạng đầu $1,$ công bội $3{:}$ $\\dfrac{3^{2025}-1}{3-1}=\\dfrac{u_{2025}-1}2.$"
+    }
+   ],
+   "hint": "Ý b: nhận ra đây là cấp số nhân, không phải cấp số cộng. Ý d: đếm số số hạng.",
+   "alt": "Thử ý d với tổng ngắn hơn: $1+u_1+u_2=1+3+9=13=\\dfrac{27-1}2=\\dfrac{u_3-1}2,$ chỉ số phải lớn hơn $1$ đơn vị."
+  },
+  {
+   "id": "gk1-11-hva-2425-ds3",
+   "t": "tf",
+   "topic": "Lượng giác",
+   "dang": "11B2",
+   "tenDang": "Giá trị lượng giác và công thức lượng giác",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $\\sinα=\\dfrac23,\\dfrac{π}2\\ltα\\ltπ.$",
+   "s": [
+    {
+     "x": "$\\sin\\left(α+\\dfrac{π}3\\right)=\\sinα\\cos\\dfrac{π}3-\\cosα\\sin\\dfrac{π}3.$",
+     "a": false,
+     "why": "Công thức đúng là $\\sin\\left(α+\\dfrac{π}3\\right)=\\sinα\\cos\\dfrac{π}3+\\cosα\\sin\\dfrac{π}3.$"
+    },
+    {
+     "x": "$\\cos2α=\\dfrac19.$",
+     "a": true,
+     "why": "$\\cos2α=1-2\\sin^2α=1-2\\cdot\\dfrac49=\\dfrac19.$"
+    },
+    {
+     "x": "$\\cos\\left(\\dfrac{π}3+α\\right)=\\dfrac{\\sqrt5-2\\sqrt3}6.$",
+     "a": false,
+     "why": "${\\cosα\\lt0}$ nên $\\cosα=-\\sqrt{1-\\dfrac49}=-\\dfrac{\\sqrt5}3.$ Khi đó $\\cos\\left(\\dfrac{π}3+α\\right)=\\dfrac12\\cdot\\left(-\\dfrac{\\sqrt5}3\\right)-\\dfrac{\\sqrt3}2\\cdot\\dfrac23=\\dfrac{-\\sqrt5-2\\sqrt3}6.$"
+    },
+    {
+     "x": "$\\sin2α=-\\dfrac{4\\sqrt5}9.$",
+     "a": true,
+     "why": "$\\sin2α=2\\sinα\\cosα=2\\cdot\\dfrac23\\cdot\\left(-\\dfrac{\\sqrt5}3\\right)=-\\dfrac{4\\sqrt5}9.$"
+    }
+   ],
+   "hint": "Ý b không cần tính $\\cosα.$ Ý c, d cần $\\cosα$ với dấu âm.",
+   "alt": "Ý c sai vì lấy $\\cosα$ dương, bỏ quên điều kiện $\\dfrac{π}2\\ltα\\ltπ.$"
+  },
+  {
+   "id": "gk1-11-hva-2425-ds4",
+   "t": "tf",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B7",
+   "tenDang": "Cấp số nhân có công bội dương",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho cấp số nhân $(u_n)$ có công bội là số dương và các số hạng thoả mãn $\\begin{cases}u_1=9\\\\u_3=36\\end{cases}$",
+   "s": [
+    {
+     "x": "Công bội của cấp số nhân ${q=3}.$",
+     "a": false,
+     "why": "${u_3=u_1q^2}$ nên $q^2=\\dfrac{36}9=4,$ mà ${q\\gt0}$ nên ${q=2}.$"
+    },
+    {
+     "x": "Công thức số hạng tổng quát của cấp số nhân: ${u_n=9\\cdot2^{n-1}}.$",
+     "a": true,
+     "why": "$u_n=u_1\\cdot q^{n-1}=9\\cdot2^{n-1}.$"
+    },
+    {
+     "x": "Số $576$ là số hạng thứ $6$ của cấp số nhân.",
+     "a": false,
+     "why": "$9\\cdot2^{n-1}=576\\Leftrightarrow2^{n-1}=64\\Leftrightarrow n=7.$ Số $576$ là số hạng thứ $7.$"
+    },
+    {
+     "x": "Tổng của $9$ số hạng đầu tiên bằng $4599.$",
+     "a": true,
+     "why": "$S_9=9\\cdot\\dfrac{2^9-1}{2-1}=9\\cdot511=4599.$"
+    }
+   ],
+   "hint": "Từ $u_1$ đến $u_3$ nhân công bội hai lần.",
+   "alt": "Ý c: ${2^6=64}$ nên ${n-1=6},$ suy ra ${n=7}.$ Đừng quên cộng $1.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "gk1-11-hva-2425-tl1",
+   "t": "tl",
+   "topic": "Lượng giác",
+   "dang": "11B4",
+   "tenDang": "Mực nước biển mô hình hoá bởi hàm số sin",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Hàng ngày mực nước tại cảng Liên Chiểu - Đà Nẵng lên xuống theo thuỷ triều. Chiều cao $h$ (m) của mực nước theo thời gian $t$ (giờ) trong một ngày được cho bởi công thức $h=12+6\\sin\\left(\\dfrac{π}{12}t\\right)$ với ${0\\le t\\le24}.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": "Hỏi vào lúc mấy giờ thì chiều cao của mực nước tại cảng là $6$ (m)?",
+     "diem": 1.0,
+     "dapAn": "Lúc 18 giờ",
+     "steps": [
+      "Chiều cao của mực nước bằng 6 m khi $12+6\\sin\\left(\\dfrac{π}{12}t\\right)=6.$",
+      "$\\Leftrightarrow\\sin\\left(\\dfrac{π}{12}t\\right)=-1\\Leftrightarrow\\dfrac{π}{12}t=-\\dfrac{π}2+k2π.$",
+      "${\\Leftrightarrow t=-6+24k}$ ${(k\\in\\mathbb{Z})}.$",
+      "Mà ${0\\le t\\le24}$ nên ${k=1},$ ${t=18}.$ Vậy lúc 18 giờ thì mực nước cao 6 m."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 18,
+     "donVi": "giờ"
+    }
+   ],
+   "hint": "Thay ${h=6}$ rồi giải phương trình lượng giác.",
+   "alt": "6 m chính là mực nước thấp nhất (${12-6})$ nên trong một ngày chỉ có một thời điểm."
+  },
+  {
+   "id": "gk1-11-hva-2425-tl2",
+   "t": "tl",
+   "topic": "Lượng giác",
+   "dang": "11B2",
+   "tenDang": "Công thức nhân đôi, biến đổi tổng thành tích",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Thực hiện các yêu cầu sau:",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Cho $\\cos2α=\\dfrac79$ với $π\\ltα\\lt\\dfrac{3π}2.$ Tính giá trị $\\cosα.$",
+     "diem": 0.5,
+     "dapAn": "$\\cosα=-\\dfrac{2\\sqrt2}3$",
+     "steps": [
+      "$\\cos^2α=\\dfrac{1+\\cos2α}2=\\dfrac{1+\\dfrac79}2=\\dfrac89.$",
+      "Vì $π\\ltα\\lt\\dfrac{3π}2$ nên ${\\cosα\\lt0},$ suy ra $\\cosα=-\\dfrac{2\\sqrt2}3.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Rút gọn biểu thức $B=\\dfrac{\\sin2α+\\sin4α+\\sin6α}{1+\\cos2α+\\cos4α}.$",
+     "diem": 0.5,
+     "dapAn": "${B=2\\sin2α}$",
+     "steps": [
+      "$B=\\dfrac{2\\sin4α\\cos2α+\\sin4α}{2\\cos^22α+\\cos2α}=\\dfrac{\\sin4α(2\\cos2α+1)}{\\cos2α(2\\cos2α+1)}.$",
+      "$B=\\dfrac{\\sin4α}{\\cos2α}=\\dfrac{2\\sin2α\\cos2α}{\\cos2α}=2\\sin2α.$"
+     ],
+     "cham": [
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Ý a dùng công thức hạ bậc. Ý b ghép ${\\sin2α+\\sin6α}$ và viết $1+\\cos4α=2\\cos^22α.$",
+   "alt": "Ý a nhớ xét dấu: góc phần tư thứ ba có côsin âm. Ý b ghép số hạng đầu với số hạng cuối để xuất hiện $\\sin4α.$"
+  },
+  {
+   "id": "gk1-11-hva-2425-tl3",
+   "t": "tl",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B6",
+   "tenDang": "So sánh hai phương án thuê đất",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Anh Hùng muốn thuê một mảnh đất trong vòng 5 năm để làm nhà kho. Có hai công ty môi giới bất động sản A và bất động sản B đều muốn cho thuê. Mỗi công ty, đưa ra phương án cho thuê như sau:<br>- Phương án của công ty A là trả tiền theo quý (mỗi quý 3 tháng), quý đầu tiên là 33 triệu đồng và từ quý thứ hai trở đi mỗi quý tăng thêm 1,2 triệu đồng.<br>- Phương án của công ty B là trả tiền theo tháng, tháng đầu tiên thuê đất là 12 triệu và cứ sau mỗi 9 tháng thì tiền thuê tháng tăng thêm 1 triệu đồng.",
+   "y": [
+    {
+     "nhan": null,
+     "x": "Hỏi Anh Hùng nên lựa chọn thuê đất theo phương án của công ty môi giới bất động sản nào để chi phí là thấp nhất và số tiền đó bằng bao nhiêu triệu đồng?",
+     "diem": 1.0,
+     "dapAn": "Chọn công ty A, hết $888$ triệu đồng",
+     "steps": [
+      "Công ty A: 5 năm có $20$ quý, tiền thuê các quý lập thành cấp số cộng có ${u_1=33},$ ${d=1{,}2}.$ Tổng: $\\dfrac{20}2\\cdot(2\\cdot33+19\\cdot1{,}2)=888$ (triệu đồng).",
+      "Công ty B: 5 năm có $60$ tháng, gồm $6$ đợt $9$ tháng và $6$ tháng còn lại. Tiền thuê mỗi đợt lập thành cấp số cộng có $u_1=12\\cdot9=108,$ ${d=9}.$",
+      "Tổng tiền công ty B: $\\dfrac62\\cdot(2\\cdot108+5\\cdot9)+6\\cdot18=783+108=891$ (triệu đồng).",
+      "Vì ${888\\lt891}$ nên anh Hùng chọn công ty A với số tiền là $888$ triệu đồng."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Tính tổng tiền 5 năm của từng công ty rồi so sánh. Với công ty B, gộp 9 tháng thành một đợt.",
+   "alt": "$60$ không chia hết cho $9{:}$ sau $6$ đợt còn dư $6$ tháng, mỗi tháng ${12+6=18}$ triệu đồng."
+  }
+ ],
+ "luuY": "Đề không có phần trả lời ngắn. Trường chỉ ghi điểm phần tự luận (3 điểm); điểm trắc nghiệm 3 và đúng sai 4 là suy ra, tổng 10 điểm."
+}
