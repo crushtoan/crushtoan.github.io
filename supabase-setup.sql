@@ -68,7 +68,7 @@ language plpgsql security definer set search_path = '' as $$
 begin
   if not public.is_teacher() then raise exception 'chi_giao_vien'; end if;
   if exists (select 1 from public.teachers where user_id = hoc_sinh) then raise exception 'khong_phai_hoc_sinh'; end if;
-  if mat_khau is null or char_length(mat_khau) < 6 or octet_length(mat_khau) > 72 then raise exception 'mat_khau_ngan'; end if;
+  if mat_khau is null or char_length(mat_khau) < 8 or octet_length(mat_khau) > 72 then raise exception 'mat_khau_ngan'; end if;
   update auth.users set encrypted_password = extensions.crypt(mat_khau, extensions.gen_salt('bf', 10)), updated_at = now() where id = hoc_sinh;
   if not found then raise exception 'khong_tim_thay'; end if;
   delete from auth.sessions where user_id = hoc_sinh;
@@ -296,4 +296,37 @@ begin
 end $$;
 revoke execute on function public.dong_bo_so_tay(bigint, jsonb) from public, anon, authenticated;
 grant execute on function public.dong_bo_so_tay(bigint, jsonb) to authenticated;
+notify pgrst, 'reload schema';
+
+
+/* ---------- Chặn nhồi dữ liệu ----------
+   Kho đã tạo từ trước chỉ cần chạy từ đây đến hết tệp. Chạy lại nhiều lần không mất dữ liệu.
+   Mỗi tài khoản gửi tối đa 300 bài trong 24 giờ và 5000 bài tất cả, để không ai làm đầy 500 MB của gói miễn phí. */
+alter table public.results add column if not exists created_at timestamptz;   -- bài cũ để trống
+alter table public.results alter column created_at set default now();
+create or replace function public.chan_nhoi_diem() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare ai uuid := (select auth.uid());
+begin
+  if ai is not null and ((select count(*) from public.results where user_id = ai) > 5000
+    or (select count(*) from public.results where user_id = ai and created_at > now() - interval '1 day') > 300) then
+    raise exception 'qua_nhieu';
+  end if;
+  return null;
+end $$;
+revoke execute on function public.chan_nhoi_diem() from public, anon, authenticated;
+drop trigger if exists chan_nhoi_diem on public.results;
+create trigger chan_nhoi_diem after insert on public.results for each statement execute function public.chan_nhoi_diem();
+
+-- Mật khẩu thầy đặt lại cho học sinh dài ít nhất 8 kí tự.
+create or replace function public.dat_lai_mat_khau(hoc_sinh uuid, mat_khau text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.is_teacher() then raise exception 'chi_giao_vien'; end if;
+  if exists (select 1 from public.teachers where user_id = hoc_sinh) then raise exception 'khong_phai_hoc_sinh'; end if;
+  if mat_khau is null or char_length(mat_khau) < 8 or octet_length(mat_khau) > 72 then raise exception 'mat_khau_ngan'; end if;
+  update auth.users set encrypted_password = extensions.crypt(mat_khau, extensions.gen_salt('bf', 10)), updated_at = now() where id = hoc_sinh;
+  if not found then raise exception 'khong_tim_thay'; end if;
+  delete from auth.sessions where user_id = hoc_sinh;
+end $$;
 notify pgrst, 'reload schema';
