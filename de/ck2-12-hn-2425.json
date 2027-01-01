@@ -1,0 +1,563 @@
+{
+ "id": "ck2-12-hn-2425",
+ "kind": "ck",
+ "grade": 12,
+ "ki": 2,
+ "color": "#4d7c0f",
+ "title": "CK2 Toán 12 – THPT Hồ Nghinh 2024–2025",
+ "sub": "Đề chính thức, mã 101 · THPT Hồ Nghinh, Quảng Nam (nay Đà Nẵng)",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Hồ Nghinh, Đà Nẵng",
+ "namHoc": "2024–2025",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án trắc nghiệm theo bảng đáp án của trường, tự luận theo hướng dẫn chấm đề lẻ; đã tự giải lại và khớp toàn bộ. Lời giải trắc nghiệm trình bày lại cho dễ đọc."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ck2-12-hn-2425-tn1",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "12B18",
+   "tenDang": "Tính xác suất có điều kiện từ P(B) và P(AB)",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hai biến cố $A$ và $B$ có ${P(B)=0{,}6};$ ${P(AB)=0{,}18}.$ Tính $P(A|B).$",
+   "o": [
+    "$0{,}3.$",
+    "$0{,}24.$",
+    "$0{,}9.$",
+    "$0{,}02.$"
+   ],
+   "a": 0,
+   "hint": "$P(A|B)=\\dfrac{P(AB)}{P(B)}.$",
+   "steps": [
+    "$P(A|B)=\\dfrac{0{,}18}{0{,}6}=0{,}3.$ Chọn **A**."
+   ],
+   "alt": "Nhân thay vì chia sẽ ra $0{,}108;$ lấy $0{,}6\\cdot0{,}18$ hay ${0{,}6-0{,}18}$ đều sai công thức."
+  },
+  {
+   "id": "ck2-12-hn-2425-tn2",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B17",
+   "tenDang": "Tâm và bán kính mặt cầu từ phương trình chính tắc",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian với hệ trục toạ độ $Oxyz,$ mặt cầu $(S)\\colon(x+2)^2+(y-1)^2+z^2=4$ có tâm $I$ và bán kính $R$ lần lượt là",
+   "o": [
+    "$I(2;-1;0),$ ${R=2}.$",
+    "$I(2;-1;0),$ ${R=4}.$",
+    "$I(-2;1;0),$ ${R=4}.$",
+    "$I(-2;1;0),$ ${R=2}.$"
+   ],
+   "a": 3,
+   "hint": "$(x-a)^2+(y-b)^2+(z-c)^2=R^2$ có tâm $I(a;b;c),$ bán kính $R.$",
+   "steps": [
+    "${x+2=x-(-2)},$ ${y-1},$ ${z-0}$ nên $I(-2;1;0).$",
+    "${R^2=4}$ nên ${R=2}.$ Chọn **D**."
+   ],
+   "alt": "B, C lấy ${R=4}$ là quên khai căn; A, B sai dấu toạ độ tâm."
+  },
+  {
+   "id": "ck2-12-hn-2425-tn3",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Diện tích hình phẳng giới hạn bởi đồ thị, trục hoành và hai đường thẳng",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Diện tích $S$ của hình phẳng giới hạn bởi đồ thị hàm số ${y=x^2},$ trục hoành $Ox,$ các đường thẳng ${x=1},$ ${x=2}$ là",
+   "o": [
+    "${S=8}.$",
+    "$S=\\dfrac83.$",
+    "${S=7}.$",
+    "$S=\\dfrac73.$"
+   ],
+   "a": 3,
+   "hint": "$S=\\int_a^b|f(x)|\\,dx;$ trên $[1;2]$ có ${x^2\\gt0}.$",
+   "steps": [
+    "$S=\\int_1^2 x^2\\,dx=\\dfrac{x^3}3\\Big|_1^2=\\dfrac83-\\dfrac13=\\dfrac73.$ Chọn **D**."
+   ],
+   "alt": "B chỉ thay cận trên ($\\dfrac83),$ quên trừ giá trị tại cận dưới."
+  },
+  {
+   "id": "ck2-12-hn-2425-tn4",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân hàm đa thức trên đoạn đối xứng",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tích phân $I=\\int_{-1}^1\\left(x^3+3x+2\\right)dx$ có giá trị là",
+   "o": [
+    "${I=4}.$",
+    "${I=2}.$",
+    "${I=3}.$",
+    "${I=1}.$"
+   ],
+   "a": 0,
+   "hint": "${x^3+3x}$ là hàm lẻ nên tích phân của nó trên $[-1;1]$ bằng 0.",
+   "steps": [
+    "$I=\\left(\\dfrac{x^4}4+\\dfrac{3x^2}2+2x\\right)\\Big|_{-1}^1=\\left(\\dfrac14+\\dfrac32+2\\right)-\\left(\\dfrac14+\\dfrac32-2\\right)=4.$ Chọn **A**."
+   ],
+   "alt": "Cách nhanh: $I=\\int_{-1}^1 2\\,dx=2\\cdot2=4.$"
+  },
+  {
+   "id": "ck2-12-hn-2425-tn5",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Định nghĩa nguyên hàm: F'(x) = f(x)",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $\\int5^x\\,dx=F(x)+C.$ Khẳng định nào dưới đây <b>đúng</b>?",
+   "o": [
+    "${F'(x)=5^x\\ln5}.$",
+    "${F'(x)=-5^x}.$",
+    "${F'(x)=5^x}.$",
+    "${F'(x)=5^x+C}.$"
+   ],
+   "a": 2,
+   "hint": "$F(x)$ là một nguyên hàm của $f(x)$ khi và chỉ khi ${F'(x)=f(x)}.$",
+   "steps": [
+    "$F(x)$ là một nguyên hàm của $5^x$ nên ${F'(x)=5^x}.$ Chọn **C**."
+   ],
+   "alt": "A là đạo hàm của $5^x,$ không phải của $F(x).$ Ở đây không cần tìm $F(x)=\\dfrac{5^x}{\\ln5}.$"
+  },
+  {
+   "id": "ck2-12-hn-2425-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Vectơ pháp tuyến của mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian với hệ toạ độ $Oxyz,$ cho mặt phẳng $(P)\\colon3x+2y-z+1=0.$ Mặt phẳng $(P)$ có vectơ pháp tuyến là",
+   "o": [
+    "${\\vec n=(3;-1;2)}.$",
+    "${\\vec n=(-1;3;2)}.$",
+    "${\\vec n=(3;2;-1)}.$",
+    "${\\vec n=(2;3;-1)}.$"
+   ],
+   "a": 2,
+   "hint": "$Ax+By+Cz+D=0$ có vectơ pháp tuyến ${\\vec n=(A;B;C)}.$",
+   "steps": [
+    "${\\vec n=(3;2;-1)}.$ Chọn **C**."
+   ],
+   "alt": "Giữ đúng thứ tự hệ số của $x,$ $y,$ $z.$"
+  },
+  {
+   "id": "ck2-12-hn-2425-tn7",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của đa thức",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Họ nguyên hàm của hàm số $f(x)=3x^2+2x+5$ là",
+   "o": [
+    "${x^3+x^2+5x+C}.$",
+    "${x^3+x+C}.$",
+    "${x^3+x^2+C}.$",
+    "${x^3+x^2+5}.$"
+   ],
+   "a": 0,
+   "hint": "$\\int x^n\\,dx=\\dfrac{x^{n+1}}{n+1}+C,$ ${\\int k\\,dx=kx+C}.$",
+   "steps": [
+    "$\\int\\left(3x^2+2x+5\\right)dx=x^3+x^2+5x+C.$ Chọn **A**."
+   ],
+   "alt": "C quên nguyên hàm của hằng số 5; D thiếu $+C$ và sai nguyên hàm của 5."
+  },
+  {
+   "id": "ck2-12-hn-2425-tn8",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Vectơ chỉ phương của đường thẳng cho bởi phương trình tham số",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian với hệ toạ độ $Oxyz,$ cho đường thẳng $d\\colon\\begin{cases}x=0\\\\y=t\\\\z=2-t\\end{cases}\\!.$ Vectơ nào dưới đây là vectơ chỉ phương của đường thẳng $d?$",
+   "o": [
+    "${\\vec u=(1;0;-1)}.$",
+    "${\\vec u=(0;1;-1)}.$",
+    "${\\vec u=(0;0;2)}.$",
+    "${\\vec u=(0;1;2)}.$"
+   ],
+   "a": 1,
+   "hint": "Vectơ chỉ phương gồm các hệ số của $t.$",
+   "steps": [
+    "Hệ số của $t$ lần lượt là $0;$ $1;$ $-1$ nên ${\\vec u=(0;1;-1)}.$ Chọn **B**."
+   ],
+   "alt": "D lấy nhầm số hạng tự do 2 của $z;$ C là toạ độ điểm $(0;0;2)$ thuộc $d.$"
+  },
+  {
+   "id": "ck2-12-hn-2425-tn9",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tính chất tích phân: tách tổng",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Nếu ${\\int_1^3 f(x)\\,dx=2}$ thì $\\int_1^3\\big[f(x)+2x\\big]\\,dx$ bằng",
+   "o": [
+    "$18.$",
+    "$10.$",
+    "$12.$",
+    "$20.$"
+   ],
+   "a": 1,
+   "hint": "$\\int_a^b\\big[f(x)+g(x)\\big]dx=\\int_a^b f(x)\\,dx+\\int_a^b g(x)\\,dx.$",
+   "steps": [
+    "$\\int_1^3 2x\\,dx=x^2\\Big|_1^3=9-1=8.$",
+    "Vậy tích phân cần tìm bằng ${2+8=10}.$ Chọn **B**."
+   ],
+   "alt": "C là ${2+9+1}$ (cộng thay vì trừ giá trị tại cận dưới)."
+  },
+  {
+   "id": "ck2-12-hn-2425-tn10",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B16",
+   "tenDang": "Góc giữa hai đường thẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian với hệ trục $Oxyz,$ cho hai đường thẳng $d_1\\colon\\tfrac x1=\\tfrac{y+1}{-1}=\\tfrac{z-1}2$ và $d_2\\colon\\tfrac{x+1}{-1}=\\tfrac y1=\\tfrac{z-3}1.$ Góc giữa hai đường thẳng đó bằng",
+   "o": [
+    "$90^\\circ.$",
+    "$45^\\circ.$",
+    "$30^\\circ.$",
+    "$60^\\circ.$"
+   ],
+   "a": 0,
+   "hint": "$\\cos(d_1,d_2)=\\dfrac{|\\vec u_1\\cdot\\vec u_2|}{|\\vec u_1|\\cdot|\\vec u_2|}.$",
+   "steps": [
+    "${\\vec u_1=(1;-1;2)},$ ${\\vec u_2=(-1;1;1)}.$",
+    "$\\vec u_1\\cdot\\vec u_2=-1-1+2=0$ nên ${d_1\\perp d_2},$ góc bằng $90^\\circ.$ Chọn **A**."
+   ],
+   "alt": "Tích vô hướng bằng 0 thì góc là $90^\\circ,$ không cần tính độ dài."
+  },
+  {
+   "id": "ck2-12-hn-2425-tn11",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Phương trình tham số của đường thẳng qua một điểm, biết vectơ chỉ phương",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Đường thẳng $d$ đi qua $M(2;0;-1)$ và có vectơ chỉ phương ${\\vec a=(2;-3;1)}$ có phương trình",
+   "o": [
+    "$\\begin{cases}x=4+2t\\\\y=-3t\\\\z=2+t\\end{cases}\\!.$",
+    "$\\begin{cases}x=-2+2t\\\\y=-3t\\\\z=1+t\\end{cases}\\!.$",
+    "$\\begin{cases}x=2+2t\\\\y=-3t\\\\z=-1+t\\end{cases}\\!.$",
+    "$\\begin{cases}x=-2+4t\\\\y=-6t\\\\z=1+2t\\end{cases}\\!.$"
+   ],
+   "a": 2,
+   "hint": "${x=x_0+at},$ ${y=y_0+bt},$ ${z=z_0+ct}.$",
+   "steps": [
+    "Thay $M(2;0;-1),$ ${\\vec a=(2;-3;1)}{:}$ ${x=2+2t},$ ${y=-3t},$ ${z=-1+t}.$ Chọn **C**."
+   ],
+   "alt": "B và D sai dấu toạ độ điểm (đi qua $(-2;0;1)).$ A có đúng vectơ chỉ phương nhưng đi qua $(4;0;2),$ điểm này không thuộc $d.$"
+  },
+  {
+   "id": "ck2-12-hn-2425-tn12",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Phương trình mặt phẳng qua ba điểm",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian với hệ toạ độ $Oxyz,$ viết phương trình mặt phẳng đi qua ba điểm $A(1;1;4),$ $B(2;7;9),$ $C(0;9;13).$",
+   "o": [
+    "$2x+y+z+1=0.$",
+    "${x-y+z-4=0}.$",
+    "$2x+y-z-2=0.$",
+    "$7x-2y+z-9=0.$"
+   ],
+   "a": 1,
+   "hint": "Vectơ pháp tuyến ${\\vec n=\\big[\\overrightarrow{AB},\\overrightarrow{AC}\\big]}.$",
+   "steps": [
+    "${\\overrightarrow{AB}=(1;6;5)},$ ${\\overrightarrow{AC}=(-1;8;9)},$ $\\big[\\overrightarrow{AB},\\overrightarrow{AC}\\big]=(14;-14;14),$ chọn ${\\vec n=(1;-1;1)}.$",
+    "Mặt phẳng: $(x-1)-(y-1)+(z-4)=0,$ tức là ${x-y+z-4=0}.$ Chọn **B**."
+   ],
+   "alt": "Cách nhanh: thay toạ độ $A,$ $B,$ $C$ vào từng phương án. Với B: ${1-1+4-4=0},$ ${2-7+9-4=0},$ $0-9+13-4=0.$"
+  },
+  {
+   "id": "ck2-12-hn-2425-ds1",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12B17",
+   "tenDang": "Đài kiểm soát không lưu: mặt cầu, điểm và đường thẳng, thời gian bay trong vùng phát sóng",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Trong không gian hệ trục toạ độ $Oxyz$ (đơn vị trên mỗi trục là kilômét), đài kiểm soát không lưu của một sân bay ở vị trí $O(0;0;0)$ và được thiết kế phát hiện máy bay ở khoảng cách tối đa 600 km. Một máy bay đang chuyển động với vận tốc 900 km/h theo đường thẳng $d$ có phương trình $\\begin{cases}x=-1000+100t\\\\y=-300+80t\\\\z=100\\sqrt{11}\\end{cases}$ ${(t\\in\\mathbb{R})}$ và hướng về đài kiểm soát không lưu (như hình dưới). Xét tính đúng sai của các khẳng định sau:",
+   "fig": "<svg viewBox=\"0 0 310 254\" width=\"310\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"150\" cy=\"126\" r=\"92\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M58 126 A92 34 0 0 0 242 126\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M58 126 A92 34 0 0 1 242 126\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"150\" y1=\"234\" x2=\"150\" y2=\"34\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M150 6 L153.4 15 L146.6 15Z\" fill=\"currentColor\"/><line x1=\"150\" y1=\"34\" x2=\"150\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"28\" y1=\"126\" x2=\"58\" y2=\"126\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"58\" y1=\"126\" x2=\"242\" y2=\"126\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M290 126 L281 129.4 L281 122.6Z\" fill=\"currentColor\"/><line x1=\"242\" y1=\"126\" x2=\"281\" y2=\"126\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"188\" y1=\"70\" x2=\"150\" y2=\"126\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M80 229 L82.2 219.6 L87.9 223.5Z\" fill=\"currentColor\"/><line x1=\"150\" y1=\"126\" x2=\"85.1\" y2=\"221.6\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"10\" y1=\"91.9\" x2=\"72\" y2=\"97\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1.8\"/><line x1=\"72\" y1=\"97\" x2=\"214\" y2=\"108.8\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"214\" y1=\"108.8\" x2=\"286\" y2=\"114.8\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1.8\"/><circle cx=\"10\" cy=\"91.9\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"72\" cy=\"97\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"214\" cy=\"108.8\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"150\" cy=\"126\" r=\"2.6\" fill=\"currentColor\"/><text x=\"12\" y=\"85.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><text x=\"82\" y=\"91.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><text x=\"218\" y=\"122.7\" text-anchor=\"middle\" font-size=\"15\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><text x=\"161\" y=\"143.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><text x=\"284\" y=\"107.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">d</text><text x=\"286\" y=\"143\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"162\" y=\"15\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">z</text><text x=\"94\" y=\"237\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text></svg>",
+   "figAlt": "Mặt cầu tâm O có đường xích đạo, trục Oz thẳng đứng, trục Oy nằm ngang sang phải, trục Ox chéo xuống bên trái. Đường thẳng d đi từ điểm A ở ngoài mặt cầu bên trái, cắt mặt cầu tại B rồi tại C, ra ngoài về phía phải.",
+   "s": [
+    {
+     "x": "Phương trình mặt cầu để mô tả ranh giới bên ngoài vùng phát sóng của đài kiểm soát không lưu trong không gian là $x^2+y^2+z^2=360000.$",
+     "a": true,
+     "why": "Mặt cầu tâm $O,$ bán kính $600{:}$ $x^2+y^2+z^2=600^2=360000.$"
+    },
+    {
+     "x": "Máy bay đang chuyển động theo đường thẳng $d$ đến vị trí điểm $M(-500;$ $100;100\\sqrt{11}).$ Vị trí này nằm ngoài vùng kiểm soát không lưu của đài kiểm soát không lưu sân bay.",
+     "a": true,
+     "why": "${M\\in d}$ ứng với ${t=5}.$ $OM^2=250000+10000+110000=370000\\gt360000$ nên ${OM\\gt600}{:}$ $M$ nằm ngoài vùng kiểm soát."
+    },
+    {
+     "x": "Thời gian kể từ khi đài kiểm soát không lưu phát hiện máy bay đến khi máy bay ra khỏi vùng kiểm soát không lưu là $\\dfrac43$ giờ.",
+     "a": false,
+     "why": "Thay $d$ vào mặt cầu: $(-1000+100t)^2+(-300+80t)^2+110000=360000\\Leftrightarrow41t^2-620t+2100=0\\Leftrightarrow t=\\dfrac{210}{41}$ hoặc ${t=10}.$ Hai giao điểm cách nhau $\\left(10-\\dfrac{210}{41}\\right)\\cdot\\sqrt{100^2+80^2}=\\dfrac{200}{41}\\cdot20\\sqrt{41}=\\dfrac{4000}{\\sqrt{41}}\\approx624{,}7\\ \\mathrm{km},$ thời gian $\\approx\\dfrac{624{,}7}{900}\\approx0{,}69$ giờ ${\\approx42}$ phút, không phải $\\dfrac43$ giờ."
+    },
+    {
+     "x": "Ranh giới vùng phát sóng bên ngoài của đài kiểm soát không lưu trong không gian là mặt cầu có bán kính bằng 300 km.",
+     "a": false,
+     "why": "Bán kính là khoảng cách tối đa 600 km."
+    }
+   ],
+   "hint": "Vùng phát sóng là khối cầu tâm $O$ bán kính 600. Quãng đường bay trong vùng là dây cung nối hai giao điểm của $d$ với mặt cầu; thời gian bằng quãng đường chia vận tốc 900 km/h.",
+   "alt": "Ý c: tham số $t$ không phải là thời gian (vectơ $(100;80;0)$ có độ dài ${20\\sqrt{41}\\approx128},$ không phải 900), nên không lấy hiệu hai giá trị $t$ làm số giờ. Ý d: 300 km là nhầm nửa bán kính."
+  },
+  {
+   "id": "ck2-12-hn-2425-ds2",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Sân vận động hình chóp cụt: góc, khoảng cách, cặp vectơ chỉ phương, phương trình mặt phẳng",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một sân vận động được xây dựng theo mô hình là hình chóp cụt $OAGD.BCFE$ có hai đáy song song với nhau. Mặt sân $OAGD$ là hình chữ nhật và được gắn hệ trục $Oxyz$ như hình dưới (đơn vị trên mỗi trục toạ độ là mét). Mặt sân $OAGD$ có chiều dài ${OA=100}\\ \\mathrm{m},$ chiều rộng ${OD=60}\\ \\mathrm{m}$ và toạ độ điểm $B(10;10;8).$ Xét tính đúng sai của các khẳng định sau",
+   "fig": "<svg viewBox=\"0 0 344 272\" width=\"344\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M127.9 56 L131.3 65 L124.5 65Z\" fill=\"currentColor\"/><line x1=\"127.9\" y1=\"239.7\" x2=\"127.9\" y2=\"65\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M338 117.6 L331.9 125 L328.5 119.1Z\" fill=\"currentColor\"/><line x1=\"294\" y1=\"142.9\" x2=\"330.2\" y2=\"122.1\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M14.6 126.4 L23.4 130.4 L18.6 135.2Z\" fill=\"currentColor\"/><line x1=\"55.3\" y1=\"167.1\" x2=\"21\" y2=\"132.8\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"55.3\" y1=\"167.1\" x2=\"221.4\" y2=\"72.5\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"221.4\" y1=\"72.5\" x2=\"294\" y2=\"142.9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"221.4\" y1=\"72.5\" x2=\"233.5\" y2=\"26.3\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"127.9\" y1=\"239.7\" x2=\"294\" y2=\"142.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"127.9\" y1=\"239.7\" x2=\"55.3\" y2=\"167.1\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"127.9\" y1=\"239.7\" x2=\"158.7\" y2=\"162.7\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"158.7\" y1=\"162.7\" x2=\"294\" y2=\"84.6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"294\" y1=\"84.6\" x2=\"294\" y2=\"142.9\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"158.7\" y1=\"162.7\" x2=\"100.4\" y2=\"103.3\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"55.3\" y1=\"167.1\" x2=\"100.4\" y2=\"103.3\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"100.4\" y1=\"103.3\" x2=\"233.5\" y2=\"26.3\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"233.5\" y1=\"26.3\" x2=\"294\" y2=\"84.6\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"127.9\" cy=\"239.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"127.9\" y=\"260\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><circle cx=\"294\" cy=\"142.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"298\" y=\"163.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"158.7\" cy=\"162.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"170.7\" y=\"174\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"294\" cy=\"84.6\" r=\"2.6\" fill=\"currentColor\"/><text x=\"307\" y=\"85.9\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"55.3\" cy=\"167.1\" r=\"2.6\" fill=\"currentColor\"/><text x=\"41.3\" y=\"178.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"100.4\" cy=\"103.3\" r=\"2.6\" fill=\"currentColor\"/><text x=\"89.4\" y=\"101.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">E</text><circle cx=\"233.5\" cy=\"26.3\" r=\"2.6\" fill=\"currentColor\"/><text x=\"233.5\" y=\"19.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">F</text><circle cx=\"221.4\" cy=\"72.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"208.4\" y=\"72.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">G</text><text x=\"141.1\" y=\"62.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">z</text><text x=\"338\" y=\"136.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"27.8\" y=\"122\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text></svg>",
+   "figAlt": "Hình chóp cụt OAGD.BCFE có đáy lớn OAGD nằm trong mặt phẳng Oxy: O ở dưới cùng, A trên tia Ox chéo lên bên phải, D trên tia Oy chéo lên bên trái, trục Oz thẳng đứng. Đáy nhỏ BCFE ở phía trên: B gần O, C gần A, F gần G, E gần D. Ba cạnh DG, GA, GF nét đứt.",
+   "s": [
+    {
+     "x": "cosin của góc giữa hai mặt phẳng $(OAG)$ và $(BCF)$ bằng 1",
+     "a": true,
+     "why": "$(OAG)$ là mặt đáy lớn, $(BCF)$ là mặt đáy nhỏ; hai đáy song song nên góc bằng $0^\\circ,$ ${\\cos0^\\circ=1}.$"
+    },
+    {
+     "x": "khoảng cách từ $B$ đến $(OAG)$ bằng 8 m",
+     "a": true,
+     "why": "$(OAG)$ là mặt phẳng ${(Oxy)\\colon z=0},$ nên $d\\big(B,(OAG)\\big)=|z_B|=8$ (m)."
+    },
+    {
+     "x": "một cặp vectơ chỉ phương của $(OACB)$ là $\\left(\\overrightarrow{OA},\\overrightarrow{OG}\\right)$",
+     "a": false,
+     "why": "$G(100;60;0),$ $\\overrightarrow{OA}$ và $\\overrightarrow{OG}$ cùng nằm trong $(Oxy),$ nên là cặp vectơ chỉ phương của mặt sân $(OAGD).$ Mặt phẳng $(OACB)$ chứa $B$ có cao độ 8 nên không trùng $(Oxy),$ $\\overrightarrow{OG}$ không song song với $(OACB).$"
+    },
+    {
+     "x": "phương trình tổng quát của mặt phẳng $(OACB)$ có dạng $ax+4y+cz+d=0.$ Tính giá trị biểu thức ${a+c+d=-5}.$",
+     "a": true,
+     "why": "$A(100;0;0),$ $\\big[\\overrightarrow{OA},\\overrightarrow{OB}\\big]=(0;-800;1000)$ cùng phương $(0;4;-5).$ Qua $O$ nên $(OACB)\\colon4y-5z=0{:}$ ${a=0},$ ${c=-5},$ ${d=0},$ ${a+c+d=-5}.$"
+    }
+   ],
+   "hint": "Đọc toạ độ các đỉnh từ hình: $O(0;0;0),$ $A(100;0;0),$ $D(0;60;0),$ $G(100;60;0).$ Mặt phẳng $(OACB)$ đi qua $O,$ $A,$ $B.$",
+   "alt": "Ý c: hai vectơ chỉ phương phải cùng song song với chính mặt phẳng $(OACB);$ $\\overrightarrow{OG}$ nằm ở mặt đáy. Ý d: hệ số của $y$ phải là 4 nên nhân vectơ pháp tuyến $(0;-4;5)$ với $-1.$"
+  },
+  {
+   "id": "ck2-12-hn-2425-tln1",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B16",
+   "tenDang": "Góc giữa hai mặt phẳng: hai tấm pin năng lượng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Trên một cánh đồng điện mặt trời, người ta đã thiết lập sẵn một hệ toạ độ $Oxyz.$ Hai tấm pin năng lượng lần lượt nằm trong hai mặt phẳng $(P)\\colon x+3z+1=0;$ $(Q)\\colon2x+z+7=0.$ Tính góc (đơn vị độ) giữa $(P)$ và $(Q).$",
+   "a": 45,
+   "hint": "$\\cos\\big((P),(Q)\\big)=\\dfrac{|\\vec n_P\\cdot\\vec n_Q|}{|\\vec n_P|\\cdot|\\vec n_Q|}.$",
+   "steps": [
+    "${\\vec n_P=(1;0;3)},$ ${\\vec n_Q=(2;0;1)};$ $\\vec n_P\\cdot\\vec n_Q=2+0+3=5.$",
+    "$\\cosφ=\\dfrac5{\\sqrt{10}\\cdot\\sqrt5}=\\dfrac1{\\sqrt2},$ nên ${φ=45^\\circ}.$"
+   ],
+   "alt": "Phương trình thiếu $y$ thì hệ số của $y$ bằng 0, đừng đọc nhầm ${\\vec n_P=(1;3;0)}.$"
+  },
+  {
+   "id": "ck2-12-hn-2425-tln2",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân lượng giác, đồng nhất dạng a − √b",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Kết quả của tích phân $\\int_0^{\\fracπ4}\\sin x\\,dx=\\dfrac{a-\\sqrt b}2.$ Tính ${a+b}.$",
+   "a": 4,
+   "hint": "$\\int\\sin x\\,dx=-\\cos x+C.$",
+   "steps": [
+    "$\\int_0^{\\fracπ4}\\sin x\\,dx=-\\cos x\\Big|_0^{\\fracπ4}=-\\dfrac{\\sqrt2}2+1=\\dfrac{2-\\sqrt2}2.$",
+    "Vậy ${a=2},$ ${b=2},$ ${a+b=4}.$"
+   ],
+   "alt": "Sai dấu nguyên hàm ($\\cos x)$ sẽ ra $\\dfrac{\\sqrt2-2}2,$ không đúng dạng $\\dfrac{a-\\sqrt b}2$ với $a,$ $b$ dương."
+  },
+  {
+   "id": "ck2-12-hn-2425-tln3",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Đường thẳng chứa tia nắng qua đỉnh cột và bóng của nó",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Trên mặt đất phẳng, người ta dựng một cây cột thẳng cao 6 m vuông góc với mặt đất, có chân cột đặt tại vị trí $O$ trên mặt đất. Tại một thời điểm, dưới ánh nắng mặt trời, bóng của đỉnh cột dưới mặt đất cách chân cột 4 m về hướng S60°E (hướng tạo với hướng nam góc $60^\\circ,$ tạo với hướng đông góc $30^\\circ).$ Chọn hệ trục $Oxyz$ có gốc toạ độ là $O,$ tia $Ox$ chỉ hướng nam, tia $Oy$ chỉ hướng đông, tia $Oz$ chứa cây cột, đơn vị đo là mét. Phương trình đường thẳng chứa tia nắng mặt trời đi qua đỉnh cột tại thời điểm đang xét có phương trình $\\dfrac{x-x_0}a=\\dfrac{y-y_0}{\\sqrt3}=\\dfrac zc.$ Tính ${x_0+a+c}.$",
+   "fig": "<svg viewBox=\"0 0 300 262\" width=\"300\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"70\" cy=\"32\" r=\"15\" fill=\"var(--acc,#f2522e)\" fill-opacity=\"0.35\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.4\"/><line x1=\"89\" y1=\"32\" x2=\"96\" y2=\"32\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.6\"/><line x1=\"86.5\" y1=\"41.5\" x2=\"92.5\" y2=\"45\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.6\"/><line x1=\"79.5\" y1=\"48.5\" x2=\"83\" y2=\"54.5\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"51\" x2=\"70\" y2=\"58\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.6\"/><line x1=\"60.5\" y1=\"48.5\" x2=\"57\" y2=\"54.5\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.6\"/><line x1=\"53.5\" y1=\"41.5\" x2=\"47.5\" y2=\"45\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.6\"/><line x1=\"51\" y1=\"32\" x2=\"44\" y2=\"32\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.6\"/><line x1=\"53.5\" y1=\"22.5\" x2=\"47.5\" y2=\"19\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.6\"/><line x1=\"60.5\" y1=\"15.5\" x2=\"57\" y2=\"9.5\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"13\" x2=\"70\" y2=\"6\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.6\"/><line x1=\"79.5\" y1=\"15.5\" x2=\"83\" y2=\"9.5\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.6\"/><line x1=\"86.5\" y1=\"22.5\" x2=\"92.5\" y2=\"19\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.6\"/><path d=\"M103 92 L96.8 87.7 L101.5 84.6Z\" fill=\"var(--acc,#f2522e)\"/><line x1=\"86\" y1=\"66\" x2=\"99.2\" y2=\"86.1\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.4\"/><path d=\"M134 26 L137.4 35 L130.6 35Z\" fill=\"currentColor\"/><line x1=\"134\" y1=\"154\" x2=\"134\" y2=\"35\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M276 154 L267 157.4 L267 150.6Z\" fill=\"currentColor\"/><line x1=\"134\" y1=\"154\" x2=\"267\" y2=\"154\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M56 240 L59.5 231 L64.6 235.6Z\" fill=\"currentColor\"/><line x1=\"134\" y1=\"154\" x2=\"62\" y2=\"233.3\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"134\" y1=\"154\" x2=\"209\" y2=\"210\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"134\" y1=\"96\" x2=\"209\" y2=\"210\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"99.5\" y1=\"43.6\" x2=\"134\" y2=\"96\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><circle cx=\"134\" cy=\"154\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"134\" cy=\"96\" r=\"2.6\" fill=\"currentColor\"/><circle cx=\"209\" cy=\"210\" r=\"2.6\" fill=\"currentColor\"/><path d=\"M117.9 171.8 A24 24 0 0 0 153.2 168.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M159.6 173.3 A32 32 0 0 0 166 154\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"129\" y=\"196\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">60°</text><text x=\"200\" y=\"174\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">30°</text><text x=\"147\" y=\"97.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><text x=\"121\" y=\"154.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><text x=\"221\" y=\"221.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text><text x=\"146\" y=\"36\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">z</text><text x=\"272\" y=\"171\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"272\" y=\"144\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" font-weight=\"700\" fill=\"currentColor\">E</text><text x=\"76\" y=\"246\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"48\" y=\"226\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" font-weight=\"700\" fill=\"currentColor\">S</text></svg>",
+   "figAlt": "Mặt trời ở góc trên bên trái. Hệ trục gốc O: Oz thẳng đứng có điểm A là đỉnh cột; Oy nằm ngang sang phải, ghi E (hướng đông); Ox chéo xuống bên trái, ghi S (hướng nam). Tia nắng đi qua A tới điểm A' trên mặt đất, nằm giữa hai tia Ox và Oy; góc giữa OA' và Ox là 60°, góc giữa OA' và Oy là 30°.",
+   "a": 0,
+   "hint": "Đỉnh cột $A(0;0;6);$ bóng $A'$ cách $O$ 4 m, tạo với $Ox$ góc $60^\\circ,$ với $Oy$ góc $30^\\circ.$ Tia nắng là đường thẳng $AA'.$",
+   "steps": [
+    "$A'\\left(4\\cos60^\\circ;4\\cos30^\\circ;0\\right)=\\left(2;2\\sqrt3;0\\right)\\!.$",
+    "$\\overrightarrow{AA'}=\\left(2;2\\sqrt3;-6\\right)=2\\left(1;\\sqrt3;-3\\right)\\!;$ mẫu của $y$ là $\\sqrt3$ nên ${a=1},$ ${c=-3}.$",
+    "Mẫu của $z$ là $z$ nên điểm $(x_0;y_0;0)$ trên đường thẳng có cao độ 0, đó là $A'{:}$ ${x_0=2}.$",
+    "$x_0+a+c=2+1-3=0.$",
+    "Lưu ý: đề in “tại ví trí $O\\text{”},$ ở đây ghi “tại vị trí $O\\text{”}.$"
+   ],
+   "alt": "Bẫy: đổi chỗ $\\cos$ và $\\sin$ cho $A'(2\\sqrt3;2;0).$ Góc $60^\\circ$ đo từ hướng nam ($Ox)$ nên hoành độ là ${4\\cos60^\\circ=2}.$"
+  },
+  {
+   "id": "ck2-12-hn-2425-tln4",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Điểm thuộc mặt phẳng, tìm toạ độ còn thiếu",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian với hệ toạ độ $Oxyz,$ cho mặt phẳng $(P)\\colon x-2y+2z-5=0.$ Điểm $M(5;1;c)$ nằm trên mặt phẳng $(P).$ Tìm $c.$",
+   "a": 1,
+   "hint": "Thay toạ độ $M$ vào phương trình $(P).$",
+   "steps": [
+    "$5-2+2c-5=0\\Leftrightarrow2c=2\\Leftrightarrow c=1.$"
+   ],
+   "alt": "Kiểm tra: $5-2\\cdot1+2\\cdot1-5=0.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-12-hn-2425-tl1",
+   "t": "tl",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Thể tích vật thể biết diện tích thiết diện là tam giác đều",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Cho phần vật thể $(T)$ giới hạn bởi hai mặt phẳng có phương trình ${x=0}$ và ${x=2}.$ Cắt phần vật thể $(T)$ bởi mặt phẳng vuông góc với trục $Ox$ tại điểm có hoành độ $x$ ${(0\\le x\\le2)},$ ta được thiết diện là một tam giác đều có độ dài cạnh bằng ${x\\sqrt{2-x}}.$ Tính thể tích $V$ của phần vật thể $(T).$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$V=\\dfrac{\\sqrt3}3\\approx0{,}58$",
+     "steps": [
+      "Diện tích thiết diện: $S(x)=\\dfrac{\\sqrt3}4\\left(x\\sqrt{2-x}\\right)^2=\\dfrac{\\sqrt3}4\\left(2x^2-x^3\\right)\\!.$",
+      "$V=\\int_0^2\\dfrac{\\sqrt3}4\\left(2x^2-x^3\\right)dx=\\dfrac{\\sqrt3}4\\left(\\dfrac{16}3-4\\right)=\\dfrac{\\sqrt3}3\\approx0{,}58.$"
+     ],
+     "cham": [
+      0.5,
+      0.5
+     ],
+     "dapSo": 0.58,
+     "donVi": null
+    }
+   ],
+   "hint": "Thể tích ${V=\\int_a^b S(x)\\,dx}$ với $S(x)$ là diện tích thiết diện; tam giác đều cạnh $m$ có diện tích $\\dfrac{\\sqrt3}4m^2.$",
+   "alt": "Hướng dẫn chấm cho 0,5 điểm khi viết đúng công thức và kết quả. Bình phương cạnh: $\\left(x\\sqrt{2-x}\\right)^2=x^2(2-x).$"
+  },
+  {
+   "id": "ck2-12-hn-2425-tl2",
+   "t": "tl",
+   "topic": "Xác suất",
+   "dang": "12B18",
+   "tenDang": "Xác suất có điều kiện từ bảng thử nghiệm hai loại thuốc",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Một công ty dược phẩm muốn so sánh tác dụng điều trị bệnh X của hai loại thuốc M và N. Công ty đã tiến hành thử nghiệm với 4000 bệnh nhân mắc bệnh X trong đó có 2400 bệnh nhân dùng thuốc M, 1600 bệnh nhân dùng thuốc N. Kết quả được cho trong bảng dưới. Chọn ngẫu nhiên một bệnh nhân trong số 4000 bệnh nhân thử nghiệm sau khi uống thuốc. Tính xác suất bệnh nhân đó uống thuốc M, biết rằng bệnh nhân đó khỏi bệnh.",
+   "fig": "<table class=\"qtb\"><tr><th>Kết quả / Uống thuốc</th><th>M</th><th>N</th></tr><tr><th>Khỏi bệnh</th><td>1600</td><td>1200</td></tr><tr><th>Không khỏi bệnh</th><td>800</td><td>400</td></tr></table>",
+   "figAlt": "Bảng số liệu. Kết quả / Uống thuốc: M; N. Khỏi bệnh: 1600; 1200. Không khỏi bệnh: 800; 400.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$P(A|B)=\\dfrac47\\approx0{,}57$",
+     "steps": [
+      "Gọi $A{:}$ \"Bệnh nhân đó uống thuốc M\", $B{:}$ \"Bệnh nhân đó khỏi bệnh\".",
+      "Biến cố cần tính xác suất là $A$ với điều kiện $B,$ tức là $P(A|B).$",
+      "$P(A|B)=\\dfrac{1600}{1600+1200}=\\dfrac47\\approx0{,}57.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.5
+     ],
+     "dapSo": 0.57,
+     "donVi": null
+    }
+   ],
+   "hint": "Biết bệnh nhân khỏi bệnh nên chỉ xét hàng \"Khỏi bệnh\": $1600+1200=2800$ người.",
+   "alt": "Bẫy: tính $P(B|A)=\\dfrac{1600}{2400}=\\dfrac23$ (khỏi bệnh khi biết uống thuốc M) là đảo điều kiện."
+  },
+  {
+   "id": "ck2-12-hn-2425-tl3",
+   "t": "tl",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Máy bay hạ cánh xuyên qua lớp mây: giao điểm đường thẳng và mặt phẳng",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Trong không gian với hệ toạ độ $Oxyz$ (đơn vị trên mỗi trục toạ độ là kilômét) một máy bay đang ở vị trí $A(3{,}5;-2;0{,}4)$ và sẽ hạ cánh ở vị trí $B(3{,}5;5{,}5;0)$ trên đường băng $EG$ (tham khảo hình dưới). Có một lớp mây được mô phỏng bởi một mặt phẳng đi qua ba điểm $M,$ $N,$ $P$ có phương trình $2x-4y+5z-1=0.$ Tìm toạ độ của điểm $C$ là vị trí mà máy bay xuyên qua đám mây để hạ cánh.",
+   "fig": "<svg viewBox=\"0 0 350 258\" width=\"350\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M73.1 217.1 L23.4 116.2 L185.2 79.3Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.13\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"1.6\"/><line x1=\"23.4\" y1=\"116.2\" x2=\"185.2\" y2=\"116.2\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M185.2 19.7 L188.6 28.7 L181.8 28.7Z\" fill=\"currentColor\"/><line x1=\"185.2\" y1=\"79.3\" x2=\"185.2\" y2=\"28.7\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"185.2\" y1=\"116.2\" x2=\"185.2\" y2=\"79.3\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M341.4 116.2 L332.4 119.6 L332.4 112.8Z\" fill=\"currentColor\"/><line x1=\"185.2\" y1=\"116.2\" x2=\"332.4\" y2=\"116.2\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M47.5 239.8 L51.9 231.2 L56.5 236.3Z\" fill=\"currentColor\"/><line x1=\"185.2\" y1=\"116.2\" x2=\"54.2\" y2=\"233.8\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"81.6\" y1=\"85\" x2=\"131.3\" y2=\"103.5\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"2\"/><line x1=\"131.3\" y1=\"103.5\" x2=\"162.5\" y2=\"115.1\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"162.5\" y1=\"115.1\" x2=\"279\" y2=\"158.8\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"2\"/><line x1=\"223.6\" y1=\"158.8\" x2=\"332.9\" y2=\"158.8\" stroke=\"currentColor\" stroke-width=\"2.4\"/><line x1=\"202.3\" y1=\"129.9\" x2=\"223.6\" y2=\"158.8\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"202.3\" y1=\"129.9\" x2=\"202.3\" y2=\"156\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><circle cx=\"185.2\" cy=\"116.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"195.2\" y=\"111.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><circle cx=\"185.2\" cy=\"79.3\" r=\"2.6\" fill=\"currentColor\"/><text x=\"197.2\" y=\"78.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">P</text><circle cx=\"23.4\" cy=\"116.2\" r=\"2.6\" fill=\"currentColor\"/><text x=\"21.4\" y=\"109.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">N</text><circle cx=\"73.1\" cy=\"217.1\" r=\"2.6\" fill=\"currentColor\"/><text x=\"59.1\" y=\"222.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><circle cx=\"81.6\" cy=\"85\" r=\"2.6\" fill=\"currentColor\"/><text x=\"79.6\" y=\"78.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"131.3\" cy=\"103.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"127.3\" y=\"131.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"202.3\" cy=\"129.9\" r=\"2.6\" fill=\"currentColor\"/><text x=\"191.3\" y=\"142.2\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"202.3\" cy=\"156\" r=\"2.6\" fill=\"currentColor\"/><text x=\"200.3\" y=\"175.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">H</text><circle cx=\"223.6\" cy=\"158.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"229.6\" y=\"179.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">E</text><circle cx=\"279\" cy=\"158.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"281\" y=\"179.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"332.9\" cy=\"158.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"334.9\" y=\"179.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">G</text><text x=\"198.3\" y=\"26.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">z</text><text x=\"338.6\" y=\"107.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"37.6\" y=\"235.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text></svg>",
+   "figAlt": "Hệ trục Oxyz: Oz thẳng đứng, Oy nằm ngang sang phải, Ox chéo xuống bên trái. Lớp mây là tam giác MNP với P trên trục Oz, N ở bên trái O trên đường thẳng chứa Oy, M trên trục Ox. Đường bay từ A ở phía trên bên trái đi xuống, cắt tam giác MNP tại C, qua D rồi tới B trên đường băng EG ở bên phải.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$C\\left(\\dfrac72;\\dfrac74;\\dfrac15\\right)$",
+     "steps": [
+      "$\\overrightarrow{AB}=(0;7{,}5;-0{,}4).$",
+      "Phương trình tham số của $AB{:}$ ${x=3{,}5},$ ${y=-2+7{,}5t},$ ${z=0{,}4-0{,}4t}.$",
+      "Thay vào mặt phẳng: $2\\cdot3{,}5-4(-2+7{,}5t)+5(0{,}4-0{,}4t)-1=0\\Leftrightarrow16-32t=0\\Leftrightarrow t=\\dfrac12,$ nên $C=AB\\cap(α)=\\left(\\dfrac72;\\dfrac74;\\dfrac15\\right)\\!.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.5
+     ]
+    }
+   ],
+   "hint": "Máy bay bay thẳng từ $A$ đến $B;$ điểm xuyên mây là giao điểm của đường thẳng $AB$ với mặt phẳng mây.",
+   "alt": "$t=\\dfrac12\\in[0;1]$ nên $C$ nằm giữa $A$ và $B$ (trung điểm của $AB).$ Kiểm tra: ${7-7+1-1=0}.$"
+  }
+ ],
+ "luuY": "Tờ đề không in điểm từng phần; lấy 3 – 2 – 2 – 3 theo ma trận, bản đặc tả kèm theo đề của trường. Tự luận mỗi bài 1 điểm theo hướng dẫn chấm."
+}
