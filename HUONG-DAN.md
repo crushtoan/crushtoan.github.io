@@ -289,6 +289,7 @@ Bấm vào mục nào thì địa chỉ trên trình duyệt đổi theo mục �
 - `/?muc=ky-thi`, `/?muc=thpt`, `/?muc=danh-gia-nang-luc`, `/?muc=tuyen-sinh-10`, `/?muc=kiem-tra`
 - `/?muc=kiem-tra/toan-10`, `/?muc=kiem-tra/toan-10/cuoi-ki-1` (đổi lớp, đổi `giua`/`cuoi`, đổi kì)
 - `/?muc=tinh-diem`, `/?muc=may-tinh`
+- `/?muc=hinh-khong-gian`, hoặc mở thẳng một bài: `/?muc=hinh-khong-gian&bai=mai-nha`
 - `/?muc=so-tay` (việc cần làm), `/?muc=so-tay/muc-tieu`, `/?muc=so-tay/chi-tieu`
 - `/?muc=tuyen-sinh-dai-hoc`, hoặc mở thẳng một trường: `/?muc=tuyen-sinh-dai-hoc&truong=DDK` (đổi `DDK` thành mã trường khác)
 - `/?muc=tu-van-tuyen-sinh`: Tư vấn cùng Crush, chọn môn và phương thức để xem trường nào nhận
@@ -324,6 +325,15 @@ Máy tính cầm tay của lớp thầy Minh Hoàng, chạy ngay trong web và c
 - Khác máy thật: chạm được vào màn hình để chọn, và gõ được bằng bàn phím máy tính.
 - Chữ trên màn hình là IBM Plex Mono (giấy phép OFL). Thêm hay bớt tệp trong `may-tinh/` thì sửa `ASSETS` và tăng `VERSION` trong `sw.js`.
 - Cài đặt, biến nhớ và các phép tính gần đây nằm trên máy của em (`localStorage`, tên `mh10b` và `mh10bdl`).
+
+## Hình không gian 3D
+
+Học sinh xoay, phóng to hình, kéo thanh số và xem lời giải từng bước. Mở ở trang đầu hoặc `/?muc=hinh-khong-gian`.
+
+- `hinh3d/khung.js` là phần vẽ (WebGL tự viết, không dùng thư viện ngoài), `hinh3d/bai.js` là nội dung từng bài, `hinh3d/hinh3d.js` và `hinh3d/hinh3d.css` là giao diện. Sửa một trong bốn tệp thì tăng `H3_BAN` trong `index.html`.
+- Để không lag: chỉ vẽ khi hình thay đổi (để yên thì không vẽ), máy không kịp thì tự giảm độ nét. Nét khuất tự thành nét đứt ở mọi góc nhìn.
+- Thêm bài: thêm một mục vào `BAI` trong `bai.js`, cách ghi nằm ở đầu tệp. Ảnh nhỏ ở danh sách do web tự vẽ. Mã bài (`id`) nằm trên địa chỉ, đã gửi link thì đừng đổi.
+- Sửa số hoặc công thức thì chạy `node scripts/kiem-hinh3d.mjs`: lệnh này tính lại kết quả bằng toạ độ và bằng cách cộng lát rồi so với web.
 
 ## Tính điểm trung bình các môn
 
