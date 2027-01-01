@@ -297,6 +297,7 @@ self.addEventListener('fetch', ev => {
   if (own && ASSETS.includes(url.pathname)) return asset(ev);
   if ((own || url.origin === KHO) && /^\/vendor\/(mediapipe|tachnen)\//.test(url.pathname)) return may(ev);
   if (own && url.pathname.startsWith('/de/hinh/')) return hinh(ev);
+  if (own && url.pathname.startsWith('/ngon-ngu/')) return tieng(ev);
   // Còn lại (api/, chatbot, đăng nhập…) đi thẳng ra mạng, không lưu lại.
 });
 
@@ -335,6 +336,23 @@ function hinh(ev) {
     const r = await lay(duong);
     if (r.ok) ev.waitUntil(c.put(duong, r.clone()).catch(() => {}));
     return r;
+  })());
+}
+
+// Bảng dịch giao diện: em chọn tiếng khác tiếng Việt mới tải. Số bản (?2) đổi thì lấy bản mới, mất mạng thì dùng bản đang có.
+function tieng(ev) {
+  ev.respondWith((async () => {
+    const c = await caches.open(CACHE), u = new URL(ev.request.url), dia = u.pathname + u.search, saved = await c.match(dia);
+    if (saved) return saved;
+    try {
+      const r = await lay(dia);
+      if (r.ok) ev.waitUntil(c.put(dia, r.clone()).catch(() => {}));
+      return r;
+    } catch (e) {
+      const cu = await caches.match(u.pathname, {ignoreSearch: true});
+      if (cu) return cu;
+      throw e;
+    }
   })());
 }
 

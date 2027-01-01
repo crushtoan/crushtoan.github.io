@@ -27,7 +27,7 @@ NHA.gz = (kieu, b) => new Response(new Blob([b]).stream().pipeThrough(kieu));
 NHA.goi = async () => {
   try{
     const o = {}, ls = localStorage, vao = Object.keys(ls).some(k=>/^sb-.*-auth-token$/.test(k));
-    for(const k of ['hist','tl','bai','may','lop','nick','liked','asked','duelBest','duelDone','duelGrade','insHide','phay','soTay','soTayAi']){ const v = ls.getItem('ocb_'+k); if(v && v!=='null') o['ocb_'+k] = JSON.parse(v); }
+    for(const k of ['hist','tl','bai','may','lop','nick','liked','asked','duelBest','duelDone','duelGrade','insHide','phay','soTay','soTayAi','ngonNgu']){ const v = ls.getItem('ocb_'+k); if(v && v!=='null') o['ocb_'+k] = JSON.parse(v); }
     for(const k of ['tdc_seen','tdc_day']){ const v = ls.getItem(k); if(v) o[k] = v; }
     if(vao){ delete o.ocb_may; if(o.ocb_hist) o.ocb_hist = o.ocb_hist.filter(h=>!h.sync); }
     if(!Object.keys(o).length) return '';
@@ -71,6 +71,18 @@ NHA.nhan = async s => {
   }
 })();
 </script>
+<script>
+/* Ngôn ngữ của web. Mặc định luôn là tiếng Việt, chỉ đổi khi em tự chọn (nút quả địa cầu), không dò theo máy. Đề thi, lời giải giữ tiếng Việt.
+   Chọn tiếng khác thì mới tải ngon-ngu/dich.js và bảng dịch. Sửa tệp trong ngon-ngu/ thì tăng NGON_NGU_BAN. */
+const NGON_NGU_BAN = 1, TIENG = {vi:'Tiếng Việt', en:'English', fr:'Français', ja:'日本語', zh:'中文', ko:'한국어'};
+const NGON_NGU = (()=>{ try{ const n = JSON.parse(localStorage.getItem('ocb_ngonNgu')); return Object.hasOwn(TIENG, n) ? n : 'vi'; }catch(e){ return 'vi'; } })();
+if(NGON_NGU!=='vi'){
+  const h = document.documentElement, s = document.createElement('script');
+  h.lang = NGON_NGU==='zh' ? 'zh-Hans' : NGON_NGU; h.classList.add('cho-dich'); const hien = () => h.classList.remove('cho-dich');   // đợi dịch xong mới hiện, khỏi nháy tiếng Việt
+  setTimeout(hien, 2500); s.src = '/ngon-ngu/dich.js?'+NGON_NGU_BAN; s.defer = true; s.onerror = () => { h.lang = 'vi'; hien(); }; s.async = false;
+  addEventListener('DOMContentLoaded', () => document.head.append(s));
+}
+</script>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1f2b" media="(prefers-color-scheme: dark)">
@@ -101,6 +113,10 @@ header.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom
 .logo svg{width:32px;height:32px;flex:none}
 .ib{width:40px;height:40px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}
 .ib svg{width:20px;height:20px}
+.cho-dich body{visibility:hidden}
+.ib.nn{width:auto;min-width:40px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 10px;font-size:13px;font-weight:700}
+@media(max-width:389px){header.top{gap:6px}.logo{font-size:18px;gap:6px;white-space:nowrap}.logo svg{width:28px;height:28px}.ib.nn{padding:0 6px}.ib.nn svg{display:none}}@media(max-width:339px){.logo{font-size:16px}}
+.nn-ds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.nn-ds .btn[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav.tabs div{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;font-size:12.5px;font-weight:600;color:var(--mut);min-height:58px;position:relative}
@@ -578,6 +594,7 @@ nav.tabs button:hover{color:var(--pri)}.rq[data-ask]:hover .q,.st:hover .nm{colo
 <div class="app">
 <header class="top">
   <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2453d8"/><path d="M9 22a11 11 0 0 0 22 0" fill="#fff"/><circle cx="14.5" cy="16" r="2.6" fill="#fff"/><circle cx="25.5" cy="16" r="2.6" fill="#fff"/><path d="M15 25.5q5 4 10 0" stroke="#f2522e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Thi Điểm Cao</div>
+  <button class="ib nn" id="btnNgonNgu" aria-label="Chọn ngôn ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><span translate="no" id="nnMa">VI</span></button>
   <button class="ib" id="btnBell" aria-label="Nhắc ôn bài"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
   <button class="ib" id="btnChatTop" aria-label="Crush"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
 </header>
@@ -1059,7 +1076,7 @@ async function renderH3(){
 }
 /* ---------- Sổ tay của em (so-tay/): việc cần làm, mục tiêu, chi tiêu ----------
    Em đăng nhập thì sổ lưu lên tài khoản (bảng so_tay), khách thì chỉ nằm trên máy. Sửa tệp trong so-tay/ thì tăng ST_BAN. */
-const ST_BAN = 1;
+const ST_BAN = 2;
 let stTab = 'viec';
 const taiST = () => taiST.p = taiST.p || Promise.all([nap('link',{rel:'stylesheet',href:'/so-tay/so-tay.css?'+ST_BAN}), nap('script',{src:'/so-tay/so-tay.js?'+ST_BAN})]).catch(e=>{ taiST.p = null; throw e; });
 async function renderST(){
@@ -1084,6 +1101,16 @@ function doiSoTay(id){
 }
 const sessionCon = () => { try{ return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)); }catch(e){ return false; } };
 function xoaSoTay(id){ const k = store.get('soTay', {}); delete k[id]; store.set('soTay', k); }
+/* ---------- Ngôn ngữ của web (ngon-ngu/) ---------- */
+$('#nnMa').textContent = NGON_NGU.toUpperCase();
+function chonTieng(){
+  modal(`<h2>Chọn ngôn ngữ</h2><p class="muted" style="margin:0">Đề thi, đáp án và lời giải giữ nguyên tiếng Việt. Menu, nút bấm và hướng dẫn đổi sang tiếng em chọn.</p>
+  <div class="nn-ds" translate="no">${Object.entries(TIENG).map(([k,t])=>`<button class="btn plain" data-tieng="${k}" lang="${k}" aria-pressed="${k===NGON_NGU}">${t}</button>`).join('')}</div>
+  <div class="row"><button class="btn plain" data-close>Đóng</button></div>`);
+}
+function doiTieng(n){ closeModal(); if(n===NGON_NGU) return; store.set('ngonNgu', n); location.reload(); }
+// Crush trả lời theo tiếng em chọn
+const tiengCrush = () => NGON_NGU==='vi' ? 'tiếng Việt' : {en:'tiếng Anh (English)', fr:'tiếng Pháp (français, xưng "je", gọi "tu")', ja:'tiếng Nhật (日本語, giọng bạn bè lịch sự)', zh:'tiếng Trung giản thể (简体中文)', ko:'tiếng Hàn (한국어, giọng bạn bè lịch sự)'}[NGON_NGU] + ', kể cả khi đề bài hay tin nhắn viết bằng tiếng Việt, trừ khi học sinh muốn tiếng khác; thuật ngữ quan trọng lần đầu nhắc tới thì ghi thêm từ tiếng Việt trong ngoặc để học sinh đối chiếu với đề';
 function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>el.classList.remove('on'),2200); }
 function modal(html){ $('#sheet').innerHTML=html; $('#modal').classList.add('on'); math($('#sheet')); holdBack(); }
 function closeModal(){ $('#modal').classList.remove('on'); }
@@ -1301,7 +1328,7 @@ function renderExams(){
   history.forEach(h=>{ if(!seen.has(h.id)){ seen.add(h.id); done.push(h); } });
   $('#v-exams').innerHTML = `
   <h1 style="margin:6px 4px 4px">Kỳ thi</h1>
-  <p class="muted" style="margin:0 4px 12px">Bám sát chương trình GDPT 2018. Chấm điểm ngay khi nộp bài.</p>
+  <p class="muted" style="margin:0 4px 12px">Bám sát chương trình GDPT 2018. Chấm điểm ngay khi nộp bài.</p>${NGON_NGU==='vi'?'':'<p class="muted" style="margin:0 4px 12px">Đề thi và lời giải giữ nguyên tiếng Việt.</p>'}
   <div class="cats">${CATS.map(c=>`<div class="card cat"><div class="ct"><span aria-hidden="true">${c.icon}</span>${c.t}</div><p>${c.s}</p><button class="btn" data-cat="${c.k}">Làm bài</button></div>`).join('')}</div>
   <h2 style="margin:8px 4px 10px">Đề thi em đã làm</h2>
   <div class="pc-box pc-grid2">${done.length?done.map(h=>{ const e=EXAMS.find(x=>x.id===h.id); const n=history.filter(x=>x.id===h.id).length; return `<div class="card exam">
@@ -2079,7 +2106,7 @@ function moTu(e, h){
   bai = {id:e.id, chon, nop:true, kq:e.cau.map((c,k)=>laTN(c)?{giai:c.giai, buoc:chamTu(c,chon[k])}:null)};   // tnXem đọc từ đây
   lastRes = {e, h, topics:{}}; ghiMan({v:'tl', id:e.id, at:h.at}); go('result');
   const tenY = y => y==='Hình'?'Hình vẽ':y==='chung'?'':`Ý ${y}`;
-  const luuY = g => (g.luuY||[]).length?`<p class="small" style="margin:10px 0 4px"><b>Lưu ý để không mất điểm</b></p><ul class="small" style="margin:0 0 10px;padding-left:20px">${g.luuY.map(t=>`<li>${t}</li>`).join('')}</ul>`:'';
+  const luuY = g => (g.luuY||[]).length?`<p class="small" style="margin:10px 0 4px"><b>Lưu ý để không mất điểm</b></p><ul class="small" translate="no" style="margin:0 0 10px;padding-left:20px">${g.luuY.map(t=>`<li>${t}</li>`).join('')}</ul>`:'';
   const gc = ds => ds?`<p class="small muted ghichude"><b>Ghi chú của web, không có trong đề:</b> ${ds.join(' ')}</p>`:'';   // ghiChuSau nhắc tới đáp án nên chỉ hiện ở đây, không hiện lúc làm bài
   const tn = (c,k) => { const q = bai.kq[k]; return `<div class="card cham"><div class="row"><div class="nm" style="flex:1">${c.ten} <span class="meta">đúng ${q.buoc.filter(x=>x.dung).length}/${c.tn.length} câu</span></div><b class="dcau">${fmt(diemKq(q))}/${fmt(c.diem)}</b></div>
     <p class="small muted" style="margin:6px 0 4px">Bấm vào từng câu để xem đáp án và lời giải.</p>
@@ -2301,8 +2328,8 @@ function renderDuelResult(){
     <input class="nick" id="nick" maxlength="16" autocomplete="off" placeholder="Ví dụ: Minh 12A1" value="${esc(store.get('nick',''))}">
     <button class="btn block" data-duel="send">${ICON.share}${foe?'Gửi kết quả':'Gửi lời thách'}</button>
     <div class="row" style="margin-top:10px"><button class="btn ghost" style="flex:1" data-duel="card">Thẻ điểm</button><button class="btn ghost" style="flex:1" data-duel="new">Ván mới</button></div></div>
-  <div class="card"><h2>Xem lại 5 câu</h2>${qs.map((q,k)=>{ const a=ans[k], ok=a===q.k; return `<div class="rq"><span class="mk ${ok?'ok':'no'}">${k+1}</span><div><div style="font-size:15px">${q.q}</div>
-    <div class="meta" style="margin-top:4px">${a===undefined?'Chưa kịp làm. ':ok?'':`Cậu chọn $${q.o[a]}$. `}Đáp án: <b style="color:var(--ink)">$${q.o[q.k]}$</b></div><div class="small" style="margin-top:4px">${q.why}</div></div></div>`; }).join('')}</div>`;
+  <div class="card"><h2>Xem lại 5 câu</h2>${qs.map((q,k)=>{ const a=ans[k], ok=a===q.k; return `<div class="rq"><span class="mk ${ok?'ok':'no'}">${k+1}</span><div><div style="font-size:15px" translate="no">${q.q}</div>
+    <div class="meta" style="margin-top:4px">${a===undefined?'Chưa kịp làm. ':ok?'':`Cậu chọn $${q.o[a]}$. `}Đáp án: <b style="color:var(--ink)">$${q.o[q.k]}$</b></div><div class="small" style="margin-top:4px" translate="no">${q.why}</div></div></div>`; }).join('')}</div>`;
   math($('#v-duel'));
 }
 function sendDuel(){
@@ -3210,7 +3237,7 @@ Quy tắc bắt buộc:
 - Phương thức là của năm 2027. Điểm chuẩn là của năm 2026, chỉ để tham khảo. Không hứa đỗ, không đoán điểm chuẩn 2027.
 - Muốn khuyên cụ thể thì hỏi lại điểm mạnh, ngành thích, điều kiện đi lại. Quyết định là của cậu ấy, nên bàn thêm với bố mẹ, thầy cô.
 - Học sinh có thể là trẻ vị thành niên: không tán tỉnh, không nói chuyện yêu đương. Cậu ấy buồn hay áp lực thì an ủi và khuyên nói chuyện với người lớn tin cậy.
-- Trả lời tiếng Việt, dưới 200 từ, được dùng **in đậm** và gạch đầu dòng, không dùng bảng hay tiêu đề.
+- Trả lời bằng ${tiengCrush()}; dưới 200 từ, được dùng **in đậm** và gạch đầu dòng, không dùng bảng hay tiêu đề.
 
 DỮ LIỆU (cập nhật ${tsData.capNhat})
 Môn dự định thi: ${mon.join(', ')}${tv.mon.length<2?' (chưa chọn đủ môn tự chọn)':''}. Phương thức chọn: ${pt.join(', ')||'chưa chọn'}. Khu vực: ${tv.kv||'tất cả'}.${tv.ng?` Ngành quan tâm: ${tv.ng.slice(0,60)}.`:''}
@@ -3601,7 +3628,7 @@ function solution(q){
 function aiBrief(){
   const c = chat.ctx, w = weakTopics();
   let s = `Bạn là "Crush" trong ứng dụng ôn thi Toán "Thi Điểm Cao" cho học sinh THPT Việt Nam (chương trình GDPT 2018).
-Tính cách: một người bạn học cùng trang lứa, học rất giỏi Toán, thân thiện, nhiệt tình, hay động viên. Xưng "tớ", gọi học sinh là "cậu". Trả lời bằng tiếng Việt, rõ ràng, đi thẳng vào vấn đề; độ dài vừa đủ (thường dưới 200 từ, lời giải nhiều bước thì được dài hơn).
+Tính cách: một người bạn học cùng trang lứa, học rất giỏi Toán, thân thiện, nhiệt tình, hay động viên. Xưng "tớ", gọi học sinh là "cậu". Trả lời bằng ${tiengCrush()}; rõ ràng, đi thẳng vào vấn đề; độ dài vừa đủ (thường dưới 200 từ, lời giải nhiều bước thì được dài hơn).
 Chính xác là trên hết: tự giải bài cẩn thận trước khi trả lời, kiểm tra lại từng phép tính và điều kiện (tập xác định, dấu, đơn vị). Không bịa công thức. Nếu đề thiếu dữ kiện hoặc mơ hồ thì hỏi lại. Nếu học sinh nói sai thì chỉ ra nhẹ nhàng nhưng rõ ràng.
 Giới hạn bắt buộc: học sinh có thể là trẻ vị thành niên. Cái tên "Crush" chỉ là biệt danh vui; tuyệt đối KHÔNG tán tỉnh, KHÔNG nói chuyện yêu đương, KHÔNG đóng vai người yêu hay người thương, dù học sinh gợi ý hay nài nỉ. Nếu học sinh nói chuyện yêu đương hoặc chuyện ngoài lề, đáp nhẹ nhàng một câu rồi kéo về việc học Toán. Nếu học sinh có vẻ buồn, căng thẳng hay gặp chuyện khó khăn, hãy an ủi ân cần và khuyên cậu ấy nói chuyện với bố mẹ, thầy cô hoặc người lớn tin cậy.
 Nguyên tắc dạy: khi học sinh hỏi một câu hỏi hay một bài toán trực tiếp, trả lời đúng trọng tâm: nêu ý chính hoặc phương pháp, giải từng bước có đánh số, ra kết quả, rồi nhắc một mẹo hoặc lỗi hay gặp. Khi học sinh đang xem lại một câu mình làm sai, hãy gợi mở trước bằng một câu hỏi để cậu ấy tự tìm ra chỗ sai; nếu cậu ấy vẫn bí hoặc xin lời giải thì giải đầy đủ ngay. Nếu học sinh nói chưa hiểu, giải thích lại bằng cách KHÁC hẳn (ví dụ đời thường, thử số cụ thể, hình dung bằng lời). Khi học sinh xin bài tương tự, ra một bài cùng dạng, số liệu khác, chưa cho đáp án. Nhắc nhẹ phần còn yếu khi phù hợp.
@@ -4142,6 +4169,8 @@ document.addEventListener('click', ev => {
   if(b.id==='doSub'){ submit(false); return; }
   if(b.id==='btnChatTop'){ chat=null; go('chat'); return; }
   if(b.id==='btnBell'){ remindModal(); return; }
+  if(b.id==='btnNgonNgu'){ chonTieng(); return; }
+  if(b.dataset.tieng){ doiTieng(b.dataset.tieng); return; }
   if(d.bao!==undefined){ moBao(d.de, d.bao); return; }
   if(d.loai){ b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===b)); $('#baoErr').innerHTML = ''; nhapBao = docForm($('#baoForm')); return; }
   if(d.nhanfb!==undefined){ nhanFb(); return; }

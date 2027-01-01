@@ -149,7 +149,7 @@ function veMuc(){
 
 /* ---------- Chi tiêu ---------- */
 const loai = l => LOAI[l] || LOAI.khac;
-const hangChi = c => `<li>${nut('suachi',c.id,`<span class="bt">${I(loai(c.l)[1])}</span><span class="gi">${esc(c.n||loai(c.l)[0])}${c.n?`<small>${loai(c.l)[0]}</small>`:''}</span><span class="so">${vnd(c.a)}</span>`,'class="st-hang"')}</li>`;
+const hangChi = c => `<li>${nut('suachi',c.id,`<span class="bt">${I(loai(c.l)[1])}</span><span class="gi">${c.n?`<span translate="no">${esc(c.n)}</span>`:loai(c.l)[0]}${c.n?`<small>${loai(c.l)[0]}</small>`:''}</span><span class="so">${vnd(c.a)}</span>`,'class="st-hang"')}</li>`;
 function bieuDo(ds, q, k, het){
   const ngs = []; for(let d = k; d<het; d = cong(d,1)) ngs.push(d);
   const t = ngs.map(d=>tong(ds.filter(c=>c.d===d))), max = Math.max(...t), i = t.indexOf(max);
