@@ -74,7 +74,7 @@ NHA.nhan = async s => {
 <script>
 /* Ngôn ngữ của web. Mặc định luôn là tiếng Việt, chỉ đổi khi em tự chọn (nút quả địa cầu), không dò theo máy. Đề thi, lời giải giữ tiếng Việt.
    Chọn tiếng khác thì mới tải ngon-ngu/dich.js và bảng dịch. Sửa tệp trong ngon-ngu/ thì tăng NGON_NGU_BAN. */
-const NGON_NGU_BAN = 7, TIENG = {vi:'Tiếng Việt', en:'English', fr:'Français', ja:'日本語', zh:'中文', ko:'한국어'};
+const NGON_NGU_BAN = 8, TIENG = {vi:'Tiếng Việt', en:'English', fr:'Français', ja:'日本語', zh:'中文', ko:'한국어'};
 const NGON_NGU = (()=>{ try{ const n = JSON.parse(localStorage.getItem('ocb_ngonNgu')); return Object.hasOwn(TIENG, n) ? n : 'vi'; }catch(e){ return 'vi'; } })();
 if(NGON_NGU!=='vi'){
   const h = document.documentElement, s = document.createElement('script');
@@ -1209,15 +1209,15 @@ function moMay(){ $('#mayNoi').hidden = false; ganMay($('#mayNoi .may-o')); hold
 function dongMay(){ $('#mayNoi').hidden = true; }
 /* ---------- Hình không gian 3D (hinh3d/) ----------
    Chỉ tải khi em mở mục này. Sửa tệp trong hinh3d/ thì tăng H3_BAN. */
-const H3_BAN = 2;
+const H3_BAN = 3;
 let h3Ma = '', h3Cuon = 0;   // mã bài đang xem, rỗng là danh sách
 const taiH3 = () => taiH3.p = taiH3.p || (async () => {
-  try{ await Promise.all([nap('link',{rel:'stylesheet',href:'/hinh3d/hinh3d.css?'+H3_BAN}), nap('script',{src:'/hinh3d/khung.js?'+H3_BAN})]); await nap('script',{src:'/hinh3d/bai.js?'+H3_BAN}); await nap('script',{src:'/hinh3d/hinh3d.js?'+H3_BAN}); }catch(e){ taiH3.p = null; throw e; }
+  try{ await Promise.all([nap('link',{rel:'stylesheet',href:'/hinh3d/hinh3d.css?'+H3_BAN}), nap('script',{src:'/hinh3d/khung.js?'+H3_BAN})]); await Promise.all(['bai','dung'].map(t=>nap('script',{src:`/hinh3d/${t}.js?`+H3_BAN}))); await nap('script',{src:'/hinh3d/hinh3d.js?'+H3_BAN}); }catch(e){ taiH3.p = null; throw e; }
 })();
 async function renderH3(){
   const v = $('#v-h3');
   try{ await taiH3(); if(!v.classList.contains('on')) return; if(h3Ma && !Hinh3D.co(h3Ma)){ h3Ma = ''; diaChi(); }
-    Hinh3D.mo(v, h3Ma, {math, toast, ban:H3_BAN, mo(ma){ if(ma && !h3Ma) h3Cuon = scrollY; h3Ma = ma; go('h3'); if(!ma) window.scrollTo(0, h3Cuon); }}); }
+    Hinh3D.mo(v, h3Ma, {math, toast, ban:H3_BAN, hoiAI:()=>ai, mo(ma){ if(ma && !h3Ma) h3Cuon = scrollY; h3Ma = ma; go('h3'); if(!ma) window.scrollTo(0, h3Cuon); }}); }
   catch(e){ console.warn(e); v.innerHTML = '<p class="muted" style="text-align:center;padding:24px 0">Chưa mở được hình 3D. Em kiểm tra mạng rồi mở lại nhé.</p>'; }
 }
 /* ---------- Sổ tay của em (so-tay/): việc cần làm, mục tiêu, chi tiêu ----------
