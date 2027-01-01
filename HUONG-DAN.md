@@ -16,6 +16,7 @@ Trong thư mục này có:
 | `de/ct10-…json`, `de/ct11-…json`, `de/ct12-…json` | 52 đề cuối kì 1 chính thức của các trường, thêm 2 mã đề luyện thêm (Kiểm tra → Toán 10, 11, 12 → Cuối kì 1 → Các đề thi chính thức) |
 | `de/gk2-10-…json`, `de/gk2-11-…json`, `de/gk2-12-…json` | 18 đề giữa kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Giữa kì 2 → Các đề thi chính thức) |
 | `de/ck2-10-…json`, `de/ck2-11-…json`, `de/ck2-12-…json` | 26 đề cuối kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Cuối kì 2 → Các đề thi chính thức) |
+| `de/gk2-<trường>-<năm>.json`, `de/ck2-<trường>-<năm>.json` | 22 đề học kì 2 Toán 9 chính thức: 13 giữa kì, 9 cuối kì (Kiểm tra → Toán 9 → Học kì 2). Cách làm khác lớp 10, 11, 12, xem mục "Đề Toán 9" |
 | `de/tn2025.json`, `de/tn2026.json`, `de/tn2026-l2.json` | 3 đề tốt nghiệp THPT chính thức (Kỳ thi → THPT → Đề thi chính thức các năm) |
 | `de/nghi-le-1.json` … `de/nghi-le-5.json` | 5 ngày nghỉ lễ cùng Toán, lớp 12 (Kỳ thi → THPT → 5 ngày nghỉ lễ cùng Toán). Mật mã ngày trước mở khoá ngày sau (tìm "Mật mã 5 ngày nghỉ lễ" trong `index.html`). Đổi đáp số câu trả lời ngắn thì mật mã phải giữ nguyên chữ |
 | `de/thpt-de1.json` | Đề luyện tốt nghiệp THPT tự soạn, 22 câu, 90 phút (Kỳ thi → THPT → Đề luyện theo cấu trúc BGD) |
@@ -195,6 +196,15 @@ Nằm ở **Kỳ thi → Tuyển sinh 10**: Đà Nẵng ở trên cùng, bên d�
 - **Đề chính thức giữ đúng y bản gốc**, kể cả chỗ gốc in sai chính tả: đừng tự sửa chữ trong `de`, `hoi`, `chon`, `phan`. Mỗi phần tử của `cau` có thể thêm: `phan` (tiêu đề phần in trong đề, hiện phía trên câu), `ghiChu` (mảng lời của người soạn, web hiện tách ra và ghi rõ là không có trong đề), `diemDeXuat: true` (đề không in điểm câu này), `nhanCau: ""` (câu trắc nghiệm đánh số "1.", không có chữ "Câu").
 - **Thêm đề tỉnh mới**: để đề vào một thư mục (`de/`, `de/hinh/`, `api/_cham/`, `index.json`), chạy `node scripts/nhap-ts10.mjs <thư mục>` để kiểm tổng điểm, công thức, hình, đáp án, kí hiệu cấp 3; thêm `--chep` để chép vào web. Lệnh in sẵn một dòng cho `TS10_TINH` trong `index.html` và một dòng cho `ASSETS` trong `sw.js`; dán vào rồi tăng `VERSION`. Trong `index.json`, `ghiChuBarem` là câu nói rõ thang điểm nào của Sở, thang điểm nào là đề xuất; câu này hiện cho học sinh lúc làm bài và lúc xem kết quả.
 - Ảnh chỉ gửi tới AI để chấm, web không lưu. Kho mã công khai nên người rành kĩ thuật vẫn tìm được tệp lời giải.
+
+## Đề Toán 9 các trường
+
+Nằm ở **Kỳ thi → Kiểm tra → Toán 9**. Cả đề hiện trên một trang như đề vào 10, học sinh bấm chọn phần trắc nghiệm, làm tự luận ra giấy, nộp bài rồi mở lời giải và **tự tích từng bước**. Không nộp ảnh, không tốn lượt AI.
+
+- **Thang điểm**: dòng nhỏ dưới tên đề ghi "Thang điểm của trường" hoặc "Thang điểm web đề xuất", lúc làm bài và lúc xem kết quả có câu nói rõ hơn (khoá `ghi` trong tệp đề).
+- **Một tệp cho mỗi đề**: đề, đáp án, lời giải, điểm từng bước nằm chung trong `de/<mã>.json`, khoá `giai` của từng câu. Các khoá còn lại giống đề vào 10 (xem mục trên). Khác ở chỗ câu đúng sai được có 1, 2 hoặc 4 ý (`thang` có số ý + 1 số), và câu trả lời ngắn có `chu: true` thì nhận chữ như "IAD", "10π cm²", không phân biệt hoa thường, dấu cách, đơn vị.
+- **Phần đề giữ nguyên văn**, lời của người soạn chỉ để ở `ghiChu`.
+- **Thêm đề mới**: `node scripts/nhap-ts10.mjs <thư mục> --toan9` để kiểm, thêm `--chep` để chép, `--chi=mã1,mã2` nếu chỉ lấy vài đề. Dán dòng in ra vào danh sách Toán 9 trong `index.html` và vào `ASSETS` trong `sw.js`, rồi tăng `VERSION`.
 
 ## Thẻ phương pháp cho Crush
 

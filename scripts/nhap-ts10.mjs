@@ -1,25 +1,42 @@
 // Đưa đề vào 10 từ một thư mục (de/, de/hinh/, api/_cham/, index.json) vào web, có kiểm trước khi chép.
 // Chạy: node scripts/nhap-ts10.mjs <thư mục> [--chep]   (không có --chep thì chỉ kiểm)
 // In sẵn các dòng cho TS10_TINH trong index.html và ASSETS trong sw.js. Đề còn LỖI thì không chép.
+// Đề giữa kì, cuối kì Toán 9 (gk2-…, ck2-…) cùng định dạng: thêm --toan9. Học sinh tự chấm tự luận nên lời giải và thang điểm
+// được gộp vào de/<mã>.json (khoá giai của từng câu), không chép vào api/_cham. Dòng in ra dán vào DE_T9. Chỉ lấy vài đề: --chi=mã1,mã2
 import { copyFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { soThat } from '../api/cham.js';
 
-const goc = join(dirname(fileURLToPath(import.meta.url)), '..'), nguon = process.argv[2], chep = process.argv.includes('--chep');
+const goc = join(dirname(fileURLToPath(import.meta.url)), '..'), nguon = process.argv[2], chep = process.argv.includes('--chep'), T9 = process.argv.includes('--toan9');
+const chi = (process.argv.find(x => x.startsWith('--chi=')) || '--chi=').slice(6).split(',').filter(Boolean), MA = T9 ? /^(gk|ck)[12]-[a-z0-9-]{1,30}$/ : /^ts10-[a-z0-9-]{1,30}$/;
 if (!nguon) { console.error('Thiếu thư mục nguồn.'); process.exit(2); }
-const doc = f => JSON.parse(readFileSync(join(nguon, f), 'utf8'));
+const thoatLt = o => typeof o === 'string' ? o.replace(/<(?=[\s−\d])/g, '&lt;') : Array.isArray(o) ? o.map(thoatLt) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, thoatLt(v)])) : o;   // "AB < AC" ngoài công thức
+const doc = f => { const d = JSON.parse(readFileSync(join(nguon, f), 'utf8')); return T9 ? thoatLt(d) : d; };
 const m = { exports: {} };
 new Function('module', 'exports', readFileSync(join(goc, 'vendor/katex/katex.min.js'), 'utf8'))(m, m.exports);
 const katex = m.exports, bang = (a, b) => Math.abs(a - b) < 1e-6;
 const THE = /^<\/?(i|b|u|br|sub|sup|table|tbody|thead|tr|th|td)( class="qtb"| (colspan|rowspan)="\d+")*\s*\/?>$/;
-const ANH = /^<img src="\/de\/hinh\/(ts10-[a-z0-9-]+\.png)" alt="([^"<>]+)" width="\d+">$/;
+const ANH = /^<img src="\/de\/hinh\/((?:ts10|gk1|gk2|ck1|ck2|gkck)-[a-z0-9-]+\.png)" alt="([^"<>]+)" width="\d+">$/;
 const CAM = [[/[⇒⇔→←↔∀∃∧∨]|\\(?:Long)?(?:Left|Right|left|right)+arrow\b|\\(?:iff|implies|to|forall|exists|wedge|vee|Leftrightarrow)\b/, 'dấu suy ra, tương đương hoặc kí hiệu lôgic'],
   [/\\(?:vec|overrightarrow|lim|int|log|ln|sum|binom)\b|\\begin\{(?:cases|aligned|array)\}\s*\\left\[/, 'kí hiệu cấp 3'],
   [/đạo hàm|vectơ|vec tơ|định lí côsin|định lí cosin|định lí sin(?![a-z])|tam thức|tổ hợp chập|chỉnh hợp|tích phân/i, 'kiến thức cấp 3']];
 let hong = 0;
+function xuatT9(ma, de, ch, tt, hinh, n, soTN, loi, nhac) {
+  const nam = de.nam.replace('-', '–'), cuaTruong = tt.nguonBarem === 'Trường', tl = de.cau.filter(c => c.loai !== 'tn').reduce((t, c) => t + c.diem, 0);
+  if (!/^\d{4}–\d{4}$/.test(nam) || tt.truong !== de.truong || !['Trường', 'Đề xuất'].includes(tt.nguonBarem)) loi.push('tên trường, năm học hoặc nguonBarem lạ');
+  console.log(`\n${ma} (${de.truong}): ${n} câu, ${soTN} câu máy chấm, tự luận ${tl} điểm`);
+  [...new Set(loi)].forEach(x => console.log('  LỖI  ' + x)); [...new Set(nhac)].forEach(x => console.log('  XEM LẠI  ' + x));
+  if (loi.length) { hong++; return; }
+  console.log(` ['${ma}', '${de.truong}', '${nam}', '${tt.maDe || ''}', ${n}, ${tl}, ${cuaTruong ? 1 : 0}],\n  '/de/${ma}.json',`);
+  if (!chep) return;
+  const cau = de.cau.map((c, k) => { const g = ch.cau[k];
+    return { ...c, ...(c.loai === 'tn' ? { tn: c.tn.map((q, i) => q.kieu === 'ngan' && Number.isNaN(soThat(g.buoc[i].dap)) ? { ...q, chu: true } : q) } : {}), giai: { buoc: g.buoc, luuY: g.luuY } }; });
+  writeFileSync(join(goc, 'de', ma + '.json'), JSON.stringify({ id: ma, truong: de.truong, nam: de.nam, min: de.min, ghi: de.ghi, nguonDe: ch.nguonDe, cau }, null, 1) + '\n');
+  for (const h of hinh) copyFileSync(join(nguon, 'de/hinh', h), join(goc, 'de/hinh', h));
+}
 const muc = existsSync(join(nguon, 'index.json')) ? doc('index.json') : [];
-for (const f of readdirSync(join(nguon, 'de')).filter(x => x.endsWith('.json')).sort()) {
+for (const f of readdirSync(join(nguon, 'de')).filter(x => x.endsWith('.json') && (!chi.length || chi.includes(x.slice(0, -5)))).sort()) {
   const ma = f.slice(0, -5), loi = [], nhac = [], hinh = new Set(), tt = { ...muc.find(x => x.ma === ma) };
   tt.tinh = String(tt.tinh || '?').replace(/^Thành phố Hồ Chí Minh$/, 'TP. Hồ Chí Minh').replace(/^Thành phố /, '');
   let de, ch;
@@ -40,7 +57,7 @@ for (const f of readdirSync(join(nguon, 'de')).filter(x => x.endsWith('.json')).
       if (giai) for (const [re, ten] of CAM) if (re.test(t)) nhac.push(`${o}: có ${ten}: "${(re.exec(t.slice(0)) || [''])[0]}"`);
     }
   };
-  if (!/^ts10-[a-z0-9-]{1,30}$/.test(ma) || de.id !== ma) loi.push('mã đề không khớp tên tệp');
+  if (!MA.test(ma) || de.id !== ma) loi.push('mã đề không khớp tên tệp');
   if (tt.ghiChuBarem) de.ghi = tt.ghiChuBarem;
   if (de.ghi !== undefined && (typeof de.ghi !== 'string' || /[<>$]/.test(de.ghi))) loi.push('ghi (ghi chú thang điểm) phải là chữ thường');
   if (!Number.isInteger(de.min) || (tt.phut && tt.phut !== de.min)) loi.push(`số phút: tệp đề ${de.min}, index.json ${tt.phut}`);
@@ -60,22 +77,23 @@ for (const f of readdirSync(join(nguon, 'de')).filter(x => x.endsWith('.json')).
     const td = g.buoc.reduce((t, b) => t + b.d, 0);
     if (!bang(td, c.diem)) loi.push(`${o}: các bước cộng lại ${td}, câu ${c.diem} điểm`);
     g.buoc.forEach((b, n) => { xem(b.nd, `${o} bước ${n + 1}`, true); if (!(b.d > 0)) loi.push(`${o} bước ${n + 1}: điểm ${b.d}`); if (!/^[\p{L}\d.]{1,8}$/u.test(String(b.y || (c.loai === 'tn' ? 'x' : '')))) loi.push(`${o} bước ${n + 1}: ý "${b.y}"`); });
-    if (g.luuY && g.luuY.length) xem(g.luuY, `${o} lưu ý`, true); else if (c.loai !== 'tn') loi.push(`${o}: thiếu luuY`);
+    if (g.luuY && g.luuY.length) xem(g.luuY, `${o} lưu ý`, true); else if (c.loai !== 'tn' && !T9) loi.push(`${o}: thiếu luuY`);
     if (c.loai !== 'tn') return;
     if (c.tn.length !== g.buoc.length) { loi.push(`${o}: ${c.tn.length} câu hỏi nhưng ${g.buoc.length} đáp án`); return; }
     c.tn.forEach((q, n) => {
       const b = g.buoc[n], p = `${o}, câu ${q.so}`;
       if (!/^[\w.]{1,6}$/.test(String(q.so))) loi.push(`${p}: so lạ`);
-      xem(q.hoi, p); if (q.dan) xem(q.dan, `${p} dữ kiện`); if (q.chon) xem(q.chon, `${p} lựa chọn`);
+      if (!(T9 && q.kieu === 'dungsai' && q.chon.length === 1 && !q.hoi.length)) xem(q.hoi, p); if (q.dan) xem(q.dan, `${p} dữ kiện`); if (q.chon && !(T9 && q.kieu === 'ngan' && !q.chon.length)) xem(q.chon, `${p} lựa chọn`);
       if (!bang(q.d, b.d)) loi.push(`${p}: d ở đề ${q.d}, ở chấm ${b.d}`);
-      if (q.kieu !== 'ngan' && (q.chon || []).length !== 4) loi.push(`${p}: cần 4 lựa chọn`);
-      if (q.kieu === 'chon' ? !/^[ABCD]$/.test(b.dap) : q.kieu === 'dungsai' ? !/^[ĐS]( [ĐS]){3}$/.test(b.dap) : q.kieu === 'ngan' ? [b.dap, ...(b.dapKhac || [])].some(x => Number.isNaN(soThat(x))) : true) loi.push(`${p}: kiểu ${q.kieu}, đáp án "${b.dap}" không hợp lệ`);
-      if (q.kieu === 'dungsai' && !(Array.isArray(q.thang) && q.thang.length === 5 && q.thang[0] === 0 && bang(q.thang[4], q.d))) loi.push(`${p}: thang phải có 5 số, từ 0 đến ${q.d}`);
-      if (q.kieu === 'chon' && new Set(q.chon).size !== (q.chon || []).length) loi.push(`${p}: có lựa chọn trùng nhau`);
+      if (q.kieu === 'chon' ? q.chon.length !== 4 : q.kieu === 'dungsai' && !(T9 ? [1, 2, 4] : [4]).includes(q.chon.length)) loi.push(`${p}: cần 4 lựa chọn`);
+      if (q.kieu === 'chon' ? !/^[ABCD]$/.test(b.dap) : q.kieu === 'dungsai' ? !/^[ĐS]( [ĐS])*$/.test(b.dap) || b.dap.split(' ').length !== q.chon.length : q.kieu === 'ngan' ? !b.dap || (!T9 && [b.dap, ...(b.dapKhac || [])].some(x => Number.isNaN(soThat(x)))) : true) loi.push(`${p}: kiểu ${q.kieu}, đáp án "${b.dap}" không hợp lệ`);
+      if (q.kieu === 'dungsai' && !(Array.isArray(q.thang) && q.thang.length === q.chon.length + 1 && q.thang[0] === 0 && bang(q.thang.at(-1), q.d))) loi.push(`${p}: thang phải có ${q.chon.length + 1} số, từ 0 đến ${q.d}`);
+      if (q.kieu === 'chon' && new Set(q.chon).size !== (q.chon || []).length) (T9 && q.chon.filter(x => x === q.chon['ABCD'.indexOf(b.dap)]).length === 1 ? nhac : loi).push(`${p}: có lựa chọn trùng nhau`);
     });
   });
   for (const h of hinh) if (!existsSync(join(nguon, 'de/hinh', h))) loi.push(`thiếu hình ${h}`);
   const soTN = de.cau.reduce((t, c) => t + (c.loai === 'tn' ? c.tn.length : 0), 0), n = soTN + de.cau.filter(c => c.loai !== 'tn').length;
+  if (T9) { xuatT9(ma, de, ch, tt, hinh, n, soTN, loi, nhac); continue; }
   console.log(`\n${ma} (${tt.tinh}): ${n} câu, ${de.min} phút, ${soTN} câu trắc nghiệm`);
   [...new Set(loi)].forEach(x => console.log('  LỖI  ' + x)); [...new Set(nhac)].forEach(x => console.log('  XEM LẠI  ' + x));
   if (loi.length) { hong++; continue; }

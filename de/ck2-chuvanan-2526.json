@@ -1,0 +1,351 @@
+{
+ "id": "ck2-chuvanan-2526",
+ "truong": "THCS Chu Văn An (phường Thanh Khê)",
+ "nam": "2025-2026",
+ "min": 90,
+ "ghi": "Chưa tìm thấy hướng dẫn chấm công khai của trường. Điểm từng câu theo đề; điểm từng ý, từng bước là đề xuất.",
+ "nguonDe": "https://thcs.toanmath.com/2026/04/de-cuoi-ki-2-toan-9-nam-2025-2026-truong-thcs-chu-van-an-da-nang.html",
+ "cau": [
+  {
+   "ten": "Vẽ đồ thị hàm số",
+   "diem": 1,
+   "de": [
+    "Vẽ đồ thị của hàm số: $y = x^2$"
+   ],
+   "nhan": "Câu 1",
+   "giai": {
+    "buoc": [
+     {
+      "y": "chung",
+      "d": 0.5,
+      "nd": [
+       "Bảng giá trị:",
+       "<table class=\"qtb\"><tr><th>$x$</th><th>$-2$</th><th>$-1$</th><th>$0$</th><th>$1$</th><th>$2$</th></tr><tr><th>$y = x^2$</th><td>$4$</td><td>$1$</td><td>$0$</td><td>$1$</td><td>$4$</td></tr></table>"
+      ]
+     },
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "Biểu diễn các điểm $(-2; 4)$, $(-1; 1)$, $(0; 0)$, $(1; 1)$, $(2; 4)$ trên mặt phẳng tọa độ $Oxy$."
+      ]
+     },
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "Nối các điểm đó lại, ta được đồ thị của hàm số $y = x^2$.",
+       "<img src=\"/de/hinh/gkck-parabol-x2.png\" alt=\"Đồ thị hàm số y = x²\" width=\"250\">"
+      ]
+     }
+    ],
+    "luuY": []
+   }
+  },
+  {
+   "ten": "Giải phương trình bậc hai, định lí Viète",
+   "diem": 2,
+   "de": [
+    "a) Giải phương trình: $x^2 + x - 6 = 0$",
+    "b) Gọi $x_1$, $x_2$ là hai nghiệm của phương trình: $x^2 - 4\\sqrt{3}x + 8 = 0$.",
+    "Không giải phương trình, hãy tính giá trị của biểu thức $Q = x_1^3 + x_2^3$"
+   ],
+   "nhan": "Câu 2",
+   "giai": {
+    "buoc": [
+     {
+      "y": "a",
+      "d": 0.5,
+      "nd": [
+       "Ta có $\\Delta = 1^2 - 4 \\cdot 1 \\cdot (-6) = 25 \\gt  0$, $\\sqrt{\\Delta} = 5$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.5,
+      "nd": [
+       "Phương trình có hai nghiệm phân biệt",
+       "$\\displaystyle x_1 = \\frac{-1 + 5}{2} = 2; \\quad x_2 = \\frac{-1 - 5}{2} = -3$"
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Ta có $\\Delta' = (-2\\sqrt{3})^2 - 1 \\cdot 8 = 4 \\gt  0$ nên phương trình có hai nghiệm phân biệt $x_1$, $x_2$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Theo định lí Viète, ta có $x_1 + x_2 = 4\\sqrt{3}$; $x_1x_2 = 8$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "$Q = x_1^3 + x_2^3 = (x_1 + x_2)^3 - 3x_1x_2(x_1 + x_2)$"
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "$= (4\\sqrt{3})^3 - 3 \\cdot 8 \\cdot 4\\sqrt{3} = 192\\sqrt{3} - 96\\sqrt{3} = 96\\sqrt{3}$.",
+       "Vậy $Q = 96\\sqrt{3}$."
+      ]
+     }
+    ],
+    "luuY": [
+     "Ý b có thể dùng $x_1^3 + x_2^3 = (x_1 + x_2)(x_1^2 - x_1x_2 + x_2^2)$."
+    ]
+   }
+  },
+  {
+   "ten": "Giải bài toán bằng cách lập phương trình",
+   "diem": 1,
+   "de": [
+    "Một phòng họp dự định có 120 người dự họp, nhưng khi họp có 160 người tham dự nên phải kê thêm 2 dãy ghế và mỗi dãy ghế phải kê thêm 1 ghế nữa thì vừa đủ. Tính số dãy ghế dự định lúc đầu. Biết rằng số dãy ghế lúc đầu trong phòng nhiều hơn 20 dãy ghế và số ghế trên mỗi dãy bằng nhau."
+   ],
+   "nhan": "Câu 3",
+   "giai": {
+    "buoc": [
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "Gọi số dãy ghế dự định lúc đầu là $x$ (dãy), điều kiện $x$ là số nguyên, $x \\gt  20$.",
+       "Số ghế trên mỗi dãy lúc đầu là $\\frac{120}{x}$ (ghế)."
+      ]
+     },
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "Khi họp có $x + 2$ (dãy), mỗi dãy có $\\frac{120}{x} + 1$ (ghế).",
+       "Vì có 160 người dự họp vừa đủ ghế nên ta có phương trình",
+       "$\\displaystyle (x + 2)\\left(\\frac{120}{x} + 1\\right) = 160$"
+      ]
+     },
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "$\\displaystyle 120 + x + \\frac{240}{x} + 2 = 160$",
+       "$\\displaystyle x + \\frac{240}{x} - 38 = 0$",
+       "Nhân hai vế với $x$, ta được $x^2 - 38x + 240 = 0$."
+      ]
+     },
+     {
+      "y": "chung",
+      "d": 0.25,
+      "nd": [
+       "Ta có $\\Delta' = (-19)^2 - 1 \\cdot 240 = 121 \\gt  0$, $\\sqrt{\\Delta'} = 11$.",
+       "Suy ra $x_1 = 19 + 11 = 30$ (thỏa mãn); $x_2 = 19 - 11 = 8$ (loại vì $x \\gt  20$).",
+       "Vậy số dãy ghế dự định lúc đầu là 30 dãy."
+      ]
+     }
+    ],
+    "luuY": []
+   }
+  },
+  {
+   "ten": "Bảng và biểu đồ tần số tương đối ghép nhóm",
+   "diem": 2,
+   "de": [
+    "Một cuộc điều tra về thời gian dùng mạng Internet trong ngày của học sinh lớp 9A tại một trường THCS trong thành phố X cho kết quả như sau:",
+    "<table class=\"qtb\"><tr><th>Thời gian (giờ)</th><th>[0,5; 1)</th><th>[1; 1,5)</th><th>[1,5; 2)</th><th>[2; 2,5]</th></tr><tr><th>Số học sinh</th><td>15</td><td>10</td><td>8</td><td>7</td></tr></table>",
+    "a) Lập bảng tần số tương đối ghép nhóm từ bảng tần số.",
+    "b) Vẽ biểu đồ tần số tương đối ghép nhóm dạng cột."
+   ],
+   "nhan": "Câu 4",
+   "giai": {
+    "buoc": [
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Số học sinh của lớp 9A là $15 + 10 + 8 + 7 = 40$ (học sinh)."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.5,
+      "nd": [
+       "Tần số tương đối của các nhóm lần lượt là",
+       "$\\frac{15}{40} \\cdot 100\\% = 37{,}5\\%$; $\\frac{10}{40} \\cdot 100\\% = 25\\%$; $\\frac{8}{40} \\cdot 100\\% = 20\\%$; $\\frac{7}{40} \\cdot 100\\% = 17{,}5\\%$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Bảng tần số tương đối ghép nhóm:",
+       "<table class=\"qtb\"><tr><th>Thời gian (giờ)</th><th>[0,5; 1)</th><th>[1; 1,5)</th><th>[1,5; 2)</th><th>[2; 2,5]</th></tr><tr><th>Tần số tương đối</th><td>37,5%</td><td>25%</td><td>20%</td><td>17,5%</td></tr></table>"
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Vẽ hai trục, chia đơn vị và ghi tên trục đúng."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.75,
+      "nd": [
+       "Vẽ đúng bốn cột liền nhau, ghi số liệu và tên biểu đồ:",
+       "<img src=\"/de/hinh/ck2-chuvanan-2526-4-giai.png\" alt=\"Biểu đồ cột ghép nhóm: [0,5;1) 37,5%, [1;1,5) 25%, [1,5;2) 20%, [2;2,5] 17,5%\" width=\"370\">"
+      ]
+     }
+    ],
+    "luuY": []
+   }
+  },
+  {
+   "ten": "Không gian mẫu, xác suất",
+   "diem": 2,
+   "de": [
+    "Cho hai túi A và B, mỗi túi chứa 3 tấm thẻ được ghi các số 1; 5; 9 . Rút ngẫu nhiên từ mỗi túi ra một tấm thẻ và ghép thành số có hai chữ số với chữ số trên tấm thẻ rút ra từ túi A là chữ số hàng chục.",
+    "a) Mô tả không gian mẫu của phép thử. Không gian mẫu có bao nhiêu phần tử?",
+    "b) Tính xác suất của mỗi biến cố sau:",
+    "M: “Số tạo thành chia hết cho 5” ;",
+    "N: “Số tạo thành là số nguyên tố”."
+   ],
+   "nhan": "Câu 5",
+   "giai": {
+    "buoc": [
+     {
+      "y": "a",
+      "d": 0.5,
+      "nd": [
+       "Không gian mẫu của phép thử là",
+       "$\\Omega = \\{11; 15; 19; 51; 55; 59; 91; 95; 99\\}$."
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.25,
+      "nd": [
+       "Không gian mẫu có 9 phần tử."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Vì rút thẻ ngẫu nhiên nên các kết quả này là đồng khả năng."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Có 3 kết quả thuận lợi cho biến cố $M$ là 15; 55; 95."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Vậy $P(M) = \\frac{3}{9} = \\frac{1}{3}$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Có 3 kết quả thuận lợi cho biến cố $N$ là 11; 19; 59."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Vậy $P(N) = \\frac{3}{9} = \\frac{1}{3}$."
+      ]
+     }
+    ],
+    "luuY": [
+     "$51 = 3 \\cdot 17$ và $91 = 7 \\cdot 13$ không phải là số nguyên tố."
+    ]
+   }
+  },
+  {
+   "ten": "Góc nội tiếp, tam giác đồng dạng, tích không đổi",
+   "diem": 2,
+   "de": [
+    "Cho đường tròn (O; R) và ba điểm A, B, C nằm trên (O) sao cho tam giác ABC nhọn, AB &lt; AC và $\\widehat{BAC} = 60^{\\circ}$. Vẽ AH vuông góc với BC tại H, vẽ đường kính AD.",
+    "a) Chứng minh: $\\widehat{ACD} = 90^{\\circ}$",
+    "b) Chứng minh: $\\triangle AHB \\backsim \\triangle ACD$",
+    "c) Gọi M là trung điểm của đoạn thẳng BC, tia AM cắt đường tròn (O) tại K. Chứng minh: $MA.MK$ không đổi."
+   ],
+   "nhan": "Câu 6",
+   "giai": {
+    "buoc": [
+     {
+      "y": "Hình",
+      "d": 0.25,
+      "nd": [
+       "Vẽ hình đúng:",
+       "<img src=\"/de/hinh/ck2-chuvanan-2526-6-giai.png\" alt=\"Tam giác ABC nội tiếp đường tròn tâm O, AH vuông góc BC, đường kính AD, M là trung điểm BC, AM cắt đường tròn tại K\" width=\"290\">"
+      ]
+     },
+     {
+      "y": "a",
+      "d": 0.5,
+      "nd": [
+       "Vì $AD$ là đường kính của đường tròn $(O)$ nên $\\widehat{ACD}$ là góc nội tiếp chắn nửa đường tròn.",
+       "Vậy $\\widehat{ACD} = 90^{\\circ}$."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Xét $\\triangle AHB$ và $\\triangle ACD$ có: $\\widehat{AHB} = \\widehat{ACD} = 90^{\\circ}$;",
+       "$\\widehat{ABH} = \\widehat{ADC}$ (hai góc nội tiếp cùng chắn cung $AC$)."
+      ]
+     },
+     {
+      "y": "b",
+      "d": 0.25,
+      "nd": [
+       "Vậy $\\triangle AHB \\backsim \\triangle ACD$ (g.g)."
+      ]
+     },
+     {
+      "y": "c",
+      "d": 0.25,
+      "nd": [
+       "Xét $\\triangle MAB$ và $\\triangle MCK$ có: $\\widehat{AMB} = \\widehat{CMK}$ (hai góc đối đỉnh); $\\widehat{MAB} = \\widehat{MCK}$ (hai góc nội tiếp cùng chắn cung $BK$).",
+       "Suy ra $\\triangle MAB \\backsim \\triangle MCK$ (g.g), do đó $\\frac{MA}{MC} = \\frac{MB}{MK}$ hay $MA \\cdot MK = MB \\cdot MC = MB^2$."
+      ]
+     },
+     {
+      "y": "c",
+      "d": 0.25,
+      "nd": [
+       "Ta có $\\widehat{BOC} = 2\\widehat{BAC} = 120^{\\circ}$ (góc ở tâm và góc nội tiếp cùng chắn cung $BC$).",
+       "$\\triangle OBC$ cân tại $O$ có $OM$ là đường trung tuyến nên $OM$ cũng là đường cao, đường phân giác. Suy ra $\\widehat{OMB} = 90^{\\circ}$, $\\widehat{BOM} = 60^{\\circ}$."
+      ]
+     },
+     {
+      "y": "c",
+      "d": 0.25,
+      "nd": [
+       "$\\triangle OMB$ vuông tại $M$ nên $MB = OB \\cdot \\sin 60^{\\circ} = \\frac{R\\sqrt{3}}{2}$.",
+       "Vậy $MA \\cdot MK = MB^2 = \\frac{3R^2}{4}$, không đổi."
+      ]
+     }
+    ],
+    "luuY": [
+     "“Không đổi” nghĩa là kết quả chỉ phụ thuộc $R$, không phụ thuộc vị trí của $A$."
+    ]
+   }
+  }
+ ]
+}
