@@ -513,6 +513,7 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:0;left:12px;right:12p
 .cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:28px}
 .cat{padding:26px 16px 22px}
 .pc-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.pc-grid2x{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .pc-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 /* làm bài: đề bên trái, đồng hồ và danh sách câu bên phải */
 body.exam-mode main{padding-top:20px}
@@ -1078,7 +1079,7 @@ const CATS = [
    {t:'Trường chuyên', s:'Toán chung và Toán chuyên', items:[{t:'Đề luyện vào lớp 10 chuyên số 1'}]},
    {t:'Đề chung theo cấu trúc mới', s:'Dùng được cho hầu hết các tỉnh', items:[{t:'Đề luyện tuyển sinh 10 số 1'}]}
  ]},
- {k:'kt', icon:'📖', t:'Kiểm tra', s:'Kiểm tra định kỳ Toán 9 • 10 • 11 • 12'}
+ {k:'kt', icon:'📖', t:'Kiểm tra', s:'Kiểm tra định kỳ Toán 9 • 10 • 11 • 12'}
 ];
 /* Kiểm tra định kỳ: Lớp → Học kì → Giữa kì / Cuối kì. Cuối kì chia tiếp thành 2 mục; Giữa kì có đề chính thức thì cũng có mục riêng.
    Đề tự vào đúng chỗ theo kind ('gk' | 'ck'), grade, ki của đề trong EXAMS; đề thi chính thức thì ghi thêm bo:'ct'. */
@@ -1183,7 +1184,7 @@ function renderKT(cat){
     ? `<h1 style="margin:0 4px 2px">📂 Toán ${g}</h1><p class="muted" style="margin:0 4px 12px">Kiểm tra › Toán ${g}</p>
       ${[1,2].map(ki=>`<h2 style="margin:16px 4px 8px">Học kì ${ki}</h2><div class="pc-box pc-grid2">${KY.filter(x=>x.ki===ki).map(x=>dong(`kt/${g}/${x.k}`, x.t, x.kind==='ck'?'Bộ đề phủ dạng thi • Các đề thi chính thức':'', deKy(g,x).length)).join('')}</div>`).join('')}`
     : `<h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>
-      <div class="pc-box pc-grid2">${[9,10,11,12].map(g=>dong(`kt/${g}`, 'Toán '+g, 'Học kì 1 • Học kì 2', tong(g,KY))).join('')}</div>`);
+      <div class="pc-box pc-grid2x">${[9,10,11,12].map(g=>dong(`kt/${g}`, 'Toán '+g, 'Học kì 1 • Học kì 2', tong(g,KY))).join('')}</div>`);
 }
 /* Lọc đề chính thức theo năm học và tên trường. Năm học lấy từ cuối tên đề ("… 2026–2027") nên thêm đề năm mới là tự có nút.
    Tìm không cần gõ dấu, nhận cả chữ viết tắt: "phan chau", "pct", "hoi an". Danh sách từ LOC_TU đề trở lên mới hiện phần lọc. */
