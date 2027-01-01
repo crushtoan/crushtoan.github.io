@@ -641,7 +641,7 @@ const EXAMS = [];
 /* Đề HSA: 35 câu trắc nghiệm, 15 câu điền đáp án là số nguyên hoặc phân số tối giản (q.ps là phân số viết dạng 'a/b'); câu 45–50 là hai chùm ba câu. */
 ['#178a52','#1d4ed8','#b45309','#7c3aed','#be123c'].forEach((color,k)=>EXAMS.push({id:`hsa-de${k+1}`, kind:'hsa', grade:12, ki:2, color, title:`HSA – Đề luyện số ${k+1}`, sub:'Toán học và xử lí số liệu', min:75, n:50, file:`/de/hsa-${k+1}.json`, qs:[]}));
 /* Đề cuối kì 1 tự soạn, đủ cấu trúc: 12 câu nhiều lựa chọn, 2 câu đúng sai, 4 câu trả lời ngắn, thêm phần tự luận học sinh tự chấm. Không có bo nên đứng ở mục "Bộ đề phủ dạng thi". */
-for(const [g,color] of [[10,'#2453d8'],[11,'#f2522e']]) EXAMS.push({id:`ck1-${g}-de1`, kind:'ck', grade:g, ki:1, color, title:`Cuối kì 1 Toán ${g} – Đề luyện số 1`, sub:'Đề tự soạn đủ cấu trúc, có phần tự luận', min:90, n:18, diemTL:3, file:`/de/ck1-${g}-de1.json`, qs:[]});
+for(const [g,color] of [[10,'#2453d8'],[11,'#f2522e'],[12,'#8a4fd8']]) EXAMS.push({id:`ck1-${g}-de1`, kind:'ck', grade:g, ki:1, color, title:`Cuối kì 1 Toán ${g} – Đề luyện số 1`, sub:'Đề tự soạn đủ cấu trúc, có phần tự luận', min:90, n:18, diemTL:3, file:`/de/ck1-${g}-de1.json`, qs:[]});
 /* 52 đề cuối kì 1 chính thức. Đề gốc còn phần tự luận (tuLuan trong tệp đề): máy không chấm, sau khi nộp bài học sinh xem lời giải rồi tự chấm. Cuối mỗi dòng là điểm tự luận của đề, rồi đến số câu máy chấm nếu khác 18.
    Mã đề khác của cùng một đề thì ghi thêm mã đề chính ở cuối dòng: đề đó không đứng thành dòng riêng mà là nút "Luyện thêm" trong dòng đề chính. */
 for(const [id, grade, color, title, sub, diemTL, n=18, cua] of [
@@ -3440,7 +3440,7 @@ function userSays(t){
   if(chat.img && ai){ const img = chat.img; chat.img = null; me(t, img); store.set('asked', store.get('asked',0)+1); return askAI(t, img); }
   if(!t) return;
   if(chat.tv && !ai){ me(t); say('Tớ chưa kết nối được để trả lời câu này. Cậu xem chú thích từng trường ở trang kết quả nhé.'); return; }
-  if(!chat.ctx && /đề|thi/i.test(t) && !ai){ me(t); const id=/ĐGNL|năng lực/i.test(t)?'hsa-de1':/QG|quốc/i.test(t)?'thpt-moi-1':/12/.test(t)?'ct12-pct-2627':/11/.test(t)?'ck1-11-de1':'ck1-10-de1'; say('Ok, vào đề luôn! Làm xong nhớ quay lại đây nhé.'); setTimeout(()=>startExam(id),700); return; }
+  if(!chat.ctx && /đề|thi/i.test(t) && !ai){ me(t); const id=/ĐGNL|năng lực/i.test(t)?'hsa-de1':/QG|quốc/i.test(t)?'thpt-moi-1':/12/.test(t)?'ck1-12-de1':/11/.test(t)?'ck1-11-de1':'ck1-10-de1'; say('Ok, vào đề luôn! Làm xong nhớ quay lại đây nhé.'); setTimeout(()=>startExam(id),700); return; }
   me(t); store.set('asked', store.get('asked',0)+1);
   if(ai && chat.ctx){
     const q = chat.ctx.q;
