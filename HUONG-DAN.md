@@ -381,8 +381,9 @@ Học sinh tìm trường theo tên, mã hoặc ngành, xem chỉ tiêu, phươn
 - Mỗi trường có `n27` (tin năm 2027: `tt` là dự kiến hay đã thông báo, `ct` là chỉ tiêu, `pt` là phương thức, `ghi` là ghi chú). Chưa có tin thì để `null`, web tự ghi là chưa có.
 - **Trường có nhiều cơ sở:** chỉ tiêu và phương thức có thể khác nhau (như Ngoại thương Hà Nội, TP.HCM, Quảng Ninh), nên phải tra riêng từng cơ sở và ghi vào `cs` trong `n27`: `n` là tên cơ sở, `c` là chỗ khác nhau. Con số tính chung cả trường thì ghi rõ là tính chung. Chưa thấy số riêng thì ghi chưa thấy, không lấy số cả trường gán cho một cơ sở. Phương thức chỉ dùng cho một số chương trình thì ghi rõ trong câu phương thức.
 - Mỗi trường phải có ít nhất một nguồn trong `nguon` và ngày xem gần nhất trong `ngay`. Đổi số liệu thì đổi cả nguồn, `ngay` và `capNhat` ở đầu tệp.
-- Trong `nganh`: `th` tổ hợp, `d` điểm chuẩn 2026, `hb` điểm học bạ, `tsa` điểm TSA, `d25` điểm chuẩn 2025, `ct` chỉ tiêu 2026. Trường tính theo thang 100 thì thêm `"thang": 100`.
-- Điểm chuẩn các trường thuộc ĐH Đà Nẵng lấy từ trang tuyển sinh chính thức. Điểm chuẩn các trường khác lấy từ trang tổng hợp, có ghi nguồn ở cuối trang từng trường.
+- Trong `nganh`: `th` tổ hợp, `d` điểm chuẩn 2026, `hb` điểm học bạ, `tsa` điểm TSA, `d25` điểm chuẩn 2025, `ct` chỉ tiêu 2026. Trường tính theo thang 100 thì thêm `"thang": 100`. Trường có ngành dùng thang khác nhau thì `thang` ghi thang lớn nhất, `thangGhi` ghi câu giải thích (xem mã HBT).
+- Khu vực (`kv`) có Đà Nẵng, Huế, Hà Nội, TP.HCM. Thêm khu vực mới thì sửa `TS_KV`, `TS_KVT` trong `index.html` và danh sách trong `scripts/kiem-tuyen-sinh.mjs`.
+- Điểm chuẩn các trường thuộc ĐH Đà Nẵng lấy từ trang tuyển sinh chính thức. Điểm chuẩn các trường thuộc ĐH Huế lấy từ báo Huế ngày nay. Điểm chuẩn các trường khác lấy từ trang tổng hợp, có ghi nguồn ở cuối trang từng trường.
 - `"maTam": 1` là mã tự đặt để làm link vì chưa rõ mã chính thức, web không hiện mã đó cho học sinh.
 - Không lấy tự động từ tuyensinhso.vn vì trang đó không cho phép.
 
