@@ -1046,7 +1046,7 @@ function moMay(){ $('#mayNoi').hidden = false; ganMay($('#mayNoi .may-o')); hold
 function dongMay(){ $('#mayNoi').hidden = true; }
 /* ---------- Hình không gian 3D (hinh3d/) ----------
    Chỉ tải khi em mở mục này. Sửa tệp trong hinh3d/ thì tăng H3_BAN. */
-const H3_BAN = 1;
+const H3_BAN = 2;
 let h3Ma = '', h3Cuon = 0;   // mã bài đang xem, rỗng là danh sách
 const taiH3 = () => taiH3.p = taiH3.p || (async () => {
   try{ await Promise.all([nap('link',{rel:'stylesheet',href:'/hinh3d/hinh3d.css?'+H3_BAN}), nap('script',{src:'/hinh3d/khung.js?'+H3_BAN})]); await nap('script',{src:'/hinh3d/bai.js?'+H3_BAN}); await nap('script',{src:'/hinh3d/hinh3d.js?'+H3_BAN}); }catch(e){ taiH3.p = null; throw e; }
@@ -1054,7 +1054,7 @@ const taiH3 = () => taiH3.p = taiH3.p || (async () => {
 async function renderH3(){
   const v = $('#v-h3');
   try{ await taiH3(); if(!v.classList.contains('on')) return; if(h3Ma && !Hinh3D.co(h3Ma)){ h3Ma = ''; diaChi(); }
-    Hinh3D.mo(v, h3Ma, {math, mo(ma){ if(ma && !h3Ma) h3Cuon = scrollY; h3Ma = ma; go('h3'); if(!ma) window.scrollTo(0, h3Cuon); }}); }
+    Hinh3D.mo(v, h3Ma, {math, toast, ban:H3_BAN, mo(ma){ if(ma && !h3Ma) h3Cuon = scrollY; h3Ma = ma; go('h3'); if(!ma) window.scrollTo(0, h3Cuon); }}); }
   catch(e){ console.warn(e); v.innerHTML = '<p class="muted" style="text-align:center;padding:24px 0">Chưa mở được hình 3D. Em kiểm tra mạng rồi mở lại nhé.</p>'; }
 }
 /* ---------- Sổ tay của em (so-tay/): việc cần làm, mục tiêu, chi tiêu ----------
