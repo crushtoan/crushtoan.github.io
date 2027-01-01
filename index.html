@@ -1287,7 +1287,11 @@ const MUC = [['ky-thi','exams',null], ['thpt','exams','thpt'], ['danh-gia-nang-l
 /* Lời nhắn của Bố iu, Mẹ iu: mỗi tháng một nhóm câu bám theo năm học, mỗi ngày hiện một câu, hết nhóm thì quay lại câu đầu.
    Quanh Tết Âm lịch (7 ngày trước đến 6 ngày sau mùng 1) dùng nhóm 'tet'. Thêm năm mới thì thêm ngày mùng 1 vào MUNG1. */
 const MUNG1 = {2027:[2,6], 2028:[1,26], 2029:[2,13]};
+/* Đợt nghỉ theo lịch Dương: [từ ngày, đến hết ngày, nhóm câu]. Trong đợt nghỉ thì dùng nhóm này thay cho nhóm của tháng. */
+const NGHI = [['2027-01-01','2027-01-03','duong']];
 const LOI_NHAN = {
+ duong:{bo:['Năm mới rồi, nghỉ mấy ngày cho khoẻ nha con. Muốn đi đâu chơi thì nói bố chở đi.','Nay nghỉ lễ, ngủ nướng thêm chút cũng được đó con. Bố không kêu dậy sớm đâu.','Nghỉ lễ chơi vui không con? Tối nay soạn sẵn cặp rồi ngủ sớm, mai đi học lại nha.'],
+    me:['Chúc mừng năm mới con iu của mẹ! Năm nay mẹ chỉ mong con khoẻ và cười thật nhiều.','Mấy ngày nghỉ con cứ thong thả nha, thèm ăn món gì thì nói mẹ.','Cuối tuần cả nhà mình ăn với nhau một bữa nha con iu. Có con ở nhà là mẹ vui rồi.']},
  1:{bo:['Hôm nay học cả ngày có mệt không con? Điểm sao thì về cứ kể bố nghe, bố không la đâu.','Điểm kì 1 là chuyện cũ rồi, mai bố con mình tính tiếp. Tối nay ăn no cái đã nha con.','Con cố gắng cả học kì, bố thấy hết đó, chỉ là bố ít nói thôi.'],
     me:['Đừng bùn nhé con iu của mẹ, mẹ tin con sẽ gỡ được ở kì 2.','Điểm cao hay thấp thì con vẫn là con iu của mẹ. Nghỉ một chút rồi mình học tiếp nha.','Con sai chỗ nào thì mình sửa chỗ đó, từ từ thôi. Mẹ không so con với ai hết á.']},
  tet:{bo:['Tết rồi, gấp sách lại phụ bố lau cái nhà nào. Xong bố chở đi chơi!','Năm mới bố chỉ mong con khoẻ và vui. Điểm số tính sau nha con.','Lì xì bố để dành cho con rồi đó, đừng nói mẹ biết nha.'],
@@ -1318,7 +1322,8 @@ const LOI_NHAN = {
 function loiNhan(ai, luc=Date.now()){
   const n = new Date(luc+7*36e5), th = n.getUTCMonth()+1, m1 = MUNG1[n.getUTCFullYear()];   // giờ Việt Nam
   const tet = m1 ? Math.floor((n-Date.UTC(n.getUTCFullYear(),m1[0]-1,m1[1]))/864e5)+7 : -1;
-  const [nhom,ngay] = tet>=0 && tet<=13 ? ['tet',tet] : [th,n.getUTCDate()-1], ds = LOI_NHAN[nhom][ai];
+  const hn = n.toISOString().slice(0,10), nghi = NGHI.find(([a,b])=>hn>=a && hn<=b);
+  const [nhom,ngay] = nghi ? [nghi[2],Math.round((Date.parse(hn)-Date.parse(nghi[0]))/864e5)] : tet>=0 && tet<=13 ? ['tet',tet] : [th,n.getUTCDate()-1], ds = LOI_NHAN[nhom][ai];
   return ds[ngay%ds.length];
 }
 const POSTS = [
