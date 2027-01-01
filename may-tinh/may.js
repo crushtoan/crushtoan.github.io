@@ -323,7 +323,7 @@ const LOP = 'Lớp Toán cấp 3 Thầy Minh Hoàng - K249/83/14 Hà Huy Tập �
 const X_ = '<i>x</i>', mu_ = t => `<sup>${t}</sup>`;
 const HDAN = [
  ['Cơ bản',[
-  ['Cách xem hướng dẫn','',['{▼} {▲} xem từng mục. {◀} {▶} sang nhóm khác.','Bấm một phím bất kì, như {CALC} hay {SHIFT} {CALC}, để xem phím đó làm gì.','{AC} để thoát.']],
+  ['Thầy Hoàng hướng dẫn','',['{▼} {▲} xem từng mục. {◀} {▶} sang nhóm khác.','Bấm một phím bất kì, như {CALC} hay {SHIFT} {CALC}, để xem phím đó làm gì.','{AC} để thoát.']],
   ['MENU, SETUP, OPTN','menu optn s:menu',['{MENU} chọn loại toán: 5 vectơ, 6 thống kê, 8 bảng, 9 phương trình.','{SHIFT} {MENU} cài đặt máy.','{OPTN} các phép tính riêng của loại toán đó.']],
   ['Phân số, căn, luỹ thừa','ps can lt bp s:ps s:can s:lt s:bp a:can trai phai',['{▼} xuống mẫu, {▶} ra khỏi khung.',`{SHIFT} {√} căn bậc 3, {SHIFT} {${X_}${mu_('■')}} căn bậc n.`,'Gõ nhầm chỗ thì {◀} {▶} đưa con trỏ về sửa.']],
   ['Đổi phân số, số thập phân','sd s:sd bang s:bang',['Có kết quả rồi bấm {S⇔D}.','Đổi ra hỗn số: {SHIFT} {S⇔D}.','Ví dụ 7/3 đổi được 2.(3), 2.333333333 và 2⌟1⌟3.']],
