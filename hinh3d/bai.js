@@ -229,7 +229,7 @@ const BAI = [
   if(g.tu(1)){ g.mui(C,cong(C,nhan(n,1.35)),'do',4.5); g.nhan(cong(C,nhan(n,1.5)),'n','so vt','do'); }
   if(g.tu(2)){ const v=tru(u,nhan(n,V.cham(u,n))); if(dai(v)>.02){ const D=cong(C,nhan(dv(v),.84)); g.doan(C,D,'cam',4); g.goc(C,D,cong(C,u),.6,'cam','φ'); } g.nhan(cong(C,nhan(u,2.2)),'u','so vt','vang'); } }},
 
-{id:'phu-song', lop:12, sgk:17, tt:1, ten:'Vùng phủ sóng của flycam', R:128, tam:[10,0,40], cam:{az:-62,el:16}, anh:2,
+{id:'phu-song', lop:12, sgk:17, tt:1, ten:'Vùng phủ sóng của flycam', R:130, tam:[8,0,58], cam:{az:-62,el:16}, anh:2,
  mo:'Flycam bay ở độ cao $d=60$ m, phát wifi xa tối đa $R=100$ m. Vùng có sóng trên mặt đất là hình gì, rộng bao nhiêu? Bạn đứng cách điểm $H$ ngay dưới flycam $70$ m có bắt được sóng không?',
  ts:[{k:'d', ten:'Flycam bay cao d', tu:10, den:120, buoc:1, dau:60, dv:'m'},{k:'R', ten:'Sóng đi xa R', tu:50, den:110, buoc:1, dau:100, dv:'m'},{k:'m', ten:'Bạn đứng cách H', tu:0, den:130, buoc:1, dau:70, dv:'m'}],
  kq:p=>{ const r=p.R>p.d?can(p.R**2-p.d**2):0,q=Math.hypot(p.d,p.m); return [['Bán kính vùng có sóng trên đất',r?so(r,1)+' m':'Sóng không tới đất'],['Bạn cách flycam',so(q,1)+' m'],['Bạn có bắt được sóng?',q<=p.R?'Có':'Không']]; },
