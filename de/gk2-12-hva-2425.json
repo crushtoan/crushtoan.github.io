@@ -1,0 +1,566 @@
+{
+ "id": "gk2-12-hva-2425",
+ "kind": "gk",
+ "grade": 12,
+ "ki": 2,
+ "color": "#7c3aed",
+ "title": "GK2 Toán 12 – THPT Hòa Vang 2024–2025",
+ "sub": "Đề chính thức, mã 404 · THPT Hòa Vang, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Hòa Vang, Đà Nẵng",
+ "namHoc": "2024–2025",
+ "maDe": "404",
+ "dapAn": {
+  "nguon": "tu-giai",
+  "ghiChu": "Trường chưa công bố đáp án; đáp án và lời giải do lớp học tự giải, đã tính lại từng câu. Chữ chép từ ảnh chụp tờ đề.",
+  "chamWeb": true
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3,
+  "deXuat": true
+ },
+ "qs": [
+  {
+   "id": "gk2-12-hva-2425-tn1",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Công thức diện tích hình phẳng giữa hai đồ thị",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Diện tích hình phẳng giới hạn bởi đồ thị các hàm số ${y=x^2+2x},$ ${y=-x^2+6x}$ và hai đường thẳng ${x=1},$ ${x=3}$ bằng:",
+   "o": [
+    "$\\left|\\int_1^3(2x^2-4x)dx\\right|\\!.$",
+    "${\\int_1^3(2x^2-4x)dx}.$",
+    "${\\int_1^3|2x^2-4x|dx}.$",
+    "$\\int_1^3|8x|dx.$"
+   ],
+   "a": 2,
+   "hint": "$S=\\int_a^b|f(x)-g(x)|dx.$",
+   "steps": [
+    "$\\left(x^2+2x\\right)-\\left(-x^2+6x\\right)=2x^2-4x$ nên $S=\\int_1^3\\left|2x^2-4x\\right|dx.$ Chọn **C**."
+   ],
+   "alt": "${2x^2-4x}$ đổi dấu tại ${x=2}$ (âm trên $(1;2),$ dương trên $(2;3)),$ nên không được đưa dấu giá trị tuyệt đối ra ngoài tích phân như phương án A. D cộng hai hàm thay vì trừ."
+  },
+  {
+   "id": "gk2-12-hva-2425-tn2",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Diện tích hình phẳng giới hạn bởi đồ thị và trục hoành",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ liên tục trên đoạn $[a;b].$ Khi đó, diện tích $S$ của hình phẳng giới hạn bởi đồ thị hàm số ${y=f(x)},$ trục hoành và hai đường thẳng ${x=a},$ ${x=b}$ là:",
+   "o": [
+    "$\\int_a^b|f(x)|dx.$",
+    "$\\int_a^b f(x)dx.$",
+    "$\\int_b^a|f(x)|dx.$",
+    "$\\int_b^a f(x)dx.$"
+   ],
+   "a": 0,
+   "hint": "Diện tích không âm: có dấu giá trị tuyệt đối, cận từ $a$ đến $b.$",
+   "steps": [
+    "${S=\\int_a^b|f(x)|dx}.$ Chọn **A**."
+   ],
+   "alt": "C đổi cận nên mang dấu âm."
+  },
+  {
+   "id": "gk2-12-hva-2425-tn3",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Diện tích hình phẳng giữa đường cong y = 6/x và đường thẳng",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Diện tích của hình phẳng $ABCD$ trong hình dưới bằng: (Kết quả làm tròn đến hàng phần trăm)",
+   "fig": "<svg viewBox=\"0 0 340 286.8\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M331 239.4 L322 242.8 L322 236Z\" fill=\"currentColor\"/><line x1=\"9\" y1=\"239.4\" x2=\"322\" y2=\"239.4\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M114.8 9 L118.2 18 L111.4 18Z\" fill=\"currentColor\"/><line x1=\"114.8\" y1=\"277.8\" x2=\"114.8\" y2=\"18\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M155 19.6 L158.1 35.6 L161.3 49.5 L164.5 61.6 L167.6 72.2 L170.8 81.7 L174 90.1 L177.1 97.7 L180.3 104.5 L183.4 110.7 L186.6 116.4 L189.8 121.6 L192.9 126.4 L196.1 130.8 L199.3 134.8 L202.4 138.6 L205.6 142.1 L208.7 145.4 L211.9 148.4 L215.1 151.3 L218.2 154 L221.4 156.5 L224.6 158.9 L227.7 161.2 L230.9 163.3 L234 165.3 L237.2 167.2 L240.4 169.1 L243.5 170.8 L246.7 172.4 L249.9 174 L253 175.5 L256.2 176.9 L259.3 178.3 L262.5 179.6 L265.7 180.9 L268.8 182.1 L272 183.2 L275.1 184.3 L278.3 185.4 L281.5 186.4 L284.6 187.4 L287.8 188.3 L291 189.3 L294.1 190.1 L297.3 191 L300.4 191.8 L303.6 192.6 L306.8 193.4 L309.9 194.1 L313.1 194.9 L316.3 195.6 L319.4 196.2 L322.6 196.9 L325.7 197.5 L328.1 198\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M18.2 76.2 L21 78.2 L23.8 80.1 L26.6 82.1 L29.4 84 L32.2 86 L35 87.9 L37.8 89.9 L40.6 91.8 L43.5 93.8 L46.3 95.7 L49.1 97.7 L51.9 99.6 L54.7 101.6 L57.5 103.5 L60.3 105.5 L63.1 107.4 L65.9 109.4 L68.7 111.3 L71.5 113.3 L74.3 115.2 L77.1 117.2 L79.9 119.1 L82.7 121.1 L85.5 123 L88.3 125 L91.2 127 L94 128.9 L96.8 130.9 L99.6 132.8 L102.4 134.8 L105.2 136.7 L108 138.7 L110.8 140.6 L113.6 142.6 L116.4 144.5 L119.2 146.5 L122 148.4 L124.8 150.4 L127.6 152.3 L130.4 154.3 L133.2 156.2 L136.1 158.2 L138.9 160.1 L141.7 162.1 L144.5 164 L147.3 166 L150.1 167.9 L152.9 169.9 L155.7 171.8 L158.5 173.8 L161.3 175.8 L164.1 177.7 L166.9 179.7 L169.7 181.6 L172.5 183.6 L175.3 185.5 L178.1 187.5 L180.9 189.4 L183.8 191.4 L186.6 193.3 L189.4 195.3 L192.2 197.2 L195 199.2 L197.8 201.1 L200.6 203.1 L203.4 205 L206.2 207 L209 208.9 L211.8 210.9 L214.6 212.8 L217.4 214.8 L220.2 216.7 L223 218.7 L225.8 220.6 L228.7 222.6 L231.5 224.6 L234.3 226.5 L237.1 228.5 L239.9 230.4 L242.7 232.4 L245.5 234.3 L248.3 236.3 L251.1 238.2 L253.9 240.2 L256.7 242.1 L259.5 244.1 L262.3 246 L265.1 248 L267.9 249.9 L270.7 251.9 L273.5 253.8 L276.4 255.8 L279.2 257.7 L282 259.7 L284.8 261.6 L287.6 263.6 L290.4 265.5 L293.2 267.5 L296 269.4 L298.8 271.4\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><text x=\"327\" y=\"256.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">x</text><text x=\"327\" y=\"256.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"102.8\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">y</text><text x=\"102.8\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"104.8\" y=\"254.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">O</text><text x=\"104.8\" y=\"254.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><line x1=\"160.8\" y1=\"236.9\" x2=\"160.8\" y2=\"241.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"160.8\" y=\"255.4\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">1</text><text x=\"160.8\" y=\"255.4\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"206.8\" y1=\"236.9\" x2=\"206.8\" y2=\"241.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"206.8\" y=\"255.4\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">2</text><text x=\"206.8\" y=\"255.4\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><line x1=\"112.3\" y1=\"47.4\" x2=\"117.3\" y2=\"47.4\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"107.8\" y=\"52.4\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">6</text><text x=\"107.8\" y=\"52.4\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">6</text><line x1=\"112.3\" y1=\"175.4\" x2=\"117.3\" y2=\"175.4\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"107.8\" y=\"180.4\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">2</text><text x=\"107.8\" y=\"180.4\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><path d=\"M160.8 175.4 L160.8 47.4 L163.1 56.5 L165.4 64.9 L167.7 72.4 L170 79.4 L172.3 85.8 L174.6 91.7 L176.9 97.2 L179.2 102.3 L181.5 107 L183.8 111.4 L186.1 115.5 L188.4 119.4 L190.7 123 L193 126.5 L195.3 129.7 L197.6 132.7 L199.9 135.6 L202.2 138.3 L204.5 140.9 L206.8 143.4 L206.8 207.4Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.28\"/><line x1=\"160.8\" y1=\"175.4\" x2=\"160.8\" y2=\"47.4\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"206.8\" y1=\"207.4\" x2=\"206.8\" y2=\"143.4\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"160.8\" cy=\"175.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"149.8\" y=\"193.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"206.8\" cy=\"207.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"218.8\" y=\"207.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"160.8\" cy=\"47.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"173.8\" y=\"48.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"206.8\" cy=\"143.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"218.8\" y=\"141.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><text x=\"66.5\" y=\"95.4\" text-anchor=\"middle\" font-size=\"15\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" transform=\"rotate(34.8 66.5 95.4)\" fill=\"currentColor\">y = −x + 3</text><text x=\"268.9\" y=\"164.2\" text-anchor=\"end\" font-size=\"15\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y =</text><line x1=\"277.4\" y1=\"160.2\" x2=\"286.4\" y2=\"160.2\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"281.9\" y=\"156.2\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">6</text><text x=\"281.9\" y=\"172.7\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">x</text><line x1=\"114.8\" y1=\"47.4\" x2=\"160.8\" y2=\"47.4\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"114.8\" y1=\"175.4\" x2=\"160.8\" y2=\"175.4\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"160.8\" y1=\"239.4\" x2=\"160.8\" y2=\"175.4\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"206.8\" y1=\"239.4\" x2=\"206.8\" y2=\"207.4\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/></svg>",
+   "figAlt": "Đường cong y = 6/x và đường thẳng y = −x + 3. Phần tô đậm nằm giữa x = 1 và x = 2: A(1;2) và D(2;1) trên đường thẳng, B(1;6) và C(2;3) trên đường cong. Nét đứt từ số 6 trên trục tung sang B, từ số 2 sang A, từ A xuống 1, từ D xuống 2. Nhãn y = −x + 3 viết nghiêng dọc đường thẳng bên trái, nhãn y = 6/x bên phải.",
+   "o": [
+    "$2{,}65.$",
+    "$2{,}67.$",
+    "$2{,}66.$",
+    "$2{,}60.$"
+   ],
+   "a": 2,
+   "hint": "Trên $[1;2]$ đường cong $y=\\dfrac6x$ nằm trên đường thẳng ${y=-x+3}.$",
+   "steps": [
+    "$S=\\int_1^2\\left(\\dfrac6x+x-3\\right)dx=\\left.\\left(6\\ln x+\\dfrac{x^2}2-3x\\right)\\right|_1^2.$",
+    "$S=(6\\ln2+2-6)-\\left(\\dfrac12-3\\right)=6\\ln2-\\dfrac32\\approx2{,}66.$ Chọn **C**."
+   ],
+   "alt": "$6\\ln2-1{,}5\\approx2{,}6589,$ làm tròn hàng phần trăm là $2{,}66,$ không phải $2{,}65.$ Bấm máy tích phân trực tiếp để kiểm tra."
+  },
+  {
+   "id": "gk2-12-hva-2425-tn4",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Công thức Newton – Leibniz",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $F(x)$ là một nguyên hàm của hàm số $f(x)$ trên đoạn $[a;b].$ Mệnh đề nào sau đây đúng?",
+   "o": [
+    "$\\int_a^b f(x)dx=F(b)-F(a).$",
+    "$\\int_a^b F(x)dx=f(b)-f(a).$",
+    "$\\int_a^b f(x)dx=F(a)-F(b).$",
+    "$\\int_a^b F(x)dx=f(a)-f(b).$"
+   ],
+   "a": 0,
+   "hint": "Tích phân của $f$ bằng hiệu giá trị của nguyên hàm $F,$ cận trên trừ cận dưới.",
+   "steps": [
+    "$\\int_a^b f(x)dx=F(b)-F(a).$ Chọn **A**."
+   ],
+   "alt": "B, D đảo vai trò $f$ và $F;$ C trừ ngược."
+  },
+  {
+   "id": "gk2-12-hva-2425-tn5",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Vectơ pháp tuyến của mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho mặt phẳng $(Q)$ có phương trình $-x+2y-3z+5=0.$ Một vectơ pháp tuyến của $(Q)$ có tọa độ là:",
+   "o": [
+    "$(1;-2;-3).$",
+    "$(-1;2;-3).$",
+    "$(-1;2;5).$",
+    "$(2;-3;5).$"
+   ],
+   "a": 1,
+   "hint": "Lấy đúng các hệ số của $x,$ $y,$ $z.$",
+   "steps": [
+    "$(Q)$ có vectơ pháp tuyến $(-1;2;-3).$ Chọn **B**."
+   ],
+   "alt": "A đổi dấu hai thành phần đầu nhưng giữ $-3$ nên không cùng phương. C, D lấy cả số hạng tự do."
+  },
+  {
+   "id": "gk2-12-hva-2425-tn6",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân khi biết một nguyên hàm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Biết ${F(x)=3x^2}$ là một nguyên hàm của hàm số $f(x)$ trên $\\mathbb{R}.$ Giá trị của $\\int_0^2 f(x)dx$ bằng:",
+   "o": [
+    "$9.$",
+    "$10.$",
+    "$8.$",
+    "$12.$"
+   ],
+   "a": 3,
+   "hint": "$\\int_0^2 f(x)dx=F(2)-F(0).$",
+   "steps": [
+    "$\\int_0^2 f(x)dx=3\\cdot2^2-3\\cdot0^2=12.$ Chọn **D**."
+   ],
+   "alt": "Không cần tìm ${f(x)=6x}.$ Nếu lỡ lấy nguyên hàm của $3x^2$ là $x^3$ rồi thay cận sẽ ra $8$ (phương án C)."
+  },
+  {
+   "id": "gk2-12-hva-2425-tn7",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của hàm số mũ",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "$\\int17^xdx$ bằng:",
+   "o": [
+    "$\\dfrac{\\ln17}{17^x}+C.$",
+    "${17^x.\\ln17+C}.$",
+    "$\\dfrac{17^{x+1}}{x+1}+C.$",
+    "$\\dfrac{17^x}{\\ln17}+C.$"
+   ],
+   "a": 3,
+   "hint": "$\\int a^xdx=\\dfrac{a^x}{\\ln a}+C$ với ${0\\lt a\\ne1}.$",
+   "steps": [
+    "$\\int17^xdx=\\dfrac{17^x}{\\ln17}+C.$ Chọn **D**."
+   ],
+   "alt": "B là đạo hàm của $17^x;$ C dùng nhầm công thức của hàm luỹ thừa $x^n.$"
+  },
+  {
+   "id": "gk2-12-hva-2425-tn8",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm thoả điều kiện F(0)",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)=3e^x+2x-4.$ Nguyên hàm của hàm số $f(x)$ trên $\\mathbb{R}$ sao cho ${F(0)=2025}$ là:",
+   "o": [
+    "${3e^x+x^2-4x}.$",
+    "$3e^x+x^2-4x+2022.$",
+    "$3e^x+x^2-4x+2025.$",
+    "$3e^x+x^2-4x+C.$"
+   ],
+   "a": 1,
+   "hint": "Tìm họ nguyên hàm rồi dùng ${F(0)=2025}$ để tìm $C.$",
+   "steps": [
+    "$F(x)=3e^x+x^2-4x+C.$",
+    "$F(0)=3e^0+C=3+C=2025$ nên ${C=2022}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy: quên ${e^0=1}$ nên lấy ${C=2025}$ (phương án C)."
+  },
+  {
+   "id": "gk2-12-hva-2425-tn9",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Công thức thể tích khối tròn xoay",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Thể tích khối tròn xoay tạo thành khi cho hình phẳng giới hạn bởi đồ thị hàm số ${f(x)=e^x},$ trục hoành và hai đường thẳng ${x=1},$ ${x=2}$ quay quanh trục $Ox$ là:",
+   "o": [
+    "$\\int_1^2e^{2x}dx.$",
+    "$\\int_1^2e^xdx.$",
+    "$\\pi\\int_1^2e^xdx.$",
+    "$\\pi\\int_1^2e^{2x}dx.$"
+   ],
+   "a": 3,
+   "hint": "${V=\\pi\\int_a^b f^2(x)dx}.$",
+   "steps": [
+    "$f^2(x)=\\left(e^x\\right)^2=e^{2x}$ nên ${V=\\pi\\int_1^2e^{2x}dx}.$",
+    "Lưu ý: đề in “hình hình phẳng”, ở đây ghi “hình phẳng”. Chọn **D**."
+   ],
+   "alt": "A quên $\\pi;$ C quên bình phương."
+  },
+  {
+   "id": "gk2-12-hva-2425-tn10",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của 1/sin²x",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Nguyên hàm của hàm số $f(x)=\\dfrac1{\\sin^2x}$ là:",
+   "o": [
+    "${\\tan x+C}.$",
+    "${-\\tan x+C}.$",
+    "${-\\cot x+C}.$",
+    "${\\cot x+C}.$"
+   ],
+   "a": 2,
+   "hint": "$(\\cot x)'=-\\dfrac1{\\sin^2x}.$",
+   "steps": [
+    "$(-\\cot x)'=\\dfrac1{\\sin^2x}$ nên $\\int\\dfrac{dx}{\\sin^2x}=-\\cot x+C.$ Chọn **C**."
+   ],
+   "alt": "Bẫy dấu: D là nguyên hàm của $-\\dfrac1{\\sin^2x}.$"
+  },
+  {
+   "id": "gk2-12-hva-2425-tn11",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Khoảng cách giữa hai mặt phẳng song song",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho mặt phẳng $(α)\\colon2x+3y-z-6=0$ và mặt phẳng $(β)\\colon4x+6y-2z-8=0.$ Khoảng cách giữa hai mặt phẳng đã cho bằng:",
+   "o": [
+    "$\\dfrac{2\\sqrt{14}}7.$",
+    "$\\dfrac{\\sqrt{14}}7.$",
+    "$\\dfrac{2\\sqrt{14}}{21}.$",
+    "$\\dfrac{\\sqrt{14}}{28}.$"
+   ],
+   "a": 1,
+   "hint": "Đưa $(β)$ về cùng hệ số với $(α)$ rồi dùng $d=\\dfrac{|D_1-D_2|}{\\sqrt{A^2+B^2+C^2}}.$",
+   "steps": [
+    "$(β)\\colon2x+3y-z-4=0$ song song với $(α).$",
+    "$d=\\dfrac{|-6-(-4)|}{\\sqrt{4+9+1}}=\\dfrac2{\\sqrt{14}}=\\dfrac{\\sqrt{14}}7.$ Chọn **B**."
+   ],
+   "alt": "Hai phương trình phải cùng bộ hệ số $(2;3;-1)$ rồi mới lấy ${|D_1-D_2|}.$ Kiểm tra bằng khoảng cách từ điểm ${(3;0;0)\\in(α)}$ đến $(β){:}$ $\\dfrac{|12-8|}{\\sqrt{56}}=\\dfrac4{2\\sqrt{14}}=\\dfrac{\\sqrt{14}}7.$"
+  },
+  {
+   "id": "gk2-12-hva-2425-tn12",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Cộng tích phân trên hai đoạn liền nhau",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho ${\\int_0^2 f(x)dx=8},$ ${\\int_2^3 f(x)dx=19}.$ Tính $\\int_0^3 f(x)dx.$",
+   "o": [
+    "$27.$",
+    "$11.$",
+    "$152.$",
+    "$-17.$"
+   ],
+   "a": 0,
+   "hint": "$\\int_0^3f(x)dx=\\int_0^2f(x)dx+\\int_2^3f(x)dx.$",
+   "steps": [
+    "$\\int_0^3 f(x)dx=8+19=27.$ Chọn **A**."
+   ],
+   "alt": "Không nhân ($152),$ không trừ ($11).$"
+  },
+  {
+   "id": "gk2-12-hva-2425-ds1",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm và tích phân của hàm đa thức",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)=3x^2-4x+2.$",
+   "s": [
+    {
+     "x": "Họ tất cả các nguyên hàm của hàm số $f(x)$ trên $\\mathbb{R}$ là $F(x)=x^3-2x^2+2x+C.$",
+     "a": true,
+     "why": "$\\int\\left(3x^2-4x+2\\right)dx=x^3-2x^2+2x+C.$"
+    },
+    {
+     "x": "Biết ${F(1)=6}$ thì một nguyên hàm của hàm số $f(x)$ là $F_1(x)=x^3-2x^2+2x+6.$",
+     "a": false,
+     "why": "$F(1)=1-2+2+C=1+C=6$ nên ${C=5},$ $F_1(x)=x^3-2x^2+2x+5,$ không phải $+6.$"
+    },
+    {
+     "x": "$\\int_0^1F_1(x)dx=\\dfrac{76}{12}.$",
+     "a": false,
+     "why": "$\\int_0^1\\left(x^3-2x^2+2x+5\\right)dx=\\dfrac14-\\dfrac23+1+5=\\dfrac{67}{12}\\ne\\dfrac{76}{12}.$"
+    },
+    {
+     "x": "$\\int_0^1[F_1(x)+F'(1)]dx=\\dfrac{79}{12}.$",
+     "a": true,
+     "why": "$F'(1)=f(1)=3-4+2=1$ nên $\\int_0^1[F_1(x)+1]dx=\\dfrac{67}{12}+1=\\dfrac{79}{12}.$ Ở ý c, d, $F_1$ là nguyên hàm thoả ${F(1)=6}$ tìm ở ý b, tức $F_1(x)=x^3-2x^2+2x+5.$"
+    }
+   ],
+   "hint": "Tìm hằng số $C$ từ ${F(1)=6}$ trước rồi mới tính tích phân ở ý c, d. $F'(1)$ là một số, không phải hàm.",
+   "alt": "Ý c dễ chọn Đúng vì nhìn lướt $\\dfrac{76}{12}$ giống $\\dfrac{67}{12}.$ Ý d: ${\\int_0^1 1\\,dx=1}.$"
+  },
+  {
+   "id": "gk2-12-hva-2425-ds2",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Toạ độ hoá hình lập phương, mặt phẳng theo đoạn chắn",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho hình lập phương $ABCD.A'B'C'D'$ có $A(0;0;0),$ $B(4;0;0),$ $D(0;4;0).$ Gọi $I$ là trung điểm của $AA'$ (như hình dưới).",
+   "fig": "<svg viewBox=\"0 0 300 256\" width=\"300\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 241 L24.1 232.3 L28.8 237.2Z\" fill=\"currentColor\"/><line x1=\"54\" y1=\"208\" x2=\"26.5\" y2=\"234.7\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M286 148 L277 151.4 L277 144.6Z\" fill=\"currentColor\"/><line x1=\"226\" y1=\"148\" x2=\"277\" y2=\"148\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M116 8 L119.4 17 L112.6 17Z\" fill=\"currentColor\"/><line x1=\"116\" y1=\"42\" x2=\"116\" y2=\"17\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"16\" y=\"228\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"280\" y=\"166\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"103\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">z</text><line x1=\"116\" y1=\"148\" x2=\"54\" y2=\"208\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"116\" y1=\"148\" x2=\"226\" y2=\"148\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"116\" y1=\"148\" x2=\"116\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"116\" y1=\"95\" x2=\"54\" y2=\"208\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"116\" y1=\"95\" x2=\"226\" y2=\"148\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"54\" y1=\"208\" x2=\"226\" y2=\"148\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"54\" y1=\"208\" x2=\"164\" y2=\"208\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"164\" y1=\"208\" x2=\"226\" y2=\"148\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"116\" y1=\"42\" x2=\"54\" y2=\"102\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"54\" y1=\"102\" x2=\"164\" y2=\"102\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"164\" y1=\"102\" x2=\"226\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"226\" y1=\"42\" x2=\"116\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"54\" y1=\"208\" x2=\"54\" y2=\"102\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"164\" y1=\"208\" x2=\"164\" y2=\"102\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"226\" y1=\"148\" x2=\"226\" y2=\"42\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"116\" cy=\"148\" r=\"2.6\" fill=\"currentColor\"/><text x=\"102\" y=\"150.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"54\" cy=\"208\" r=\"2.6\" fill=\"currentColor\"/><text x=\"57\" y=\"231.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"164\" cy=\"208\" r=\"2.6\" fill=\"currentColor\"/><text x=\"173\" y=\"228.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"226\" cy=\"148\" r=\"2.6\" fill=\"currentColor\"/><text x=\"237\" y=\"169.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"116\" cy=\"42\" r=\"2.6\" fill=\"currentColor\"/><text x=\"130\" y=\"39.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text><circle cx=\"54\" cy=\"102\" r=\"2.6\" fill=\"currentColor\"/><text x=\"39\" y=\"104.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B′</text><circle cx=\"164\" cy=\"102\" r=\"2.6\" fill=\"currentColor\"/><text x=\"177\" y=\"121.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C′</text><circle cx=\"226\" cy=\"42\" r=\"2.6\" fill=\"currentColor\"/><text x=\"241\" y=\"43.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D′</text><circle cx=\"116\" cy=\"95\" r=\"2.6\" fill=\"currentColor\"/><text x=\"106\" y=\"92.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">I</text></svg>",
+   "figAlt": "Hình lập phương ABCD.A'B'C'D' đặt trong hệ trục: gốc O trùng A; trục Ox qua B hướng ra phía trước bên trái, trục Oy qua D sang phải, trục Oz qua A' hướng lên. B ở trước bên trái, C ở trước bên phải. Điểm I trên cạnh AA'. Các đoạn IB, ID, BD, AB, AD, AA' vẽ nét đứt.",
+   "s": [
+    {
+     "x": "Toạ độ điểm $A'$ là $(0;0;4).$",
+     "a": true,
+     "why": "Cạnh hình lập phương bằng ${AB=4},$ $A'$ nằm trên tia $Oz$ nên $A'(0;0;4).$"
+    },
+    {
+     "x": "Toạ độ của điểm $I$ là $(0;2;0).$",
+     "a": false,
+     "why": "$I$ là trung điểm của $AA'$ nên $I(0;0;2);$ $(0;2;0)$ là trung điểm của $AD.$"
+    },
+    {
+     "x": "Phương trình mặt phẳng $(IBD)$ là $\\dfrac x4+\\dfrac y4+\\dfrac z2=1.$",
+     "a": true,
+     "why": "$B(4;0;0),$ $D(0;4;0),$ $I(0;0;2)$ nằm trên ba trục nên $(IBD)\\colon\\dfrac x4+\\dfrac y4+\\dfrac z2=1.$"
+    },
+    {
+     "x": "Khoảng cách từ điểm $C'$ đến mặt phẳng $(IBD)$ bằng $\\dfrac{\\sqrt6}2.$",
+     "a": false,
+     "why": "$(IBD)\\colon x+y+2z-4=0,$ $C'(4;4;4){:}$ $d=\\dfrac{|4+4+8-4|}{\\sqrt{1+1+4}}=\\dfrac{12}{\\sqrt6}=2\\sqrt6\\ne\\dfrac{\\sqrt6}2.$"
+    }
+   ],
+   "hint": "Cạnh bằng $4{:}$ $C(4;4;0),$ $A'(0;0;4),$ $C'(4;4;4).$ Mặt phẳng cắt ba trục tại $(a;0;0),$ $(0;b;0),$ $(0;0;c)$ là $\\dfrac xa+\\dfrac yb+\\dfrac zc=1.$",
+   "alt": "Ý d: nhân hai vế phương trình đoạn chắn với $4$ để có hệ số nguyên trước khi tính khoảng cách."
+  },
+  {
+   "id": "gk2-12-hva-2425-tln1",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Hình chiếu vuông góc của điểm trên mặt phẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho mặt phẳng $(α)\\colon x-2y+z-1=0$ và điểm $M(4;-7;1).$ Gọi $H(a;b;c)$ là hình chiếu vuông góc của điểm $M$ trên mặt phẳng $(α).$ Giá trị của ${E=a-b-c}$ bằng bao nhiêu?",
+   "a": 4,
+   "hint": "${H=M+t\\vec{n}}$ với ${\\vec{n}=(1;-2;1)},$ tìm $t$ để ${H\\in(α)}.$",
+   "steps": [
+    "$H(4+t;-7-2t;1+t).$",
+    "$H\\in(α)\\Leftrightarrow(4+t)-2(-7-2t)+(1+t)-1=0\\Leftrightarrow6t+18=0\\Leftrightarrow t=-3.$",
+    "$H(1;-1;-2)$ nên $E=1-(-1)-(-2)=4.$"
+   ],
+   "alt": "Kiểm tra ${H\\in(α)}{:}$ ${1+2-2-1=0}.$ Bẫy dấu khi tính ${E=a-b-c}$ với $b,$ $c$ âm."
+  },
+  {
+   "id": "gk2-12-hva-2425-tln2",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Khoảng cách đến mặt phẳng song song với (Oyz)",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ khoảng cách từ điểm $A(2026;2025;2024)$ đến mặt phẳng $(P)$ đi qua điểm $E(1;-2;4)$ và song song với mặt phẳng $(Oyz)$ bằng bao nhiêu?",
+   "a": 2025,
+   "hint": "Mặt phẳng song song với $(Oyz)$ có dạng ${x=a}.$",
+   "steps": [
+    "$(P)$ đi qua $E(1;-2;4)$ nên ${(P)\\colon x=1},$ tức ${x-1=0}.$",
+    "$d(A,(P))=|2026-1|=2025.$",
+    "Lưu ý: đề in “Trong không gian $Oxyz.$ Khoảng cách”, ở đây ghi “Trong không gian $Oxyz,$ khoảng cách”."
+   ],
+   "alt": "Bẫy: nhầm $(Oyz)$ với $(Oxy)$ sẽ dùng ${z=4}$ và ra $2020.$"
+  },
+  {
+   "id": "gk2-12-hva-2425-tln3",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tìm giá trị nguyên hàm từ tích phân",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $\\int_0^1 f(u)du=\\dfrac1e.$ $F(u)$ là một nguyên hàm của hàm số $f(u)$ trên đoạn $[0;1],$ biết $F(1)=\\dfrac{1+e}e.$ Tính $F(0).$",
+   "a": 1,
+   "hint": "$\\int_0^1 f(u)du=F(1)-F(0).$",
+   "steps": [
+    "$F(0)=F(1)-\\int_0^1 f(u)du=\\dfrac{1+e}e-\\dfrac1e=\\dfrac ee=1.$"
+   ],
+   "alt": "Biến $u$ hay $x$ không quan trọng. Bẫy: cộng thay vì trừ được $\\dfrac{2+e}e.$"
+  },
+  {
+   "id": "gk2-12-hva-2425-tln4",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân từ đồ thị ghép bởi đoạn thẳng và nửa đường tròn",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một mô hình trong thực tiễn được toán học hóa bởi đồ thị của hàm số ${y=f(x)}$ (hình dưới). Tính $\\int_{-4}^6 f(x)dx$ (làm tròn kết quả đến hàng phần mười).",
+   "fig": "<svg viewBox=\"0 0 357.3 129.6\" width=\"357.3\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M348.3 93.1 L339.3 96.5 L339.3 89.7Z\" fill=\"currentColor\"/><line x1=\"9\" y1=\"93.1\" x2=\"339.3\" y2=\"93.1\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M148.2 9 L151.6 18 L144.8 18Z\" fill=\"currentColor\"/><line x1=\"148.2\" y1=\"120.6\" x2=\"148.2\" y2=\"18\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M32.2 93.1 L34.4 92 L36.7 90.9 L38.9 89.8 L41.1 88.6 L43.4 87.5 L45.6 86.4 L47.8 85.3 L50 84.2 L52.3 83.1 L54.5 81.9 L56.7 80.8 L59 79.7 L61.2 78.6 L63.4 77.5 L65.7 76.4 L67.9 75.3 L70.1 74.1 L72.4 73 L74.6 71.9 L76.8 70.8 L79 69.7 L81.3 68.6 L83.5 67.4 L85.7 66.3 L88 65.2 L90.2 64.1\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M148.2 93.1 L149.3 90.9 L150.4 88.6 L151.5 86.4 L152.7 84.2 L153.8 81.9 L154.9 79.7 L156 77.5 L157.1 75.3 L158.2 73 L159.4 70.8 L160.5 68.6 L161.6 66.3 L162.7 64.1 L163.8 61.9 L164.9 59.6 L166 57.4 L167.2 55.2 L168.3 52.9 L169.4 50.7 L170.5 48.5 L171.6 46.3 L172.7 44 L173.9 41.8 L175 39.6 L176.1 37.3 L177.2 35.1\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M177.2 35.1 L179.4 35.1 L181.7 35.1 L183.9 35.1 L186.1 35.1 L188.4 35.1 L190.6 35.1 L192.8 35.1 L195 35.1 L197.3 35.1 L199.5 35.1 L201.7 35.1 L204 35.1 L206.2 35.1 L208.4 35.1 L210.7 35.1 L212.9 35.1 L215.1 35.1 L217.4 35.1 L219.6 35.1 L221.8 35.1 L224 35.1 L226.3 35.1 L228.5 35.1 L230.7 35.1 L233 35.1 L235.2 35.1\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M235.2 35.1 L238.5 37.3 L241.9 39.6 L245.2 41.8 L248.6 44 L251.9 46.3 L255.3 48.5 L258.6 50.7 L262 52.9 L265.3 55.2 L268.7 57.4 L272 59.6 L275.4 61.9 L278.7 64.1 L282 66.3 L285.4 68.6 L288.7 70.8 L292.1 73 L295.4 75.3 L298.8 77.5 L302.1 79.7 L305.5 81.9 L308.8 84.2 L312.2 86.4 L315.5 88.6 L318.9 90.9 L322.2 93.1\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><text x=\"344.3\" y=\"110.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">x</text><text x=\"344.3\" y=\"110.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"136.2\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">y</text><text x=\"136.2\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"156.2\" y=\"108.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">O</text><text x=\"156.2\" y=\"108.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><line x1=\"32.2\" y1=\"90.6\" x2=\"32.2\" y2=\"95.6\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"32.2\" y=\"109.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−4</text><text x=\"32.2\" y=\"109.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−4</text><line x1=\"90.2\" y1=\"90.6\" x2=\"90.2\" y2=\"95.6\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"90.2\" y=\"109.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−2</text><text x=\"90.2\" y=\"109.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−2</text><line x1=\"119.2\" y1=\"90.6\" x2=\"119.2\" y2=\"95.6\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"119.2\" y=\"109.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−1</text><text x=\"119.2\" y=\"109.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><line x1=\"177.2\" y1=\"90.6\" x2=\"177.2\" y2=\"95.6\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"177.2\" y=\"109.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">1</text><text x=\"177.2\" y=\"109.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"235.2\" y1=\"90.6\" x2=\"235.2\" y2=\"95.6\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"235.2\" y=\"109.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">3</text><text x=\"235.2\" y=\"109.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><line x1=\"322.2\" y1=\"90.6\" x2=\"322.2\" y2=\"95.6\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"322.2\" y=\"109.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">6</text><text x=\"322.2\" y=\"109.1\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">6</text><line x1=\"145.7\" y1=\"64.1\" x2=\"150.7\" y2=\"64.1\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"158.2\" y=\"69.1\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">1</text><text x=\"158.2\" y=\"69.1\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"145.7\" y1=\"35.1\" x2=\"150.7\" y2=\"35.1\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"141.2\" y=\"40.1\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">2</text><text x=\"141.2\" y=\"40.1\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><line x1=\"90.2\" y1=\"64.1\" x2=\"90.2\" y2=\"93.1\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M148.2 93.1 A29 29 0 0 0 90.2 93.1\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"90.2\" y1=\"64.1\" x2=\"148.2\" y2=\"64.1\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"148.2\" y1=\"35.1\" x2=\"177.2\" y2=\"35.1\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"119.2\" y1=\"93.1\" x2=\"119.2\" y2=\"64.1\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"177.2\" y1=\"93.1\" x2=\"177.2\" y2=\"35.1\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"235.2\" y1=\"93.1\" x2=\"235.2\" y2=\"35.1\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><text x=\"220.2\" y=\"26.1\" text-anchor=\"middle\" font-size=\"15\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y = f(x)</text></svg>",
+   "figAlt": "Đồ thị y = f(x): đoạn thẳng từ (−4;0) lên (−2;1); đoạn thẳng đứng từ (−2;1) xuống (−2;0); nửa đường tròn tâm (−1;0) bán kính 1 từ (−2;0) đến O, nằm phía trên trục Ox; đoạn thẳng từ O lên (1;2); đoạn nằm ngang từ (1;2) đến (3;2); đoạn thẳng từ (3;2) xuống (6;0). Nét đứt y = 1 từ x = −2 đến x = 0, y = 2 từ x = 0 đến x = 1, và các đường x = −1, x = 1, x = 3. Nhãn y = f(x) ghi trên đoạn nằm ngang.",
+   "a": 10.6,
+   "hint": "Đồ thị nằm trên trục $Ox$ nên tích phân bằng tổng diện tích các hình: tam giác, nửa hình tròn, tam giác, hình chữ nhật, tam giác.",
+   "steps": [
+    "Trên $[-4;-2]{:}$ tam giác đáy $2,$ cao $1,$ diện tích $1.$",
+    "Trên $[-2;0]{:}$ nửa hình tròn bán kính $1,$ diện tích $\\dfrac{\\pi}2.$",
+    "Trên $[0;1]{:}$ tam giác đáy $1,$ cao $2,$ diện tích $1.$ Trên $[1;3]{:}$ hình chữ nhật $2\\times2,$ diện tích $4.$ Trên $[3;6]{:}$ tam giác đáy $3,$ cao $2,$ diện tích $3.$",
+    "$\\int_{-4}^6 f(x)dx=1+\\dfrac{\\pi}2+1+4+3=9+\\dfrac{\\pi}2\\approx10{,}6.$"
+   ],
+   "alt": "Đoạn thẳng đứng tại ${x=-2}$ không tạo diện tích. Phần nào nằm dưới trục $Ox$ thì phải lấy dấu trừ."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "gk2-12-hva-2425-tl1",
+   "t": "tl",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Thể tích lều trại có mặt cắt parabol",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "diem": null,
+   "q": "Để chuẩn bị cho hội trại nhân ngày thành lập Đoàn Thanh niên Cộng sản Hồ Chí Minh 26/3 do Trường tổ chức, lớp 12/6 dự định dựng một số cái lều trại có mặt cắt theo chiều dài là parabol được minh họa như hình dưới. Nền của lều trại là một hình chữ nhật có chiều rộng 2 mét và chiều dài 4 mét, đỉnh trại cách nền 2 mét. Tính thể tích phần không gian bên trong lều trại (kết quả làm tròn đến hàng phần mười).",
+   "fig": "<svg viewBox=\"0 0 330 216\" width=\"330\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M30 182 L35.3 167.8 L40.7 154.6 L46 142.4 L51.3 131.2 L56.7 120.9 L62 111.6 L67.3 103.3 L72.7 96 L78 89.6 L83.3 84.2 L88.7 79.8 L94 76.4 L99.3 74 L104.7 72.5 L110 72 L115.3 72.5 L120.7 74 L126 76.4 L131.3 79.8 L136.7 84.2 L142 89.6 L147.3 96 L152.7 103.3 L158 111.6 L163.3 120.9 L168.7 131.2 L174 142.4 L179.3 154.6 L184.7 167.8 L190 182Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.12\"/><path d=\"M110 72 L112.7 72.1 L115.3 72.5 L118 73.1 L120.7 74 L123.3 75.1 L126 76.4 L128.7 78 L131.3 79.8 L134 81.9 L136.7 84.2 L139.3 86.8 L142 89.6 L144.7 92.7 L147.3 96 L150 99.5 L152.7 103.3 L155.3 107.3 L158 111.6 L160.7 116.1 L163.3 120.9 L166 125.9 L168.7 131.2 L171.3 136.7 L174 142.4 L176.7 148.4 L179.3 154.6 L182 161.1 L184.7 167.8 L187.3 174.8 L190 182 L294 138 L291.3 130.8 L288.7 123.8 L286 117.1 L283.3 110.6 L280.7 104.4 L278 98.4 L275.3 92.7 L272.7 87.2 L270 81.9 L267.3 76.9 L264.7 72.1 L262 67.6 L259.3 63.3 L256.7 59.3 L254 55.5 L251.3 52 L248.7 48.7 L246 45.6 L243.3 42.8 L240.7 40.2 L238 37.9 L235.3 35.8 L232.7 34 L230 32.4 L227.3 31.1 L224.7 30 L222 29.1 L219.3 28.5 L216.7 28.1 L214 28Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.22\"/><path d=\"M30 182 L35.3 167.8 L40.7 154.6 L46 142.4 L51.3 131.2 L56.7 120.9 L62 111.6 L67.3 103.3 L72.7 96 L78 89.6 L83.3 84.2 L88.7 79.8 L94 76.4 L99.3 74 L104.7 72.5 L110 72 L115.3 72.5 L120.7 74 L126 76.4 L131.3 79.8 L136.7 84.2 L142 89.6 L147.3 96 L152.7 103.3 L158 111.6 L163.3 120.9 L168.7 131.2 L174 142.4 L179.3 154.6 L184.7 167.8 L190 182\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M214 28 L216.7 28.1 L219.3 28.5 L222 29.1 L224.7 30 L227.3 31.1 L230 32.4 L232.7 34 L235.3 35.8 L238 37.9 L240.7 40.2 L243.3 42.8 L246 45.6 L248.7 48.7 L251.3 52 L254 55.5 L256.7 59.3 L259.3 63.3 L262 67.6 L264.7 72.1 L267.3 76.9 L270 81.9 L272.7 87.2 L275.3 92.7 L278 98.4 L280.7 104.4 L283.3 110.6 L286 117.1 L288.7 123.8 L291.3 130.8 L294 138\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M134 138 L136.7 130.8 L139.3 123.8 L142 117.1 L144.7 110.6 L147.3 104.4 L150 98.4 L152.7 92.7 L155.3 87.2 L158 81.9 L160.7 76.9 L163.3 72.1 L166 67.6 L168.7 63.3 L171.3 59.3 L174 55.5 L176.7 52 L179.3 48.7 L182 45.6 L184.7 42.8 L187.3 40.2 L190 37.9 L192.7 35.8 L195.3 34 L198 32.4 L200.7 31.1 L203.3 30 L206 29.1 L208.7 28.5 L211.3 28.1 L214 28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"30\" y1=\"182\" x2=\"190\" y2=\"182\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"190\" y1=\"182\" x2=\"294\" y2=\"138\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"110\" y1=\"72\" x2=\"214\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"30\" y1=\"182\" x2=\"134\" y2=\"138\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"134\" y1=\"138\" x2=\"294\" y2=\"138\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"214\" y1=\"138\" x2=\"214\" y2=\"28\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><text x=\"110\" y=\"201\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4 m</text><text x=\"252\" y=\"173\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2 m</text><text x=\"220\" y=\"92\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">2 m</text><text x=\"220\" y=\"92\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2 m</text></svg>",
+   "figAlt": "Lều trại: hai parabol bằng nhau ở mặt trước và mặt sau, nối với nhau bằng đoạn thẳng ở đỉnh và hai mép nền. Cạnh đáy mặt trước ghi 4m, cạnh bên phải ghi 2m, đường cao nét đứt của parabol phía sau ghi 2m.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$V=\\dfrac{32}3\\approx10{,}7\\ \\mathrm{m}^3$",
+     "steps": [
+      "Mặt cắt theo chiều dài là parabol có đáy 4 m, đỉnh cao 2 m. Chọn hệ trục có gốc ở trung điểm đáy, parabol đi qua $(-2;0),$ $(2;0),$ $(0;2){:}$ $y=2-\\dfrac{x^2}2.$",
+      "Diện tích mặt cắt: $S=\\int_{-2}^2\\left(2-\\dfrac{x^2}2\\right)dx=8-\\dfrac83=\\dfrac{16}3$ (m²).",
+      "Mọi mặt cắt song song đều bằng nhau trên chiều rộng 2 m nên $V=S\\cdot2=\\dfrac{32}3\\approx10{,}7$ (m³)."
+     ],
+     "cham": [
+      0.25,
+      0.5,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Lều là một khối lăng trụ có đáy là phần parabol: thể tích bằng diện tích mặt cắt nhân chiều dài còn lại.",
+   "alt": "Diện tích phần parabol bằng $\\dfrac23$ diện tích hình chữ nhật bao quanh: $\\dfrac23\\cdot4\\cdot2=\\dfrac{16}3.$ Đặt parabol theo chiều rộng 2 m rồi nhân với 4 m cũng ra $\\dfrac23\\cdot2\\cdot2\\cdot4=\\dfrac{32}3.$"
+  },
+  {
+   "id": "gk2-12-hva-2425-tl2",
+   "t": "tl",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Quãng đường từ vận tốc có hàm sin",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "diem": null,
+   "q": "Một vật chuyển động với vận tốc ${v(t)=3-2\\sin t}$ (m/s). Tính quãng đường vật di chuyển trong khoảng thời gian từ thời điểm ${t=0}$(s) đến thời điểm $t=\\dfrac{\\pi}4$(s) (làm tròn kết quả đến hàng phần trăm của mét).",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$s=\\dfrac{3\\pi}4+\\sqrt2-2\\approx1{,}77\\ \\mathrm{m}$",
+     "steps": [
+      "$v(t)=3-2\\sin t\\ge1\\gt0$ nên quãng đường $s=\\int_0^{\\frac{\\pi}4}(3-2\\sin t)dt.$",
+      "$s=\\left.(3t+2\\cos t)\\right|_0^{\\frac{\\pi}4}=\\dfrac{3\\pi}4+\\sqrt2-2.$",
+      "${s\\approx1{,}77}\\ \\mathrm{m}.$"
+     ],
+     "cham": [
+      0.25,
+      0.5,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Quãng đường bằng tích phân của vận tốc (khi vận tốc không đổi dấu).",
+   "alt": "Nguyên hàm của $-2\\sin t$ là $2\\cos t;$ thay cận dưới ${t=0}$ được ${2\\cos0=2}$ nên phải trừ $2.$ Để máy tính ở chế độ radian."
+  },
+  {
+   "id": "gk2-12-hva-2425-tl3",
+   "t": "tl",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Phương trình mặt phẳng mái nhà biết góc nghiêng",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "diem": null,
+   "q": "Hình dưới minh họa mô hình toán học của một căn nhà trong khu du lịch (Homestay) trong không gian với hệ tọa độ $Oxyz$ (đơn vị trên mỗi trục là mét). Các bức tường của căn nhà đều được xây vuông góc với mặt đất, góc tạo bởi mái nhà và mặt đất là $α$ với ${\\tanα=0{,}7}.$ Viết phương trình mặt phẳng mái nhà chứa ba điểm $A,$ $B,$ $C.$",
+   "fig": "<svg viewBox=\"0 0 340 262\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M44 101.5 L136 137.5 L262 65.8 L170 29.8Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.25\"/><path d=\"M325 209.5 L316.5 213.9 L315.7 207.2Z\" fill=\"currentColor\"/><line x1=\"262\" y1=\"217\" x2=\"316.1\" y2=\"210.6\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M7.2 181.6 L16.8 181.7 L14.3 188Z\" fill=\"currentColor\"/><line x1=\"44\" y1=\"196\" x2=\"15.6\" y2=\"184.9\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M136 18.7 L139.4 27.7 L132.6 27.7Z\" fill=\"currentColor\"/><line x1=\"136\" y1=\"137.5\" x2=\"136\" y2=\"27.7\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"136\" y1=\"232\" x2=\"262\" y2=\"217\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"136\" y1=\"232\" x2=\"44\" y2=\"196\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"136\" y1=\"232\" x2=\"136\" y2=\"137.5\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"262\" y1=\"217\" x2=\"262\" y2=\"65.8\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"44\" y1=\"196\" x2=\"44\" y2=\"101.5\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"44\" y1=\"101.5\" x2=\"136\" y2=\"137.5\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"136\" y1=\"137.5\" x2=\"262\" y2=\"65.8\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"262\" y1=\"65.8\" x2=\"170\" y2=\"29.8\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"170\" y1=\"29.8\" x2=\"44\" y2=\"101.5\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"136\" y1=\"137.5\" x2=\"262\" y2=\"122.5\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><path d=\"M254.1 123.4 L254.1 115.4 L262 114.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><circle cx=\"136\" cy=\"232\" r=\"2.6\" fill=\"currentColor\"/><text x=\"138\" y=\"255.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><circle cx=\"262\" cy=\"217\" r=\"2.6\" fill=\"currentColor\"/><text x=\"266\" y=\"239.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">K</text><circle cx=\"136\" cy=\"137.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"148\" y=\"156.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"44\" cy=\"101.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"32\" y=\"101.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"262\" cy=\"65.8\" r=\"2.6\" fill=\"currentColor\"/><text x=\"276\" y=\"71.1\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"262\" cy=\"122.5\" r=\"2.6\" fill=\"currentColor\"/><text x=\"276\" y=\"131.8\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">H</text><text x=\"323\" y=\"226.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"8.2\" y=\"202.6\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"124\" y=\"27.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">z</text><text x=\"199\" y=\"243.5\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3 m</text><text x=\"84\" y=\"233\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4 m</text><text x=\"270\" y=\"174.8\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">5,6 m</text></svg>",
+   "figAlt": "Căn nhà trong hệ trục Oxyz: gốc O ở chân tường trước, trục Ox sang phải qua K với OK = 3 m, trục Oy sang trái dài 4 m, trục Oz hướng lên qua A. C là đỉnh tường phía Oy, ngay trên điểm cách O 4 m, cùng độ cao với A. B là đỉnh cao nhất, ngay trên K, BK = 5,6 m. H nằm trên BK với AH vuông góc BK. Mái nhà là mặt phẳng chứa C, A, B, dốc lên theo chiều Ox.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$7x-10z+35=0$",
+     "steps": [
+      "${AH=OK=3}\\ \\mathrm{m},$ $\\tanα=\\dfrac{BH}{AH}$ nên $BH=0{,}7\\cdot3=2{,}1\\ \\mathrm{m},$ suy ra $OA=HK=5{,}6-2{,}1=3{,}5\\ \\mathrm{m}.$",
+      "$A(0;0;3{,}5),$ $B(3;0;5{,}6),$ $C(0;4;3{,}5).$",
+      "${\\overrightarrow{AB}=(3;0;2{,}1)},$ ${\\overrightarrow{AC}=(0;4;0)},$ $\\left[\\overrightarrow{AB},\\overrightarrow{AC}\\right]=(-8{,}4;0;12),$ chọn ${\\vec{n}=(7;0;-10)}.$",
+      "Mái nhà: $7(x-0)-10(z-3{,}5)=0,$ tức $7x-10z+35=0.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Góc giữa mái và mặt đất bằng góc $\\widehat{BAH},$ nên ${BH=AH\\tanα}.$",
+   "alt": "Kiểm tra: $B$ thoả ${21-56+35=0};$ góc giữa ${\\vec{n}=(7;0;-10)}$ và $(0;0;1)$ có $\\cos=\\dfrac{10}{\\sqrt{149}},$ $\\tan=\\dfrac7{10}=0{,}7.$ Bẫy: lấy ${OA=5{,}6}$ hay ${BH=0{,}7}\\ \\mathrm{m}.$"
+  }
+ ],
+ "luuY": "Tờ đề không ghi điểm; ở đây suy theo khung 3 – 2 – 2 – 3, tự luận chia đều mỗi câu 1 điểm."
+}

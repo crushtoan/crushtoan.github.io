@@ -15,8 +15,8 @@ Trong thư mục này có:
 | `de/ck1-10-de1.json`, `de/ck1-11-de1.json`, `de/ck1-12-de1.json` | Đề luyện cuối kì 1 tự soạn đủ cấu trúc, có tự luận (Kiểm tra → Toán 10, 11, 12 → Cuối kì 1 → Bộ đề phủ dạng thi) |
 | `de/ct10-…json`, `de/ct11-…json`, `de/ct12-…json` | 52 đề cuối kì 1 chính thức của các trường, thêm 2 mã đề luyện thêm (Kiểm tra → Toán 10, 11, 12 → Cuối kì 1 → Các đề thi chính thức) |
 | `de/gk1-10-…json`, `de/gk1-11-…json`, `de/gk1-12-…json` | 42 đề giữa kì 1 chính thức của các trường (17 đề Toán 10, 10 đề Toán 11, 15 đề Toán 12), sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11 hoặc 12 → Giữa kì 1 → Các đề thi chính thức) |
-| `de/gk2-10-…json`, `de/gk2-11-…json`, `de/gk2-12-…json` | 18 đề giữa kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Giữa kì 2 → Các đề thi chính thức) |
-| `de/ck2-10-…json`, `de/ck2-11-…json`, `de/ck2-12-…json` | 26 đề cuối kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Cuối kì 2 → Các đề thi chính thức) |
+| `de/gk2-10-…json`, `de/gk2-11-…json`, `de/gk2-12-…json` | 25 đề giữa kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Giữa kì 2 → Các đề thi chính thức) |
+| `de/ck2-10-…json`, `de/ck2-11-…json`, `de/ck2-12-…json` | 28 đề cuối kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Cuối kì 2 → Các đề thi chính thức) |
 | `de/gk1-<trường>-<năm>.json`, `de/ck1-…`, `de/gk2-…`, `de/ck2-…` | 55 đề Toán 9 các trường: 13 giữa kì 1, 19 cuối kì 1, 13 giữa kì 2, 10 cuối kì 2 (Kiểm tra → Toán 9). Cách làm khác lớp 10, 11, 12, xem mục "Đề Toán 9" |
 | `de/tn2025.json`, `de/tn2026.json`, `de/tn2026-l2.json` | 3 đề tốt nghiệp THPT chính thức (Kỳ thi → THPT → Đề chính thức các năm) |
 | `de/nghi-le-1.json` … `de/nghi-le-5.json` | 5 ngày nghỉ lễ cùng Toán, lớp 12 (Kỳ thi → THPT → 5 ngày nghỉ lễ cùng Toán). Mật mã ngày trước mở khoá ngày sau (tìm "Mật mã 5 ngày nghỉ lễ" trong `index.html`). Đổi đáp số câu trả lời ngắn thì mật mã phải giữ nguyên chữ |

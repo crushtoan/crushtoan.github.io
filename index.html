@@ -74,7 +74,7 @@ NHA.nhan = async s => {
 <script>
 /* Ngôn ngữ của web. Mặc định luôn là tiếng Việt, chỉ đổi khi em tự chọn (nút quả địa cầu), không dò theo máy. Đề thi, lời giải giữ tiếng Việt.
    Chọn tiếng khác thì mới tải ngon-ngu/dich.js và bảng dịch. Sửa tệp trong ngon-ngu/ thì tăng NGON_NGU_BAN. */
-const NGON_NGU_BAN = 6, TIENG = {vi:'Tiếng Việt', en:'English', fr:'Français', ja:'日本語', zh:'中文', ko:'한국어'};
+const NGON_NGU_BAN = 7, TIENG = {vi:'Tiếng Việt', en:'English', fr:'Français', ja:'日本語', zh:'中文', ko:'한국어'};
 const NGON_NGU = (()=>{ try{ const n = JSON.parse(localStorage.getItem('ocb_ngonNgu')); return Object.hasOwn(TIENG, n) ? n : 'vi'; }catch(e){ return 'vi'; } })();
 if(NGON_NGU!=='vi'){
   const h = document.documentElement, s = document.createElement('script');
@@ -769,25 +769,32 @@ for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
  ['gk1-10-tcv-2425', 'gk', 10, '#1d4ed8', 'GK1 Toán 10 – THPT Trần Cao Vân 2024–2025', 'Đề chính thức, mã 101 · THPT Trần Cao Vân, Đà Nẵng (Quảng Nam cũ)', 60, 21, 3],
  ['gk1-10-htk-2425', 'gk', 10, '#c2410c', 'GK1 Toán 10 – THPT Huỳnh Thúc Kháng 2024–2025', 'Đề chính thức, mã 101 · THPT Huỳnh Thúc Kháng, Đà Nẵng (Quảng Nam cũ)', 60, 12, 3],
 ]) EXAMS.push({id, kind, grade, ki:1, color, title, sub, min, n, bo:'ct', diemTL, cua, file:`/de/${id}.json`, qs:[]});
-/* 18 đề giữa kì 2, 26 đề cuối kì 2 chính thức. Mỗi dòng: id, loại ('gk' giữa kì, 'ck' cuối kì), khối, màu, tên đề, dòng phụ, số phút, số câu máy chấm, điểm tự luận, rồi mã đề chính nếu là nút "Luyện thêm". */
+/* 25 đề giữa kì 2, 28 đề cuối kì 2 chính thức. Mỗi dòng: id, loại ('gk' giữa kì, 'ck' cuối kì), khối, màu, tên đề, dòng phụ, số phút, số câu máy chấm, điểm tự luận, rồi mã đề chính nếu là nút "Luyện thêm". */
 for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
  ['gk2-10-pct-2526', 'gk', 10, '#7c3aed', 'GK2 Toán 10 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 60, 13, 3],
  ['gk2-10-qs-2526', 'gk', 10, '#be123c', 'GK2 Toán 10 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
  ['gk2-10-nth-2526', 'gk', 10, '#b45309', 'GK2 Toán 10 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
  ['gk2-10-hv-2526', 'gk', 10, '#15803d', 'GK2 Toán 10 – THPT Hùng Vương 2025–2026', 'Đề chính thức, mã 1101 · THPT Hùng Vương, Đà Nẵng', 90, 15, 3],
  ['gk2-10-sn-2526', 'gk', 10, '#0f766e', 'GK2 Toán 10 – THPT Sào Nam 2025–2026', 'Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng', 90, 18, 3],
+ ['gk2-10-lqd-2425', 'gk', 10, '#1d4ed8', 'GK2 Toán 10 – THPT chuyên Lê Quý Đôn 2024–2025', 'Đề chính thức, mã 101 · THPT chuyên Lê Quý Đôn, Đà Nẵng', 90, 18, 3],
+ ['gk2-10-hva-2425', 'gk', 10, '#b45309', 'GK2 Toán 10 – THPT Hòa Vang 2024–2025', 'Đề chính thức, mã 209 · THPT Hòa Vang, Đà Nẵng', 90, 18, 3],
  ['gk2-10-ac-2425', 'gk', 10, '#6d28d9', 'GK2 Toán 10 – THPT Âu Cơ 2024–2025', 'Đề chính thức, mã đề gốc · THPT Âu Cơ (Quảng Nam cũ, nay Đà Nẵng)', 90, 18, 3],
  ['gk2-11-pct-2526', 'gk', 11, '#7c3aed', 'GK2 Toán 11 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 132 · THPT Phan Châu Trinh, Đà Nẵng', 60, 13, 3],
  ['gk2-11-qs-2526', 'gk', 11, '#b45309', 'GK2 Toán 11 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
  ['gk2-11-nth-2526', 'gk', 11, '#1d4ed8', 'GK2 Toán 11 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
  ['gk2-11-hv-2526', 'gk', 11, '#15803d', 'GK2 Toán 11 – THPT Hùng Vương 2025–2026', 'Đề chính thức, mã 1101 · THPT Hùng Vương, Đà Nẵng', 90, 15, 3],
  ['gk2-11-sn-2526', 'gk', 11, '#0f766e', 'GK2 Toán 11 – THPT Sào Nam 2025–2026', 'Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng', 90, 18, 3],
+ ['gk2-11-pct-2425', 'gk', 11, '#be123c', 'GK2 Toán 11 – THPT Phan Châu Trinh 2024–2025', 'Đề chính thức, đề số 2 · THPT Phan Châu Trinh, Đà Nẵng', 60, 14, 3],
+ ['gk2-11-nh-2425', 'gk', 11, '#b45309', 'GK2 Toán 11 – THPT Nguyễn Hiền 2024–2025', 'Đề chính thức, mã 293 · THPT Nguyễn Hiền, Đà Nẵng', 90, 18, 3],
+ ['gk2-11-cle-2425', 'gk', 11, '#0369a1', 'GK2 Toán 11 – THPT Cẩm Lệ 2024–2025', 'Đề chính thức, mã 357 · THPT Cẩm Lệ, Đà Nẵng', 90, 18, 3],
  ['gk2-11-auc-2425', 'gk', 11, '#7c3aed', 'GK2 Toán 11 – THPT Âu Cơ 2024–2025', 'Đề chính thức, mã đề gốc · THPT Âu Cơ, Quảng Nam (nay Đà Nẵng)', 90, 18, 3],
  ['gk2-12-pct-2526', 'gk', 12, '#7c3aed', 'GK2 Toán 12 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 121 · THPT Phan Châu Trinh, Đà Nẵng', 60, 17, 1.5],
  ['gk2-12-qs-2526', 'gk', 12, '#4d7c0f', 'GK2 Toán 12 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
  ['gk2-12-nth-2526', 'gk', 12, '#a21caf', 'GK2 Toán 12 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
  ['gk2-12-hv-2526', 'gk', 12, '#be123c', 'GK2 Toán 12 – THPT Hùng Vương 2025–2026', 'Đề chính thức, mã 1211 · THPT Hùng Vương, Đà Nẵng', 90, 15, 3],
  ['gk2-12-sn-2526', 'gk', 12, '#0f766e', 'GK2 Toán 12 – THPT Sào Nam 2025–2026', 'Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng', 90, 18, 3],
+ ['gk2-12-hva-2425', 'gk', 12, '#7c3aed', 'GK2 Toán 12 – THPT Hòa Vang 2024–2025', 'Đề chính thức, mã 404 · THPT Hòa Vang, Đà Nẵng', 90, 18, 3],
+ ['gk2-12-nvt-2425', 'gk', 12, '#0d9488', 'GK2 Toán 12 – THPT Nguyễn Văn Thoại 2024–2025', 'Đề chính thức, mã 456 · THPT Nguyễn Văn Thoại, Đà Nẵng', 90, 19, 2],
  ['gk2-12-ac-2425', 'gk', 12, '#6d28d9', 'GK2 Toán 12 – THPT Âu Cơ 2024–2025', 'Đề chính thức, mã đề gốc · THPT Âu Cơ, Quảng Nam (nay Đà Nẵng)', 90, 18, 3],
  ['ck2-10-pct-2526', 'ck', 10, '#7c3aed', 'CK2 Toán 10 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 90, 18, 3],
  ['ck2-10-qs-2526', 'ck', 10, '#be123c', 'CK2 Toán 10 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 102 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
@@ -803,6 +810,7 @@ for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
  ['ck2-11-nth-2526', 'ck', 11, '#1d4ed8', 'CK2 Toán 11 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
  ['ck2-11-sn-2526', 'ck', 11, '#0f766e', 'CK2 Toán 11 – THPT Sào Nam 2025–2026', 'Đề chính thức, mã 1001 · THPT Sào Nam, Đà Nẵng', 90, 18, 3],
  ['ck2-11-ddt-2526', 'ck', 11, '#b45309', 'CK2 Toán 11 – THPT Đỗ Đăng Tuyển 2025–2026', 'Đề chính thức, mã 101 · THPT Đỗ Đăng Tuyển, Đà Nẵng', 90, 18, 3],
+ ['ck2-11-nh-2425', 'ck', 11, '#b45309', 'CK2 Toán 11 – THPT Nguyễn Hiền 2024–2025', 'Đề chính thức, mã 346 · THPT Nguyễn Hiền, Đà Nẵng', 90, 18, 3],
  ['ck2-11-ppt-2425', 'ck', 11, '#0369a1', 'CK2 Toán 11 – THPT Phạm Phú Thứ 2024–2025', 'Đề chính thức, mã 951 · THPT Phạm Phú Thứ, Đà Nẵng', 90, 18, 3],
  ['ck2-11-qs-2425', 'ck', 11, '#b45309', 'CK2 Toán 11 – THPT Quế Sơn 2024–2025', 'Đề chính thức, mã 101 · THPT Quế Sơn, Quảng Nam (nay Đà Nẵng)', 90, 18, 3],
  ['ck2-11-ltt-2425', 'ck', 11, '#be123c', 'CK2 Toán 11 – THPT chuyên Lê Thánh Tông 2024–2025', 'Đề chính thức, mã 001 · THPT chuyên Lê Thánh Tông, Quảng Nam (nay Đà Nẵng)', 90, 18, 3],
@@ -813,6 +821,7 @@ for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
  ['ck2-12-ddt-2526', 'ck', 12, '#b45309', 'CK2 Toán 12 – THPT Đỗ Đăng Tuyển 2025–2026', 'Đề chính thức, mã 101 · THPT Đỗ Đăng Tuyển, Đà Nẵng', 90, 18, 3],
  ['ck2-12-qs-2425', 'ck', 12, '#9a3412', 'CK2 Toán 12 – THPT Quế Sơn 2024–2025', 'Đề chính thức, mã 101 · THPT Quế Sơn, Quảng Nam (nay Đà Nẵng)', 90, 18, 3],
  ['ck2-12-ltt-2425', 'ck', 12, '#0e7490', 'CK2 Toán 12 – THPT chuyên Lê Thánh Tông 2024–2025', 'Đề chính thức, mã 138 · THPT chuyên Lê Thánh Tông, Quảng Nam (nay Đà Nẵng)', 90, 22, 2],
+ ['ck2-12-cle-2425', 'ck', 12, '#4338ca', 'CK2 Toán 12 – THPT Cẩm Lệ 2024–2025', 'Đề chính thức, mã 495 · THPT Cẩm Lệ, Đà Nẵng', 90, 18, 3],
  ['ck2-12-nhs-2425', 'ck', 12, '#0369a1', 'CK2 Toán 12 – THPT Ngũ Hành Sơn 2024–2025', 'Đề chính thức, mã 101 · THPT Ngũ Hành Sơn, Đà Nẵng', 90, 18, 3],
  ['ck2-12-hn-2425', 'ck', 12, '#4d7c0f', 'CK2 Toán 12 – THPT Hồ Nghinh 2024–2025', 'Đề chính thức, mã 101 · THPT Hồ Nghinh, Quảng Nam (nay Đà Nẵng)', 90, 18, 3],
 ]) EXAMS.push({id, kind, grade, ki:2, color, title, sub, min, n, bo:'ct', diemTL, cua, file:`/de/${id}.json`, qs:[]});
@@ -980,22 +989,23 @@ const SO_TL = {};
 Object.entries({
  2:`
   ck2-11-nth-2526 ck2-12-ltt-2425 ct10-nth-2425 ct10-qs-2425 ct11-qs-2425 ct12-ltt-2425 ct12-nth-2425 ct12-qs-2425
-  gk1-12-pct-2627 gk2-11-auc-2425 gk2-11-hv-2526 gk2-11-nth-2526 gk2-12-pct-2526`,
+  gk1-12-pct-2627 gk2-11-auc-2425 gk2-11-cle-2425 gk2-11-hv-2526 gk2-11-nth-2526 gk2-12-nvt-2425 gk2-12-pct-2526`,
  3:`
   ck1-10-de1 ck1-12-de1 ck2-10-ddt-2526 ck2-10-hn-2425 ck2-10-ltt-2425 ck2-10-nhs-2425 ck2-10-nth-2526 ck2-10-qs-2425
-  ck2-10-qs-2526 ck2-10-sn-2526 ck2-11-ltt-2425 ck2-11-nhs-2425 ck2-11-pct-2526 ck2-11-ppt-2425 ck2-11-qs-2425 ck2-11-qs-2526
-  ck2-11-sn-2526 ck2-12-ddt-2526 ck2-12-hn-2425 ck2-12-nhs-2425 ck2-12-nth-2526 ck2-12-pct-2526 ck2-12-qs-2425 ck2-12-qs-2526
-  ct10-hva-2526 ct10-hva-2627 ct10-ltt-2425 ct10-nh-2526 ct10-nk-2627 ct10-nt-2526 ct10-qs-2526 ct10-tkh-2627
-  ct10-tp-2526 ct11-cva-2425 ct11-hva-2425 ct11-hva-2526 ct11-lqd-2425 ct11-ltt-2425 ct11-nt-2526 ct11-nth-2425
-  ct11-qs-2526 ct11-ttt-2526 ct12-cva-2425 ct12-hva-2425 ct12-hva-2526 ct12-hva-2627 ct12-nh-2627 ct12-nt-2526
-  ct12-nvt-2627 ct12-pct-2526 ct12-pct-2627 ct12-pct-2627-223 ct12-qs-2526 ct12-tp-2425 ct12-tp-2526 ct12-tp-2627
-  ct12-tph-2627 gk1-10-htk-2425 gk1-10-hv-2425 gk1-10-hva-2425 gk1-10-hva-2526 gk1-10-hva-2627 gk1-10-ltr-2526 gk1-10-nt-2526
-  gk1-10-ntb-2526 gk1-10-pbc-2526 gk1-10-pct-2526 gk1-10-pct-2627 gk1-10-qs-2425 gk1-10-qs-2526 gk1-10-tcv-2425 gk1-10-tp-2627
-  gk1-10-ttt-2526 gk1-11-htk-2425 gk1-11-hv-2425 gk1-11-hva-2425 gk1-11-lttr-2526 gk1-11-pbc-2526 gk1-11-pct-2627 gk1-11-qs-2425
-  gk1-11-qs-2526 gk1-11-tp-2627 gk1-12-cle-2627 gk1-12-hva-2627 gk1-12-ltr-2526 gk1-12-nk-2627 gk1-12-nt-2526 gk1-12-nth-2526
-  gk1-12-nvt-2627 gk1-12-qs-2526 gk1-12-ttt-2526 gk2-10-ac-2425 gk2-10-hv-2526 gk2-10-nth-2526 gk2-10-pct-2526 gk2-10-qs-2526
-  gk2-10-sn-2526 gk2-11-pct-2526 gk2-11-qs-2526 gk2-11-sn-2526 gk2-12-ac-2425 gk2-12-hv-2526 gk2-12-nth-2526 gk2-12-qs-2526
-  gk2-12-sn-2526 ts10-khanhhoa-2627`,
+  ck2-10-qs-2526 ck2-10-sn-2526 ck2-11-ltt-2425 ck2-11-nh-2425 ck2-11-nhs-2425 ck2-11-pct-2526 ck2-11-ppt-2425 ck2-11-qs-2425
+  ck2-11-qs-2526 ck2-11-sn-2526 ck2-12-cle-2425 ck2-12-ddt-2526 ck2-12-hn-2425 ck2-12-nhs-2425 ck2-12-nth-2526 ck2-12-pct-2526
+  ck2-12-qs-2425 ck2-12-qs-2526 ct10-hva-2526 ct10-hva-2627 ct10-ltt-2425 ct10-nh-2526 ct10-nk-2627 ct10-nt-2526
+  ct10-qs-2526 ct10-tkh-2627 ct10-tp-2526 ct11-cva-2425 ct11-hva-2425 ct11-hva-2526 ct11-lqd-2425 ct11-ltt-2425
+  ct11-nt-2526 ct11-nth-2425 ct11-qs-2526 ct11-ttt-2526 ct12-cva-2425 ct12-hva-2425 ct12-hva-2526 ct12-hva-2627
+  ct12-nh-2627 ct12-nt-2526 ct12-nvt-2627 ct12-pct-2526 ct12-pct-2627 ct12-pct-2627-223 ct12-qs-2526 ct12-tp-2425
+  ct12-tp-2526 ct12-tp-2627 ct12-tph-2627 gk1-10-htk-2425 gk1-10-hv-2425 gk1-10-hva-2425 gk1-10-hva-2526 gk1-10-hva-2627
+  gk1-10-ltr-2526 gk1-10-nt-2526 gk1-10-ntb-2526 gk1-10-pbc-2526 gk1-10-pct-2526 gk1-10-pct-2627 gk1-10-qs-2425 gk1-10-qs-2526
+  gk1-10-tcv-2425 gk1-10-tp-2627 gk1-10-ttt-2526 gk1-11-htk-2425 gk1-11-hv-2425 gk1-11-hva-2425 gk1-11-lttr-2526 gk1-11-pbc-2526
+  gk1-11-pct-2627 gk1-11-qs-2425 gk1-11-qs-2526 gk1-11-tp-2627 gk1-12-cle-2627 gk1-12-hva-2627 gk1-12-ltr-2526 gk1-12-nk-2627
+  gk1-12-nt-2526 gk1-12-nth-2526 gk1-12-nvt-2627 gk1-12-qs-2526 gk1-12-ttt-2526 gk2-10-ac-2425 gk2-10-hv-2526 gk2-10-hva-2425
+  gk2-10-lqd-2425 gk2-10-nth-2526 gk2-10-pct-2526 gk2-10-qs-2526 gk2-10-sn-2526 gk2-11-nh-2425 gk2-11-pct-2425 gk2-11-pct-2526
+  gk2-11-qs-2526 gk2-11-sn-2526 gk2-12-ac-2425 gk2-12-hv-2526 gk2-12-hva-2425 gk2-12-nth-2526 gk2-12-qs-2526 gk2-12-sn-2526
+  ts10-khanhhoa-2627`,
  4:`
   ck1-11-de1 ck1-ddtuyen-2526 ck1-huynhtkhang-2526 ck1-luongthevinh-2425 ck1-lytutrong-2425 ck1-ndchieu-2627 ck1-nguyentrai-2425 ck2-10-pct-2526
   ck2-11-ddt-2526 ck2-tranhungdao-2425 ct10-lqd-2526 ct10-lqd-2627 ct10-pct-2526 ct10-pct-2627 ct10-ptt-2627 ct11-lqd-2627
@@ -1938,7 +1948,7 @@ function theoThang(e,g){
   if(!coTL(e)) return '';
   const cong = t => e.qs.reduce((o,q,k)=>!t||q.t===t?[o[0]+g[k].pts,o[1]+g[k].max]:o,[0,0]), ghi = ([p,m]) => `${fmt(p)}/${fmt(m)}`;
   const phan = [['mc','nhiều lựa chọn'],['tf','đúng sai'],['sa','trả lời ngắn']].filter(([t])=>e.qs.some(q=>q.t===t)).map(([t,ten])=>`${ten} ${ghi(cong(t))}`).join(', ');
-  return `<p class="small muted" style="margin:8px 0 0">${e.diem&&e.diem.deXuat?'Phần trắc nghiệm theo thang đề xuất, đề không ghi điểm:':'Phần trắc nghiệm theo thang điểm của đề:'} ${phan}.</p>`;
+  return `<p class="small muted" style="margin:8px 0 0">${e.diem&&e.diem.deXuat?`Phần trắc nghiệm theo thang đề xuất, ${typeof e.diem.deXuat==='string'?e.diem.deXuat:'đề không ghi điểm'}:`:'Phần trắc nghiệm theo thang điểm của đề:'} ${phan}.</p>`;
 }
 function submit(auto){
   closeModal(); clearInterval(tick);
