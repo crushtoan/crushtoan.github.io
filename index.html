@@ -765,13 +765,16 @@ const DE_GO = {
  'ck2-10-hht-2223': {title:'CK2 Toán 10 – THPT Hoàng Hoa Thám 2022–2023', diemTL:5},
  'ck2-10-ltv-2223': {title:'CK2 Toán 10 – THPT Lương Thế Vinh 2022–2023', diemTL:5},
  'ck2-11-ppt-2324': {title:'CK2 Toán 11 – THPT Phạm Phú Thứ 2023–2024', diemTL:3},
- // 4 đề mẫu tự soạn thiếu câu so với cấu trúc kì thi, gỡ ngày 1/1/2027 (mau: đề mẫu, không phải đề năm học cũ)
+ // Đề mẫu tự soạn thiếu câu so với cấu trúc kì thi, gỡ ngày 1/1/2027 (mau: đề mẫu, không phải đề năm học cũ; thay: mã đề đủ câu thay cho đề này)
  'tn25': {title:'THPT QG – Đề luyện số 1', mau:1},
  'c10': {title:'Cuối kì 1 – Toán 10', mau:1},
  'c11': {title:'Cuối kì 1 – Toán 11', mau:1},
  'c12': {title:'Cuối kì 1 – Toán 12', mau:1},
+ 'tsa-moi-1': {title:'TSA – Dạng mới', mau:1, thay:'tsa-dm-1'},
+ 'hsa-moi-1': {title:'HSA – Dạng mới', mau:1, thay:'hsa-dm-1'},
+ 'vact-moi-1': {title:'V-ACT – Dạng mới', mau:1, thay:'vact-dm-1'},
 };
-const chuGo = d => d.mau ? 'Đề mẫu đã gỡ, điểm vẫn giữ' : 'Đề năm học cũ đã gỡ, điểm vẫn giữ';
+const chuGo = d => d.thay ? 'Đã thay bằng đề đủ câu, điểm vẫn giữ' : d.mau ? 'Đề mẫu đã gỡ, điểm vẫn giữ' : 'Đề năm học cũ đã gỡ, điểm vẫn giữ';
 const deHoacGo = id => EXAMS.find(x=>x.id===id) || DE_GO[id];
 /* 3 đề tốt nghiệp THPT chính thức của Bộ: 12 câu Phần I, 4 câu Phần II, 6 câu Phần III, chấm theo thang của Bộ. */
 [['tn2026-l2','#b45309','Đề chính thức TN THPT 2026 – Lần 2','Đề của Bộ GD&ĐT, mã 0110, thi lại tại điểm thi THPT chuyên Tuyên Quang'],
@@ -785,13 +788,13 @@ const deHoacGo = id => EXAMS.find(x=>x.id===id) || DE_GO[id];
  ['nghi-le-4','#b45309','Nghỉ lễ ngày 4 – Nguyên hàm thực tế','Nguyên hàm trong bài toán thực tế',60,11],
  ['nghi-le-5','#be123c','Nghỉ lễ ngày 5 – Đề tổng hợp','Đề tổng hợp theo cấu trúc thi tốt nghiệp THPT',90,22]
 ].forEach(([id,color,title,sub,min,n])=>EXAMS.push({id, kind:'qg', grade:12, ki:2, color, title, sub, min, n, file:`/de/${id}.json`, qs:[]}));
-/* thpt-de1: đề tự soạn đúng cấu trúc đề của Bộ. Bộ đề dạng mới: 100 câu tự soạn theo các kiểu câu trước đây kho đề còn thiếu (tối ưu nhiều bước, truy hồi xác suất, mực nước, đếm trên lưới…). */
+/* thpt-de1: đề tự soạn đúng cấu trúc đề của Bộ. Bộ đề dạng mới: 5 đề tự soạn theo các kiểu câu trước đây kho đề còn thiếu (tối ưu nhiều bước, truy hồi xác suất, mực nước, đếm trên lưới…). */
 [['thpt-de1','qg','#1d4ed8','THPT – Đề chuẩn cấu trúc số 1','Đề tự soạn, 22 câu đủ 3 phần, 90 phút',90,22],
  ['thpt-moi-1','qg','#1d4ed8','THPT – Dạng mới, đề số 1','22 câu đủ 3 phần, nhiều câu vận dụng thực tế',90,22],
  ['thpt-moi-2','qg','#0f766e','THPT – Dạng mới, đề số 2','22 câu đủ 3 phần, nhiều câu vận dụng thực tế',90,22],
- ['tsa-moi-1','tsa','#7c3aed','TSA – Dạng mới','Tư duy Toán học, 20 câu, 30 phút',30,20],
- ['hsa-moi-1','hsa','#b45309','HSA – Dạng mới','Toán học và xử lí số liệu, 20 câu, 30 phút',30,20],
- ['vact-moi-1','vact','#be123c','V-ACT – Dạng mới','Phần Toán học, 16 câu, 20 phút',20,16]
+ ['tsa-dm-1','tsa','#7c3aed','TSA – Dạng mới, đề số 1','Tư duy Toán học, 40 câu, 60 phút',60,40],
+ ['hsa-dm-1','hsa','#b45309','HSA – Dạng mới, đề số 1','Toán học và xử lí số liệu, 50 câu, 75 phút',75,50],
+ ['vact-dm-1','vact','#be123c','V-ACT – Dạng mới, đề số 1','Phần Toán học, 30 câu, 40 phút',40,30]
 ].forEach(([id,kind,color,title,sub,min,n])=>EXAMS.push({id, kind, grade:12, ki:2, color, title, sub, min, n, file:`/de/${id}.json`, qs:[]}));
 /* Đề vào 10 chính thức: tự luận cả đề, học sinh nộp ảnh bài làm để AI chấm (xem "Đề vào 10" bên dưới). */
 [['2627','2026–2027','#0f766e'],['2526','2025–2026','#7c3aed']].forEach(([nam,ten,color])=>EXAMS.push({id:`ts10-dn-${nam}`, kind:'ts10', grade:10, color, title:`Tuyển sinh 10 Đà Nẵng chính thức năm học ${ten}`, sub:'Đề chính thức môn Toán, tự luận, nộp ảnh cho AI chấm', min:120, n:6, file:`/de/ts10-dn-${nam}.json`, qs:[]}));
@@ -1065,9 +1068,9 @@ const CATS = [
    {t:'Luyện theo chuyên đề', s:'Ôn từng phần hay gặp trong đề thi', items:[{t:'Ứng dụng đạo hàm, khảo sát hàm số'},{t:'Nguyên hàm – tích phân'},{t:'Hình học Oxyz'},{t:'Xác suất – thống kê'}]}
  ]},
  {k:'dgnl', icon:'🧠', t:'ĐGNL', s:'Luyện đề Đánh giá năng lực', subs:[
-   {t:'HSA – ĐHQG Hà Nội', s:'Phần Toán học và xử lí số liệu', items:[...[1,2,3,4,5].map(k=>({exam:`hsa-de${k}`})),{exam:'hsa-moi-1'}]},
-   {t:'V-ACT – ĐHQG TP.HCM', s:'Phần Toán học', items:[...[1,2,3,4,5,6].map(k=>({exam:`vact${k}`})),{exam:'vact-moi-1'}]},
-   {t:'TSA – ĐH Bách khoa Hà Nội', s:'Đánh giá tư duy, phần Toán', items:[...[1,2,3,4,5].map(k=>({exam:`tsa${k}`})),{exam:'tsa-moi-1'}]}
+   {t:'HSA – ĐHQG Hà Nội', s:'Phần Toán học và xử lí số liệu', items:[...[1,2,3,4,5].map(k=>({exam:`hsa-de${k}`})),{exam:'hsa-dm-1'}]},
+   {t:'V-ACT – ĐHQG TP.HCM', s:'Phần Toán học', items:[...[1,2,3,4,5,6].map(k=>({exam:`vact${k}`})),{exam:'vact-dm-1'}]},
+   {t:'TSA – ĐH Bách khoa Hà Nội', s:'Đánh giá tư duy, phần Toán', items:[...[1,2,3,4,5].map(k=>({exam:`tsa${k}`})),{exam:'tsa-dm-1'}]}
  ]},
  {k:'ts10', icon:'💡', t:'Tuyển sinh 10', s:'Luyện đề tuyển sinh lớp 10', subs:[
    {t:'Đà Nẵng', s:'Em lấy giấy ra trình bày tự luận như thi thật, rồi chụp ảnh lại nộp cho hệ thống chấm tự động nhé', items:[{exam:'ts10-dn-2627'},{exam:'ts10-dn-2526'}]},
@@ -2298,6 +2301,7 @@ async function openFromLink(){
     const go1 = DE_GO[q.get('de')] || DE_GO[(store.get('thi',null)||{}).id], t = baiDo();
     if(t && (!e || e.id===t.id)) hoiTiep(t);
     else if(e) moiLam(e);
+    else if(go1 && go1.thay){ moiLam(EXAMS.find(x=>x.id===go1.thay)); toast('Đề cũ thiếu câu nên web đã thay bằng đề này, đủ câu như thi thật.'); }
     else if(go1) toast(go1.mau ? 'Đề mẫu này chưa đủ câu như đề thi thật nên web đã gỡ. Em chọn đề khác nhé!' : 'Đề này thuộc năm học cũ nên web đã gỡ. Em chọn đề khác nhé!');
   }
 }

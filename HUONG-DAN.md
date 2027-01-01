@@ -19,7 +19,7 @@ Trong thư mục này có:
 | `de/tn2025.json`, `de/tn2026.json`, `de/tn2026-l2.json` | 3 đề tốt nghiệp THPT chính thức (Kỳ thi → THPT → Đề thi chính thức các năm) |
 | `de/nghi-le-1.json` … `de/nghi-le-5.json` | 5 ngày nghỉ lễ cùng Toán, lớp 12 (Kỳ thi → THPT → 5 ngày nghỉ lễ cùng Toán). Mật mã ngày trước mở khoá ngày sau (tìm "Mật mã 5 ngày nghỉ lễ" trong `index.html`). Đổi đáp số câu trả lời ngắn thì mật mã phải giữ nguyên chữ |
 | `de/thpt-de1.json` | Đề luyện tốt nghiệp THPT tự soạn, 22 câu, 90 phút (Kỳ thi → THPT → Đề luyện theo cấu trúc BGD) |
-| `de/thpt-moi-1.json`, `de/thpt-moi-2.json`, `de/tsa-moi-1.json`, `de/hsa-moi-1.json`, `de/vact-moi-1.json` | 5 đề dạng mới, 100 câu tự soạn (THPT nằm ở mục Đề luyện theo cấu trúc BGD, ba đề kia nằm cuối mục HSA, V-ACT, TSA) |
+| `de/thpt-moi-1.json`, `de/thpt-moi-2.json`, `de/tsa-dm-1.json`, `de/hsa-dm-1.json`, `de/vact-dm-1.json` | 5 đề dạng mới tự soạn, đủ số câu theo cấu trúc từng kì thi (THPT nằm ở mục Đề luyện theo cấu trúc BGD, ba đề kia nằm cuối mục HSA, V-ACT, TSA) |
 | `de/ts10-….json`, `de/hinh/` | Đề vào 10 Đà Nẵng và các tỉnh (chỉ phần đề) và hình vẽ |
 | `scripts/nhap-ts10.mjs` | Kiểm và đưa đề vào 10 mới vào web |
 | `api/_cham/ts10-….json` | Lời giải và thang điểm của đề vào 10, dùng để AI chấm. Học sinh chỉ thấy sau khi nộp bài |

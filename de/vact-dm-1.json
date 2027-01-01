@@ -1,16 +1,166 @@
 {
- "id": "vact-moi-1",
+ "id": "vact-dm-1",
  "kind": "vact",
  "grade": 12,
  "ki": 2,
  "color": "#be123c",
- "title": "V-ACT – Dạng mới",
- "sub": "Phần Toán học, 16 câu, 20 phút",
- "min": 20,
- "n": 16,
+ "title": "V-ACT – Dạng mới, đề số 1",
+ "sub": "Phần Toán học, 30 câu, 40 phút",
+ "min": 40,
+ "n": 30,
  "qs": [
   {
-   "id": "vact-moi-1-tn1",
+   "id": "vact-dm-1-tn1",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML1",
+   "tenDang": "Biểu diễn logarit theo hai logarit cho trước",
+   "mang": "Mũ – logarit",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Đặt $a=\\log_23$ và $b=\\log_35$. Khi đó $\\log_{18}30$ bằng",
+   "o": [
+    "$\\dfrac{1+a+b}{1+2a}$",
+    "$\\dfrac{1+a+ab}{2+a}$",
+    "$\\dfrac{a+ab}{1+2a}$",
+    "$\\dfrac{1+a+ab}{1+2a}$"
+   ],
+   "a": 3,
+   "hint": "Đưa hết về cơ số 2. $\\log_25$ bằng bao nhiêu theo $a,b$?",
+   "steps": [
+    "$\\log_25=\\log_23\\cdot\\log_35=ab$.",
+    "$\\log_{18}30=\\dfrac{\\log_2(2\\cdot3\\cdot5)}{\\log_2(2\\cdot3^2)}=\\dfrac{1+a+ab}{1+2a}$. Chọn **D**."
+   ],
+   "alt": "$b$ là logarit cơ số 3 nên không cộng thẳng vào tử. Bấm máy thử: $\\log_{18}30\\approx1{,}177$."
+  },
+  {
+   "id": "vact-dm-1-tn2",
+   "t": "mc",
+   "topic": "Lý thuyết đồ thị",
+   "dang": "DT1",
+   "tenDang": "Số cạnh của đồ thị khi mọi đỉnh có cùng bậc",
+   "mang": "Lý thuyết đồ thị",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Một vùng biển có 9 đảo. Mỗi đảo có tuyến tàu cao tốc nối thẳng với đúng 4 đảo khác, hai đảo bất kì có nhiều nhất một tuyến nối thẳng (tính chung cả chiều đi và chiều về). Vùng biển này có tất cả bao nhiêu tuyến tàu?",
+   "o": [
+    "18",
+    "72",
+    "36",
+    "13"
+   ],
+   "a": 0,
+   "hint": "Mỗi tuyến tàu nối hai đảo. Cộng số tuyến của từng đảo lại thì mỗi tuyến được đếm mấy lần?",
+   "steps": [
+    "Coi mỗi đảo là một đỉnh, mỗi tuyến tàu là một cạnh. Tổng bậc của các đỉnh là $9\\cdot4=36$.",
+    "Mỗi cạnh được đếm hai lần nên số tuyến tàu là $36:2=18$. Chọn **A**."
+   ],
+   "alt": "36 là do đếm mỗi tuyến hai lần. 13 là do cộng $9+4$."
+  },
+  {
+   "id": "vact-dm-1-tn3",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "GH2",
+   "tenDang": "Đạo hàm của tích có chứa căn tại một điểm",
+   "mang": "Giới hạn – đạo hàm",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)=x\\sqrt{x+3}$. Giá trị của $f^\\prime(1)$ bằng",
+   "o": [
+    "$2$",
+    "$\\dfrac52$",
+    "$\\dfrac94$",
+    "$\\dfrac14$"
+   ],
+   "a": 2,
+   "hint": "Dùng quy tắc đạo hàm của tích.",
+   "steps": [
+    "$f^\\prime(x)=\\sqrt{x+3}+\\dfrac x{2\\sqrt{x+3}}$.",
+    "$f^\\prime(1)=2+\\dfrac14=\\dfrac94$. Chọn **C**."
+   ],
+   "alt": "$\\dfrac14$ là do chỉ lấy đạo hàm của căn mà quên số hạng đầu. $\\dfrac52$ là do quên số 2 ở mẫu."
+  },
+  {
+   "id": "vact-dm-1-tn4",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML4",
+   "tenDang": "Nhiều loa giống nhau và mức âm",
+   "mang": "Mũ – logarit",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Mức cường độ âm được tính theo công thức $L=10\\log\\dfrac I{I_0}$ (dB), trong đó $I$ là cường độ âm, $I_0$ là hằng số. Một chiếc loa tạo ra tại vị trí $M$ mức cường độ âm 70 dB. Cần bao nhiêu chiếc loa giống như vậy, đặt cùng một chỗ, để mức cường độ âm tại $M$ là 80 dB? (Cường độ âm của các loa được cộng lại.)",
+   "o": [
+    "10",
+    "100",
+    "2",
+    "8"
+   ],
+   "a": 0,
+   "hint": "Có $n$ loa thì $I$ được nhân với $n$, còn $L$ thay đổi thế nào?",
+   "steps": [
+    "Với $n$ loa: $L=10\\log\\dfrac{nI}{I_0}=10\\log n+70$.",
+    "$10\\log n+70=80$ nên $\\log n=1$, $n=10$. Chọn **A**."
+   ],
+   "alt": "Hai loa chỉ đưa mức âm lên khoảng 73 dB. Mức âm không cộng trực tiếp, cường độ mới cộng."
+  },
+  {
+   "id": "vact-dm-1-tn5",
+   "t": "mc",
+   "topic": "Đại số tổng hợp",
+   "dang": "PT1",
+   "tenDang": "Hệ thức Viète và điều kiện có nghiệm",
+   "mang": "Phương trình – bất phương trình",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Phương trình $x^2-2(m+2)x+m^2+3=0$ ($m$ là tham số) có hai nghiệm $x_1,x_2$ thoả mãn $x_1^2+x_2^2=50$ khi và chỉ khi",
+   "o": [
+    "$m=2$ hoặc $m=-10$",
+    "$m=-2$ hoặc $m=10$",
+    "$m=2$",
+    "$m=-10$"
+   ],
+   "a": 2,
+   "hint": "Viết $x_1^2+x_2^2$ theo tổng và tích hai nghiệm. Nhớ điều kiện để phương trình có nghiệm.",
+   "steps": [
+    "$\\Delta^\\prime=(m+2)^2-(m^2+3)=4m+1\\ge0\\iff m\\ge-\\dfrac14$.",
+    "$x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2=4(m+2)^2-2(m^2+3)=2m^2+16m+10$.",
+    "$2m^2+16m+10=50\\iff m^2+8m-20=0\\iff m=2$ hoặc $m=-10$.",
+    "Kết hợp $m\\ge-\\dfrac14$ nên chỉ nhận $m=2$. Chọn **C**."
+   ],
+   "alt": "Với $m=-10$ phương trình là $x^2+16x+103=0$, vô nghiệm. Dùng Viète thì luôn phải kiểm tra $\\Delta$."
+  },
+  {
+   "id": "vact-dm-1-tn6",
+   "t": "mc",
+   "topic": "Lý thuyết đồ thị",
+   "dang": "DT3",
+   "tenDang": "Đường đi ngắn nhất trên đồ thị có trọng số",
+   "mang": "Lý thuyết đồ thị",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Sơ đồ trong hình vẽ cho biết cước phí (nghìn đồng) gửi một kiện hàng trên từng chặng giữa sáu kho $A,B,C,D,E,G$. Cước phí thấp nhất để gửi kiện hàng từ kho $A$ đến kho $G$ là",
+   "fig": "<svg viewBox=\"0 0 365 240\" width=\"365\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"30.0\" y1=\"120.0\" x2=\"110.0\" y2=\"40.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"30.0\" y1=\"120.0\" x2=\"110.0\" y2=\"200.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"30.0\" y1=\"120.0\" x2=\"180.0\" y2=\"120.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"110.0\" y1=\"40.0\" x2=\"180.0\" y2=\"120.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"110.0\" y1=\"200.0\" x2=\"180.0\" y2=\"120.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"110.0\" y1=\"40.0\" x2=\"270.0\" y2=\"40.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"180.0\" y1=\"120.0\" x2=\"270.0\" y2=\"40.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"180.0\" y1=\"120.0\" x2=\"330.0\" y2=\"150.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"110.0\" y1=\"200.0\" x2=\"330.0\" y2=\"150.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"270.0\" y1=\"40.0\" x2=\"330.0\" y2=\"150.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><rect x=\"59.0\" y=\"70.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"70.0\" y=\"85.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">6</text><rect x=\"59.0\" y=\"150.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"70.0\" y=\"165.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text><rect x=\"80.0\" y=\"110.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"91.0\" y=\"125.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">9</text><rect x=\"134.0\" y=\"70.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"145.0\" y=\"85.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><rect x=\"134.0\" y=\"150.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"145.0\" y=\"165.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><rect x=\"179.0\" y=\"30.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"190.0\" y=\"45.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">8</text><rect x=\"214.0\" y=\"70.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"225.0\" y=\"85.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">5</text><rect x=\"244.0\" y=\"125.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"255.0\" y=\"140.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">11</text><rect x=\"209.0\" y=\"169.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"220.0\" y=\"184.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">14</text><rect x=\"289.0\" y=\"85.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"300.0\" y=\"100.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text><circle cx=\"30\" cy=\"120\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"30\" y=\"125\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">A</text><circle cx=\"110\" cy=\"40\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"110\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">B</text><circle cx=\"110\" cy=\"200\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"110\" y=\"205\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">C</text><circle cx=\"180\" cy=\"120\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"180\" y=\"125\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">D</text><circle cx=\"270\" cy=\"40\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"270\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">E</text><circle cx=\"330\" cy=\"150\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"330\" y=\"155\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">G</text></svg>",
+   "figAlt": "Sơ đồ sáu kho. AB 6, AC 4, AD 9, BD 2, CD 3, BE 8, DE 5, DG 11, CG 14, EG 4.",
+   "o": [
+    "18 nghìn đồng",
+    "16 nghìn đồng",
+    "17 nghìn đồng",
+    "20 nghìn đồng"
+   ],
+   "a": 1,
+   "hint": "Tìm cước phí thấp nhất đến từng kho theo thứ tự $B,C,D,E$ rồi mới đến $G$.",
+   "steps": [
+    "Đến $C$: 4. Đến $B$: 6. Đến $D$: so $9$; $6+2=8$; $4+3=7$, thấp nhất là 7.",
+    "Đến $E$: so $6+8=14$; $7+5=12$, thấp nhất là 12.",
+    "Đến $G$: so $4+14=18$; $7+11=18$; $12+4=16$, thấp nhất là 16.",
+    "Đường gửi: $A\\to C\\to D\\to E\\to G$. Chọn **B**."
+   ],
+   "alt": "Gửi thẳng $A\\to D$ tốn 9 nghìn đồng, đắt hơn gửi vòng qua $C$. Ít chặng hơn chưa chắc rẻ hơn."
+  },
+  {
+   "id": "vact-dm-1-tn7",
    "t": "mc",
    "topic": "Đại số tổng hợp",
    "dang": "LV1",
@@ -35,56 +185,7 @@
    "alt": "Thuế 6 nghìn đồng nhưng người mua chỉ chịu thêm 2 nghìn, người bán chịu 4 nghìn còn lại."
   },
   {
-   "id": "vact-moi-1-tn2",
-   "t": "mc",
-   "topic": "Mũ – logarit",
-   "dang": "ML4",
-   "tenDang": "Nhiều loa giống nhau và mức âm",
-   "mang": "Mũ – logarit",
-   "muc": 2,
-   "thucTe": true,
-   "q": "Mức cường độ âm được tính theo công thức $L=10\\log\\dfrac I{I_0}$ (dB), trong đó $I$ là cường độ âm, $I_0$ là hằng số. Một chiếc loa tạo ra tại vị trí $M$ mức cường độ âm 70 dB. Cần bao nhiêu chiếc loa giống như vậy, đặt cùng một chỗ, để mức cường độ âm tại $M$ là 80 dB? (Cường độ âm của các loa được cộng lại.)",
-   "o": [
-    "10",
-    "100",
-    "2",
-    "8"
-   ],
-   "a": 0,
-   "hint": "Có $n$ loa thì $I$ được nhân với $n$, còn $L$ thay đổi thế nào?",
-   "steps": [
-    "Với $n$ loa: $L=10\\log\\dfrac{nI}{I_0}=10\\log n+70$.",
-    "$10\\log n+70=80$ nên $\\log n=1$, $n=10$. Chọn **A**."
-   ],
-   "alt": "Hai loa chỉ đưa mức âm lên khoảng 73 dB. Mức âm không cộng trực tiếp, cường độ mới cộng."
-  },
-  {
-   "id": "vact-moi-1-tn3",
-   "t": "mc",
-   "topic": "Hệ thức lượng",
-   "dang": "LG3",
-   "tenDang": "Độ cao khinh khí cầu từ ba góc nâng",
-   "mang": "Lượng giác – hệ thức lượng",
-   "muc": 3,
-   "thucTe": true,
-   "q": "Một khinh khí cầu được neo đứng yên trên bãi cỏ phẳng. Ba bạn đứng tại ba điểm thẳng hàng $A,B,C$ trên bãi cỏ, $B$ là trung điểm của $AC$ và $AB=BC=40$ m, nhìn khinh khí cầu với các góc nâng lần lượt là $45^\\circ,60^\\circ,60^\\circ$. Coi khinh khí cầu là một điểm và bỏ qua chiều cao của mắt, độ cao của khinh khí cầu so với bãi cỏ bằng",
-   "o": [
-    "$20\\sqrt3$ m",
-    "$40\\sqrt3$ m",
-    "80 m",
-    "40 m"
-   ],
-   "a": 1,
-   "hint": "Gọi $h$ là độ cao cần tìm, $O$ là điểm trên bãi cỏ ngay dưới khinh khí cầu. Tính $OA,OB,OC$ theo $h$ rồi dùng công thức đường trung tuyến.",
-   "steps": [
-    "$OA=h\\cot45^\\circ=h$, $OB=OC=h\\cot60^\\circ=\\dfrac h{\\sqrt3}$.",
-    "$OB$ là đường trung tuyến của tam giác $OAC$: $OA^2+OC^2=2OB^2+\\dfrac{AC^2}2$.",
-    "$h^2+\\dfrac{h^2}3=\\dfrac{2h^2}3+\\dfrac{80^2}2$ nên $\\dfrac{2h^2}3=3200$, $h=40\\sqrt3$ (m). Chọn **B**."
-   ],
-   "alt": "Điểm $O$ không nằm trên đường thẳng $AC$, đừng vẽ mọi thứ trong một mặt phẳng thẳng đứng."
-  },
-  {
-   "id": "vact-moi-1-tn4",
+   "id": "vact-dm-1-tn8",
    "t": "mc",
    "topic": "Nguyên hàm – tích phân",
    "dang": "TP4",
@@ -108,33 +209,32 @@
    "alt": "36 là phần tăng thêm, quên 10 lít có sẵn. 82 là quên phần nước chảy ra."
   },
   {
-   "id": "vact-moi-1-tn5",
+   "id": "vact-dm-1-tn9",
    "t": "mc",
-   "topic": "Khảo sát hàm số",
-   "dang": "KS4",
-   "tenDang": "Đếm tiệm cận khi tử có căn và mẫu có nghiệm trùng",
-   "mang": "Tiệm cận",
-   "muc": 3,
+   "topic": "Lượng giác",
+   "dang": "LG2",
+   "tenDang": "Tính sin 2α và cos 2α theo tan α",
+   "mang": "Lượng giác – hệ thức lượng",
+   "muc": 2,
    "thucTe": false,
-   "q": "Đồ thị hàm số $y=\\dfrac{\\sqrt{x+3}-2}{x^2-1}$ có tất cả bao nhiêu đường tiệm cận đứng và tiệm cận ngang?",
+   "q": "Cho góc $\\alpha$ thoả mãn $\\tan\\alpha=-2$. Giá trị của $\\sin2\\alpha+\\cos2\\alpha$ bằng",
    "o": [
-    "1",
-    "4",
-    "3",
-    "2"
+    "$\\dfrac75$",
+    "$-\\dfrac75$",
+    "$-\\dfrac15$",
+    "$\\dfrac15$"
    ],
-   "a": 3,
-   "hint": "Mẫu bằng 0 tại $x=1$ và $x=-1$. Tử bằng bao nhiêu tại hai điểm đó?",
+   "a": 1,
+   "hint": "Viết $\\sin2\\alpha=2\\sin\\alpha\\cos\\alpha$ và $\\cos2\\alpha=\\cos^2\\alpha-\\sin^2\\alpha$, rồi chia cho $\\sin^2\\alpha+\\cos^2\\alpha=1$.",
    "steps": [
-    "Tập xác định: $x\\ge-3$, $x\\ne\\pm1$. Khi $x\\to+\\infty$ thì $y\\to0$ nên có tiệm cận ngang $y=0$.",
-    "Với $x\\ne1$: $y=\\dfrac{x-1}{(x-1)(x+1)(\\sqrt{x+3}+2)}=\\dfrac1{(x+1)(\\sqrt{x+3}+2)}$.",
-    "Khi $x\\to1$ thì $y\\to\\dfrac18$ nên $x=1$ không là tiệm cận đứng. Khi $x\\to-1^+$ thì $y\\to+\\infty$ nên $x=-1$ là tiệm cận đứng.",
-    "Có tất cả 2 đường tiệm cận. Chọn **D**."
+    "$\\sin2\\alpha=\\dfrac{2\\sin\\alpha\\cos\\alpha}{\\sin^2\\alpha+\\cos^2\\alpha}=\\dfrac{2\\tan\\alpha}{1+\\tan^2\\alpha}=-\\dfrac45$.",
+    "$\\cos2\\alpha=\\dfrac{\\cos^2\\alpha-\\sin^2\\alpha}{\\sin^2\\alpha+\\cos^2\\alpha}=\\dfrac{1-\\tan^2\\alpha}{1+\\tan^2\\alpha}=-\\dfrac35$.",
+    "Tổng bằng $-\\dfrac75$. Chọn **B**."
    ],
-   "alt": "Mẫu bằng 0 chưa đủ để có tiệm cận đứng, phải xem tử có bằng 0 cùng lúc không."
+   "alt": "Không cần biết $\\alpha$ nằm ở góc phần tư nào. $-\\dfrac15$ là do nhầm dấu của $\\cos2\\alpha$."
   },
   {
-   "id": "vact-moi-1-tn6",
+   "id": "vact-dm-1-tn10",
    "t": "mc",
    "topic": "Nguyên hàm – tích phân",
    "dang": "TP3",
@@ -161,7 +261,116 @@
    "alt": "$\\dfrac83$ mới là một nửa chiếc lá."
   },
   {
-   "id": "vact-moi-1-tn7",
+   "id": "vact-dm-1-tn11",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "LG3",
+   "tenDang": "Độ cao khinh khí cầu từ ba góc nâng",
+   "mang": "Lượng giác – hệ thức lượng",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một khinh khí cầu được neo đứng yên trên bãi cỏ phẳng. Ba bạn đứng tại ba điểm thẳng hàng $A,B,C$ trên bãi cỏ, $B$ là trung điểm của $AC$ và $AB=BC=40$ m, nhìn khinh khí cầu với các góc nâng lần lượt là $45^\\circ,60^\\circ,60^\\circ$. Coi khinh khí cầu là một điểm và bỏ qua chiều cao của mắt, độ cao của khinh khí cầu so với bãi cỏ bằng",
+   "o": [
+    "$20\\sqrt3$ m",
+    "$40\\sqrt3$ m",
+    "80 m",
+    "40 m"
+   ],
+   "a": 1,
+   "hint": "Gọi $h$ là độ cao cần tìm, $O$ là điểm trên bãi cỏ ngay dưới khinh khí cầu. Tính $OA,OB,OC$ theo $h$ rồi dùng công thức đường trung tuyến.",
+   "steps": [
+    "$OA=h\\cot45^\\circ=h$, $OB=OC=h\\cot60^\\circ=\\dfrac h{\\sqrt3}$.",
+    "$OB$ là đường trung tuyến của tam giác $OAC$: $OA^2+OC^2=2OB^2+\\dfrac{AC^2}2$.",
+    "$h^2+\\dfrac{h^2}3=\\dfrac{2h^2}3+\\dfrac{80^2}2$ nên $\\dfrac{2h^2}3=3200$, $h=40\\sqrt3$ (m). Chọn **B**."
+   ],
+   "alt": "Điểm $O$ không nằm trên đường thẳng $AC$, đừng vẽ mọi thứ trong một mặt phẳng thẳng đứng."
+  },
+  {
+   "id": "vact-dm-1-tn12",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS4",
+   "tenDang": "Đếm tiệm cận khi tử có căn và mẫu có nghiệm trùng",
+   "mang": "Tiệm cận",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Đồ thị hàm số $y=\\dfrac{\\sqrt{x+3}-2}{x^2-1}$ có tất cả bao nhiêu đường tiệm cận đứng và tiệm cận ngang?",
+   "o": [
+    "1",
+    "4",
+    "3",
+    "2"
+   ],
+   "a": 3,
+   "hint": "Mẫu bằng 0 tại $x=1$ và $x=-1$. Tử bằng bao nhiêu tại hai điểm đó?",
+   "steps": [
+    "Tập xác định: $x\\ge-3$, $x\\ne\\pm1$. Khi $x\\to+\\infty$ thì $y\\to0$ nên có tiệm cận ngang $y=0$.",
+    "Với $x\\ne1$: $y=\\dfrac{x-1}{(x-1)(x+1)(\\sqrt{x+3}+2)}=\\dfrac1{(x+1)(\\sqrt{x+3}+2)}$.",
+    "Khi $x\\to1$ thì $y\\to\\dfrac18$ nên $x=1$ không là tiệm cận đứng. Khi $x\\to-1^+$ thì $y\\to+\\infty$ nên $x=-1$ là tiệm cận đứng.",
+    "Có tất cả 2 đường tiệm cận. Chọn **D**."
+   ],
+   "alt": "Mẫu bằng 0 chưa đủ để có tiệm cận đứng, phải xem tử có bằng 0 cùng lúc không."
+  },
+  {
+   "id": "vact-dm-1-tn13",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "DS3",
+   "tenDang": "Tính số hạng của dãy cho bởi hệ thức truy hồi",
+   "mang": "Dãy số",
+   "muc": 1,
+   "thucTe": false,
+   "nhom": [
+    13,
+    14
+   ],
+   "chung": "Cho dãy số $(u_n)$ có $u_1=5$ và $u_{n+1}=3u_n-4$ với mọi $n\\ge1$.",
+   "q": "Số hạng $u_4$ bằng",
+   "o": [
+    "245",
+    "83",
+    "87",
+    "29"
+   ],
+   "a": 1,
+   "hint": "Tính lần lượt $u_2,u_3,u_4$.",
+   "steps": [
+    "$u_2=3\\cdot5-4=11$; $u_3=3\\cdot11-4=29$; $u_4=3\\cdot29-4=83$. Chọn **B**."
+   ],
+   "alt": "29 là $u_3$, 245 là $u_5$. 87 là do quên trừ 4 ở bước cuối."
+  },
+  {
+   "id": "vact-dm-1-tn14",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "DS3",
+   "tenDang": "Đếm số hạng nhỏ hơn một số cho trước",
+   "mang": "Dãy số",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    13,
+    14
+   ],
+   "chung": "Cho dãy số $(u_n)$ có $u_1=5$ và $u_{n+1}=3u_n-4$ với mọi $n\\ge1$.",
+   "q": "Dãy số có bao nhiêu số hạng nhỏ hơn $10\\,000$?",
+   "o": [
+    "7",
+    "3333",
+    "8",
+    "9"
+   ],
+   "a": 2,
+   "hint": "Xét dãy $v_n=u_n-2$, đó là một cấp số nhân.",
+   "steps": [
+    "$u_{n+1}-2=3(u_n-2)$ nên $v_n=u_n-2$ là cấp số nhân có $v_1=3$, công bội 3. Suy ra $u_n=3^n+2$.",
+    "$3^n+2\\lt10\\,000\\iff3^n\\lt9998$. Vì $3^8=6561$ và $3^9=19683$ nên $n\\le8$.",
+    "Có 8 số hạng. Chọn **C**."
+   ],
+   "alt": "Tìm số 2 bằng cách giải $x=3x-4$. Thử lại công thức: $u_1=3+2=5$, $u_2=9+2=11$."
+  },
+  {
+   "id": "vact-dm-1-tn15",
    "t": "mc",
    "topic": "Quy hoạch tuyến tính",
    "dang": "QH1",
@@ -170,8 +379,8 @@
    "muc": 1,
    "thucTe": true,
    "nhom": [
-    7,
-    8
+    15,
+    16
    ],
    "chung": "Một tiệm hoa làm $x$ bó loại lớn và $y$ bó loại nhỏ. Mỗi bó loại lớn cần 3 bông hồng và 2 bông cúc, lãi 4 chục nghìn đồng. Mỗi bó loại nhỏ cần 2 bông hồng và 5 bông cúc, lãi 5 chục nghìn đồng. Tiệm có 25 bông hồng và 34 bông cúc.",
    "q": "Ngoài điều kiện $x,y\\in\\mathbb N$, hệ điều kiện của $x,y$ là",
@@ -190,7 +399,7 @@
    "alt": "Mỗi bất phương trình ứng với một loại hoa, không phải một loại bó."
   },
   {
-   "id": "vact-moi-1-tn8",
+   "id": "vact-dm-1-tn16",
    "t": "mc",
    "topic": "Quy hoạch tuyến tính",
    "dang": "QH2",
@@ -199,8 +408,8 @@
    "muc": 3,
    "thucTe": true,
    "nhom": [
-    7,
-    8
+    15,
+    16
    ],
    "chung": "Một tiệm hoa làm $x$ bó loại lớn và $y$ bó loại nhỏ. Mỗi bó loại lớn cần 3 bông hồng và 2 bông cúc, lãi 4 chục nghìn đồng. Mỗi bó loại nhỏ cần 2 bông hồng và 5 bông cúc, lãi 5 chục nghìn đồng. Tiệm có 25 bông hồng và 34 bông cúc.",
    "q": "Số tiền lãi nhiều nhất tiệm có thể thu được là bao nhiêu chục nghìn đồng?",
@@ -220,7 +429,7 @@
    "alt": "Tại đỉnh $\\left(\\dfrac{57}{11};\\dfrac{52}{11}\\right)$ thì $F\\approx44{,}4$ nhưng không làm được nửa bó hoa. Làm tròn xuống $(5;4)$ chỉ được 40."
   },
   {
-   "id": "vact-moi-1-tn9",
+   "id": "vact-dm-1-tn17",
    "t": "mc",
    "topic": "Hình học Oxyz",
    "dang": "OZ5",
@@ -229,8 +438,8 @@
    "muc": 2,
    "thucTe": true,
    "nhom": [
-    9,
-    10
+    17,
+    18
    ],
    "chung": "Trong không gian $Oxyz$ (đơn vị: mét, trục $Oz$ hướng thẳng đứng lên trên), lúc đầu flycam thứ nhất ở $A(0;0;10)$ và bay ngang theo hướng của vectơ $\\vec j=(0;1;0)$ với tốc độ 6 m/s; flycam thứ hai ở $B(0;50;10)$ và bay thẳng đứng theo hướng của vectơ $\\vec k=(0;0;1)$ với tốc độ 8 m/s. Hai flycam xuất phát cùng lúc và giữ nguyên tốc độ.",
    "q": "Sau bao nhiêu giây thì hai flycam lại cách nhau 50 m như lúc đầu?",
@@ -250,7 +459,7 @@
    "alt": "$\\dfrac{25}3$ là lúc flycam thứ nhất bay đến đúng vị trí $B$ ban đầu, không liên quan đến yêu cầu của đề."
   },
   {
-   "id": "vact-moi-1-tn10",
+   "id": "vact-dm-1-tn18",
    "t": "mc",
    "topic": "Hình học Oxyz",
    "dang": "OZ5",
@@ -259,8 +468,8 @@
    "muc": 2,
    "thucTe": true,
    "nhom": [
-    9,
-    10
+    17,
+    18
    ],
    "chung": "Trong không gian $Oxyz$ (đơn vị: mét, trục $Oz$ hướng thẳng đứng lên trên), lúc đầu flycam thứ nhất ở $A(0;0;10)$ và bay ngang theo hướng của vectơ $\\vec j=(0;1;0)$ với tốc độ 6 m/s; flycam thứ hai ở $B(0;50;10)$ và bay thẳng đứng theo hướng của vectơ $\\vec k=(0;0;1)$ với tốc độ 8 m/s. Hai flycam xuất phát cùng lúc và giữ nguyên tốc độ.",
    "q": "Khoảng cách nhỏ nhất giữa hai flycam là bao nhiêu mét?",
@@ -279,7 +488,185 @@
    "alt": "Hai đường bay cắt nhau tại $B$ nhưng hai flycam đi qua đó vào hai thời điểm khác nhau. Khoảng cách giữa hai vật khác khoảng cách giữa hai đường."
   },
   {
-   "id": "vact-moi-1-tn11",
+   "id": "vact-dm-1-tn19",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "OX1",
+   "tenDang": "Diện tích tam giác có một cạnh song song với trục hoành",
+   "mang": "Toạ độ Oxy",
+   "muc": 1,
+   "thucTe": false,
+   "nhom": [
+    19,
+    21
+   ],
+   "chung": "Trong mặt phẳng toạ độ $Oxy$, cho tam giác $ABC$ với $A(2;7)$, $B(-4;-1)$, $C(8;-1)$.",
+   "q": "Diện tích tam giác $ABC$ bằng",
+   "o": [
+    "48",
+    "60",
+    "40",
+    "96"
+   ],
+   "a": 0,
+   "hint": "$B$ và $C$ có cùng tung độ nên $BC$ song song với trục $Ox$.",
+   "steps": [
+    "$BC=8-(-4)=12$.",
+    "Chiều cao kẻ từ $A$ bằng $7-(-1)=8$.",
+    "$S=\\dfrac12\\cdot12\\cdot8=48$. Chọn **A**."
+   ],
+   "alt": "96 là do quên nhân $\\dfrac12$. 60 là do lấy cạnh $AB=10$ làm chiều cao."
+  },
+  {
+   "id": "vact-dm-1-tn20",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "OX2",
+   "tenDang": "Phương trình đường cao của tam giác",
+   "mang": "Toạ độ Oxy",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    19,
+    21
+   ],
+   "chung": "Trong mặt phẳng toạ độ $Oxy$, cho tam giác $ABC$ với $A(2;7)$, $B(-4;-1)$, $C(8;-1)$.",
+   "q": "Đường cao kẻ từ $B$ của tam giác $ABC$ có phương trình là",
+   "o": [
+    "$4x+3y+19=0$",
+    "$3x+4y+16=0$",
+    "$3x-4y-8=0$",
+    "$3x-4y+8=0$"
+   ],
+   "a": 3,
+   "hint": "Đường cao kẻ từ $B$ vuông góc với $AC$ nên nhận $\\overrightarrow{AC}$ làm vectơ pháp tuyến.",
+   "steps": [
+    "$\\overrightarrow{AC}=(6;-8)$, chọn vectơ pháp tuyến $\\vec n=(3;-4)$.",
+    "Đường cao qua $B(-4;-1)$: $3(x+4)-4(y+1)=0\\iff3x-4y+8=0$. Chọn **D**."
+   ],
+   "alt": "$4x+3y+19=0$ là đường thẳng qua $B$ và **song song** với $AC$."
+  },
+  {
+   "id": "vact-dm-1-tn21",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "OX3",
+   "tenDang": "Phương trình đường tròn nội tiếp tam giác",
+   "mang": "Toạ độ Oxy",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    19,
+    21
+   ],
+   "chung": "Trong mặt phẳng toạ độ $Oxy$, cho tam giác $ABC$ với $A(2;7)$, $B(-4;-1)$, $C(8;-1)$.",
+   "q": "Đường tròn nội tiếp tam giác $ABC$ có phương trình là",
+   "o": [
+    "$(x-2)^2+\\left(y-\\dfrac53\\right)^2=9$",
+    "$(x-2)^2+(y-2)^2=16$",
+    "$(x-2)^2+(y-2)^2=9$",
+    "$(x-2)^2+(y-3)^2=16$"
+   ],
+   "a": 2,
+   "hint": "Tính bán kính từ diện tích và nửa chu vi. Tam giác cân thì tâm nằm trên trục đối xứng.",
+   "steps": [
+    "$AB=AC=\\sqrt{6^2+8^2}=10$, $BC=12$ nên nửa chu vi $p=16$ và $r=\\dfrac Sp=\\dfrac{48}{16}=3$.",
+    "Tam giác cân tại $A$ nên tâm $I$ nằm trên đường thẳng $x=2$, phía trên $BC$ và cách $BC$ một khoảng bằng 3: $I(2;2)$.",
+    "Phương trình: $(x-2)^2+(y-2)^2=9$. Chọn **C**."
+   ],
+   "alt": "Điểm $\\left(2;\\dfrac53\\right)$ là trọng tâm, không phải tâm đường tròn nội tiếp. Vế phải là $r^2$, không phải $r$."
+  },
+  {
+   "id": "vact-dm-1-tn22",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS1",
+   "tenDang": "Khoảng nghịch biến của hàm số bậc ba",
+   "mang": "Hàm số",
+   "muc": 1,
+   "thucTe": false,
+   "nhom": [
+    22,
+    24
+   ],
+   "chung": "Cho hàm số $y=x^3-3mx^2+24x-10$ với $m$ là tham số thực.",
+   "q": "Với $m=3$, hàm số nghịch biến trên khoảng nào dưới đây?",
+   "o": [
+    "$(-\\infty;2)$",
+    "$(2;4)$",
+    "$(0;4)$",
+    "$(4;+\\infty)$"
+   ],
+   "a": 1,
+   "hint": "Tìm khoảng mà $y^\\prime$ âm.",
+   "steps": [
+    "Với $m=3$: $y=x^3-9x^2+24x-10$, $y^\\prime=3x^2-18x+24=3(x-2)(x-4)$.",
+    "$y^\\prime\\lt0\\iff2\\lt x\\lt4$. Chọn **B**."
+   ],
+   "alt": "Hệ số của $x^3$ dương nên đồ thị đi lên, đi xuống rồi đi lên. Khoảng nghịch biến nằm giữa hai điểm cực trị."
+  },
+  {
+   "id": "vact-dm-1-tn23",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS2",
+   "tenDang": "Đếm m nguyên để hàm số bậc ba có hai điểm cực trị",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    22,
+    24
+   ],
+   "chung": "Cho hàm số $y=x^3-3mx^2+24x-10$ với $m$ là tham số thực.",
+   "q": "Có bao nhiêu số nguyên $m$ thuộc đoạn $[-6;6]$ để hàm số có hai điểm cực trị?",
+   "o": [
+    "4",
+    "10",
+    "6",
+    "8"
+   ],
+   "a": 3,
+   "hint": "$y^\\prime=0$ phải có hai nghiệm phân biệt.",
+   "steps": [
+    "$y^\\prime=3x^2-6mx+24=3(x^2-2mx+8)$.",
+    "Hàm số có hai điểm cực trị khi $\\Delta^\\prime=m^2-8\\gt0\\iff m\\gt2\\sqrt2$ hoặc $m\\lt-2\\sqrt2$.",
+    "Vì $2\\sqrt2\\approx2{,}83$ nên $m\\in\\{\\pm3;\\pm4;\\pm5;\\pm6\\}$, có 8 số. Chọn **D**."
+   ],
+   "alt": "Quên các giá trị âm của $m$ thì chỉ đếm được 4. Với $m=\\pm2$ thì $m^2=4\\lt8$, không thoả mãn."
+  },
+  {
+   "id": "vact-dm-1-tn24",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS5",
+   "tenDang": "Đếm k nguyên để đường thẳng cắt đồ thị tại ba điểm",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    22,
+    24
+   ],
+   "chung": "Cho hàm số $y=x^3-3mx^2+24x-10$ với $m$ là tham số thực.",
+   "q": "Với $m=3$, có bao nhiêu số nguyên $k$ để đường thẳng $y=k$ cắt đồ thị hàm số tại ba điểm phân biệt?",
+   "o": [
+    "3",
+    "4",
+    "2",
+    "5"
+   ],
+   "a": 0,
+   "hint": "$k$ phải nằm giữa giá trị cực tiểu và giá trị cực đại.",
+   "steps": [
+    "Với $m=3$, hàm số đạt cực đại tại $x=2$, $y(2)=8-36+48-10=10$; đạt cực tiểu tại $x=4$, $y(4)=64-144+96-10=6$.",
+    "Đường thẳng $y=k$ cắt đồ thị tại ba điểm phân biệt khi $6\\lt k\\lt10$.",
+    "$k\\in\\{7;8;9\\}$, có 3 số. Chọn **A**."
+   ],
+   "alt": "Tại $k=6$ và $k=10$ đường thẳng chỉ có hai điểm chung với đồ thị, không lấy hai số này."
+  },
+  {
+   "id": "vact-dm-1-tn25",
    "t": "mc",
    "topic": "Hình học không gian",
    "dang": "HK1",
@@ -288,8 +675,8 @@
    "muc": 2,
    "thucTe": true,
    "nhom": [
-    11,
-    13
+    25,
+    27
    ],
    "chung": "Bạn Khánh làm một chiếc bánh ú giấy từ tờ giấy hình vuông $EFGH$ cạnh 12 cm. Gọi $I$, $K$ lần lượt là trung điểm của $FG$, $GH$. Khánh gấp giấy theo ba nét $EI$, $EK$, $IK$ để ba góc $F,G,H$ của tờ giấy chụm lại tại một điểm $S$, được khối tứ diện $SEIK$.",
    "chungFig": "<svg viewBox=\"0 0 235 225\" width=\"235\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35.0 25.0 L205.0 25.0 L205.0 195.0 L35.0 195.0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"35.0\" y1=\"25.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"35.0\" y1=\"25.0\" x2=\"120.0\" y2=\"195.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"205.0\" y1=\"110.0\" x2=\"120.0\" y2=\"195.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"24.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">E</text><text x=\"216.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">F</text><text x=\"216.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">G</text><text x=\"24.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">H</text><text x=\"217.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">I</text><text x=\"120.0\" y=\"213.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">K</text></svg>",
@@ -310,7 +697,7 @@
    "alt": "Khi gấp giấy, các góc và độ dài nằm trọn trong một mảnh thì không đổi."
   },
   {
-   "id": "vact-moi-1-tn12",
+   "id": "vact-dm-1-tn26",
    "t": "mc",
    "topic": "Hình học không gian",
    "dang": "HK4",
@@ -319,8 +706,8 @@
    "muc": 2,
    "thucTe": true,
    "nhom": [
-    11,
-    13
+    25,
+    27
    ],
    "chung": "Bạn Khánh làm một chiếc bánh ú giấy từ tờ giấy hình vuông $EFGH$ cạnh 12 cm. Gọi $I$, $K$ lần lượt là trung điểm của $FG$, $GH$. Khánh gấp giấy theo ba nét $EI$, $EK$, $IK$ để ba góc $F,G,H$ của tờ giấy chụm lại tại một điểm $S$, được khối tứ diện $SEIK$.",
    "chungFig": "<svg viewBox=\"0 0 235 225\" width=\"235\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35.0 25.0 L205.0 25.0 L205.0 195.0 L35.0 195.0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"35.0\" y1=\"25.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"35.0\" y1=\"25.0\" x2=\"120.0\" y2=\"195.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"205.0\" y1=\"110.0\" x2=\"120.0\" y2=\"195.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"24.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">E</text><text x=\"216.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">F</text><text x=\"216.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">G</text><text x=\"24.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">H</text><text x=\"217.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">I</text><text x=\"120.0\" y=\"213.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">K</text></svg>",
@@ -341,7 +728,7 @@
    "alt": "Hệ số của tứ diện có ba cạnh đôi một vuông góc là $\\dfrac16$, không phải $\\dfrac13$."
   },
   {
-   "id": "vact-moi-1-tn13",
+   "id": "vact-dm-1-tn27",
    "t": "mc",
    "topic": "Hình học không gian",
    "dang": "HK3",
@@ -350,8 +737,8 @@
    "muc": 3,
    "thucTe": true,
    "nhom": [
-    11,
-    13
+    25,
+    27
    ],
    "chung": "Bạn Khánh làm một chiếc bánh ú giấy từ tờ giấy hình vuông $EFGH$ cạnh 12 cm. Gọi $I$, $K$ lần lượt là trung điểm của $FG$, $GH$. Khánh gấp giấy theo ba nét $EI$, $EK$, $IK$ để ba góc $F,G,H$ của tờ giấy chụm lại tại một điểm $S$, được khối tứ diện $SEIK$.",
    "chungFig": "<svg viewBox=\"0 0 235 225\" width=\"235\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35.0 25.0 L205.0 25.0 L205.0 195.0 L35.0 195.0Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"35.0\" y1=\"25.0\" x2=\"205.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"35.0\" y1=\"25.0\" x2=\"120.0\" y2=\"195.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><line x1=\"205.0\" y1=\"110.0\" x2=\"120.0\" y2=\"195.0\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"24.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">E</text><text x=\"216.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">F</text><text x=\"216.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">G</text><text x=\"24.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">H</text><text x=\"217.0\" y=\"114.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">I</text><text x=\"120.0\" y=\"213.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">K</text></svg>",
@@ -372,7 +759,7 @@
    "alt": "Kiểm tra bằng công thức tam diện vuông: $\\dfrac1{d^2}=\\dfrac1{144}+\\dfrac1{36}+\\dfrac1{36}=\\dfrac1{16}$."
   },
   {
-   "id": "vact-moi-1-tn14",
+   "id": "vact-dm-1-tn28",
    "t": "mc",
    "topic": "Xác suất",
    "dang": "XS2",
@@ -381,8 +768,8 @@
    "muc": 2,
    "thucTe": true,
    "nhom": [
-    14,
-    16
+    28,
+    30
    ],
    "chung": "Một quân cờ đứng ở điểm 0 trên trục số. Mỗi lượt, người chơi tung một đồng xu cân đối và đồng chất: ra mặt ngửa thì quân cờ tiến sang phải 1 đơn vị, ra mặt sấp thì lùi sang trái 1 đơn vị.",
    "q": "Xác suất để sau 4 lượt quân cờ ở điểm 0 bằng",
@@ -401,7 +788,7 @@
    "alt": "Sau 4 lượt quân cờ có thể ở $-4;-2;0;2;4$ nhưng các vị trí này không đồng khả năng."
   },
   {
-   "id": "vact-moi-1-tn15",
+   "id": "vact-dm-1-tn29",
    "t": "mc",
    "topic": "Xác suất",
    "dang": "XS4",
@@ -410,8 +797,8 @@
    "muc": 3,
    "thucTe": true,
    "nhom": [
-    14,
-    16
+    28,
+    30
    ],
    "chung": "Một quân cờ đứng ở điểm 0 trên trục số. Mỗi lượt, người chơi tung một đồng xu cân đối và đồng chất: ra mặt ngửa thì quân cờ tiến sang phải 1 đơn vị, ra mặt sấp thì lùi sang trái 1 đơn vị.",
    "q": "Biết sau 4 lượt quân cờ ở điểm 0, xác suất để trong suốt 4 lượt quân cờ không lần nào đến điểm có toạ độ âm bằng",
@@ -431,7 +818,7 @@
    "alt": "Đã biết quân cờ về 0 nên không gian mẫu chỉ còn 6 dãy. $\\dfrac18$ là khi chia cho 16."
   },
   {
-   "id": "vact-moi-1-tn16",
+   "id": "vact-dm-1-tn30",
    "t": "mc",
    "topic": "Xác suất",
    "dang": "XS2",
@@ -440,8 +827,8 @@
    "muc": 3,
    "thucTe": true,
    "nhom": [
-    14,
-    16
+    28,
+    30
    ],
    "chung": "Một quân cờ đứng ở điểm 0 trên trục số. Mỗi lượt, người chơi tung một đồng xu cân đối và đồng chất: ra mặt ngửa thì quân cờ tiến sang phải 1 đơn vị, ra mặt sấp thì lùi sang trái 1 đơn vị.",
    "q": "Xác suất để quân cờ đến điểm 2 lần đầu tiên đúng ở lượt thứ 4 bằng",
