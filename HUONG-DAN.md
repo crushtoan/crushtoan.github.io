@@ -313,12 +313,14 @@ Trước khi vào thi, web báo luật. Rời trang lần 1 và lần 2 thì web
 Máy tính cầm tay của lớp thầy Minh Hoàng, chạy ngay trong web và chạy được khi mất mạng. Mở ở trang đầu, ở `/?muc=may-tinh`, hoặc bấm nút máy tính cạnh đồng hồ khi đang làm bài. Mở kiểu này không bị tính là rời trang thi.
 
 - Phím, menu, từng màn hình và thứ tự bấm làm theo Flexio Fx799VN để học sinh quen tay cả hai máy. Mã, hình, tên và vỏ máy đều tự làm; không đưa mã, ảnh hay logo của hãng lên web.
+- Vị trí phím xếp như Casio fx-580VN X theo ý thầy (OPTN, CALC bên trái, ∫, x bên phải, bốn phím tròn thẳng hàng), vì học sinh quen máy đó hơn. Tính năng và chữ trên phím vẫn theo Fx799VN.
 - `may-tinh/tinh.js` là phần tính, `may-tinh/may.js` là phím, menu và màn hình, `may-tinh/may.css` là vỏ máy. Sửa một trong ba tệp thì tăng `MAY_BAN` trong `index.html`.
 - 13 chế độ trong MENU: phép tính thường, số phức, hệ đếm, ma trận, vectơ, thống kê, số học (tập hợp, thừa số nguyên tố, ƯCLN, BCNN), bảng giá trị, phương trình và hệ, bất phương trình, đúng/sai, tỉ lệ thức, hình học. Tên và thứ tự ở `TEN_CHE`, việc mỗi chế độ làm ở `MO` trong `may.js`.
 - Câu hiện khi tắt máy (SHIFT AC) là câu của thầy, nằm trong `veMan` của `may.js`, hiện 4 giây rồi màn hình tắt.
+- SHIFT 5 mở hướng dẫn trong máy, thay cho tính năng lưu phím nhanh hai bên của máy mẫu (thầy bỏ). Nội dung ở `HDAN`, dòng chữ chạy tên lớp, địa chỉ, số điện thoại ở `LOP` trong `may.js`. Mỗi mục phải vừa 5 dòng màn hình.
 - Bảng phím ở `P` trong `may.js`: mỗi dòng là chữ trên phím, chữ SHIFT, chữ ALPHA rồi việc phải làm.
 - Chữ trên màn hình toàn tiếng Việt, không có mục chọn ngôn ngữ. Tên hàm trong mã giữ như máy mẫu (`PointA`, `Det(`…), chỗ đổi sang tiếng Việt là bảng `VIET` trong `may.js`. Chữ in trên phím giữ như máy thật để học sinh nhận ra phím.
-- Vỏ máy xanh dương pastel, phím cam đào là kiểu riêng; đừng chỉnh lại cho giống vỏ máy của hãng. Màu ở đầu `may.css`.
+- Vỏ máy xanh dương pastel, phím cam đào, viền phím vàng champagne là kiểu riêng; đừng chỉnh lại cho giống vỏ máy của hãng. Màu ở đầu `may.css`.
 - Khác máy thật: chạm được vào màn hình để chọn, và gõ được bằng bàn phím máy tính.
 - Chữ trên màn hình là IBM Plex Mono (giấy phép OFL). Thêm hay bớt tệp trong `may-tinh/` thì sửa `ASSETS` và tăng `VERSION` trong `sw.js`.
 - Cài đặt, biến nhớ và các phép tính gần đây nằm trên máy của em (`localStorage`, tên `mh10b` và `mh10bdl`).
