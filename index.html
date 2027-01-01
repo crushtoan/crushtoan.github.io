@@ -2060,13 +2060,14 @@ function moTu(e, h){
   lastRes = {e, h, topics:{}}; ghiMan({v:'tl', id:e.id, at:h.at}); go('result');
   const tenY = y => y==='Hình'?'Hình vẽ':y==='chung'?'':`Ý ${y}`;
   const luuY = g => (g.luuY||[]).length?`<p class="small" style="margin:10px 0 4px"><b>Lưu ý để không mất điểm</b></p><ul class="small" style="margin:0 0 10px;padding-left:20px">${g.luuY.map(t=>`<li>${t}</li>`).join('')}</ul>`:'';
+  const gc = ds => ds?`<p class="small muted ghichude"><b>Ghi chú của web, không có trong đề:</b> ${ds.join(' ')}</p>`:'';   // ghiChuSau nhắc tới đáp án nên chỉ hiện ở đây, không hiện lúc làm bài
   const tn = (c,k) => { const q = bai.kq[k]; return `<div class="card cham"><div class="row"><div class="nm" style="flex:1">${c.ten} <span class="meta">đúng ${q.buoc.filter(x=>x.dung).length}/${c.tn.length} câu</span></div><b class="dcau">${fmt(diemKq(q))}/${fmt(c.diem)}</b></div>
     <p class="small muted" style="margin:6px 0 4px">Bấm vào từng câu để xem đáp án và lời giải.</p>
-    ${c.tn.map((x,n)=>`<details class="tnx ${q.buoc[n].dung?'ok':q.buoc[n].d>0?'nua':'no'}" data-tnx="${k}.${n}"><summary>${tenTN(c,x)} <b>${q.buoc[n].dung?'✓':'✗'} ${fmt(q.buoc[n].d)}/${fmt(x.d)}</b></summary></details>`).join('')}${c.ghiChu?`<p class="small muted ghichude"><b>Ghi chú của web, không có trong đề:</b> ${c.ghiChu.join(' ')}</p>`:''}${luuY(c.giai)}${nutBao(e,k+1)}</div>`; };
+    ${c.tn.map((x,n)=>`<details class="tnx ${q.buoc[n].dung?'ok':q.buoc[n].d>0?'nua':'no'}" data-tnx="${k}.${n}"><summary>${tenTN(c,x)} <b>${q.buoc[n].dung?'✓':'✗'} ${fmt(q.buoc[n].d)}/${fmt(x.d)}</b></summary></details>`).join('')}${gc(c.ghiChu)}${gc(c.ghiChuSau)}${luuY(c.giai)}${nutBao(e,k+1)}</div>`; };
   const tl = (q,i) => { const c = e.cau[q.k0]; return `<div class="tl" id="tl${i}"><div class="nm">${tenPhan(c,q.k0)} <span class="meta">(${diemGhi(c,c.diem)})</span></div><div class="caude">${deCau(c)}</div>
     <details><summary>Mở lời giải và tự chấm <span class="tag" style="display:inline-block" data-tlc="${i}"></span></summary>
       ${q.y.map((y,m)=>`<div class="tly">${tenY(y.nhan)?`<b>${tenY(y.nhan)}</b>`:''}${oCham(y).map((o,n)=>{ const id = `${i}.${m}.${n}`; return `<label class="tlo"><span class="tld"><input type="checkbox" data-tl="${id}" data-d="${o.d}" ${da.has(id)?'checked':''}><b>${fmt(o.d)}đ</b></span><span class="tlb">${o.b.join('')}</span></label>`; }).join('')}</div>`).join('')}
-      ${luuY(c.giai)}<button class="btn ghost block" data-tlall="${i}"></button></details>${nutBao(e,q.k0+1)}</div>`; };
+      ${gc(c.ghiChuSau)}${luuY(c.giai)}<button class="btn ghost block" data-tlall="${i}"></button></details>${nutBao(e,q.k0+1)}</div>`; };
   const ph = co ? Math.max(1, Math.round(lam.u/60)) : 0;
   $('#v-result').innerHTML = `<div class="detl" id="tucham">
   <div class="card res-hero"><div class="meta">${e.title}${co&&lam.t>1?` · Rời trang ${lam.t} lần, đã tự nộp`:''}<br>Nộp lúc ${lucNop(h)}${ph?` · ${ph} phút`:''}</div><div id="diemBai" role="status"></div>

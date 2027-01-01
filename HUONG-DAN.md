@@ -203,7 +203,7 @@ Nằm ở **Kỳ thi → Kiểm tra → Toán 9**. Cả đề hiện trên một
 
 - **Thang điểm**: dòng nhỏ dưới tên đề ghi "Thang điểm của trường" hoặc "Thang điểm web đề xuất", lúc làm bài và lúc xem kết quả có câu nói rõ hơn (khoá `ghi` trong tệp đề).
 - **Một tệp cho mỗi đề**: đề, đáp án, lời giải, điểm từng bước nằm chung trong `de/<mã>.json`, khoá `giai` của từng câu. Các khoá còn lại giống đề vào 10 (xem mục trên). Khác ở chỗ câu đúng sai được có 1, 2 hoặc 4 ý (`thang` có số ý + 1 số), và câu trả lời ngắn có `chu: true` thì nhận chữ như "IAD", "10π cm²", không phân biệt hoa thường, dấu cách, đơn vị.
-- **Phần đề giữ nguyên văn**, lời của người soạn chỉ để ở `ghiChu`.
+- **Phần đề giữ nguyên văn**, lời của người soạn chỉ để ở `ghiChu`. Ghi chú nào nhắc tới đáp án thì để ở `ghiChuSau` hoặc cuối lời giải của câu, để học sinh chỉ thấy sau khi nộp; lệnh nhập đề tự tách.
 - **Thêm đề mới**: `node scripts/nhap-ts10.mjs <thư mục> --toan9` để kiểm, thêm `--chep` để chép, `--chi=mã1,mã2` nếu chỉ lấy vài đề. Dán dòng in ra vào danh sách Toán 9 trong `index.html` và vào `ASSETS` trong `sw.js`, rồi tăng `VERSION`.
 
 ## Thẻ phương pháp cho Crush

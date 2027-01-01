@@ -22,6 +22,7 @@ const CAM = [[/[⇒⇔→←↔∀∃∧∨]|\\(?:Long)?(?:Left|Right|left|right
   [/\\(?:vec|overrightarrow|lim|int|log|ln|sum|binom)\b|\\begin\{(?:cases|aligned|array)\}\s*\\left\[/, 'kí hiệu cấp 3'],
   [/đạo hàm|vectơ|vec tơ|định lí côsin|định lí cosin|định lí sin(?![a-z])|tam thức|tổ hợp chập|chỉnh hợp|tích phân/i, 'kiến thức cấp 3']];
 let hong = 0;
+const LO_DAP_AN = /đáp án|chọn [A-D]\b|kết quả|khẳng định đúng|khẳng định sai|lời giải ở đây|hướng dẫn chấm/i;
 function xuatT9(ma, de, ch, tt, hinh, n, soTN, loi, nhac) {
   const nam = de.nam.replace('-', '–'), cuaTruong = tt.nguonBarem === 'Trường', tl = de.cau.filter(c => c.loai !== 'tn').reduce((t, c) => t + c.diem, 0);
   if (!/^\d{4}–\d{4}$/.test(nam) || tt.truong !== de.truong || !['Trường', 'Đề xuất'].includes(tt.nguonBarem)) loi.push('tên trường, năm học hoặc nguonBarem lạ');
@@ -31,6 +32,13 @@ function xuatT9(ma, de, ch, tt, hinh, n, soTN, loi, nhac) {
   console.log(` ['${ma}', '${de.truong}', '${nam}', '${tt.maDe || ''}', ${n}, ${tl}, ${cuaTruong ? 1 : 0}],\n  '/de/${ma}.json',`);
   if (!chep) return;
   const cau = de.cau.map((c, k) => { const g = ch.cau[k];
+    // Ghi chú nhắc tới đáp án hay lời giải chỉ được hiện sau khi nộp: câu trắc nghiệm thì nối vào lời giải của câu đó, còn lại để ở ghiChuSau
+    const lo = (c.ghiChu || []).filter(x => LO_DAP_AN.test(x));
+    if (lo.length) {
+      c = { ...c, ghiChu: c.ghiChu.filter(x => !lo.includes(x)) }; if (!c.ghiChu.length) delete c.ghiChu;
+      const sau = lo.filter(x => { const i = c.loai === 'tn' ? c.tn.findIndex(q => String(q.so) === (/câu (\w+)/i.exec(x) || [])[1]) : -1; if (i < 0) return true; g.buoc[i].nd.push('<i>Lưu ý:</i> ' + x[0].toLowerCase() + x.slice(1)); return false; });
+      if (sau.length) c.ghiChuSau = sau;
+    }
     return { ...c, ...(c.loai === 'tn' ? { tn: c.tn.map((q, i) => q.kieu === 'ngan' && Number.isNaN(soThat(g.buoc[i].dap)) ? { ...q, chu: true } : q) } : {}), giai: { buoc: g.buoc, luuY: g.luuY } }; });
   writeFileSync(join(goc, 'de', ma + '.json'), JSON.stringify({ id: ma, truong: de.truong, nam: de.nam, min: de.min, ghi: de.ghi, nguonDe: ch.nguonDe, cau }, null, 1) + '\n');
   for (const h of hinh) copyFileSync(join(nguon, 'de/hinh', h), join(goc, 'de/hinh', h));
