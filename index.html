@@ -815,6 +815,15 @@ const deHoacGo = id => EXAMS.find(x=>x.id===id) || DE_GO[id];
  ['hsa-dm-1','hsa','#b45309','HSA – Dạng mới, đề số 1','Toán học và xử lí số liệu, 50 câu, 75 phút',75,50],
  ['vact-dm-1','vact','#be123c','V-ACT – Dạng mới, đề số 1','Phần Toán học, 30 câu, 40 phút',40,30]
 ].forEach(([id,kind,color,title,sub,min,n])=>EXAMS.push({id, kind, grade:12, ki:2, color, title, sub, min, n, file:`/de/${id}.json`, qs:[]}));
+/* Đề mới mỗi thứ 6 trong tháng 1/2027: mỗi tuần 5 đề TSA, 5 đề HSA, 5 đề V-ACT tự soạn, mã đề là <kì>-t<tuần>-<số>.
+   Thêm tuần mới: ghi số tuần vào đầu TUAN_DGNL, chép 15 tệp vào de/, ghi 15 đường dẫn vào ASSETS trong sw.js. */
+const TUAN_DGNL = [1];
+for(const t of TUAN_DGNL) for(const [kind,color,ten,sub,min,n] of [
+ ['tsa','#7c3aed','TSA','Tư duy Toán học, 40 câu, 60 phút',60,40],
+ ['hsa','#b45309','HSA','Toán học và xử lí số liệu, 50 câu, 75 phút',75,50],
+ ['vact','#be123c','V-ACT','Phần Toán học, 30 câu, 40 phút',40,30]
+]) for(let i=1;i<=5;i++) EXAMS.push({id:`${kind}-t${t}-${i}`, kind, grade:12, ki:2, color, title:`${ten} – Đề tuần ${t}, số ${i}`, sub, min, n, file:`/de/${kind}-t${t}-${i}.json`, qs:[]});
+const deTuan = kind => TUAN_DGNL.flatMap(t=>[1,2,3,4,5].map(i=>({exam:`${kind}-t${t}-${i}`})));
 /* Đề giữa kì, cuối kì Toán 9 chính thức: bày cả đề trên một trang như đề vào 10, nhưng tự luận do học sinh tự chấm theo thang điểm (tu:1), không nộp ảnh, không tốn lượt AI.
    Thêm đề: node scripts/nhap-ts10.mjs <thư mục> --toan9 --chep, rồi dán dòng in ra vào đây.
    [mã, trường, năm học, mã đề, số câu kể cả tự luận, điểm tự luận, 1 nếu thang điểm là của trường, 0 nếu web đề xuất] */
@@ -1174,9 +1183,9 @@ const CATS = [
    {t:'Luyện theo chuyên đề', s:'Ôn từng phần hay gặp trong đề thi', items:[{t:'Ứng dụng đạo hàm, khảo sát hàm số'},{t:'Nguyên hàm – tích phân'},{t:'Hình học Oxyz'},{t:'Xác suất – thống kê'}]}
  ]},
  {k:'dgnl', icon:'🧠', t:'Thi ĐGNL', s:'Luyện đề Đánh giá năng lực', subs:[
-   {t:'HSA – ĐHQG Hà Nội', s:'Phần Toán học và xử lí số liệu', items:[...[1,2,3,4,5].map(k=>({exam:`hsa-de${k}`})),{exam:'hsa-dm-1'}]},
-   {t:'V-ACT – ĐHQG TP.HCM', s:'Phần Toán học', items:[...[1,2,3,4,5,6].map(k=>({exam:`vact${k}`})),{exam:'vact-dm-1'}]},
-   {t:'TSA – ĐH Bách khoa Hà Nội', s:'Đánh giá tư duy, phần Toán', items:[...[1,2,3,4,5].map(k=>({exam:`tsa${k}`})),{exam:'tsa-dm-1'}]}
+   {t:'HSA – ĐHQG Hà Nội', s:'Phần Toán học và xử lí số liệu', items:[...[1,2,3,4,5].map(k=>({exam:`hsa-de${k}`})),{exam:'hsa-dm-1'},...deTuan('hsa')]},
+   {t:'V-ACT – ĐHQG TP.HCM', s:'Phần Toán học', items:[...[1,2,3,4,5,6].map(k=>({exam:`vact${k}`})),{exam:'vact-dm-1'},...deTuan('vact')]},
+   {t:'TSA – ĐH Bách khoa Hà Nội', s:'Đánh giá tư duy, phần Toán', items:[...[1,2,3,4,5].map(k=>({exam:`tsa${k}`})),{exam:'tsa-dm-1'},...deTuan('tsa')]}
  ]},
  {k:'ts10', icon:'💡', t:'Tuyển sinh 10', s:'Luyện đề tuyển sinh lớp 10', subs:[
    {t:'Đà Nẵng', s:'Em lấy giấy ra trình bày tự luận như thi thật, rồi chụp ảnh lại nộp cho hệ thống chấm tự động nhé', items:[{exam:'ts10-dn-2627'},{exam:'ts10-dn-2526'}]},

@@ -1,0 +1,995 @@
+{
+ "id": "tsa-t1-2",
+ "kind": "tsa",
+ "grade": 12,
+ "ki": 2,
+ "color": "#7c3aed",
+ "title": "TSA – Đề tuần 1, số 2",
+ "sub": "Tư duy Toán học, 40 câu, 60 phút",
+ "min": 60,
+ "n": 40,
+ "qs": [
+  {
+   "id": "tsa-t1-2-keo1",
+   "t": "dd",
+   "topic": "Hình học không gian",
+   "dang": "QHS",
+   "tenDang": "Đếm đỉnh, cạnh, mặt của một khối đa diện",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Một hình chóp có đáy là đa giác 9 cạnh và một hình lăng trụ có đáy là đa giác 7 cạnh. Kéo thả số thích hợp vào mỗi chỗ trống.",
+   "b": "Hình chóp có [[1]] cạnh và [[2]] mặt. Hình lăng trụ có [[3]] cạnh.",
+   "tok": [
+    "9",
+    "10",
+    "18",
+    "14",
+    "27",
+    "21",
+    "16"
+   ],
+   "a": [
+    2,
+    1,
+    5
+   ],
+   "hint": "Đếm riêng cạnh đáy và cạnh bên.",
+   "steps": [
+    "Hình chóp có 9 cạnh đáy và 9 cạnh bên, tất cả 18 cạnh; có 9 mặt bên và 1 mặt đáy, tất cả 10 mặt.",
+    "Hình lăng trụ có 7 cạnh ở mỗi đáy và 7 cạnh bên: $3\\cdot7=21$ cạnh."
+   ],
+   "alt": "Hình chóp đáy $n$ cạnh: $2n$ cạnh, $n+1$ mặt. Lăng trụ đáy $n$ cạnh: $3n$ cạnh, $n+2$ mặt."
+  },
+  {
+   "id": "tsa-t1-2-tn1",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS",
+   "tenDang": "Số lần ngửa bằng số lần sấp",
+   "mang": "Xác suất – Thống kê",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tung một đồng xu cân đối và đồng chất 6 lần. Xác suất để số lần xuất hiện mặt ngửa bằng số lần xuất hiện mặt sấp là",
+   "o": [
+    "$\\dfrac1{64}$",
+    "$\\dfrac{5}{32}$",
+    "$\\dfrac5{16}$",
+    "$\\dfrac12$"
+   ],
+   "a": 2,
+   "hint": "Phải có đúng 3 lần ngửa.",
+   "steps": [
+    "Số dãy kết quả: $2^6=64$.",
+    "Số dãy có đúng 3 lần ngửa: $C_6^3=20$.",
+    "Xác suất: $\\dfrac{20}{64}=\\dfrac5{16}$. Chọn **C**."
+   ],
+   "alt": "Nhiều bạn đoán $\\dfrac12$. Thật ra càng tung nhiều lần, xác suất hai mặt xuất hiện đúng bằng nhau càng nhỏ."
+  },
+  {
+   "id": "tsa-t1-2-tln1",
+   "t": "sa",
+   "topic": "Mũ – logarit",
+   "dang": "ML1",
+   "tenDang": "Tích dây chuyền các logarit",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Giá trị của tích $\\log_34\\cdot\\log_45\\cdot\\log_56\\cdots\\log_{80}81$ bằng bao nhiêu?",
+   "a": 4,
+   "hint": "Dùng $\\log_ab\\cdot\\log_bc=\\log_ac$ nhiều lần.",
+   "steps": [
+    "$\\log_34\\cdot\\log_45=\\log_35$, nhân tiếp $\\log_56$ được $\\log_36$, cứ thế đến cuối.",
+    "Tích bằng $\\log_381=4$. Đáp án: **4**."
+   ],
+   "alt": "Viết mỗi thừa số thành $\\dfrac{\\ln(k+1)}{\\ln k}$ thì tử của phân số trước triệt tiêu với mẫu của phân số sau."
+  },
+  {
+   "id": "tsa-t1-2-tn2",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "NH",
+   "tenDang": "Nguyên hàm của bình phương sin nhờ hạ bậc",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Họ nguyên hàm của hàm số $f(x)=2\\sin^2x$ là",
+   "o": [
+    "$\\dfrac23\\sin^3x+C$",
+    "$x+\\dfrac12\\sin2x+C$",
+    "$x-\\sin2x+C$",
+    "$x-\\dfrac12\\sin2x+C$"
+   ],
+   "a": 3,
+   "hint": "Viết $2\\sin^2x=1-\\cos2x$.",
+   "steps": [
+    "$\\displaystyle\\int2\\sin^2x\\,dx=\\int(1-\\cos2x)\\,dx$.",
+    "$=x-\\dfrac12\\sin2x+C$. Chọn **D**."
+   ],
+   "alt": "Không có công thức luỹ thừa cho $\\sin^2x$. Đạo hàm của $\\dfrac23\\sin^3x$ là $2\\sin^2x\\cos x$, thừa $\\cos x$."
+  },
+  {
+   "id": "tsa-t1-2-tln2",
+   "t": "sa",
+   "topic": "Số học – tỉ lệ",
+   "dang": "SO",
+   "tenDang": "Đổi một số từ hệ nhị phân sang hệ thập phân",
+   "mang": "Số học",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Trong máy tính, mỗi số được lưu bằng các chữ số 0 và 1. Dãy $a_5a_4a_3a_2a_1a_0$ biểu diễn số $a_5\\cdot2^5+a_4\\cdot2^4+\\dots+a_1\\cdot2+a_0$. Dãy $101101$ biểu diễn số nào?",
+   "a": 45,
+   "hint": "Viết luỹ thừa của 2 tương ứng dưới từng chữ số, tính từ phải sang trái.",
+   "steps": [
+    "$101101$ ứng với $2^5+2^3+2^2+2^0$.",
+    "$32+8+4+1=45$. Đáp án: **45**."
+   ],
+   "alt": "Chữ số ngoài cùng bên phải ứng với $2^0=1$, nên số có tận cùng là 1 luôn là số lẻ."
+  },
+  {
+   "id": "tsa-t1-2-tn3",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "OX",
+   "tenDang": "Trọng tâm của tứ diện",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, cho tứ diện $ABCD$ có $A(1;2;0)$, $B(-2;1;4)$, $C(3;0;5)$ và trọng tâm $G(1;-1;2)$. Toạ độ của điểm $D$ là",
+   "o": [
+    "$(2;-7;-1)$",
+    "$(1;-6;-3)$",
+    "$(-2;7;1)$",
+    "$(2;-7;1)$"
+   ],
+   "a": 0,
+   "hint": "$\\overrightarrow{OG}=\\dfrac14(\\overrightarrow{OA}+\\overrightarrow{OB}+\\overrightarrow{OC}+\\overrightarrow{OD})$.",
+   "steps": [
+    "$D=4G-A-B-C$.",
+    "$x_D=4-1+2-3=2$; $y_D=-4-2-1-0=-7$; $z_D=8-0-4-5=-1$. Chọn **A**."
+   ],
+   "alt": "Trọng tâm tứ diện chia cho 4, không phải 3. Nhân 3 sẽ ra $(1;-6;-3)$."
+  },
+  {
+   "id": "tsa-t1-2-tn4",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "CS",
+   "tenDang": "Số hạt thóc trên các ô bàn cờ",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Trên bàn cờ 64 ô, người ta đặt 1 hạt thóc ở ô thứ nhất, 2 hạt ở ô thứ hai, 4 hạt ở ô thứ ba, cứ thế ô sau gấp đôi ô trước. Tổng số hạt thóc ở 32 ô đầu tiên so với số hạt thóc ở riêng ô thứ 33 thì",
+   "o": [
+    "bằng nhau",
+    "ít hơn 1 hạt",
+    "nhiều hơn 1 hạt",
+    "bằng một nửa"
+   ],
+   "a": 1,
+   "hint": "Tính tổng cấp số nhân có số hạng đầu 1, công bội 2.",
+   "steps": [
+    "Tổng 32 ô đầu: $\\dfrac{2^{32}-1}{2-1}=2^{32}-1$.",
+    "Ô thứ 33 có $2^{32}$ hạt.",
+    "Vậy tổng 32 ô đầu ít hơn 1 hạt. Chọn **B**."
+   ],
+   "alt": "Thử với ít ô: $1+2+4=7$, còn ô thứ tư có 8 hạt."
+  },
+  {
+   "id": "tsa-t1-2-tln3",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "MP",
+   "tenDang": "Góc giữa đường thẳng và mặt phẳng trong hệ toạ độ",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, góc giữa đường thẳng $d:\\dfrac{x-1}2=\\dfrac{y+3}1=\\dfrac{z}{1}$ và mặt phẳng $(P):x+2y-z+5=0$ bằng bao nhiêu độ?",
+   "a": 30,
+   "hint": "$\\sin\\varphi=\\dfrac{|\\vec u\\cdot\\vec n|}{|\\vec u|\\cdot|\\vec n|}$.",
+   "steps": [
+    "$\\vec u=(2;1;1)$, $\\vec n=(1;2;-1)$.",
+    "$\\sin\\varphi=\\dfrac{|2+2-1|}{\\sqrt6\\cdot\\sqrt6}=\\dfrac12$ nên $\\varphi=30^\\circ$. Đáp án: **30**."
+   ],
+   "alt": "Dùng côsin thay cho sin sẽ ra $60^\\circ$, đó là góc giữa $d$ và pháp tuyến của $(P)$."
+  },
+  {
+   "id": "tsa-t1-2-tn5",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "TK",
+   "tenDang": "Phát hiện giá trị ngoại lệ trong mẫu số liệu",
+   "mang": "Xác suất – Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Số tin nhắn một bạn gửi trong 11 ngày được sắp xếp như sau: 3; 12; 13; 14; 15; 16; 17; 18; 20; 21; 35. Một giá trị gọi là ngoại lệ nếu nhỏ hơn $Q_1-1{,}5\\Delta_Q$ hoặc lớn hơn $Q_3+1{,}5\\Delta_Q$. Các giá trị ngoại lệ của mẫu số liệu là",
+   "o": [
+    "chỉ có 3",
+    "không có giá trị nào",
+    "chỉ có 35",
+    "3 và 35"
+   ],
+   "a": 2,
+   "hint": "Tìm $Q_1$, $Q_3$ trước. Với 11 số, trung vị là số thứ 6.",
+   "steps": [
+    "$Q_1$ là số thứ 3: $Q_1=13$; $Q_3$ là số thứ 9: $Q_3=20$; $\\Delta_Q=7$.",
+    "$Q_1-1{,}5\\cdot7=2{,}5$; $Q_3+1{,}5\\cdot7=30{,}5$.",
+    "$3\\gt2{,}5$ nên không phải ngoại lệ; $35\\gt30{,}5$ là ngoại lệ. Chọn **C**."
+   ],
+   "alt": "Số 3 trông rất khác các số còn lại nhưng vẫn nằm trong khoảng cho phép. Phải tính, không đoán bằng mắt."
+  },
+  {
+   "id": "tsa-t1-2-nhieu1",
+   "t": "ms",
+   "topic": "Số học – tỉ lệ",
+   "dang": "CH",
+   "tenDang": "Tính chia hết của biểu thức với mọi số tự nhiên",
+   "mang": "Số học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Những khẳng định nào sau đây đúng với mọi số nguyên dương $n$?",
+   "o": [
+    "$n^3-n$ chia hết cho 6",
+    "$4^n-1$ chia hết cho 3",
+    "$n^2+n+41$ là số nguyên tố",
+    "$n^2+n+1$ là số lẻ"
+   ],
+   "a": [
+    0,
+    1,
+    3
+   ],
+   "why": [
+    "$n^3-n=(n-1)n(n+1)$ là tích ba số nguyên liên tiếp nên chia hết cho cả 2 và 3.",
+    "4 chia 3 dư 1 nên $4^n$ chia 3 dư 1.",
+    "Với $n=40$: $40\\cdot41+41=41^2$ không là số nguyên tố.",
+    "$n(n+1)$ luôn chẵn nên $n^2+n+1$ luôn lẻ."
+   ],
+   "hint": "Phân tích thành tích các số liên tiếp, hoặc tìm một giá trị $n$ làm khẳng định sai.",
+   "alt": "Thử vài giá trị nhỏ thấy đúng chưa phải là chứng minh. $n^2+n+41$ cho số nguyên tố với mọi $n$ từ 1 đến 39 rồi mới sai."
+  },
+  {
+   "id": "tsa-t1-2-ds1",
+   "t": "tf",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "TU",
+   "tenDang": "Nồng độ thuốc trong máu theo thời gian",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Sau khi tiêm, nồng độ một loại thuốc trong máu của bệnh nhân sau $t$ giờ là $C(t)=\\dfrac{6t}{t^2+4}$ (mg/lít), $t\\ge0$.",
+   "s": [
+    {
+     "x": "Sau 1 giờ, nồng độ thuốc là 1,2 mg/lít.",
+     "a": true,
+     "why": "$C(1)=\\dfrac65=1{,}2$."
+    },
+    {
+     "x": "Nồng độ thuốc cao nhất sau khi tiêm 2 giờ.",
+     "a": true,
+     "why": "$C^\\prime(t)=\\dfrac{6(4-t^2)}{(t^2+4)^2}=0$ khi $t=2$, đạo hàm đổi dấu từ dương sang âm."
+    },
+    {
+     "x": "Khoảng thời gian nồng độ thuốc không dưới 1,2 mg/lít kéo dài đúng 4 giờ.",
+     "a": false,
+     "why": "$\\dfrac{6t}{t^2+4}\\ge1{,}2\\iff t^2-5t+4\\le0\\iff1\\le t\\le4$, kéo dài 3 giờ."
+    }
+   ],
+   "hint": "Tính đạo hàm của phân thức, rồi giải bất phương trình cho ý cuối.",
+   "alt": "Ý cuối hỏi độ dài khoảng thời gian, không phải thời điểm kết thúc."
+  },
+  {
+   "id": "tsa-t1-2-tn6",
+   "t": "mc",
+   "topic": "Đại số tổng hợp",
+   "dang": "BD",
+   "tenDang": "Cực trị của biểu thức bậc nhất trên một đường tròn",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho các số thực $x,y$ thoả mãn $x^2+y^2-2x-4y=20$. Giá trị lớn nhất của $P=3x+4y$ bằng",
+   "o": [
+    "25",
+    "61",
+    "11",
+    "36"
+   ],
+   "a": 3,
+   "hint": "Viết điều kiện thành phương trình đường tròn rồi cho đường thẳng $3x+4y=P$ có điểm chung với nó.",
+   "steps": [
+    "$(x-1)^2+(y-2)^2=25$: đường tròn tâm $I(1;2)$, bán kính 5.",
+    "Đường thẳng $3x+4y-P=0$ có điểm chung với đường tròn khi $\\dfrac{|11-P|}5\\le5\\iff-14\\le P\\le36$.",
+    "Giá trị lớn nhất là 36. Chọn **D**."
+   ],
+   "alt": "Cách khác: $P=3(x-1)+4(y-2)+11\\le\\sqrt{3^2+4^2}\\cdot5+11=36$."
+  },
+  {
+   "id": "tsa-t1-2-tn7",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "TT",
+   "tenDang": "Khối tám mặt đều có đỉnh là tâm các mặt hình lập phương",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình lập phương có thể tích bằng 48. Khối đa diện có 6 đỉnh là tâm của 6 mặt hình lập phương có thể tích bằng",
+   "o": [
+    "16",
+    "12",
+    "8",
+    "24"
+   ],
+   "a": 2,
+   "hint": "Khối đa diện gồm hai khối chóp tứ giác đều chung đáy.",
+   "steps": [
+    "Gọi cạnh hình lập phương là $a$, $a^3=48$. Đáy chung là hình vuông có đường chéo $a$, diện tích $\\dfrac{a^2}2$.",
+    "Mỗi khối chóp cao $\\dfrac a2$.",
+    "$V=2\\cdot\\dfrac13\\cdot\\dfrac{a^2}2\\cdot\\dfrac a2=\\dfrac{a^3}6=8$. Chọn **C**."
+   ],
+   "alt": "Tỉ số $\\dfrac16$ không phụ thuộc cạnh, nhớ được thì tính ngay."
+  },
+  {
+   "id": "tsa-t1-2-tln4",
+   "t": "sa",
+   "topic": "Giới hạn",
+   "dang": "GH",
+   "tenDang": "Giới hạn chứa một hàm số chưa biết",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ xác định trên $\\mathbb R$ thoả mãn $\\lim\\limits_{x\\to1}\\dfrac{f(x)-8}{x-1}=12$. Giá trị của $\\lim\\limits_{x\\to1}\\dfrac{\\sqrt[3]{f(x)}-2}{x^2-1}$ bằng bao nhiêu?",
+   "a": 0.5,
+   "hint": "Từ giả thiết suy ra $f(x)\\to8$. Nhân lượng liên hợp của căn bậc ba.",
+   "steps": [
+    "Mẫu dần tới 0 mà giới hạn hữu hạn nên $\\lim\\limits_{x\\to1}f(x)=8$.",
+    "$\\dfrac{\\sqrt[3]{f}-2}{x^2-1}=\\dfrac{f-8}{x-1}\\cdot\\dfrac1{(x+1)\\left(\\sqrt[3]{f^2}+2\\sqrt[3]f+4\\right)}$.",
+    "Giới hạn bằng $12\\cdot\\dfrac1{2\\cdot12}=\\dfrac12$. Đáp án: **0,5**."
+   ],
+   "alt": "Chọn hàm cho nhanh: $f(x)=12x-4$ thoả giả thiết, thay vào rồi bấm máy với $x$ gần 1."
+  },
+  {
+   "id": "tsa-t1-2-keo2",
+   "t": "dd",
+   "topic": "Lượng giác",
+   "dang": "LG3",
+   "tenDang": "Số giờ có ánh sáng mặt trời trong năm",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Số giờ có ánh sáng mặt trời của một thành phố vào ngày thứ $t$ trong năm (năm có 365 ngày) được mô hình hoá bởi $d(t)=3\\sin\\left[\\dfrac\\pi{182}(t-80)\\right]+12$ với $1\\le t\\le365$. Kéo thả số thích hợp vào mỗi chỗ trống.",
+   "b": "Ngày dài nhất có [[1]] giờ có ánh sáng, đó là ngày thứ [[2]] trong năm. Ngày có ít giờ ánh sáng nhất là ngày thứ [[3]] trong năm.",
+   "tok": [
+    "15",
+    "171",
+    "262",
+    "91",
+    "353",
+    "9",
+    "12"
+   ],
+   "a": [
+    0,
+    1,
+    4
+   ],
+   "hint": "Hàm sin đạt giá trị lớn nhất bằng 1, nhỏ nhất bằng $-1$.",
+   "steps": [
+    "$d(t)\\le3+12=15$.",
+    "Dấu bằng khi $\\dfrac\\pi{182}(t-80)=\\dfrac\\pi2+k2\\pi\\iff t=171+364k$, trong năm chỉ có $t=171$.",
+    "$d(t)$ nhỏ nhất khi $\\dfrac\\pi{182}(t-80)=-\\dfrac\\pi2+k2\\pi\\iff t=-11+364k$, lấy $k=1$ được $t=353$."
+   ],
+   "alt": "Ngày dài nhất và ngày ngắn nhất cách nhau nửa chu kì, tức 182 ngày: $171+182=353$."
+  },
+  {
+   "id": "tsa-t1-2-tln5",
+   "t": "sa",
+   "topic": "Hình học không gian",
+   "dang": "KC",
+   "tenDang": "Khoảng cách giữa hai mặt phẳng song song trong hình lập phương",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình lập phương $ABCD.A^\\prime B^\\prime C^\\prime D^\\prime$ có đường chéo $AC^\\prime=12$. Khoảng cách giữa hai mặt phẳng $(A^\\prime BD)$ và $(CB^\\prime D^\\prime)$ bằng bao nhiêu?",
+   "a": 4,
+   "hint": "Hai mặt phẳng này cùng vuông góc với đường chéo $AC^\\prime$ và chia nó theo tỉ lệ đặc biệt.",
+   "steps": [
+    "$AC^\\prime\\perp(A^\\prime BD)$ và $AC^\\prime\\perp(CB^\\prime D^\\prime)$.",
+    "$AC^\\prime$ cắt hai mặt phẳng tại trọng tâm của hai tam giác, chia $AC^\\prime$ thành ba đoạn bằng nhau.",
+    "Khoảng cách bằng $\\dfrac{12}3=4$. Đáp án: **4**."
+   ],
+   "alt": "Kiểm tra bằng toạ độ cạnh 1: $(A^\\prime BD):x+y+z=1$, $(CB^\\prime D^\\prime):x+y+z=2$, khoảng cách $\\dfrac1{\\sqrt3}=\\dfrac{AC^\\prime}3$."
+  },
+  {
+   "id": "tsa-t1-2-tn8",
+   "t": "mc",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "DH",
+   "tenDang": "Đạo hàm hàm hợp khi chỉ biết bảng giá trị",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hai hàm số $f(x)$, $g(x)$ có đạo hàm trên $\\mathbb R$ với $f(3)=4$, $f^\\prime(3)=-2$, $f^\\prime(1)=5$, $g(1)=3$, $g^\\prime(1)=6$. Đặt $h(x)=f(g(x))$. Giá trị $h^\\prime(1)$ bằng",
+   "o": [
+    "$-12$",
+    "24",
+    "$-2$",
+    "30"
+   ],
+   "a": 0,
+   "hint": "$h^\\prime(x)=f^\\prime(g(x))\\cdot g^\\prime(x)$.",
+   "steps": [
+    "$h^\\prime(1)=f^\\prime(g(1))\\cdot g^\\prime(1)=f^\\prime(3)\\cdot6$.",
+    "$=-2\\cdot6=-12$. Chọn **A**."
+   ],
+   "alt": "Lấy $f^\\prime(1)\\cdot g^\\prime(1)=30$ là sai, vì $f^\\prime$ phải tính tại $g(1)$ chứ không phải tại 1."
+  },
+  {
+   "id": "tsa-t1-2-ds2",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "OC",
+   "tenDang": "Đường cáp treo nối hai trạm trên núi",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một tuyến cáp treo chạy theo đường thẳng từ ga $A(100;200;50)$ đến ga $B(900;800;550)$, đơn vị là mét, mặt phẳng $(Oxy)$ nằm ngang, trục $Oz$ hướng lên. Cabin chạy đều với tốc độ 5 m/s.",
+   "s": [
+    {
+     "x": "Tuyến cáp dài $500\\sqrt5$ m.",
+     "a": true,
+     "why": "$\\overrightarrow{AB}=(800;600;500)$ nên $AB=\\sqrt{640000+360000+250000}=\\sqrt{1250000}=500\\sqrt5$."
+    },
+    {
+     "x": "Khi cabin đi được một nửa quãng đường thì nó ở độ cao 300 m.",
+     "a": true,
+     "why": "Trung điểm của $AB$ có cao độ $\\dfrac{50+550}2=300$."
+    },
+    {
+     "x": "Góc giữa đường cáp và mặt phẳng nằm ngang bằng $30^\\circ$.",
+     "a": false,
+     "why": "Theo phương ngang $\\sqrt{800^2+600^2}=1000$ m, lên cao 500 m nên $\\tan\\varphi=\\dfrac12$, $\\varphi\\approx26{,}6^\\circ$."
+    }
+   ],
+   "hint": "Tách vectơ $\\overrightarrow{AB}$ thành phần nằm ngang và phần thẳng đứng.",
+   "alt": "$\\tan30^\\circ=\\dfrac1{\\sqrt3}\\approx0{,}58$ khác $0{,}5$. Nếu lấy $\\sin\\varphi=\\dfrac{500}{1000}$ là nhầm cạnh huyền."
+  },
+  {
+   "id": "tsa-t1-2-tln6",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "CDG",
+   "tenDang": "Giá trị trung bình của nhiệt độ trong một khoảng thời gian",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Nhiệt độ trong một nhà kính từ 6 giờ đến 18 giờ được mô hình hoá bởi $T(t)=20+2t-\\dfrac{t^2}6$ (°C), trong đó $t$ là số giờ kể từ 6 giờ sáng, $0\\le t\\le12$. Nhiệt độ trung bình trong khoảng thời gian đó được tính bởi $\\dfrac1{12}\\displaystyle\\int_0^{12}T(t)\\,dt$. Nhiệt độ trung bình bằng bao nhiêu độ C?",
+   "a": 24,
+   "hint": "Tính tích phân rồi chia cho 12.",
+   "steps": [
+    "$\\displaystyle\\int_0^{12}\\left(20+2t-\\dfrac{t^2}6\\right)dt=\\left(20t+t^2-\\dfrac{t^3}{18}\\right)\\Big|_0^{12}=240+144-96=288$.",
+    "Nhiệt độ trung bình: $\\dfrac{288}{12}=24$ (°C). Đáp án: **24**."
+   ],
+   "alt": "Trung bình của nhiệt độ đầu (20 °C) và nhiệt độ cao nhất (26 °C) là 23 °C, không phải nhiệt độ trung bình theo thời gian."
+  },
+  {
+   "id": "tsa-t1-2-tn9",
+   "t": "mc",
+   "topic": "Tổ hợp – nhị thức",
+   "dang": "NW",
+   "tenDang": "Tìm số mũ từ tổng các hệ số",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Biết tổng tất cả các hệ số trong khai triển của $(1+3x)^n$ bằng 1024. Hệ số của $x^2$ trong khai triển đó bằng",
+   "o": [
+    "45",
+    "405",
+    "90",
+    "270"
+   ],
+   "a": 2,
+   "hint": "Tổng các hệ số của một đa thức là giá trị của nó tại $x=1$.",
+   "steps": [
+    "Thay $x=1$: $4^n=1024\\iff n=5$.",
+    "Số hạng chứa $x^2$: $C_5^2(3x)^2=10\\cdot9x^2=90x^2$. Chọn **C**."
+   ],
+   "alt": "Nhầm tổng các hệ số với $2^n$ sẽ cho $n=10$ và hệ số $C_{10}^2\\cdot9=405$."
+  },
+  {
+   "id": "tsa-t1-2-ds3",
+   "t": "tf",
+   "topic": "Hình học không gian",
+   "dang": "TR",
+   "tenDang": "Hình cầu nội tiếp và ngoại tiếp hình lập phương",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình lập phương có cạnh bằng 2. Gọi $(S_1)$ là mặt cầu tiếp xúc với cả 6 mặt, $(S_2)$ là mặt cầu đi qua cả 8 đỉnh của hình lập phương.",
+   "s": [
+    {
+     "x": "Bán kính của $(S_1)$ bằng 1.",
+     "a": true,
+     "why": "Đường kính của $(S_1)$ bằng cạnh hình lập phương."
+    },
+    {
+     "x": "Mặt cầu tâm là tâm hình lập phương, tiếp xúc với cả 12 cạnh có bán kính bằng $\\dfrac32$.",
+     "a": false,
+     "why": "Khoảng cách từ tâm đến mỗi cạnh bằng nửa đường chéo của một mặt, tức $\\sqrt2$."
+    },
+    {
+     "x": "Diện tích của $(S_2)$ gấp 3 lần diện tích của $(S_1)$.",
+     "a": true,
+     "why": "Bán kính $(S_2)$ bằng nửa đường chéo, tức $\\sqrt3$. Tỉ số diện tích là $(\\sqrt3)^2=3$."
+    }
+   ],
+   "hint": "Ba mặt cầu có cùng tâm. Tính khoảng cách từ tâm đến mặt, cạnh, đỉnh.",
+   "alt": "Ba bán kính lần lượt là $1;\\sqrt2;\\sqrt3$."
+  },
+  {
+   "id": "tsa-t1-2-tln7",
+   "t": "sa",
+   "topic": "Tổ hợp – nhị thức",
+   "dang": "TH",
+   "tenDang": "Xếp sách cùng loại đứng cạnh nhau",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Trên kệ xếp thành một hàng 3 quyển sách Toán, 2 quyển sách Lí và 2 quyển sách Hoá, các quyển đôi một khác nhau. Có bao nhiêu cách xếp để các quyển cùng môn luôn đứng cạnh nhau?",
+   "a": 144,
+   "hint": "Coi sách mỗi môn là một khối.",
+   "steps": [
+    "Xếp 3 khối: $3!=6$ cách.",
+    "Xếp trong từng khối: $3!\\cdot2!\\cdot2!=24$ cách.",
+    "Tất cả: $6\\cdot24=144$ cách. Đáp án: **144**."
+   ],
+   "alt": "Quên xếp bên trong mỗi khối thì chỉ ra 6, quên đổi chỗ các khối thì ra 24."
+  },
+  {
+   "id": "tsa-t1-2-nhieu2",
+   "t": "ms",
+   "topic": "Giới hạn",
+   "dang": "GL",
+   "tenDang": "Chứng tỏ phương trình có nghiệm nhờ tính liên tục",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho phương trình $x^3-4x+1=0$. Trong các khoảng dưới đây, phương trình có nghiệm trong những khoảng nào?",
+   "o": [
+    "$(-3;-2)$",
+    "$(0;1)$",
+    "$(-1;0)$",
+    "$(1;2)$"
+   ],
+   "a": [
+    0,
+    1,
+    3
+   ],
+   "why": [
+    "$f(-3)=-14\\lt0$, $f(-2)=1\\gt0$ nên có nghiệm trong khoảng này.",
+    "$f(0)=1\\gt0$, $f(1)=-2\\lt0$.",
+    "$f(-1)=4$, $f(0)=1$. Ba nghiệm đã nằm ở ba khoảng kia nên ở đây không còn nghiệm.",
+    "$f(1)=-2\\lt0$, $f(2)=1\\gt0$."
+   ],
+   "hint": "Đặt $f(x)=x^3-4x+1$, tính giá trị tại các đầu mút và so sánh dấu.",
+   "alt": "Phương trình bậc ba có tối đa 3 nghiệm. Tìm đủ 3 khoảng đổi dấu là biết các khoảng khác không có nghiệm."
+  },
+  {
+   "id": "tsa-t1-2-tln8",
+   "t": "sa",
+   "topic": "Thống kê",
+   "dang": "TK",
+   "tenDang": "Tìm tần số còn thiếu khi biết số trung bình",
+   "mang": "Xác suất – Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Thời gian chạy 100 m của 20 học sinh được ghi lại trong bảng sau. Biết thời gian trung bình (tính theo mẫu số liệu ghép nhóm) là 15,7 giây. Giá trị của $a$ bằng bao nhiêu?",
+   "fig": "<table class=\"qtb\"><tr><th>Thời gian (giây)</th><th>Số học sinh</th></tr><tr><th>[12; 14)</th><td>3</td></tr><tr><th>[14; 16)</th><td>a</td></tr><tr><th>[16; 18)</th><td>b</td></tr><tr><th>[18; 20)</th><td>2</td></tr></table>",
+   "figAlt": "Bảng tần số ghép nhóm thời gian chạy: nhóm 12 đến 14 có 3 học sinh, nhóm 14 đến 16 có a, nhóm 16 đến 18 có b, nhóm 18 đến 20 có 2.",
+   "a": 9,
+   "hint": "Lập hai phương trình: một từ tổng số học sinh, một từ thời gian trung bình.",
+   "steps": [
+    "$3+a+b+2=20$ nên $b=15-a$.",
+    "Dùng giá trị đại diện $13;15;17;19$: $13\\cdot3+15a+17b+19\\cdot2=15{,}7\\cdot20=314$.",
+    "Thay $b=15-a$: $332-2a=314\\iff a=9$. Đáp án: **9**."
+   ],
+   "alt": "Thử lại: $a=9$, $b=6$ thì tổng là $39+135+102+38=314$, đúng."
+  },
+  {
+   "id": "tsa-t1-2-tn10",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "DTH",
+   "tenDang": "Khối tròn xoay tạo bởi hình nằm giữa hai đồ thị",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hình phẳng giới hạn bởi hai đồ thị $y=\\sqrt{2x}$ và $y=\\dfrac{x^2}2$. Quay hình đó quanh trục $Ox$ được khối tròn xoay có thể tích bằng",
+   "o": [
+    "$\\dfrac{12\\pi}5$",
+    "$\\dfrac{8\\pi}5$",
+    "$\\dfrac{4\\pi}3$",
+    "$4\\pi$"
+   ],
+   "a": 0,
+   "hint": "Lấy thể tích khối ngoài trừ thể tích khối trong.",
+   "steps": [
+    "$\\sqrt{2x}=\\dfrac{x^2}2\\iff x=0$ hoặc $x=2$. Trên $(0;2)$: $\\sqrt{2x}\\gt\\dfrac{x^2}2$.",
+    "$V=\\pi\\displaystyle\\int_0^2\\left(2x-\\dfrac{x^4}4\\right)dx=\\pi\\left(x^2-\\dfrac{x^5}{20}\\right)\\Big|_0^2$.",
+    "$=\\pi\\left(4-\\dfrac{32}{20}\\right)=\\dfrac{12\\pi}5$. Chọn **A**."
+   ],
+   "alt": "Phải lấy hiệu các bình phương, không phải bình phương của hiệu. $4\\pi$ là thể tích khối ngoài khi chưa trừ phần rỗng."
+  },
+  {
+   "id": "tsa-t1-2-tn11",
+   "t": "mc",
+   "topic": "Số học – tỉ lệ",
+   "dang": "TL",
+   "tenDang": "Hai người chạy ngược chiều quanh hồ",
+   "mang": "Số học",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Hai bạn cùng xuất phát từ một điểm và chạy ngược chiều nhau quanh một hồ nước có chu vi 1200 m với tốc độ không đổi 5 m/s và 3 m/s. Kể từ lúc xuất phát, sau bao nhiêu giây thì hai bạn gặp nhau đúng tại điểm xuất phát lần đầu tiên?",
+   "o": [
+    "150",
+    "240",
+    "600",
+    "1200"
+   ],
+   "a": 3,
+   "hint": "Tính thời gian mỗi bạn chạy hết một vòng.",
+   "steps": [
+    "Bạn thứ nhất chạy một vòng hết $1200:5=240$ giây, bạn thứ hai hết $1200:3=400$ giây.",
+    "Hai bạn cùng về điểm xuất phát sau số giây là bội chung của 240 và 400.",
+    "$\\text{BCNN}(240;400)=1200$ giây. Chọn **D**."
+   ],
+   "alt": "150 giây là lần gặp nhau đầu tiên trên đường chạy, khi đó hai bạn chưa ở điểm xuất phát."
+  },
+  {
+   "id": "tsa-t1-2-ds4",
+   "t": "tf",
+   "topic": "Mũ – logarit",
+   "dang": "ML3",
+   "tenDang": "Áp suất khí quyển giảm theo độ cao",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Ở độ cao $h$ (mét) so với mực nước biển, áp suất khí quyển được tính gần đúng bởi $P(h)=101\\cdot e^{-0{,}00012h}$ (kPa). Lấy $\\ln2\\approx0{,}693$.",
+   "s": [
+    {
+     "x": "Áp suất tại mực nước biển là 101 kPa.",
+     "a": true,
+     "why": "Thay $h=0$: $P(0)=101\\cdot e^0=101$."
+    },
+    {
+     "x": "Lên cao thêm 1000 m thì áp suất giảm đi một lượng không đổi.",
+     "a": false,
+     "why": "Cứ lên 1000 m thì áp suất được nhân với $e^{-0{,}12}$, tức giảm theo cùng tỉ lệ. Lượng giảm nhỏ dần."
+    },
+    {
+     "x": "Ở độ cao khoảng 5775 m, áp suất chỉ còn một nửa so với mực nước biển.",
+     "a": true,
+     "why": "$e^{-0{,}00012h}=\\dfrac12\\iff h=\\dfrac{\\ln2}{0{,}00012}\\approx5775$."
+    }
+   ],
+   "hint": "Phân biệt giảm theo tỉ lệ và giảm theo lượng.",
+   "alt": "Hàm mũ giảm theo tỉ lệ cố định, hàm bậc nhất mới giảm theo lượng cố định."
+  },
+  {
+   "id": "tsa-t1-2-tn12",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "VT",
+   "tenDang": "Tích vô hướng của hai vectơ trong tứ diện đều",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho tứ diện đều $ABCD$ có cạnh bằng 4, $M$ là trung điểm của $CD$. Tích vô hướng $\\overrightarrow{AB}\\cdot\\overrightarrow{AM}$ bằng",
+   "o": [
+    "$8\\sqrt3$",
+    "8",
+    "4",
+    "16"
+   ],
+   "a": 1,
+   "hint": "Viết $\\overrightarrow{AM}=\\dfrac12(\\overrightarrow{AC}+\\overrightarrow{AD})$.",
+   "steps": [
+    "$\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=4\\cdot4\\cdot\\cos60^\\circ=8$.",
+    "$\\overrightarrow{AB}\\cdot\\overrightarrow{AM}=\\dfrac12(8+8)=8$. Chọn **B**."
+   ],
+   "alt": "$8\\sqrt3$ là tích hai độ dài $4\\cdot2\\sqrt3$ mà quên nhân côsin."
+  },
+  {
+   "id": "tsa-t1-2-ds5",
+   "t": "tf",
+   "topic": "Xác suất",
+   "dang": "XS",
+   "tenDang": "Người bốc thăm trước và sau có thiệt không",
+   "mang": "Xác suất – Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Trong hộp có 10 lá thăm, trong đó có 3 lá trúng thưởng. An, Bình, Chi lần lượt mỗi người bốc một lá, không trả lại. Kết quả chỉ được mở sau khi cả ba đã bốc.",
+   "s": [
+    {
+     "x": "Bình có xác suất trúng thưởng thấp hơn An.",
+     "a": false,
+     "why": "$P(\\text{Bình trúng})=\\dfrac3{10}\\cdot\\dfrac29+\\dfrac7{10}\\cdot\\dfrac39=\\dfrac{27}{90}=0{,}3$, bằng An."
+    },
+    {
+     "x": "Xác suất để cả ba cùng trúng thưởng là $\\dfrac1{120}$.",
+     "a": true,
+     "why": "$\\dfrac3{10}\\cdot\\dfrac29\\cdot\\dfrac18=\\dfrac1{120}$."
+    },
+    {
+     "x": "Nếu biết An đã trúng thì xác suất Chi trúng thưởng là $\\dfrac29$.",
+     "a": true,
+     "why": "Còn 9 lá với 2 lá trúng, Chi có khả năng nhận bất kì lá nào như nhau."
+    }
+   ],
+   "hint": "Mỗi lá thăm có khả năng đến tay mỗi người như nhau.",
+   "alt": "Bốc trước hay bốc sau đều công bằng, miễn là chưa ai biết kết quả."
+  },
+  {
+   "id": "tsa-t1-2-tn13",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML2",
+   "tenDang": "Bất phương trình mũ có hai cơ số liên hợp",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tập nghiệm của bất phương trình $\\left(\\sqrt5-2\\right)^{x^2-3x}\\ge\\left(\\sqrt5+2\\right)^{x-3}$ là",
+   "o": [
+    "$[-1;3]$",
+    "$(-\\infty;-1]\\cup[3;+\\infty)$",
+    "$[-3;1]$",
+    "$[1;3]$"
+   ],
+   "a": 0,
+   "hint": "Hai cơ số có tích bằng 1.",
+   "steps": [
+    "$(\\sqrt5-2)(\\sqrt5+2)=1$ nên $\\sqrt5-2=(\\sqrt5+2)^{-1}$.",
+    "Bất phương trình thành $(\\sqrt5+2)^{-x^2+3x}\\ge(\\sqrt5+2)^{x-3}$.",
+    "Cơ số lớn hơn 1: $-x^2+3x\\ge x-3\\iff x^2-2x-3\\le0\\iff-1\\le x\\le3$. Chọn **A**."
+   ],
+   "alt": "Thử $x=0$: vế trái bằng 1, vế phải nhỏ hơn 1, đúng. Vậy tập nghiệm phải chứa 0."
+  },
+  {
+   "id": "tsa-t1-2-keo3",
+   "t": "dd",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "TP",
+   "tenDang": "Tích phân từng phần với hàm logarit",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $I=\\displaystyle\\int_1^ex\\ln x\\,dx$. Đặt $u=\\ln x$, $dv=x\\,dx$. Kéo thả biểu thức thích hợp vào mỗi chỗ trống.",
+   "b": "$du=$ [[1]] và chọn $v=\\dfrac{x^2}2$. Khi đó $I=\\dfrac{x^2\\ln x}2\\Big|_1^e-\\displaystyle\\int_1^e$ [[2]] $dx=$ [[3]].",
+   "tok": [
+    "$\\dfrac{x^2}2$",
+    "$\\dfrac{e^2+1}4$",
+    "$\\dfrac x2$",
+    "$\\dfrac1xdx$",
+    "$\\dfrac{e^2-1}4$",
+    "$x\\,dx$"
+   ],
+   "a": [
+    3,
+    2,
+    1
+   ],
+   "hint": "$\\displaystyle\\int u\\,dv=uv-\\int v\\,du$.",
+   "steps": [
+    "$du=\\dfrac1x\\,dx$, $v=\\dfrac{x^2}2$.",
+    "$v\\,du=\\dfrac{x^2}2\\cdot\\dfrac1x\\,dx=\\dfrac x2\\,dx$.",
+    "$I=\\dfrac{e^2}2-\\dfrac{x^2}4\\Big|_1^e=\\dfrac{e^2}2-\\dfrac{e^2-1}4=\\dfrac{e^2+1}4$."
+   ],
+   "alt": "Bấm máy: $\\dfrac{e^2+1}4\\approx2{,}097$, so với giá trị tích phân để kiểm tra."
+  },
+  {
+   "id": "tsa-t1-2-tn14",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS",
+   "tenDang": "Có ít nhất hai người sinh cùng tháng",
+   "mang": "Xác suất – Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Giả sử mỗi người có khả năng sinh vào 12 tháng như nhau. Chọn ngẫu nhiên 4 người. Xác suất để có ít nhất hai người sinh cùng tháng bằng",
+   "o": [
+    "$\\dfrac13$",
+    "$\\dfrac{41}{96}$",
+    "$\\dfrac{1}{12}$",
+    "$\\dfrac{55}{96}$"
+   ],
+   "a": 1,
+   "hint": "Tính xác suất của biến cố đối: bốn người sinh ở bốn tháng khác nhau.",
+   "steps": [
+    "$P(\\text{bốn tháng khác nhau})=\\dfrac{12\\cdot11\\cdot10\\cdot9}{12^4}=\\dfrac{55}{96}$.",
+    "Xác suất cần tìm: $1-\\dfrac{55}{96}=\\dfrac{41}{96}$. Chọn **B**."
+   ],
+   "alt": "Chỉ với 4 người mà xác suất đã gần 43%, cao hơn nhiều so với cảm giác thông thường."
+  },
+  {
+   "id": "tsa-t1-2-tn15",
+   "t": "mc",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "DB",
+   "tenDang": "Tìm tham số để hàm chứa logarit đơn điệu trên tập số thực",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Có bao nhiêu số nguyên $m\\in[-10;10]$ để hàm số $y=\\ln(x^2+1)-mx+3$ đồng biến trên $\\mathbb R$?",
+   "o": [
+    "10",
+    "11",
+    "12",
+    "9"
+   ],
+   "a": 0,
+   "hint": "$y^\\prime\\ge0$ với mọi $x$ khi $m$ không vượt quá giá trị nhỏ nhất của $\\dfrac{2x}{x^2+1}$.",
+   "steps": [
+    "$y^\\prime=\\dfrac{2x}{x^2+1}-m\\ge0$ với mọi $x\\iff m\\le\\min\\dfrac{2x}{x^2+1}$.",
+    "$\\dfrac{2x}{x^2+1}\\ge-1$ vì $(x+1)^2\\ge0$. Dấu bằng khi $x=-1$.",
+    "$m\\le-1$ nên $m\\in\\{-10;\\dots;-1\\}$, có 10 số. Chọn **A**."
+   ],
+   "alt": "Khi $m=-1$, $y^\\prime=0$ chỉ tại $x=-1$ nên hàm số vẫn đồng biến."
+  },
+  {
+   "id": "tsa-t1-2-tln9",
+   "t": "sa",
+   "topic": "Dãy số – cấp số",
+   "dang": "DS",
+   "tenDang": "Tổng các số lẻ trong một nhóm",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Các số lẻ được chia thành từng nhóm: nhóm 1 gồm $\\{1\\}$, nhóm 2 gồm $\\{3;5\\}$, nhóm 3 gồm $\\{7;9;11\\}$, nhóm 4 gồm $\\{13;15;17;19\\}$, cứ thế nhóm thứ $n$ có $n$ số. Tổng các số trong nhóm thứ 12 bằng bao nhiêu?",
+   "a": 1728,
+   "hint": "Tính vài nhóm đầu để đoán quy luật, sau đó tìm số đầu và số cuối của nhóm 12.",
+   "steps": [
+    "11 nhóm đầu có $1+2+\\dots+11=66$ số lẻ, số lẻ thứ 66 là 131.",
+    "Nhóm 12 gồm 12 số lẻ từ 133 đến 155.",
+    "Tổng: $\\dfrac{(133+155)\\cdot12}2=1728$. Đáp án: **1728**."
+   ],
+   "alt": "Quy luật: tổng nhóm 1; 2; 3; 4 là $1;8;27;64$, tức $n^3$. Nhóm 12 có tổng $12^3=1728$."
+  },
+  {
+   "id": "tsa-t1-2-tn16",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "DO",
+   "tenDang": "Ba nghiệm của phương trình bậc ba lập thành cấp số cộng",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Giá trị của $m$ để đường thẳng $y=m$ cắt đồ thị hàm số $y=x^3-6x^2+5x+1$ tại ba điểm phân biệt có hoành độ lập thành một cấp số cộng là",
+   "o": [
+    "$-11$",
+    "13",
+    "1",
+    "$-5$"
+   ],
+   "a": 3,
+   "hint": "Ba nghiệm lập thành cấp số cộng thì nghiệm ở giữa bằng trung bình cộng của ba nghiệm.",
+   "steps": [
+    "Tổng ba nghiệm của $x^3-6x^2+5x+1-m=0$ bằng 6 nên nghiệm ở giữa bằng 2.",
+    "Thay $x=2$: $8-24+10+1-m=0\\iff m=-5$.",
+    "Thử lại: $x^3-6x^2+5x+6=(x-2)(x^2-4x-3)$ có ba nghiệm $2$; $2\\pm\\sqrt7$, thoả mãn. Chọn **D**."
+   ],
+   "alt": "Nghiệm ở giữa chính là hoành độ tâm đối xứng của đồ thị hàm bậc ba."
+  },
+  {
+   "id": "tsa-t1-2-tn17",
+   "t": "mc",
+   "topic": "Hình học phẳng",
+   "dang": "HP",
+   "tenDang": "Định vị bằng hiệu khoảng cách đến hai trạm",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Hai trạm phát sóng đặt tại $F_1(-5;0)$ và $F_2(5;0)$ (đơn vị trên trục là 100 km). Một con tàu nhận được tín hiệu từ trạm $F_2$ sớm hơn từ trạm $F_1$, từ đó biết tàu gần $F_2$ hơn $F_1$ đúng 600 km. Tàu đang ở trên đường thẳng $x=6$, phía trên trục hoành. Tung độ của vị trí con tàu là",
+   "o": [
+    "$3\\sqrt3$",
+    "$4$",
+    "$4\\sqrt3$",
+    "$\\dfrac{9}4$"
+   ],
+   "a": 2,
+   "hint": "Tập hợp các điểm có hiệu khoảng cách đến hai điểm cố định không đổi là một nhánh hypebol.",
+   "steps": [
+    "$MF_1-MF_2=6=2a$ nên $a=3$; $c=5$ nên $b^2=25-9=16$.",
+    "Phương trình hypebol: $\\dfrac{x^2}9-\\dfrac{y^2}{16}=1$.",
+    "$x=6$: $\\dfrac{y^2}{16}=4-1=3\\iff y=4\\sqrt3$ (vì $y\\gt0$). Chọn **C**."
+   ],
+   "alt": "Thử lại: $MF_1=\\sqrt{121+48}=13$, $MF_2=\\sqrt{1+48}=7$, hiệu đúng bằng 6."
+  },
+  {
+   "id": "tsa-t1-2-tln10",
+   "t": "sa",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "DH",
+   "tenDang": "Tiếp tuyến tạo với hai trục toạ độ tam giác cân",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Tiếp tuyến của đồ thị hàm số $y=\\dfrac{3x+1}{x-1}$ cắt hai trục $Ox$, $Oy$ lần lượt tại hai điểm phân biệt $A,B$ sao cho tam giác $OAB$ cân tại $O$. Tiếp tuyến đó cắt trục tung tại điểm có tung độ bằng bao nhiêu?",
+   "a": 8,
+   "hint": "Tam giác $OAB$ cân tại $O$ thì hệ số góc của tiếp tuyến bằng 1 hoặc $-1$.",
+   "steps": [
+    "$y^\\prime=\\dfrac{-4}{(x-1)^2}\\lt0$ nên hệ số góc bằng $-1$: $(x-1)^2=4\\iff x=3$ hoặc $x=-1$.",
+    "$x=-1$: $y=1$, tiếp tuyến $y=-x$ đi qua $O$ nên loại.",
+    "$x=3$: $y=5$, tiếp tuyến $y=-(x-3)+5=-x+8$, cắt trục tung tại điểm có tung độ 8. Đáp án: **8**."
+   ],
+   "alt": "Bẫy của câu này là tiếp tuyến đi qua gốc toạ độ, khi đó $A$ và $B$ trùng nhau."
+  },
+  {
+   "id": "tsa-t1-2-tn18",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "LG1",
+   "tenDang": "Tích các côsin có góc gấp đôi nhau",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Giá trị của biểu thức $P=\\cos\\dfrac\\pi9\\cdot\\cos\\dfrac{2\\pi}9\\cdot\\cos\\dfrac{4\\pi}9$ bằng",
+   "o": [
+    "$\\dfrac14$",
+    "$-\\dfrac18$",
+    "$\\dfrac{\\sqrt3}8$",
+    "$\\dfrac18$"
+   ],
+   "a": 3,
+   "hint": "Nhân hai vế với $\\sin\\dfrac\\pi9$ để dùng công thức nhân đôi liên tiếp.",
+   "steps": [
+    "$P\\cdot\\sin\\dfrac\\pi9=\\dfrac12\\sin\\dfrac{2\\pi}9\\cos\\dfrac{2\\pi}9\\cos\\dfrac{4\\pi}9=\\dfrac14\\sin\\dfrac{4\\pi}9\\cos\\dfrac{4\\pi}9=\\dfrac18\\sin\\dfrac{8\\pi}9$.",
+    "$\\sin\\dfrac{8\\pi}9=\\sin\\dfrac\\pi9\\ne0$ nên $P=\\dfrac18$. Chọn **D**."
+   ],
+   "alt": "Khi thấy các góc gấp đôi nhau đứng trong tích côsin, hãy nghĩ tới nhân thêm sin của góc nhỏ nhất."
+  },
+  {
+   "id": "tsa-t1-2-tn19",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "GOC",
+   "tenDang": "Tìm chiều cao để hai mặt bên vuông góc với nhau",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng 2. Hai mặt phẳng $(SAB)$ và $(SCD)$ vuông góc với nhau khi chiều cao của hình chóp bằng",
+   "o": [
+    "$\\sqrt2$",
+    "$1$",
+    "$2$",
+    "$\\sqrt3$"
+   ],
+   "a": 1,
+   "hint": "Giao tuyến của hai mặt phẳng song song với $AB$. Cắt hình bằng mặt phẳng qua $S$ vuông góc với $AB$.",
+   "steps": [
+    "Gọi $M,N$ là trung điểm $AB$, $CD$. Giao tuyến của hai mặt phẳng qua $S$ và song song với $AB$, vuông góc với $SM$ và $SN$.",
+    "Góc giữa hai mặt phẳng là góc giữa $SM$ và $SN$, cần $\\widehat{MSN}=90^\\circ$.",
+    "Tam giác $SMN$ vuông cân tại $S$ có $MN=2$ nên đường cao $SO=\\dfrac{MN}2=1$. Chọn **B**."
+   ],
+   "alt": "Trong tam giác vuông, trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền."
+  },
+  {
+   "id": "tsa-t1-2-tln11",
+   "t": "sa",
+   "topic": "Đại số tổng hợp",
+   "dang": "DT",
+   "tenDang": "Tìm đa thức dư khi chia cho tích hai nhân tử",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Đa thức $P(x)$ chia cho $x-1$ dư 5, chia cho $x+2$ dư $-4$. Gọi $R(x)$ là dư của phép chia $P(x)$ cho $(x-1)(x+2)$. Giá trị $R(10)$ bằng bao nhiêu?",
+   "a": 32,
+   "hint": "Dư có bậc nhỏ hơn 2 nên $R(x)=ax+b$. Tính $P(1)$, $P(-2)$.",
+   "steps": [
+    "$P(x)=(x-1)(x+2)Q(x)+ax+b$.",
+    "$P(1)=a+b=5$; $P(-2)=-2a+b=-4$.",
+    "Suy ra $a=3$, $b=2$ nên $R(10)=32$. Đáp án: **32**."
+   ],
+   "alt": "Dư của phép chia $P(x)$ cho $x-c$ chính là $P(c)$."
+  }
+ ]
+}

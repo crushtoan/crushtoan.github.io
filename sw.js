@@ -1,7 +1,7 @@
 // Giúp "Thi Điểm Cao" cài được như app và mở được khi mất mạng.
 // Sửa đề trong index.html thì KHÔNG cần đụng tệp này: có mạng là app luôn lấy bản mới nhất.
 // Chỉ tăng số VERSION khi thêm/bớt tệp trong danh sách ASSETS.
-const VERSION = 'v82';
+const VERSION = 'v83';
 const CACHE = 'tdc-' + VERSION;
 const PAGE = '/';
 // Ở crushtoan.web.app thì lấy đề, phông chữ… từ địa chỉ cũ, vì chỗ mới chỉ cho tải 10 GB mỗi tháng. Địa chỉ cũ hỏng thì lấy tại chỗ.
@@ -198,6 +198,21 @@ const ASSETS = [
   '/de/tsa-dm-1.json',
   '/de/hsa-dm-1.json',
   '/de/vact-dm-1.json',
+  '/de/tsa-t1-1.json',
+  '/de/tsa-t1-2.json',
+  '/de/tsa-t1-3.json',
+  '/de/tsa-t1-4.json',
+  '/de/tsa-t1-5.json',
+  '/de/hsa-t1-1.json',
+  '/de/hsa-t1-2.json',
+  '/de/hsa-t1-3.json',
+  '/de/hsa-t1-4.json',
+  '/de/hsa-t1-5.json',
+  '/de/vact-t1-1.json',
+  '/de/vact-t1-2.json',
+  '/de/vact-t1-3.json',
+  '/de/vact-t1-4.json',
+  '/de/vact-t1-5.json',
   '/de/tn2025.json',
   '/de/tn2026.json',
   '/de/tn2026-l2.json',
