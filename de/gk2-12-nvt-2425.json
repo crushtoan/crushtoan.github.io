@@ -1,0 +1,557 @@
+{
+ "id": "gk2-12-nvt-2425",
+ "kind": "gk",
+ "grade": 12,
+ "ki": 2,
+ "color": "#0d9488",
+ "title": "GK2 Toán 12 – THPT Nguyễn Văn Thoại 2024–2025",
+ "sub": "Đề chính thức, mã 456 · THPT Nguyễn Văn Thoại, Đà Nẵng",
+ "min": 90,
+ "n": 19,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Nguyễn Văn Thoại, Đà Nẵng",
+ "namHoc": "2024–2025",
+ "maDe": "456",
+ "dapAn": {
+  "nguon": "tu-giai",
+  "ghiChu": "Trường chưa công bố đáp án; đáp án và lời giải do lớp học tự giải, đã tính lại từng câu. Chữ chép từ ảnh chụp tờ đề.",
+  "chamWeb": true
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 3,
+  "tln": 2,
+  "tl": 2
+ },
+ "qs": [
+  {
+   "id": "gk2-12-nvt-2425-tn1",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Công thức diện tích hình phẳng giới hạn bởi đồ thị và trục hoành",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ liên tục trên đoạn $[a;b].$ Diện tích hình phẳng giới hạn bởi đồ thị hàm số ${y=f(x)},$ trục hoành và hai đường thẳng ${x=a};$ ${x=b}$ ${(a\\lt b)}$ là",
+   "o": [
+    "${S=\\int_a^b|f(x)|dx}.$",
+    "${S=\\int_a^b f(x)dx}.$",
+    "${S=\\int_b^a f(x)dx}.$",
+    "${S=\\int_b^a|f(x)|dx}.$"
+   ],
+   "a": 0,
+   "hint": "Diện tích luôn không âm nên phải có dấu giá trị tuyệt đối, cận dưới là $a.$",
+   "steps": [
+    "${S=\\int_a^b|f(x)|dx}.$ Chọn **A**."
+   ],
+   "alt": "B chỉ đúng khi ${f(x)\\ge0}$ trên $[a;b];$ D đổi cận nên ra số âm."
+  },
+  {
+   "id": "gk2-12-nvt-2425-tn2",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Định nghĩa nguyên hàm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Hàm số $F(x)$ là một nguyên hàm của hàm số $f(x)$ trên khoảng $K.$ Khẳng định nào sau đây đúng?",
+   "o": [
+    "$F'(x)=-f(x),∀x\\in K.$",
+    "$F'(x)=f(x),∀x\\in K.$",
+    "$f'(x)=F(x),∀x\\in K.$",
+    "$f'(x)=-F(x),∀x\\in K.$"
+   ],
+   "a": 1,
+   "hint": "Nguyên hàm là hàm có đạo hàm bằng $f.$",
+   "steps": [
+    "$F(x)$ là một nguyên hàm của $f(x)$ trên $K$ khi ${F'(x)=f(x)}$ với mọi ${x\\in K}.$ Chọn **B**."
+   ],
+   "alt": "C đảo vai trò: đạo hàm của $F$ mới bằng $f,$ không phải đạo hàm của $f$ bằng $F.$"
+  },
+  {
+   "id": "gk2-12-nvt-2425-tn3",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân với cận đảo ngược",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ liên tục trên $\\mathbb{R}.$ Biết hàm số $F(x)$ là một nguyên hàm của $f(x)$ trên $\\mathbb{R}$ và ${F(2)=5},$ ${F(4)=8}.$ Tích phân $\\int_4^2 f(x)dx$ bằng",
+   "o": [
+    "$13.$",
+    "$10.$",
+    "$-3.$",
+    "$3.$"
+   ],
+   "a": 2,
+   "hint": "$\\int_a^b f(x)dx=F(b)-F(a),$ ở đây cận dưới là $4,$ cận trên là $2.$",
+   "steps": [
+    "$\\int_4^2 f(x)dx=F(2)-F(4)=5-8=-3.$ Chọn **C**."
+   ],
+   "alt": "Bẫy: đọc nhầm cận thành $\\int_2^4 f(x)dx$ sẽ chọn D."
+  },
+  {
+   "id": "gk2-12-nvt-2425-tn4",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Điểm không thuộc mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho mặt phẳng $(α)\\colon x+y+z-4=0.$ Điểm nào sau đây không thuộc $(α)?$",
+   "o": [
+    "$M(1;1;2).$",
+    "$N(2;1;1).$",
+    "$P(0;2;2).$",
+    "$Q(0;0;-4).$"
+   ],
+   "a": 3,
+   "hint": "Thay toạ độ từng điểm vào vế trái, khác $0$ thì không thuộc.",
+   "steps": [
+    "$M{:}$ ${1+1+2-4=0};$ $N{:}$ ${2+1+1-4=0};$ $P{:}$ ${0+2+2-4=0}.$",
+    "$Q{:}$ $0+0-4-4=-8\\ne0$ nên $Q∉(α).$ Chọn **D**."
+   ],
+   "alt": "Chú ý câu hỏi “không thuộc”. Điểm thuộc trục $Oz$ của $(α)$ là $(0;0;4),$ không phải $(0;0;-4).$"
+  },
+  {
+   "id": "gk2-12-nvt-2425-tn5",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tính chất tuyến tính của tích phân",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho ${\\int_0^1 f(x)dx=4}$ và ${\\int_0^1 g(x)dx=-3}.$ Giá trị của $\\int_0^1[f(x)-2g(x)]dx$ bằng",
+   "o": [
+    "$3.$",
+    "$10.$",
+    "$-2.$",
+    "$5.$"
+   ],
+   "a": 1,
+   "hint": "$\\int(f-2g)=\\int f-2\\int g.$",
+   "steps": [
+    "$\\int_0^1[f(x)-2g(x)]dx=4-2\\cdot(-3)=10.$ Chọn **B**."
+   ],
+   "alt": "Sai dấu sẽ ra $-2$ (phương án C); quên hệ số $2$ ra $7.$"
+  },
+  {
+   "id": "gk2-12-nvt-2425-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Nhận dạng phương trình tổng quát của mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ phương trình nào trong các phương trình sau là phương trình tổng quát của một mặt phẳng?",
+   "o": [
+    "$x+z+yz+1=0$",
+    "$\\dfrac1x+\\dfrac z2-3=0$",
+    "$\\dfrac x5+\\dfrac z3+1=0$",
+    "$x+\\dfrac2y-\\dfrac z3-4=0$"
+   ],
+   "a": 2,
+   "hint": "Phương trình mặt phẳng có dạng $Ax+By+Cz+D=0$ với $A,$ $B,$ $C$ không đồng thời bằng $0;$ không có tích hai biến, không có biến ở mẫu.",
+   "steps": [
+    "A có tích $yz;$ B có $\\dfrac1x;$ D có $\\dfrac2y$ nên không phải phương trình mặt phẳng.",
+    "C: $\\dfrac x5+\\dfrac z3+1=0,$ tức $\\dfrac15x+0y+\\dfrac13z+1=0,$ là mặt phẳng có $\\vec{n}=\\left(\\dfrac15;0;\\dfrac13\\right)\\!.$ Chọn **C**."
+   ],
+   "alt": "Thiếu biến $y$ vẫn là mặt phẳng (song song với trục $Oy),$ đừng loại C vì thiếu $y.$"
+  },
+  {
+   "id": "gk2-12-nvt-2425-tn7",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tách tích phân theo cận",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho ${\\int_8^{17} f(x)dx=7},$ ${\\int_5^{18} f(x)dx=10}.$ Tính $\\int_5^8 f(x)dx+\\int_{17}^{18} f(x)dx$",
+   "o": [
+    "$17.$",
+    "$-2.$",
+    "$3.$",
+    "$5.$"
+   ],
+   "a": 2,
+   "hint": "$\\int_5^{18}f(x)dx=\\int_5^8f(x)dx+\\int_8^{17}f(x)dx+\\int_{17}^{18}f(x)dx.$",
+   "steps": [
+    "$\\int_5^8 f(x)dx+\\int_{17}^{18} f(x)dx=\\int_5^{18} f(x)dx-\\int_8^{17} f(x)dx=10-7=3.$ Chọn **C**."
+   ],
+   "alt": "Cộng hai tích phân đã cho ra $17$ (phương án A) là sai: đoạn $[8;17]$ nằm trong $[5;18].$"
+  },
+  {
+   "id": "gk2-12-nvt-2425-tn8",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Mệnh đề sai về tính chất tích phân",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hai hàm số $f(x),$ $g(x)$ liên tục trên $\\mathbb{R}.$ Mệnh đề nào dưới đây sai?",
+   "o": [
+    "$\\int_a^b 2f(x)dx=2\\int_a^b f(x)dx.$",
+    "$\\int_a^b f(x).g(x)dx=\\int_a^b f(x)dx.\\int_a^b g(x)dx$",
+    "$\\int_a^b(f(x)+g(x))dx=\\int_a^b f(x)dx+\\int_a^b g(x)dx.$",
+    "$\\int_a^b(f(x)-g(x))dx=\\int_a^b f(x)dx-\\int_a^b g(x)dx.$"
+   ],
+   "a": 1,
+   "hint": "Tích phân có tính chất với tổng, hiệu, nhân hằng số; không có tính chất với tích.",
+   "steps": [
+    "Phản ví dụ cho B: ${f(x)=g(x)=x},$ ${a=0},$ ${b=1}{:}$ $\\int_0^1x^2dx=\\dfrac13$ còn $\\int_0^1x\\,dx\\cdot\\int_0^1x\\,dx=\\dfrac14.$ Chọn **B**."
+   ],
+   "alt": "Câu hỏi tìm mệnh đề sai. A, C, D là các tính chất trong sách giáo khoa."
+  },
+  {
+   "id": "gk2-12-nvt-2425-tn9",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của 1/x",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Họ tất cả các nguyên hàm của hàm số $f(x)=\\dfrac1x$ ${(x\\ne0)}$ là",
+   "o": [
+    "$\\ln|x|+C.$",
+    "${\\ln x+C}.$",
+    "$\\dfrac1{\\ln x}.$",
+    "$-\\dfrac1{x^2}.$"
+   ],
+   "a": 0,
+   "hint": "$(\\ln|x|)'=\\dfrac1x$ với mọi ${x\\ne0}.$",
+   "steps": [
+    "$\\int\\dfrac1x\\,dx=\\ln|x|+C.$ Chọn **A**."
+   ],
+   "alt": "B chỉ đúng khi ${x\\gt0};$ D là đạo hàm của $\\dfrac1x,$ không phải nguyên hàm."
+  },
+  {
+   "id": "gk2-12-nvt-2425-tn10",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Vectơ pháp tuyến của mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho mặt phẳng $(P)\\colon x+2y-z+1=0.$ Vectơ nào dưới đây là một vectơ pháp tuyến của $(P)?$",
+   "o": [
+    "${\\vec{n}=(2;4;2)}$",
+    "${\\vec{n}=(2;1;-1)}.$",
+    "${\\vec{n}=(1;-2;1)}.$",
+    "${\\vec{n}=(-1;-2;1)}.$"
+   ],
+   "a": 3,
+   "hint": "Vectơ pháp tuyến là $(1;2;-1)$ hoặc vectơ cùng phương với nó.",
+   "steps": [
+    "$(P)$ có vectơ pháp tuyến $(1;2;-1);$ $(-1;-2;1)=-(1;2;-1)$ nên cũng là vectơ pháp tuyến. Chọn **D**."
+   ],
+   "alt": "A là $(2;4;2){:}$ thành phần thứ ba phải là $-2$ mới cùng phương. B đảo chỗ hệ số."
+  },
+  {
+   "id": "gk2-12-nvt-2425-tn11",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm liên quan cot x",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Hàm số ${F(x)=\\cot x}$ là một nguyên hàm của hàm số nào dưới đây trên khoảng $\\left(0;\\dfrac{\\pi}2\\right)\\!.$",
+   "o": [
+    "$f_2(x)=\\dfrac1{\\sin^2x}.$",
+    "$f_3(x)=-\\dfrac1{\\sin^2x}.$",
+    "$f_4(x)=\\dfrac1{\\cos^2x}.$",
+    "$f_1(x)=-\\dfrac1{\\cos^2x}.$"
+   ],
+   "a": 1,
+   "hint": "Tìm ${f=F'}.$",
+   "steps": [
+    "$(\\cot x)'=-\\dfrac1{\\sin^2x}$ nên $f(x)=-\\dfrac1{\\sin^2x}.$ Chọn **B**."
+   ],
+   "alt": "Bẫy dấu: $(\\tan x)'=\\dfrac1{\\cos^2x}$ còn $(\\cot x)'=-\\dfrac1{\\sin^2x}.$"
+  },
+  {
+   "id": "gk2-12-nvt-2425-tn12",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của hàm luỹ thừa",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Khẳng định nào sau đây đúng?",
+   "o": [
+    "$\\int x^3dx=-\\dfrac{x^4}4+C.$",
+    "${\\int x^3dx=3x^2+C}.$",
+    "${\\int x^3dx=x^4+C}.$",
+    "$\\int x^3dx=\\dfrac{x^4}4+C.$"
+   ],
+   "a": 3,
+   "hint": "$\\int x^n\\,dx=\\dfrac{x^{n+1}}{n+1}+C$ với ${n\\ne-1}.$",
+   "steps": [
+    "$\\int x^3dx=\\dfrac{x^4}4+C.$ Chọn **D**."
+   ],
+   "alt": "B là đạo hàm của $x^3.$ Kiểm tra lại bằng đạo hàm: $\\left(\\dfrac{x^4}4\\right)'=x^3.$"
+  },
+  {
+   "id": "gk2-12-nvt-2425-ds1",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tính chất của tích phân",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $f(x)$ và $g(x)$ là các hàm số liên tục bất kì trên đoạn $[a;b]$",
+   "s": [
+    {
+     "x": "$\\int_a^a[f(x)+g(x)]dx=1$",
+     "a": false,
+     "why": "Tích phân có hai cận bằng nhau luôn bằng $0,$ không bằng $1.$"
+    },
+    {
+     "x": "$\\int_a^b f(x)dx=-\\int_b^a f(x)dx$",
+     "a": true,
+     "why": "Đổi cận thì tích phân đổi dấu."
+    },
+    {
+     "x": "$\\int_1^2(2ax+b)dx=3a+b$",
+     "a": true,
+     "why": "$\\int_1^2(2ax+b)dx=\\left.\\left(ax^2+bx\\right)\\right|_1^2=(4a+2b)-(a+b)=3a+b.$"
+    },
+    {
+     "x": "Nếu ${\\int_a^b f(x)dx=3}$ và $\\int_a^b[3f(x)-g(x)]dx=10$ thì ${\\int_a^b g(x)dx=1}$",
+     "a": false,
+     "why": "$3\\cdot3-\\int_a^b g(x)dx=10$ nên ${\\int_a^b g(x)dx=-1},$ không phải $1.$"
+    }
+   ],
+   "hint": "Nhớ ba tính chất: cận bằng nhau cho $0,$ đổi cận đổi dấu, tích phân của tổng và của $k\\cdot f.$",
+   "alt": "Ý d hay nhầm dấu khi chuyển vế: $9-\\int g=10\\Rightarrow\\int g=-1.$"
+  },
+  {
+   "id": "gk2-12-nvt-2425-ds2",
+   "t": "tf",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm khi biết đạo hàm",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=h(x)}$ có đạo hàm ${h'(x)=3x^2}$ và hàm số ${y=g(x)}$ có đạo hàm ${g'(x)=e^x}.$",
+   "s": [
+    {
+     "x": "Hàm số $y=g(x)=e^x+C_2,$ với ${C_2\\in\\mathbb{R}}.$",
+     "a": true,
+     "why": "$g$ là một nguyên hàm của $e^x$ nên ${g(x)=e^x+C_2}.$"
+    },
+    {
+     "x": "Hàm số $y=h(x)=6x+C_1,$ với ${C_1\\in\\mathbb{R}}.$",
+     "a": false,
+     "why": "$h(x)=\\int3x^2dx=x^3+C_1;$ $6x$ là đạo hàm của $3x^2,$ không phải nguyên hàm."
+    },
+    {
+     "x": "$\\int xg'(x)dx=e^x(x-1)+C$ với ${C\\in\\mathbb{R}}$",
+     "a": true,
+     "why": "$\\int xe^xdx{:}$ đặt ${u=x},$ ${dv=e^xdx}$ được $xe^x-\\int e^xdx=xe^x-e^x+C=e^x(x-1)+C.$ Kiểm tra: $\\left(e^x(x-1)\\right)'=e^x(x-1)+e^x=xe^x.$"
+    },
+    {
+     "x": "Cho $f'(x)=3x^2+m-1.$ Cho ${f(0)=1},$ khi đó ${f(1)=m+1}$",
+     "a": true,
+     "why": "$f(x)=x^3+(m-1)x+C;$ ${f(0)=1}$ nên ${C=1};$ $f(1)=1+m-1+1=m+1.$"
+    }
+   ],
+   "hint": "Nguyên hàm của $x^n$ là $\\dfrac{x^{n+1}}{n+1},$ của $e^x$ là $e^x.$ Ý c dùng nguyên hàm từng phần, hoặc lấy đạo hàm vế phải để kiểm tra.",
+   "alt": "Ý b là bẫy lấy đạo hàm thay vì nguyên hàm. Ý d: đừng quên hằng số $C$ tìm từ ${f(0)=1}.$"
+  },
+  {
+   "id": "gk2-12-nvt-2425-ds3",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Giao điểm với trục, khoảng cách giữa hai mặt phẳng song song",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho mặt phẳng $(P)\\colon2x+5y-4z+20=0$ và mặt phẳng $(Q)\\colon-2x-5y+4z-9=0.$",
+   "s": [
+    {
+     "x": "Mặt phẳng $(P)$ cắt trục $Ox$ tại điểm $N(10;0;0).$",
+     "a": false,
+     "why": "Cho ${y=z=0}{:}$ $2x+20=0\\Leftrightarrow x=-10$ nên giao điểm là $(-10;0;0).$"
+    },
+    {
+     "x": "Một véc-tơ pháp tuyến của $(P)$ là ${\\vec{a}=(4;10;-8)}.$",
+     "a": true,
+     "why": "$(4;10;-8)=2(2;5;-4)$ cùng phương với vectơ pháp tuyến $(2;5;-4)$ của $(P).$"
+    },
+    {
+     "x": "Khoảng cách giữa hai mặt phẳng $(P)$ và $(Q)$ là $d=\\dfrac{11}{\\sqrt{45}}.$",
+     "a": true,
+     "why": "$(Q)\\colon2x+5y-4z+9=0$ song song với $(P);$ $d=\\dfrac{|20-9|}{\\sqrt{4+25+16}}=\\dfrac{11}{\\sqrt{45}}.$"
+    },
+    {
+     "x": "Mặt phẳng $(P)$ vuông góc với mặt phẳng $(Q).$",
+     "a": false,
+     "why": "Hai vectơ pháp tuyến $(2;5;-4)$ và $(-2;-5;4)$ cùng phương nên ${(P)\\parallel(Q)};$ tích vô hướng ${-45\\ne0},$ không vuông góc."
+    }
+   ],
+   "hint": "Nhân hai vế của $(Q)$ với $-1$ để thấy cùng vectơ pháp tuyến với $(P).$",
+   "alt": "Ý c: phải đưa hai phương trình về cùng hệ số $x,$ $y,$ $z$ rồi mới lấy ${|D_1-D_2|};$ lấy $|20-(-9)|=29$ là sai."
+  },
+  {
+   "id": "gk2-12-nvt-2425-tln1",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân 1/√x với điều kiện liên hệ hai cận",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho $a,$ $b$ là các số thực dương thỏa mãn ${\\sqrt a-\\sqrt b+1=0}.$ Giá trị tích phân $I=\\int_a^b\\dfrac{dx}{\\sqrt x}$ là.",
+   "a": 2,
+   "hint": "Một nguyên hàm của $\\dfrac1{\\sqrt x}$ là $2\\sqrt x.$",
+   "steps": [
+    "$I=\\left.2\\sqrt x\\right|_a^b=2\\left(\\sqrt b-\\sqrt a\\right)\\!.$",
+    "Từ ${\\sqrt a-\\sqrt b+1=0}$ có ${\\sqrt b-\\sqrt a=1}$ nên ${I=2}.$"
+   ],
+   "alt": "Không cần tìm $a,$ $b$ cụ thể. Ví dụ ${a=1},$ ${b=4}{:}$ $\\int_1^4\\dfrac{dx}{\\sqrt x}=2(2-1)=2.$"
+  },
+  {
+   "id": "gk2-12-nvt-2425-tln2",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Nguyên hàm của cos x thoả điều kiện",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $F(x)$ là một nguyên hàm của hàm ${f(x)=\\cos x}$ thỏa mãn ${F(0)=0}.$ Tính $F\\left(\\dfrac{\\pi}2\\right)\\!.$",
+   "a": 1,
+   "hint": "$\\int\\cos x\\,dx=\\sin x+C.$",
+   "steps": [
+    "${F(x)=\\sin x+C},$ ${F(0)=0}$ nên ${C=0}.$",
+    "$F\\left(\\dfrac{\\pi}2\\right)=\\sin\\dfrac{\\pi}2=1.$"
+   ],
+   "alt": "Nhầm $\\int\\cos x\\,dx=-\\sin x+C$ sẽ ra $-1.$"
+  },
+  {
+   "id": "gk2-12-nvt-2425-tln3",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Mặt phẳng trung trực của đoạn thẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho hai điểm $A(4;0;1)$ và $B(-2;2;3).$ Mặt phẳng trung trực của đoạn thẳng $AB$ có phương trình ${3x+my+nz=0}.$ Khi đó ${m+n}$ bằng",
+   "a": -2,
+   "hint": "Mặt phẳng trung trực đi qua trung điểm $I$ của $AB$ và nhận $\\overrightarrow{AB}$ làm vectơ pháp tuyến.",
+   "steps": [
+    "$I(1;1;2),$ ${\\overrightarrow{AB}=(-6;2;2)},$ chọn ${\\vec{n}=(3;-1;-1)}.$",
+    "Phương trình: $3(x-1)-(y-1)-(z-2)=0\\Leftrightarrow3x-y-z=0.$",
+    "Vậy ${m=-1},$ ${n=-1},$ ${m+n=-2}.$"
+   ],
+   "alt": "Hệ số $x$ của đề là $3$ nên phải chọn ${\\vec{n}=(3;-1;-1)},$ không dùng $(-6;2;2).$ Kiểm tra: $I$ thoả ${3-1-2=0}.$"
+  },
+  {
+   "id": "gk2-12-nvt-2425-tln4",
+   "t": "sa",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Dùng diện tích dưới đồ thị f' để tính giá trị f",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}.$ Hàm số ${y=f'(x)}$ có đồ thị như hình dưới. Biết diện tích hình phẳng giới hạn bởi trục $Ox$ và đồ thị hàm số ${y=f'(x)}$ trên đoạn $[-2;1]$ và $[1;4]$ lần lượt bằng $9$ và $12.$ Cho biết ${f(1)=3}.$ Tính giá trị biểu thức $P=f(-2)+f(4).$",
+   "fig": "<svg viewBox=\"0 0 333.4 262.8\" width=\"333.4\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M324.4 97.4 L315.4 100.8 L315.4 94Z\" fill=\"currentColor\"/><line x1=\"9\" y1=\"97.4\" x2=\"315.4\" y2=\"97.4\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M123 9 L126.4 18 L119.6 18Z\" fill=\"currentColor\"/><line x1=\"123\" y1=\"253.8\" x2=\"123\" y2=\"18\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M35.1 20.9 L38.2 43.7 L41.3 64.4 L44.4 83.1 L47.5 99.9 L50.6 114.9 L53.7 128.1 L56.8 139.5 L59.9 149.4 L63 157.7 L66.1 164.6 L69.2 170.1 L72.3 174.3 L75.4 177.3 L78.5 179.3 L81.5 180.1 L84.6 180.1 L87.7 179.2 L90.8 177.5 L93.9 175.1 L97 172.1 L100.1 168.6 L103.2 164.7 L106.3 160.4 L109.4 155.8 L112.5 151 L115.6 146 L118.7 141 L121.8 136 L124.9 131.1 L128 126.3 L131.1 121.7 L134.2 117.4 L137.3 113.4 L140.4 109.7 L143.5 106.4 L146.6 103.6 L149.7 101.3 L152.8 99.5 L155.9 98.2 L159 97.5 L162.1 97.4 L165.2 97.9 L168.2 99.1 L171.3 100.8 L174.4 103.2 L177.5 106.2 L180.6 109.7 L183.7 113.9 L186.8 118.5 L189.9 123.7 L193 129.4 L196.1 135.5 L199.2 141.9 L202.3 148.7 L205.4 155.6 L208.5 162.7 L211.6 169.9 L214.7 177.1 L217.8 184.1 L220.9 190.8 L224 197.2 L227.1 203.1 L230.2 208.3 L233.3 212.7 L236.4 216.2 L239.5 218.5 L242.6 219.5 L245.7 219 L248.8 216.9 L251.9 212.8 L254.9 206.5 L258 197.9 L261.1 186.7 L264.2 172.6 L267.3 155.4 L270.4 134.8 L273.5 110.4 L276.6 82 L279.7 49.3 L282 21.7\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><text x=\"320.4\" y=\"114.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">x</text><text x=\"320.4\" y=\"114.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"111\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">y</text><text x=\"111\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"113\" y=\"90.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">O</text><text x=\"113\" y=\"90.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><line x1=\"47\" y1=\"94.9\" x2=\"47\" y2=\"99.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"35\" y=\"113.4\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−2</text><text x=\"35\" y=\"113.4\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−2</text><line x1=\"161\" y1=\"94.9\" x2=\"161\" y2=\"99.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"161\" y=\"92.4\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">1</text><text x=\"161\" y=\"92.4\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"275\" y1=\"94.9\" x2=\"275\" y2=\"99.9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"285\" y=\"113.4\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">4</text><text x=\"285\" y=\"113.4\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text></svg>",
+   "figAlt": "Đồ thị y = f'(x): đi từ trên xuống cắt trục Ox tại x = −2, xuống điểm thấp nhất ở khoảng x = −1,1, đi lên chạm trục Ox tại x = 1 (tiếp xúc từ phía dưới), lại đi xuống điểm thấp nhất sâu hơn ở khoảng x = 3,1 rồi đi lên cắt Ox tại x = 4. Trên trục ghi −2, O, 1, 4, x, y.",
+   "a": 3,
+   "hint": "Trên $[-2;4]$ đồ thị $f'$ nằm dưới trục $Ox,$ nên $\\int f'(x)dx$ bằng trừ diện tích.",
+   "steps": [
+    "$\\int_{-2}^1f'(x)dx=-9$ nên $f(1)-f(-2)=-9,$ suy ra $f(-2)=3+9=12.$",
+    "$\\int_1^4f'(x)dx=-12$ nên $f(4)-f(1)=-12,$ suy ra $f(4)=3-12=-9.$",
+    "$P=12+(-9)=3.$"
+   ],
+   "alt": "Bẫy: lấy tích phân bằng $+9,$ $+12$ (quên đồ thị nằm dưới trục) sẽ ra ${f(-2)=-6},$ ${f(4)=15}$ và ${P=9}.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "gk2-12-nvt-2425-tl1",
+   "t": "tl",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tìm hàm số từ đạo hàm rồi tính tích phân",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "diem": null,
+   "q": "Cho hàm số $f(x).$ Biết ${f(0)=0}$ và $f'(x)=2\\sin^2\\dfrac x2+1.$ Tính $\\int_0^{\\frac{\\pi}2}f(x)dx$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$\\int_0^{\\frac{\\pi}2}f(x)dx=\\dfrac{\\pi^2}4-1\\approx1{,}47$",
+     "steps": [
+      "$f'(x)=2\\sin^2\\dfrac x2+1=(1-\\cos x)+1=2-\\cos x.$",
+      "$f(x)=2x-\\sin x+C;$ ${f(0)=0}$ nên ${C=0},$ ${f(x)=2x-\\sin x}.$",
+      "$\\int_0^{\\frac{\\pi}2}(2x-\\sin x)dx=\\left.\\left(x^2+\\cos x\\right)\\right|_0^{\\frac{\\pi}2}=\\left(\\dfrac{\\pi^2}4+0\\right)-(0+1)=\\dfrac{\\pi^2}4-1.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.5
+     ]
+    }
+   ],
+   "hint": "Hạ bậc: $2\\sin^2\\dfrac x2=1-\\cos x.$",
+   "alt": "Bẫy dấu: nguyên hàm của $-\\sin x$ là $\\cos x;$ cận $0$ cho ${\\cos0=1}$ nên phải trừ $1.$"
+  },
+  {
+   "id": "gk2-12-nvt-2425-tl2",
+   "t": "tl",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Mặt phẳng vuông góc với AB cắt ba trục, biết thể tích tứ diện",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "diem": null,
+   "q": "Trong không gian $Oxyz,$ cho hai điểm $A(1;2;1)$ và $B(3;-1;5).$ Mặt phẳng $(P)$ vuông góc với đường thẳng $AB$ và cắt các trục $Ox,$ $Oy$ và $Oz$ lần lượt tại các điểm $D,$ $E$ và $F.$ Khi thể tích của tứ diện $ODEF$ bằng $\\dfrac32.$ Viết phương trình mặt phẳng $(P).$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$(P)\\colon2x-3y+4z+6=0$ hoặc $(P)\\colon2x-3y+4z-6=0$",
+     "steps": [
+      "${(P)\\perp AB}$ nên $(P)$ nhận ${\\overrightarrow{AB}=(2;-3;4)}$ làm vectơ pháp tuyến: $(P)\\colon2x-3y+4z+d=0$ ${(d\\ne0)}.$",
+      "$D\\left(-\\dfrac d2;0;0\\right)\\!,$ $E\\left(0;\\dfrac d3;0\\right)\\!,$ $F\\left(0;0;-\\dfrac d4\\right)\\!.$",
+      "$V_{ODEF}=\\dfrac16\\cdot OD\\cdot OE\\cdot OF=\\dfrac16\\cdot\\dfrac{|d|}2\\cdot\\dfrac{|d|}3\\cdot\\dfrac{|d|}4=\\dfrac{|d|^3}{144}=\\dfrac32\\Leftrightarrow|d|^3=216\\Leftrightarrow d=\\pm6.$",
+      "Vậy $(P)\\colon2x-3y+4z+6=0$ hoặc $(P)\\colon2x-3y+4z-6=0.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "$OD,$ $OE,$ $OF$ đôi một vuông góc nên $V=\\dfrac16OD\\cdot OE\\cdot OF.$",
+   "alt": "Có hai mặt phẳng thoả mãn (đối xứng qua $O),$ đừng bỏ sót. ${d=0}$ thì $(P)$ đi qua $O,$ không tạo thành tứ diện."
+  }
+ ],
+ "luuY": "Tờ đề ghi điểm từng phần, không ghi điểm từng câu tự luận; ở đây chia đều mỗi câu 1 điểm."
+}
