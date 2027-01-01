@@ -43,3 +43,26 @@ body.h3-day .h3-nut{top:max(10px,env(safe-area-inset-top,0px));right:max(10px,en
 }
 @media (min-width:1000px) and (hover:hover){.h3-the:hover,.h3-sau:hover{box-shadow:0 0 0 2px var(--pri)}}
 .h3-chu .vt::after{content:"→";position:absolute;left:0;right:0;top:-4px;text-align:center;font-size:12px;line-height:1}
+/* Camera */
+.h3-mocam{width:100%;margin:0 0 14px;min-height:50px}.h3-mocam svg{width:22px;height:22px;flex:none}
+.h3-cam{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 12px;border-radius:12px;background:var(--pri);color:var(--pri-ink);font-weight:700;font-size:14.5px}.h3-cam svg{width:21px;height:21px}
+.h3-goi{top:58px}
+.h3-tab,.h3-chon{display:none}
+.h3-san video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72)}.h3-san video.guong{transform:scaleX(-1)}
+.h3-ar .h3-nut button{color:#fff;background:rgb(16 20 32/.72)}
+.h3-ar .h3-san{background:#10131b;color-scheme:dark}.h3-ar .h3-san>canvas{position:relative}
+.h3-ar :is(.h3-cam,.h3-goi,.h3-goc,.h3-sau,.h3-nut [data-h3to]){display:none}
+.h3-ar .h3-chu .dinh{text-shadow:0 0 4px #000,0 0 4px #000,0 1px 2px #000}
+.h3-dk{position:absolute;left:max(10px,env(safe-area-inset-left,0px));top:max(10px,env(safe-area-inset-top,0px));display:flex;gap:8px}
+.h3-dk button{min-width:44px;height:44px;padding:0 11px;border-radius:12px;background:rgb(16 20 32/.72);color:#fff;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:600}.h3-dk svg{width:22px;height:22px}.h3-dk button[aria-pressed=true]{background:#7f9dff;color:#0d1430}
+.h3-tn{position:absolute;left:12px;right:12px;top:calc(max(10px,env(safe-area-inset-top,0px)) + 54px);margin:0 auto;width:fit-content;max-width:440px;padding:9px 14px;border-radius:12px;background:rgb(16 20 32/.72);color:#fff;font-size:14px;line-height:1.4;text-align:center;pointer-events:none}.h3-tn:empty{display:none}
+.h3-ngon{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px rgb(0 0 0/.5);pointer-events:none}.h3-ngon.giu{background:#7f9dff;border-color:#0d1430}
+.h3-ar .h3-ben{position:fixed;left:0;right:0;bottom:0;z-index:61;display:block;max-width:640px;margin:0 auto;padding:10px 10px max(10px,env(safe-area-inset-bottom,0px));color-scheme:dark;color:var(--ink)}
+.h3-ar .h3-ben>.card,.h3-ar .h3-chon{display:none;margin:8px 0 0;background:rgb(20 25 38/.88);max-height:min(34dvh,300px);overflow-y:auto;box-shadow:none}
+.h3-ar [data-tab=so]>.h3-so,.h3-ar [data-tab=buoc]>.h3-buoc{display:block}.h3-ar [data-tab=chon]>.h3-chon{display:flex}
+.h3-ar .h3-so>h2{display:none}.h3-ar .h3-loi{min-height:0}
+.h3-ar .h3-tab{display:flex;gap:6px;justify-content:center}.h3-tab button{flex:1;max-width:160px;min-height:44px;border-radius:12px;background:rgb(16 20 32/.72);color:#fff;font-weight:700;font-size:14.5px}.h3-tab button[aria-pressed=true]{background:#7f9dff;color:#0d1430}
+.h3-chon{gap:8px;padding:8px;border-radius:14px;overflow-x:auto;overflow-y:hidden!important}
+.h3-chon button{flex:0 0 112px;padding:0 0 7px;border-radius:10px;overflow:hidden;background:#262d42;text-align:center;font-size:12.5px;font-weight:600;line-height:1.25;color:#eef0f6}.h3-chon button[aria-pressed=true]{box-shadow:0 0 0 3px #7f9dff inset}
+.h3-chon canvas{display:block;width:100%;aspect-ratio:3/2;margin-bottom:5px}.h3-chon span{display:block;padding:0 6px}
+@media (min-width:1000px){.h3-mocam{width:auto}.h3-goi{top:22px;left:132px}.h3-ar .h3-ben>.card{max-height:min(38dvh,340px)}}

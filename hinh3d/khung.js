@@ -131,7 +131,7 @@ if(dut&&fract(s/U)>.58)discard;gl_FragColor=vec4(k.rgb,a);}`;
 class Khung {
   constructor(cv, {lop, tinh=false}={}){
     this.cv = cv; this.lop = lop; this.tinh = tinh; this.bai = null; this.p = {}; this.buoc = 0; this.b = 0; this.dac = false; this.hienTen = true;
-    this.cam = {az:-1, el:.4, k:1}; this.dich = null; this.qt = [0,0]; this.ti = Math.min(devicePixelRatio||1, 2); this.cham = []; this.the = [];
+    this.cam = {az:-1, el:.4, k:1}; this.dich = null; this.qt = [0,0]; this.ti = Math.min(devicePixelRatio||1, 2); this.cham = []; this.the = []; this.ar = false; this.lech = 40; this.doiCho = [0,0]; this.toc = 7;   // ar: nền là camera; lech: nâng hình lên bao nhiêu điểm ảnh; doiCho: chỗ em đã kéo hình tới
     this.khoiTao(); if(tinh) return;
     cv.addEventListener('webglcontextlost', e=>{ e.preventDefault(); this.mat = true; });
     cv.addEventListener('webglcontextrestored', ()=>{ this.mat = false; this.khoiTao(); this.doi = true; this.goi(); });
@@ -149,7 +149,7 @@ class Khung {
   mo(bai, p, buoc=0){ this.bai = bai; this.p = p; this.buoc = this.b = buoc; const c = {...bai.cam, ...(bai.buoc[buoc]||{}).cam}; this.cam = {az:c.az*Math.PI/180, el:c.el*Math.PI/180, k:c.k||1}; this.dich = null; this.qt = [0,0]; this.doi = true; this.goi(); }
   sangBuoc(i){ this.buoc = i; const c = this.bai.buoc[i].cam; if(c) this.nhin({k:1, ...this.bai.cam, ...c}); if(this.nhe()) this.b = i; this.doi = true; this.goi(); }
   nhe(){ return matchMedia('(prefers-reduced-motion:reduce)').matches; }
-  nhin(c){ const q = 2*Math.PI, az = c.az*Math.PI/180; this.dich = {az:az+Math.round((this.cam.az-az)/q)*q, el:c.el*Math.PI/180, k:c.k||this.cam.k}; this.qt = [0,0]; if(this.nhe()){ this.cam = {...this.dich}; this.dich = null; } this.goi(); }
+  nhin(c){ const q = 2*Math.PI, az = c.az*Math.PI/180; this.dich = {az:az+Math.round((this.cam.az-az)/q)*q, el:c.el*Math.PI/180, k:c.k||this.cam.k}; this.qt = [0,0]; this.toc = 7; if(this.nhe()){ this.cam = {...this.dich}; this.dich = null; } this.goi(); }
   xoayTay(dx,dy){ const e = (this.coDat ? 3 : -60)*Math.PI/180; this.cam.az -= dx; this.cam.el = kep(this.cam.el+dy, e, 1.565); this.dich = null; }
   phong(k){ this.cam.k = kep(this.cam.k*k,.4,4); this.dich = null; this.goi(); }
   goi(){ if(!this.tinh && !this.hen) this.hen = requestAnimationFrame(t=>this.nhip(t)); }
@@ -157,7 +157,7 @@ class Khung {
     this.hen = 0; if(!this.cv.isConnected || !this.cv.offsetParent){ this.truoc = 0; return; }
     const dtt = this.truoc ? t-this.truoc : 16, dt = Math.min(dtt,50)/1000; let tiep = false;
     if(this.b!==this.buoc){ const d = this.buoc-this.b, v = dt/.5*Math.max(1,Math.abs(d)); this.b = Math.abs(d)<=v ? this.buoc : this.b+Math.sign(d)*v; this.doi = true; tiep = true; }
-    if(this.dich){ const c = this.cam, d = this.dich, k = 1-Math.exp(-dt*7); let xa = 0; for(const q of ['az','el','k']){ c[q] += (d[q]-c[q])*k; xa = Math.max(xa,Math.abs(d[q]-c[q])); } if(xa<.002){ Object.assign(c,d); this.dich = null; } tiep = true; }
+    if(this.dich){ const c = this.cam, d = this.dich, k = 1-Math.exp(-dt*this.toc); let xa = 0; for(const q of ['az','el','k']){ c[q] += (d[q]-c[q])*k; xa = Math.max(xa,Math.abs(d[q]-c[q])); } if(xa<.002){ Object.assign(c,d); this.dich = null; } tiep = true; }
     if(!this.cham.length && (Math.abs(this.qt[0])>.02||Math.abs(this.qt[1])>.02)){ this.xoayTay(this.qt[0]*dt,this.qt[1]*dt); const k = Math.exp(-dt*4); this.qt = [this.qt[0]*k,this.qt[1]*k]; tiep = true; }
     if(this.moiNhip && this.moiNhip(dt)){ this.doi = true; tiep = true; }
     // Máy vẽ không kịp thì giảm độ nét một bậc, hình vẫn chạy mượt
@@ -189,7 +189,7 @@ class Khung {
     if(this.doi) this.nap();
     const {az,el,k} = this.cam, tl = W/H, f = 1/Math.tan(GOC_NHIN/2), xa = this.bai.R/Math.sin(Math.atan(Math.tan(GOC_NHIN/2)*Math.min(1,tl)))/k, T = this.bai.tam;
     const z = [Math.cos(el)*Math.cos(az),Math.cos(el)*Math.sin(az),Math.sin(el)], E = V.cong(T,V.nhan(z,xa)), x = [-Math.sin(az),Math.cos(az),0], y = V.cheo(z,x), ne = Math.max(xa-this.bai.R*2.4,xa*.06), fa = xa+this.bai.R*8;
-    const M = this.M = nhanMT([f/tl,0,0,0, 0,f,0,0, 0,this.tinh?0:-40/H,(fa+ne)/(ne-fa),-1, 0,0,2*fa*ne/(ne-fa),0], [x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0, -V.cham(x,E),-V.cham(y,E),-V.cham(z,E),1]);
+    const M = this.M = nhanMT([f/tl,0,0,0, 0,f,0,0, this.tinh?0:-2*this.doiCho[0]/W,this.tinh?0:(2*this.doiCho[1]-this.lech)/H,(fa+ne)/(ne-fa),-1, 0,0,2*fa*ne/(ne-fa),0], [x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0, -V.cham(x,E),-V.cham(y,E),-V.cham(z,E),1]);
     gl.viewport(0,0,pw,ph); gl.clearColor(0,0,0,0); gl.depthMask(true); gl.colorMask(true,true,true,true); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
     gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.CULL_FACE);
     const u = this.pM.u; gl.useProgram(this.pM.p); gl.bindBuffer(gl.ARRAY_BUFFER,this.bM); for(let i=0;i<5;i++) i<2 ? gl.enableVertexAttribArray(i) : gl.disableVertexAttribArray(i);
@@ -197,7 +197,7 @@ class Khung {
     const ds = this.g.luoiDs, doDac = m => this.dac && m.khoi ? 1 : m.a, dac = ds.filter(m=>!m.nen && doDac(m)>=.995), mo = ds.filter(m=>!m.nen && doDac(m)<.995), ve = m => gl.drawArrays(gl.TRIANGLES,m.i,m.n), son = m => { gl.uniform4f(u.C,...this.mau(m.mau),doDac(m)); gl.uniform1f(u.R,m.rim||0); };
     gl.enable(gl.POLYGON_OFFSET_FILL);
     const nen = ds.find(m=>m.nen);
-    if(nen){ const {O,r} = this.g.nen; gl.polygonOffset(3,6); gl.uniform1f(u.K,1); gl.uniform4f(u.T,O[0],O[1],r,0); son(nen); ve(nen);
+    if(nen){ const {O,r} = this.g.nen; gl.polygonOffset(3,6); gl.uniform1f(u.K,1); gl.uniform4f(u.T,O[0],O[1],r,0); gl.uniform4f(u.C,...this.mau(nen.mau),this.ar?.3:1); gl.uniform1f(u.R,0); ve(nen);
       const do_ = ds.filter(m=>!m.nen && m.bong!==0 && (m.a>=.5||m.khoi&&m.a>.15));
       if(do_.length && Math.abs(O[2])<1e-6){ gl.polygonOffset(2,3); gl.uniform1f(u.K,2); gl.uniform1f(u.B,1); gl.uniform4f(u.C,0,0,0,this.toi?.34:.15); gl.depthMask(false); gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL,0,255); gl.stencilOp(gl.KEEP,gl.KEEP,gl.INCR); do_.forEach(ve); gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.uniform1f(u.B,0); } gl.uniform1f(u.K,0); }
     gl.polygonOffset(1,1); dac.forEach(m=>{ son(m); ve(m); });
@@ -222,7 +222,7 @@ class Khung {
     const cv = this.cv, tim = e => this.cham.find(c=>c.id===e.pointerId), kc = () => Math.hypot(this.cham[0].x-this.cham[1].x,this.cham[0].y-this.cham[1].y);
     cv.addEventListener('pointerdown', e=>{ cv.setPointerCapture(e.pointerId); this.cham.push({id:e.pointerId,x:e.clientX,y:e.clientY}); this.qt = [0,0]; this.dich = null; this.luc = e.timeStamp; if(this.khiCham) this.khiCham(); });
     cv.addEventListener('pointermove', e=>{ const c = tim(e); if(!c) return;
-      if(this.cham.length===2){ const a = kc(); c.x = e.clientX; c.y = e.clientY; if(a>10) this.cam.k = kep(this.cam.k*kc()/a,.4,4); this.goi(); return; }
+      if(this.cham.length===2){ const a = kc(); if(this.ar){ this.doiCho[0] += (e.clientX-c.x)/2; this.doiCho[1] += (e.clientY-c.y)/2; } c.x = e.clientX; c.y = e.clientY; if(a>10) this.cam.k = kep(this.cam.k*kc()/a,.4,4); this.goi(); return; }
       if(this.cham.length>2) return;
       const dx = (e.clientX-c.x)*.0085, dy = (e.clientY-c.y)*.0085, dt = Math.max(e.timeStamp-this.luc,4)/1000; c.x = e.clientX; c.y = e.clientY; this.luc = e.timeStamp; this.xoayTay(dx,dy); this.qt = [this.qt[0]*.5+dx/dt*.5,this.qt[1]*.5+dy/dt*.5].map(v=>kep(v,-3.5,3.5)); this.goi(); });
     const tha = e => { const i = this.cham.findIndex(c=>c.id===e.pointerId); if(i<0) return; if(this.cham.length>1 || e.timeStamp-this.luc>80 || e.type==='pointercancel' || this.nhe()) this.qt = [0,0]; this.cham.splice(i,1); this.goi(); };
