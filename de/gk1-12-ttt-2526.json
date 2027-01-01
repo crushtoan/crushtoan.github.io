@@ -1,0 +1,591 @@
+{
+ "id": "gk1-12-ttt-2526",
+ "kind": "gk",
+ "grade": 12,
+ "ki": 1,
+ "color": "#15803d",
+ "title": "GK1 Toán 12 – THPT Tôn Thất Tùng 2025–2026",
+ "sub": "Đề chính thức, mã 101 · THPT Tôn Thất Tùng, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Tôn Thất Tùng, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án và hướng dẫn chấm tự luận theo bản của trường, đã tự giải lại và khớp toàn bộ đáp số. Câu 4 trả lời ngắn đề in hỏi “chi phí trung bình tối đa”, lời hỏi đã sửa cho đúng với đáp án 250."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "gk1-12-ttt-2526-tn1",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B4",
+   "tenDang": "Số hệ số âm của hàm bậc nhất trên bậc nhất",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho hàm số $y=\\dfrac{ax-4}{bx+c},$ ${(a, b, c\\in\\mathbb{R})}$ có bảng biến thiên như hình dưới. Trong các hệ số $a,$ $b,$ $c$ có bao nhiêu số âm?",
+   "fig": "<svg viewBox=\"0 0 330 152\" width=\"330\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"1\" width=\"328\" height=\"150\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"1\" y1=\"30\" x2=\"329\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"1\" y1=\"58\" x2=\"329\" y2=\"58\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"46\" y1=\"1\" x2=\"46\" y2=\"151\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"23\" y=\"20\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"23\" y=\"49\" text-anchor=\"middle\" font-size=\"14\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">f′(x)</text><text x=\"23\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">f(x)</text><text x=\"68\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">−∞</text><text x=\"185\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"302\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">+∞</text><text x=\"126.5\" y=\"49\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">+</text><text x=\"243.5\" y=\"49\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">+</text><line x1=\"183.3\" y1=\"30\" x2=\"183.3\" y2=\"151\" stroke=\"currentColor\" stroke-width=\"1.1\"/><line x1=\"186.7\" y1=\"30\" x2=\"186.7\" y2=\"151\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"68\" y=\"142\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"177\" y=\"77\" text-anchor=\"end\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">+∞</text><text x=\"193\" y=\"142\" text-anchor=\"start\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">−∞</text><text x=\"302\" y=\"77\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">1</text><path d=\"M153.6 77 L148.9 84.2 L145.4 79.3Z\" fill=\"currentColor\"/><line x1=\"79.1\" y1=\"132\" x2=\"147.2\" y2=\"81.8\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M290.9 77 L286.2 84.2 L282.7 79.3Z\" fill=\"currentColor\"/><line x1=\"216.4\" y1=\"132\" x2=\"284.5\" y2=\"81.8\" stroke=\"currentColor\" stroke-width=\"1.4\"/></svg>",
+   "figAlt": "Bảng biến thiên. x: −∞; 1; +∞. f'(x) dương trên hai khoảng, không xác định tại 1 (hai gạch). f(x): từ 1 tăng lên +∞ khi x tới 1 từ bên trái; từ −∞ tăng lên 1 khi x tới +∞.",
+   "o": [
+    "$0.$",
+    "$2.$",
+    "$3.$",
+    "$1.$"
+   ],
+   "a": 3,
+   "hint": "Hai tiệm cận cho hai đẳng thức giữa $a,$ $b,$ $c;$ dấu của $y'$ cho điều kiện còn lại.",
+   "steps": [
+    "Tiệm cận ngang $y=\\dfrac ab=1$ nên ${a=b}.$ Tiệm cận đứng $x=-\\dfrac cb=1$ nên ${c=-b}.$",
+    "$y'=\\dfrac{ac+4b}{(bx+c)^2}\\gt0$ nên ${ac+4b\\gt0},$ tức là $-b^2+4b\\gt0\\Leftrightarrow0\\lt b\\lt4.$",
+    "Suy ra ${a=b\\gt0}$ và ${c=-b\\lt0}.$ Có đúng $1$ số âm. Chọn **D**."
+   ],
+   "alt": "Chỉ dùng hai tiệm cận thì chưa biết dấu của $b,$ phải dùng thêm ${y'\\gt0}.$"
+  },
+  {
+   "id": "gk1-12-ttt-2526-tn2",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Khoảng đồng biến từ bảng xét dấu đạo hàm",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ có bảng xét dấu đạo hàm như hình dưới. Hàm số đã cho đồng biến trên khoảng",
+   "fig": "<svg viewBox=\"0 0 340 64\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"1\" width=\"338\" height=\"62\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"1\" y1=\"30\" x2=\"339\" y2=\"30\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"54\" y1=\"1\" x2=\"54\" y2=\"63\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"27\" y=\"20\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"27\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y′</text><text x=\"78\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">−∞</text><text x=\"156\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">0</text><text x=\"234\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">2</text><text x=\"312\" y=\"20\" text-anchor=\"middle\" font-size=\"15\" font-family=\"inherit\" fill=\"currentColor\">+∞</text><text x=\"117\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">−</text><text x=\"195\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">+</text><text x=\"273\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">−</text><text x=\"156\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">0</text><text x=\"234\" y=\"51\" text-anchor=\"middle\" font-size=\"16\" font-family=\"inherit\" fill=\"currentColor\">0</text></svg>",
+   "figAlt": "Bảng xét dấu đạo hàm. x: −∞; 0; 2; +∞. y' âm trên (−∞;0), bằng 0 tại 0, dương trên (0;2), bằng 0 tại 2, âm trên (2;+∞).",
+   "o": [
+    "$(0;2).$",
+    "$(-\\infty;0).$",
+    "$(1;4).$",
+    "$(4;+\\infty).$"
+   ],
+   "a": 0,
+   "hint": "Chọn khoảng có ${y'\\gt0}.$",
+   "steps": [
+    "${y'\\gt0}$ trên $(0;2)$ nên hàm số đồng biến trên $(0;2).$ Chọn **A**."
+   ],
+   "alt": "$(1;4)$ chứa $(2;4)$ là chỗ ${y'\\lt0}.$"
+  },
+  {
+   "id": "gk1-12-ttt-2526-tn3",
+   "t": "mc",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "12B2",
+   "tenDang": "Giá trị lớn nhất, nhỏ nhất của hàm bậc ba trên đoạn",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $y=x^3+3x^2-9x+1.$ Giá trị lớn nhất $M$ và giá trị nhỏ nhất $m$ của hàm số trên đoạn $[0;4]$ là",
+   "o": [
+    "${M=28},$ ${m=-4}.$",
+    "${M=28},$ ${m=1}.$",
+    "${M=77},$ ${m=1}.$",
+    "${M=77},$ ${m=-4}.$"
+   ],
+   "a": 3,
+   "hint": "Giải ${y'=0},$ chỉ lấy nghiệm trong $[0;4].$",
+   "steps": [
+    "$y'=3x^2+6x-9=0\\Leftrightarrow x=1$ hoặc ${x=-3}$ (loại).",
+    "${y(0)=1};$ ${y(1)=-4};$ $y(4)=64+48-36+1=77.$",
+    "${M=77},$ ${m=-4}.$ Chọn **D**."
+   ],
+   "alt": "${y(-3)=28}$ nhưng $-3$ không thuộc $[0;4]{:}$ phương án A, B gài chỗ này."
+  },
+  {
+   "id": "gk1-12-ttt-2526-tn4",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Số điểm cực trị khi biết đạo hàm",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ có đạo hàm $f'(x)=x(x-1)(x+2)^3,$ ${∀x\\in\\mathbb{R}}.$ Số điểm cực trị của hàm số đã cho là",
+   "o": [
+    "$2.$",
+    "$1.$",
+    "$5.$",
+    "$3.$"
+   ],
+   "a": 3,
+   "hint": "Đếm số nghiệm bội lẻ của $f'(x).$",
+   "steps": [
+    "$f'(x)=0\\Leftrightarrow x=0;$ ${x=1};$ ${x=-2}.$",
+    "Cả ba nghiệm đều là nghiệm bội lẻ nên $f'(x)$ đổi dấu qua cả ba.",
+    "Hàm số có $3$ điểm cực trị. Chọn **D**."
+   ],
+   "alt": "${x=-2}$ là nghiệm bội ba, vẫn đổi dấu. Chỉ nghiệm bội chẵn mới bị loại."
+  },
+  {
+   "id": "gk1-12-ttt-2526-tn5",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B3",
+   "tenDang": "Tiệm cận xiên của hàm bậc hai trên bậc nhất",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tiệm cận xiên của đồ thị hàm số $y=\\dfrac{2x^2-x+1}{x-1}$ là đường thẳng có phương trình",
+   "o": [
+    "${y=2x}.$",
+    "${y=2x+1}.$",
+    "${y=2x-1}.$",
+    "${y=x+1}.$"
+   ],
+   "a": 1,
+   "hint": "Chia tử cho mẫu.",
+   "steps": [
+    "$2x^2-x+1=(x-1)(2x+1)+2$ nên $y=2x+1+\\dfrac2{x-1}.$",
+    "Tiệm cận xiên là ${y=2x+1}.$ Chọn **B**."
+   ],
+   "alt": "Chép luôn hệ số $-1$ của tử sẽ ra phương án C."
+  },
+  {
+   "id": "gk1-12-ttt-2526-tn6",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B4",
+   "tenDang": "Nhận dạng hàm bậc ba từ đồ thị",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Đường cong trong hình dưới là đồ thị của hàm số nào dưới đây?",
+   "fig": "<svg viewBox=\"0 0 261.6 246\" width=\"261.6\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"126.6\" y1=\"204\" x2=\"126.6\" y2=\"114\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"84.6\" y1=\"114\" x2=\"126.6\" y2=\"114\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"168.6\" y1=\"204\" x2=\"168.6\" y2=\"174\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"84.6\" y1=\"174\" x2=\"168.6\" y2=\"174\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"210.6\" y1=\"204\" x2=\"210.6\" y2=\"54\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"84.6\" y1=\"54\" x2=\"210.6\" y2=\"54\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M252.6 204 L243.6 207.4 L243.6 200.6Z\" fill=\"currentColor\"/><line x1=\"9\" y1=\"204\" x2=\"243.6\" y2=\"204\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M84.6 9 L88 18 L81.2 18Z\" fill=\"currentColor\"/><line x1=\"84.6\" y1=\"237\" x2=\"84.6\" y2=\"18\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M35.1 228.4 L37.4 209.9 L39.8 192.6 L42.2 176.6 L44.6 161.7 L47 147.9 L49.3 135.2 L51.7 123.6 L54.1 113 L56.5 103.4 L58.9 94.7 L61.2 87 L63.6 80.2 L66 74.3 L68.4 69.2 L70.7 64.9 L73.1 61.3 L75.5 58.5 L77.9 56.4 L80.3 55 L82.6 54.2 L85 54 L87.4 54.4 L89.8 55.3 L92.2 56.7 L94.5 58.6 L96.9 61 L99.3 63.7 L101.7 66.8 L104 70.3 L106.4 74.1 L108.8 78.1 L111.2 82.4 L113.6 86.9 L115.9 91.6 L118.3 96.5 L120.7 101.4 L123.1 106.5 L125.4 111.5 L127.8 116.6 L130.2 121.7 L132.6 126.7 L135 131.7 L137.3 136.5 L139.7 141.2 L142.1 145.7 L144.5 150 L146.9 154 L149.2 157.8 L151.6 161.3 L154 164.4 L156.4 167.1 L158.7 169.4 L161.1 171.3 L163.5 172.7 L165.9 173.6 L168.3 174 L170.6 173.8 L173 173 L175.4 171.5 L177.8 169.4 L180.2 166.6 L182.5 163 L184.9 158.7 L187.3 153.5 L189.7 147.6 L192 140.7 L194.4 133 L196.8 124.3 L199.2 114.7 L201.6 104.1 L203.9 92.4 L206.3 79.7 L208.7 65.9 L211.1 50.9 L213.4 34.8 L215.8 17.5\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><text x=\"248.6\" y=\"221\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">x</text><text x=\"248.6\" y=\"221\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"72.6\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">y</text><text x=\"72.6\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"75.6\" y=\"219\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">O</text><text x=\"75.6\" y=\"219\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><line x1=\"126.6\" y1=\"201.5\" x2=\"126.6\" y2=\"206.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"126.6\" y=\"220\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">1</text><text x=\"126.6\" y=\"220\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"168.6\" y1=\"201.5\" x2=\"168.6\" y2=\"206.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"168.6\" y=\"220\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">2</text><text x=\"168.6\" y=\"220\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><line x1=\"210.6\" y1=\"201.5\" x2=\"210.6\" y2=\"206.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"210.6\" y=\"220\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">3</text><text x=\"210.6\" y=\"220\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><line x1=\"82.1\" y1=\"54\" x2=\"87.1\" y2=\"54\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"76.6\" y=\"54\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">5</text><text x=\"76.6\" y=\"54\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">5</text><line x1=\"82.1\" y1=\"114\" x2=\"87.1\" y2=\"114\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"77.6\" y=\"119\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">3</text><text x=\"77.6\" y=\"119\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><line x1=\"82.1\" y1=\"174\" x2=\"87.1\" y2=\"174\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"77.6\" y=\"179\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">1</text><text x=\"77.6\" y=\"179\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><circle cx=\"84.6\" cy=\"54\" r=\"2.8\" fill=\"currentColor\"/><circle cx=\"126.6\" cy=\"114\" r=\"2.8\" fill=\"currentColor\"/><circle cx=\"168.6\" cy=\"174\" r=\"2.8\" fill=\"currentColor\"/><circle cx=\"210.6\" cy=\"54\" r=\"2.8\" fill=\"currentColor\"/></svg>",
+   "figAlt": "Đồ thị hàm bậc ba đi lên từ trái, tới điểm cực đại (0; 5) trên trục Oy, đi xuống qua điểm (1; 3), tới điểm cực tiểu (2; 1), rồi đi lên qua điểm (3; 5). Chấm tròn và nét đứt ở các điểm (1; 3), (2; 1), (3; 5). Trục Oy ghi 5, 3, 1; trục Ox ghi 1, 2, 3.",
+   "o": [
+    "${y=x^3-3x^2+5}.$",
+    "${y=x^3+3x+5}.$",
+    "${y=x^3-3x+5}.$",
+    "$y=-x^3+3x^2+5.$"
+   ],
+   "a": 0,
+   "hint": "Hai điểm cực trị có hoành độ $0$ và $2.$",
+   "steps": [
+    "Nhánh bên phải đi lên nên ${a\\gt0},$ loại D.",
+    "Đồ thị có điểm cực trị tại ${x=0}$ và ${x=2}{:}$ hàm ở A có $y'=3x^2-6x=3x(x-2),$ đúng.",
+    "Hàm ở B không có cực trị, hàm ở C có cực trị tại ${x=±1}$ nên đều loại.",
+    "Lưu ý: đề in “là của đồ thị của hàm số”, ở đây ghi “là đồ thị của hàm số”. Chọn **A**."
+   ],
+   "alt": "Kiểm tra nhanh: $y(2)=8-12+5=1.$"
+  },
+  {
+   "id": "gk1-12-ttt-2526-tn7",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Điểm cực tiểu của đồ thị hàm bậc ba",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tìm điểm cực tiểu của đồ thị hàm số $y=\\dfrac13x^3-2x^2+3x+1.$",
+   "o": [
+    "${x=3}.$",
+    "${x=1}.$",
+    "$\\left(1;\\dfrac73\\right)\\!.$",
+    "$(3;1).$"
+   ],
+   "a": 3,
+   "hint": "Đề hỏi điểm của đồ thị hàm số nên đáp án phải là một cặp toạ độ.",
+   "steps": [
+    "$y'=x^2-4x+3=0\\Leftrightarrow x=1$ hoặc ${x=3}.$",
+    "$y'$ đổi dấu từ âm sang dương qua ${x=3};$ $y(3)=9-18+9+1=1.$",
+    "Điểm cực tiểu của đồ thị là $(3;1).$ Chọn **D**."
+   ],
+   "alt": "${x=3}$ là điểm cực tiểu của hàm số, không phải của đồ thị. $\\left(1;\\dfrac73\\right)$ là điểm cực đại."
+  },
+  {
+   "id": "gk1-12-ttt-2526-tn8",
+   "t": "mc",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "12B5",
+   "tenDang": "Vận tốc của khinh khí cầu",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Một khinh khí cầu di chuyển ở độ cao $h$ (tính bằng m) vào thời điểm $t$ phút được cho bởi công thức $h(t)=6t^3-81t^2+324t.$ Hỏi tại thời điểm ${t=2}$ phút thì vận tốc của khinh khí cầu là bao nhiêu?",
+   "o": [
+    "$24.$",
+    "$315.$",
+    "$72.$",
+    "$405.$"
+   ],
+   "a": 2,
+   "hint": "Vận tốc là đạo hàm của độ cao theo thời gian.",
+   "steps": [
+    "$v(t)=h'(t)=18t^2-162t+324.$",
+    "$v(2)=72-324+324=72$ (m/phút). Chọn **C**."
+   ],
+   "alt": "Thay ${t=2}$ vào $h$ được độ cao 372 m, không phải vận tốc."
+  },
+  {
+   "id": "gk1-12-ttt-2526-tn9",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Khoảng nghịch biến từ đồ thị",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ có đồ thị như hình dưới. Hàm số đã cho nghịch biến trên khoảng nào dưới đây?",
+   "fig": "<svg viewBox=\"0 0 253.2 207\" width=\"253.2\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"164.4\" y1=\"81\" x2=\"164.4\" y2=\"171\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"80.4\" y1=\"171\" x2=\"164.4\" y2=\"171\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M244.2 81 L235.2 84.4 L235.2 77.6Z\" fill=\"currentColor\"/><line x1=\"9\" y1=\"81\" x2=\"235.2\" y2=\"81\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M80.4 9 L83.8 18 L77 18Z\" fill=\"currentColor\"/><line x1=\"80.4\" y1=\"198\" x2=\"80.4\" y2=\"18\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M35.4 191.2 L37.7 175.6 L40 161.1 L42.3 147.6 L44.6 135.1 L46.9 123.6 L49.2 113.1 L51.5 103.6 L53.8 94.9 L56 87.1 L58.3 80.2 L60.6 74.1 L62.9 68.7 L65.2 64.2 L67.5 60.3 L69.8 57.2 L72.1 54.7 L74.4 52.9 L76.7 51.7 L79 51.1 L81.3 51 L83.6 51.5 L85.9 52.5 L88.2 53.9 L90.5 55.8 L92.8 58 L95.1 60.7 L97.3 63.7 L99.6 67 L101.9 70.6 L104.2 74.5 L106.5 78.6 L108.8 82.9 L111.1 87.4 L113.4 92 L115.7 96.8 L118 101.6 L120.3 106.5 L122.6 111.4 L124.9 116.3 L127.2 121.2 L129.5 126 L131.8 130.7 L134.1 135.3 L136.4 139.8 L138.6 144.1 L140.9 148.1 L143.2 152 L145.5 155.6 L147.8 158.8 L150.1 161.8 L152.4 164.4 L154.7 166.6 L157 168.4 L159.3 169.7 L161.6 170.6 L163.9 171 L166.2 170.8 L168.5 170.1 L170.8 168.8 L173.1 166.9 L175.4 164.3 L177.7 161.1 L179.9 157.2 L182.2 152.5 L184.5 147 L186.8 140.8 L189.1 133.7 L191.4 125.8 L193.7 117 L196 107.3 L198.3 96.6 L200.6 85 L202.9 72.3 L205.2 58.7 L207.5 44 L209.8 28.1 L210.9 19.8\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><text x=\"240.2\" y=\"98\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">x</text><text x=\"240.2\" y=\"98\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"68.4\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">y</text><text x=\"68.4\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"70.4\" y=\"96\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">O</text><text x=\"70.4\" y=\"96\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><line x1=\"38.4\" y1=\"78.5\" x2=\"38.4\" y2=\"83.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"33.4\" y=\"97\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−1</text><text x=\"33.4\" y=\"97\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><line x1=\"122.4\" y1=\"78.5\" x2=\"122.4\" y2=\"83.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"129.4\" y=\"76\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">1</text><text x=\"129.4\" y=\"76\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"164.4\" y1=\"78.5\" x2=\"164.4\" y2=\"83.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"164.4\" y=\"76\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">2</text><text x=\"164.4\" y=\"76\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><line x1=\"206.4\" y1=\"78.5\" x2=\"206.4\" y2=\"83.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"215.4\" y=\"97\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">3</text><text x=\"215.4\" y=\"97\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><line x1=\"77.9\" y1=\"51\" x2=\"82.9\" y2=\"51\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"72.4\" y=\"51\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">1</text><text x=\"72.4\" y=\"51\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"77.9\" y1=\"111\" x2=\"82.9\" y2=\"111\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"73.4\" y=\"116\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−1</text><text x=\"73.4\" y=\"116\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><line x1=\"77.9\" y1=\"141\" x2=\"82.9\" y2=\"141\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"73.4\" y=\"146\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−2</text><text x=\"73.4\" y=\"146\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−2</text><line x1=\"77.9\" y1=\"171\" x2=\"82.9\" y2=\"171\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"73.4\" y=\"176\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−3</text><text x=\"73.4\" y=\"176\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−3</text><circle cx=\"80.4\" cy=\"51\" r=\"2.8\" fill=\"currentColor\"/></svg>",
+   "figAlt": "Đồ thị hàm bậc ba đi lên từ trái, tới điểm cực đại (0; 1) trên trục Oy, đi xuống tới điểm cực tiểu (2; −3), rồi đi lên, cắt trục Ox gần 3. Nét đứt dóng (2; −3) tới hai trục. Trục Ox ghi −1, 1, 2, 3; trục Oy ghi 1, −1, −2, −3.",
+   "o": [
+    "$(-3;1).$",
+    "$(-1;2).$",
+    "$(0;2).$",
+    "$(-\\infty;0)$ và $(2;+\\infty).$"
+   ],
+   "a": 2,
+   "hint": "Đọc trên trục $Ox$ đoạn mà đồ thị đi xuống.",
+   "steps": [
+    "Đồ thị đi xuống từ ${x=0}$ đến ${x=2}$ nên hàm số nghịch biến trên $(0;2).$ Chọn **C**."
+   ],
+   "alt": "$(-3;1)$ là khoảng đọc trên trục $Oy,$ không dùng được."
+  },
+  {
+   "id": "gk1-12-ttt-2526-tn10",
+   "t": "mc",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "12B2",
+   "tenDang": "Giá trị nhỏ nhất trên đoạn từ đồ thị",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=f(x)}$ xác định và liên tục trên đoạn $[-2;2]$ và có đồ thị là đường cong trong hình dưới. Giá trị nhỏ nhất của hàm số trên đoạn $[-2;2]$ là",
+   "fig": "<svg viewBox=\"0 0 257.4 218\" width=\"257.4\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"47\" y1=\"113\" x2=\"47\" y2=\"193\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"123\" y1=\"193\" x2=\"47\" y2=\"193\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"85\" y1=\"113\" x2=\"85\" y2=\"73\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"123\" y1=\"73\" x2=\"85\" y2=\"73\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"161\" y1=\"113\" x2=\"161\" y2=\"153\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"123\" y1=\"153\" x2=\"161\" y2=\"153\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"199\" y1=\"113\" x2=\"199\" y2=\"33\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"123\" y1=\"33\" x2=\"199\" y2=\"33\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M248.4 113 L239.4 116.4 L239.4 109.6Z\" fill=\"currentColor\"/><line x1=\"9\" y1=\"113\" x2=\"239.4\" y2=\"113\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M123 9 L126.4 18 L119.6 18Z\" fill=\"currentColor\"/><line x1=\"123\" y1=\"209\" x2=\"123\" y2=\"18\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M47 193 L48.5 183.2 L49.9 173.9 L51.4 165.1 L52.8 156.7 L54.3 148.8 L55.8 141.3 L57.2 134.2 L58.7 127.6 L60.2 121.3 L61.6 115.5 L63.1 110.1 L64.5 105.1 L66 100.5 L67.5 96.3 L68.9 92.4 L70.4 88.9 L71.8 85.8 L73.3 83.1 L74.8 80.6 L76.2 78.6 L77.7 76.8 L79.2 75.4 L80.6 74.4 L82.1 73.6 L83.5 73.1 L85 73 L85 73 L86.5 73.1 L87.9 73.3 L89.4 73.7 L90.8 74.3 L92.3 75 L93.8 75.8 L95.2 76.7 L96.7 77.8 L98.2 79 L99.6 80.4 L101.1 81.8 L102.5 83.4 L104 85 L105.5 86.7 L106.9 88.6 L108.4 90.5 L109.8 92.5 L111.3 94.5 L112.8 96.7 L114.2 98.9 L115.7 101.1 L117.2 103.4 L118.6 105.7 L120.1 108.1 L121.5 110.6 L123 113 L123 113 L124.5 115.4 L125.9 117.9 L127.4 120.3 L128.8 122.6 L130.3 124.9 L131.8 127.1 L133.2 129.3 L134.7 131.5 L136.2 133.5 L137.6 135.5 L139.1 137.4 L140.5 139.3 L142 141 L143.5 142.6 L144.9 144.2 L146.4 145.6 L147.8 147 L149.3 148.2 L150.8 149.3 L152.2 150.2 L153.7 151 L155.2 151.7 L156.6 152.3 L158.1 152.7 L159.5 152.9 L161 153 L161 153 L162.5 152.9 L163.9 152.4 L165.4 151.6 L166.8 150.6 L168.3 149.2 L169.8 147.4 L171.2 145.4 L172.7 142.9 L174.2 140.2 L175.6 137.1 L177.1 133.6 L178.5 129.7 L180 125.5 L181.5 120.9 L182.9 115.9 L184.4 110.5 L185.8 104.7 L187.3 98.4 L188.8 91.8 L190.2 84.7 L191.7 77.2 L193.2 69.3 L194.6 60.9 L196.1 52.1 L197.5 42.8 L199 33\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><text x=\"244.4\" y=\"130\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">x</text><text x=\"244.4\" y=\"130\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"111\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">y</text><text x=\"111\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"113\" y=\"128\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">O</text><text x=\"113\" y=\"128\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><line x1=\"47\" y1=\"110.5\" x2=\"47\" y2=\"115.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"43\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−2</text><text x=\"43\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−2</text><line x1=\"85\" y1=\"110.5\" x2=\"85\" y2=\"115.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"82\" y=\"129\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−1</text><text x=\"82\" y=\"129\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><line x1=\"161\" y1=\"110.5\" x2=\"161\" y2=\"115.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"161\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">1</text><text x=\"161\" y=\"108\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"199\" y1=\"110.5\" x2=\"199\" y2=\"115.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"199\" y=\"129\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">2</text><text x=\"199\" y=\"129\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><line x1=\"120.5\" y1=\"33\" x2=\"125.5\" y2=\"33\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"116\" y=\"38\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">4</text><text x=\"116\" y=\"38\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text><line x1=\"120.5\" y1=\"73\" x2=\"125.5\" y2=\"73\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"134\" y=\"74\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">2</text><text x=\"134\" y=\"74\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><line x1=\"120.5\" y1=\"153\" x2=\"125.5\" y2=\"153\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"116\" y=\"158\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−2</text><text x=\"116\" y=\"158\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−2</text><line x1=\"120.5\" y1=\"193\" x2=\"125.5\" y2=\"193\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"143\" y=\"202\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−4</text><text x=\"143\" y=\"202\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−4</text><circle cx=\"47\" cy=\"193\" r=\"2.8\" fill=\"currentColor\"/><circle cx=\"199\" cy=\"33\" r=\"2.8\" fill=\"currentColor\"/></svg>",
+   "figAlt": "Đồ thị trên đoạn từ −2 đến 2: bắt đầu tại (−2; −4), đi lên tới đỉnh (−1; 2), đi xuống qua gốc toạ độ O tới đáy (1; −2), đi lên kết thúc tại (2; 4). Nét đứt dóng bốn điểm này tới hai trục.",
+   "o": [
+    "$-4.$",
+    "$-2.$",
+    "$1.$",
+    "$4.$"
+   ],
+   "a": 0,
+   "hint": "Xét cả hai đầu mút của đoạn.",
+   "steps": [
+    "Điểm thấp nhất của đồ thị là $(-2;-4).$",
+    "Giá trị nhỏ nhất bằng $-4.$ Chọn **A**."
+   ],
+   "alt": "$-2$ chỉ là giá trị cực tiểu, chưa phải nhỏ nhất."
+  },
+  {
+   "id": "gk1-12-ttt-2526-tn11",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B4",
+   "tenDang": "Nhận dạng hàm phân thức từ đồ thị",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Đồ thị hình dưới là của hàm số nào?",
+   "fig": "<svg viewBox=\"0 0 296.4 228\" width=\"296.4\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"125\" y1=\"219\" x2=\"125\" y2=\"9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"9\" y1=\"99\" x2=\"287.4\" y2=\"99\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M287.4 149 L278.4 152.4 L278.4 145.6Z\" fill=\"currentColor\"/><line x1=\"9\" y1=\"149\" x2=\"278.4\" y2=\"149\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M154 9 L157.4 18 L150.6 18Z\" fill=\"currentColor\"/><line x1=\"154\" y1=\"219\" x2=\"154\" y2=\"18\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M11.9 92.6 L13 92.5 L14.1 92.5 L15.3 92.4 L16.4 92.3 L17.5 92.3 L18.7 92.2 L19.8 92.1 L20.9 92 L22.1 92 L23.2 91.9 L24.3 91.8 L25.5 91.7 L26.6 91.6 L27.7 91.5 L28.8 91.5 L30 91.4 L31.1 91.3 L32.2 91.2 L33.4 91.1 L34.5 91 L35.6 90.9 L36.8 90.8 L37.9 90.7 L39 90.6 L40.2 90.5 L41.3 90.3 L42.4 90.2 L43.6 90.1 L44.7 90 L45.8 89.8 L46.9 89.7 L48.1 89.6 L49.2 89.4 L50.3 89.3 L51.5 89.1 L52.6 89 L53.7 88.8 L54.9 88.7 L56 88.5 L57.1 88.3 L58.3 88.1 L59.4 87.9 L60.5 87.8 L61.7 87.6 L62.8 87.3 L63.9 87.1 L65 86.9 L66.2 86.7 L67.3 86.4 L68.4 86.2 L69.6 85.9 L70.7 85.6 L71.8 85.4 L73 85.1 L74.1 84.8 L75.2 84.4 L76.4 84.1 L77.5 83.7 L78.6 83.4 L79.8 83 L80.9 82.6 L82 82.1 L83.1 81.7 L84.3 81.2 L85.4 80.7 L86.5 80.1 L87.7 79.6 L88.8 79 L89.9 78.3 L91.1 77.6 L92.2 76.9 L93.3 76.1 L94.5 75.3 L95.6 74.3 L96.7 73.4 L97.9 72.3 L99 71.1 L100.1 69.9 L101.2 68.5 L102.4 67 L103.5 65.3 L104.6 63.4 L105.8 61.3 L106.9 58.9 L108 56.3 L109.2 53.2 L110.3 49.7 L111.4 45.6 L112.6 40.7 L113.7 34.9 L114.8 27.8 L116 18.9 L116.2 16.3\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M131.4 212.6 L133 189.9 L134.6 174.7 L136.2 163.9 L137.8 155.8 L139.4 149.5 L141 144.4 L142.5 140.3 L144.1 136.9 L145.7 134 L147.3 131.5 L148.9 129.3 L150.5 127.4 L152.1 125.7 L153.7 124.2 L155.3 122.9 L156.9 121.7 L158.5 120.6 L160.1 119.7 L161.7 118.8 L163.3 117.9 L164.9 117.2 L166.5 116.5 L168.1 115.8 L169.7 115.2 L171.3 114.7 L172.9 114.1 L174.5 113.7 L176 113.2 L177.6 112.8 L179.2 112.4 L180.8 112 L182.4 111.6 L184 111.3 L185.6 111 L187.2 110.7 L188.8 110.4 L190.4 110.1 L192 109.8 L193.6 109.6 L195.2 109.3 L196.8 109.1 L198.4 108.9 L200 108.7 L201.6 108.5 L203.2 108.3 L204.8 108.1 L206.4 107.9 L208 107.7 L209.5 107.6 L211.1 107.4 L212.7 107.3 L214.3 107.1 L215.9 107 L217.5 106.8 L219.1 106.7 L220.7 106.6 L222.3 106.5 L223.9 106.3 L225.5 106.2 L227.1 106.1 L228.7 106 L230.3 105.9 L231.9 105.8 L233.5 105.7 L235.1 105.6 L236.7 105.5 L238.3 105.4 L239.9 105.3 L241.4 105.2 L243 105.1 L244.6 105.1 L246.2 105 L247.8 104.9 L249.4 104.8 L251 104.8 L252.6 104.7 L254.2 104.6 L255.8 104.5 L257.4 104.5 L259 104.4 L260.6 104.3 L262.2 104.3 L263.8 104.2 L265.4 104.2 L267 104.1 L268.6 104 L270.2 104 L271.8 103.9 L273.4 103.9 L274.9 103.8 L276.5 103.8 L278.1 103.7 L279.7 103.7 L281.3 103.6 L282.9 103.6 L284.5 103.5\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><text x=\"283.4\" y=\"166\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">x</text><text x=\"283.4\" y=\"166\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"166\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">y</text><text x=\"166\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"163\" y=\"164\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">O</text><text x=\"163\" y=\"164\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><line x1=\"125\" y1=\"146.5\" x2=\"125\" y2=\"151.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"114\" y=\"165\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−1</text><text x=\"114\" y=\"165\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><line x1=\"151.5\" y1=\"124\" x2=\"156.5\" y2=\"124\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"166\" y=\"137\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">1</text><text x=\"166\" y=\"137\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"151.5\" y1=\"99\" x2=\"156.5\" y2=\"99\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"165\" y=\"97\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">2</text><text x=\"165\" y=\"97\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text></svg>",
+   "figAlt": "Đồ thị hai nhánh, tiệm cận đứng nét liền x = −1, tiệm cận ngang nét liền y = 2. Nhánh trái đi lên, nằm trên tiệm cận ngang. Nhánh phải đi lên, cắt trục Ox tại điểm có hoành độ giữa −1 và 0, cắt trục Oy tại 1, nằm dưới tiệm cận ngang. Trục Ox ghi −1; trục Oy ghi 1, 2.",
+   "o": [
+    "$y=\\dfrac{x+2}{x+1}.$",
+    "$y=\\dfrac{x+3}{1-x}.$",
+    "$y=\\dfrac{x-1}{x+1}.$",
+    "$y=\\dfrac{2x+1}{x+1}.$"
+   ],
+   "a": 3,
+   "hint": "Đồ thị có tiệm cận đứng ${x=-1},$ tiệm cận ngang ${y=2}.$",
+   "steps": [
+    "Tiệm cận ngang ${y=2}$ chỉ có ở phương án D (A và C có ${y=1},$ B có ${y=-1}).$",
+    "Kiểm tra: ${y(0)=1},$ đúng với hình. Chọn **D**."
+   ],
+   "alt": "Nhìn tiệm cận ngang trước là loại được ngay ba phương án."
+  },
+  {
+   "id": "gk1-12-ttt-2526-tn12",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B3",
+   "tenDang": "Tiệm cận ngang của hàm phân thức bậc nhất",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tiệm cận ngang của đồ thị hàm số $y=\\dfrac{1-2x}{x-2}$ là đường thẳng có phương trình",
+   "o": [
+    "${y=-2}.$",
+    "$y=-\\dfrac12.$",
+    "${y=1}.$",
+    "${y=2}.$"
+   ],
+   "a": 0,
+   "hint": "Lấy tỉ số hệ số của $x$ ở tử và ở mẫu.",
+   "steps": [
+    "$\\lim\\limits_{x\\to±\\infty}\\dfrac{1-2x}{x-2}=\\dfrac{-2}1=-2.$",
+    "Tiệm cận ngang là ${y=-2}.$ Chọn **A**."
+   ],
+   "alt": "Tử viết ngược thứ tự: hệ số của $x$ là $-2,$ không phải $1.$"
+  },
+  {
+   "id": "gk1-12-ttt-2526-ds1",
+   "t": "tf",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B4",
+   "tenDang": "Tính chất của hàm bậc hai trên bậc nhất",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $y=\\dfrac{2x^2-3x+2}{x-1}$ $(C).$",
+   "s": [
+    {
+     "x": "Đồ thị hàm số $(C)$ có tiệm cận xiên là đường thẳng ${y=2x-1}.$",
+     "a": true,
+     "why": "$y=2x-1+\\dfrac1{x-1}.$"
+    },
+    {
+     "x": "Hàm số có đúng hai điểm cực trị.",
+     "a": true,
+     "why": "$y'=2-\\dfrac1{(x-1)^2}=0\\Leftrightarrow(x-1)^2=\\dfrac12,$ có hai nghiệm phân biệt khác $1$ và $y'$ đổi dấu qua mỗi nghiệm."
+    },
+    {
+     "x": "Đồ thị hàm số $(C)$ có tiệm cận đứng là đường thẳng ${y=2}.$",
+     "a": false,
+     "why": "Tiệm cận đứng là đường thẳng ${x=1}.$"
+    },
+    {
+     "x": "Điểm $I(1;1)$ là tâm đối xứng của đồ thị hàm số $(C).$",
+     "a": true,
+     "why": "Tâm đối xứng là giao của hai tiệm cận ${x=1}$ và ${y=2x-1},$ tức là $I(1;1).$"
+    }
+   ],
+   "hint": "Chia tử cho mẫu rồi trả lời lần lượt.",
+   "alt": "Tiệm cận đứng luôn có dạng ${x=x_0},$ nên ý c) sai ngay từ dạng phương trình."
+  },
+  {
+   "id": "gk1-12-ttt-2526-ds2",
+   "t": "tf",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Giới hạn, giao điểm, đạo hàm, giá trị lớn nhất của hàm bậc ba",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $y=f(x)=x^3-3x-2$ có đồ thị $(C).$",
+   "s": [
+    {
+     "x": "$\\lim\\limits_{x\\to-\\infty}(x^3+3x-2)=+\\infty.$",
+     "a": false,
+     "why": "Hệ số của $x^3$ dương nên $\\lim\\limits_{x\\to-\\infty}(x^3+3x-2)=-\\infty.$"
+    },
+    {
+     "x": "Đồ thị cắt trục $Ox$ tại ba điểm phân biệt.",
+     "a": false,
+     "why": "$x^3-3x-2=(x-2)(x+1)^2=0\\Leftrightarrow x=2$ hoặc ${x=-1}$ (nghiệm kép), chỉ có hai điểm chung."
+    },
+    {
+     "x": "Đạo hàm của hàm số đã cho là ${y'=3x^2-3}.$",
+     "a": true,
+     "why": "$(x^3-3x-2)'=3x^2-3.$"
+    },
+    {
+     "x": "Tổng giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[0;4]$ bằng $46.$",
+     "a": true,
+     "why": "${f(0)=-2};$ ${f(1)=-4};$ ${f(4)=50}.$ Tổng ${50+(-4)=46}.$"
+    }
+   ],
+   "hint": "Ý b) phân tích thành nhân tử hoặc bấm máy giải phương trình bậc ba.",
+   "alt": "Ý a) đề in $+3x$ trong khi hàm số là $-3x;$ với dấu nào thì giới hạn cũng bằng $-\\infty$ nên kết luận không đổi."
+  },
+  {
+   "id": "gk1-12-ttt-2526-tln1",
+   "t": "sa",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B4",
+   "tenDang": "Tâm đối xứng của đồ thị hàm bậc ba",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số ${y=x^3-3x^2}$ có tâm đối xứng $I(a;b).$ Khi đó ${T=a^2+b^2}$ bằng bao nhiêu?",
+   "a": 5,
+   "hint": "Hoành độ tâm đối xứng là nghiệm của ${y''=0}.$",
+   "steps": [
+    "${y'=3x^2-6x},$ $y''=6x-6=0\\Leftrightarrow x=1.$",
+    "$y(1)=1-3=-2$ nên $I(1;-2).$",
+    "$T=1^2+(-2)^2=5.$"
+   ],
+   "alt": "Công thức nhanh: $x_I=-\\dfrac b{3a}=\\dfrac33=1$ (với $a,$ $b$ là hệ số của $x^3,$ $x^2).$"
+  },
+  {
+   "id": "gk1-12-ttt-2526-tln2",
+   "t": "sa",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Tổng hai điểm cực trị của hàm bậc hai trên bậc nhất",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $y=\\dfrac{x^2+x-1}{x-1}$ có hai điểm cực trị $x_1,$ $x_2.$ Khi đó ${x_1+x_2}$ bằng bao nhiêu?",
+   "a": 2,
+   "hint": "Tính $y'$ rồi dùng định lí Viète.",
+   "steps": [
+    "$y'=\\dfrac{x^2-2x}{(x-1)^2}.$",
+    "${y'=0\\Leftrightarrow x=0}$ hoặc ${x=2}.$",
+    "$x_1+x_2=0+2=2.$"
+   ],
+   "alt": "Hai điểm cực trị luôn đối xứng nhau qua tiệm cận đứng, nên tổng bằng ${2\\cdot1=2}.$"
+  },
+  {
+   "id": "gk1-12-ttt-2526-tln3",
+   "t": "sa",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B4",
+   "tenDang": "Tìm hệ số hàm phân thức từ đồ thị",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số $y=\\dfrac{x-a}{bx+c}$ có đồ thị như hình dưới. Tính giá trị của biểu thức ${P=2a-b+c}.$",
+   "fig": "<svg viewBox=\"0 0 276 228.6\" width=\"276\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"129\" y1=\"219.6\" x2=\"129\" y2=\"9\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"9\" y1=\"117\" x2=\"267\" y2=\"117\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M267 90 L258 93.4 L258 86.6Z\" fill=\"currentColor\"/><line x1=\"9\" y1=\"90\" x2=\"258\" y2=\"90\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M99 9 L102.4 18 L95.6 18Z\" fill=\"currentColor\"/><line x1=\"99\" y1=\"219.6\" x2=\"99\" y2=\"18\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M11.9 123.9 L13.1 124 L14.2 124.1 L15.4 124.1 L16.6 124.2 L17.7 124.3 L18.9 124.4 L20.1 124.4 L21.2 124.5 L22.4 124.6 L23.6 124.7 L24.8 124.8 L25.9 124.9 L27.1 124.9 L28.3 125 L29.4 125.1 L30.6 125.2 L31.8 125.3 L33 125.4 L34.1 125.5 L35.3 125.6 L36.5 125.8 L37.6 125.9 L38.8 126 L40 126.1 L41.2 126.2 L42.3 126.3 L43.5 126.5 L44.7 126.6 L45.8 126.7 L47 126.9 L48.2 127 L49.4 127.2 L50.5 127.3 L51.7 127.5 L52.9 127.6 L54 127.8 L55.2 128 L56.4 128.2 L57.6 128.3 L58.7 128.5 L59.9 128.7 L61.1 128.9 L62.2 129.1 L63.4 129.3 L64.6 129.6 L65.8 129.8 L66.9 130 L68.1 130.3 L69.3 130.6 L70.4 130.8 L71.6 131.1 L72.8 131.4 L74 131.7 L75.1 132 L76.3 132.4 L77.5 132.7 L78.6 133.1 L79.8 133.5 L81 133.9 L82.2 134.3 L83.3 134.7 L84.5 135.2 L85.7 135.7 L86.8 136.2 L88 136.8 L89.2 137.3 L90.4 138 L91.5 138.6 L92.7 139.3 L93.9 140.1 L95 140.8 L96.2 141.7 L97.4 142.6 L98.5 143.6 L99.7 144.7 L100.9 145.8 L102.1 147.1 L103.2 148.4 L104.4 149.9 L105.6 151.6 L106.7 153.4 L107.9 155.4 L109.1 157.7 L110.3 160.2 L111.4 163.1 L112.6 166.4 L113.8 170.2 L114.9 174.6 L116.1 179.9 L117.3 186.2 L118.5 193.8 L119.6 203.4 L120.5 212.4\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><path d=\"M137.1 17.1 L138.5 31.4 L139.8 42.1 L141.2 50.4 L142.5 57.1 L143.9 62.5 L145.2 67 L146.6 70.9 L147.9 74.2 L149.3 77 L150.6 79.5 L152 81.7 L153.3 83.7 L154.7 85.4 L156 87 L157.4 88.5 L158.7 89.8 L160.1 90.9 L161.4 92 L162.8 93 L164.1 93.9 L165.5 94.8 L166.8 95.6 L168.2 96.3 L169.5 97 L170.9 97.7 L172.2 98.3 L173.6 98.8 L174.9 99.4 L176.3 99.9 L177.6 100.3 L179 100.8 L180.3 101.2 L181.7 101.6 L183 102 L184.4 102.4 L185.8 102.7 L187.1 103.1 L188.5 103.4 L189.8 103.7 L191.2 104 L192.5 104.2 L193.9 104.5 L195.2 104.8 L196.6 105 L197.9 105.2 L199.3 105.5 L200.6 105.7 L202 105.9 L203.3 106.1 L204.7 106.3 L206 106.5 L207.4 106.7 L208.7 106.8 L210.1 107 L211.4 107.2 L212.8 107.3 L214.1 107.5 L215.5 107.6 L216.8 107.8 L218.2 107.9 L219.5 108.1 L220.9 108.2 L222.2 108.3 L223.6 108.4 L224.9 108.6 L226.3 108.7 L227.6 108.8 L229 108.9 L230.3 109 L231.7 109.1 L233 109.2 L234.4 109.3 L235.7 109.4 L237.1 109.5 L238.4 109.6 L239.8 109.7 L241.1 109.8 L242.5 109.9 L243.9 109.9 L245.2 110 L246.6 110.1 L247.9 110.2 L249.3 110.3 L250.6 110.3 L252 110.4 L253.3 110.5 L254.7 110.6 L256 110.6 L257.4 110.7 L258.7 110.8 L260.1 110.8 L261.4 110.9 L262.8 110.9 L264.1 111\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><text x=\"263\" y=\"82\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">x</text><text x=\"263\" y=\"82\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"87\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">y</text><text x=\"87\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"90\" y=\"105\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">O</text><text x=\"90\" y=\"105\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><line x1=\"39\" y1=\"87.5\" x2=\"39\" y2=\"92.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"69\" y1=\"87.5\" x2=\"69\" y2=\"92.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"65\" y=\"85\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−1</text><text x=\"65\" y=\"85\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><line x1=\"129\" y1=\"87.5\" x2=\"129\" y2=\"92.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"122\" y=\"85\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">1</text><text x=\"122\" y=\"85\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"159\" y1=\"87.5\" x2=\"159\" y2=\"92.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"164\" y=\"85\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">2</text><text x=\"164\" y=\"85\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><line x1=\"189\" y1=\"87.5\" x2=\"189\" y2=\"92.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"219\" y1=\"87.5\" x2=\"219\" y2=\"92.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"96.5\" y1=\"63\" x2=\"101.5\" y2=\"63\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"92\" y=\"68\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">1</text><text x=\"92\" y=\"68\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"96.5\" y1=\"36\" x2=\"101.5\" y2=\"36\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"96.5\" y1=\"117\" x2=\"101.5\" y2=\"117\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"92\" y=\"129\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−1</text><text x=\"92\" y=\"129\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><line x1=\"96.5\" y1=\"144\" x2=\"101.5\" y2=\"144\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"90\" y=\"155\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−2</text><text x=\"90\" y=\"155\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−2</text><line x1=\"96.5\" y1=\"171\" x2=\"101.5\" y2=\"171\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"96.5\" y1=\"198\" x2=\"101.5\" y2=\"198\" stroke=\"currentColor\" stroke-width=\"1.2\"/></svg>",
+   "figAlt": "Đồ thị hai nhánh, tiệm cận đứng nét liền x = 1, tiệm cận ngang nét liền y = −1. Nhánh trái đi xuống, cắt trục Oy tại −2. Nhánh phải đi xuống, cắt trục Ox tại 2, nằm trên tiệm cận ngang. Trục Ox ghi −1, 1, 2; trục Oy ghi 1, −1, −2.",
+   "a": 6,
+   "hint": "Ba dữ kiện cần đọc: giao điểm với $Ox,$ tiệm cận ngang, tiệm cận đứng.",
+   "steps": [
+    "Đồ thị cắt $Ox$ tại ${x=2}$ nên ${a=2}.$",
+    "Tiệm cận ngang $y=\\dfrac1b=-1$ nên ${b=-1}.$",
+    "Tiệm cận đứng $x=-\\dfrac cb=c=1$ nên ${c=1}.$",
+    "$P=2\\cdot2-(-1)+1=6.$"
+   ],
+   "alt": "Kiểm tra: $y(0)=-\\dfrac ac=-2,$ đúng với hình."
+  },
+  {
+   "id": "gk1-12-ttt-2526-tln4",
+   "t": "sa",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "12B5",
+   "tenDang": "Chi phí trung bình khi số sản phẩm tăng",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Chi phí (đơn vị: nghìn đồng) để sản xuất $x$ sản phẩm của một công ty được xác định bởi hàm số $F(x)=60000+250x.$ Gọi $\\overline F(x)$ là hàm số biểu thị chi phí trung bình (đơn vị: nghìn đồng) để sản xuất $x$ sản phẩm ${(x\\gt0)}.$ Khi $x$ càng lớn thì chi phí trung bình để sản xuất một sản phẩm giảm dần và tiến tới bao nhiêu nghìn đồng?",
+   "a": 250,
+   "hint": "Chi phí trung bình bằng tổng chi phí chia cho số sản phẩm.",
+   "steps": [
+    "$\\overline F(x)=\\dfrac{F(x)}x=\\dfrac{60000}x+250.$",
+    "$\\overline F'(x)=-\\dfrac{60000}{x^2}\\lt0$ nên chi phí trung bình giảm dần khi $x$ tăng.",
+    "$\\lim\\limits_{x\\to+\\infty}\\overline F(x)=250$ nên chi phí trung bình tiến tới $250$ nghìn đồng.",
+    "Lưu ý: đề in $\\text{“}{(x\\ge0)},$ khi đó, hãy tính chi phí trung bình tối đa để sản xuất một sản phẩm” và trường ghi đáp án $250.$ Chi phí trung bình luôn lớn hơn $250$ nên $250$ không phải mức tối đa, ở đây sửa lại lời hỏi."
+   ],
+   "alt": "${y=250}$ chính là tiệm cận ngang của đồ thị hàm chi phí trung bình."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "gk1-12-ttt-2526-tl1",
+   "t": "tl",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "12B2",
+   "tenDang": "Giá trị lớn nhất của hàm bậc ba trên đoạn",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Tìm giá trị lớn nhất của hàm số $f(x)=x^3-2x^2+x-6$ trên đoạn $[-1;1].$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$\\max_{[-1;1]}f(x)=-\\dfrac{158}{27}$ tại $x=\\dfrac13$",
+     "steps": [
+      "$f'(x)=3x^2-4x+1.$",
+      "$f'(x)=0\\Leftrightarrow x=1$ hoặc $x=\\dfrac13.$",
+      "${f(-1)=-10};$ ${f(1)=-6};$ $f\\left(\\dfrac13\\right)=-\\dfrac{158}{27}.$",
+      "Vậy $\\max_{[-1;1]}f(x)=f\\left(\\dfrac13\\right)=-\\dfrac{158}{27}.$ Lưu ý: đề in “trên khoảng $[-1;1]\\text{”},$ ở đây ghi “trên đoạn $[-1;1]\\text{”}.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": -5.8519,
+     "donVi": null
+    }
+   ],
+   "hint": "Giải ${f'(x)=0}$ rồi so sánh các giá trị.",
+   "alt": "$-\\dfrac{158}{27}\\approx-5{,}85$ lớn hơn $-6{:}$ so sánh số âm cẩn thận."
+  },
+  {
+   "id": "gk1-12-ttt-2526-tl2",
+   "t": "tl",
+   "topic": "Khảo sát hàm số",
+   "dang": "12B1",
+   "tenDang": "Trung điểm của đoạn nối hai điểm cực trị",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Cho hàm số $y=\\dfrac{x^2-3x}{x+1}.$ Biết đồ thị hàm số đã cho có hai điểm cực trị là $A$ và $B,$ tìm toạ độ điểm $I(a;b)$ là trung điểm $AB.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$I(-1;-5)$",
+     "steps": [
+      "$y'=\\dfrac{x^2+2x-3}{(x+1)^2}.$",
+      "${y'=0\\Leftrightarrow x=1}$ hoặc ${x=-3}.$ Với ${x=1}$ thì ${y=-1},$ với ${x=-3}$ thì ${y=-9};$ hai điểm cực trị là $(1;-1)$ và $(-3;-9).$",
+      "Trung điểm của $AB$ là $I(-1;-5).$"
+     ],
+     "cham": [
+      0.25,
+      0.5,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Tìm hai điểm cực trị rồi lấy trung bình cộng toạ độ.",
+   "alt": "Cách 2 (trường cũng chấm): trung điểm $AB$ là giao của tiệm cận đứng ${x=-1}$ và tiệm cận xiên ${y=x-4},$ được $I(-1;-5).$"
+  },
+  {
+   "id": "gk1-12-ttt-2526-tl3",
+   "t": "tl",
+   "topic": "Ứng dụng đạo hàm",
+   "dang": "12B5",
+   "tenDang": "Tìm hàm vận tốc bậc ba từ đồ thị",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Một vật chuyển động với vận tốc $v$ (km/h) phụ thuộc vào thời gian $t$ (h) có đồ thị của hàm số dạng hàm bậc ba như hình dưới. Biết rằng tại thời điểm ${t_1=1}$ (h) vật có vận tốc ${v_1=4}$ (km/h) và tại thời điểm ${t_2=2}$ (h) vật có vận tốc ${v_2=1}$ (km/h). Tính vận tốc của vật tại thời điểm ${t=3}$ (h).",
+   "fig": "<svg viewBox=\"0 0 290.6 216\" width=\"290.6\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"113.4\" y1=\"186\" x2=\"113.4\" y2=\"66\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"55.4\" y1=\"66\" x2=\"113.4\" y2=\"66\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"171.4\" y1=\"186\" x2=\"171.4\" y2=\"156\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"55.4\" y1=\"156\" x2=\"171.4\" y2=\"156\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M281.6 186 L272.6 189.4 L272.6 182.6Z\" fill=\"currentColor\"/><line x1=\"9\" y1=\"186\" x2=\"272.6\" y2=\"186\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M55.4 9 L58.8 18 L52 18Z\" fill=\"currentColor\"/><line x1=\"55.4\" y1=\"207\" x2=\"55.4\" y2=\"18\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M78.8 200.3 L80.1 188.8 L81.5 177.9 L82.8 167.5 L84.1 157.8 L85.5 148.7 L86.8 140.1 L88.1 132.1 L89.5 124.6 L90.8 117.6 L92.1 111.1 L93.5 105.2 L94.8 99.7 L96.1 94.6 L97.5 90.1 L98.8 85.9 L100.1 82.2 L101.5 79 L102.8 76.1 L104.1 73.6 L105.5 71.5 L106.8 69.7 L108.2 68.3 L109.5 67.3 L110.8 66.6 L112.2 66.1 L113.5 66 L114.8 66.2 L116.2 66.6 L117.5 67.3 L118.8 68.2 L120.2 69.4 L121.5 70.8 L122.8 72.4 L124.2 74.1 L125.5 76.1 L126.8 78.2 L128.2 80.5 L129.5 82.9 L130.8 85.5 L132.2 88.2 L133.5 90.9 L134.8 93.8 L136.2 96.7 L137.5 99.7 L138.8 102.7 L140.2 105.8 L141.5 108.9 L142.8 112 L144.2 115.1 L145.5 118.2 L146.8 121.2 L148.2 124.3 L149.5 127.2 L150.8 130.1 L152.2 132.9 L153.5 135.6 L154.8 138.2 L156.2 140.7 L157.5 143 L158.8 145.2 L160.2 147.2 L161.5 149 L162.8 150.7 L164.2 152.2 L165.5 153.4 L166.8 154.4 L168.2 155.2 L169.5 155.7 L170.8 156 L172.2 156 L173.5 155.6 L174.9 155 L176.2 154.1 L177.5 152.8 L178.9 151.2 L180.2 149.2 L181.5 146.8 L182.9 144.1 L184.2 140.9 L185.5 137.4 L186.9 133.4 L188.2 129 L189.5 124.1 L190.9 118.8 L192.2 113 L193.5 106.7 L194.9 99.9 L196.2 92.6 L197.5 84.7 L198.9 76.4 L200.2 67.4 L201.5 57.9 L202.9 47.8 L204.2 37.1 L205.5 25.8 L206.2 19.9\" fill=\"none\" stroke=\"var(--acc,#f2522e)\" stroke-width=\"2.2\"/><text x=\"277.6\" y=\"203\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\"></text><text x=\"277.6\" y=\"203\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\"></text><text x=\"91.4\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">v (km/h)</text><text x=\"91.4\" y=\"18\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">v (km/h)</text><text x=\"46.4\" y=\"201\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">O</text><text x=\"46.4\" y=\"201\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><line x1=\"113.4\" y1=\"183.5\" x2=\"113.4\" y2=\"188.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"113.4\" y=\"202\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">1</text><text x=\"113.4\" y=\"202\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><line x1=\"171.4\" y1=\"183.5\" x2=\"171.4\" y2=\"188.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"171.4\" y=\"202\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">2</text><text x=\"171.4\" y=\"202\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><line x1=\"52.9\" y1=\"66\" x2=\"57.9\" y2=\"66\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"48.4\" y=\"71\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">4</text><text x=\"48.4\" y=\"71\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text><line x1=\"52.9\" y1=\"156\" x2=\"57.9\" y2=\"156\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"48.4\" y=\"161\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">1</text><text x=\"48.4\" y=\"161\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><circle cx=\"113.4\" cy=\"66\" r=\"2.8\" fill=\"currentColor\"/><circle cx=\"171.4\" cy=\"156\" r=\"2.8\" fill=\"currentColor\"/><text x=\"267.6\" y=\"204\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">t (h)</text><text x=\"113.4\" y=\"57\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><text x=\"174.4\" y=\"174\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">B</text><text x=\"174.4\" y=\"174\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text></svg>",
+   "figAlt": "Hệ trục, trục ngang t(h), trục đứng v (km/h). Đường cong bậc ba màu đỏ đi lên tới điểm cực đại A(1; 4), đi xuống tới điểm cực tiểu B(2; 1), rồi đi lên. Nét đứt dóng A tới 1 trên trục ngang và 4 trên trục đứng, B tới 2 và 1.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "16 km/h",
+     "steps": [
+      "Giả sử $v(t)=at^3+bt^2+ct+d.$ Khi đó $v'(t)=3at^2+2bt+c.$",
+      "Từ đồ thị, $A(1;4)$ và $B(2;1)$ là hai điểm cực trị nên ${v(1)=4},$ ${v'(1)=0},$ ${v(2)=1},$ ${v'(2)=0}.$",
+      "Giải hệ bốn phương trình được ${a=6},$ ${b=-27},$ ${c=36},$ ${d=-11}.$",
+      "$v(t)=6t^3-27t^2+36t-11$ nên $v(3)=162-243+108-11=16$ (km/h)."
+     ],
+     "cham": [
+      0.25,
+      0,
+      0.5,
+      0.25
+     ],
+     "dapSo": 16,
+     "donVi": "km/h"
+    }
+   ],
+   "hint": "Đồ thị có hai điểm cực trị, mỗi điểm cho hai phương trình.",
+   "alt": "Cách nhanh: $v'(t)=k(t-1)(t-2).$ Kiểm tra lại $v(2)=48-108+72-11=1.$"
+  }
+ ],
+ "luuY": "Hướng dẫn chấm câu 1 tự luận gõ nhầm nghiệm thứ hai của đạo hàm, đúng là 1/3; các giá trị sau đó của trường vẫn đúng."
+}

@@ -347,7 +347,7 @@ input.mmi{width:100%;box-sizing:border-box;margin-top:12px;padding:12px;border:2
 .chon .ci{font-size:36px;line-height:1}.chon .nm{flex:1;font-size:18px;line-height:1.3}.ctag{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.chon .tag:not([style]){background:var(--card)}
 .hai-tab{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:560px;margin:0 0 14px;padding:4px;border-radius:14px;background:var(--card);box-shadow:var(--sh)}.hai-tab button{min-height:46px;padding:4px 8px;border-radius:11px;font-weight:700;font-size:15px;line-height:1.25;color:var(--mut)}.hai-tab [aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
 .de-o{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin-top:12px}.de-o button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;border-radius:12px;background:var(--soft);color:var(--pri)}.de-o b{font-size:20px;line-height:1.1}.de-o span{font-size:12.5px;font-weight:700}.de-o .roi{background:var(--oksoft);color:var(--ok)}
-.dangt{align-items:start}.dangt summary{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:36px;list-style:none}.dangt summary::-webkit-details-marker{display:none}.dangt summary .nm{flex:1}.dangt summary::after{content:"›";font-size:22px;line-height:1;color:var(--mut);transition:transform .15s}.dangt details[open] summary::after{transform:rotate(90deg)}.dangt ul,.dangn{margin:8px 0 2px;padding-left:22px}.dangt li{padding:5px 0;line-height:1.4}.dangn li{padding:3px 0;overflow-wrap:anywhere}
+.dangt{align-items:start}.dangt summary{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:36px;list-style:none}.dangt summary::-webkit-details-marker{display:none}.dangt summary .nm{flex:1}.dangt summary::after{content:"›";font-size:22px;line-height:1;color:var(--mut);transition:transform .15s}.dangt details[open] summary::after{transform:rotate(90deg)}.dangt ul,.dangn{margin:8px 0 2px;padding-left:22px}.dangt li{padding:5px 0;line-height:1.4}.dangn li{padding:3px 0;overflow-wrap:anywhere}.dangt .dn{margin-top:2px}.dangt .tag,.dangn .tag{white-space:nowrap}.tag.hay{background:var(--accsoft,#fde8e2);color:var(--ink)}.tag.mh{background:var(--oksoft);color:var(--ok)}
 .fold{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:left;margin-bottom:10px}
 .fold .fi{font-size:26px;line-height:1;flex:none}.fold .ft{flex:1}.fold .ft span{display:block}
 .fold .tag{flex:none}.fold .fa{flex:none;font-size:22px;line-height:1;color:var(--mut)}
@@ -726,16 +726,28 @@ for(const [id, grade, color, title, sub, diemTL, n=18, cua] of [
 ]) EXAMS.push({id, kind:'ck', grade, ki:1, color, title, sub, min:90, n, bo:'ct', diemTL, cua, file:`/de/${id}.json`, qs:[]});
 /* Đề giữa kì 1 chính thức. Mỗi dòng: id, loại, khối, màu, tên đề, dòng phụ, số phút, số câu máy chấm, điểm tự luận, rồi mã đề chính nếu là nút "Luyện thêm". */
 for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
+ ['gk1-11-pct-2627', 'gk', 11, '#0369a1', 'GK1 Toán 11 – THPT Phan Châu Trinh 2026–2027', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 60, 15, 3],
  ['gk1-11-tp-2627', 'gk', 11, '#0f766e', 'GK1 Toán 11 – THPT Trần Phú 2026–2027', 'Đề chính thức, mã 502 · THPT Trần Phú, Đà Nẵng', 90, 18, 3],
  ['gk1-11-nt-2526', 'gk', 11, '#0e7490', 'GK1 Toán 11 – THPT Nguyễn Trãi (Hội An) 2025–2026', 'Đề chính thức, mã 101 · THPT Nguyễn Trãi, Hội An, Đà Nẵng', 90, 18, 3],
  ['gk1-11-qs-2526', 'gk', 11, '#7c3aed', 'GK1 Toán 11 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
  ['gk1-11-lttr-2526', 'gk', 11, '#b45309', 'GK1 Toán 11 – THPT Lý Tự Trọng 2025–2026', 'Đề chính thức, mã 101 · THPT Lý Tự Trọng, Đà Nẵng', 90, 18, 3],
  ['gk1-11-pbc-2526', 'gk', 11, '#be123c', 'GK1 Toán 11 – THPT Phan Bội Châu 2025–2026', 'Đề chính thức, mã 0101 · THPT Phan Bội Châu, Đà Nẵng', 60, 12, 3],
  ['gk1-11-hva-2425', 'gk', 11, '#15803d', 'GK1 Toán 11 – THPT Hòa Vang 2024–2025', 'Đề chính thức, mã 104 · THPT Hòa Vang, Đà Nẵng', 90, 16, 3],
+ ['gk1-11-qs-2425', 'gk', 11, '#be123c', 'GK1 Toán 11 – THPT Quế Sơn 2024–2025', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng (Quảng Nam cũ)', 90, 35, 3],
+ ['gk1-11-hv-2425', 'gk', 11, '#7c3aed', 'GK1 Toán 11 – THPT Hùng Vương 2024–2025', 'Đề chính thức, mã 111 · THPT Hùng Vương, Đà Nẵng (Quảng Nam cũ)', 90, 35, 3],
  ['gk1-11-htk-2425', 'gk', 11, '#b45309', 'GK1 Toán 11 – THPT Huỳnh Thúc Kháng 2024–2025', 'Đề chính thức, mã 101 · THPT Huỳnh Thúc Kháng, Đà Nẵng (Quảng Nam cũ)', 60, 12, 3],
+ ['gk1-12-lqd-2627', 'gk', 12, '#6d28d9', 'GK1 Toán 12 – THPT chuyên Lê Quý Đôn 2026–2027', 'Đề chính thức, mã 123 · THPT chuyên Lê Quý Đôn, Đà Nẵng', 90, 18, 3],
+ ['gk1-12-pct-2627', 'gk', 12, '#b91c1c', 'GK1 Toán 12 – THPT Phan Châu Trinh 2026–2027', 'Đề chính thức, mã 004 · THPT Phan Châu Trinh, Đà Nẵng', 60, 17, 1.5],
+ ['gk1-12-hva-2627', 'gk', 12, '#15803d', 'GK1 Toán 12 – THPT Hòa Vang 2026–2027', 'Đề chính thức, mã 104 · THPT Hòa Vang, Đà Nẵng', 90, 18, 3],
+ ['gk1-12-nk-2627', 'gk', 12, '#a21caf', 'GK1 Toán 12 – THCS và THPT Nguyễn Khuyến 2026–2027', 'Đề chính thức, mã 079 · THCS và THPT Nguyễn Khuyến, Đà Nẵng', 90, 18, 3],
+ ['gk1-12-nvt-2627', 'gk', 12, '#0369a1', 'GK1 Toán 12 – THPT Nguyễn Văn Thoại 2026–2027', 'Đề chính thức, mã 104 · THPT Nguyễn Văn Thoại, Đà Nẵng', 90, 18, 3],
+ ['gk1-12-cle-2627', 'gk', 12, '#b45309', 'GK1 Toán 12 – THPT Cẩm Lệ 2026–2027', 'Đề chính thức, mã 0439 · THPT Cẩm Lệ, Đà Nẵng', 90, 18, 3],
+ ['gk1-12-ttt-2526', 'gk', 12, '#15803d', 'GK1 Toán 12 – THPT Tôn Thất Tùng 2025–2026', 'Đề chính thức, mã 101 · THPT Tôn Thất Tùng, Đà Nẵng', 90, 18, 3],
+ ['gk1-12-qs-2526', 'gk', 12, '#b45309', 'GK1 Toán 12 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
  ['gk1-12-nt-2526', 'gk', 12, '#7c3aed', 'GK1 Toán 12 – THPT Nguyễn Trãi (Hội An) 2025–2026', 'Đề chính thức, mã 1101 · THPT Nguyễn Trãi (Hội An), Đà Nẵng', 90, 18, 3],
  ['gk1-12-nth-2526', 'gk', 12, '#be185d', 'GK1 Toán 12 – THPT Núi Thành 2025–2026', 'Đề chính thức, mã 1001 · THPT Núi Thành, Đà Nẵng', 90, 18, 3],
  ['gk1-12-ltr-2526', 'gk', 12, '#0e7490', 'GK1 Toán 12 – THPT Lý Tự Trọng 2025–2026', 'Đề chính thức, mã 101 · THPT Lý Tự Trọng, Đà Nẵng', 90, 18, 3],
+ ['gk1-12-htk-2425', 'gk', 12, '#0f766e', 'GK1 Toán 12 – THPT Huỳnh Thúc Kháng 2024–2025', 'Đề chính thức, mã 101 · THPT Huỳnh Thúc Kháng, Đà Nẵng (Quảng Nam cũ)', 90, 32, 0],
  ['gk1-12-hva-2425', 'gk', 12, '#b45309', 'GK1 Toán 12 – THPT Hòa Vang 2024–2025', 'Đề chính thức · THPT Hòa Vang, Đà Nẵng', 90, 22, 0],
  ['gk1-12-qs-2425', 'gk', 12, '#1d4ed8', 'GK1 Toán 12 – THPT Quế Sơn 2024–2025', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng (Quảng Nam cũ)', 90, 22, 0],
  ['gk1-12-hv-2425', 'gk', 12, '#7c3aed', 'GK1 Toán 12 – THPT Hùng Vương 2024–2025', 'Đề chính thức, mã 121 · THPT Hùng Vương, Đà Nẵng (Quảng Nam cũ)', 90, 32, 0],
@@ -1215,11 +1227,57 @@ const streak = () => { const days = new Set(history.map(h=>new Date(h.at).toDate
 /* ---------- Chọn kỳ thi ---------- */
 /* Mỗi kỳ thi có hai lựa chọn: bên trái là ct (đề chính thức các năm) hoặc dang (tên các dạng toán đã ra, cho HSA, V-ACT, TSA), bên phải là tl (đề tự luyện).
    ct và tl là danh sách các nhóm đề; o:1 là nhóm đề đánh số, bày thành ô cho gọn.
-   DANG_TOAN: chỉ ghi tên dạng, không chép câu hỏi. nguon là [tên tài liệu, link]; mỗi dạng là [tên dạng, [số thứ tự nguồn, đếm từ 1]]. */
+   DANG_TOAN: chỉ ghi tên dạng, không chép câu hỏi. nguon là [tên tài liệu, loại, link]: mh là đề minh họa do đơn vị tổ chức thi công bố, nl là bản thí sinh nhớ lại (không dẫn link).
+   Mỗi dạng là [tên dạng, [số thứ tự nguồn, đếm từ 1], 1 nếu hay gặp]. */
 const DANG_TOAN = {
- hsa:{nguon:[], nhom:[]},
- vact:{nguon:[], nhom:[]},
- tsa:{nguon:[], nhom:[]}
+ hsa:{hay:'Hay gặp là dạng có ở cả 5 đợt thi năm 2026.', nguon:[
+  ['Đề tham khảo HSA 2025, ĐHQG Hà Nội công bố','mh','https://toanmath.com/2024/08/de-tham-khao-danh-gia-nang-luc-mon-toan-nam-2025-dai-hoc-quoc-gia-ha-noi.html'],
+  ['Câu hỏi đợt 601 năm 2026, thí sinh nhớ lại','nl'],
+  ['Câu hỏi đợt 602 năm 2026, thí sinh nhớ lại','nl'],
+  ['Câu hỏi đợt 603 năm 2026, thí sinh nhớ lại','nl'],
+  ['Câu hỏi đợt 604 năm 2026, thí sinh nhớ lại','nl'],
+  ['Câu hỏi đợt 605 năm 2026, thí sinh nhớ lại','nl']],
+  nhom:[
+  {t:'Hàm số và đồ thị', ds:[['Giá trị lớn nhất, nhỏ nhất; tối ưu thực tế',[1,2,3,4,5,6],1], ['Cực trị: đếm số điểm, tìm m',[1,2,3,4,6]], ['Đơn điệu: tìm khoảng, tìm m',[1,2,3,4,5]], ['Đồ thị, tương giao, số nghiệm của hàm hợp',[1,2,3,4,5]], ['Tiếp tuyến của đồ thị',[1,2,4,6]], ['Đạo hàm và ý nghĩa',[1,2,6]], ['Tiệm cận của đồ thị',[1,3,4]]]},
+  {t:'Nguyên hàm, tích phân', ds:[['Diện tích, thể tích bằng tích phân',[1,2,3,4,5,6],1], ['Tính tích phân, hàm ẩn',[1,2,3,4,5,6],1], ['Nguyên hàm',[1,2,3,4,5,6],1], ['Vận tốc, gia tốc, quãng đường',[1,3,4,6]]]},
+  {t:'Đại số, giải tích lớp 11', ds:[['Mũ – logarit: biểu thức, phương trình, mô hình',[1,2,3,4,5,6],1], ['Dãy số, cấp số cộng, cấp số nhân',[1,2,3,4,5,6],1], ['Lượng giác: công thức, phương trình',[1,2,3,4,5,6],1], ['Giới hạn, hàm số liên tục',[1,2,3,4,5,6],1]]},
+  {t:'Đại số, hình học lớp 10', ds:[['Hệ thức lượng, đo đạc thực tế',[1,3,4,5,6]], ['Hàm số, phương trình, bất phương trình bậc hai',[1,2,4]], ['Tọa độ Oxy: đường thẳng, đường tròn',[1,3,6]], ['Phương trình, bất phương trình chứa căn',[3,4,5]], ['Hệ phương trình, toán lập phương trình',[4,5]], ['Vectơ trong mặt phẳng',[4,6]]]},
+  {t:'Xác suất – thống kê', ds:[['Xác suất cổ điển; cộng, nhân xác suất',[1,2,3,4,5,6],1], ['Xác suất có điều kiện, toàn phần, Bayes',[1,2,3,4,5,6],1], ['Số đặc trưng của mẫu số liệu',[1,3,4,5]], ['Bài toán đếm',[2,3,5,6]]]},
+  {t:'Hình học không gian', ds:[['Thể tích khối đa diện, tỉ số thể tích',[2,3,4,5,6],1], ['Song song, vuông góc, góc, thiết diện',[1,2,3,4,6]], ['Khoảng cách',[1,2,3,5]], ['Nón, trụ, cầu',[3,4,6]]]},
+  {t:'Tọa độ Oxyz', ds:[['Điểm, vectơ, cực trị khoảng cách',[1,2,3,4,5,6],1], ['Mặt cầu',[1,3,4,6]], ['Mặt phẳng',[1,2,3,4,6]], ['Đường thẳng',[1,2,3,5,6]]]},
+  {t:'Tư duy logic', ds:[['Quy luật, số học, trò chơi, suy luận',[1,2,3,4,5,6],1]]}]},
+ vact:{hay:'Hay gặp là dạng có ở ít nhất 4 trong 6 đề.', nguon:[
+  ['Đề mẫu V-ACT 2025, ĐHQG TP.HCM công bố','mh','https://thi.tuyensinh247.com/de-minh-hoa-danh-gia-nang-luc-hcm-nam-2025-c24a83976.html'],
+  ['Đề mẫu V-ACT 2026, ĐHQG TP.HCM công bố','mh','https://thi.tuyensinh247.com/de-minh-hoa-danh-gia-nang-luc-hcm-nam-2026-c24a88332.html'],
+  ['Đề đợt 1 năm 2025, thí sinh nhớ lại','nl'],
+  ['Đề đợt 2 năm 2025, thí sinh nhớ lại','nl'],
+  ['Đề đợt 1 năm 2026, bản gõ lại','nl'],
+  ['Đề đợt 2 năm 2026, bản gõ lại','nl']],
+  nhom:[
+  {t:'Hàm số và đồ thị', ds:[['Tiệm cận của đồ thị',[1,3,4,5,6],1], ['Đơn điệu: tìm khoảng, tìm m',[1,2,3,5,6],1], ['Tương giao, số nghiệm theo m',[1,2,4,6],1], ['Cực trị: đếm số điểm, tìm m',[1,4,6]], ['Giá trị lớn nhất, nhỏ nhất trên đoạn',[1,2,5]], ['Điểm cố định, tâm đối xứng, tiếp tuyến',[3,5]]]},
+  {t:'Mũ – logarit', ds:[['Phương trình, bất phương trình, hệ mũ – logarit',[1,3,4,5],1], ['Mũ – logarit có tham số, đếm nghiệm nguyên',[1,3,5,6],1], ['Biểu diễn logarit theo các số cho trước',[1,2,3,6],1], ['Gửi góp, lãi kép',[2]]]},
+  {t:'Phương trình, bất phương trình', ds:[['Phương trình, bất phương trình chứa căn',[2,3,4,6],1], ['Bậc hai có tham số, định lí Viète',[4,6]], ['Bất phương trình phân thức, chứa trị tuyệt đối',[5]], ['Giải toán bằng cách lập phương trình',[2]], ['Hệ ba ẩn từ bài toán mua hàng',[3]]]},
+  {t:'Dãy số, giới hạn, đạo hàm', ds:[['Cấp số cộng, cấp số nhân',[1,2,3,4,6],1], ['Giới hạn hàm số, hàm số liên tục',[1,2,3,5,6],1], ['Tính đạo hàm, hệ thức chứa đạo hàm',[1,2,4]], ['Dãy truy hồi, giới hạn dãy số',[1,2,6]], ['Cấp số trong bài toán thực tế',[5]]]},
+  {t:'Nguyên hàm, tích phân', ds:[['Tính tích phân, tính chất tích phân',[2,5,6]], ['Diện tích hình phẳng',[2,5]], ['Tìm hàm số từ hệ thức chứa f và f′',[6]]]},
+  {t:'Tổ hợp – xác suất, tập hợp', ds:[['Xác suất cổ điển',[1,2,3,4,5],1], ['Đếm: chọn, xếp chỗ, chia nhóm',[1,4,5,6],1], ['Cộng, nhân xác suất; biến cố độc lập',[3,6]], ['Xác suất toàn phần, Bayes',[2]], ['Đếm phần tử của tập hợp giao, hợp',[1]]]},
+  {t:'Quy hoạch tuyến tính', ds:[['Lập hệ bất phương trình, miền nghiệm',[1,2,3,4,5,6],1], ['Lợi nhuận lớn nhất, chi phí nhỏ nhất',[1,2,3,4,5,6],1]]},
+  {t:'Lượng giác, tam giác', ds:[['Hệ thức lượng, nhận dạng tam giác',[1,2,3,4,5,6],1], ['Phương trình lượng giác',[2,3,4]], ['Giá trị của biểu thức lượng giác',[6]], ['Tích vô hướng trong tam giác',[1]]]},
+  {t:'Tọa độ Oxy', ds:[['Đường thẳng, đường cao, hình chiếu',[1,3,4,5,6],1], ['Điểm, trọng tâm, vectơ',[2,3,5,6],1], ['Đường tròn: ngoại tiếp, tiếp xúc',[2,4,5]], ['Cực trị hình học trong Oxy',[6]]]},
+  {t:'Tọa độ Oxyz', ds:[['Mặt phẳng: phương trình, khoảng cách',[1,2,3,4,5],1], ['Độ dài, góc, nhận dạng hình',[5,6]], ['Đường thẳng trong không gian',[1]]]},
+  {t:'Hình học không gian', ds:[['Thể tích, tỉ số thể tích, độ dài',[1,2,3,4,6],1], ['Góc: hai đường thẳng, đường với mặt, hai mặt phẳng',[1,3,4,6],1], ['Khoảng cách trong không gian',[1,2,3,5],1], ['Hình chiếu, chọn phát biểu đúng, sai',[5,6]]]},
+  {t:'Lý thuyết đồ thị', ds:[['Bậc của đỉnh, đếm số kết nối',[2,5,6]], ['Đường đi qua mọi điểm đúng một lần',[5]], ['Hành trình giao hàng ngắn nhất',[6]], ['Nối mạng với chi phí nhỏ nhất',[2]]]}]},
+ tsa:{hay:'Hay gặp là dạng có ở ít nhất 4 trong 5 đợt thi thí sinh kể lại.', nguon:[
+  ['Câu hỏi đợt 1 năm 2025, thí sinh nhớ lại','nl'],
+  ['Câu hỏi đợt 2 năm 2025, thí sinh nhớ lại','nl'],
+  ['Câu hỏi đợt 1 năm 2026, thí sinh nhớ lại','nl'],
+  ['Câu hỏi đợt 2 năm 2026, thí sinh nhớ lại','nl'],
+  ['Câu hỏi đợt 3 năm 2026, thí sinh nhớ lại','nl']],
+  nhom:[
+  {t:'Đại số', ds:[['Bài toán đếm, hoán vị, tổ hợp',[1,2,3,4,5],1], ['Cấp số cộng, cấp số nhân',[1,2,3,4,5],1], ['Mũ – logarit: biến đổi, đồ thị',[1,2,3,4,5],1], ['Phương trình, bất phương trình mũ – logarit',[1,2,3,4],1], ['Dãy số: truy hồi, bị chặn, quy luật',[1,2,3,4,5],1], ['Dao động, thủy triều',[1,2,4,5],1], ['Lượng giác: giá trị, công thức',[2,3,5]], ['Mô hình mũ: lãi suất, tăng trưởng, phân rã',[2,3]], ['Phương trình lượng giác',[3,5]], ['Nhị thức Newton',[1,3]], ['Hàm số lớp 10, phương trình hàm',[3]], ['Đa thức, phương trình, bất phương trình',[1,4]], ['Quy hoạch tuyến tính',[4]], ['Phép toán mới theo định nghĩa cho trước',[4]], ['Bất đẳng thức nhiều biến',[3]]]},
+  {t:'Số học', ds:[['Ước, bội, số nguyên tố, số chính phương',[1,2,3,4],1], ['Chia hết, số dư, chữ số tận cùng',[1,2,3]], ['Nghiệm nguyên, biểu thức nhận giá trị nguyên',[4]], ['Cấu tạo số, quy luật bảng số',[1,2,5]]]},
+  {t:'Giải tích', ds:[['Giới hạn dãy số, hàm số',[1,3,4,5],1], ['Đơn điệu, cực trị, hàm hợp',[1,2,3,4],1], ['Nguyên hàm',[1,2,3,4,5],1], ['Diện tích, thể tích bằng tích phân',[1,2,3,5],1], ['Tính tích phân, hàm ẩn',[1,2,3,4],1], ['Hàm số liên tục',[1,3,4,5],1], ['Đạo hàm, tiếp tuyến, tốc độ thay đổi',[3]], ['Đồ thị, tương giao, số nghiệm',[2,3,4]], ['Tối ưu thực tế',[1,4]], ['Giá trị lớn nhất, nhỏ nhất',[3,5]], ['Tiệm cận của đồ thị',[3,5]], ['Tích phân trong chuyển động',[2,3]]]},
+  {t:'Hình học', ds:[['Thể tích khối đa diện, tỉ số thể tích',[1,2,3,4,5],1], ['Góc, quan hệ vuông góc',[2,3,4,5],1], ['Nón, trụ, cầu',[1,2,3,4],1], ['Khoảng cách, đường đi ngắn nhất',[1,2,3,4],1], ['Oxyz: cực trị, quỹ tích, chuyển động',[1,2,3,4],1], ['Quan hệ song song, thiết diện',[1,2,3,4],1], ['Oxyz: điểm, vectơ',[1,2,3]], ['Hình học phẳng, Oxy, ba đường conic',[2,4,5]], ['Oxyz: mặt phẳng, đường thẳng',[3,4]], ['Vectơ trong không gian',[1,3,5]], ['Oxyz: mặt cầu',[4]]]},
+  {t:'Xác suất – thống kê', ds:[['Xác suất cổ điển, biến cố',[1,2,3,4,5],1], ['Xác suất có điều kiện, toàn phần, Bayes',[1,2,3,4,5],1], ['Thống kê, đọc biểu đồ',[2,3]]]}]}
 };
 const dgnl = (k,t,s,co) => ({k, t, s, dang:DANG_TOAN[k], tl:[
   {t:'Đề luyện', o:1, items:[...Array.from({length:co},(_,i)=>({exam:(k==='hsa'?'hsa-de':k)+(i+1)})),...deTuan(k)]},
@@ -1450,8 +1508,11 @@ function oHtml(items){
 const demDe = ds => ds.reduce((n,s)=>n+s.items.filter(it=>it.exam).length,0);
 const demDang = d => d.nhom.reduce((n,g)=>n+g.ds.length,0);
 // Tên các dạng toán đã ra, gom theo mảng kiến thức; bấm vào mảng mới mở danh sách
-const dangHtml = d => `<div class="pc-box pc-grid2 dangt">${d.nhom.map(g=>`<details class="card"><summary><span class="nm" translate="no">${g.t}</span><span class="tag">${g.ds.length} dạng</span></summary><ul translate="no">${g.ds.map(([t,n])=>`<li>${t}${d.nguon.length>1&&n?` <span class="meta">[${n.join(', ')}]</span>`:''}</li>`).join('')}</ul></details>`).join('')}</div>
-  <div class="card" style="margin-top:12px"><h2 style="margin-bottom:2px">Nguồn</h2><p class="meta" style="margin:0 0 6px">Chỉ ghi tên dạng, không chép câu hỏi của đề.</p><ol class="dangn" translate="no">${d.nguon.map(([t,l])=>`<li>${l?`<a href="${esc(l)}" target="_blank" rel="noopener">${t}</a>`:t}</li>`).join('')}</ol></div>`;
+const NGUON_LOAI = {mh:'Đề minh họa', nl:'Nhớ lại'};
+const dangHtml = d => { const nhan = ns => ['mh','nl'].filter(l=>ns.some(n=>d.nguon[n-1][1]===l)).map(l=>`<span class="tag ${l}">${NGUON_LOAI[l]}</span>`).join(' ');
+  return `<div class="card" style="margin-bottom:12px"><p style="margin:0 0 6px">${d.hay}</p><p class="meta" style="margin:0">Bản thí sinh nhớ lại có thể thiếu hoặc khác đề thật. Web không liên kết với đơn vị tổ chức thi.</p></div>
+  <div class="pc-box pc-grid2 dangt">${d.nhom.map(g=>`<details class="card"><summary><span class="nm" translate="no">${g.t}</span><span class="tag">${g.ds.length} dạng</span></summary><ul>${g.ds.map(([t,n,h])=>`<li><span translate="no">${t}</span>${h?' <span class="tag hay">Hay gặp</span>':''}<div class="dn">${nhan(n)} <span class="meta" translate="no">[${n.join(', ')}]</span></div></li>`).join('')}</ul></details>`).join('')}</div>
+  <div class="card" style="margin-top:12px"><h2 style="margin-bottom:2px">Nguồn</h2><p class="meta" style="margin:0 0 6px">Chỉ ghi tên dạng, không chép câu hỏi của đề.</p><ol class="dangn">${d.nguon.map(([t,l,u])=>`<li><span translate="no">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:t}</span> <span class="tag ${l}">${NGUON_LOAI[l]}</span></li>`).join('')}</ol></div>`; };
 function renderThi(cat){
   const p = homeCat.slice(cat.k.length+1), ma = x => cat.k+(x.k?'/'+x.k:''), nhan = (n,dv='đề') => `<span class="tag"${n?' style="background:var(--oksoft);color:var(--ok)"':''}>${n?n+' '+dv:'Sắp có'}</span>`;
   const hang = (k,icon,x,n) => `<button class="card fold" data-cat="${k}"><span class="fi" aria-hidden="true">${icon}</span><span class="ft"><span class="nm">${x.t}</span><span class="meta">${x.s}</span></span>${nhan(n)}<span class="fa" aria-hidden="true">›</span></button>`;
@@ -1459,7 +1520,7 @@ function renderThi(cat){
   const l = /(^|\/)(ct|dt|tl)$/.test(p) ? p.slice(-2) : '', x = cat.thi.find(x=>ma(x)===(l?catCha(homeCat):homeCat)), dau = {icon:cat.icon, t:x&&x.t||cat.t, s:x&&x.s||cat.s};
   const trai = x && x.dang ? 'dt' : 'ct';   // lựa chọn bên trái
   if(x && l){ renderCat({...dau, subs:l==='dt'?[]:x[l],
-    tren:`<div class="hai-tab" role="group" aria-label="Chọn mục">${[[trai,x.dang?'Dạng toán đã ra':'Đề chính thức'],['tl','Đề tự luyện']].map(([k,t])=>`<button data-cat="${ma(x)}/${k}" aria-pressed="${k===l}">${t}</button>`).join('')}</div>${l!=='dt'?'':demDang(x.dang)?dangHtml(x.dang):`<div class="card" style="text-align:center"><p class="muted" style="margin:6px 0 12px">Danh sách dạng toán đang được soạn. Em làm đề tự luyện trước nha!</p><button class="btn" data-cat="${ma(x)}/tl">Xem đề tự luyện</button></div>`}`}, homeCat); return; }
+    tren:`<div class="hai-tab" role="group" aria-label="Chọn mục">${[[trai,x.dang?'Dạng toán đã ra':'Đề chính thức'],['tl','Đề tự luyện']].map(([k,t])=>`<button data-cat="${ma(x)}/${k}" aria-pressed="${k===l}">${t}</button>`).join('')}</div>${l==='dt'?dangHtml(x.dang):''}`}, homeCat); return; }
   const chon = (t,l,icon,n,dv) => `<button class="chon ${l==='tl'?'tl':'ct'}" data-cat="${ma(x)}/${l}"><span class="ci" aria-hidden="true">${icon}</span><span class="nm">${t}</span><span class="ctag">${nhan(n,dv)}</span></button>`;
   $('#v-exams').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-cat="${catCha(homeCat)||''}" style="padding:0 12px">‹ Quay lại</button></div>
   <h1 style="margin:0 4px 2px">${dau.icon} ${dau.t}</h1><p class="muted" style="margin:0 4px 12px">${dau.s}</p>
@@ -1832,7 +1893,7 @@ function theoThang(e,g){
   if(!coTL(e)) return '';
   const cong = t => e.qs.reduce((o,q,k)=>!t||q.t===t?[o[0]+g[k].pts,o[1]+g[k].max]:o,[0,0]), ghi = ([p,m]) => `${fmt(p)}/${fmt(m)}`;
   const phan = [['mc','nhiều lựa chọn'],['tf','đúng sai'],['sa','trả lời ngắn']].filter(([t])=>e.qs.some(q=>q.t===t)).map(([t,ten])=>`${ten} ${ghi(cong(t))}`).join(', ');
-  return `<p class="small muted" style="margin:8px 0 0">Phần trắc nghiệm theo thang điểm của đề: ${phan}.</p>`;
+  return `<p class="small muted" style="margin:8px 0 0">${e.diem&&e.diem.deXuat?'Phần trắc nghiệm theo thang đề xuất, đề không ghi điểm:':'Phần trắc nghiệm theo thang điểm của đề:'} ${phan}.</p>`;
 }
 function submit(auto){
   closeModal(); clearInterval(tick);
