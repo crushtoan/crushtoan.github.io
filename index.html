@@ -513,6 +513,7 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:0;left:12px;right:12p
 .cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:28px}
 .cat{padding:26px 16px 22px}
 .pc-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.pc-grid2x{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .pc-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 /* làm bài: đề bên trái, đồng hồ và danh sách câu bên phải */
 body.exam-mode main{padding-top:20px}
@@ -1061,13 +1062,13 @@ const streak = () => { const days = new Set(history.map(h=>new Date(h.at).toDate
   return n; };
 /* ---------- Chọn kỳ thi ---------- */
 const CATS = [
- {k:'thpt', icon:'🎓', t:'THPT', s:'Luyện đề thi tốt nghiệp THPT', subs:[
+ {k:'thpt', icon:'🎓', t:'Thi THPT', s:'Luyện đề thi tốt nghiệp THPT', subs:[
    {t:'5 ngày nghỉ lễ cùng Toán', s:'Lớp 12: ôn HK1 và nguyên hàm, câu nào cũng có bẫy', mm:1, items:[1,2,3,4,5].map(k=>({exam:`nghi-le-${k}`}))},
    {t:'Đề luyện theo cấu trúc BGD', s:'Đủ 3 phần: trắc nghiệm, đúng/sai, trả lời ngắn', items:[{exam:'thpt-de1'},{exam:'thpt-moi-1'},{exam:'thpt-moi-2'}]},
    {t:'Đề thi chính thức các năm', s:'Đề tốt nghiệp THPT các năm trước', items:[{exam:'tn2026-l2'},{exam:'tn2026'},{exam:'tn2025'},{t:'Đề minh họa của Bộ', m:'90 phút'}]},
    {t:'Luyện theo chuyên đề', s:'Ôn từng phần hay gặp trong đề thi', items:[{t:'Ứng dụng đạo hàm, khảo sát hàm số'},{t:'Nguyên hàm – tích phân'},{t:'Hình học Oxyz'},{t:'Xác suất – thống kê'}]}
  ]},
- {k:'dgnl', icon:'🧠', t:'ĐGNL', s:'Luyện đề Đánh giá năng lực', subs:[
+ {k:'dgnl', icon:'🧠', t:'Thi ĐGNL', s:'Luyện đề Đánh giá năng lực', subs:[
    {t:'HSA – ĐHQG Hà Nội', s:'Phần Toán học và xử lí số liệu', items:[...[1,2,3,4,5].map(k=>({exam:`hsa-de${k}`})),{exam:'hsa-dm-1'}]},
    {t:'V-ACT – ĐHQG TP.HCM', s:'Phần Toán học', items:[...[1,2,3,4,5,6].map(k=>({exam:`vact${k}`})),{exam:'vact-dm-1'}]},
    {t:'TSA – ĐH Bách khoa Hà Nội', s:'Đánh giá tư duy, phần Toán', items:[...[1,2,3,4,5].map(k=>({exam:`tsa${k}`})),{exam:'tsa-dm-1'}]}
@@ -1078,7 +1079,7 @@ const CATS = [
    {t:'Trường chuyên', s:'Toán chung và Toán chuyên', items:[{t:'Đề luyện vào lớp 10 chuyên số 1'}]},
    {t:'Đề chung theo cấu trúc mới', s:'Dùng được cho hầu hết các tỉnh', items:[{t:'Đề luyện tuyển sinh 10 số 1'}]}
  ]},
- {k:'kt', icon:'📖', t:'Kiểm tra', s:'Kiểm tra định kỳ Toán 10 • 11 • 12'}
+ {k:'kt', icon:'📖', t:'Kiểm tra', s:'Kiểm tra định kỳ Toán 9 • 10 • 11 • 12'}
 ];
 /* Kiểm tra định kỳ: Lớp → Học kì → Giữa kì / Cuối kì. Cuối kì chia tiếp thành 2 mục; Giữa kì có đề chính thức thì cũng có mục riêng.
    Đề tự vào đúng chỗ theo kind ('gk' | 'ck'), grade, ki của đề trong EXAMS; đề thi chính thức thì ghi thêm bo:'ct'. */
@@ -1092,7 +1093,7 @@ const catCha = k => k && k.includes('/') ? k.slice(0,k.lastIndexOf('/')) : null;
 let homeCat = null;   // 'thpt', 'kt', 'kt/10', 'kt/10/ck1'…
 // Địa chỉ từng mục: [chữ sau /?muc=, màn hình, thư mục đề]. Đã gửi link cho học sinh thì đừng đổi chữ. Thêm mục vào CATS thì thêm một dòng.
 const MUC = [['ky-thi','exams',null], ['thpt','exams','thpt'], ['danh-gia-nang-luc','exams','dgnl'], ['tuyen-sinh-10','exams','ts10'], ['kiem-tra','exams','kt'],
-  ...[10,11,12].flatMap(g=>[[`kiem-tra/toan-${g}`,'exams',`kt/${g}`], ...KY.map(p=>[`kiem-tra/toan-${g}/${p.kind==='gk'?'giua':'cuoi'}-ki-${p.ki}`,'exams',`kt/${g}/${p.k}`])]),
+  ...[9,10,11,12].flatMap(g=>[[`kiem-tra/toan-${g}`,'exams',`kt/${g}`], ...KY.map(p=>[`kiem-tra/toan-${g}/${p.kind==='gk'?'giua':'cuoi'}-ki-${p.ki}`,'exams',`kt/${g}/${p.k}`])]),
   ['hoi-crush','chat'], ['ho-so','me'], ['tinh-diem','phay'], ['may-tinh','may'], ['so-tay','st','viec'], ['so-tay/muc-tieu','st','muc'], ['so-tay/chi-tieu','st','tien'], ['tuyen-sinh-dai-hoc','ts'], ['tu-van-tuyen-sinh','ts'], ['danh-sach-hoc-sinh','class'], ['bao-loi','bao']];
 /* Lời nhắn của Bố iu, Mẹ iu: mỗi tháng một nhóm câu bám theo năm học, mỗi ngày hiện một câu, hết nhóm thì quay lại câu đầu.
    Quanh Tết Âm lịch (7 ngày trước đến 6 ngày sau mùng 1) dùng nhóm 'tet'. Thêm năm mới thì thêm ngày mùng 1 vào MUNG1. */
@@ -1183,7 +1184,7 @@ function renderKT(cat){
     ? `<h1 style="margin:0 4px 2px">📂 Toán ${g}</h1><p class="muted" style="margin:0 4px 12px">Kiểm tra › Toán ${g}</p>
       ${[1,2].map(ki=>`<h2 style="margin:16px 4px 8px">Học kì ${ki}</h2><div class="pc-box pc-grid2">${KY.filter(x=>x.ki===ki).map(x=>dong(`kt/${g}/${x.k}`, x.t, x.kind==='ck'?'Bộ đề phủ dạng thi • Các đề thi chính thức':'', deKy(g,x).length)).join('')}</div>`).join('')}`
     : `<h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>
-      <div class="pc-box pc-grid3">${[10,11,12].map(g=>dong(`kt/${g}`, 'Toán '+g, 'Học kì 1 • Học kì 2', tong(g,KY))).join('')}</div>`);
+      <div class="pc-box pc-grid2x">${[9,10,11,12].map(g=>dong(`kt/${g}`, 'Toán '+g, 'Học kì 1 • Học kì 2', tong(g,KY))).join('')}</div>`);
 }
 /* Lọc đề chính thức theo năm học và tên trường. Năm học lấy từ cuối tên đề ("… 2026–2027") nên thêm đề năm mới là tự có nút.
    Tìm không cần gõ dấu, nhận cả chữ viết tắt: "phan chau", "pct", "hoi an". Danh sách từ LOC_TU đề trở lên mới hiện phần lọc. */
