@@ -491,7 +491,7 @@ const P = {
  sd:['S⇔D',`a${ps_('b','c')}⇔${ps_('d','c')}`,'z',()=>doiKieu(),()=>doiKieu(true),c('z')],
  mc:['M+','M−','M',()=>congM(1),()=>congM(-1),c('M')],
  7:['7','CONST','',c('7'),hangSo], 8:['8','CONV','',c('8'),doiDonVi], 9:['9','RESET','',c('9'),xoaHet],
- 4:['4','','',c('4')], 5:['5','Hướng dẫn','',c('5')], 6:['6','','Mod',c('6'),null,c('Mod(')],
+ 4:['4','','',c('4')], 5:['5','<img class="mat-thay" src="/may-tinh/thay-hoang.webp" alt="" width="96" height="96">Hướng dẫn','',c('5')], 6:['6','','Mod',c('6'),null,c('Mod(')],
  nhan:['×','nPr','GCD',c('×'),c('nPr'),c('GCD(')], chia:['÷','nCr','LCM',c('÷'),c('nCr'),c('LCM(')],
  1:['1','','',c('1')], 2:['2','','',c('2')], 3:['3','','',c('3')],
  cong:['+','Pol','Int',c('+'),c('Pol('),c('Int(')], tru:['−','Rec','Intg',c('−'),c('Rec('),c('Intg(')],
