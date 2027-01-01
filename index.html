@@ -74,7 +74,7 @@ NHA.nhan = async s => {
 <script>
 /* Ngôn ngữ của web. Mặc định luôn là tiếng Việt, chỉ đổi khi em tự chọn (nút quả địa cầu), không dò theo máy. Đề thi, lời giải giữ tiếng Việt.
    Chọn tiếng khác thì mới tải ngon-ngu/dich.js và bảng dịch. Sửa tệp trong ngon-ngu/ thì tăng NGON_NGU_BAN. */
-const NGON_NGU_BAN = 5, TIENG = {vi:'Tiếng Việt', en:'English', fr:'Français', ja:'日本語', zh:'中文', ko:'한국어'};
+const NGON_NGU_BAN = 6, TIENG = {vi:'Tiếng Việt', en:'English', fr:'Français', ja:'日本語', zh:'中文', ko:'한국어'};
 const NGON_NGU = (()=>{ try{ const n = JSON.parse(localStorage.getItem('ocb_ngonNgu')); return Object.hasOwn(TIENG, n) ? n : 'vi'; }catch(e){ return 'vi'; } })();
 if(NGON_NGU!=='vi'){
   const h = document.documentElement, s = document.createElement('script');
@@ -347,6 +347,7 @@ input.mmi{width:100%;box-sizing:border-box;margin-top:12px;padding:12px;border:2
 .chon .ci{font-size:36px;line-height:1}.chon .nm{flex:1;font-size:18px;line-height:1.3}.ctag{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.chon .tag:not([style]){background:var(--card)}
 .hai-tab{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:560px;margin:0 0 14px;padding:4px;border-radius:14px;background:var(--card);box-shadow:var(--sh)}.hai-tab button{min-height:46px;padding:4px 8px;border-radius:11px;font-weight:700;font-size:15px;line-height:1.25;color:var(--mut)}.hai-tab [aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
 .de-o{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin-top:12px}.de-o button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;border-radius:12px;background:var(--soft);color:var(--pri)}.de-o b{font-size:20px;line-height:1.1}.de-o span{font-size:12.5px;font-weight:700}.de-o .roi{background:var(--oksoft);color:var(--ok)}
+.dangt{align-items:start}.dangt summary{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:36px;list-style:none}.dangt summary::-webkit-details-marker{display:none}.dangt summary .nm{flex:1}.dangt summary::after{content:"›";font-size:22px;line-height:1;color:var(--mut);transition:transform .15s}.dangt details[open] summary::after{transform:rotate(90deg)}.dangt ul,.dangn{margin:8px 0 2px;padding-left:22px}.dangt li{padding:5px 0;line-height:1.4}.dangn li{padding:3px 0;overflow-wrap:anywhere}.dangt .dn{margin-top:2px}.dangt .tag,.dangn .tag{white-space:nowrap}.tag.hay{background:var(--accsoft,#fde8e2);color:var(--ink)}.tag.mh{background:var(--oksoft);color:var(--ok)}
 .fold{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:left;margin-bottom:10px}
 .fold .fi{font-size:26px;line-height:1;flex:none}.fold .ft{flex:1}.fold .ft span{display:block}
 .fold .tag{flex:none}.fold .fa{flex:none;font-size:22px;line-height:1;color:var(--mut)}
@@ -848,7 +849,7 @@ const deHoacGo = id => EXAMS.find(x=>x.id===id) || DE_GO[id];
 [['tn2026-l2','#b45309','Đề chính thức TN THPT 2026 – Lần 2','Đề của Bộ GD&ĐT, mã 0110, thi lại tại điểm thi THPT chuyên Tuyên Quang'],
  ['tn2026','#0f766e','Đề chính thức TN THPT 2026','Đề của Bộ GD&ĐT, mã 0101'],
  ['tn2025','#1d4ed8','Đề chính thức TN THPT 2025','Đề của Bộ GD&ĐT, mã 0101']
-].forEach(([id,color,title,sub])=>EXAMS.push({id, kind:'qg', grade:12, ki:2, color, title, sub, min:90, n:22, ng:'ct', nguon:sub, file:`/de/${id}.json`, qs:[]}));
+].forEach(([id,color,title,sub])=>EXAMS.push({id, kind:'qg', grade:12, ki:2, color, title, sub, min:90, n:22, nguon:sub, file:`/de/${id}.json`, qs:[]}));
 /* 5 ngày nghỉ lễ: ôn HK1 và nguyên hàm. Ngày 1–4 không đủ 22 câu, điểm tự quy về thang 10; ngày 5 đúng cấu trúc đề của Bộ. */
 [['nghi-le-1','#1d4ed8','Nghỉ lễ ngày 1 – Khảo sát hàm số','Khảo sát hàm số: dễ mà không dễ',60,14],
  ['nghi-le-2','#0f766e','Nghỉ lễ ngày 2 – Oxyz và thống kê','Vectơ, tọa độ Oxyz và thống kê',60,15],
@@ -1268,16 +1269,61 @@ const streak = () => { const days = new Set(history.map(h=>new Date(h.at).toDate
   while(days.has(d.toDateString())){ n++; d.setDate(d.getDate()-1); }
   return n; };
 /* ---------- Chọn kỳ thi ---------- */
-/* Mỗi kỳ thi có hai lựa chọn: ct (đề chính thức các năm) và tl (đề tự luyện), mỗi bên là danh sách các nhóm đề.
-   Đề chính thức ĐGNL tự vào đúng chỗ khi đề trong EXAMS có kind ('hsa' | 'vact' | 'tsa'), nguon (chữ sau "Nguồn:"), link (nếu có) và ng:
-   'ct' đơn vị tổ chức công bố, 'mh' đề minh họa do đơn vị tổ chức công bố, 'nho' thí sinh nhớ lại. Đề 'nho' đứng nhóm riêng, không đếm vào đề chính thức.
-   o:1 là nhóm đề đánh số, bày thành ô cho gọn. */
-const nhomCT = kind => [
-  {ng:'ct', t:'Đề thi chính thức', s:'Do đơn vị tổ chức thi công bố'},
-  {ng:'mh', t:'Đề minh họa, tham khảo', s:'Do đơn vị tổ chức thi công bố'},
-  {ng:'nho', t:'Đề thí sinh nhớ lại', s:'Không phải bản do đơn vị tổ chức thi công bố, có thể khác đề thật'}
-].map(x=>({...x, items:EXAMS.filter(e=>e.kind===kind && e.ng===x.ng).map(e=>({exam:e.id}))})).filter(x=>x.items.length);
-const dgnl = (k,t,s,co) => ({k, t, s, ct:nhomCT(k), tl:[
+/* Mỗi kỳ thi có hai lựa chọn: bên trái là ct (đề chính thức các năm) hoặc dang (tên các dạng toán đã ra, cho HSA, V-ACT, TSA), bên phải là tl (đề tự luyện).
+   ct và tl là danh sách các nhóm đề; o:1 là nhóm đề đánh số, bày thành ô cho gọn.
+   DANG_TOAN: chỉ ghi tên dạng, không chép câu hỏi. nguon là [tên tài liệu, loại, link]: mh là đề minh họa do đơn vị tổ chức thi công bố, nl là bản thí sinh nhớ lại (không dẫn link).
+   Mỗi dạng là [tên dạng, [số thứ tự nguồn, đếm từ 1], 1 nếu hay gặp]. */
+const DANG_TOAN = {
+ hsa:{hay:'Hay gặp là dạng có ở cả 5 đợt thi năm 2026.', nguon:[
+  ['Đề tham khảo HSA 2025, ĐHQG Hà Nội công bố','mh','https://toanmath.com/2024/08/de-tham-khao-danh-gia-nang-luc-mon-toan-nam-2025-dai-hoc-quoc-gia-ha-noi.html'],
+  ['Câu hỏi đợt 601 năm 2026, thí sinh nhớ lại','nl'],
+  ['Câu hỏi đợt 602 năm 2026, thí sinh nhớ lại','nl'],
+  ['Câu hỏi đợt 603 năm 2026, thí sinh nhớ lại','nl'],
+  ['Câu hỏi đợt 604 năm 2026, thí sinh nhớ lại','nl'],
+  ['Câu hỏi đợt 605 năm 2026, thí sinh nhớ lại','nl']],
+  nhom:[
+  {t:'Hàm số và đồ thị', ds:[['Giá trị lớn nhất, nhỏ nhất; tối ưu thực tế',[1,2,3,4,5,6],1], ['Cực trị: đếm số điểm, tìm m',[1,2,3,4,6]], ['Đơn điệu: tìm khoảng, tìm m',[1,2,3,4,5]], ['Đồ thị, tương giao, số nghiệm của hàm hợp',[1,2,3,4,5]], ['Tiếp tuyến của đồ thị',[1,2,4,6]], ['Đạo hàm và ý nghĩa',[1,2,6]], ['Tiệm cận của đồ thị',[1,3,4]]]},
+  {t:'Nguyên hàm, tích phân', ds:[['Diện tích, thể tích bằng tích phân',[1,2,3,4,5,6],1], ['Tính tích phân, hàm ẩn',[1,2,3,4,5,6],1], ['Nguyên hàm',[1,2,3,4,5,6],1], ['Vận tốc, gia tốc, quãng đường',[1,3,4,6]]]},
+  {t:'Đại số, giải tích lớp 11', ds:[['Mũ – logarit: biểu thức, phương trình, mô hình',[1,2,3,4,5,6],1], ['Dãy số, cấp số cộng, cấp số nhân',[1,2,3,4,5,6],1], ['Lượng giác: công thức, phương trình',[1,2,3,4,5,6],1], ['Giới hạn, hàm số liên tục',[1,2,3,4,5,6],1]]},
+  {t:'Đại số, hình học lớp 10', ds:[['Hệ thức lượng, đo đạc thực tế',[1,3,4,5,6]], ['Hàm số, phương trình, bất phương trình bậc hai',[1,2,4]], ['Tọa độ Oxy: đường thẳng, đường tròn',[1,3,6]], ['Phương trình, bất phương trình chứa căn',[3,4,5]], ['Hệ phương trình, toán lập phương trình',[4,5]], ['Vectơ trong mặt phẳng',[4,6]]]},
+  {t:'Xác suất – thống kê', ds:[['Xác suất cổ điển; cộng, nhân xác suất',[1,2,3,4,5,6],1], ['Xác suất có điều kiện, toàn phần, Bayes',[1,2,3,4,5,6],1], ['Số đặc trưng của mẫu số liệu',[1,3,4,5]], ['Bài toán đếm',[2,3,5,6]]]},
+  {t:'Hình học không gian', ds:[['Thể tích khối đa diện, tỉ số thể tích',[2,3,4,5,6],1], ['Song song, vuông góc, góc, thiết diện',[1,2,3,4,6]], ['Khoảng cách',[1,2,3,5]], ['Nón, trụ, cầu',[3,4,6]]]},
+  {t:'Tọa độ Oxyz', ds:[['Điểm, vectơ, cực trị khoảng cách',[1,2,3,4,5,6],1], ['Mặt cầu',[1,3,4,6]], ['Mặt phẳng',[1,2,3,4,6]], ['Đường thẳng',[1,2,3,5,6]]]},
+  {t:'Tư duy logic', ds:[['Quy luật, số học, trò chơi, suy luận',[1,2,3,4,5,6],1]]}]},
+ vact:{hay:'Hay gặp là dạng có ở ít nhất 4 trong 6 đề.', nguon:[
+  ['Đề mẫu V-ACT 2025, ĐHQG TP.HCM công bố','mh','https://thi.tuyensinh247.com/de-minh-hoa-danh-gia-nang-luc-hcm-nam-2025-c24a83976.html'],
+  ['Đề mẫu V-ACT 2026, ĐHQG TP.HCM công bố','mh','https://thi.tuyensinh247.com/de-minh-hoa-danh-gia-nang-luc-hcm-nam-2026-c24a88332.html'],
+  ['Đề đợt 1 năm 2025, thí sinh nhớ lại','nl'],
+  ['Đề đợt 2 năm 2025, thí sinh nhớ lại','nl'],
+  ['Đề đợt 1 năm 2026, bản gõ lại','nl'],
+  ['Đề đợt 2 năm 2026, bản gõ lại','nl']],
+  nhom:[
+  {t:'Hàm số và đồ thị', ds:[['Tiệm cận của đồ thị',[1,3,4,5,6],1], ['Đơn điệu: tìm khoảng, tìm m',[1,2,3,5,6],1], ['Tương giao, số nghiệm theo m',[1,2,4,6],1], ['Cực trị: đếm số điểm, tìm m',[1,4,6]], ['Giá trị lớn nhất, nhỏ nhất trên đoạn',[1,2,5]], ['Điểm cố định, tâm đối xứng, tiếp tuyến',[3,5]]]},
+  {t:'Mũ – logarit', ds:[['Phương trình, bất phương trình, hệ mũ – logarit',[1,3,4,5],1], ['Mũ – logarit có tham số, đếm nghiệm nguyên',[1,3,5,6],1], ['Biểu diễn logarit theo các số cho trước',[1,2,3,6],1], ['Gửi góp, lãi kép',[2]]]},
+  {t:'Phương trình, bất phương trình', ds:[['Phương trình, bất phương trình chứa căn',[2,3,4,6],1], ['Bậc hai có tham số, định lí Viète',[4,6]], ['Bất phương trình phân thức, chứa trị tuyệt đối',[5]], ['Giải toán bằng cách lập phương trình',[2]], ['Hệ ba ẩn từ bài toán mua hàng',[3]]]},
+  {t:'Dãy số, giới hạn, đạo hàm', ds:[['Cấp số cộng, cấp số nhân',[1,2,3,4,6],1], ['Giới hạn hàm số, hàm số liên tục',[1,2,3,5,6],1], ['Tính đạo hàm, hệ thức chứa đạo hàm',[1,2,4]], ['Dãy truy hồi, giới hạn dãy số',[1,2,6]], ['Cấp số trong bài toán thực tế',[5]]]},
+  {t:'Nguyên hàm, tích phân', ds:[['Tính tích phân, tính chất tích phân',[2,5,6]], ['Diện tích hình phẳng',[2,5]], ['Tìm hàm số từ hệ thức chứa f và f′',[6]]]},
+  {t:'Tổ hợp – xác suất, tập hợp', ds:[['Xác suất cổ điển',[1,2,3,4,5],1], ['Đếm: chọn, xếp chỗ, chia nhóm',[1,4,5,6],1], ['Cộng, nhân xác suất; biến cố độc lập',[3,6]], ['Xác suất toàn phần, Bayes',[2]], ['Đếm phần tử của tập hợp giao, hợp',[1]]]},
+  {t:'Quy hoạch tuyến tính', ds:[['Lập hệ bất phương trình, miền nghiệm',[1,2,3,4,5,6],1], ['Lợi nhuận lớn nhất, chi phí nhỏ nhất',[1,2,3,4,5,6],1]]},
+  {t:'Lượng giác, tam giác', ds:[['Hệ thức lượng, nhận dạng tam giác',[1,2,3,4,5,6],1], ['Phương trình lượng giác',[2,3,4]], ['Giá trị của biểu thức lượng giác',[6]], ['Tích vô hướng trong tam giác',[1]]]},
+  {t:'Tọa độ Oxy', ds:[['Đường thẳng, đường cao, hình chiếu',[1,3,4,5,6],1], ['Điểm, trọng tâm, vectơ',[2,3,5,6],1], ['Đường tròn: ngoại tiếp, tiếp xúc',[2,4,5]], ['Cực trị hình học trong Oxy',[6]]]},
+  {t:'Tọa độ Oxyz', ds:[['Mặt phẳng: phương trình, khoảng cách',[1,2,3,4,5],1], ['Độ dài, góc, nhận dạng hình',[5,6]], ['Đường thẳng trong không gian',[1]]]},
+  {t:'Hình học không gian', ds:[['Thể tích, tỉ số thể tích, độ dài',[1,2,3,4,6],1], ['Góc: hai đường thẳng, đường với mặt, hai mặt phẳng',[1,3,4,6],1], ['Khoảng cách trong không gian',[1,2,3,5],1], ['Hình chiếu, chọn phát biểu đúng, sai',[5,6]]]},
+  {t:'Lý thuyết đồ thị', ds:[['Bậc của đỉnh, đếm số kết nối',[2,5,6]], ['Đường đi qua mọi điểm đúng một lần',[5]], ['Hành trình giao hàng ngắn nhất',[6]], ['Nối mạng với chi phí nhỏ nhất',[2]]]}]},
+ tsa:{hay:'Hay gặp là dạng có ở ít nhất 4 trong 5 đợt thi thí sinh kể lại.', nguon:[
+  ['Câu hỏi đợt 1 năm 2025, thí sinh nhớ lại','nl'],
+  ['Câu hỏi đợt 2 năm 2025, thí sinh nhớ lại','nl'],
+  ['Câu hỏi đợt 1 năm 2026, thí sinh nhớ lại','nl'],
+  ['Câu hỏi đợt 2 năm 2026, thí sinh nhớ lại','nl'],
+  ['Câu hỏi đợt 3 năm 2026, thí sinh nhớ lại','nl']],
+  nhom:[
+  {t:'Đại số', ds:[['Bài toán đếm, hoán vị, tổ hợp',[1,2,3,4,5],1], ['Cấp số cộng, cấp số nhân',[1,2,3,4,5],1], ['Mũ – logarit: biến đổi, đồ thị',[1,2,3,4,5],1], ['Phương trình, bất phương trình mũ – logarit',[1,2,3,4],1], ['Dãy số: truy hồi, bị chặn, quy luật',[1,2,3,4,5],1], ['Dao động, thủy triều',[1,2,4,5],1], ['Lượng giác: giá trị, công thức',[2,3,5]], ['Mô hình mũ: lãi suất, tăng trưởng, phân rã',[2,3]], ['Phương trình lượng giác',[3,5]], ['Nhị thức Newton',[1,3]], ['Hàm số lớp 10, phương trình hàm',[3]], ['Đa thức, phương trình, bất phương trình',[1,4]], ['Quy hoạch tuyến tính',[4]], ['Phép toán mới theo định nghĩa cho trước',[4]], ['Bất đẳng thức nhiều biến',[3]]]},
+  {t:'Số học', ds:[['Ước, bội, số nguyên tố, số chính phương',[1,2,3,4],1], ['Chia hết, số dư, chữ số tận cùng',[1,2,3]], ['Nghiệm nguyên, biểu thức nhận giá trị nguyên',[4]], ['Cấu tạo số, quy luật bảng số',[1,2,5]]]},
+  {t:'Giải tích', ds:[['Giới hạn dãy số, hàm số',[1,3,4,5],1], ['Đơn điệu, cực trị, hàm hợp',[1,2,3,4],1], ['Nguyên hàm',[1,2,3,4,5],1], ['Diện tích, thể tích bằng tích phân',[1,2,3,5],1], ['Tính tích phân, hàm ẩn',[1,2,3,4],1], ['Hàm số liên tục',[1,3,4,5],1], ['Đạo hàm, tiếp tuyến, tốc độ thay đổi',[3]], ['Đồ thị, tương giao, số nghiệm',[2,3,4]], ['Tối ưu thực tế',[1,4]], ['Giá trị lớn nhất, nhỏ nhất',[3,5]], ['Tiệm cận của đồ thị',[3,5]], ['Tích phân trong chuyển động',[2,3]]]},
+  {t:'Hình học', ds:[['Thể tích khối đa diện, tỉ số thể tích',[1,2,3,4,5],1], ['Góc, quan hệ vuông góc',[2,3,4,5],1], ['Nón, trụ, cầu',[1,2,3,4],1], ['Khoảng cách, đường đi ngắn nhất',[1,2,3,4],1], ['Oxyz: cực trị, quỹ tích, chuyển động',[1,2,3,4],1], ['Quan hệ song song, thiết diện',[1,2,3,4],1], ['Oxyz: điểm, vectơ',[1,2,3]], ['Hình học phẳng, Oxy, ba đường conic',[2,4,5]], ['Oxyz: mặt phẳng, đường thẳng',[3,4]], ['Vectơ trong không gian',[1,3,5]], ['Oxyz: mặt cầu',[4]]]},
+  {t:'Xác suất – thống kê', ds:[['Xác suất cổ điển, biến cố',[1,2,3,4,5],1], ['Xác suất có điều kiện, toàn phần, Bayes',[1,2,3,4,5],1], ['Thống kê, đọc biểu đồ',[2,3]]]}]}
+};
+const dgnl = (k,t,s,co) => ({k, t, s, dang:DANG_TOAN[k], tl:[
   {t:'Đề luyện', o:1, items:[...Array.from({length:co},(_,i)=>({exam:(k==='hsa'?'hsa-de':k)+(i+1)})),...deTuan(k)]},
   {t:'Đề dạng mới', s:'Nhiều kiểu câu ít gặp ở các đề khác', items:[{exam:k+'-dm-1'}]}]});
 const CATS = [
@@ -1312,7 +1358,7 @@ let homeCat = null;   // 'thpt', 'thpt/ct', 'dgnl/hsa', 'dgnl/hsa/tl', 'kt', 'kt
 // Địa chỉ từng mục: [chữ sau /?muc=, màn hình, thư mục đề]. Đã gửi link cho học sinh thì đừng đổi chữ. Thêm mục vào CATS thì thêm một dòng.
 const MUC = [['ky-thi','exams',null], ['thpt','exams','thpt'], ['danh-gia-nang-luc','exams','dgnl'], ['tuyen-sinh-10','exams','ts10'], ['kiem-tra','exams','kt'],
   ...[['thpt','thpt'],['danh-gia-nang-luc','dgnl'],['tuyen-sinh-10','ts10']].flatMap(([m,k])=>{ const c = CATS.find(x=>x.k===k);
-return [...c.thi.flatMap(x=>{ const t = x.k?'/'+x.k:''; return [...(t?[[m+t,'exams',k+t]]:[]), [`${m}${t}/chinh-thuc`,'exams',`${k}${t}/ct`], [`${m}${t}/tu-luyen`,'exams',`${k}${t}/tl`]]; }), ...(c.them||[]).map(x=>[`${m}/${x.k}`,'exams',`${k}/${x.k}`])]; }),
+return [...c.thi.flatMap(x=>{ const t = x.k?'/'+x.k:''; return [...(t?[[m+t,'exams',k+t]]:[]), ...(x.dang?[[`${m}${t}/dang-toan`,'exams',`${k}${t}/dt`]]:[]), [`${m}${t}/chinh-thuc`,'exams',`${k}${t}/${x.dang?'dt':'ct'}`], [`${m}${t}/tu-luyen`,'exams',`${k}${t}/tl`]]; }), ...(c.them||[]).map(x=>[`${m}/${x.k}`,'exams',`${k}/${x.k}`])]; }),
   ...[9,10,11,12].flatMap(g=>[[`kiem-tra/toan-${g}`,'exams',`kt/${g}`], ...KY.map(p=>[`kiem-tra/toan-${g}/${p.kind==='gk'?'giua':'cuoi'}-ki-${p.ki}`,'exams',`kt/${g}/${p.k}`])]),
   ['hoi-crush','chat'], ['ho-so','me'], ['tinh-diem','phay'], ['may-tinh','may'], ['hinh-khong-gian','h3'], ['so-tay','st','viec'], ['so-tay/muc-tieu','st','muc'], ['so-tay/chi-tieu','st','tien'], ['tuyen-sinh-dai-hoc','ts'], ['tu-van-tuyen-sinh','ts'], ['danh-sach-hoc-sinh','class'], ['bao-loi','bao']];
 /* Lời nhắn của Bố iu, Mẹ iu: mỗi tháng một nhóm câu bám theo năm học, mỗi ngày hiện một câu, hết nhóm thì quay lại câu đầu.
@@ -1503,19 +1549,26 @@ function oHtml(items){
     ${ds.some(x=>x.b!==null)?'<p class="meta" style="margin:10px 0 0">Ô xanh là đề em đã làm, số nhỏ là điểm cao nhất.</p>':''}`;
 }
 /* Trang một kỳ thi: hai nút Đề chính thức các năm, Đề tự luyện; bấm vào mới bày đề. Nhóm có nhiều kỳ thi (ĐGNL) thì cho chọn kỳ thi trước. */
-const demDe = (ds,nho) => ds.filter(s=>(s.ng==='nho')===!!nho).reduce((n,s)=>n+s.items.filter(it=>it.exam).length,0);
-const tenCT = x => !demDe(x.ct) && demDe(x.ct,1) ? 'Đề các năm đã thi' : 'Đề chính thức các năm';   // chỉ có đề nhớ lại thì không gọi là đề chính thức
+const demDe = ds => ds.reduce((n,s)=>n+s.items.filter(it=>it.exam).length,0);
+const demDang = d => d.nhom.reduce((n,g)=>n+g.ds.length,0);
+// Tên các dạng toán đã ra, gom theo mảng kiến thức; bấm vào mảng mới mở danh sách
+const NGUON_LOAI = {mh:'Đề minh họa', nl:'Nhớ lại'};
+const dangHtml = d => { const nhan = ns => ['mh','nl'].filter(l=>ns.some(n=>d.nguon[n-1][1]===l)).map(l=>`<span class="tag ${l}">${NGUON_LOAI[l]}</span>`).join(' ');
+  return `<div class="card" style="margin-bottom:12px"><p style="margin:0 0 6px">${d.hay}</p><p class="meta" style="margin:0">Bản thí sinh nhớ lại có thể thiếu hoặc khác đề thật. Web không liên kết với đơn vị tổ chức thi.</p></div>
+  <div class="pc-box pc-grid2 dangt">${d.nhom.map(g=>`<details class="card"><summary><span class="nm" translate="no">${g.t}</span><span class="tag">${g.ds.length} dạng</span></summary><ul>${g.ds.map(([t,n,h])=>`<li><span translate="no">${t}</span>${h?' <span class="tag hay">Hay gặp</span>':''}<div class="dn">${nhan(n)} <span class="meta" translate="no">[${n.join(', ')}]</span></div></li>`).join('')}</ul></details>`).join('')}</div>
+  <div class="card" style="margin-top:12px"><h2 style="margin-bottom:2px">Nguồn</h2><p class="meta" style="margin:0 0 6px">Chỉ ghi tên dạng, không chép câu hỏi của đề.</p><ol class="dangn">${d.nguon.map(([t,l,u])=>`<li><span translate="no">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:t}</span> <span class="tag ${l}">${NGUON_LOAI[l]}</span></li>`).join('')}</ol></div>`; };
 function renderThi(cat){
-  const p = homeCat.slice(cat.k.length+1), ma = x => cat.k+(x.k?'/'+x.k:''), nhan = n => `<span class="tag"${n?' style="background:var(--oksoft);color:var(--ok)"':''}>${n?n+' đề':'Sắp có'}</span>`;
+  const p = homeCat.slice(cat.k.length+1), ma = x => cat.k+(x.k?'/'+x.k:''), nhan = (n,dv='đề') => `<span class="tag"${n?' style="background:var(--oksoft);color:var(--ok)"':''}>${n?n+' '+dv:'Sắp có'}</span>`;
   const hang = (k,icon,x,n) => `<button class="card fold" data-cat="${k}"><span class="fi" aria-hidden="true">${icon}</span><span class="ft"><span class="nm">${x.t}</span><span class="meta">${x.s}</span></span>${nhan(n)}<span class="fa" aria-hidden="true">›</span></button>`;
   const them = (cat.them||[]).find(x=>x.k===p); if(them){ renderCat({icon:cat.icon, t:cat.t, s:cat.s, subs:[them]}, homeCat); return; }
-  const l = /(^|\/)(ct|tl)$/.test(p) ? p.slice(-2) : '', x = cat.thi.find(x=>ma(x)===(l?catCha(homeCat):homeCat)), dau = {icon:cat.icon, t:x&&x.t||cat.t, s:x&&x.s||cat.s};
-  if(x && l){ renderCat({...dau, subs:x[l],
-    tren:`<div class="hai-tab" role="group" aria-label="Chọn loại đề">${[['ct',tenCT(x).replace('thức các năm','thức')],['tl','Đề tự luyện']].map(([k,t])=>`<button data-cat="${ma(x)}/${k}" aria-pressed="${k===l}">${t}</button>`).join('')}</div>${x[l].length?'':`<div class="card" style="text-align:center"><p class="muted" style="margin:6px 0 12px">Chưa có đề chính thức của kỳ thi này. Em làm đề tự luyện trước nha!</p><button class="btn" data-cat="${ma(x)}/tl">Xem đề tự luyện</button></div>`}`}, homeCat); return; }
-  const chon = (t,l) => { const n = demDe(x[l]), m = demDe(x[l],1); return `<button class="chon ${l}" data-cat="${ma(x)}/${l}"><span class="ci" aria-hidden="true">${l==='ct'?'🏛️':'✏️'}</span><span class="nm">${t}</span><span class="ctag">${n||!m?nhan(n):''}${m?`<span class="tag">${m} đề nhớ lại</span>`:''}</span></button>`; };
+  const l = /(^|\/)(ct|dt|tl)$/.test(p) ? p.slice(-2) : '', x = cat.thi.find(x=>ma(x)===(l?catCha(homeCat):homeCat)), dau = {icon:cat.icon, t:x&&x.t||cat.t, s:x&&x.s||cat.s};
+  const trai = x && x.dang ? 'dt' : 'ct';   // lựa chọn bên trái
+  if(x && l){ renderCat({...dau, subs:l==='dt'?[]:x[l],
+    tren:`<div class="hai-tab" role="group" aria-label="Chọn mục">${[[trai,x.dang?'Dạng toán đã ra':'Đề chính thức'],['tl','Đề tự luyện']].map(([k,t])=>`<button data-cat="${ma(x)}/${k}" aria-pressed="${k===l}">${t}</button>`).join('')}</div>${l==='dt'?dangHtml(x.dang):''}`}, homeCat); return; }
+  const chon = (t,l,icon,n,dv) => `<button class="chon ${l==='tl'?'tl':'ct'}" data-cat="${ma(x)}/${l}"><span class="ci" aria-hidden="true">${icon}</span><span class="nm">${t}</span><span class="ctag">${nhan(n,dv)}</span></button>`;
   $('#v-exams').innerHTML = `<div class="row" style="gap:8px;margin:2px 0 10px"><button class="btn plain" data-cat="${catCha(homeCat)||''}" style="padding:0 12px">‹ Quay lại</button></div>
   <h1 style="margin:0 4px 2px">${dau.icon} ${dau.t}</h1><p class="muted" style="margin:0 4px 12px">${dau.s}</p>
-  ${x ? `<div class="hai">${chon(tenCT(x),'ct')}${chon('Đề tự luyện','tl')}</div>` : `<h2 style="margin:16px 4px 8px">Em thi kỳ nào?</h2><div class="pc-box pc-grid2">${cat.thi.map(y=>hang(ma(y),'📝',y,demDe([...y.ct,...y.tl]))).join('')}</div>`}
+  ${x ? `<div class="hai">${x.dang?chon('Các dạng toán đã ra','dt','📋',demDang(x.dang),'dạng'):chon('Đề chính thức các năm','ct','🏛️',demDe(x.ct))}${chon('Đề tự luyện','tl','✏️',demDe(x.tl))}</div>` : `<h2 style="margin:16px 4px 8px">Em thi kỳ nào?</h2><div class="pc-box pc-grid2">${cat.thi.map(y=>hang(ma(y),'📝',y,demDe([...(y.ct||[]),...y.tl]))).join('')}</div>`}
   ${(cat.them||[]).map(y=>hang(cat.k+'/'+y.k, y.icon, y, y.items.length)).join('')}`;
 }
 function renderCat(cat, k){
@@ -1524,7 +1577,7 @@ function renderCat(cat, k){
   <h1 style="margin:0 4px 2px">${cat.icon} ${cat.t}</h1><p class="muted" style="margin:0 4px 12px">${cat.s}</p>${cat.tren||''}
   <div class="pc-box pc-grid2">${cat.subs.map(s=>`<div class="card sub"><h2 style="margin-bottom:2px">${s.t}</h2><div class="meta">${s.o?chuO(s.items):s.s}</div>${s.mm?`<p class="small" style="margin:8px 0 0">🔐 Làm xong mỗi ngày sẽ có một mật mã. Mật mã ngày trước mở khoá ngày sau, đủ 5 ngày sẽ hiện câu thầy nhắn.</p>${mmDai()}`:''}
     ${s.tinh ? tinhHtml() : s.loc && s.items.length>=LOC_TU ? locHtml(s.items.map(it=>EXAMS.find(x=>x.id===it.exam))) : ''}${s.o ? oHtml(s.items) : s.items.map(it=>{ const e = it.exam && EXAMS.find(x=>x.id===it.exam);
-      if(e){ const b=caoNhatDe(e.id), them=EXAMS.filter(x=>x.cua===e.id); return `<div class="it${them.length?' co-them':''}" data-de="${e.id}"><div><div class="nm">${e.title}</div><div class="meta">${e.loai?e.loai+' · ':''}${chuCau(e)} · ${e.min} phút${b!==null?` · Cao nhất ${ghiD(b)}`:''}</div>${e.nguon?`<div class="meta">Nguồn: ${esc(e.nguon)}</div>`:''}${e.link?`<a class="meta" href="${esc(e.link)}" target="_blank" rel="noopener">Xem nguồn</a>`:''}</div><button class="btn${mmKhoa(e.id)?' ghost':''}" data-exam="${e.id}">${mmKhoa(e.id)?'🔒 Mở khoá':b!==null?'Làm lại':'Làm bài'}</button>${them.map(x=>{ const c=caoNhatDe(x.id); return `<button class="btn ghost them" data-exam="${x.id}">Luyện thêm ${(x.title.match(/\((mã [^)]+)\)/)||['','mã khác'])[1]}${c!==null?` · Cao nhất ${ghiD(c)}`:''}</button>`; }).join('')}</div>`; }
+      if(e){ const b=caoNhatDe(e.id), them=EXAMS.filter(x=>x.cua===e.id); return `<div class="it${them.length?' co-them':''}" data-de="${e.id}"><div><div class="nm">${e.title}</div><div class="meta">${e.loai?e.loai+' · ':''}${chuCau(e)} · ${e.min} phút${b!==null?` · Cao nhất ${ghiD(b)}`:''}</div>${e.nguon?`<div class="meta">Nguồn: ${esc(e.nguon)}</div>`:''}</div><button class="btn${mmKhoa(e.id)?' ghost':''}" data-exam="${e.id}">${mmKhoa(e.id)?'🔒 Mở khoá':b!==null?'Làm lại':'Làm bài'}</button>${them.map(x=>{ const c=caoNhatDe(x.id); return `<button class="btn ghost them" data-exam="${x.id}">Luyện thêm ${(x.title.match(/\((mã [^)]+)\)/)||['','mã khác'])[1]}${c!==null?` · Cao nhất ${ghiD(c)}`:''}</button>`; }).join('')}</div>`; }
       return `<div class="it off"><div><div class="nm">${it.t}</div>${it.m?`<div class="meta">${it.m}</div>`:''}</div><span class="tag">Sắp có</span></div>`; }).join('')}${s.tinh?tinhThem:''}
   </div>`).join('')}</div>`;
   locDe(); tinhVe();
@@ -2662,7 +2715,7 @@ async function openFromLink(){
 // Lời mời trước khi thi, có luật rời trang. Đồng hồ chỉ chạy khi em bấm Bắt đầu.
 function moiLam(e, moi){
   if(mmKhoa(e.id)){ mmHoi(mmNgay(e.id)-1, e.id); return; }
-  modal(`<h2>${e.title}</h2><p class="muted" style="margin:0">${e.sub}. ${chuCau(e)}, ${e.min} phút.</p>${e.ng==='nho'?`<p class="muted" style="margin:6px 0 0">Đề này do thí sinh nhớ lại, không phải bản chính thức. Nguồn: ${esc(e.nguon||'chưa rõ')}</p>`:''}
+  modal(`<h2>${e.title}</h2><p class="muted" style="margin:0">${e.sub}. ${chuCau(e)}, ${e.min} phút.</p>
    <div class="luat"><b>Đang thi thì đừng rời trang nha</b><ul><li>Lần 1, lần 2: thầy Hoàng nhắc em.</li><li>Lần 3: bài tự nộp với những ${e.toanTN?'câu đã chọn':e.coTN&&!e.tu?'câu đã chọn và ảnh đã thêm':e.kind==='ts10'?'ảnh đã thêm':'câu đã làm'}.</li></ul>Chuyển tab, mở app khác, nghe điện thoại hay tắt màn hình đều tính. Em bật Không làm phiền trước khi làm.${e.kind==='ts10'&&!e.toanTN?' Lúc bấm Thêm ảnh để chụp hoặc chọn ảnh thì không tính.':''}</div>
    <div class="row"><button class="btn plain" data-close>Để sau</button><button class="btn" data-vao="${e.id}" ${moi?'data-moi="1"':''}>Bắt đầu</button></div>`);
 }
