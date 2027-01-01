@@ -319,7 +319,7 @@ Máy tính cầm tay của lớp thầy Minh Hoàng, chạy ngay trong web và c
 - Câu hiện khi tắt máy (SHIFT AC) là câu của thầy, nằm trong `veMan` của `may.js`, hiện 4 giây rồi màn hình tắt.
 - SHIFT 5 (có mặt chibi của thầy, tệp `mat-thay-hoang.webp`) mở hướng dẫn trong máy, thay cho tính năng lưu phím nhanh hai bên của máy mẫu (thầy bỏ). Nội dung ở `HDAN`, dòng chữ chạy tên lớp, địa chỉ, số điện thoại ở `LOP` trong `may.js`. Mỗi mục phải vừa 5 dòng màn hình.
 - Bảng phím ở `P` trong `may.js`: mỗi dòng là chữ trên phím, chữ SHIFT, chữ ALPHA rồi việc phải làm.
-- Chữ trên màn hình toàn tiếng Việt, không có mục chọn ngôn ngữ. Tên hàm trong mã giữ như máy mẫu (`PointA`, `Det(`…), chỗ đổi sang tiếng Việt là bảng `VIET` trong `may.js`. Chữ in trên phím giữ như máy thật để học sinh nhận ra phím.
+- Ngôn ngữ của máy: mặc định luôn là tiếng Việt, học sinh tự đổi ở SHIFT MENU ▲ 3 sang Anh, Pháp, Nhật, Trung, Hàn; Khởi tạo tất cả thì về tiếng Việt. Lưu riêng trong `mh10b`, không theo ngôn ngữ của web. Bản dịch ở `may-tinh/ngon-ngu.js`; đổi chữ trên màn hình hay mục hướng dẫn trong `may.js` thì sửa cả tệp đó. Tên hàm trong mã giữ như máy mẫu (`PointA`, `Det(`…), tiếng Việt đổi bằng bảng `VIET`. Chữ in trên phím giữ như máy thật.
 - Vỏ máy xanh dương pastel, phím cam đào, viền phím vàng champagne là kiểu riêng; đừng chỉnh lại cho giống vỏ máy của hãng. Màu ở đầu `may.css`.
 - Khác máy thật: chạm được vào màn hình để chọn, và gõ được bằng bàn phím máy tính.
 - Chữ trên màn hình là IBM Plex Mono (giấy phép OFL). Thêm hay bớt tệp trong `may-tinh/` thì sửa `ASSETS` và tăng `VERSION` trong `sw.js`.
