@@ -3130,7 +3130,7 @@ const phMau = v => v===null ? 'trong' : v>=80 ? 'm3' : v>=65 ? 'm2' : v>=50 ? 'm
    Số liệu nằm trong tuyen-sinh/du-lieu.json, sửa ở đó là trang đổi theo. Sửa xong chạy: node scripts/kiem-tuyen-sinh.mjs
    Trường chưa có tin năm 2027 thì để "n27": null, trang tự ghi là chưa có. */
 let tsData = null, tsMa = '', tsTv = false, tsCuon = 0;   // tsTv: đang ở trang Tư vấn cùng Crush
-const ts = {tim:'', kv:'', nhom:''}, TS_KV = ['Đà Nẵng','Hà Nội','TP.HCM'];
+const ts = {tim:'', kv:'', nhom:''}, TS_KV = ['Đà Nẵng','Huế','Hà Nội','TP.HCM'];
 async function taiTS(){
   if(tsData) return tsData;
   const [d, tv] = await Promise.all([taiTep('/tuyen-sinh/du-lieu.json'), taiTep('/tuyen-sinh/tu-van.json')]);
@@ -3161,7 +3161,7 @@ const tsLink = (u,t,cls) => /^https:\/\//.test(u||'') ? `<a ${cls?`class="${cls}
 const tsDiem = s => s ? esc(s).replace(/\), /g,')<br>').replace(/\(.*?\)/g,'<small>$&</small>') : '–';   // "28,75 (A00), 27,75 (còn lại)" thành hai dòng
 const tsCt = (s,b) => { const m = /^(.*?)( \(.*\))?$/.exec(s); return `${b?`<b>${esc(m[1])}</b>`:esc(m[1])} chỉ tiêu${esc(m[2]||'')}`; };   // "560 (riêng Đà Nẵng)" thành "560 chỉ tiêu (riêng Đà Nẵng)"
 const tsCs = n => n && n.cs ? `<p class="meta" style="margin:10px 0 2px">Theo từng cơ sở</p><ul>${n.cs.map(c=>`<li><b>${esc(c.n)}:</b> ${esc(c.c)}</li>`).join('')}</ul>` : '';   // trường nhiều cơ sở thì chỉ tiêu, phương thức có thể khác nhau
-const tsThang = t => t.thang ? `thang ${t.thang}` : 'thang 30';
+const tsThang = t => t.thangGhi ? t.thangGhi : t.thang ? `thang ${t.thang}` : 'thang 30';
 // Điểm thấp nhất và cao nhất của trường. Bỏ các ngành tính chung với điểm năng khiếu.
 function tsKhoang(t){
   const so = t.nganh.filter(n=>!/năng khiếu/.test(n.d||'')).flatMap(n=>(n.d||'').match(/(?<![A-Za-z\d,])\d+(?:,\d+)?/g)||[]).map(x=>[Number(x.replace(',','.')),x]).sort((a,b)=>a[0]-b[0]);
@@ -3183,7 +3183,7 @@ function tsTrang(){
   tsVe();
 }
 const tsTu = s => tuTim(s).filter(w=>!['truong','dai','hoc','dh'].includes(w));
-const TS_KVT = {'Đà Nẵng':'da nang dn', 'Hà Nội':'ha noi hn', 'TP.HCM':'tp hcm ho chi minh sai gon sg'};
+const TS_KVT = {'Đà Nẵng':'da nang dn', 'Huế':'hue', 'Hà Nội':'ha noi hn', 'TP.HCM':'tp hcm ho chi minh sai gon sg'};
 function tsVe(){
   const o = $('#tsKq'); if(!o) return;
   document.querySelectorAll('[data-tskv]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.tskv===ts.kv));
