@@ -478,7 +478,7 @@ function veMay(){
   el.innerHTML = `<div class="mh10"><button type="button" class="ben b-t" data-mt="ben-t" aria-label="Nút bên trái"></button><button type="button" class="ben b-p" data-mt="ben-p" aria-label="Nút bên phải"></button>
    <div class="hieu"><b>MINH HOÀNG<small>crushtoan.web.app</small></b><span>MH-10</span></div><div class="khung"><div class="lcd" aria-live="polite"></div></div>
    <div class="pb">${troi('shift','SHIFT')}${troi('alpha','ALPHA')}<div class="dpad">${canh('len','Lên')}${canh('trai','Trái')}${canh('phai','Phải')}${canh('xuong','Xuống')}</div>${troi('menu','<em>MENU</em> SETUP')}${troi('on','<em>ON</em>')}
-    ${['calc','tp','x','optn'].map(nut).join('')}</div>
+    ${['optn','calc','tp','x'].map(nut).join('')}</div>
    ${HANG_PHIM.map(h=>`<div class="h${h.length}">${h.map(nut).join('')}</div>`).join('')}</div>`;
 }
 /* Biểu tượng trong MENU, tự vẽ trên lưới 24×18 */
