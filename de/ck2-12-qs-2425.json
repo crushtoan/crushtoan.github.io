@@ -1,0 +1,559 @@
+{
+ "id": "ck2-12-qs-2425",
+ "kind": "ck",
+ "grade": 12,
+ "ki": 2,
+ "color": "#9a3412",
+ "title": "CK2 Toán 12 – THPT Quế Sơn 2024–2025",
+ "sub": "Đề chính thức, mã 101 · THPT Quế Sơn, Quảng Nam (nay Đà Nẵng)",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Quế Sơn, Đà Nẵng",
+ "namHoc": "2024–2025",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án và hướng dẫn chấm theo bản của trường, đã tự giải lại và khớp toàn bộ. Lời giải trắc nghiệm trình bày lại cho dễ đọc."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "ck2-12-qs-2425-tn1",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B11",
+   "tenDang": "Bảng nguyên hàm: tìm khẳng định sai",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các khẳng định sau khẳng định nào <b>sai</b>?",
+   "o": [
+    "$\\int\\dfrac1x\\,dx=\\ln|x|+C.$",
+    "$\\int x^α\\,dx=\\dfrac1{α+1}x^{α+1}+C;$ ${α\\ne-1}.$",
+    "$\\int e^x\\,dx=\\dfrac{e^{x+1}}{x+1}+C.$",
+    "$\\int\\sin x\\,dx=-\\cos x+C.$"
+   ],
+   "a": 2,
+   "hint": "$\\int e^x\\,dx=e^x+C;$ công thức lũy thừa chỉ dùng cho $x^α$ (cơ số là biến), không dùng cho $e^x$ (số mũ là biến).",
+   "steps": [
+    "$\\int e^x\\,dx=e^x+C$ nên C sai.",
+    "A, B, D đúng theo bảng nguyên hàm. Chọn **C**."
+   ],
+   "alt": "C áp dụng nhầm công thức $\\int x^α\\,dx$ cho hàm mũ."
+  },
+  {
+   "id": "ck2-12-qs-2425-tn2",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tích phân qua nguyên hàm: I = F(b) − F(a)",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hàm số $f(x)$ có một nguyên hàm trên $\\mathbb{R}$ là $F(x).$ Biết ${F(1)=3}$ và ${F(3)=-2},$ giá trị của ${I=\\int_1^3 f(x)\\,dx}$ bằng",
+   "o": [
+    "${I=5}.$",
+    "${I=1}.$",
+    "${I=-1}.$",
+    "${I=-5}.$"
+   ],
+   "a": 3,
+   "hint": "$\\int_a^b f(x)\\,dx=F(b)-F(a).$",
+   "steps": [
+    "$I=F(3)-F(1)=-2-3=-5.$ Chọn **D**."
+   ],
+   "alt": "A là ${F(1)-F(3)}$ (đảo thứ tự); B là ${F(1)+F(3)}.$"
+  },
+  {
+   "id": "ck2-12-qs-2425-tn3",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B12",
+   "tenDang": "Tính chất tích phân: tách hiệu, hệ số",
+   "mang": "Giải tích",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $\\int_0^2 f(x)\\,dx=-2,$ khi đó $\\int_0^2\\big[3x^2-2f(x)\\big]\\,dx$ bằng",
+   "o": [
+    "$16.$",
+    "$4.$",
+    "$12.$",
+    "$8.$"
+   ],
+   "a": 2,
+   "hint": "Tách thành $\\int_0^2 3x^2\\,dx-2\\int_0^2 f(x)\\,dx.$",
+   "steps": [
+    "$\\int_0^2 3x^2\\,dx=x^3\\Big|_0^2=8.$",
+    "Tích phân cần tìm bằng $8-2\\cdot(-2)=8+4=12.$ Chọn **C**."
+   ],
+   "alt": "Quên dấu trừ của $-2$ sẽ ra ${8-4=4}$ (phương án B)."
+  },
+  {
+   "id": "ck2-12-qs-2425-tn4",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Công thức thể tích khối tròn xoay",
+   "mang": "Giải tích",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Thể tích $V$ của khối tròn xoay được tạo ra khi quay hình phẳng giới hạn bởi đồ thị hàm số ${y=f(x)},$ trục $Ox$ và hai đường thẳng ${x=a},$ ${x=b}$ ${(a\\lt b)},$ xung quanh trục $Ox$ là",
+   "o": [
+    "$V=\\int_a^b|f(x)|\\,dx.$",
+    "$V=π\\int_a^b f^2(x)\\,dx.$",
+    "$V=\\int_a^b f^2(x)\\,dx.$",
+    "$V=π\\int_a^b f(x)\\,dx.$"
+   ],
+   "a": 1,
+   "hint": "Thiết diện vuông góc với $Ox$ là hình tròn bán kính $|f(x)|,$ diện tích $π f^2(x).$",
+   "steps": [
+    "$V=π\\int_a^b f^2(x)\\,dx.$ Chọn **B**."
+   ],
+   "alt": "A là công thức diện tích hình phẳng; C thiếu $π;$ D thiếu bình phương."
+  },
+  {
+   "id": "ck2-12-qs-2425-tn5",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Vectơ pháp tuyến của mặt phẳng thiếu biến z",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho mặt phẳng $(P)\\colon x-2y+3=0.$ Vectơ nào dưới đây là một vectơ pháp tuyến của $(P)?$",
+   "o": [
+    "${\\vec n=(1;-2;3)}.$",
+    "${\\vec n=(-1;2;0)}.$",
+    "${\\vec n=(1;0;-2)}.$",
+    "${\\vec n=(3;-1;0)}.$"
+   ],
+   "a": 1,
+   "hint": "$(P)$ không có $z$ nên hệ số của $z$ bằng 0: ${\\vec n=(1;-2;0)},$ mọi vectơ cùng phương cũng là vectơ pháp tuyến.",
+   "steps": [
+    "$(-1;2;0)=-(1;-2;0)$ nên B đúng. Chọn **B**."
+   ],
+   "alt": "A lấy nhầm hệ số tự do 3 làm toạ độ thứ ba."
+  },
+  {
+   "id": "ck2-12-qs-2425-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Mặt phẳng qua hai điểm và song song với một đường thẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho 2 điểm $M(3;-1;2),$ $N(0;1;-1).$ Mặt phẳng $(P)$ qua 2 điểm $M,$ $N$ và song song với đường thẳng $d\\colon\\tfrac{x-1}2=\\tfrac{y-5}1=\\tfrac{z+2}{-5}$ có phương trình là $ax+by+cz-2=0.$ Tính giá trị biểu thức ${T=a+b+c}.$",
+   "o": [
+    "${T=6}.$",
+    "${T=-6}.$",
+    "${T=5}.$",
+    "${T=7}.$"
+   ],
+   "a": 2,
+   "hint": "Vectơ pháp tuyến ${\\vec n=\\big[\\overrightarrow{MN},\\vec u_d\\big]}.$",
+   "steps": [
+    "$\\overrightarrow{MN}=(-3;2;-3),$ ${\\vec u_d=(2;1;-5)},$ $\\big[\\overrightarrow{MN},\\vec u_d\\big]=(-7;-21;-7),$ chọn ${\\vec n=(1;3;1)}.$",
+    "$(P)\\colon(x-3)+3(y+1)+(z-2)=0,$ tức là $x+3y+z-2=0,$ nên ${a=1},$ ${b=3},$ ${c=1},$ ${T=5}.$ Chọn **C**."
+   ],
+   "alt": "Kiểm tra $d$ không nằm trong $(P){:}$ điểm $(1;5;-2)$ cho $1+15-2-2=12\\ne0.$ Hệ số tự do đã cố định là $-2$ nên không được nhân $\\vec n$ với số khác."
+  },
+  {
+   "id": "ck2-12-qs-2425-tn7",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Vectơ chỉ phương từ phương trình chính tắc",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho đường thẳng $Δ\\colon\\dfrac{x-1}2=\\dfrac{y-5}1=\\dfrac{z+2}{-5}.$ Vectơ nào sau đây là vectơ chỉ phương của đường thẳng $Δ?$",
+   "o": [
+    "${\\vec u=(2;1;-5)}.$",
+    "${\\vec u=(1;5;-2)}.$",
+    "${\\vec u=(-1;-5;2)}.$",
+    "${\\vec u=(2;-1;5)}.$"
+   ],
+   "a": 0,
+   "hint": "Vectơ chỉ phương là bộ mẫu số.",
+   "steps": [
+    "${\\vec u=(2;1;-5)}.$ Chọn **A**."
+   ],
+   "alt": "B là toạ độ điểm $(1;5;-2)$ thuộc $Δ;$ C là điểm đổi dấu."
+  },
+  {
+   "id": "ck2-12-qs-2425-tn8",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B17",
+   "tenDang": "Tâm và bán kính mặt cầu từ phương trình chính tắc",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho mặt cầu $(S)$ có phương trình $(x-1)^2+(y+2)^2+(z-3)^2=4.$ Tìm toạ độ tâm $I$ và bán kính $R$ của mặt cầu $(S).$",
+   "o": [
+    "$I(-1;2;-3);$ ${R=2}.$",
+    "$I(-1;2;-3);$ ${R=4}.$",
+    "$I(1;-2;3);$ ${R=2}.$",
+    "$I(1;-2;3);$ ${R=4}.$"
+   ],
+   "a": 2,
+   "hint": "$(x-a)^2+(y-b)^2+(z-c)^2=R^2$ có tâm $I(a;b;c).$",
+   "steps": [
+    "$I(1;-2;3),$ ${R=\\sqrt4=2}.$ Chọn **C**."
+   ],
+   "alt": "B, D quên khai căn; A, B sai dấu toạ độ tâm."
+  },
+  {
+   "id": "ck2-12-qs-2425-tn9",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Phương trình tham số của đường thẳng qua một điểm, song song với đường thẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho điểm $M(3;-1;2)$ và đường thẳng $Δ\\colon\\dfrac{x-1}2=\\dfrac{y-5}{-5}=\\dfrac{z+2}{-4}.$ Gọi $d$ là đường thẳng đi qua $M$ và song song với đường thẳng $Δ.$ Phương trình nào sau đây là phương trình tham số của đường thẳng $d?$",
+   "o": [
+    "$\\begin{cases}x=3+2t\\\\y=-1-5t\\\\z=2-4t\\end{cases}\\!.$",
+    "$\\begin{cases}x=2+3t\\\\y=-5-t\\\\z=-4+2t\\end{cases}\\!.$",
+    "$\\begin{cases}x=3+t\\\\y=-1+5t\\\\z=2-2t\\end{cases}\\!.$",
+    "$\\begin{cases}x=3+2t\\\\y=-1+5t\\\\z=2-4t\\end{cases}\\!.$"
+   ],
+   "a": 0,
+   "hint": "${d\\parallelΔ}$ nên $d$ nhận $\\vec u_Δ=(2;-5;-4)$ làm vectơ chỉ phương.",
+   "steps": [
+    "$d$ qua $M(3;-1;2){:}$ ${x=3+2t},$ ${y=-1-5t},$ ${z=2-4t}.$ Chọn **A**."
+   ],
+   "alt": "D sai dấu hệ số của $t$ ở $y;$ B đổi vai trò điểm và vectơ."
+  },
+  {
+   "id": "ck2-12-qs-2425-tn10",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "12B18",
+   "tenDang": "Công thức xác suất có điều kiện",
+   "mang": "Xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $A,$ $B$ là 2 biến cố bất kỳ, với ${P(B)\\gt0}$ và ${P(AB)\\gt0}.$ Khẳng định nào sau đây <b>đúng</b>?",
+   "o": [
+    "$P(A|B)=\\dfrac{P(AB)}{P(B)}.$",
+    "$P(A|B)=\\dfrac{P(AB)}{P(A)}.$",
+    "$P(A|B)=\\dfrac{P(A)}{P(AB)}.$",
+    "$P(A|B)=\\dfrac{P(B)}{P(AB)}.$"
+   ],
+   "a": 0,
+   "hint": "Xác suất của $A$ khi biết $B$ đã xảy ra: chia cho xác suất của biến cố điều kiện $B.$",
+   "steps": [
+    "$P(A|B)=\\dfrac{P(AB)}{P(B)}.$",
+    "Lưu ý: cả bốn phương án đề in “$P(A\\setminus B)\\text{”},$ ở đây ghi “$P(A|B)\\text{”}$ cho đúng kí hiệu xác suất có điều kiện. Chọn **A**."
+   ],
+   "alt": "B là công thức của $P(B|A).$"
+  },
+  {
+   "id": "ck2-12-qs-2425-tn11",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "12B18",
+   "tenDang": "Xác suất có điều kiện đảo chiều: biết P(A), P(B) và xác suất có điều kiện ngược lại",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho ${P(A)=0{,}3},$ ${P(B)=0{,}4}$ và ${P(A|B)=0{,}6}.$ Tính $P(B|A).$",
+   "o": [
+    "${P(B|A)=0{,}45}.$",
+    "${P(B|A)=0{,}8}.$",
+    "${P(B|A)=0{,}2}.$",
+    "${P(B|A)=0{,}3}.$"
+   ],
+   "a": 1,
+   "hint": "$P(AB)=P(B)\\cdot P(A|B),$ rồi $P(B|A)=\\dfrac{P(AB)}{P(A)}.$",
+   "steps": [
+    "$P(AB)=0{,}4\\cdot0{,}6=0{,}24.$",
+    "$P(B|A)=\\dfrac{0{,}24}{0{,}3}=0{,}8.$",
+    "Lưu ý: đề in “$P(B\\setminus A)\\text{”},$ ở đây ghi “$P(B|A)\\text{”}$ cho đúng kí hiệu xác suất có điều kiện. Chọn **B**."
+   ],
+   "alt": "A là $\\dfrac{0{,}3\\cdot0{,}6}{0{,}4}$ (chia nhầm cho $P(B)).$"
+  },
+  {
+   "id": "ck2-12-qs-2425-tn12",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "12B18",
+   "tenDang": "Xác suất có điều kiện gieo hai con xúc xắc",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Gieo 2 con xúc xắc cân đối đồng chất. Tính xác suất $P$ để có ít nhất 1 con xúc xắc xuất hiện mặt 3 chấm nếu biết rằng tổng số chấm xuất hiện trên 2 con xúc xắc bằng 8.",
+   "o": [
+    "$P=\\dfrac5{12}.$",
+    "$P=\\dfrac5{11}.$",
+    "$P=\\dfrac2{11}.$",
+    "$P=\\dfrac25.$"
+   ],
+   "a": 3,
+   "hint": "Thu nhỏ không gian mẫu về các kết quả có tổng bằng 8.",
+   "steps": [
+    "Tổng bằng 8: $(2;6),$ $(3;5),$ $(4;4),$ $(5;3),$ $(6;2),$ có 5 kết quả.",
+    "Có mặt 3 chấm: $(3;5),$ $(5;3),$ có 2 kết quả. Vậy $P=\\dfrac25.$ Chọn **D**."
+   ],
+   "alt": "C là $\\dfrac2{11}{:}$ lấy nhầm 11 kết quả có mặt 3 chấm làm mẫu số."
+  },
+  {
+   "id": "ck2-12-qs-2425-ds1",
+   "t": "tf",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Hai đường thẳng: vectơ chỉ phương, điểm thuộc, chéo nhau, góc",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho 2 đường thẳng $Δ_1\\colon\\begin{cases}x=1+2t\\\\y=3-t\\\\z=2+3t\\end{cases}$ và $Δ_2\\colon\\tfrac{x-8}{-2}=\\tfrac{y+2}1=\\tfrac{z-2}2.$",
+   "s": [
+    {
+     "x": "Đường thẳng $Δ_1$ có 1 vectơ chỉ phương là $\\vec u_1=(-4;2;-6).$",
+     "a": true,
+     "why": "$Δ_1$ có vectơ chỉ phương $(2;-1;3),$ và $(-4;2;-6)=-2(2;-1;3)$ cùng phương."
+    },
+    {
+     "x": "Điểm $M(3;2;5)$ thuộc đường thẳng $Δ_1.$",
+     "a": true,
+     "why": "Với ${t=1}{:}$ ${x=3},$ ${y=2},$ ${z=5}.$"
+    },
+    {
+     "x": "Đường thẳng $Δ_1$ và đường thẳng $Δ_2$ chéo nhau.",
+     "a": true,
+     "why": "${\\vec u_1=(2;-1;3)},$ ${\\vec u_2=(-2;1;2)}$ không cùng phương. Xét hệ ${1+2t=8-2s},$ ${3-t=-2+s},$ ${2+3t=2+2s}{:}$ từ phương trình thứ hai ${s=5-t},$ thay vào phương trình đầu được $1+2t=-2+2t,$ vô nghiệm. Hai đường thẳng không cắt, không song song nên chéo nhau."
+    },
+    {
+     "x": "Góc giữa 2 đường thẳng $Δ_1$ và $Δ_2$ nhỏ hơn $50^\\circ.$",
+     "a": false,
+     "why": "$\\cos(Δ_1,Δ_2)=\\dfrac{|-4-1+6|}{\\sqrt{14}\\cdot3}=\\dfrac1{3\\sqrt{14}}\\approx0{,}089,$ góc khoảng ${84{,}9^\\circ\\gt50^\\circ}.$"
+    }
+   ],
+   "hint": "Vị trí hai đường thẳng: xét vectơ chỉ phương có cùng phương không, rồi xét hệ giao điểm.",
+   "alt": "Ý c: không cùng phương chưa đủ kết luận chéo nhau, phải chứng minh hệ vô nghiệm. Có thể dùng $\\big[\\vec u_1,\\vec u_2\\big]\\cdot\\overrightarrow{M_1M_2}\\ne0.$"
+  },
+  {
+   "id": "ck2-12-qs-2425-ds2",
+   "t": "tf",
+   "topic": "Xác suất",
+   "dang": "12B19",
+   "tenDang": "Hai thí nghiệm liên tiếp: xác suất toàn phần và có điều kiện",
+   "mang": "Xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Bạn Sơn thực hiện 2 thí nghiệm liên tiếp. Thí nghiệm thứ nhất có xác suất thành công là 0,5. Nếu thí nghiệm thứ nhất thành công thì xác suất thành công của thí nghiệm thứ hai là 0,8. Nếu thí nghiệm thứ nhất <b>không</b> thành công thì xác suất thành công của thí nghiệm thứ hai chỉ là 0,3. Gọi $A$ là biến cố \"Thí nghiệm thứ nhất thành công\", $B$ là biến cố \"Thí nghiệm thứ hai thành công\". Khi đó ta có:",
+   "s": [
+    {
+     "x": "${P(B)=0{,}8}.$",
+     "a": false,
+     "why": "$P(B)=P(A)P(B|A)+P(\\overline A)P(B|\\overline A)=0{,}5\\cdot0{,}8+0{,}5\\cdot0{,}3=0{,}55.$"
+    },
+    {
+     "x": "${P(B|\\overline A)=0{,}4}.$",
+     "a": false,
+     "why": "Theo đề, ${P(B|\\overline A)=0{,}3}.$ Lưu ý: đề in “$P(B\\setminus\\overline A)\\text{”},$ ở đây ghi “$P(B|\\overline A)\\text{”}.$"
+    },
+    {
+     "x": "Xác suất để \"Cả hai thí nghiệm đều thành công\" bằng $0{,}4.$",
+     "a": true,
+     "why": "$P(AB)=P(A)\\cdot P(B|A)=0{,}5\\cdot0{,}8=0{,}4.$"
+    },
+    {
+     "x": "Xác suất để thí nghiệm thứ nhất thành công và thí nghiệm thứ hai không thành công bằng $0{,}15.$",
+     "a": false,
+     "why": "$P(A\\overline B)=P(A)\\cdot P(\\overline B|A)=0{,}5\\cdot0{,}2=0{,}1.$ Lưu ý: đề in “Xác xuất”, ở đây ghi “Xác suất”."
+    }
+   ],
+   "hint": "Ghi dữ kiện: ${P(A)=0{,}5},$ ${P(B|A)=0{,}8},$ ${P(B|\\overline A)=0{,}3};$ vẽ sơ đồ cây để đọc các xác suất.",
+   "alt": "Ý a: $0{,}8$ là $P(B|A),$ không phải $P(B).$ Ý d: ${0{,}15=0{,}5\\cdot0{,}3}$ là xác suất thứ nhất thất bại mà thứ hai thành công, khác biến cố đề hỏi."
+  },
+  {
+   "id": "ck2-12-qs-2425-tln1",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B14",
+   "tenDang": "Khoảng cách từ điểm đến mặt phẳng",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho điểm $M(1;-1;0)$ và mặt phẳng $(P)\\colon x-2y+2z-9=0.$ Tính khoảng cách từ điểm $M$ đến mặt phẳng $(P).$",
+   "a": 2,
+   "hint": "$d(M,(P))=\\dfrac{|ax_0+by_0+cz_0+d|}{\\sqrt{a^2+b^2+c^2}}.$",
+   "steps": [
+    "$d=\\dfrac{|1+2+0-9|}{\\sqrt{1+4+4}}=\\dfrac63=2.$"
+   ],
+   "alt": "Nhớ lấy trị tuyệt đối của tử số $(-6).$"
+  },
+  {
+   "id": "ck2-12-qs-2425-tln2",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B16",
+   "tenDang": "Góc giữa đường thẳng AB và mặt phẳng (Oxy)",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho 2 điểm $A(3;-2;3),$ $B(8;8;0).$ Biết góc giữa đường thẳng $AB$ và mặt phẳng $(Oxy)$ bằng $α^\\circ.$ Giá trị của $α$ bằng bao nhiêu (làm tròn kết quả đến hàng đơn vị)?",
+   "a": 15,
+   "hint": "$\\sin\\big(AB,(Oxy)\\big)=\\dfrac{|\\overrightarrow{AB}\\cdot\\vec k|}{|\\overrightarrow{AB}|}$ với ${\\vec k=(0;0;1)}.$",
+   "steps": [
+    "${\\overrightarrow{AB}=(5;10;-3)},$ ${|\\overrightarrow{AB}|=\\sqrt{134}}.$",
+    "$\\sinα=\\dfrac3{\\sqrt{134}}\\approx0{,}259,$ nên ${α\\approx15^\\circ}.$"
+   ],
+   "alt": "Dùng cos sẽ ra khoảng $75^\\circ$ (góc phụ)."
+  },
+  {
+   "id": "ck2-12-qs-2425-tln3",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B17",
+   "tenDang": "Vùng phủ sóng hình cầu: khoảng cách xa nhất là đường kính",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Khi đặt hệ toạ độ $Oxyz$ vào không gian với đơn vị trên trục tính theo kilômét, người ta thấy rằng một không gian phủ sóng điện thoại có dạng một hình cầu $(S)$ (tập hợp những điểm nằm trong và nằm trên mặt cầu tương ứng). Biết mặt cầu $(S)$ có phương trình: $x^2+y^2+z^2-2x-4y-6z+5=0.$ Khoảng cách xa nhất giữa hai điểm của vùng phủ sóng là $a$ (km). Giá trị của $a$ bằng bao nhiêu?",
+   "a": 6,
+   "hint": "Hai điểm xa nhất của một khối cầu là hai đầu một đường kính.",
+   "steps": [
+    "Tâm $I(1;2;3),$ $R=\\sqrt{1+4+9-5}=3.$",
+    "${a=2R=6}$ (km)."
+   ],
+   "alt": "Bẫy: trả lời bán kính 3."
+  },
+  {
+   "id": "ck2-12-qs-2425-tln4",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Đường thẳng qua điểm, cắt đường thẳng và song song với mặt phẳng",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz,$ cho điểm $A(1;2;-3),$ đường thẳng $Δ\\colon\\begin{cases}x=1-2t\\\\y=5-t\\\\z=-2+3t\\end{cases}$ và mặt phẳng $(P)\\colon3x-5y+z-1=0.$ Một đường thẳng $d$ đi qua điểm $A,$ $d$ cắt đường thẳng $Δ$ và $d$ song song với mặt phẳng $(P)$ có một vectơ chỉ phương là $\\vec u(a;b;1).$ Tính giá trị biểu thức ${T=2a+5b}$ (làm tròn kết quả đến hàng phần chục).",
+   "a": -2.2,
+   "hint": "Gọi ${B=d\\capΔ};$ $\\overrightarrow{AB}$ vuông góc với vectơ pháp tuyến của $(P).$",
+   "steps": [
+    "$B(1-2t;5-t;-2+3t)\\inΔ,$ $\\overrightarrow{AB}=(-2t;3-t;1+3t).$",
+    "$\\overrightarrow{AB}\\cdot\\vec n_P=0\\Leftrightarrow-6t-5(3-t)+(1+3t)=0\\Leftrightarrow2t-14=0\\Leftrightarrow t=7.$",
+    "$\\overrightarrow{AB}=(-14;-4;22)$ cùng phương $\\left(-\\dfrac7{11};-\\dfrac2{11};1\\right)\\!,$ nên $a=-\\dfrac7{11},$ $b=-\\dfrac2{11}.$",
+    "$T=-\\dfrac{14}{11}-\\dfrac{10}{11}=-\\dfrac{24}{11}\\approx-2{,}2.$"
+   ],
+   "alt": "Kiểm tra $A∉(P){:}$ $3-10-3-1=-11\\ne0,$ nên $d$ song song với $(P)$ chứ không nằm trong $(P).$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "ck2-12-qs-2425-tl1",
+   "t": "tl",
+   "topic": "Hình học Oxyz",
+   "dang": "12B15",
+   "tenDang": "Phương trình tham số của đường thẳng qua hai điểm",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Trong không gian $Oxyz,$ cho 2 điểm $M(3;-1;2),$ $N(5;4;-2).$ Viết phương trình tham số đường thẳng $MN.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$MN\\colon\\begin{cases}x=3+2t\\\\y=-1+5t\\\\z=2-4t\\end{cases}$ ${(t\\in\\mathbb{R})}$",
+     "steps": [
+      "Đường thẳng $MN$ đi qua điểm $M(3;-1;2)$ và có một vectơ chỉ phương ${\\overrightarrow{MN}=(2;5;-4)}.$",
+      "Phương trình tham số: ${x=3+2t},$ ${y=-1+5t},$ ${z=2-4t}$ ${(t\\in\\mathbb{R})}.$"
+     ],
+     "cham": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "hint": "Đường thẳng qua hai điểm nhận vectơ nối hai điểm làm vectơ chỉ phương.",
+   "alt": "Có thể chọn điểm $N$ thay cho $M,$ kết quả vẫn đúng."
+  },
+  {
+   "id": "ck2-12-qs-2425-tl2",
+   "t": "tl",
+   "topic": "Hình học Oxyz",
+   "dang": "12B17",
+   "tenDang": "Mặt cầu có tâm cho trước, tiếp xúc với đường thẳng",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Trong không gian $Oxyz,$ viết phương trình mặt cầu $(S)$ có tâm là $I(1;2;0)$ và tiếp xúc với đường thẳng $d\\colon\\dfrac{x-1}2=\\dfrac y{-1}=\\dfrac z1.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "$(S)\\colon(x-1)^2+(y-2)^2+z^2=\\dfrac{10}3$",
+     "steps": [
+      "Phương trình tham số ${d\\colon x=1+2t},$ ${y=-t},$ ${z=t}.$ Gọi $H$ là hình chiếu của $I$ trên $d{:}$ ${H(1+2t;-t;t)},$ $\\overrightarrow{IH}=(2t;-2-t;t).$",
+      "$d$ có vectơ chỉ phương ${\\vec u=(2;-1;1)};$ $\\overrightarrow{IH}\\perp\\vec u\\Leftrightarrow4t+(2+t)+t=0\\Leftrightarrow t=-\\dfrac13.$",
+      "$\\overrightarrow{IH}=\\left(-\\dfrac23;-\\dfrac53;-\\dfrac13\\right)\\!,$ bán kính $R=IH=\\dfrac{\\sqrt{30}}3.$",
+      "Phương trình mặt cầu: $(x-1)^2+(y-2)^2+z^2=\\dfrac{10}3.$"
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Mặt cầu tiếp xúc với đường thẳng thì bán kính bằng khoảng cách từ tâm đến đường thẳng, tức là $IH$ với $H$ là hình chiếu của $I$ trên $d.$",
+   "alt": "Cách khác: $R=d(I,d)=\\dfrac{\\big|\\big[\\overrightarrow{IM_0},\\vec u\\big]\\big|}{|\\vec u|}$ với ${M_0(1;0;0)\\in d}{:}$ $\\big[\\overrightarrow{IM_0},\\vec u\\big]=(-2;0;4),$ $R=\\dfrac{\\sqrt{20}}{\\sqrt6}=\\dfrac{\\sqrt{30}}3.$ Vế phải là $R^2=\\dfrac{10}3,$ không phải $\\dfrac{\\sqrt{30}}3.$"
+  },
+  {
+   "id": "ck2-12-qs-2425-tl3",
+   "t": "tl",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "12B13",
+   "tenDang": "Chi phí trang trí pano hình parabol trừ phần hình chữ nhật",
+   "mang": "Giải tích",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Đoàn trường THPT Quế Sơn dự định làm dự án ảnh trưng bày trên một pano có dạng parabol như hình dưới. Biết ${AB=4}\\ \\mathrm{m},$ ${GH=4}\\ \\mathrm{m},$ ${AC=BD=0{,}9}\\ \\mathrm{m}.$ Đoàn trường sẽ yêu cầu các chi đoàn gởi ảnh dự thi và dán lên khu vực hình chữ nhật $CDEF.$ Phần còn lại sẽ được trang trí hoa văn cho phù hợp. Chi phí dán hoa văn là 230.000 đồng cho một m² bảng. Tính chi phí cho việc hoàn tất hoa văn trên pano.",
+   "fig": "<svg viewBox=\"0 0 290 260\" width=\"290\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M85.9 226 L198.1 226 L198.1 83.7 L85.9 83.7Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.16\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M40 226 L43.4 212.6 L46.8 199.7 L50.2 187.2 L53.6 175.2 L57 163.7 L60.4 152.6 L63.8 141.9 L67.2 131.7 L70.6 122 L74 112.7 L77.4 103.8 L80.8 95.4 L84.2 87.5 L87.6 80 L91 73 L94.4 66.4 L97.8 60.3 L101.2 54.6 L104.6 49.4 L108 44.7 L111.4 40.4 L114.8 36.5 L118.2 33.1 L121.6 30.2 L125 27.7 L128.4 25.6 L131.8 24 L135.2 22.9 L138.6 22.2 L142 22 L145.4 22.2 L148.8 22.9 L152.2 24 L155.6 25.6 L159 27.7 L162.4 30.2 L165.8 33.1 L169.2 36.5 L172.6 40.4 L176 44.7 L179.4 49.4 L182.8 54.6 L186.2 60.3 L189.6 66.4 L193 73 L196.4 80 L199.8 87.5 L203.2 95.4 L206.6 103.8 L210 112.7 L213.4 122 L216.8 131.7 L220.2 141.9 L223.6 152.6 L227 163.7 L230.4 175.2 L233.8 187.2 L237.2 199.7 L240.6 212.6 L244 226\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"40\" y1=\"226\" x2=\"244\" y2=\"226\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"142\" y1=\"22\" x2=\"142\" y2=\"226\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><circle cx=\"40\" cy=\"226\" r=\"2.6\" fill=\"currentColor\"/><text x=\"29\" y=\"241.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"244\" cy=\"226\" r=\"2.6\" fill=\"currentColor\"/><text x=\"255\" y=\"241.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><circle cx=\"142\" cy=\"22\" r=\"2.6\" fill=\"currentColor\"/><text x=\"142\" y=\"14.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">G</text><circle cx=\"142\" cy=\"226\" r=\"2.6\" fill=\"currentColor\"/><text x=\"140\" y=\"247.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">H</text><circle cx=\"85.9\" cy=\"226\" r=\"2.6\" fill=\"currentColor\"/><text x=\"85.9\" y=\"247.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"198.1\" cy=\"226\" r=\"2.6\" fill=\"currentColor\"/><text x=\"198.1\" y=\"247.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><circle cx=\"198.1\" cy=\"83.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"211.1\" y=\"84\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">E</text><circle cx=\"85.9\" cy=\"83.7\" r=\"2.6\" fill=\"currentColor\"/><text x=\"72.9\" y=\"84\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">F</text></svg>",
+   "figAlt": "Pano hình parabol úp xuống, đỉnh G ở trên cùng, hai chân A bên trái và B bên phải nằm trên đoạn thẳng nằm ngang. Đường nét đứt từ G thẳng xuống H là trung điểm AB. Hình chữ nhật CDEF được tô: C, D trên AB (C gần A, D gần B), F và E nằm trên parabol.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "Khoảng $1041593$ đồng",
+     "steps": [
+      "Gắn hệ trục $Oxy$ với $A(0;0),$ $B(4;0),$ $G(2;4).$ Parabol ${y=ax^2+bx+c}$ qua $A,$ $B,$ $G$ nên ${c=0},$ ${16a+4b=0},$ ${4a+2b=4},$ suy ra ${y=-x^2+4x}.$",
+      "Diện tích pano: $S=\\int_0^4\\left(-x^2+4x\\right)dx=\\dfrac{32}3$ (m²).",
+      "$C(0{,}9;0),$ $D(3{,}1;0),$ ${CD=2{,}2};$ ${x_E=3{,}1}$ nên $y_E=-3{,}1^2+4\\cdot3{,}1=2{,}79.$ Diện tích phần dán ảnh $S_1=CD\\cdot y_E=2{,}2\\cdot2{,}79=6{,}138$ (m²).",
+      "Diện tích phần hoa văn $S_2=S-S_1=\\dfrac{32}3-6{,}138$ (m²); chi phí $T=S_2\\cdot230000\\approx1041593$ đồng."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 1041593,
+     "donVi": null
+    }
+   ],
+   "hint": "Đặt gốc toạ độ tại $A;$ diện tích dưới parabol bằng $\\dfrac23$ diện tích hình chữ nhật bao nó: $\\dfrac23\\cdot4\\cdot4=\\dfrac{32}3.$",
+   "alt": "Chiều cao hình chữ nhật là tung độ của $E$ trên parabol, không phải ${GH=4}.$ Chi phí khoảng $1{,}04$ triệu đồng."
+  }
+ ],
+ "luuY": "Tờ đề in kí hiệu xác suất có điều kiện là $P(A\\backslash B)$ ở câu 10, câu 11 và ý b câu đúng sai 2; ở đây viết lại thành $P(A|B)$ cho đúng kí hiệu. Hướng dẫn chấm chỉ ghi đúng cả 4 ý được 1 điểm, điểm từng ý lấy theo quy định của Bộ."
+}
