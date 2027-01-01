@@ -51,9 +51,12 @@ drop trigger if exists tao_ho_so on auth.users;
 create trigger tao_ho_so after insert on auth.users for each row execute function public.tao_ho_so();
 
 /* ---------- Hàm web gọi ---------- */
+-- Giáo viên đã bật xác minh 2 bước thì phiên phải nhập mã rồi (aal2) mới có quyền.
 create or replace function public.is_teacher() returns boolean
 language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.teachers where user_id = (select auth.uid()))
+    and ((select auth.jwt()->>'aal') = 'aal2'
+      or not exists (select 1 from auth.mfa_factors where user_id = (select auth.uid()) and status = 'verified'))
 $$;
 
 -- Ghi lại lần vào gần nhất.
@@ -82,6 +85,7 @@ begin
   if ai <> (select auth.uid()) and (not public.is_teacher() or exists (select 1 from public.teachers where user_id = ai)) then
     raise exception 'khong_co_quyen';
   end if;
+  if exists (select 1 from public.teachers where user_id = ai) and not public.is_teacher() then raise exception 'khong_co_quyen'; end if;
   delete from auth.users where id = ai;
 end $$;
 
@@ -329,4 +333,27 @@ begin
   if not found then raise exception 'khong_tim_thay'; end if;
   delete from auth.sessions where user_id = hoc_sinh;
 end $$;
+/* ---------- Xác minh 2 bước cho giáo viên ---------- */
+-- Giáo viên đã bật xác minh 2 bước thì phiên phải nhập mã rồi (aal2) mới có quyền.
+create or replace function public.is_teacher() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.teachers where user_id = (select auth.uid()))
+    and ((select auth.jwt()->>'aal') = 'aal2'
+      or not exists (select 1 from auth.mfa_factors where user_id = (select auth.uid()) and status = 'verified'))
+$$;
+
+-- Xoá tài khoản giáo viên cũng phải nhập mã trước.
+create or replace function public.xoa_tai_khoan(ai uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if (select auth.uid()) is null or ai is null then raise exception 'chua_dang_nhap'; end if;
+  if ai <> (select auth.uid()) and (not public.is_teacher() or exists (select 1 from public.teachers where user_id = ai)) then
+    raise exception 'khong_co_quyen';
+  end if;
+  if exists (select 1 from public.teachers where user_id = ai) and not public.is_teacher() then raise exception 'khong_co_quyen'; end if;
+  delete from auth.users where id = ai;
+end $$;
+
+-- Mất điện thoại thì chạy dòng này trong SQL Editor (bỏ dấu -- ở đầu, thay email), rồi đăng nhập và bật lại:
+-- delete from auth.mfa_factors where user_id = (select id from auth.users where email = 'email-cua-thay@gmail.com');
 notify pgrst, 'reload schema';

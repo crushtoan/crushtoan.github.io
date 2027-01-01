@@ -264,6 +264,7 @@ Làm một lần, xong thì mỗi lần sửa web là địa chỉ này tự c�
 ## Bảo mật
 
 - **Xác minh 2 bước** cho các tài khoản quản trị: GitHub, Google (Firebase), Supabase, Vercel, Cloudflare, Groq, Resend. Ai vào được một trong các tài khoản này là vào được web.
+- **Xác minh 2 bước cho tài khoản giáo viên trên web**: chạy lại `supabase-setup.sql` trước, rồi vào Hồ sơ → Bật xác minh 2 bước, quét mã bằng Google Authenticator. Từ đó mỗi lần đăng nhập phải nhập thêm mã 6 số thì mới thấy danh sách học sinh. Mất điện thoại thì chạy dòng `delete from auth.mfa_factors …` ở cuối `supabase-setup.sql`.
 - **Supabase → Authentication**: độ dài mật khẩu tối thiểu đặt là **8**. Em đã có mật khẩu ngắn hơn vẫn đăng nhập bình thường.
 - **Vercel → dự án → Firewall → Configure → New Rule**: Request Path **Equals** `/api/chat`, hành động **Rate Limit**, 600 giây, 150 lượt, tính theo IP, rồi **Review Changes → Publish**. Gói miễn phí được một quy tắc loại này. Một lớp chung wifi bị chặn nhầm thì tăng số lượt.
 - **Sao lưu**: gói Supabase miễn phí không có bản sao lưu để tải. Mỗi tuần mở Danh sách học sinh, bấm "Tải danh sách về Excel" và cất ở nơi riêng, **không** đưa lên kho GitHub vì kho công khai.
