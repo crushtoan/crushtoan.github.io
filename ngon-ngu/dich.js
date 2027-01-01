@@ -13,7 +13,7 @@ const THUOC = ['placeholder','aria-label','title','alt'];
 const coChu = s => /\p{L}/u.test(s);
 
 /* ---------- Tra câu ---------- */
-const TEN_DE = /^(?:(?:Giữa|Cuối) kì \d (?:– )?Toán \d|[CG]K\d Toán|(?:THPT(?: QG)?|TSA|HSA|V-ACT) – |Đề chính thức TN|Tuyển sinh 10 .+ \d{4})/;   // tên đề giữ tiếng Việt
+const TEN_DE = /^(?:(?:Giữa|Cuối) kì \d (?:– )?Toán \d|[CG]K\d Toán|(?:THPT(?: QG)?|TSA|HSA|V-ACT) – |Đề chính thức TN|Tuyển sinh 10 .+ \d{4}|(?:Đề (?:thi thử|đề nghị|đề xuất) )?(?:HSG Toán \d|vào 10 – ))/;   // tên đề giữ tiếng Việt
 let bang = new Map(), mau = [], nho = new Map();
 const thoat = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const boRia = s => s.replace(/^(?:\s*\{\d+\}\s*)+|(?:\s*\{\d+\}\s*)+$/g, '');
