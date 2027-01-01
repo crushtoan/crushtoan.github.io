@@ -1,0 +1,569 @@
+{
+ "id": "gk1-10-ntb-2526",
+ "kind": "gk",
+ "grade": 10,
+ "ki": 1,
+ "color": "#4d7c0f",
+ "title": "GK1 Toán 10 – THPT Nguyễn Thái Bình 2025–2026",
+ "sub": "Đề chính thức, mã 101 · THPT Nguyễn Thái Bình, Đà Nẵng",
+ "min": 90,
+ "n": 18,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Nguyễn Thái Bình, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án theo hướng dẫn chấm của trường, lời giải chi tiết do lớp học biên soạn và đã đối chiếu từng câu, khớp hết."
+ },
+ "diem": {
+  "tn": 3,
+  "ds": 2,
+  "tln": 2,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "gk1-10-ntb-2526-tn1",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Nhận biết hệ bất phương trình bậc nhất hai ẩn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Hệ bất phương trình nào trong các hệ bất phương trình sau là hệ bất phương trình bậc nhất hai ẩn?",
+   "o": [
+    "$\\begin{cases}x+3y+z\\lt7\\\\2x-y\\lt5\\\\2x+3y\\ge20\\end{cases}\\!.$",
+    "$\\begin{cases}x+\\sqrt y\\lt-3\\\\3x^2-y\\ge5\\end{cases}\\!.$",
+    "$\\begin{cases}x\\ge3\\\\3y+2\\lt0\\\\x-y\\ge10\\end{cases}\\!.$",
+    "$\\begin{cases}3x^2-20y\\gt5\\\\x+y^2\\ge40\\end{cases}\\!.$"
+   ],
+   "a": 2,
+   "hint": "Loại hệ có ẩn thứ ba, có căn của ẩn, có ẩn bình phương.",
+   "steps": [
+    "Ở C, ${x\\ge3}$ là ${x+0\\cdot y\\ge3}$ và ${3y+2\\lt0}$ là ${0\\cdot x+3y\\lt-2},$ đều là bất phương trình bậc nhất hai ẩn, nên C là hệ cần tìm.",
+    "A có ẩn $z,$ B có $\\sqrt y$ và $x^2,$ D có $x^2$ và $y^2.$ Chọn **C**."
+   ],
+   "alt": "Một bất phương trình chỉ thấy một ẩn vẫn được, vì hệ số của ẩn kia bằng $0.$"
+  },
+  {
+   "id": "gk1-10-ntb-2526-tn2",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Giá trị lượng giác của hai góc bù nhau",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Khẳng định nào dưới đây là <b>sai</b>?",
+   "o": [
+    "$\\sin(180^\\circ-α)=-\\sinα.$",
+    "$\\cot(180^\\circ-α)=-\\cotα$ ${(0^\\circ\\ltα\\lt180^\\circ)}.$",
+    "$\\cos(180^\\circ-α)=-\\cosα.$",
+    "$\\tan(180^\\circ-α)=-\\tanα$ ${(α\\ne90^\\circ)}.$"
+   ],
+   "a": 0,
+   "hint": "Hai góc bù nhau: sin bằng nhau, ba giá trị còn lại đối nhau.",
+   "steps": [
+    "$\\sin(180^\\circ-α)=\\sinα$ nên A sai. Chọn **A**."
+   ],
+   "alt": "Câu nhớ nhanh: “sin bù”."
+  },
+  {
+   "id": "gk1-10-ntb-2526-tn3",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B3",
+   "tenDang": "Nghiệm của bất phương trình bậc nhất hai ẩn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cặp số nào sau đây là nghiệm của bất phương trình ${x-3y\\ge5}?$",
+   "o": [
+    "$(2;-1).$",
+    "$(1;4).$",
+    "$(0;-1).$",
+    "$(3;5).$"
+   ],
+   "a": 0,
+   "hint": "Thay từng cặp số vào vế trái.",
+   "steps": [
+    "$(2;-1){:}$ $2-3\\cdot(-1)=5\\ge5,$ đúng.",
+    "$(1;4)$ cho $-11,$ $(0;-1)$ cho $3,$ $(3;5)$ cho $-12,$ đều nhỏ hơn $5.$ Chọn **A**."
+   ],
+   "alt": "Vế trái bằng đúng $5$ vẫn thoả mãn vì có dấu bằng."
+  },
+  {
+   "id": "gk1-10-ntb-2526-tn4",
+   "t": "mc",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Tập hợp con của một tập hữu hạn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tập hợp ${A=\\{1;2;3;4;5\\}}.$ Hãy chọn mệnh đề <b>sai</b>",
+   "o": [
+    "${\\varnothing\\subset A}.$",
+    "${\\{5\\}\\subset A}.$",
+    "${\\{0;1;2\\}\\subset A}.$",
+    "${\\{1;2;3;5\\}\\subset A}.$"
+   ],
+   "a": 2,
+   "hint": "Tập con của $A$ thì mọi phần tử phải thuộc $A.$",
+   "steps": [
+    "${0\\notin A}$ nên $\\{0;1;2\\}$ không phải tập con của $A.$ Vậy C sai. Chọn **C**."
+   ],
+   "alt": "Tập rỗng là tập con của mọi tập hợp nên A đúng."
+  },
+  {
+   "id": "gk1-10-ntb-2526-tn5",
+   "t": "mc",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Viết tập hợp số thực dưới dạng khoảng, đoạn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tập hợp $A=\\big\\{x\\in\\mathbb{R}\\,|\\,x\\ge-\\dfrac35\\big\\}$ bằng tập hợp nào sau đây?",
+   "o": [
+    "$B=\\big(-\\infty;-\\dfrac35\\big].$",
+    "$D=\\big(-\\dfrac35;+\\infty\\big).$",
+    "$C=\\big(-\\infty;-\\dfrac35\\big).$",
+    "$E=\\big[-\\dfrac35;+\\infty\\big).$"
+   ],
+   "a": 3,
+   "hint": "$\\text{“}{\\ge}\\text{”}$ lấy cả đầu mút và kéo về phía $+\\infty.$",
+   "steps": [
+    "$x\\ge-\\dfrac35$ nên $A=\\big[-\\dfrac35;+\\infty\\big).$",
+    "Lưu ý: phương án C đề in dấu phẩy giữa hai đầu mút, ở đây ghi dấu chấm phẩy. Chọn **D**."
+   ],
+   "alt": "B thiếu đầu mút $-\\dfrac35.$"
+  },
+  {
+   "id": "gk1-10-ntb-2526-tn6",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B3",
+   "tenDang": "Nhận biết bất phương trình bậc nhất hai ẩn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Bất phương trình nào sau đây <b>không</b> phải bất phương trình bậc nhất hai ẩn?",
+   "o": [
+    "${x+y^2\\ge0}.$",
+    "${x-y\\ge5}.$",
+    "$2008x+16y\\le10.$",
+    "${7x+11y\\gt2025}.$"
+   ],
+   "a": 0,
+   "hint": "Nhìn số mũ của ẩn.",
+   "steps": [
+    "${x+y^2\\ge0}$ có $y^2$ nên không phải bất phương trình bậc nhất hai ẩn. Chọn **A**."
+   ],
+   "alt": "Hệ số lớn như $2008$ không ảnh hưởng gì."
+  },
+  {
+   "id": "gk1-10-ntb-2526-tn7",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Nhận biết mệnh đề",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Phát biểu nào dưới đây là mệnh đề?",
+   "o": [
+    "Bây giờ là mấy giờ?",
+    "${4+3=9}.$",
+    "Phong cảnh đẹp quá!",
+    "${5-x=7}.$"
+   ],
+   "a": 1,
+   "hint": "Phải khẳng định được ngay là đúng hoặc sai.",
+   "steps": [
+    "$\\text{“}{4+3=9}\\text{”}$ là khẳng định sai nên là mệnh đề.",
+    "A là câu hỏi, C là câu cảm thán, D chưa biết đúng sai vì phụ thuộc $x.$ Chọn **B**."
+   ],
+   "alt": "D là mệnh đề chứa biến, chưa phải mệnh đề."
+  },
+  {
+   "id": "gk1-10-ntb-2526-tn8",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Đọc mệnh đề có kí hiệu ∀",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Mệnh đề \"${∀x\\in\\mathbb{Q}:x^2=2}$\" khẳng định rằng:",
+   "o": [
+    "Mọi số hữu tỉ đều có bình phương khác $2.$",
+    "Có một số hữu tỉ mà bình phương của nó khác $2.$",
+    "Mọi số hữu tỉ đều có bình phương bằng $2.$",
+    "Có một số hữu tỉ mà bình phương của nó bằng $2.$"
+   ],
+   "a": 2,
+   "hint": "$∀$ đọc là “mọi”, $\\mathbb{Q}$ là tập số hữu tỉ.",
+   "steps": [
+    "$\\text{“}{∀x\\in\\mathbb{Q}:x^2=2}\\text{”}$ đọc là “Mọi số hữu tỉ đều có bình phương bằng $2\\text{”}.$ Chọn **C**."
+   ],
+   "alt": "Đề chỉ hỏi cách đọc, không hỏi mệnh đề đúng hay sai (đây là mệnh đề sai)."
+  },
+  {
+   "id": "gk1-10-ntb-2526-tn9",
+   "t": "mc",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Liệt kê phần tử của tập hợp",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Liệt kê các phần tử của tập $X=\\{x\\in\\mathbb{R}\\,|\\,x^2-5x+6=0\\}$ là",
+   "o": [
+    "${X=\\{1;6\\}}.$",
+    "${X=\\{2;3\\}}.$",
+    "${X=\\{-1;6\\}}.$",
+    "${X=\\{2;-3\\}}.$"
+   ],
+   "a": 1,
+   "hint": "Giải phương trình bậc hai.",
+   "steps": [
+    "$x^2-5x+6=0\\Leftrightarrow x=2$ hoặc ${x=3}$ nên ${X=\\{2;3\\}}.$ Chọn **B**."
+   ],
+   "alt": "Kiểm tra bằng tổng và tích: ${2+3=5},$ ${2\\cdot3=6}.$"
+  },
+  {
+   "id": "gk1-10-ntb-2526-tn10",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Định nghĩa tang bằng nửa đường tròn đơn vị",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trên nửa đường tròn đơn vị cho điểm $M$ sao cho ${\\widehat{xOM}=α}$ như hình dưới. Tìm mệnh đề đúng.",
+   "fig": "<svg viewBox=\"0 0 274 162\" width=\"274\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M232 132 A100 100 0 0 0 32 132\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2\"/><path d=\"M272 132 L263 135.4 L263 128.6Z\" fill=\"currentColor\"/><line x1=\"4\" y1=\"132\" x2=\"263\" y2=\"132\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M132 4 L135.4 13 L128.6 13Z\" fill=\"currentColor\"/><line x1=\"132\" y1=\"152\" x2=\"132\" y2=\"13\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"267\" y=\"149\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">x</text><text x=\"267\" y=\"149\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"144\" y=\"14\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">y</text><text x=\"144\" y=\"14\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"122\" y=\"147\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">O</text><text x=\"122\" y=\"147\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><line x1=\"32\" y1=\"129.5\" x2=\"32\" y2=\"134.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"32\" y=\"148\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−1</text><text x=\"32\" y=\"148\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text><line x1=\"232\" y1=\"129.5\" x2=\"232\" y2=\"134.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"232\" y=\"148\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">1</text><text x=\"232\" y=\"148\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><text x=\"125\" y=\"27\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><path d=\"M132 132 L156 132 A24 24 0 0 0 116.6 113.6Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.2\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"132\" y1=\"132\" x2=\"67.7\" y2=\"55.4\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"67.7\" y1=\"55.4\" x2=\"67.7\" y2=\"132\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"67.7\" y1=\"55.4\" x2=\"132\" y2=\"55.4\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><text x=\"149\" y=\"105\" text-anchor=\"middle\" font-size=\"15\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">α</text><circle cx=\"67.7\" cy=\"55.4\" r=\"2.6\" fill=\"currentColor\"/><text x=\"55.7\" y=\"51.7\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">M</text><circle cx=\"32\" cy=\"132\" r=\"2.6\" fill=\"currentColor\"/><text x=\"20\" y=\"126.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A′</text><circle cx=\"232\" cy=\"132\" r=\"2.6\" fill=\"currentColor\"/><text x=\"243\" y=\"125.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"132\" cy=\"32\" r=\"2.6\" fill=\"currentColor\"/><text x=\"108\" y=\"27.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><text x=\"67.7\" y=\"148\" text-anchor=\"middle\" font-size=\"15\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x<tspan font-size=\"70%\" dy=\"4\">0</tspan><tspan dy=\"-4\">&#8203;</tspan></text><text x=\"139\" y=\"59.4\" text-anchor=\"start\" font-size=\"15\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y<tspan font-size=\"70%\" dy=\"4\">0</tspan><tspan dy=\"-4\">&#8203;</tspan></text></svg>",
+   "figAlt": "Nửa đường tròn đơn vị tâm O phía trên trục Ox, cắt Ox tại A′ (ghi −1) và A (ghi 1), cắt Oy tại B (ghi 1). Điểm M nằm bên trái trục Oy. Hai đường gióng nét đứt từ M xuống Ox tại x₀ (bên trái O) và sang Oy tại y₀. Góc α tô từ tia Ox đến OM, là góc tù.",
+   "o": [
+    "$\\tanα=\\dfrac{y_0}{x_0}.$",
+    "${\\tanα=y_0}.$",
+    "${\\tanα=x_0}.$",
+    "$\\tanα=\\dfrac{x_0}{y_0}.$"
+   ],
+   "a": 0,
+   "hint": "$\\tanα=\\dfrac{\\sinα}{\\cosα}.$",
+   "steps": [
+    "$M(x_0;y_0)$ nên ${\\sinα=y_0},$ ${\\cosα=x_0},$ suy ra $\\tanα=\\dfrac{y_0}{x_0}.$ Chọn **A**."
+   ],
+   "alt": "D là $\\cotα.$"
+  },
+  {
+   "id": "gk1-10-ntb-2526-tn11",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Mệnh đề đảo",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Mệnh đề đảo của mệnh đề ${P\\Rightarrow Q}$ là mệnh đề nào?",
+   "o": [
+    "${\\overline Q\\Rightarrow\\overline P}.$",
+    "${Q\\Rightarrow P}.$",
+    "${\\overline Q\\Rightarrow P}.$",
+    "${Q\\Rightarrow\\overline P}.$"
+   ],
+   "a": 1,
+   "hint": "Đổi chỗ giả thiết và kết luận.",
+   "steps": [
+    "Mệnh đề đảo của ${P\\Rightarrow Q}$ là ${Q\\Rightarrow P}.$ Chọn **B**."
+   ],
+   "alt": "Lập mệnh đề đảo thì không lấy phủ định."
+  },
+  {
+   "id": "gk1-10-ntb-2526-tn12",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Dấu của giá trị lượng giác góc tù",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho góc ${90^\\circ\\ltα\\lt180^\\circ}.$ Khẳng định nào sau đây là đúng?",
+   "o": [
+    "${\\tanα\\gt0}.$",
+    "${\\sinα\\lt0}.$",
+    "${\\cosα\\lt0}.$",
+    "${\\cotα\\gt0}.$"
+   ],
+   "a": 2,
+   "hint": "Góc tù: sin dương, ba giá trị còn lại âm.",
+   "steps": [
+    "Điểm biểu diễn góc tù nằm bên trái trục $Oy$ nên có hoành độ âm, tức là ${\\cosα\\lt0}.$ Chọn **C**."
+   ],
+   "alt": "Thử nhanh với ${α=120^\\circ}{:}$ $\\cos120^\\circ=-\\dfrac12.$"
+  },
+  {
+   "id": "gk1-10-ntb-2526-ds1",
+   "t": "tf",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Hệ bất phương trình và miền nghiệm trên hình",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hệ bất phương trình: $\\begin{cases}x+2y\\le10&(1)\\\\2x+y\\le8&(2)\\\\x\\ge0&(3)\\\\y\\ge0&(4)\\end{cases}$",
+   "fig": "<svg viewBox=\"0 0 324 252\" width=\"324\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><defs><pattern id=\"ntb10m0\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"currentColor\" stroke-width=\"1\" stroke-opacity=\"0.5\"/></pattern><pattern id=\"ntb10m1\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(0)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"currentColor\" stroke-width=\"1\" stroke-opacity=\"0.5\"/></pattern><pattern id=\"ntb10m2\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(135)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"currentColor\" stroke-width=\"1\" stroke-opacity=\"0.5\"/></pattern><pattern id=\"ntb10m3\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(60)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"currentColor\" stroke-width=\"1\" stroke-opacity=\"0.5\"/></pattern></defs><path d=\"M2.7 251.8 L74 251.8 L74 10 L2.7 10Z\" fill=\"url(#ntb10m0)\"/><path d=\"M2.7 251.8 L312.7 251.8 L312.7 196 L2.7 196Z\" fill=\"url(#ntb10m1)\"/><path d=\"M312.7 160.3 L312.7 10 L12 10Z\" fill=\"url(#ntb10m2)\"/><path d=\"M225.9 251.8 L312.7 251.8 L312.7 10 L105 10Z\" fill=\"url(#ntb10m3)\"/><line x1=\"74\" y1=\"251.8\" x2=\"74\" y2=\"10\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"312.7\" y1=\"196\" x2=\"2.7\" y2=\"196\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"312.7\" y1=\"160.3\" x2=\"12\" y2=\"10\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"225.9\" y1=\"251.8\" x2=\"105\" y2=\"10\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"136\" y1=\"196\" x2=\"136\" y2=\"72\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"74\" y1=\"72\" x2=\"136\" y2=\"72\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><circle cx=\"136\" cy=\"72\" r=\"2.6\" fill=\"currentColor\"/><path d=\"M312.7 196 L303.7 199.4 L303.7 192.6Z\" fill=\"currentColor\"/><line x1=\"2.7\" y1=\"196\" x2=\"303.7\" y2=\"196\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M74 10 L77.4 19 L70.6 19Z\" fill=\"currentColor\"/><line x1=\"74\" y1=\"251.8\" x2=\"74\" y2=\"19\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"307.7\" y=\"213\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">x</text><text x=\"307.7\" y=\"213\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"86\" y=\"20\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">y</text><text x=\"86\" y=\"20\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"63\" y=\"212\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">O</text><text x=\"63\" y=\"212\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><line x1=\"136\" y1=\"193.5\" x2=\"136\" y2=\"198.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"136\" y=\"212\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">2</text><text x=\"136\" y=\"212\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><line x1=\"198\" y1=\"193.5\" x2=\"198\" y2=\"198.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"198\" y=\"212\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">4</text><text x=\"198\" y=\"212\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text><line x1=\"71.5\" y1=\"72\" x2=\"76.5\" y2=\"72\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"68\" y=\"77\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">4</text><text x=\"68\" y=\"77\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text><line x1=\"71.5\" y1=\"41\" x2=\"76.5\" y2=\"41\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"68\" y=\"46\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">5</text><text x=\"68\" y=\"46\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">5</text></svg>",
+   "figAlt": "Hệ trục Oxy với đường thẳng qua (0; 5) và (2; 4), đường thẳng qua (4; 0) và (2; 4), hai đường gióng nét đứt từ (2; 4) tới 2 trên Ox và 4 trên Oy. Các phần bên trái Oy, phía dưới Ox, phía trên từng đường thẳng bị gạch. Phần không gạch là tứ giác có đỉnh O, (4; 0), (2; 4), (0; 5).",
+   "s": [
+    {
+     "x": "Bất phương trình (1) là bất phương trình bậc nhất hai ẩn.",
+     "a": true,
+     "why": "${x+2y\\le10}$ có dạng ${ax+by\\le c}.$"
+    },
+    {
+     "x": "Hệ đã cho không phải là hệ bất phương trình bậc nhất hai ẩn.",
+     "a": false,
+     "why": "Cả bốn bất phương trình đều là bậc nhất hai ẩn $x,$ $y$ nên đây là hệ bất phương trình bậc nhất hai ẩn."
+    },
+    {
+     "x": "$(4;5)$ là một nghiệm của hệ bất phương trình đã cho.",
+     "a": false,
+     "why": "$4+2\\cdot5=14\\le10$ là sai."
+    },
+    {
+     "x": "Miền nghiệm của hệ bất phương trình trên là miền không bị gạch (kể cả bờ) ở hình trên.",
+     "a": true,
+     "why": "Đường ${x+2y=10}$ qua $(0;5),$ đường ${2x+y=8}$ qua $(4;0),$ cắt nhau tại $(2;4).$ Điểm $(1;1)$ thoả mãn cả bốn bất phương trình và nằm trong phần không gạch."
+    }
+   ],
+   "hint": "Ý d: kiểm tra từng đường thẳng, rồi thử một điểm trong miền không gạch.",
+   "alt": "Ý b có chữ “không phải”, đọc sót là chọn nhầm."
+  },
+  {
+   "id": "gk1-10-ntb-2526-ds2",
+   "t": "tf",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Liệt kê phần tử, tập con, hiệu của hai tập hợp",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hai tập hợp $A=\\{x\\in\\mathbb{R}\\,|\\,2x^2-5x+3=0\\}$ và $B=\\{x\\in\\mathbb{N}\\,|\\,x\\le2\\}.$",
+   "s": [
+    {
+     "x": "$A=\\big\\{1;\\dfrac32\\big\\}.$",
+     "a": true,
+     "why": "$2x^2-5x+3=0\\Leftrightarrow x=1$ hoặc $x=\\dfrac32.$"
+    },
+    {
+     "x": "${B=\\{0;1;2\\}}.$",
+     "a": true,
+     "why": "Các số tự nhiên không lớn hơn $2$ là $0;1;2.$"
+    },
+    {
+     "x": "${A\\subset B}.$",
+     "a": false,
+     "why": "$\\dfrac32\\in A$ nhưng $\\dfrac32\\notin B.$"
+    },
+    {
+     "x": "${B∖A=\\{0;2\\}}.$",
+     "a": true,
+     "why": "${1\\in A}$ nên bỏ $1$ khỏi $B.$"
+    }
+   ],
+   "hint": "Liệt kê phần tử của $A$ và $B$ trước.",
+   "alt": "Nếu $A$ lấy ${x\\in\\mathbb{N}}$ thì ${A=\\{1\\}}$ và ý c đúng. Ở đây ${x\\in\\mathbb{R}}$ nên $\\dfrac32$ vẫn là phần tử của $A.$"
+  },
+  {
+   "id": "gk1-10-ntb-2526-tln1",
+   "t": "sa",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Bán kính đường tròn ngoại tiếp: định lí sin",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tam giác $ABC$ có ${BC=10}$ và ${\\widehat A=45^\\circ}.$ Tính bán kính $R$ của đường tròn ngoại tiếp tam giác $ABC$ (kết quả làm tròn đến hai chữ số thập phân).",
+   "a": 7.07,
+   "hint": "$\\dfrac{BC}{\\sin A}=2R.$",
+   "steps": [
+    "$2R=\\dfrac{BC}{\\sin A}=\\dfrac{10}{\\sin45^\\circ}=10\\sqrt2.$",
+    "${R=5\\sqrt2\\approx7{,}07}.$"
+   ],
+   "alt": "Quên chia đôi thì ra $14{,}14,$ đó là đường kính."
+  },
+  {
+   "id": "gk1-10-ntb-2526-tln2",
+   "t": "sa",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B3",
+   "tenDang": "Lập bất phương trình bậc nhất hai ẩn từ tình huống",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một cửa hàng ăn vặt bán trà sữa và bánh ngọt. Mỗi ly trà sữa lãi $7$ nghìn đồng, mỗi cái bánh ngọt lãi $5$ nghìn đồng. Giả sử cửa hàng bán $x$ ly trà sữa và $y$ cái bánh ngọt trong một ngày. Bất phương trình biểu thị mối liên hệ giữa $x$ và $y$ để cửa hàng đó thu được số lãi lớn hơn $350$ nghìn đồng trong một ngày có dạng ${7x+by\\gt c}$ ($b,$ $c$ là các số nguyên dương). Khi đó, giá trị ${S=3b+4c}$ bằng bao nhiêu?",
+   "a": 1415,
+   "hint": "Số lãi bằng lãi trà sữa cộng lãi bánh ngọt.",
+   "steps": [
+    "Số lãi trong một ngày: ${7x+5y}$ (nghìn đồng) nên ${7x+5y\\gt350}.$",
+    "${b=5},$ ${c=350}$ nên $S=3\\cdot5+4\\cdot350=1415.$"
+   ],
+   "alt": "$c$ tính bằng nghìn đồng vì hệ số của $x$ đã là $7.$"
+  },
+  {
+   "id": "gk1-10-ntb-2526-tln3",
+   "t": "sa",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Rút gọn biểu thức bằng hai góc bù nhau",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tính giá trị biểu thức $A=\\sin(180^\\circ-α)\\cdot\\sinα-\\cos(180^\\circ-α)\\cdot\\cosα-500.$",
+   "a": -499,
+   "hint": "Đổi ${\\sin(180^\\circ-α)}$ và ${\\cos(180^\\circ-α)}$ về góc $α.$",
+   "steps": [
+    "$\\sin(180^\\circ-α)=\\sinα,$ $\\cos(180^\\circ-α)=-\\cosα.$",
+    "$A=\\sin^2α+\\cos^2α-500=1-500=-499.$"
+   ],
+   "alt": "Thay thử ${α=0^\\circ}{:}$ $A=0-(-1)\\cdot1-500=-499.$ Sai dấu côsin thì biểu thức còn phụ thuộc $α.$"
+  },
+  {
+   "id": "gk1-10-ntb-2526-tln4",
+   "t": "sa",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Bài toán hai tập hợp dùng biểu đồ Ven",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Trong kì thi Hội khỏe phù đổng cấp trường của trường THPT Nguyễn Thái Bình, lớp $10/1$ có $30$ học sinh tham gia, trong đó có $19$ học sinh tham gia môn bóng đá, $18$ học sinh tham gia môn bóng chuyền. Toàn bộ số học sinh trên tham gia ít nhất một trong hai môn nói trên. Biết lớp $10/1$ có số học sinh vừa tham gia bóng đá vừa tham gia bóng chuyền là $a.$ Giá trị $500a$ bằng bao nhiêu?",
+   "a": 3500,
+   "hint": "Tìm $a$ trước, rồi nhân với $500.$",
+   "steps": [
+    "$a=19+18-30=7.$",
+    "$500a=500\\cdot7=3500.$"
+   ],
+   "alt": "Trả lời $7$ là dừng sớm, đề hỏi $500a.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "gk1-10-ntb-2526-tl1",
+   "t": "tl",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Phủ định mệnh đề; hợp của hai tập hợp",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Giải các câu sau.",
+   "y": [
+    {
+     "nhan": "a",
+     "x": "Viết mệnh đề phủ định của mệnh đề $P{:}$ \"$∃x\\in\\mathbb{N}\\,|\\,x^2-3x+2=0$\"",
+     "diem": 0.5,
+     "dapAn": "$\\overline P{:}$ \"$∀x\\in\\mathbb{N}\\,|\\,x^2-3x+2\\ne0$\"",
+     "steps": [
+      "Đổi $∃$ thành $∀,$ $\\text{“}{=}\\text{”}$ thành $\\text{“}{\\ne}\\text{”}{:}$ $\\overline P{:}$ $\\text{“}∀x\\in\\mathbb{N}\\,|\\,x^2-3x+2\\ne0\\text{”}.$"
+     ],
+     "cham": [
+      0.5
+     ]
+    },
+    {
+     "nhan": "b",
+     "x": "Cho hai tập hợp ${A=[-1;3)}$ và ${B=(2;6)}.$ Tìm $A\\cup B.$",
+     "diem": 0.5,
+     "dapAn": "${A\\cup B=[-1;6)}$",
+     "steps": [
+      "Vẽ hai tập hợp lên trục số, gộp lại được ${A\\cup B=[-1;6)}.$"
+     ],
+     "cham": [
+      0.5
+     ]
+    }
+   ],
+   "hint": "Ý b: ${2\\lt3}$ nên hai khoảng có phần chung, hợp lại thành một khoảng liền.",
+   "alt": "${A\\cap B=(2;3)},$ đừng viết nhầm giao thành hợp."
+  },
+  {
+   "id": "gk1-10-ntb-2526-tl2",
+   "t": "tl",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Chiều cao tháp đo từ hai điểm",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Để tìm được chiều cao tháp chính ở hồ Con Rùa (tại Quận 1, TP.HCM), người ta chọn hai điểm $A,$ $B$ trên mặt đất sao cho ba điểm $A,$ $B,$ $C$ thẳng hàng với $C$ là chân tháp và $CD$ là chiều cao của tháp. Người ta đo được ${AB=17}\\ \\mathrm{m},$ ${\\widehat{CAD}=36^\\circ},$ ${\\widehat{CBD}=49^\\circ}$ (như hình vẽ).<br>Tính chiều cao của tháp chính ở Hồ Con Rùa theo đơn vị mét (<b>làm tròn kết quả đến hàng đơn vị</b>).",
+   "fig": "<svg viewBox=\"0 0 300.2 212\" width=\"300.2\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"26\" y1=\"186\" x2=\"246.2\" y2=\"186\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"26\" y1=\"186\" x2=\"246.2\" y2=\"26\" stroke=\"currentColor\" stroke-width=\"1.8\"/><line x1=\"107.1\" y1=\"186\" x2=\"246.2\" y2=\"26\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M53 186 A27 27 0 0 0 47.8 170.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"72.2\" y=\"176\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">36°</text><path d=\"M129.1 186 A22 22 0 0 0 121.6 169.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"146.8\" y=\"172.9\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">49°</text><text x=\"66.6\" y=\"205\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">17 m</text><circle cx=\"26\" cy=\"186\" r=\"2.6\" fill=\"currentColor\"/><text x=\"26\" y=\"207.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">A</text><circle cx=\"107.1\" cy=\"186\" r=\"2.6\" fill=\"currentColor\"/><text x=\"107.1\" y=\"207.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">B</text><text x=\"246.2\" y=\"207.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">C</text><circle cx=\"246.2\" cy=\"26\" r=\"2.6\" fill=\"currentColor\"/><text x=\"246.2\" y=\"17.3\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">D</text><path d=\"M246.2 177 L237.2 177 L237.2 186\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M241.2 48 L251.2 48 L253.2 186 L239.2 186Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"1.1\"/><path d=\"M216.2 34 L276.2 34 L251.2 56 L241.2 56Z\" fill=\"var(--pri,#2453d8)\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"1.1\"/><line x1=\"216.2\" y1=\"186\" x2=\"286.2\" y2=\"186\" stroke=\"currentColor\" stroke-width=\"1.8\"/></svg>",
+   "figAlt": "Ba điểm A, B, C nằm trên đường nằm ngang theo thứ tự từ trái sang phải, AB ghi 17 m. Tháp CD thẳng đứng tại C, đỉnh D ở trên. Hai đoạn AD và BD. Góc tại A ghi 36°, góc tại B ghi 49°.",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "${CD\\approx34}\\ \\mathrm{m}$",
+     "steps": [
+      "$\\widehat{CBD}$ là góc ngoài của tam giác $ABD$ nên $\\widehat{ADB}=49^\\circ-36^\\circ=13^\\circ.$",
+      "Định lí sin trong tam giác $ABD{:}$ $\\dfrac{AB}{\\sin\\widehat{ADB}}=\\dfrac{BD}{\\sin\\widehat{BAD}}.$",
+      "$BD=\\dfrac{17\\cdot\\sin36^\\circ}{\\sin13^\\circ}\\approx44{,}42$ (m).",
+      "Tam giác $BCD$ vuông tại $C{:}$ $CD=BD\\cdot\\sin49^\\circ\\approx34$ (m)."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 34,
+     "donVi": "m"
+    }
+   ],
+   "hint": "Tính góc $ADB$ trước.",
+   "alt": "Cách khác: ${AC-BC=17},$ tức là $CD(\\cot36^\\circ-\\cot49^\\circ)=17.$"
+  },
+  {
+   "id": "gk1-10-ntb-2526-tl3",
+   "t": "tl",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Lợi nhuận lớn nhất khi bán bánh trung thu",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Để gây quỹ tổ chức Đêm hội trăng rằm cho các em thiếu nhi mồ côi, có hoàn cảnh khó khăn, Câu Lạc Bộ thiện nguyện trường THPT Nguyễn Thái Bình tổ chức dự án \"<b>Trăng Sáng – Lòng Vàng</b>\" bán bánh trung thu gồm hai loại: bánh trung thu thập cẩm và bánh trung thu sầu riêng. Giá mỗi chiếc bánh trung thu thập cẩm là $60$ nghìn đồng và bánh trung thu sầu riêng là $70$ nghìn đồng; với số vốn ban đầu không vượt quá $10{,}5$ triệu đồng. Loại bánh trung thu thập cẩm mang lại lợi nhuận $7$ nghìn đồng cho mỗi cái bánh bán được và loại bánh trung thu sầu riêng mang lại lợi nhuận là $8$ nghìn đồng mỗi cái bánh bán được. Câu Lạc Bộ ước tính rằng tổng nhu cầu sẽ không vượt quá $160$ cái bánh.",
+   "y": [
+    {
+     "nhan": null,
+     "x": "Tìm số lượng mỗi loại bánh mà Câu Lạc Bộ bán được để lợi nhuận thu được là lớn nhất.",
+     "diem": 1.0,
+     "dapAn": "$70$ bánh thập cẩm và $90$ bánh sầu riêng.",
+     "steps": [
+      "Gọi $x,$ $y$ là số bánh thập cẩm và bánh sầu riêng ${(x,y\\in\\mathbb{N})}.$ Điều kiện: ${x\\ge0},$ ${y\\ge0},$ ${x+y\\le160},$ $60x+70y\\le10500,$ tức là ${6x+7y\\le1050}.$",
+      "Lợi nhuận ${F=7x+8y}$ (nghìn đồng). Vẽ miền nghiệm của hệ trên mặt phẳng toạ độ.",
+      "Miền nghiệm là tứ giác có bốn đỉnh $(0;0),$ $(0;150),$ $(70;90),$ $(160;0).$ $F$ tại bốn đỉnh lần lượt là $0,$ $1200,$ $1210,$ $1120.$",
+      "Vậy cần bán $70$ bánh thập cẩm và $90$ bánh sầu riêng, lợi nhuận lớn nhất là $1210$ nghìn đồng."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Đổi $10{,}5$ triệu đồng thành $10500$ nghìn đồng.",
+   "alt": "Hai giá trị $1200$ và $1210$ rất gần nhau, phải tính đủ các đỉnh mới so được."
+  }
+ ],
+ "luuY": "Đề 12 – 2 – 4 và 3 câu tự luận. Trường ở Thăng Bình (Quảng Nam cũ)."
+}

@@ -1,0 +1,961 @@
+{
+ "id": "gk1-10-qs-2425",
+ "kind": "gk",
+ "grade": 10,
+ "ki": 1,
+ "color": "#0e7490",
+ "title": "GK1 Toán 10 – THPT Quế Sơn 2024–2025",
+ "sub": "Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng (Quảng Nam cũ)",
+ "min": 90,
+ "n": 35,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Quế Sơn, Đà Nẵng (Quảng Nam cũ)",
+ "namHoc": "2024–2025",
+ "maDe": "101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án theo hướng dẫn chấm của trường, lời giải chi tiết do lớp học biên soạn và đã đối chiếu từng câu, khớp hết."
+ },
+ "diem": {
+  "tn": 7,
+  "ds": 0,
+  "tln": 0,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "gk1-10-qs-2425-tn1",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Nhận biết mệnh đề",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các phát biểu sau, đâu là mệnh đề?",
+   "o": [
+    "Hoa ăn cơm chưa?",
+    "Bé Lan xinh quá!",
+    "$4$ là số nguyên tố.",
+    "${x+2}$ chia hết cho $3.$"
+   ],
+   "a": 2,
+   "hint": "Phải khẳng định được đúng hoặc sai.",
+   "steps": [
+    "$\\text{“}4$ là số nguyên tố” là khẳng định sai nên là mệnh đề.",
+    "A là câu hỏi, B là câu cảm thán, D là mệnh đề chứa biến. Chọn **C**."
+   ],
+   "alt": "Mệnh đề sai vẫn là mệnh đề."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn2",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Mệnh đề chứa biến",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho mệnh đề chứa biến $P(n){:}$ \"${n^2+2}$ chia hết cho $3$\". Mệnh đề nào sau đây <b>sai</b>?",
+   "o": [
+    "$P(3).$",
+    "$P(2).$",
+    "$P(4).$",
+    "$P(1).$"
+   ],
+   "a": 0,
+   "hint": "Thay $n$ vào ${n^2+2}$ rồi xem có chia hết cho $3$ không.",
+   "steps": [
+    "${n=3}{:}$ ${3^2+2=11}$ không chia hết cho $3$ nên $P(3)$ sai.",
+    "${n=2}$ cho $6,$ ${n=4}$ cho $18,$ ${n=1}$ cho $3,$ đều chia hết cho $3.$ Chọn **A**."
+   ],
+   "alt": "Đề hỏi mệnh đề sai."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn3",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Viết mệnh đề bằng kí hiệu ∀, ∃",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Mệnh đề: \"Mọi số thực bình phương đều không âm\" được viết lại:",
+   "o": [
+    "\"${∃x\\in\\mathbb{R},x^2\\gt0}$\".",
+    "\"${∀x\\in\\mathbb{R},x^2\\gt0}$\".",
+    "\"${∀x\\in\\mathbb{R},x^2\\ge0}$\".",
+    "\"${∃x\\in\\mathbb{R},x^2\\ge0}$\"."
+   ],
+   "a": 2,
+   "hint": "“Mọi” là $∀,$ “không âm” là ${\\ge0}.$",
+   "steps": [
+    "Mệnh đề viết lại là $\\text{“}{∀x\\in\\mathbb{R},x^2\\ge0}\\text{”}.$ Chọn **C**."
+   ],
+   "alt": "B dùng $\\text{“}{\\gt0}\\text{”}$ là “dương”, không phải “không âm”."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn4",
+   "t": "mc",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Hiệu của hai tập hợp với tập rỗng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tập hợp ${A\\ne\\varnothing}.$ Mệnh đề nào sau đây đúng?",
+   "o": [
+    "${A∖\\varnothing=\\varnothing}.$",
+    "${\\varnothing∖A=A}.$",
+    "${\\varnothing∖\\varnothing=A}.$",
+    "${A∖A=\\varnothing}.$"
+   ],
+   "a": 3,
+   "hint": "$X∖Y$ gồm các phần tử thuộc $X$ mà không thuộc $Y.$",
+   "steps": [
+    "Không có phần tử nào thuộc $A$ mà không thuộc $A$ nên ${A∖A=\\varnothing}.$",
+    "${A∖\\varnothing=A},$ ${\\varnothing∖A=\\varnothing},$ ${\\varnothing∖\\varnothing=\\varnothing}.$ Chọn **D**."
+   ],
+   "alt": "A và B đổi chéo kết quả cho nhau."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn5",
+   "t": "mc",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Viết tập hợp số thực dưới dạng khoảng, đoạn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tập hợp $C=\\{x\\in R\\,/\\,2\\lt x\\le7\\}.$ Tập hợp $C$ được viết dưới dạng tập hợp nào sau đây?",
+   "o": [
+    "${C=\\{3;4;5;6;7\\}}.$",
+    "${C=[2;7)}.$",
+    "${C=[2;7]}.$",
+    "${C=(2;7]}.$"
+   ],
+   "a": 3,
+   "hint": "$\\text{“}{\\lt}\\text{”}$ dùng ngoặc tròn, $\\text{“}{\\le}\\text{”}$ dùng ngoặc vuông.",
+   "steps": [
+    "${2\\lt x\\le7}$ nên ${C=(2;7]}.$ Chọn **D**."
+   ],
+   "alt": "A chỉ đúng khi $x$ là số nguyên."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn6",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Nhận biết mệnh đề đúng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Mệnh đề nào dưới đây là mệnh đề đúng?",
+   "o": [
+    "Số $1$ là số nguyên tố.",
+    "Số $5$ là số nguyên tố.",
+    "Số $2$ là số chính phương.",
+    "Số $8$ là số chính phương."
+   ],
+   "a": 1,
+   "hint": "Số nguyên tố có đúng hai ước dương là $1$ và chính nó.",
+   "steps": [
+    "$5$ chỉ có hai ước dương là $1$ và $5$ nên B đúng.",
+    "$1$ không phải số nguyên tố; $2$ và $8$ không phải bình phương của số tự nhiên nào. Chọn **B**."
+   ],
+   "alt": "${8=2^3}$ là lập phương, không phải số chính phương."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn7",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B3",
+   "tenDang": "Nhận biết bất phương trình bậc nhất hai ẩn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn?",
+   "o": [
+    "${2x^2-3y\\lt0}.$",
+    "${-x+4y\\gt-3}.$",
+    "${x+y^2\\ge2}.$",
+    "${x^2+4y^2\\le6}.$"
+   ],
+   "a": 1,
+   "hint": "Loại bất phương trình có $x^2$ hoặc $y^2.$",
+   "steps": [
+    "${-x+4y\\gt-3}$ bậc nhất hai ẩn. Chọn **B**."
+   ],
+   "alt": "Hệ số âm của $x$ không ảnh hưởng gì."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn8",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B3",
+   "tenDang": "Nghiệm của bất phương trình bậc nhất hai ẩn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các cặp số sau đây, cặp nào <b>không</b> là nghiệm của bất phương trình ${2x+y\\lt1}?$",
+   "o": [
+    "$(-2;1).$",
+    "$(3;-7).$",
+    "$(0;1).$",
+    "$(0;0).$"
+   ],
+   "a": 2,
+   "hint": "Thay từng cặp số vào ${2x+y}.$",
+   "steps": [
+    "$(0;1){:}$ ${2\\cdot0+1=1\\lt1}$ là sai nên không phải nghiệm.",
+    "$(-2;1)$ cho $-3,$ $(3;-7)$ cho $-1,$ $(0;0)$ cho $0,$ đều nhỏ hơn $1.$ Chọn **C**."
+   ],
+   "alt": "Bằng đúng $1$ không được nhận vì dấu là $\\text{“}{\\lt}\\text{”}.$"
+  },
+  {
+   "id": "gk1-10-qs-2425-tn9",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B3",
+   "tenDang": "Đọc hình: tìm bất phương trình có miền nghiệm cho trước",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Miền nghiệm của bất phương trình nào sau đây được biểu diễn bởi nửa mặt phẳng không bị gạch trong hình vẽ sau?",
+   "fig": "<svg viewBox=\"0 0 262 222\" width=\"262\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><defs><pattern id=\"qs10m0\" width=\"9\" height=\"9\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(90)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"9\" stroke=\"currentColor\" stroke-width=\"1\" stroke-opacity=\"0.6\"/></pattern></defs><path d=\"M76.5 218 L252 218 L252 7.4 L181.8 7.4Z\" fill=\"url(#qs10m0)\"/><line x1=\"76.5\" y1=\"218\" x2=\"181.8\" y2=\"7.4\" stroke=\"currentColor\" stroke-width=\"1.7\"/><path d=\"M252 62 L243 65.4 L243 58.6Z\" fill=\"currentColor\"/><line x1=\"6.3\" y1=\"62\" x2=\"243\" y2=\"62\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M96 7.4 L99.4 16.4 L92.6 16.4Z\" fill=\"currentColor\"/><line x1=\"96\" y1=\"218\" x2=\"96\" y2=\"16.4\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"247\" y=\"79\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">x</text><text x=\"247\" y=\"79\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"108\" y=\"17.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">y</text><text x=\"108\" y=\"17.4\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"85\" y=\"78\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">O</text><text x=\"85\" y=\"78\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><line x1=\"154.5\" y1=\"59.5\" x2=\"154.5\" y2=\"64.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M146.5 26 L162.5 26 L162.5 55 L146.5 55Z\" fill=\"var(--card,#fff)\"/><line x1=\"150\" y1=\"41\" x2=\"159\" y2=\"41\" stroke=\"currentColor\" stroke-width=\"1.1\"/><text x=\"154.5\" y=\"37\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">3</text><text x=\"154.5\" y=\"53.5\" text-anchor=\"middle\" font-size=\"13\" font-family=\"inherit\" fill=\"currentColor\">2</text><line x1=\"93.5\" y1=\"179\" x2=\"98.5\" y2=\"179\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"90\" y=\"184\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">−3</text><text x=\"90\" y=\"184\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−3</text></svg>",
+   "figAlt": "Hệ trục Oxy, đường thẳng đi qua (3/2; 0) và (0; −3). Phần phía dưới, bên phải đường thẳng bị gạch. Gốc O nằm trong phần không gạch.",
+   "o": [
+    "${2x-y\\lt3}.$",
+    "${x-y\\gt3}.$",
+    "${2x-y\\gt3}.$",
+    "${2x+y\\gt3}.$"
+   ],
+   "a": 0,
+   "hint": "Tìm đường thẳng, rồi thử gốc toạ độ.",
+   "steps": [
+    "Đường thẳng qua $\\big(\\dfrac32;0\\big)$ và $(0;-3)$ có phương trình ${2x-y=3}.$",
+    "$O$ nằm trong phần không gạch và ${2\\cdot0-0=0\\lt3}$ nên bất phương trình là ${2x-y\\lt3}.$ Chọn **A**."
+   ],
+   "alt": "C lấy phần ngược lại."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn10",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Gốc toạ độ không thuộc miền nghiệm của hệ",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Điểm $O(0;0)$ <b>không</b> thuộc miền nghiệm của hệ bất phương trình nào sau đây?",
+   "o": [
+    "$\\begin{cases}x+3y\\lt0\\\\2x+y+4\\gt0\\end{cases}\\!.$",
+    "$\\begin{cases}x+3y\\ge0\\\\2x+y-4\\lt0\\end{cases}\\!.$",
+    "$\\begin{cases}x+3y-6\\lt0\\\\2x+y+4\\gt0\\end{cases}\\!.$",
+    "$\\begin{cases}x+3y-6\\lt0\\\\2x+y+4\\ge0\\end{cases}\\!.$"
+   ],
+   "a": 0,
+   "hint": "Thay ${x=0},$ ${y=0},$ chỉ cần xem số hạng tự do.",
+   "steps": [
+    "A: ${0\\lt0}$ là sai nên $O$ không thuộc miền nghiệm của hệ A.",
+    "B, C, D: cả hai bất phương trình đều đúng khi ${x=y=0}.$ Chọn **A**."
+   ],
+   "alt": "A và B chỉ khác dấu $\\text{“}{\\lt}\\text{”}$ với $\\text{“}{\\ge}\\text{”}$ ở bất phương trình đầu."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn11",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Điểm thuộc miền nghiệm của hệ",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Miền nghiệm của hệ bất phương trình $\\begin{cases}3x+y\\ge9\\\\x\\ge y-3\\\\2y\\ge8-x\\\\y\\le6\\end{cases}$ chứa điểm nào sau đây?",
+   "o": [
+    "$(0;0).$",
+    "$(1;2).$",
+    "$(2;1).$",
+    "$(8;4).$"
+   ],
+   "a": 3,
+   "hint": "Thử bất phương trình đầu trước để loại nhanh.",
+   "steps": [
+    "$(8;4){:}$ $3\\cdot8+4=28\\ge9;$ ${8\\ge1};$ ${8\\ge0};$ ${4\\le6},$ đều đúng.",
+    "$(0;0),$ $(1;2),$ $(2;1)$ cho ${3x+y}$ lần lượt bằng $0,$ $5,$ $7,$ đều nhỏ hơn $9.$ Chọn **D**."
+   ],
+   "alt": "Hệ có bốn bất phương trình, phải kiểm đủ cả bốn."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn12",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Đọc hình: tìm hệ bất phương trình có miền nghiệm cho trước",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Phần không gạch chéo ở hình sau đây là biểu diễn miền nghiệm của hệ bất phương trình nào trong các hệ bất phương trình?",
+   "fig": "<svg viewBox=\"0 0 282 224\" width=\"282\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><defs><pattern id=\"qs10n0\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(30)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"currentColor\" stroke-width=\"1\" stroke-opacity=\"0.6\"/></pattern><pattern id=\"qs10n1\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(60)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\" stroke=\"currentColor\" stroke-width=\"1\" stroke-opacity=\"0.6\"/></pattern></defs><path d=\"M3 211 L269 211 L269 148 L3 148Z\" fill=\"url(#qs10n0)\"/><path d=\"M220 211 L269 211 L269 4.5 L82.3 4.5Z\" fill=\"url(#qs10n1)\"/><line x1=\"269\" y1=\"148\" x2=\"3\" y2=\"148\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"220\" y1=\"211\" x2=\"82.3\" y2=\"4.5\" stroke=\"currentColor\" stroke-width=\"1.7\"/><path d=\"M269 148 L260 151.4 L260 144.6Z\" fill=\"currentColor\"/><line x1=\"3\" y1=\"148\" x2=\"260\" y2=\"148\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M108 4.5 L111.4 13.5 L104.6 13.5Z\" fill=\"currentColor\"/><line x1=\"108\" y1=\"211\" x2=\"108\" y2=\"13.5\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"264\" y=\"165\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">x</text><text x=\"264\" y=\"165\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">x</text><text x=\"120\" y=\"14.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">y</text><text x=\"120\" y=\"14.5\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">y</text><text x=\"97\" y=\"164\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" font-style=\"italic\" fill=\"var(--card,#fff)\">O</text><text x=\"97\" y=\"164\" text-anchor=\"middle\" font-size=\"16\" font-family=\"KaTeX_Math,'Times New Roman',serif\" font-style=\"italic\" fill=\"currentColor\">O</text><line x1=\"178\" y1=\"145.5\" x2=\"178\" y2=\"150.5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"178\" y=\"140\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">2</text><text x=\"178\" y=\"140\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><line x1=\"105.5\" y1=\"43\" x2=\"110.5\" y2=\"43\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"116\" y=\"48\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" stroke=\"var(--card,#fff)\" stroke-width=\"5\" stroke-linejoin=\"round\" aria-hidden=\"true\" fill=\"var(--card,#fff)\">3</text><text x=\"116\" y=\"48\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text></svg>",
+   "figAlt": "Hệ trục Oxy, đường thẳng đi qua (0; 3) và (2; 0). Phần phía trên bên phải đường thẳng bị gạch, phần phía dưới trục Ox bị gạch. Phần không gạch nằm phía trên trục Ox và bên trái đường thẳng, gồm cả phần bên trái trục Oy.",
+   "o": [
+    "$\\begin{cases}y\\gt0\\\\3x+2y\\lt6\\end{cases}\\!.$",
+    "$\\begin{cases}y\\gt0\\\\3x+2y\\lt-6\\end{cases}\\!.$",
+    "$\\begin{cases}x\\gt0\\\\3x+2y\\lt6\\end{cases}\\!.$",
+    "$\\begin{cases}x\\gt0\\\\3x+2y\\gt-6\\end{cases}\\!.$"
+   ],
+   "a": 0,
+   "hint": "Xem trục nào là bờ của miền nghiệm.",
+   "steps": [
+    "Phần dưới trục $Ox$ bị gạch nên ${y\\gt0}.$",
+    "Đường thẳng qua $(0;3)$ và $(2;0)$ là ${3x+2y=6};$ phần không gạch nằm về phía gốc toạ độ nên ${3x+2y\\lt6}.$ Chọn **A**."
+   ],
+   "alt": "C có ${x\\gt0},$ nhưng trên hình phần bên trái trục $Oy$ không bị gạch."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn13",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Dấu của giá trị lượng giác góc tù",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho $α$ là góc tù. Mệnh đề nào đúng trong các mệnh đề sau?",
+   "o": [
+    "${\\sinα\\lt0}.$",
+    "${\\cotα\\gt0}.$",
+    "${\\tanα\\lt0}.$",
+    "${\\cosα\\gt0}.$"
+   ],
+   "a": 2,
+   "hint": "Góc tù: chỉ sin dương.",
+   "steps": [
+    "${\\sinα\\gt0},$ ${\\cosα\\lt0}$ nên ${\\tanα\\lt0}.$ Chọn **C**."
+   ],
+   "alt": "Thử ${α=135^\\circ}{:}$ ${\\tan135^\\circ=-1}.$"
+  },
+  {
+   "id": "gk1-10-qs-2425-tn14",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Giá trị lượng giác của hai góc bù nhau",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các đẳng thức sau đây, đẳng thức nào <b>sai</b>?",
+   "o": [
+    "$\\sin(180^\\circ-α)=\\sinα.$",
+    "$\\cos(180^\\circ-α)=-\\cosα.$",
+    "$\\tan(180^\\circ-α)=\\tanα.$",
+    "$\\cot(180^\\circ-α)=-\\cotα.$"
+   ],
+   "a": 2,
+   "hint": "Chỉ sin của hai góc bù nhau bằng nhau.",
+   "steps": [
+    "$\\tan(180^\\circ-α)=-\\tanα$ nên C sai. Chọn **C**."
+   ],
+   "alt": "Câu nhớ nhanh: “sin bù”."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn15",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Giá trị lượng giác của góc 150°",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Giá trị $\\cos150^\\circ$ bằng?",
+   "o": [
+    "$\\dfrac{\\sqrt3}2.$",
+    "$-\\dfrac12.$",
+    "$\\dfrac12.$",
+    "$-\\dfrac{\\sqrt3}2.$"
+   ],
+   "a": 3,
+   "hint": "$150^\\circ$ bù với $30^\\circ.$",
+   "steps": [
+    "$\\cos150^\\circ=-\\cos30^\\circ=-\\dfrac{\\sqrt3}2.$ Chọn **D**."
+   ],
+   "alt": "C là $\\sin150^\\circ.$"
+  },
+  {
+   "id": "gk1-10-qs-2425-tn16",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Rút gọn bằng góc phụ nhau",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Giá trị của biểu thức ${\\cos^250^\\circ+\\cos^240^\\circ}$ bằng?",
+   "o": [
+    "$-1.$",
+    "$\\dfrac{\\sqrt3}2.$",
+    "$\\dfrac12.$",
+    "$1.$"
+   ],
+   "a": 3,
+   "hint": "$50^\\circ$ và $40^\\circ$ phụ nhau.",
+   "steps": [
+    "${\\cos40^\\circ=\\sin50^\\circ}$ nên $\\cos^250^\\circ+\\cos^240^\\circ=\\cos^250^\\circ+\\sin^250^\\circ=1.$ Chọn **D**."
+   ],
+   "alt": "Tổng hai bình phương không thể âm nên loại ngay A."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn17",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Liên hệ giữa các góc trong một tam giác",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong tam giác $ABC.$ Khẳng định nào sau đây đúng?",
+   "o": [
+    "${\\sin B=-\\cos C}.$",
+    "$\\sin A=\\sin(B+C).$",
+    "$\\sin A=-\\sin(B+C).$",
+    "$\\cos A=\\cos(B+C).$"
+   ],
+   "a": 1,
+   "hint": "${A+B+C=180^\\circ}$ nên $A$ và ${B+C}$ bù nhau.",
+   "steps": [
+    "$\\sin A=\\sin(180^\\circ-A)=\\sin(B+C).$ Chọn **B**."
+   ],
+   "alt": "D thiếu dấu trừ: $\\cos A=-\\cos(B+C).$"
+  },
+  {
+   "id": "gk1-10-qs-2425-tn18",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B5",
+   "tenDang": "Biết sin của góc tù, tính côsin",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho góc ${90^\\circ\\ltα\\lt180^\\circ}.$ Biết rằng $\\sinα=\\dfrac35.$ Tính giá trị của $\\cosα.$",
+   "o": [
+    "$\\cosα=±\\dfrac45.$",
+    "$\\cosα=-\\dfrac45.$",
+    "$\\cosα=\\dfrac45.$",
+    "$\\cosα=\\dfrac25.$"
+   ],
+   "a": 1,
+   "hint": "$\\cos^2α=1-\\sin^2α,$ góc tù có côsin âm.",
+   "steps": [
+    "$\\cos^2α=1-\\dfrac9{25}=\\dfrac{16}{25}.$ Vì $α$ là góc tù nên $\\cosα=-\\dfrac45.$ Chọn **B**."
+   ],
+   "alt": "A quên dùng điều kiện ${90^\\circ\\ltα\\lt180^\\circ}.$"
+  },
+  {
+   "id": "gk1-10-qs-2425-tn19",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Nhận biết định lí côsin",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC,$ có $AB=c,AC=b,CB=a.$ Hệ thức nào sau đây là <b>sai</b>?",
+   "o": [
+    "$a^2=b^2+c^2-2bc.\\cos A.$",
+    "$b^2=a^2+c^2-2ac.\\cos B.$",
+    "$c^2=a^2+b^2-2ab.\\cos B.$",
+    "$c^2=b^2+a^2-2ba.\\cos C.$"
+   ],
+   "a": 2,
+   "hint": "Cạnh ở vế trái và góc ở vế phải phải cùng chữ cái.",
+   "steps": [
+    "$c^2=a^2+b^2-2ab\\cos C$ nên C sai. Chọn **C**."
+   ],
+   "alt": "C và D chỉ khác nhau ở góc."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn20",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Nhận biết định lí sin",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC,$ có $a=BC;b=AC;c=AB$ và $R$ là bán kính đường tròn ngoại tiếp. Hệ thức nào sau đây là <b>sai</b>?",
+   "o": [
+    "$\\dfrac a{\\sin A}=2R.$",
+    "$\\sin A=\\dfrac a{2R}.$",
+    "${b.\\sin B=2R}.$",
+    "$\\sin C=\\dfrac{c.\\sin A}a.$"
+   ],
+   "a": 2,
+   "hint": "$\\dfrac a{\\sin A}=\\dfrac b{\\sin B}=\\dfrac c{\\sin C}=2R.$",
+   "steps": [
+    "$\\dfrac b{\\sin B}=2R,$ tức là ${b=2R\\sin B},$ nên ${b.\\sin B=2R}$ sai. Chọn **C**."
+   ],
+   "alt": "D đúng vì suy ra từ $\\dfrac a{\\sin A}=\\dfrac c{\\sin C}.$"
+  },
+  {
+   "id": "gk1-10-qs-2425-tn21",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Đếm số câu là mệnh đề",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong các câu sau, có bao nhiêu câu là mệnh đề?<br>a) Huế là một thành phố của Việt Nam.<br>b) ${∀x\\in R:x^2\\gt1}.$<br>c) ${5+19=24}.$<br>d) ${6+81=25}.$<br>e) Bạn có rỗi tối nay không?<br>g) ${x+2=11}.$",
+   "o": [
+    "$4.$",
+    "$2.$",
+    "$5.$",
+    "$3.$"
+   ],
+   "a": 0,
+   "hint": "Câu sai vẫn là mệnh đề; câu còn biến tự do thì chưa phải.",
+   "steps": [
+    "a, b, c, d là mệnh đề (b và d là mệnh đề sai).",
+    "e là câu hỏi, g là mệnh đề chứa biến. Vậy có $4$ mệnh đề. Chọn **A**."
+   ],
+   "alt": "b có chữ $x$ nhưng đã có $∀$ nên đúng sai rõ ràng, khác với g."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn22",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Phủ định mệnh đề có chữ \"mọi\"",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Mệnh đề nào sau đây là phủ định của mệnh đề: \"Mọi người đều phải đi làm\"?",
+   "o": [
+    "Có ít nhất một người không đi làm.",
+    "Tất cả mọi người đều phải đi làm.",
+    "Mọi người đều không đi làm.",
+    "Có một người đi làm."
+   ],
+   "a": 0,
+   "hint": "Phủ định của “mọi … đều” là “có ít nhất một … không”.",
+   "steps": [
+    "Mệnh đề phủ định là “Có ít nhất một người không đi làm”.",
+    "Lưu ý: phương án thứ tư đề in nhầm chữ cái là A, ở đây ghi D. Chọn **A**."
+   ],
+   "alt": "C là nhầm thường gặp: phủ định của “mọi” không phải là “mọi … không”."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn23",
+   "t": "mc",
+   "topic": "Mệnh đề",
+   "dang": "10B1",
+   "tenDang": "Phủ định mệnh đề phát biểu bằng lời",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tìm mệnh đề phủ định của mệnh đề \"Có ít nhất một số thực $x$ thỏa mãn điều kiện bình phương của nó là một số không dương\"",
+   "o": [
+    "\"${∀x\\in\\mathbb{R}:x^2\\ge0}$\".",
+    "\"${∃x\\in\\mathbb{R}:x^2\\le0}$\".",
+    "\"${∀x\\in\\mathbb{R}:x^2\\le0}$\".",
+    "\"${∀x\\in\\mathbb{R}:x^2\\gt0}$\"."
+   ],
+   "a": 3,
+   "hint": "Viết mệnh đề bằng kí hiệu trước, “không dương” là ${\\le0}.$",
+   "steps": [
+    "Mệnh đề đã cho: $\\text{“}{∃x\\in\\mathbb{R}:x^2\\le0}\\text{”}.$ Phủ định: $\\text{“}{∀x\\in\\mathbb{R}:x^2\\gt0}\\text{”}.$ Chọn **D**."
+   ],
+   "alt": "B chỉ viết lại mệnh đề ban đầu, chưa phủ định."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn24",
+   "t": "mc",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Giao của hai tập hợp số",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hai tập hợp ${A=[-5;3)}$ và ${B=(-1;4]}.$ Xác định tập hợp $A\\cap B.$",
+   "o": [
+    "${A\\cap B=[-5;4]}.$",
+    "$A\\cap B=[-5;-1).$",
+    "${A\\cap B=(-1;3)}.$",
+    "${A\\cap B=(3;4]}.$"
+   ],
+   "a": 2,
+   "hint": "Vẽ hai tập hợp trên trục số, lấy phần chung.",
+   "steps": [
+    "Phần chung là các số lớn hơn $-1$ và nhỏ hơn $3{:}$ ${A\\cap B=(-1;3)}.$ Chọn **C**."
+   ],
+   "alt": "A là $A\\cup B.$"
+  },
+  {
+   "id": "gk1-10-qs-2425-tn25",
+   "t": "mc",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Đếm số phần tử của tập hợp",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tập hợp $A=\\{x\\in\\mathbb{N}\\,|\\,(x-1)(x^2-4)=0\\}$ có bao nhiêu phần tử.",
+   "o": [
+    "$2.$",
+    "$1.$",
+    "$3.$",
+    "$4.$"
+   ],
+   "a": 0,
+   "hint": "Giải phương trình rồi chỉ giữ nghiệm là số tự nhiên.",
+   "steps": [
+    "$(x-1)(x^2-4)=0\\Leftrightarrow x=1$ hoặc ${x=2}$ hoặc ${x=-2}.$",
+    "${x\\in\\mathbb{N}}$ nên ${A=\\{1;2\\}},$ có $2$ phần tử. Chọn **A**."
+   ],
+   "alt": "C quên loại ${x=-2}.$"
+  },
+  {
+   "id": "gk1-10-qs-2425-tn26",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Điểm thuộc miền nghiệm của hệ",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong mặt phẳng $Oxy,$ điểm nào dưới đây thuộc miền nghiệm của hệ $\\begin{cases}3x-y\\gt1\\\\x+2y\\le2\\end{cases}?$",
+   "o": [
+    "$P(1;-1).$",
+    "$N(1;1).$",
+    "$M(1;2).$",
+    "$Q(0;1).$"
+   ],
+   "a": 0,
+   "hint": "Kiểm tra cả hai bất phương trình.",
+   "steps": [
+    "$P{:}$ $3\\cdot1-(-1)=4\\gt1$ và $1+2\\cdot(-1)=-1\\le2,$ đều đúng.",
+    "$N$ sai bất phương trình thứ hai; $M$ và $Q$ sai bất phương trình thứ nhất. Chọn **A**."
+   ],
+   "alt": "$N$ thoả mãn ${3x-y\\gt1}$ nhưng ${1+2=3\\gt2}.$"
+  },
+  {
+   "id": "gk1-10-qs-2425-tn27",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B3",
+   "tenDang": "Nghiệm của bất phương trình bậc nhất hai ẩn",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho bất phương trình ${2x+4y\\lt5}$ có tập nghiệm là $S.$ Khẳng định nào sau đây là đúng?",
+   "o": [
+    "${(1;1)\\in S}.$",
+    "${(1;-2)\\in S}.$",
+    "${(2;1)\\in S}.$",
+    "${(1;5)\\in S}.$"
+   ],
+   "a": 1,
+   "hint": "Thay từng cặp số vào ${2x+4y}.$",
+   "steps": [
+    "$(1;-2){:}$ $2\\cdot1+4\\cdot(-2)=-6\\lt5,$ đúng.",
+    "$(1;1)$ cho $6,$ $(2;1)$ cho $8,$ $(1;5)$ cho $22,$ đều không nhỏ hơn $5.$ Chọn **B**."
+   ],
+   "alt": "Nhớ giữ dấu âm của ${y=-2}.$"
+  },
+  {
+   "id": "gk1-10-qs-2425-tn28",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Điểm không thuộc miền nghiệm của hệ",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Điểm nào sau đây <b>không</b> thuộc miền nghiệm của hệ bất phương trình $\\begin{cases}2x+3y-1\\gt0\\\\5x-y+4\\lt0\\end{cases}?$",
+   "o": [
+    "$(-1;4).$",
+    "$(-2;4).$",
+    "$(0;0).$",
+    "$(-3;4).$"
+   ],
+   "a": 2,
+   "hint": "Thử gốc toạ độ trước.",
+   "steps": [
+    "$(0;0){:}$ $0+0-1=-1\\gt0$ là sai nên không thuộc miền nghiệm.",
+    "Ba điểm còn lại thoả mãn cả hai bất phương trình. Chọn **C**."
+   ],
+   "alt": "Đề hỏi điểm không thuộc."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn29",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Điểm thuộc miền nghiệm của hệ ba bất phương trình",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Điểm nào sau đây thuộc miền nghiệm của hệ bất phương trình $\\begin{cases}2x-5y-1\\gt0\\\\2x+y+5\\gt0\\\\x+y+1\\lt0\\end{cases}?$",
+   "o": [
+    "$(0;0).$",
+    "$(1;0).$",
+    "$(0;2).$",
+    "$(0;-2).$"
+   ],
+   "a": 3,
+   "hint": "Bất phương trình thứ ba loại nhanh nhất.",
+   "steps": [
+    "$(0;-2){:}$ $0+10-1=9\\gt0;$ ${0-2+5=3\\gt0};$ $0-2+1=-1\\lt0,$ đều đúng.",
+    "$(0;0),$ $(1;0),$ $(0;2)$ cho ${x+y+1}$ bằng $1,$ $2,$ $3,$ đều không âm. Chọn **D**."
+   ],
+   "alt": "Kiểm đủ ba bất phương trình cho điểm còn lại."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn30",
+   "t": "mc",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Nghiệm của hệ bất phương trình",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hệ bất phương trình $\\begin{cases}x+y\\gt0\\\\2x+5y\\lt0\\end{cases}$ có tập nghiệm là $S.$ Khẳng định nào sau đây là khẳng định đúng?",
+   "o": [
+    "${(1;1)\\in S}.$",
+    "${(-1;-1)\\in S}.$",
+    "$\\big(1;-\\dfrac12\\big)\\in S.$",
+    "$\\big(-\\dfrac12;\\dfrac25\\big)\\in S.$"
+   ],
+   "a": 2,
+   "hint": "Kiểm tra cả hai bất phương trình.",
+   "steps": [
+    "$\\big(1;-\\dfrac12\\big){:}$ $1-\\dfrac12=\\dfrac12\\gt0$ và $2\\cdot1+5\\cdot\\big(-\\dfrac12\\big)=-\\dfrac12\\lt0,$ đều đúng.",
+    "$(1;1)$ sai bất phương trình thứ hai; $(-1;-1)$ và $\\big(-\\dfrac12;\\dfrac25\\big)$ sai bất phương trình thứ nhất. Chọn **C**."
+   ],
+   "alt": "D: $-\\dfrac12+\\dfrac25=-\\dfrac1{10}\\lt0,$ rất sát $0,$ phải tính cẩn thận."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn31",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Định lí côsin khi góc bằng 120°",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC,$ biết ${A=120^\\circ}.$ Đẳng thức nào sau đây đúng?",
+   "o": [
+    "$a^2=b^2+c^2-3bc.$",
+    "$a^2=b^2+c^2+bc.$",
+    "$a^2=b^2+c^2+3bc.$",
+    "$a^2=b^2+c^2-bc.$"
+   ],
+   "a": 1,
+   "hint": "$\\cos120^\\circ=-\\dfrac12.$",
+   "steps": [
+    "$a^2=b^2+c^2-2bc\\cos120^\\circ=b^2+c^2+bc.$ Chọn **B**."
+   ],
+   "alt": "D là trường hợp ${A=60^\\circ}.$"
+  },
+  {
+   "id": "gk1-10-qs-2425-tn32",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Các công thức diện tích tam giác",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Gọi $a,b,c,r,R,S$ lần lượt là độ dài ba cạnh, bán kính đường tròn nội tiếp, ngoại tiếp và diện tích của $ΔABC,$ $p=\\dfrac{a+b+c}2.$ Khẳng định nào sau đây là đúng?",
+   "o": [
+    "${S=pR}.$",
+    "$S=\\dfrac{abc}{4R}.$",
+    "$S=\\dfrac12\\sqrt{p(p-a)(p-b)(p-c)}.$",
+    "$S=\\dfrac12ab\\cos C.$"
+   ],
+   "a": 1,
+   "hint": "${S=pr}$ và $S=\\dfrac{abc}{4R}.$",
+   "steps": [
+    "B đúng.",
+    "A phải là ${S=pr},$ C thừa $\\dfrac12,$ D phải là $\\sin C.$ Chọn **B**."
+   ],
+   "alt": "Công thức Heron không có thừa số $\\dfrac12.$"
+  },
+  {
+   "id": "gk1-10-qs-2425-tn33",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Tính cạnh bằng định lí côsin",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ có ${b=7;c=5}$ và $\\cos A=\\dfrac35.$ Tính $a.$",
+   "o": [
+    "$4\\sqrt2.$",
+    "$±4\\sqrt2.$",
+    "$2\\sqrt2.$",
+    "$\\sqrt2.$"
+   ],
+   "a": 0,
+   "hint": "$a^2=b^2+c^2-2bc\\cos A.$",
+   "steps": [
+    "$a^2=49+25-2\\cdot7\\cdot5\\cdot\\dfrac35=32$ nên ${a=4\\sqrt2}.$ Chọn **A**."
+   ],
+   "alt": "Độ dài cạnh luôn dương nên B sai."
+  },
+  {
+   "id": "gk1-10-qs-2425-tn34",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Bán kính đường tròn ngoại tiếp khi biết hai cạnh và góc xen giữa",
+   "mang": "Hình học",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ có ${c=9,b=18}$ và ${A=60^\\circ}.$ Bán kính của đường tròn ngoại tiếp tam giác $ABC$ bằng?",
+   "o": [
+    "$3\\sqrt3.$",
+    "$9\\sqrt3.$",
+    "$6.$",
+    "$9.$"
+   ],
+   "a": 3,
+   "hint": "Tính cạnh $a$ bằng định lí côsin, rồi dùng định lí sin.",
+   "steps": [
+    "$a^2=18^2+9^2-2\\cdot18\\cdot9\\cdot\\cos60^\\circ=243$ nên ${a=9\\sqrt3}.$",
+    "$R=\\dfrac a{2\\sin A}=\\dfrac{9\\sqrt3}{2\\cdot\\dfrac{\\sqrt3}2}=9.$ Chọn **D**."
+   ],
+   "alt": "B mới là cạnh $a,$ chưa phải $R.$"
+  },
+  {
+   "id": "gk1-10-qs-2425-tn35",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Tính cạnh bằng định lí côsin",
+   "mang": "Hình học",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tam giác $ABC$ có ${AB=8},$ ${AC=5}$ và ${A=60^\\circ}.$ Độ dài cạnh $BC$ bằng",
+   "o": [
+    "$49.$",
+    "$6.$",
+    "$7.$",
+    "$\\sqrt{129}.$"
+   ],
+   "a": 2,
+   "hint": "$BC$ đối diện góc $A.$",
+   "steps": [
+    "$BC^2=8^2+5^2-2\\cdot8\\cdot5\\cdot\\cos60^\\circ=49$ nên ${BC=7}.$ Chọn **C**."
+   ],
+   "alt": "A quên lấy căn bậc hai. D đổi nhầm dấu trừ thành dấu cộng."
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "gk1-10-qs-2425-tl1",
+   "t": "tl",
+   "topic": "Tập hợp",
+   "dang": "10B2",
+   "tenDang": "Tìm tham số để giao của hai tập hợp bằng rỗng",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Cho các tập hợp khác rỗng ${A=[m-1;m+2]}$ và $B=(-\\infty;-3)\\cup[3;+\\infty).$ Gọi $S$ là tập hợp các giá trị nguyên của $m$ để ${A\\cap B=\\varnothing}.$",
+   "y": [
+    {
+     "nhan": null,
+     "x": "Tìm tập hợp của $S.$",
+     "diem": 1.0,
+     "dapAn": "$S=\\{-2;-1;0\\}$",
+     "steps": [
+      "${A\\cap B=\\varnothing}$ khi $A$ nằm trọn trong $[-3;3){:}$ $\\begin{cases}m-1\\ge-3\\\\m+2\\lt3\\end{cases}\\!.$",
+      "$\\Leftrightarrow\\begin{cases}m\\ge-2\\\\m\\lt1\\end{cases}\\!.$",
+      "$m$ nguyên nên $S=\\{-2;-1;0\\}.$"
+     ],
+     "cham": [
+      0.5,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Phần bù của $B$ là $[-3;3),$ $A$ phải nằm trong phần đó.",
+   "alt": "Hai đầu mút khác nhau: ${-3\\notin B}$ nên lấy ${m-1=-3},$ còn ${3\\in B}$ nên không lấy ${m+2=3}.$"
+  },
+  {
+   "id": "gk1-10-qs-2425-tl2",
+   "t": "tl",
+   "topic": "Bất phương trình bậc nhất hai ẩn",
+   "dang": "10B4",
+   "tenDang": "Chi phí thuê xe thấp nhất",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Một trang trại cần thuê xe vận chuyển $450$ con lợn và $35$ tấn cám. Nơi cho thuê xe chỉ có $12$ xe lớn và $10$ xe nhỏ. Một chiếc xe lớn có thể chở $50$ con lợn và $5$ tấn cám. Một chiếc xe nhỏ có thể chở $30$ con lợn và $1$ tấn cám. Tiền thuê một xe lớn là $4$ triệu đồng, một xe nhỏ là $2$ triệu đồng.",
+   "y": [
+    {
+     "nhan": null,
+     "x": "Hỏi phải thuê bao nhiêu xe mỗi loại để chi phí thuê xe là thấp nhất?",
+     "diem": 1.0,
+     "dapAn": "$6$ xe lớn và $5$ xe nhỏ.",
+     "steps": [
+      "Gọi $x,$ $y$ là số xe lớn và xe nhỏ cần thuê ${(x,y\\in\\mathbb{N})}{:}$ $\\begin{cases}0\\le x\\le12\\\\0\\le y\\le10\\\\50x+30y\\ge450\\\\5x+y\\ge35\\end{cases}\\!.$",
+      "Vẽ miền nghiệm, được ngũ giác có năm đỉnh $(6;5),$ $(5;10),$ $(12;10),$ $(12;0),$ $(9;0).$",
+      "Chi phí ${F=4x+2y}$ (triệu đồng) tại năm đỉnh lần lượt là $34,$ $40,$ $68,$ $48,$ $36.$",
+      "$F$ nhỏ nhất bằng $34$ tại $(6;5).$ Vậy thuê $6$ xe lớn và $5$ xe nhỏ thì chi phí thấp nhất, $34$ triệu đồng."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Số lợn và số cám chở được phải đủ hoặc dư nên dùng dấu $\\text{“}{\\ge}\\text{”}.$",
+   "alt": "Chỉ thuê $9$ xe lớn cũng chở đủ nhưng hết $36$ triệu đồng, cao hơn."
+  },
+  {
+   "id": "gk1-10-qs-2425-tl3",
+   "t": "tl",
+   "topic": "Hệ thức lượng",
+   "dang": "10B6",
+   "tenDang": "Khoảng cách giữa hai tàu sau một giờ",
+   "mang": "Hình học",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Hai chiếc tàu thuỷ cùng xuất phát từ một vị trí $A,$ đi thẳng theo hai hướng tạo với nhau góc $60^\\circ.$ Tàu $B$ chạy với tốc độ $40$ hải lí một giờ. Tàu $C$ chạy với tốc độ $30$ hải lí một giờ.<br>Sau một giờ, hai tàu cách nhau bao nhiêu hải lí? (<i>Kết quả làm tròn đến hàng phần chục</i>).",
+   "y": [
+    {
+     "nhan": null,
+     "x": null,
+     "diem": 1.0,
+     "dapAn": "${BC\\approx36{,}1}$ hải lí",
+     "steps": [
+      "Sau một giờ ${AB=40},$ ${AC=30}$ (hải lí). Định lí côsin trong tam giác $ABC{:}$ $BC^2=AB^2+AC^2-2\\cdot AB\\cdot AC\\cdot\\cos\\widehat{BAC}.$",
+      "$BC^2=40^2+30^2-2\\cdot40\\cdot30\\cdot\\cos60^\\circ$",
+      "${BC^2=1300}$",
+      "$BC=\\sqrt{1300}\\approx36{,}1.$ Vậy sau một giờ hai tàu cách nhau khoảng $36{,}1$ hải lí."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "dapSo": 36.1,
+     "donVi": "hải lí"
+    }
+   ],
+   "hint": "Quãng đường mỗi tàu đi trong một giờ là hai cạnh của tam giác.",
+   "alt": "Góc giữa hai hướng là $60^\\circ,$ không phải $90^\\circ,$ nên không dùng được định lí Pythagore."
+  }
+ ],
+ "luuY": "Đề 35 câu trắc nghiệm và 3 câu tự luận, không có phần đúng sai và trả lời ngắn."
+}
