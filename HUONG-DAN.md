@@ -17,9 +17,9 @@ Trong thư mục này có:
 | `de/gk2-10-…json`, `de/gk2-11-…json`, `de/gk2-12-…json` | 18 đề giữa kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Giữa kì 2 → Các đề thi chính thức) |
 | `de/ck2-10-…json`, `de/ck2-11-…json`, `de/ck2-12-…json` | 26 đề cuối kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Cuối kì 2 → Các đề thi chính thức) |
 | `de/gk1-<trường>-<năm>.json`, `de/ck1-…`, `de/gk2-…`, `de/ck2-…` | 55 đề Toán 9 các trường: 13 giữa kì 1, 19 cuối kì 1, 13 giữa kì 2, 10 cuối kì 2 (Kiểm tra → Toán 9). Cách làm khác lớp 10, 11, 12, xem mục "Đề Toán 9" |
-| `de/tn2025.json`, `de/tn2026.json`, `de/tn2026-l2.json` | 3 đề tốt nghiệp THPT chính thức (Kỳ thi → THPT → Đề thi chính thức các năm) |
+| `de/tn2025.json`, `de/tn2026.json`, `de/tn2026-l2.json` | 3 đề tốt nghiệp THPT chính thức (Kỳ thi → THPT → Đề chính thức các năm) |
 | `de/nghi-le-1.json` … `de/nghi-le-5.json` | 5 ngày nghỉ lễ cùng Toán, lớp 12 (Kỳ thi → THPT → 5 ngày nghỉ lễ cùng Toán). Mật mã ngày trước mở khoá ngày sau (tìm "Mật mã 5 ngày nghỉ lễ" trong `index.html`). Đổi đáp số câu trả lời ngắn thì mật mã phải giữ nguyên chữ |
-| `de/thpt-de1.json` | Đề luyện tốt nghiệp THPT tự soạn, 22 câu, 90 phút (Kỳ thi → THPT → Đề luyện theo cấu trúc BGD) |
+| `de/thpt-de1.json` | Đề luyện tốt nghiệp THPT tự soạn, 22 câu, 90 phút (Kỳ thi → THPT → Đề tự luyện → Đề luyện theo cấu trúc BGD) |
 | `de/thpt-moi-1.json`, `de/thpt-moi-2.json`, `de/tsa-dm-1.json`, `de/hsa-dm-1.json`, `de/vact-dm-1.json` | 5 đề dạng mới tự soạn, đủ số câu theo cấu trúc từng kì thi (THPT nằm ở mục Đề luyện theo cấu trúc BGD, ba đề kia nằm cuối mục HSA, V-ACT, TSA) |
 | `de/tsa-t1-1.json` … `de/vact-t1-5.json` | Đề mới mỗi thứ 6 trong tháng 1/2027, mỗi tuần 5 đề TSA, 5 đề HSA, 5 đề V-ACT tự soạn (`t1` là tuần 1, tên đề đánh số nối tiếp đề luyện đã có). Thêm tuần: sửa `TUAN_DGNL` trong `index.html` và ghi 15 tệp vào `ASSETS` trong `sw.js` |
 | `de/ts10-….json`, `de/hinh/` | Đề vào 10 Đà Nẵng và các tỉnh (chỉ phần đề) và hình vẽ |
@@ -187,7 +187,7 @@ Học sinh bấm **chuông** ở trên cùng (hoặc thẻ "Nhắc ôn bài mỗ
 
 ## Đề vào 10, AI chấm ảnh bài làm
 
-Nằm ở **Kỳ thi → Tuyển sinh 10**: Đà Nẵng ở trên cùng, bên dưới là mục **Các tỉnh, thành phố khác**, em chọn năm học rồi chọn tỉnh (web nhớ tỉnh em chọn). Năm học và danh sách tỉnh tự lấy từ `TS10_TINH` trong `index.html`. Học sinh xem cả đề, làm ra giấy trong 120 phút, chụp ảnh từng câu (tối đa 3 ảnh mỗi câu) rồi nộp. AI chấm từng bước theo thang điểm, máy chủ tự cộng điểm.
+Nằm ở **Kỳ thi → Tuyển sinh 10 → Đề chính thức các năm**: Đà Nẵng ở trên cùng, bên dưới là mục **Các tỉnh, thành phố khác**, em chọn năm học rồi chọn tỉnh (web nhớ tỉnh em chọn). Năm học và danh sách tỉnh tự lấy từ `TS10_TINH` trong `index.html`. Học sinh xem cả đề, làm ra giấy trong 120 phút, chụp ảnh từng câu (tối đa 3 ảnh mỗi câu) rồi nộp. AI chấm từng bước theo thang điểm, máy chủ tự cộng điểm.
 
 - **AI có thể đọc nhầm hoặc chấm lệch.** Trang kết quả có mục "AI đọc được gì trong ảnh" để em so lại, và nút chụp lại để chấm lại từng câu. Đừng dùng để lấy điểm chính thức.
 - **Dấu ⇔, ⇒**: chỉ nhắc, không trừ điểm. Lời dặn cho AI nằm trong hàm `loiDan` của `api/cham.js`.
@@ -247,6 +247,7 @@ Cách giải từng dạng nằm trong thư mục `the-phuong-phap/`, tệp `.md
 - **Lọc đề chính thức** → mục có từ 6 đề trở lên tự hiện ô tìm tên trường và các nút năm học. Nút năm học lấy từ cuối tên đề (`… 2026–2027`), tên trường và tỉnh lấy từ phần sau dấu `·` ở dòng phụ, nên thêm đề đúng kiểu cũ là tự lọc được.
 - **Gộp mã đề khác của cùng một đề** → ghi mã đề chính ở cuối dòng khai báo của đề phụ (sau số câu máy chấm), ví dụ `…, 1.5, 19, 'ct12-pct-2627']`. Đề phụ không thành dòng riêng mà hiện nút "Luyện thêm mã …" trong dòng đề chính, điểm lưu riêng. Tên đề phụ có `(mã 223)` đứng trước năm học.
 - **Muốn sửa đề chính thức cuối kì 1** → mỗi đề là một tệp `de/ct….json`; `a` là đáp án đúng (câu trắc nghiệm tính từ 0: 0 là A, 1 là B…). Phần `tuLuan` là câu tự luận, học sinh tự chấm sau khi nộp bài. Mỗi ý có `steps` (các bước giải) và `cham` (điểm của từng bước, viết theo đúng thứ tự). Ví dụ `"cham": [0.25, 0, 0.25]` là hai ô tích 0,25 điểm: ô đầu là bước 1, ô sau gộp bước 2 và 3. Số cuối phải lớn hơn 0. Thang điểm của đề ghi ở `diem`, ví dụ `{"tn":4,"ds":2,"tln":2,"tl":2}`: web lấy điểm cả phần chia đều cho số câu của phần đó. Trường cho điểm từng ý Đúng/Sai khác quy định của Bộ thì ghi thêm `dsTyLe` trong `diem`, gồm 5 số ứng với đúng 0, 1, 2, 3, 4 ý (Bộ là `[0,0.1,0.25,0.5,1]`). Câu nào có điểm khác các câu cùng phần thì ghi `"diem": số điểm` ở từng câu của phần đó. Sửa xong cũng phải tăng `VERSION` trong `sw.js`.
+- **Muốn thêm đề chính thức HSA, V-ACT, TSA** → thêm một dòng vào `EXAMS` trong `index.html` như đề luyện, ghi thêm `ng`, `nguon` và `link` (nếu có). `ng:'ct'` là đề do đơn vị tổ chức thi công bố, `ng:'mh'` là đề minh họa do đơn vị tổ chức thi công bố, `ng:'nho'` là đề thí sinh nhớ lại. Web tự đưa đề vào **Đề chính thức các năm** của kỳ thi đó và hiện dòng Nguồn. Đề nhớ lại đứng nhóm riêng, không đếm là đề chính thức, trước khi làm có dòng báo cho học sinh.
 - **Muốn sửa đề tốt nghiệp THPT chính thức** → câu hỏi nằm trong `de/tn2025.json`, `de/tn2026.json`, `de/tn2026-l2.json`. Trong câu Đúng/Sai, `s` là bốn ý, mỗi ý có `a` (đúng hay sai) và `why` (vì sao). Sửa xong cũng phải tăng `VERSION` trong `sw.js`.
 - **Muốn sửa đề TSA, V-ACT, HSA** → câu hỏi nằm trong `de/tsa-1.json` … `de/tsa-5.json`, `de/vact-1.json` … `de/vact-6.json` và `de/hsa-1.json` … `de/hsa-5.json`. Sửa xong phải tăng số `VERSION` trong `sw.js` lên 1, để máy đã lưu bản cũ nhận đề mới.
 
@@ -288,6 +289,8 @@ Làm một lần, xong thì mỗi lần sửa web là địa chỉ này tự c�
 Bấm vào mục nào thì địa chỉ trên trình duyệt đổi theo mục đó, chép gửi học sinh được:
 
 - `/?muc=ky-thi`, `/?muc=thpt`, `/?muc=danh-gia-nang-luc`, `/?muc=tuyen-sinh-10`, `/?muc=kiem-tra`
+- Mỗi kỳ thi có hai lựa chọn, thêm `/chinh-thuc` hoặc `/tu-luyen` vào cuối: `/?muc=thpt/chinh-thuc`, `/?muc=tuyen-sinh-10/tu-luyen`. ĐGNL thì thêm tên kỳ thi: `/?muc=danh-gia-nang-luc/hsa`, `/?muc=danh-gia-nang-luc/hsa/tu-luyen` (đổi `hsa` thành `vact` hoặc `tsa`)
+- `/?muc=thpt/nghi-le`
 - `/?muc=kiem-tra/toan-10`, `/?muc=kiem-tra/toan-10/cuoi-ki-1` (đổi lớp, đổi `giua`/`cuoi`, đổi kì)
 - `/?muc=tinh-diem`, `/?muc=may-tinh`
 - `/?muc=hinh-khong-gian`, hoặc mở thẳng một bài: `/?muc=hinh-khong-gian&bai=mai-nha`
