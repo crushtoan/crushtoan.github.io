@@ -197,6 +197,7 @@ Nằm ở **Kỳ thi → Tuyển sinh 10 → Đề chính thức các năm**: Đ
 - **Phần trắc nghiệm** (đề tỉnh nào có): em bấm chọn trên trang, máy chủ chấm theo đáp án, không tốn lượt AI, không làm tròn điểm. Trong `de/…json` là phần tử có `loai: "tn"` và mảng `tn`, mỗi câu có `so`, `d` (điểm), `kieu` (`chon`, `dungsai`, `ngan`), `hoi`, `chon`, có thể thêm `dan` (dữ kiện chung). Câu đúng sai ghi thêm `thang`: 5 số điểm khi đúng 0 đến 4 ý. Đáp án là `dap` ở bước cùng thứ tự trong `api/_cham/…json`: `"B"`, `"Đ S Đ S"`, hoặc đáp số như `"2,5"` (đáp số khác cũng được nhận thì ghi vào `dapKhac`). Hết giờ thì phần này khoá, chỉ còn thêm ảnh tự luận.
 - **Đề chính thức giữ đúng y bản gốc**, kể cả chỗ gốc in sai chính tả: đừng tự sửa chữ trong `de`, `hoi`, `chon`, `phan`. Mỗi phần tử của `cau` có thể thêm: `phan` (tiêu đề phần in trong đề, hiện phía trên câu), `ghiChu` (mảng lời của người soạn, web hiện tách ra và ghi rõ là không có trong đề), `diemDeXuat: true` (đề không in điểm câu này), `nhanCau: ""` (câu trắc nghiệm đánh số "1.", không có chữ "Câu").
 - **Thêm đề tỉnh mới**: để đề vào một thư mục (`de/`, `de/hinh/`, `api/_cham/`, `index.json`), chạy `node scripts/nhap-ts10.mjs <thư mục>` để kiểm tổng điểm, công thức, hình, đáp án, kí hiệu cấp 3; thêm `--chep` để chép vào web. Lệnh in sẵn một dòng cho `TS10_TINH` trong `index.html` và một dòng cho `ASSETS` trong `sw.js`; dán vào rồi tăng `VERSION`. Trong `index.json`, `ghiChuBarem` là câu nói rõ thang điểm nào của Sở, thang điểm nào là đề xuất; câu này hiện cho học sinh lúc làm bài và lúc xem kết quả.
+- **Đề vào 10 của các trường phải ghi rõ loại đề** (thầy quy định 1/1/2027): trong `index.json` ghi `truong` và `loaiDe` là `"thi-thu"`, `"de-nghi"` hoặc `"de-xuat"`; thiếu thì lệnh báo lỗi, không chép. Đề chính thức của Sở ghi `"chinh-thuc"` hoặc bỏ trống. Dòng in ra dán vào `TS10_TRUONG`. Web tự đặt tên "Đề thi thử vào 10 – THCS … 2026–2027", ghi thêm "Không phải đề chính thức của Sở", và bày ở **Tuyển sinh 10 → Đề tự luyện**, tách với đề của Sở.
 - Ảnh chỉ gửi tới AI để chấm, web không lưu. Kho mã công khai nên người rành kĩ thuật vẫn tìm được tệp lời giải.
 
 ## Đề Toán 9 các trường
@@ -207,6 +208,12 @@ Nằm ở **Kỳ thi → Kiểm tra → Toán 9**. Cả đề hiện trên một
 - **Một tệp cho mỗi đề**: đề, đáp án, lời giải, điểm từng bước nằm chung trong `de/<mã>.json`, khoá `giai` của từng câu. Các khoá còn lại giống đề vào 10 (xem mục trên). Khác ở chỗ câu đúng sai được có từ 1 đến 4 ý (`thang` có số ý + 1 số), và câu trả lời ngắn có `chu: true` thì nhận chữ như "IAD", "10π cm²", không phân biệt hoa thường, dấu cách, đơn vị. Đáp án là công thức thì viết LaTeX như trong đề, máy tự nhận các cách gõ như `3√5/10`, `3căn5/10`, `x>=-2`, `-2≤x`; ô trả lời có sẵn nút √ ∛ ≥ ≤. Cách viết khác hẳn thì thêm vào `dapKhac`.
 - **Phần đề giữ nguyên văn**, lời của người soạn chỉ để ở `ghiChu`. Ghi chú nào nhắc tới đáp án thì để ở `ghiChuSau` hoặc cuối lời giải của câu, để học sinh chỉ thấy sau khi nộp; lệnh nhập đề tự tách.
 - **Thêm đề mới**: `node scripts/nhap-ts10.mjs <thư mục> --toan9` để kiểm, thêm `--chep` để chép, `--chi=mã1,mã2` nếu chỉ lấy vài đề. Dán dòng in ra vào danh sách Toán 9 trong `index.html` và vào `ASSETS` trong `sw.js`, rồi tăng `VERSION`.
+
+## Đề thi học sinh giỏi
+
+Nằm ở **Kỳ thi → Thi HSG**, chia theo lớp (lấy từ mã đề: `hsg9-danang-2526`). Cách làm bài giống đề Toán 9: cả đề trên một trang, học sinh tự chấm tự luận theo lời giải, không tốn lượt AI.
+
+- **Thêm đề**: cùng định dạng và cùng lệnh với đề Toán 9 (`--toan9`), tổng điểm 10. Trong `index.json`: `truong` là nơi ra đề (ví dụ `Đà Nẵng`), `cap` là `trường`, `phường, xã`, `quận, huyện`, `thành phố`, `tỉnh` hoặc `quốc gia`, `nguonBarem` là `Ban tổ chức` hoặc `Đề xuất`, `loaiDe` như đề vào 10. Dòng in ra dán vào `DE_HSG` trong `index.html` và `ASSETS` trong `sw.js`, tăng `VERSION`, chạy `node scripts/dem-cau.mjs --ghi`.
 
 ## Thẻ phương pháp cho Crush
 
@@ -301,7 +308,7 @@ Làm một lần, xong thì mỗi lần sửa web là địa chỉ này tự c�
 
 Bấm vào mục nào thì địa chỉ trên trình duyệt đổi theo mục đó, chép gửi học sinh được:
 
-- `/?muc=ky-thi`, `/?muc=thpt`, `/?muc=danh-gia-nang-luc`, `/?muc=tuyen-sinh-10`, `/?muc=kiem-tra`
+- `/?muc=ky-thi`, `/?muc=thpt`, `/?muc=danh-gia-nang-luc`, `/?muc=tuyen-sinh-10`, `/?muc=thi-hsg`, `/?muc=kiem-tra`
 - `/?muc=thpt/chinh-thuc`, `/?muc=thpt/tu-luyen`, `/?muc=tuyen-sinh-10/chinh-thuc`, `/?muc=tuyen-sinh-10/tu-luyen`. ĐGNL: `/?muc=danh-gia-nang-luc/hsa`, `/?muc=danh-gia-nang-luc/hsa/dang-toan`, `/?muc=danh-gia-nang-luc/hsa/tu-luyen` (đổi `hsa` thành `vact` hoặc `tsa`). Link cũ `…/hsa/chinh-thuc` tự mở trang dạng toán
 - `/?muc=thpt/nghi-le`
 - `/?muc=kiem-tra/toan-10`, `/?muc=kiem-tra/toan-10/cuoi-ki-1` (đổi lớp, đổi `giua`/`cuoi`, đổi kì)

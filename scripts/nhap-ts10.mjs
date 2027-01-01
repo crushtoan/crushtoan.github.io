@@ -2,6 +2,9 @@
 // Chạy: node scripts/nhap-ts10.mjs <thư mục> [--chep]   (không có --chep thì chỉ kiểm)
 // In sẵn các dòng cho TS10_TINH trong index.html và ASSETS trong sw.js. Đề còn LỖI thì không chép.
 // Đề giữa kì, cuối kì Toán 9 (gk2-…, ck2-…) cùng định dạng: thêm --toan9. Học sinh tự chấm tự luận nên lời giải và thang điểm
+// Đề học sinh giỏi (hsg9-…) cũng dùng --toan9; trong index.json thêm cap, phut. Dòng in ra dán vào DE_HSG.
+// loaiDe trong index.json: "chinh-thuc" (bỏ trống cũng là chính thức), "thi-thu", "de-nghi", "de-xuat". Đề vào 10 của trường (có truong) BẮT BUỘC
+// ghi một trong ba loại sau, thầy quy định; dòng in ra dán vào TS10_TRUONG.
 // được gộp vào de/<mã>.json (khoá giai của từng câu), không chép vào api/_cham. Dòng in ra dán vào DE_T9. Chỉ lấy vài đề: --chi=mã1,mã2
 import { copyFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -9,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { soThat } from '../api/cham.js';
 
 const goc = join(dirname(fileURLToPath(import.meta.url)), '..'), nguon = process.argv[2], chep = process.argv.includes('--chep'), T9 = process.argv.includes('--toan9');
-const chi = (process.argv.find(x => x.startsWith('--chi=')) || '--chi=').slice(6).split(',').filter(Boolean), MA = T9 ? /^(gk|ck)[12]-[a-z0-9-]{1,30}$/ : /^ts10-[a-z0-9-]{1,30}$/;
+const chi = (process.argv.find(x => x.startsWith('--chi=')) || '--chi=').slice(6).split(',').filter(Boolean), MA = T9 ? /^(?:(?:gk|ck)[12]|hsg(?:9|1[0-2]))-[a-z0-9-]{1,30}$/ : /^ts10-[a-z0-9-]{1,30}$/;
 if (!nguon) { console.error('Thiếu thư mục nguồn.'); process.exit(2); }
 const thoatLt = o => typeof o === 'string' ? o.replace(/<(?=[\s−\d”])/g, '&lt;') : Array.isArray(o) ? o.map(thoatLt) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, thoatLt(v)])) : o;   // "AB < AC" ngoài công thức
 const doc = f => { const d = JSON.parse(readFileSync(join(nguon, f), 'utf8')); return T9 ? thoatLt(d) : d; };
@@ -17,19 +20,23 @@ const m = { exports: {} };
 new Function('module', 'exports', readFileSync(join(goc, 'vendor/katex/katex.min.js'), 'utf8'))(m, m.exports);
 const katex = m.exports, bang = (a, b) => Math.abs(a - b) < 1e-6;
 const THE = /^<\/?(i|b|u|br|sub|sup|table|tbody|thead|tr|th|td)( class="qtb"| (colspan|rowspan)="\d+")*\s*\/?>$/;
-const ANH = /^<img src="\/de\/hinh\/((?:ts10|gk1|gk2|ck1|ck2|gkck)-[a-z0-9-]+\.png)" alt="([^"<>]+)" width="\d+">$/;
+const ANH = /^<img src="\/de\/hinh\/((?:ts10|gk1|gk2|ck1|ck2|gkck|hsg9|hsg1[0-2])-[a-z0-9-]+\.png)" alt="([^"<>]+)" width="\d+">$/;
 const CAM = [[/[⇒⇔→←↔∀∃∧∨]|\\(?:Long)?(?:Left|Right|left|right)+arrow\b|\\(?:iff|implies|to|forall|exists|wedge|vee|Leftrightarrow)\b/, 'dấu suy ra, tương đương hoặc kí hiệu lôgic'],
   [/\\(?:vec|overrightarrow|lim|int|log|ln|sum|binom)\b|\\begin\{(?:cases|aligned|array)\}\s*\\left\[/, 'kí hiệu cấp 3'],
   [/đạo hàm|vectơ|vec tơ|định lí côsin|định lí cosin|định lí sin(?![a-z])|tam thức|tổ hợp chập|chỉnh hợp|tích phân/i, 'kiến thức cấp 3']];
+const LOAI = ['chinh-thuc', 'thi-thu', 'de-nghi', 'de-xuat'];
 let hong = 0;
 const LO_DAP_AN = /đáp án|chọn [A-D]\b|kết quả|khẳng định đúng|khẳng định sai|lời giải|hướng dẫn chấm|chấp nhận|có thể giải|giống nhau/i;   // hai phương án giống nhau thì em biết ngay cả hai đều sai
 function xuatT9(ma, de, ch, tt, hinh, n, soTN, loi, nhac) {
-  const nam = de.nam.replace('-', '–'), cuaTruong = tt.nguonBarem === 'Trường', tl = de.cau.filter(c => c.loai !== 'tn').reduce((t, c) => t + c.diem, 0);
-  if (!/^\d{4}–\d{4}$/.test(nam) || tt.truong !== de.truong || !['Trường', 'Đề xuất'].includes(tt.nguonBarem)) loi.push('tên trường, năm học hoặc nguonBarem lạ');
+  const nam = de.nam.replace('-', '–'), HSG = ma.startsWith('hsg'), cuaTruong = HSG ? tt.nguonBarem === 'Ban tổ chức' : tt.nguonBarem === 'Trường', tl = de.cau.filter(c => c.loai !== 'tn').reduce((t, c) => t + c.diem, 0);
+  if (!/^\d{4}–\d{4}$/.test(nam) || tt.truong !== de.truong || ![HSG ? 'Ban tổ chức' : 'Trường', 'Đề xuất'].includes(tt.nguonBarem)) loi.push('tên trường, năm học hoặc nguonBarem lạ');
+  if (HSG && !['trường', 'phường, xã', 'quận, huyện', 'thành phố', 'tỉnh', 'quốc gia'].includes(tt.cap)) loi.push(`cap "${tt.cap || ''}": phải là trường / phường, xã / quận, huyện / thành phố / tỉnh / quốc gia`);
+  if (!HSG && tt.loaiDe && tt.loaiDe !== 'chinh-thuc') loi.push('đề Toán 9 giữa kì, cuối kì trên web chưa có chỗ ghi loại đề này');
   console.log(`\n${ma} (${de.truong}): ${n} câu, ${soTN} câu máy chấm, tự luận ${tl} điểm`);
   [...new Set(loi)].forEach(x => console.log('  LỖI  ' + x)); [...new Set(nhac)].forEach(x => console.log('  XEM LẠI  ' + x));
   if (loi.length) { hong++; return; }
-  console.log(` ['${ma}', '${de.truong}', '${nam}', '${tt.maDe || ''}', ${n}, ${tl}, ${cuaTruong ? 1 : 0}],\n  '/de/${ma}.json',`);
+  if (HSG) console.log(` ['${ma}', '${de.truong}', '${tt.cap}', '${nam}', ${de.min}, ${n}, ${tl}, ${cuaTruong ? 1 : 0}, '${!tt.loaiDe || tt.loaiDe === 'chinh-thuc' ? '' : tt.loaiDe}'],\n  '/de/${ma}.json',`);
+  else console.log(` ['${ma}', '${de.truong}', '${nam}', '${tt.maDe || ''}', ${n}, ${tl}, ${cuaTruong ? 1 : 0}],\n  '/de/${ma}.json',`);
   if (!chep) return;
   const cau = de.cau.map((c, k) => { const g = ch.cau[k];
     // Ghi chú nhắc tới đáp án hay lời giải chỉ được hiện sau khi nộp: câu trắc nghiệm thì nối vào lời giải của câu đó, còn lại để ở ghiChuSau
@@ -69,6 +76,10 @@ for (const f of readdirSync(join(nguon, 'de')).filter(x => x.endsWith('.json') &
     }
   };
   if (!MA.test(ma) || de.id !== ma) loi.push('mã đề không khớp tên tệp');
+  if (tt.loaiDe && !LOAI.includes(tt.loaiDe)) loi.push(`loaiDe "${tt.loaiDe}": phải là ${LOAI.join(' / ')}`);
+  const cuaTr = !T9 && (!!tt.truong || (tt.loaiDe && tt.loaiDe !== 'chinh-thuc'));   // đề vào 10 của trường
+  if (cuaTr && (!tt.truong || !tt.loaiDe || tt.loaiDe === 'chinh-thuc')) loi.push('đề vào 10 của trường phải có truong và loaiDe (thi-thu, de-nghi hoặc de-xuat)');
+  if (cuaTr && !tt.ghiChuBarem && !de.ghi) loi.push('đề của trường phải có ghiChuBarem, nếu không web sẽ nói thang điểm là của Sở');
   if (tt.ghiChuBarem) de.ghi = tt.ghiChuBarem;
   if (de.ghi !== undefined && (typeof de.ghi !== 'string' || /[<>$]/.test(de.ghi))) loi.push('ghi (ghi chú thang điểm) phải là chữ thường');
   if (!Number.isInteger(de.min) || (tt.phut && tt.phut !== de.min)) loi.push(`số phút: tệp đề ${de.min}, index.json ${tt.phut}`);
@@ -108,7 +119,8 @@ for (const f of readdirSync(join(nguon, 'de')).filter(x => x.endsWith('.json') &
   console.log(`\n${ma} (${tt.tinh}): ${n} câu, ${de.min} phút, ${soTN} câu trắc nghiệm`);
   [...new Set(loi)].forEach(x => console.log('  LỖI  ' + x)); [...new Set(nhac)].forEach(x => console.log('  XEM LẠI  ' + x));
   if (loi.length) { hong++; continue; }
-  console.log(` ['${ma}','${tt.tinh}','${String(tt.nam || '').replace('-', '–')}',${de.min},${n},${!soTN ? 0 : soTN === n ? 2 : 1},${/Sở/.test(tt.nguonBarem || '') ? 1 : 0}${/không chuyên/i.test(tt.cauTruc || '') ? ",'Đề Toán không chuyên (dùng chung) của kì thi vào trường chuyên'" : ''}],\n  '/de/${ma}.json',`);
+  if (cuaTr) console.log(` ['${ma}','${tt.truong}','${String(tt.nam || '').replace('-', '–')}',${de.min},${n},${!soTN ? 0 : soTN === n ? 2 : 1},'${tt.loaiDe}'],\n  '/de/${ma}.json',`);
+  else console.log(` ['${ma}','${tt.tinh}','${String(tt.nam || '').replace('-', '–')}',${de.min},${n},${!soTN ? 0 : soTN === n ? 2 : 1},${/Sở/.test(tt.nguonBarem || '') ? 1 : 0}${/không chuyên/i.test(tt.cauTruc || '') ? ",'Đề Toán không chuyên (dùng chung) của kì thi vào trường chuyên'" : ''}],\n  '/de/${ma}.json',`);
   if (!chep) continue;
   writeFileSync(join(goc, 'de', f), JSON.stringify(de, null, 1) + "\n"); writeFileSync(join(goc, 'api/_cham', f), JSON.stringify(ch, null, 1) + "\n");
   for (const h of hinh) copyFileSync(join(nguon, 'de/hinh', h), join(goc, 'de/hinh', h));

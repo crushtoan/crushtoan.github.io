@@ -75,7 +75,7 @@ NHA.nhan = async s => {
 <script>
 /* Ngôn ngữ của web. Mặc định luôn là tiếng Việt, chỉ đổi khi em tự chọn (nút quả địa cầu), không dò theo máy. Đề thi, lời giải giữ tiếng Việt.
    Chọn tiếng khác thì mới tải ngon-ngu/dich.js và bảng dịch. Sửa tệp trong ngon-ngu/ thì tăng NGON_NGU_BAN. */
-const NGON_NGU_BAN = 8, TIENG = {vi:'Tiếng Việt', en:'English', fr:'Français', ja:'日本語', zh:'中文', ko:'한국어'};
+const NGON_NGU_BAN = 9, TIENG = {vi:'Tiếng Việt', en:'English', fr:'Français', ja:'日本語', zh:'中文', ko:'한국어'};
 const NGON_NGU = (()=>{ try{ const n = JSON.parse(localStorage.getItem('ocb_ngonNgu')); return Object.hasOwn(TIENG, n) ? n : 'vi'; }catch(e){ return 'vi'; } })();
 if(NGON_NGU!=='vi'){
   const h = document.documentElement, s = document.createElement('script');
@@ -332,6 +332,7 @@ body.exam-mode .app{padding-bottom:20px}
 .linkbtn{color:var(--pri);font-weight:700;text-decoration:underline;padding:0}
 .home-h{text-align:center;font-size:26px;margin:10px 0 14px}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cats .cat:last-child:nth-child(odd){grid-column:1/-1}
 .cat{text-align:center;display:flex;flex-direction:column;align-items:center;margin:0;padding:18px 12px}
 .cat .ct{font-weight:800;font-size:19px;display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}
 .cat .ct span{font-size:30px;line-height:1}
@@ -536,7 +537,8 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:0;left:12px;right:12p
 .pc-side [data-ins]:empty{display:none}
 .loi{grid-column:1/-1;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:0;padding:20px 16px}.loi button{padding:8px 4px}.loi .nm{font-size:15px}
 /* kỳ thi */
-.cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.cats{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.cats .cat:last-child:nth-child(odd){grid-column:auto}
 .cat{padding:26px 16px 22px}
 .pc-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
 .pc-grid2x{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -989,6 +991,19 @@ const TS10_TINH = [
 const TINH_CU = {'Tuyên Quang':'Hà Giang','Lào Cai':'Yên Bái','Thái Nguyên':'Bắc Kạn','Phú Thọ':'Vĩnh Phúc, Hòa Bình','Bắc Ninh':'Bắc Giang','Hưng Yên':'Thái Bình','Hải Phòng':'Hải Dương','Ninh Bình':'Hà Nam, Nam Định','Quảng Trị':'Quảng Bình','Quảng Ngãi':'Kon Tum','Gia Lai':'Bình Định','Khánh Hòa':'Ninh Thuận','Lâm Đồng':'Đắk Nông, Bình Thuận','Đắk Lắk':'Phú Yên','TP. Hồ Chí Minh':'Bình Dương, Bà Rịa Vũng Tàu, Sài Gòn','Đồng Nai':'Bình Phước','Tây Ninh':'Long An','Cần Thơ':'Sóc Trăng, Hậu Giang','Vĩnh Long':'Bến Tre, Trà Vinh','Đồng Tháp':'Tiền Giang','Cà Mau':'Bạc Liêu','An Giang':'Kiên Giang'};
 TS10_TINH.sort((a,b)=>a[1].replace('TP. ','').localeCompare(b[1].replace('TP. ',''),'vi') || b[2].localeCompare(a[2]))
  .forEach(([id,tinh,nam,min,n,tn,so,loai])=>EXAMS.push({id, kind:'ts10', grade:10, color:'#0369a1', title:`Tuyển sinh 10 ${tinh} chính thức năm học ${nam}`, loai, sub:`${loai||'Đề chính thức môn Toán'}, ${tn===2?'trắc nghiệm cả đề, máy chấm':tn?'trắc nghiệm máy chấm, tự luận nộp ảnh cho AI chấm':'tự luận, nộp ảnh cho AI chấm'} · ${tinh}`, tinh, coTN:!!tn, toanTN:tn===2, so:!!so, min, n, file:`/de/${id}.json`, qs:[]}));
+/* Loại đề. Thầy quy định: đề vào 10 của các trường phải ghi rõ là đề thi thử hay đề đề nghị, đề đề xuất, để HS không tưởng là đề chính thức của Sở.
+   Loại đề nằm ngay trong tên đề nên hiện ở mọi chỗ: danh sách, lúc thi, kết quả, lịch sử. Khoá là giá trị của loaiDe trong index.json của gói đề. */
+const LOAI_DE = {'thi-thu':'Đề thi thử', 'de-nghi':'Đề đề nghị', 'de-xuat':'Đề đề xuất'};
+/* Đề vào 10 của các trường, không phải đề của Sở. scripts/nhap-ts10.mjs in sẵn dòng để dán vào đây.
+   [mã, trường, năm, số phút, số câu, trắc nghiệm (0 không có, 1 một phần, 2 cả đề), loại đề] */
+const TS10_TRUONG = [
+];
+TS10_TRUONG.forEach(([id,truong,nam,min,n,tn,loaiDe])=>EXAMS.push({id, kind:'ts10', grade:10, color:'#b45309', title:`${LOAI_DE[loaiDe]} vào 10 – ${truong.replace(/ \(.*/,'')} ${nam}`, loai:'Không phải đề chính thức của Sở', loaiDe, sub:`${LOAI_DE[loaiDe]} của trường, ${tn===2?'trắc nghiệm cả đề, máy chấm':tn?'trắc nghiệm máy chấm, tự luận nộp ảnh cho AI chấm':'tự luận, nộp ảnh cho AI chấm'} · ${truong}`, coTN:!!tn, toanTN:tn===2, min, n, file:`/de/${id}.json`, qs:[]}));
+/* Đề thi học sinh giỏi: bày cả trang, HS tự chấm tự luận như đề Toán 9 (tu:1), không tốn lượt AI. Lớp lấy từ mã đề: hsg9-…
+   [mã, nơi ra đề, cấp, năm, số phút, số câu kể cả tự luận, điểm tự luận, 1 nếu thang điểm là của ban tổ chức, loại đề ('' là đề chính thức)] */
+const DE_HSG = [
+];
+DE_HSG.forEach(([id,noi,cap,nam,min,n,diemTL,so,loaiDe])=>{ const g = Number(id.match(/^hsg(\d+)-/)[1]); EXAMS.push({id, kind:'hsg', grade:g, color:'#7c3aed', title:`${loaiDe?LOAI_DE[loaiDe]+' ':''}HSG Toán ${g} – ${noi.replace(/ \(.*/,'')} ${nam}`, loai:`Cấp ${cap}`, loaiDe, sub:`${loaiDe?LOAI_DE[loaiDe]:'Đề chính thức'} thi học sinh giỏi cấp ${cap} · ${noi}`, min, n, bo:'ct', tu:1, coTN:diemTL<10, diemTL, so:!!so, file:`/de/${id}.json`, qs:[]}); });
 /* SO_TL: số câu tự luận của từng đề, {số câu: các mã đề}. Do scripts/dem-cau.mjs --ghi viết ra, đừng sửa tay. */
 const SO_TL = {};
 Object.entries({
@@ -1035,7 +1050,7 @@ Object.entries({
 const soTL = e => e.tuLuan ? e.tuLuan.length : SO_TL[e.id] || 0;
 const soTN = e => e.tu || e.kind==='ts10' ? e.n - soTL(e) : e.qs.length || e.n;   // đề Toán 9 và vào 10 khai n là tổng số câu, đề khác khai số câu máy chấm
 const chuCau = e => { const a = soTN(e), b = soTL(e); return !b ? `${a} câu${e.diemTL?' TN + tự luận':''}` : !a ? `${b} câu tự luận` : `${a+b} câu (${a} câu TN + ${b} câu TL)`; };
-const KIND = {gk:'Giữa kì', ck:'Cuối kì', qg:'THPT QG', tsa:'TSA', vact:'V-ACT', hsa:'HSA', ts10:'Vào 10'};
+const KIND = {gk:'Giữa kì', ck:'Cuối kì', qg:'THPT QG', tsa:'TSA', vact:'V-ACT', hsa:'HSA', ts10:'Vào 10', hsg:'HSG'};
 const tronCau = e => ['tsa','vact','hsa'].includes(e.kind);   // mỗi câu 1 điểm, không chia Phần I, II, III
 const PART = {mc:'Phần I · Trắc nghiệm nhiều lựa chọn', tf:'Phần II · Trắc nghiệm đúng sai', sa:'Phần III · Trả lời ngắn'};
 const PARTTSA = {mc:'Chọn một đáp án đúng', ms:'Chọn tất cả các đáp án đúng', tf:'Chọn Đúng hoặc Sai cho mỗi ý', dd:'Kéo thả vào chỗ trống', sa:'Điền đáp số'};
@@ -1342,6 +1357,11 @@ const DANG_TOAN = {
 const dgnl = (k,t,s,co) => ({k, t, s, dang:DANG_TOAN[k], tl:[
   {t:'Đề luyện', o:1, items:[...Array.from({length:co},(_,i)=>({exam:(k==='hsa'?'hsa-de':k)+(i+1)})),...deTuan(k)]},
   {t:'Đề dạng mới', s:'Nhiều kiểu câu ít gặp ở các đề khác', items:[{exam:k+'-dm-1'}]}]});
+const mucDe = (t,s,ds) => ({t, s, items:ds.map(x=>({exam:x[0]})), loc:true});
+const nhomTruong = [mucDe('Đề thi thử các trường','Các trường tự ra để học sinh thi thử, không phải đề chính thức của Sở',TS10_TRUONG.filter(x=>x[6]==='thi-thu')),
+  mucDe('Đề đề nghị, đề xuất','Các trường đề nghị hoặc đề xuất, không phải đề chính thức của Sở',TS10_TRUONG.filter(x=>x[6]!=='thi-thu'))].filter(s=>s.items.length);   // chưa có đề thì chưa hiện
+// Thi HSG: chia theo lớp. Chưa có đề nào thì vẫn bày sẵn Toán 9; lớp khác có đề mới hiện
+const hsgLop = () => [9,10,11,12].map(g=>({...mucDe('Toán '+g,'Đề thi học sinh giỏi các cấp',DE_HSG.filter(x=>x[0].startsWith(`hsg${g}-`))), g})).filter(s=>s.g===9 || s.items.length).map(s=>s.items.length ? s : {...s, loc:false, items:[{t:'Chưa có đề'}]});
 const CATS = [
  {k:'thpt', icon:'🎓', t:'Thi THPT', s:'Luyện đề thi tốt nghiệp THPT', thi:[{
    ct:[{t:'Đề thi chính thức', s:'Đề tốt nghiệp THPT các năm trước', items:[{exam:'tn2026-l2'},{exam:'tn2026'},{exam:'tn2025'},{t:'Đề minh họa của Bộ', m:'90 phút'}]}],
@@ -1356,9 +1376,10 @@ const CATS = [
  {k:'ts10', icon:'💡', t:'Tuyển sinh 10', s:'Luyện đề tuyển sinh lớp 10', thi:[{
    ct:[{t:'Đà Nẵng', s:'Em lấy giấy ra trình bày tự luận như thi thật, rồi chụp ảnh lại nộp cho hệ thống chấm tự động nhé', items:[{exam:'ts10-dn-2627'},{exam:'ts10-dn-2526'}]},
      {t:'Các tỉnh, thành phố khác', s:'Đề chính thức các Sở đã thi. Em chọn năm học rồi chọn tỉnh', items:TS10_TINH.map(x=>({exam:x[0]})), tinh:true}],
-   tl:[{t:'Trường chuyên', s:'Toán chung và Toán chuyên', items:[{t:'Đề luyện vào lớp 10 chuyên số 1'}]},
+   tl:[...nhomTruong, {t:'Trường chuyên', s:'Toán chung và Toán chuyên', items:[{t:'Đề luyện vào lớp 10 chuyên số 1'}]},
      {t:'Đề chung theo cấu trúc mới', s:'Dùng được cho hầu hết các tỉnh', items:[{t:'Đề luyện tuyển sinh 10 số 1'}]}]
  }]},
+ {k:'hsg', icon:'🏆', t:'Thi HSG', s:'Luyện đề thi học sinh giỏi', subs:hsgLop()},
  {k:'kt', icon:'📖', t:'Kiểm tra', s:'Kiểm tra định kỳ Toán 9 • 10 • 11 • 12'}
 ];
 /* Kiểm tra định kỳ: Lớp → Học kì → Giữa kì / Cuối kì. Cuối kì chia tiếp thành 2 mục; Giữa kì có đề chính thức thì cũng có mục riêng.
@@ -1372,7 +1393,7 @@ const mucKy = (g,p) => { const ds = deKy(g,p), it = l => l.length ? l.map(e=>({e
 const catCha = k => k && k.includes('/') ? k.slice(0,k.lastIndexOf('/')) : null;   // lùi một cấp thư mục: 'kt/10/ck1' → 'kt/10'
 let homeCat = null;   // 'thpt', 'thpt/ct', 'dgnl/hsa', 'dgnl/hsa/tl', 'kt', 'kt/10', 'kt/10/ck1'…
 // Địa chỉ từng mục: [chữ sau /?muc=, màn hình, thư mục đề]. Đã gửi link cho học sinh thì đừng đổi chữ. Thêm mục vào CATS thì thêm một dòng.
-const MUC = [['ky-thi','exams',null], ['thpt','exams','thpt'], ['danh-gia-nang-luc','exams','dgnl'], ['tuyen-sinh-10','exams','ts10'], ['kiem-tra','exams','kt'],
+const MUC = [['ky-thi','exams',null], ['thpt','exams','thpt'], ['danh-gia-nang-luc','exams','dgnl'], ['tuyen-sinh-10','exams','ts10'], ['thi-hsg','exams','hsg'], ['kiem-tra','exams','kt'],
   ...[['thpt','thpt'],['danh-gia-nang-luc','dgnl'],['tuyen-sinh-10','ts10']].flatMap(([m,k])=>{ const c = CATS.find(x=>x.k===k);
 return [...c.thi.flatMap(x=>{ const t = x.k?'/'+x.k:''; return [...(t?[[m+t,'exams',k+t]]:[]), ...(x.dang?[[`${m}${t}/dang-toan`,'exams',`${k}${t}/dt`]]:[]), [`${m}${t}/chinh-thuc`,'exams',`${k}${t}/${x.dang?'dt':'ct'}`], [`${m}${t}/tu-luyen`,'exams',`${k}${t}/tl`]]; }), ...(c.them||[]).map(x=>[`${m}/${x.k}`,'exams',`${k}/${x.k}`])]; }),
   ...[9,10,11,12].flatMap(g=>[[`kiem-tra/toan-${g}`,'exams',`kt/${g}`], ...KY.map(p=>[`kiem-tra/toan-${g}/${p.kind==='gk'?'giua':'cuoi'}-ki-${p.ki}`,'exams',`kt/${g}/${p.k}`])]),
@@ -1607,7 +1628,7 @@ function structBar(e){
 function renderExams(){
   diaChi();
   const cat = homeCat && CATS.find(c=>c.k===homeCat.split('/')[0]);
-  if(cat){ cat.k==='kt' ? renderKT(cat) : renderThi(cat); return; }
+  if(cat){ cat.k==='kt' ? renderKT(cat) : cat.subs ? renderCat(cat, cat.k) : renderThi(cat); return; }
   const done = []; const seen = new Set();
   history.forEach(h=>{ if(!seen.has(h.id)){ seen.add(h.id); done.push(h); } });
   $('#v-exams').innerHTML = `
@@ -2416,7 +2437,7 @@ function moTu(e, h){
   ${co||!e.coTN?'':'<div class="card"><p class="small muted" style="margin:0">Web không còn giữ các câu trắc nghiệm em đã chọn ở bài này nên bên dưới chỉ có đáp án.</p></div>'}
   ${e.cau.map((c,k)=>laTN(c)?tn(c,k):'').join('')}
   <div class="card" id="tuluan"><h2>Phần tự luận (${diemTL(e)} điểm)</h2>
-    <p class="small muted" style="margin:0 0 4px">Em mở lời giải từng câu, so với bài trên giấy rồi tích những bước làm đúng. Làm cách khác mà đúng thì vẫn tích bước tương ứng. ${e.so?'Điểm từng bước theo hướng dẫn chấm của trường.':'Điểm từng bước do web đề xuất, không phải hướng dẫn chấm của trường.'}</p>
+    <p class="small muted" style="margin:0 0 4px">Em mở lời giải từng câu, so với bài trên giấy rồi tích những bước làm đúng. Làm cách khác mà đúng thì vẫn tích bước tương ứng. ${e.so?`Điểm từng bước theo hướng dẫn chấm của ${e.kind==='hsg'?'ban tổ chức':'trường'}.`:`Điểm từng bước do web đề xuất, không phải hướng dẫn chấm của ${e.kind==='hsg'?'ban tổ chức':'trường'}.`}</p>
     ${e.tuLuan.map(tl).join('')}
     <div class="tltong" role="status"><span>Điểm tự luận em tự chấm</span><b id="tlTong"></b></div><div id="tlCuoi"></div><p class="meta" style="margin:8px 0 0">${user?'Điểm tự chấm lưu vào tài khoản của em, thầy Hoàng xem được.':sb?'Điểm tự chấm lưu trên máy này và gửi cho thầy Hoàng, không kèm tên.':'Điểm tự chấm lưu trên máy này.'} Muốn chấm tiếp hoặc xem lại sau, em vào Kỳ thi, mục Đề thi em đã làm.</p></div>
   ${theBao(e)}<div class="exfoot"><button class="btn plain" data-go="exams">Về Kỳ thi</button></div></div>`;
