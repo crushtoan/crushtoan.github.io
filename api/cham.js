@@ -59,7 +59,7 @@ THANG ĐIỂM (${cham.buoc.length} bước)
 ${cham.buoc.map((b, k) => `Bước ${k + 1} (${tenY(b.y)}, tối đa ${so(b.d)}):\n${chuTron(b.nd)}`).join('\n')}
 
 LƯU Ý CỦA NGƯỜI RA THANG ĐIỂM
-${chuTron(cham.luuY)}
+${chuTron(cham.luuY || []) || 'Không có.'}
 
 CÁCH LÀM VIỆC
 1. Đọc ảnh và chép lại ĐÚNG những gì học sinh viết, kể cả chỗ sai. Không sửa hộ, không thêm bước học sinh không viết. Chỗ không đọc được ghi [không rõ].
