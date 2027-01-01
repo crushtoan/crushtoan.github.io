@@ -12,7 +12,7 @@ Trong thư mục này có:
 | `de/tsa-1.json` … `de/tsa-5.json` | 5 đề luyện TSA, chỉ tải khi học sinh bấm Làm bài |
 | `de/vact-1.json` … `de/vact-6.json` | 6 đề luyện V-ACT (phần Toán học), chỉ tải khi học sinh bấm Làm bài |
 | `de/hsa-1.json` … `de/hsa-5.json` | 5 đề luyện HSA (Toán học và xử lí số liệu), chỉ tải khi học sinh bấm Làm bài |
-| `de/ck1-10-de1.json`, `de/ck1-11-de1.json` | Đề luyện cuối kì 1 tự soạn đủ cấu trúc, có tự luận (Kiểm tra → Toán 10, 11 → Cuối kì 1 → Bộ đề phủ dạng thi) |
+| `de/ck1-10-de1.json`, `de/ck1-11-de1.json`, `de/ck1-12-de1.json` | Đề luyện cuối kì 1 tự soạn đủ cấu trúc, có tự luận (Kiểm tra → Toán 10, 11, 12 → Cuối kì 1 → Bộ đề phủ dạng thi) |
 | `de/ct10-…json`, `de/ct11-…json`, `de/ct12-…json` | 52 đề cuối kì 1 chính thức của các trường, thêm 2 mã đề luyện thêm (Kiểm tra → Toán 10, 11, 12 → Cuối kì 1 → Các đề thi chính thức) |
 | `de/gk2-10-…json`, `de/gk2-11-…json`, `de/gk2-12-…json` | 18 đề giữa kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Giữa kì 2 → Các đề thi chính thức) |
 | `de/ck2-10-…json`, `de/ck2-11-…json`, `de/ck2-12-…json` | 26 đề cuối kì 2 chính thức của các trường, sửa giống đề cuối kì 1 (Kiểm tra → Toán 10, 11, 12 → Cuối kì 2 → Các đề thi chính thức) |
