@@ -8,8 +8,8 @@ const LOI = {'Math ERROR':'Lỗi phép tính','Syntax ERROR':'Lỗi cú pháp','
 
 /* ---------- Bộ nhớ ----------
    nx: nhập/xuất 1..4 · don: đơn vị góc · so: dạng số · hon: kết quả hỗn số · tan: cột tần số · kph: nghiệm phức · mg: có g(x) · th: số tuần hoàn · tuDong: tự đóng ngoặc */
-const datGoc = () => ({nx:1, don:'D', so:['Norm',1], kt:false, hon:false, cuc:false, tan:false, kph:true, mg:true, th:true, phay:'.', cach:false, tuDong:false, tat:true});
-const goc = () => ({...datGoc(), sang:0, che:'tinh', phu:'', co:10, bien:{}, mt:{}, tap:{}, ans:O, preans:O, su:[], ben:{}, o:1});
+const datGoc = () => ({nx:1, don:'D', so:['Norm',1], kt:false, hon:false, cuc:false, tan:false, kph:true, mg:true, th:true, phay:'.', cach:false, tuDong:false});
+const goc = () => ({...datGoc(), sang:0, che:'tinh', phu:'', co:10, bien:{}, mt:{}, tap:{}, ans:O, preans:O, su:[], o:1});
 let m = goc();
 const nhom = (b,f) => Object.fromEntries(Object.entries(b||{}).map(([k,v])=>[k,f(v)])), catKq = k => k && {...k, v:k.v && !k.v.cap && !k.v.chu ? L.cat(k.v) : undefined, h:k.h || (k.v && (k.v.cap||k.v.chu) ? viet(k.v) : undefined), he:k.he===undefined ? undefined : String(k.he)}, layKq = k => k && {...k, v:k.v ? L.lay(k.v) : undefined, he:k.he===undefined ? undefined : BigInt(k.he)};
 try{ const o = JSON.parse(localStorage.getItem(KHO)); if(o) m = {...m, ...o, bien:nhom(o.bien,L.lay), mt:nhom(o.mt,L.lay), tap:nhom(o.tap,t=>({k:t.k, v:t.v.map(L.lay)})), ans:L.lay(o.ans), preans:L.lay(o.preans), su:o.su.map(s=>({row:s.row, kq:layKq(s.kq)}))}; }catch(e){ m = goc(); }
@@ -86,7 +86,7 @@ function ve(r, tro){   // tro: có vẽ con trỏ không
    man.k: 'go' gõ và ra kết quả · 'ds' danh sách chọn · 'hoi' hỏi một số · 'menu' · 'tin' dòng chữ · 'loi' · 'calc' hỏi giá trị biến · 'fx' gõ f(x)
    'o' bảng ô số (hệ, đa thức, ma trận…) · 'h' nhập theo dòng · 'c' chọn đối tượng · 'b' bảng dữ liệu · 'r' lần lượt từng kết quả · 's' bảng số đặc trưng · 'x' kết quả một màn hình · 'tat' */
 let man = {k:'go'}, kq = null;     // kq: {v, kieu} | {h} | {he} sau khi bấm =
-let S = false, A = false, cho = null, el = null, suI = -1, phan = null, ghi = null;   // cho: đang chờ chọn biến (STO) · phan: các phép nối bằng dấu : · ghi: đang ghi phím bên
+let S = false, A = false, cho = null, el = null, suI = -1, phan = null;   // cho: đang chờ chọn biến (STO) · phan: các phép nối bằng dấu :
 const NHAN = 'ABCDEF';
 const nhanSo = i => i<9 ? String(i+1) : NHAN[i-9] || ['M','x'][i-15];
 const dauDong = () => m.che==='sh' ? ({fact:['FACT:'],gcd:['GCD('],lcm:['LCM(']})[m.phu]||[] : [];
@@ -304,7 +304,7 @@ function caiDat(){
     muc(['Nhập/Xuất','Đơn vị góc','Định dạng số','Ký hiệu kthuật'], i=>[con('',['Stn vào/ra','Stn vào/Stp ra','Dòng vào/ra','Dòng vào/Stp ra'],j=>{ m.nx = j+1; }),con('',['Độ','Rađian','Grad'],j=>{ m.don = 'DRG'[j]; }),()=>so_(),bat('BẬT ký hiệu kth?','kt')][i]()),
     muc(['Kết quả phân số','Số phức','Thống kê','Ptrình/HệPtrình'], i=>[con('',['ab/c','d/c'],j=>{ m.hon = j===0; }),con('',['a+b<i>i</i>','r∠<i>θ</i>'],j=>{ m.cuc = j===1; }),bat('BẬT tần số?','tan'),bat('BẬT kquả số phức?','kph')][i]()),
     muc(['Bảng giá trị','Số tphân thoàn','Dấu thập phân','Dấu cách 3 chsố'], i=>[con('',['f(x)','f(x),g(x)'],j=>{ m.mg = j===1; }),bat('BẬT số tp thoàn?','th'),con('',['Chấm','Phẩy'],j=>{ m.phay = '.,'[j]; }),bat('BẬT dcách 3 chsố?','cach')][i]()),
-    muc(['Sáng/tối Mhình','Đóng ngoặc','Phím tắt'], i=>[()=>{ man = {k:'sang'}; },bat('','tuDong',['Sử dụng','Không sử dụng']),bat('','tat',['Sử dụng','Không sử dụng'])][i]())], {rieng:1});
+    muc(['Sáng/tối Mhình','Đóng ngoặc'], i=>[()=>{ man = {k:'sang'}; },bat('','tuDong',['Sử dụng','Không sử dụng'])][i]())], {rieng:1});
 }
 const HANG = [['Hằng số chung',[['h','6.62607004E-34'],['hg','1.0545718E-34'],['c0','299792458'],['e0','8.854187817E-12'],['mu0','1.2566370614E-6'],['Z0','376.730313461'],['G','6.67408E-11'],['lp','1.616229E-35'],['tp','5.39116E-44']]],
  ['Hằng số điện từ',[['muN','5.050783699E-27'],['muB','9.274009994E-24'],['e','1.6021766208E-19'],['phi0','2.067833831E-15'],['G0','7.748091731E-5'],['KJ','483597.8525E9'],['RK','25812.8074555']]],
@@ -317,11 +317,67 @@ const DOI = [['Độ dài',haiChieu([['in','cm','2.54'],['ft','m','0.3048'],['yd
 const nhoHTML = t => (HS[t]||t);
 function hangSo(){ truocOptn = man; const f = i => ds('', [muc(HANG[i][1].map(h=>nhoHTML(h[0])), j=>{ const h = HANG[i][1][j]; chenOptn(`hs:${h[0]}:${h[1]}`)(); })], {cot:3, nho:1, lui:()=>{ man = truocOptn; hangSo(); }}); ds('', [muc(HANG.slice(0,4).map(h=>h[0]),f),muc(HANG.slice(4).map(h=>h[0]),i=>f(i+4),4)]); }
 function doiDonVi(){ truocOptn = man; const f = i => ds('', [muc(DOI[i][1].map(d=>d[0].replace('▸','<i class="mt3">▸</i>')), j=>{ const d = DOI[i][1][j]; chenOptn(`dv:${d.join(':')}`)(); })], {cot:2, nho:1, lui:()=>{ man = truocOptn; doiDonVi(); }}); ds('', [0,4,8].map(k=>muc(DOI.slice(k,k+4).map(d=>d[0]),i=>f(i+k),k))); }
-function xoaHet(){ const n = man; ds('Cài đặt lại?', [muc(['Thiết lập dliệu','Bộ nhớ','Khởi tạo tất cả'], (i,t)=>{ man = {k:'tin', h:`<div> Đgý cài đặt lại?</div><div>${t}</div><div>[=]   :Có</div><div>[AC]  :Hủy</div>`, co(){ if(i!==1){ m = {...m, ...datGoc()}; } if(i){ m.bien = {}; m.ans = m.preans = O; m.mt = {}; m.tap = {}; m.ben = {}; m.su = []; dl = {mot:[],hai:[],nhom:{A:[],B:[]}}; MO.f = MO.g = MO.pv = null; luuDl(); } if(i!==1) m.che = 'tinh'; luu(); MO[m.che](); }, khong(){ man = n; if(!coGo()) MO[m.che](); }}; })]); }
-function phimBen(){
-  if(ghi){ const g = ghi; ghi = null; if(!ed.row.length) return; m.ben[g] = chep(ed.row); luu(); const r = man; man = {k:'tin', giua:1, h:`Lưu vào N. ${g==='t'?'Trái':'Phải'}`, co(){ man = r; }, khong(){ man = r; }}; const x = man; setTimeout(()=>{ if(man===x){ man = r; veMan(); } },1200); return; }
-  const n = man; ds('', [muc(['Nút bên trái','Nút bên phải'], i=>{ man = n; veGo(); ghi = 'tp'[i]; })]);
+function xoaHet(){ const n = man; ds('Cài đặt lại?', [muc(['Thiết lập dliệu','Bộ nhớ','Khởi tạo tất cả'], (i,t)=>{ man = {k:'tin', h:`<div> Đgý cài đặt lại?</div><div>${t}</div><div>[=]   :Có</div><div>[AC]  :Hủy</div>`, co(){ if(i!==1){ m = {...m, ...datGoc()}; } if(i){ m.bien = {}; m.ans = m.preans = O; m.mt = {}; m.tap = {}; m.su = []; dl = {mot:[],hai:[],nhom:{A:[],B:[]}}; MO.f = MO.g = MO.pv = null; luuDl(); } if(i!==1) m.che = 'tinh'; luu(); MO[m.che](); }, khong(){ man = n; if(!coGo()) MO[m.che](); }}; })]); }
+/* Hướng dẫn trong máy (SHIFT 5). Mỗi mục: [tên, các phím mở thẳng tới mục này, từng dòng]. Phím kèm SHIFT ghi s:, kèm ALPHA ghi a:. Trong dòng, {CALC} vẽ thành một phím. Mỗi mục vừa 5 dòng màn hình. */
+const LOP = 'Lớp Toán cấp 3 Thầy Minh Hoàng - K249/83/14 Hà Huy Tập Đà Nẵng - 0777999669';
+const X_ = '<i>x</i>', mu_ = t => `<sup>${t}</sup>`;
+const HDAN = [
+ ['Cơ bản',[
+  ['Cách xem hướng dẫn','',['{▼} {▲} xem từng mục. {◀} {▶} sang nhóm khác.','Bấm một phím bất kì, như {CALC} hay {SHIFT} {CALC}, để xem phím đó làm gì.','{AC} để thoát.']],
+  ['MENU, SETUP, OPTN','menu optn s:menu',['{MENU} chọn loại toán: 5 vectơ, 6 thống kê, 8 bảng, 9 phương trình.','{SHIFT} {MENU} cài đặt máy.','{OPTN} các phép tính riêng của loại toán đó.']],
+  ['Phân số, căn, luỹ thừa','ps can lt bp s:ps s:can s:lt s:bp a:can trai phai',['{▼} xuống mẫu, {▶} ra khỏi khung.',`{SHIFT} {√} căn bậc 3, {SHIFT} {${X_}${mu_('■')}} căn bậc n.`,'Gõ nhầm chỗ thì {◀} {▶} đưa con trỏ về sửa.']],
+  ['Đổi phân số, số thập phân','sd s:sd bang s:bang',['Có kết quả rồi bấm {S⇔D}.','Đổi ra hỗn số: {SHIFT} {S⇔D}.','Ví dụ 7/3 đổi được 2.(3), 2.333333333 và 2⌟1⌟3.']],
+  ['Số âm, 10 mũ, π, e','neg mu10 tru s:mu10 a:mu10 s:log',['{(−)} là dấu âm, {−} là phép trừ.',`{×10${mu_('x')}} gõ nhanh: 2 {×10${mu_('x')}} 6 là 2 triệu.`,`{SHIFT} {×10${mu_('x')}} ra π, {ALPHA} {×10${mu_('x')}} ra e.`]],
+  ['Trị tuyệt đối','s:mo',['{SHIFT} {(} rồi gõ biểu thức bên trong.','Ví dụ |−3| = 3.']],
+  ['sin, cos, tan và tìm góc','sin cos tan s:sin s:cos s:tan',['Tìm góc: {SHIFT} {sin}. Ví dụ sin⁻¹(0.5) = 30.',`cot ${X_} bấm là 1 ÷ tan ${X_}.`,'Trước khi bấm, xem màn hình ghi D (độ) hay R (rađian).']],
+  ['Đổi độ, rađian','a:sin a:cos a:tan',['{SHIFT} {MENU} {2}, chọn {1} độ hoặc {2} rađian.','Đề cho góc có π thì để rađian. Đề cho 30°, 45° thì để độ.']],
+  ['Độ, phút, giây','dms',['Gõ 30 {° ’ ”} 15 {° ’ ”} là 30°15’.','Có kết quả, bấm {° ’ ”} để đổi qua lại: 30°15’ = 30.25.']],
+  ['Lôgarit','log ln s:neg s:ln',['{log■□}: gõ cơ số, {▶}, gõ số. Ví dụ log₂8 = 3.','{SHIFT} {(−)} là log cơ số 10.',`{ln} là cơ số e. {SHIFT} {ln} ra e${mu_('x')}.`]],
+  ['Lưu số vào A, B, C','sto s:sto a:neg a:dms a:inv a:mo a:dong a:sd mo dong',['Có kết quả, bấm {STO} rồi phím có chữ. Ví dụ {STO} {(−)} là lưu vào A.','Gọi ra: {ALPHA} {(−)}.','Xem các số đã lưu: {SHIFT} {STO}.']],
+  ['Cộng dồn với M+','mc s:mc a:mc cong',['{M+} cộng kết quả vào ô M.','{SHIFT} {M+} trừ bớt khỏi ô M.','Gọi ra: {ALPHA} {M+}.']],
+  ['Phần trăm, lãi kép','s:ans nhan',['Dấu % là {SHIFT} {Ans}.',`Gửi 2 triệu, lãi 6% một năm, 5 năm: 2000000×(1+6%)${mu_('5')} = 2676451.155.`]],
+  ['Làm tròn số thập phân','s:0 cham',['{SHIFT} {MENU} {3} {1} rồi bấm số chữ số cần giữ, ví dụ {2}.','Kết quả còn là phân số thì bấm {S⇔D} đến khi ra 0.33.','Về như cũ: {SHIFT} {MENU} {3} {3} {1}.']],
+  ['Xoá, lấy lại, tắt máy','del ac s:del a:del s:ac s:9',['{DEL} xoá một chỗ, {ALPHA} {DEL} lấy lại. {AC} xoá cả dòng.','Đưa máy về như mới: {SHIFT} {9} {3} {=}.','{SHIFT} {AC} tắt máy, {ON} mở lại.']]]],
+ ['Phương trình',[
+  ['CALC: thay số vào hàm','calc x',[`Gõ hàm theo ${X_}, bấm {CALC}.`,'Nhập số, {=} để nhận, {=} lần nữa để ra kết quả.','Bấm tiếp {CALC} để thay số khác.']],
+  ['Thử đáp án bằng CALC','',['Phương trình: chuyển hết về một vế, {CALC} từng đáp án. Ra 0 là nghiệm.',`Tập xác định: máy báo Lỗi phép tính thì ${X_} đó không thuộc tập xác định.`]],
+  ['Hàm số chẵn hay lẻ','',[`{CALC} với ${X_} = 5 rồi ${X_} = −5.`,'Hai kết quả bằng nhau: chẵn.','Hai kết quả đối nhau: lẻ.','Cách này để dò trắc nghiệm, tự luận em vẫn phải chứng minh.']],
+  ['SOLVE: dò nghiệm','s:calc a:calc',['Gõ phương trình, dấu = là {ALPHA} {CALC}.','{SHIFT} {CALC}, nhập số dự đoán, {=} {=}.','Mỗi lần ra một nghiệm. Đổi số dự đoán để dò nghiệm khác.']],
+  ['Phương trình bậc 2, 3, 4','9',['{MENU} {9} {2}, bấm số bậc.','Nhập từng hệ số rồi {=}, thiếu thì nhập 0.','{=} để xem nghiệm tiếp theo.','Nghiệm có i không phải nghiệm thực.']],
+  ['Hệ phương trình','',['{MENU} {9} {1}, bấm số ẩn 2, 3 hoặc 4.','Viết hệ về dạng ax + by = c rồi nhập từng hệ số, mỗi số một lần {=}.','{=} để xem ẩn tiếp theo.']],
+  ['Bất phương trình','',['{MENU} {(−)}, bấm số bậc, chọn dấu.','Nhập từng hệ số rồi {=} {=}.',`Máy luôn để ẩn là ${X_}. Đề hỏi m thì em viết lại thành m.`]]]],
+ ['Hàm số',[
+  ['Giới hạn khi x ra vô cực','',[`+∞: {CALC} ${X_} = 10${mu_('10')}. −∞: {CALC} ${X_} = −10${mu_('10')}.`,'Ra 1.999999 hiểu là 2.',`Số nhân 10${mu_('−9')} hiểu là 0, số nhân 10${mu_('9')} hiểu là vô cực.`]],
+  ['Giới hạn tại một điểm','',[`Tới 1⁺: {CALC} 1+0.001. Tới 1⁻: {CALC} 1−0.001.`,'Ra số rất lớn là +∞, số rất âm là −∞.',`(2${X_}−3)/(${X_}−1) tới 1⁺ ra −998, tức là −∞.`]],
+  ['Tìm tiệm cận','',[`Ngang: giới hạn khi ${X_} ra vô cực.`,`Đứng: cho mẫu bằng 0, tính giới hạn tại ${X_} đó.`,`Xiên y = a${X_}+b: a là giới hạn của f(${X_})/${X_}, b là giới hạn của f(${X_})−a${X_}.`]],
+  ['Đạo hàm tại một điểm','s:tp',[`{SHIFT} {∫}, gõ hàm, {▶}, nhập ${X_}.`,`Ví dụ ${X_}³ tại ${X_} = 2 ra 12.`,'Thử đáp án: lấy đạo hàm trừ đáp án tại cùng một điểm, ra 0 là đúng. Nên thử 2 điểm.']],
+  ['Tích phân','tp',['{∫}, gõ hàm, {▶} cận dưới, {▶} cận trên, {=}.','Thử đáp án: lấy tích phân trừ từng đáp án, ra 0 là đúng.','Có sin, cos thì đổi sang rađian trước.']],
+  ['Bảng giá trị (TABLE)','8',[`{MENU} {8}, nhập f(${X_}) {=}, bỏ trống g(${X_}) {=}.`,'Nhập số đầu, số cuối, bước nhảy.','Bước nhảy lấy (cuối − đầu) ÷ 20, muốn kĩ hơn thì chia 44.',`Tắt g(${X_}): {SHIFT} {MENU} {▼} {▼} {1} {1}.`]],
+  ['Tìm max, min bằng bảng','',['Lập bảng trên đoạn đề cho, dò cột f(x).','Số lớn nhất gần với max, nhỏ nhất gần với min.','f(x) tăng rồi giảm là có cực đại, giảm rồi tăng là có cực tiểu.']],
+  ['Đường qua 2 điểm cực trị','eng s:eng a:eng',['Hàm bậc 3: {MENU} {2}, gõ y − y’·y” ÷ (18a).',`{CALC}, nhập ${X_} = i (phím {ENG}), {=} {=}.`,`Thay i bằng ${X_}. Ví dụ ra 2−2i thì đường thẳng là y = 2 − 2${X_}.`]]]],
+ ['Dãy số, xác suất',[
+  ['Tính tổng, tích dãy số','s:x a:x',[`{SHIFT} {${X_}}, gõ số hạng theo ${X_}, {▶} số đầu, {▶} số cuối.`,'Ví dụ 1+2+…+100 = 5050.',`{ALPHA} {${X_}} là tính tích.`]],
+  ['Dãy cho bằng hệ thức','ans a:ans',['{Ans} là kết quả vừa tính.','Ví dụ u₁ = 1, số sau bằng 2 lần số trước cộng 1: 1 {=}, 2 {Ans} {+} 1 {=} {=} {=}','Ra lần lượt 3, 7, 15.']],
+  ['Giai thừa, tổ hợp','s:inv s:chia s:nhan inv',[`Giai thừa: 5 {SHIFT} {${X_}${mu_('−1')}} = 120.`,'Tổ hợp: 5 {SHIFT} {÷} 2 = 10.','Chỉnh hợp: 5 {SHIFT} {×} 2 = 20.','Số lớn bấm trước, số bé bấm sau.']],
+  ['Chia dư, ƯCLN, BCNN','a:ps a:nhan a:chia s:dms chia s:dong',['Chia dư: 17 {ALPHA} {■/□} 5 ra 3 dư 2.','ƯCLN: {ALPHA} {×}, BCNN: {ALPHA} {÷}. Dấu phẩy là {SHIFT} {)}.','Phân tích ra thừa số: có kết quả, bấm {SHIFT} {° ’ ”}.']],
+  ['Thống kê','6',['Bật cột tần số: {SHIFT} {MENU} {▼} {3} {1}.','{MENU} {6} {1}, nhập số, mỗi số một lần {=}. Xong bấm {AC} {OPTN} {2}.','<span class="ng">x</span> trung bình, σ² phương sai, σ độ lệch chuẩn. {▼} xem trung vị, Q₁, Q₃.']],
+  ['Mẫu số liệu ghép nhóm','',['Bật cột tần số: {SHIFT} {MENU} {▼} {3} {1}.','{MENU} {6} {3} {1}, nhập số đầu, độ rộng, số nhóm, {=}.','{▶} {▶} sang cột tần số để nhập, xong bấm {AC} {OPTN} {2}.']],
+  ['Tập hợp (lớp 10)','7',['{MENU} {7} {1}, chọn kiểu rồi nhập tập A.','Nhập tập B: {OPTN} {1} {2}.','{SHIFT} {OPTN} để lấy giao, hợp, hiệu.']],
+  ['Hằng số, đổi đơn vị','s:7 s:8',['{SHIFT} {7} hằng số Vật lí, Hoá học.','{SHIFT} {8} đổi đơn vị, ví dụ km/h sang m/s.']]]],
+ ['Hình học',[
+  ['Nhập vectơ','5',['{MENU} {5} {1}, bấm {2} (Oxy) hoặc {3} (Oxyz), nhập toạ độ VtơA.','{AC} {OPTN} {1} {2} để nhập tiếp VtơB.','Gọi ra: {OPTN} {3} là VtơA, {OPTN} {4} là VtơB.']],
+  ['Tích vô hướng, có hướng','',['Tích có hướng: VtơA {×} VtơB.','Tích vô hướng: VtơA {OPTN} {▼} {8} VtơB.','Hai phép này khác nhau, em đừng bấm nhầm.']],
+  ['Góc giữa hai vectơ','',['{OPTN} {▼} {9} VtơA {SHIFT} {)} VtơB {)} {=}.','Ví dụ (1;−2;1) và (−2;1;1) ra 120°.','Đáp án có π thì đổi sang rađian trước.']],
+  ['Điểm, đường, mặt phẳng','s:optn',['{MENU} {sin}, nhập điểm, đường thẳng, mặt phẳng.','Xong bấm {AC} {SHIFT} {OPTN}: 2 tương giao, 3 khoảng cách.','Trong bảng chọn, {▶} để đổi hình.']]]]];
+const HD_ = HDAN.flatMap(([n,l],g)=>l.map(([t,p,d],i)=>({n,g,t,p:p.split(' '),d,so:`${i+1}/${l.length}`})));
+function moHD(){ man = {k:'hd', i:0, ve:man}; }
+function bamHD(k,s,a){ const n = HD_.length, x = HD_[man.i];
+  if(k==='ac' || k==='on' || s && k==='5'){ man = man.ve; return; }
+  if(!s && !a && (k==='xuong' || k==='len')){ man.i = (man.i+(k==='len'?n-1:1))%n; return; }
+  if(!s && !a && (k==='phai' || k==='trai')){ const g = (x.g+(k==='trai'?HDAN.length-1:1))%HDAN.length; man.i = HD_.findIndex(y=>y.g===g); return; }
+  const tim = t => HD_.findIndex(y=>y.p.includes(t)); let i = tim((s?'s:':a?'a:':'')+k); if(i<0) i = tim(k); if(i>=0) man.i = i;
 }
+const veHD = () => { const x = HD_[man.i]; return `<div class="hdt"><b>${x.t}</b><span>${x.n} ${x.so}</span></div><div class="hdn">${x.d.map(d=>`<p>${d.replace(/\{(.+?)\}/g,'<b>$1</b>')}</p>`).join('')}</div>`; };
 function recall(){ truocOptn = man; man = {k:'nho'}; }
 /* ---------- Bấm phím ---------- */
 const GO_DUOC = ['go','calc','h','fx'], NEN = ['go','calc','o','h','b','fx','c'];
@@ -435,7 +491,7 @@ const P = {
  sd:['S⇔D',`a${ps_('b','c')}⇔${ps_('d','c')}`,'z',()=>doiKieu(),()=>doiKieu(true),c('z')],
  mc:['M+','M−','M',()=>congM(1),()=>congM(-1),c('M')],
  7:['7','CONST','',c('7'),hangSo], 8:['8','CONV','',c('8'),doiDonVi], 9:['9','RESET','',c('9'),xoaHet],
- 4:['4','','',c('4')], 5:['5','<svg viewBox="0 0 20 20" class="ng2"><circle cx="10" cy="10" r="9"/><circle cx="10" cy="7.6" r="3" fill="#fff"/><path d="M4.6 15.4c1-3 3-3.9 5.4-3.9s4.4.9 5.4 3.9A8 8 0 0110 17.8a8 8 0 01-5.4-2.4z" fill="#fff"/></svg>','',c('5'),()=>{ if(man.k==='go') phimBen(); }], 6:['6','','Mod',c('6'),null,c('Mod(')],
+ 4:['4','','',c('4')], 5:['5','Hướng dẫn','',c('5')], 6:['6','','Mod',c('6'),null,c('Mod(')],
  nhan:['×','nPr','GCD',c('×'),c('nPr'),c('GCD(')], chia:['÷','nCr','LCM',c('÷'),c('nCr'),c('LCM(')],
  1:['1','','',c('1')], 2:['2','','',c('2')], 3:['3','','',c('3')],
  cong:['+','Pol','Int',c('+'),c('Pol('),c('Int(')], tru:['−','Rec','Intg',c('−'),c('Rec('),c('Intg(')],
@@ -451,10 +507,11 @@ function bam(k){
   if(cho){ if(BIEN_PHIM[k]){ luuBien(BIEN_PHIM[k]); S = A = false; veMan(); return; } if(k!=='alpha' && k!=='shift') cho = null; }
   if(k==='shift'){ S = !S; A = false; veMan(); return; } if(k==='alpha'){ A = !A; S = false; veMan(); return; }
   const s = S, a = A, mk = man.k, so_ = /^\d$/.test(k); S = A = false; if(NEN.includes(mk)) nen = man;
-  if(k==='menu'){ if(s) caiDat(); else menu(); }
-  else if(k==='on'){ ghi = null; nen = null; if(coGo()) veGo(); else MO[m.che](); }
+  if(mk==='hd') bamHD(k,s,a);
+  else if(s && k==='5' && !['loi','tin'].includes(mk)) moHD();
+  else if(k==='menu'){ if(s) caiDat(); else menu(); }
+  else if(k==='on'){ nen = null; if(coGo()) veGo(); else MO[m.che](); }
   else if(s && k==='ac') P.ac[4]();
-  else if(k==='ben-t' || k==='ben-p'){ const g = m.ben[k.slice(-1)]; if(g && m.tat && goDuoc()) go0(...chep(g)); }
   else if(mk==='tin'){ if(k==='bang') man.co(); else if(k==='ac') man.khong(); }
   else if(mk==='loi'){ if(k==='ac') man.ve('ac'); else if(k==='trai' || k==='phai') man.ve(k); }
   else if(huong[k]) huong[k]();
@@ -475,7 +532,7 @@ const nut = k => { const p = P[k]; return `<button type="button" class="p p-${k}
 const canh = (k,t) => `<button type="button" class="d-${k}" data-mt="${k}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16l7-8 7 8"/></svg></button>`;
 const troi = (k,t) => `<button type="button" class="tron t-${k}" data-mt="${k}"><span>${t}</span><i></i></button>`;
 function veMay(){
-  el.innerHTML = `<div class="mh10"><button type="button" class="ben b-t" data-mt="ben-t" aria-label="Nút bên trái"></button><button type="button" class="ben b-p" data-mt="ben-p" aria-label="Nút bên phải"></button>
+  el.innerHTML = `<div class="mh10">
    <div class="hieu"><b>MINH HOÀNG<small>crushtoan.web.app</small></b><span>MH-10</span></div><div class="khung"><div class="lcd" aria-live="polite"></div></div>
    <div class="pb">${troi('shift','SHIFT')}${troi('alpha','ALPHA')}<div class="dpad">${canh('len','Lên')}${canh('trai','Trái')}${canh('phai','Phải')}${canh('xuong','Xuống')}</div>${troi('menu','<em>MENU</em> SETUP')}${troi('on','<em>ON</em>')}
     ${['optn','calc','tp','x'].map(nut).join('')}</div>
@@ -533,10 +590,11 @@ function veMan(){
   if(!el || !el.isConnected) return; const g = el.querySelector('.mh10'), lcd = el.querySelector('.lcd'), k = man.k; dongVe = [];
   g.className = `mh10${S?' co-s':''}${A?' co-a':''}${m.che==='he'?' co-he':''}`; g.querySelector('.phay').textContent = m.phay==='.' ? '•' : ','; lcd.style.setProperty('--dam',1+m.sang*.13);
   if(k==='tat'){ lcd.innerHTML = man.chao ? '<div class="giua chao">Toán không bao giờ<br>chê em đâu nha</div>' : ''; lcd.classList.toggle('tat',!man.chao); return; } lcd.classList.remove('tat');
+  if(k==='hd'){ const c1 = `<span>${LOP}</span>`; lcd.innerHTML = `<div class="tt hdc"><div>${c1}${c1}</div>${S||A?`<b class="ng3">${S?'S':'A'}</b>`:''}</div><div class="th k-hd">${veHD()}</div>`; return; }
   const ds_ = ['ds','hoi','menu','s','nho','tin','sang'].includes(k), su = k==='go' && ['tinh','phuc','he','ds'].includes(m.che), n = m.su.length, i = suI<0 ? n : suI;
   const len_ = k==='menu' ? man.i>7 : k==='r' || k==='x' && man.cac ? man.i>0 : k==='calc' ? man.i>0 : k==='h' && man.nho ? man.i>0 : su && (kq || !ed.row.length) && i>0, xg = k==='menu' ? man.i<=7 : k==='r' ? man.i<man.d.length-1 : k==='x' && man.cac ? man.i<man.cac.length-1 : k==='calc' ? man.i<man.bien.length-1 : k==='h' && man.nho ? man.i<soDong()-1 : su && kq && suI>=0 && suI<n-1;
   const o = (x,t,b) => b ? `<span style="left:${x}%">${t}</span>` : '';
-  const tt = `<div class="tt">${o(1.5,'<b class="ng3">S</b>',S)}${o(1.5,'<b class="ng3">A</b>',A)}${ds_ ? '' : o(11.5,'M',m.bien.M && m.bien.M.x)+o(13,'<span style="letter-spacing:-.14em">LƯU</span>',cho)+o(21.5,ICON.can,!motDong())+(m.che==='he' ? '' : `<button type="button" style="left:27.6%" data-mt="goc" aria-label="Đổi đơn vị góc"><b class="kh1">${m.don}</b></button>`)+o(39,m.so[0]==='Fix' ? 'TP' : '×10ⁿ',m.so[0]!=='Norm')+o(56,'<i>i</i>',m.che==='phuc'||m.che==='pt'&&k!=='ds')+o(65,'◎',ghi)+o(47,'CHÈN',chen)+o(84,'<b class="kh1">&nbsp;</b>',kq && kq.con)+o(90,ICON.pin,1)}${o(68.5,'◂',(k==='ds'||k==='hoi')&&man.lui||k==='s')}${o(73,'▾',xg)}${o(78,'▴',len_)}</div>`;
+  const tt = `<div class="tt">${o(1.5,'<b class="ng3">S</b>',S)}${o(1.5,'<b class="ng3">A</b>',A)}${ds_ ? '' : o(11.5,'M',m.bien.M && m.bien.M.x)+o(13,'<span style="letter-spacing:-.14em">LƯU</span>',cho)+o(21.5,ICON.can,!motDong())+(m.che==='he' ? '' : `<button type="button" style="left:27.6%" data-mt="goc" aria-label="Đổi đơn vị góc"><b class="kh1">${m.don}</b></button>`)+o(39,m.so[0]==='Fix' ? 'TP' : '×10ⁿ',m.so[0]!=='Norm')+o(56,'<i>i</i>',m.che==='phuc'||m.che==='pt'&&k!=='ds')+o(47,'CHÈN',chen)+o(84,'<b class="kh1">&nbsp;</b>',kq && kq.con)+o(90,ICON.pin,1)}${o(68.5,'◂',(k==='ds'||k==='hoi')&&man.lui||k==='s')}${o(73,'▾',xg)}${o(78,'▴',len_)}</div>`;
   lcd.innerHTML = tt+`<div class="th k-${k}">${dich(than())}</div>`;
   const t = lcd.querySelector('.tro'), go = t ? t.closest('.go') : lcd.querySelector('.go');
   if(go){ if(t){ const a = t.getBoundingClientRect(), b = go.getBoundingClientRect(); if(a.right>b.right-4) go.scrollLeft += a.right-b.right+10; if(a.bottom>b.bottom) go.scrollTop += a.bottom-b.bottom+4; }
@@ -551,7 +609,9 @@ function chamO(ev){   // chạm vào công thức để đặt con trỏ
   veMan();
 }
 function click(ev){
-  const b = ev.target.closest('[data-mt]'); if(!b){ chamO(ev); return; } const k = b.dataset.mt, [l,x] = k.split(':');
+  const b = ev.target.closest('[data-mt]'), mh = !b && man.k==='hd' && ev.target.closest('.lcd');
+  if(mh){ const r = mh.getBoundingClientRect(); bam(ev.clientY>r.top+r.height*.4 ? 'xuong' : 'len'); return; }   // hướng dẫn: chạm phần dưới màn hình thì sang mục sau
+  if(!b){ chamO(ev); return; } const k = b.dataset.mt, [l,x] = k.split(':');
   if(k==='goc'){ m.don = m.don==='D' ? 'R' : 'D'; luu(); if(kq && kq.v && man.k==='go')bang(); veMan(); return; }
   if(x===undefined) return bam(k); if(ev.target.closest('.go') && ed.row.length){ chamO(ev); return; }
   if(l==='i') man.trang[man.p][x].f(); else if(l==='m') moChe(TEN_CHE[x][0]); else if(ed.row.length) nutBang(); else if(l==='o' || l==='h' || l==='c') man.i = Number(x); else if(l==='b'){ const [r,c1] = x.split('.').map(Number); man.i = Math.min(r,man.rows.length); man.c = c1; }

@@ -1025,6 +1025,7 @@ const taiMay = () => taiMay.p = taiMay.p || (async () => {
 async function ganMay(o){ try{ await taiMay(); if(o.isConnected && o.offsetParent!==null){ if(document.activeElement) document.activeElement.blur(); MayTinh.gan(o); } }catch(e){ console.warn(e); o.innerHTML = '<p class="muted" style="text-align:center;padding:24px 0">Chưa tải được máy tính. Cậu kiểm tra mạng rồi mở lại nhé.</p>'; } }
 function renderMay(){
   const v = $('#v-may'), cach = [
+    ['Xem hướng dẫn ngay trên máy','Bấm <b>SHIFT 5</b>. Bấm <b>▼</b> để xem từng mục, bấm một phím bất kì để xem phím đó làm gì, <b>AC</b> để thoát.'],
     ['Đổi phân số và số thập phân','Bấm <b>S⇔D</b>. Phân số vô hạn tuần hoàn hiện dạng 0.(3) trước, bấm lần nữa ra 0.3333333333.'],
     ['Tính giá trị biểu thức','Gõ biểu thức có <i>x</i> rồi bấm <b>CALC</b>. Nhập số, bấm <b>=</b> để nhận, bấm <b>=</b> lần nữa để ra kết quả.'],
     ['Tìm nghiệm','Gõ phương trình, dấu = là <b>ALPHA CALC</b>. Bấm <b>SHIFT CALC</b>, nhập số bắt đầu rồi bấm <b>=</b>.'],
