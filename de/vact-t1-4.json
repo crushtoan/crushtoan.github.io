@@ -1,0 +1,848 @@
+{
+ "id": "vact-t1-4",
+ "kind": "vact",
+ "grade": 12,
+ "ki": 2,
+ "color": "#be123c",
+ "title": "V-ACT – Đề tuần 1, số 4",
+ "sub": "Phần Toán học, 30 câu, 40 phút",
+ "min": 40,
+ "n": 30,
+ "qs": [
+  {
+   "id": "vact-t1-4-tn1",
+   "t": "mc",
+   "topic": "Đại số tổng hợp",
+   "dang": "LV1",
+   "tenDang": "Tìm số học sinh từ hai cách xếp bàn",
+   "mang": "Phương trình – bất phương trình",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Trong một buổi liên hoan, nếu xếp mỗi bàn 4 học sinh thì còn 3 em chưa có chỗ. Nếu xếp mỗi bàn 5 học sinh thì vừa đủ chỗ cho mọi người và thừa 2 bàn. Số học sinh dự liên hoan là",
+   "o": [
+    "52",
+    "43",
+    "65",
+    "55"
+   ],
+   "a": 3,
+   "hint": "Gọi số bàn là $b$ rồi viết số học sinh theo hai cách.",
+   "steps": [
+    "Cách 1: số học sinh là $4b+3$. Cách 2: $5(b-2)$.",
+    "$4b+3=5b-10\\iff b=13$.",
+    "Số học sinh: $4\\cdot13+3=55$. Chọn **D**."
+   ],
+   "alt": "Kiểm tra: $55=5\\cdot11$, dùng 11 bàn và thừa 2 bàn trong 13 bàn."
+  },
+  {
+   "id": "vact-t1-4-tn2",
+   "t": "mc",
+   "topic": "Hệ thức lượng",
+   "dang": "LG3",
+   "tenDang": "Tìm cạnh thứ ba từ hai cạnh và diện tích",
+   "mang": "Lượng giác – hệ thức lượng",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tam giác $ABC$ có góc $A$ nhọn, $AB=6$, $AC=16$ và diện tích bằng $24\\sqrt3$. Độ dài cạnh $BC$ bằng",
+   "o": [
+    "$2\\sqrt{97}$",
+    "10",
+    "14",
+    "$2\\sqrt{73}$"
+   ],
+   "a": 2,
+   "hint": "Từ diện tích tìm $\\sin A$, rồi dùng định lí côsin.",
+   "steps": [
+    "$\\dfrac12\\cdot6\\cdot16\\cdot\\sin A=24\\sqrt3\\iff\\sin A=\\dfrac{\\sqrt3}2$.",
+    "Góc $A$ nhọn nên $\\widehat A=60^\\circ$.",
+    "$BC^2=36+256-2\\cdot6\\cdot16\\cdot\\dfrac12=196\\iff BC=14$. Chọn **C**."
+   ],
+   "alt": "$2\\sqrt{97}$ là kết quả khi góc $A$ tù ($120^\\circ$)."
+  },
+  {
+   "id": "vact-t1-4-tn3",
+   "t": "mc",
+   "topic": "Đạo hàm",
+   "dang": "GH2",
+   "tenDang": "Giới hạn của hiệu hai hàm số mũ chia cho biến",
+   "mang": "Giới hạn – đạo hàm",
+   "muc": 1,
+   "thucTe": false,
+   "q": "$\\lim\\limits_{x\\to0}\\dfrac{e^{5x}-e^{2x}}x$ bằng",
+   "o": [
+    "10",
+    "3",
+    "0",
+    "7"
+   ],
+   "a": 1,
+   "hint": "Thêm bớt 1 ở tử số.",
+   "steps": [
+    "$\\dfrac{e^{5x}-e^{2x}}x=\\dfrac{e^{5x}-1}x-\\dfrac{e^{2x}-1}x$.",
+    "$\\lim\\limits_{x\\to0}\\dfrac{e^{ax}-1}x=a$ nên kết quả là $5-2=3$. Chọn **B**."
+   ],
+   "alt": "Giới hạn này chính là đạo hàm của $e^{5x}-e^{2x}$ tại $x=0$."
+  },
+  {
+   "id": "vact-t1-4-tn4",
+   "t": "mc",
+   "topic": "Lý thuyết đồ thị",
+   "dang": "DT1",
+   "tenDang": "Số đoạn đường trong khu phố dạng bàn cờ",
+   "mang": "Lý thuyết đồ thị",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Một khu phố có 5 con đường nằm ngang và 7 con đường thẳng đứng, mỗi đường ngang cắt mỗi đường đứng tại đúng một giao lộ. Không có giao lộ nào khác và các con đường không kéo dài ra ngoài khu phố. Khu phố có bao nhiêu đoạn đường nối hai giao lộ liền kề?",
+   "o": [
+    "35",
+    "70",
+    "58",
+    "24"
+   ],
+   "a": 2,
+   "hint": "Đếm số đoạn trên mỗi con đường.",
+   "steps": [
+    "Mỗi đường ngang có 7 giao lộ nên có 6 đoạn: $5\\cdot6=30$.",
+    "Mỗi đường đứng có 5 giao lộ nên có 4 đoạn: $7\\cdot4=28$.",
+    "Tổng: $30+28=58$ đoạn. Chọn **C**."
+   ],
+   "alt": "35 là số giao lộ. Nếu coi giao lộ là đỉnh, đoạn đường là cạnh thì đây là đồ thị có 35 đỉnh và 58 cạnh."
+  },
+  {
+   "id": "vact-t1-4-tn5",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML3",
+   "tenDang": "Bất phương trình tích có căn thức bằng 0 ở biên",
+   "mang": "Mũ – logarit",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Bất phương trình $\\left(8-2^x\\right)\\sqrt{6-x}\\ge0$ có bao nhiêu nghiệm nguyên không âm?",
+   "o": [
+    "5",
+    "7",
+    "3",
+    "4"
+   ],
+   "a": 0,
+   "hint": "Căn bậc hai không âm nhưng có thể bằng 0.",
+   "steps": [
+    "Điều kiện: $x\\le6$.",
+    "$x=6$: vế trái bằng 0 nên $x=6$ là nghiệm.",
+    "$x\\lt6$: căn dương nên cần $8-2^x\\ge0\\iff x\\le3$.",
+    "Nghiệm nguyên không âm: $0;1;2;3;6$, có 5 nghiệm. Chọn **A**."
+   ],
+   "alt": "4 là kết quả khi chia hai vế cho căn mà quên xét trường hợp căn bằng 0."
+  },
+  {
+   "id": "vact-t1-4-tn6",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "TP3",
+   "tenDang": "Đường cong chia hình vuông thành hai phần",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng $Oxy$, hình vuông $OABC$ có $A(2;0)$, $B(2;2)$, $C(0;2)$. Đồ thị hàm số $y=\\dfrac{x^3}4$ đi qua $O$ và $B$, chia hình vuông thành hai phần. Tỉ số diện tích của phần lớn và phần nhỏ bằng",
+   "o": [
+    "2",
+    "$\\dfrac73$",
+    "3",
+    "4"
+   ],
+   "a": 2,
+   "hint": "Phần nằm dưới đồ thị có diện tích bằng một tích phân.",
+   "steps": [
+    "Phần dưới đồ thị: $\\displaystyle\\int_0^2\\dfrac{x^3}4dx=\\dfrac{x^4}{16}\\Big|_0^2=1$.",
+    "Diện tích hình vuông: 4. Phần còn lại: $4-1=3$.",
+    "Tỉ số: $3:1=3$. Chọn **C**."
+   ],
+   "alt": "4 là tỉ số giữa diện tích cả hình vuông và phần nhỏ."
+  },
+  {
+   "id": "vact-t1-4-tn7",
+   "t": "mc",
+   "topic": "Lý thuyết đồ thị",
+   "dang": "DT3",
+   "tenDang": "Thời gian tăng thêm khi một đoạn đường bị chặn",
+   "mang": "Lý thuyết đồ thị",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Hình dưới là sơ đồ đường đi, số trên mỗi đoạn là thời gian đi (phút). Bình thường người ta đi từ $A$ đến $F$ theo đường ngắn nhất. Hôm nay đoạn $CE$ bị chặn. Thời gian đi ngắn nhất từ $A$ đến $F$ tăng thêm bao nhiêu phút?",
+   "fig": "<svg viewBox=\"0 0 340 220\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"30.0\" y1=\"110.0\" x2=\"115.0\" y2=\"40.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"30.0\" y1=\"110.0\" x2=\"115.0\" y2=\"180.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"115.0\" y1=\"40.0\" x2=\"115.0\" y2=\"180.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"115.0\" y1=\"40.0\" x2=\"225.0\" y2=\"40.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"115.0\" y1=\"180.0\" x2=\"225.0\" y2=\"40.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"115.0\" y1=\"180.0\" x2=\"225.0\" y2=\"180.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"225.0\" y1=\"40.0\" x2=\"225.0\" y2=\"180.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"225.0\" y1=\"40.0\" x2=\"310.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><line x1=\"225.0\" y1=\"180.0\" x2=\"310.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-width=\"1.7\"/><rect x=\"61.5\" y=\"65.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"72.5\" y=\"80.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">6</text><rect x=\"61.5\" y=\"135.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"72.5\" y=\"150.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text><rect x=\"104.0\" y=\"100.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"115.0\" y=\"115.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">1</text><rect x=\"159.0\" y=\"30.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"170.0\" y=\"45.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">4</text><rect x=\"159.0\" y=\"100.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"170.0\" y=\"115.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">6</text><rect x=\"159.0\" y=\"170.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"170.0\" y=\"185.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><rect x=\"214.0\" y=\"100.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"225.0\" y=\"115.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">2</text><rect x=\"256.5\" y=\"65.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"267.5\" y=\"80.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">7</text><rect x=\"256.5\" y=\"135.0\" width=\"22\" height=\"20\" rx=\"5\" fill=\"var(--card,#fff)\"/><text x=\"267.5\" y=\"150.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">5</text><circle cx=\"30\" cy=\"110\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"30\" y=\"115\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">A</text><circle cx=\"115\" cy=\"40\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"115\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">B</text><circle cx=\"115\" cy=\"180\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"115\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">C</text><circle cx=\"225\" cy=\"40\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"225\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">D</text><circle cx=\"225\" cy=\"180\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"225\" y=\"185\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">E</text><circle cx=\"310\" cy=\"110\" r=\"13\" fill=\"var(--pri,#2453d8)\"/><text x=\"310\" y=\"115\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" font-family=\"inherit\" fill=\"#fff\">F</text></svg>",
+   "figAlt": "Sơ đồ: AB 6, AC 4, BC 1, BD 4, CD 6, CE 3, DE 2, DF 7, EF 5.",
+   "o": [
+    "4",
+    "5",
+    "3",
+    "2"
+   ],
+   "a": 0,
+   "hint": "Tìm đường ngắn nhất khi có $CE$, rồi tìm lại khi bỏ $CE$.",
+   "steps": [
+    "Bình thường: $A\\to C\\to E\\to F$ mất $4+3+5=12$ phút, các đường khác đều lâu hơn.",
+    "Khi bỏ $CE$, mọi đường đến $F$ đều phải qua $D$. Từ $A$ đến $D$ nhanh nhất là $A\\to C\\to B\\to D$: $4+1+4=9$ phút.",
+    "Từ $D$ đến $F$: $D\\to F$ hoặc $D\\to E\\to F$ đều mất 7 phút.",
+    "Thời gian mới: $9+7=16$ phút, tăng thêm $16-12=4$ phút. Chọn **A**."
+   ],
+   "alt": "Dễ bỏ sót đường vòng $A\\to C\\to B\\to D$ (9 phút) vì nghĩ rằng đi $A\\to B\\to D$ (10 phút) là nhanh nhất."
+  },
+  {
+   "id": "vact-t1-4-tn8",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS4",
+   "tenDang": "Khoảng cách từ gốc toạ độ đến tiệm cận xiên",
+   "mang": "Tiệm cận",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Khoảng cách từ gốc toạ độ đến đường tiệm cận xiên của đồ thị hàm số $y=\\dfrac{3x^2+10x+1}{4x}$ bằng",
+   "o": [
+    "$\\dfrac52$",
+    "10",
+    "$\\dfrac54$",
+    "2"
+   ],
+   "a": 3,
+   "hint": "Chia đa thức để tìm tiệm cận xiên.",
+   "steps": [
+    "$y=\\dfrac34x+\\dfrac52+\\dfrac1{4x}$ nên tiệm cận xiên là $y=\\dfrac34x+\\dfrac52$.",
+    "Viết lại: $3x-4y+10=0$.",
+    "Khoảng cách: $\\dfrac{|10|}{\\sqrt{9+16}}=2$. Chọn **D**."
+   ],
+   "alt": "$\\dfrac52$ là tung độ giao điểm với $Oy$, không phải khoảng cách."
+  },
+  {
+   "id": "vact-t1-4-tn9",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML4",
+   "tenDang": "Số người biết tin theo thời gian",
+   "mang": "Mũ – logarit",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Trong một xã, tỉ lệ người dân biết một tin mới sau $t$ ngày là $p(t)=1-a^t$ với $0\\lt a\\lt1$. Sau 2 ngày có 19% người dân biết tin. Sau ít nhất bao nhiêu ngày (số nguyên) thì hơn một nửa người dân biết tin?",
+   "o": [
+    "5",
+    "7",
+    "6",
+    "8"
+   ],
+   "a": 1,
+   "hint": "Dùng số liệu 2 ngày để tìm $a$.",
+   "steps": [
+    "$1-a^2=0{,}19\\iff a^2=0{,}81\\iff a=0{,}9$.",
+    "$1-0{,}9^t\\gt0{,}5\\iff0{,}9^t\\lt0{,}5\\iff t\\gt\\log_{0{,}9}0{,}5\\approx6{,}58$.",
+    "Ít nhất 7 ngày. Chọn **B**."
+   ],
+   "alt": "Số người biết tin tăng chậm dần, vì càng về sau càng ít người chưa biết."
+  },
+  {
+   "id": "vact-t1-4-tn10",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "LG1",
+   "tenDang": "Phương trình sin của một côsin",
+   "mang": "Lượng giác – hệ thức lượng",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Phương trình $\\sin\\left(\\pi\\cos x\\right)=0$ có bao nhiêu nghiệm thuộc đoạn $[0;2\\pi]$?",
+   "o": [
+    "4",
+    "2",
+    "3",
+    "5"
+   ],
+   "a": 3,
+   "hint": "$\\sin u=0\\iff u=k\\pi$.",
+   "steps": [
+    "$\\pi\\cos x=k\\pi\\iff\\cos x=k$ với $k$ nguyên.",
+    "$-1\\le\\cos x\\le1$ nên $\\cos x\\in\\{-1;0;1\\}$.",
+    "$\\cos x=1$: $x=0;2\\pi$. $\\cos x=0$: $x=\\dfrac\\pi2;\\dfrac{3\\pi}2$. $\\cos x=-1$: $x=\\pi$. Tất cả 5 nghiệm. Chọn **D**."
+   ],
+   "alt": "Hay bị sót hai đầu đoạn $x=0$ và $x=2\\pi$."
+  },
+  {
+   "id": "vact-t1-4-tn11",
+   "t": "mc",
+   "topic": "Đại số tổng hợp",
+   "dang": "PT1",
+   "tenDang": "Hai phương trình bậc hai có nghiệm chung",
+   "mang": "Phương trình – bất phương trình",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Hai phương trình $x^2+mx+2=0$ và $x^2+2x+m=0$ (ẩn $x$) có ít nhất một nghiệm thực chung khi và chỉ khi",
+   "o": [
+    "$m=2$",
+    "$m=2$ hoặc $m=-3$",
+    "$m=-3$",
+    "$m=3$"
+   ],
+   "a": 2,
+   "hint": "Giả sử $x_0$ là nghiệm chung, trừ hai phương trình cho nhau.",
+   "steps": [
+    "$(m-2)x_0+2-m=0\\iff(m-2)(x_0-1)=0$.",
+    "$x_0=1$: thay vào được $1+m+2=0\\iff m=-3$. Khi đó nghiệm chung là $x=1$.",
+    "$m=2$: cả hai phương trình thành $x^2+2x+2=0$, vô nghiệm nên loại. Chọn **C**."
+   ],
+   "alt": "Trường hợp $m=2$ hai phương trình giống hệt nhau nhưng không có nghiệm thực nên không được nhận."
+  },
+  {
+   "id": "vact-t1-4-tn12",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "TP1",
+   "tenDang": "Tích phân của hàm số có đồ thị đối xứng qua một điểm",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Hàm số $f(x)$ liên tục trên $[0;4]$ và thoả mãn $f(x)+f(4-x)=6$ với mọi $x\\in[0;4]$. Giá trị của $\\displaystyle\\int_0^4f(x)dx$ bằng",
+   "o": [
+    "24",
+    "3",
+    "6",
+    "12"
+   ],
+   "a": 3,
+   "hint": "Đồ thị $y=f(4-x)$ đối xứng với đồ thị $y=f(x)$ qua đường thẳng $x=2$.",
+   "steps": [
+    "Vì hai đồ thị đối xứng qua $x=2$ nên $\\displaystyle\\int_0^4f(4-x)dx=\\int_0^4f(x)dx=I$.",
+    "Lấy tích phân hai vế: $I+I=\\displaystyle\\int_0^46dx=24$.",
+    "$I=12$. Chọn **D**."
+   ],
+   "alt": "Có thể chọn $f(x)=3$ hoặc $f(x)=x+1$ (thoả mãn điều kiện) để kiểm tra nhanh."
+  },
+  {
+   "id": "vact-t1-4-tn13",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "DS1",
+   "tenDang": "Số tam giác nhỏ còn màu sau nhiều bước",
+   "mang": "Dãy số",
+   "muc": 1,
+   "thucTe": false,
+   "nhom": [
+    13,
+    14
+   ],
+   "chung": "Từ một tam giác đều được tô màu, người ta nối trung điểm ba cạnh và xoá màu tam giác ở giữa (bước 1). Với mỗi tam giác còn màu lại làm như vậy (bước 2), và cứ tiếp tục.",
+   "q": "Sau bước 5, hình có bao nhiêu tam giác nhỏ còn màu?",
+   "o": [
+    "243",
+    "15",
+    "1024",
+    "81"
+   ],
+   "a": 0,
+   "hint": "Sau mỗi bước, mỗi tam giác còn màu cho bao nhiêu tam giác còn màu mới?",
+   "steps": [
+    "Mỗi tam giác chia thành 4 tam giác nhỏ, xoá 1 còn 3.",
+    "Số tam giác còn màu sau các bước: $3;9;27;81;243$. Chọn **A**."
+   ],
+   "alt": "Dãy số này là cấp số nhân có công bội 3, số hạng thứ $n$ bằng $3^n$."
+  },
+  {
+   "id": "vact-t1-4-tn14",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "DS2",
+   "tenDang": "Số bước để diện tích còn màu nhỏ hơn một mức",
+   "mang": "Dãy số",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    13,
+    14
+   ],
+   "chung": "Từ một tam giác đều được tô màu, người ta nối trung điểm ba cạnh và xoá màu tam giác ở giữa (bước 1). Với mỗi tam giác còn màu lại làm như vậy (bước 2), và cứ tiếp tục.",
+   "q": "Sau ít nhất bao nhiêu bước thì phần còn màu có diện tích nhỏ hơn 20% diện tích tam giác ban đầu?",
+   "o": [
+    "7",
+    "4",
+    "5",
+    "6"
+   ],
+   "a": 3,
+   "hint": "Mỗi bước, diện tích còn màu nhân với $\\dfrac34$.",
+   "steps": [
+    "Sau $n$ bước: $\\left(\\dfrac34\\right)^n$ diện tích ban đầu.",
+    "$\\left(\\dfrac34\\right)^5\\approx0{,}237$, $\\left(\\dfrac34\\right)^6\\approx0{,}178$.",
+    "Ít nhất 6 bước. Chọn **D**."
+   ],
+   "alt": "Cứ làm mãi thì diện tích còn màu dần về 0, dù số tam giác còn màu tăng lên vô hạn."
+  },
+  {
+   "id": "vact-t1-4-tn15",
+   "t": "mc",
+   "topic": "Quy hoạch tuyến tính",
+   "dang": "QH1",
+   "tenDang": "Viết giới hạn của kho thứ hai theo hai ẩn",
+   "mang": "Quy hoạch tuyến tính",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    15,
+    16
+   ],
+   "chung": "Kho $K_1$ có 60 tấn gạo, kho $K_2$ có 50 tấn gạo. Cần chuyển 40 tấn đến cửa hàng I và 50 tấn đến cửa hàng II. Cước phí chuyển từ $K_1$ đến cửa hàng I, II lần lượt là 30 và 50 nghìn đồng/tấn; từ $K_2$ đến cửa hàng I, II lần lượt là 40 và 45 nghìn đồng/tấn. Gọi $x$, $y$ (tấn) là lượng gạo chuyển từ $K_1$ đến cửa hàng I và II.",
+   "q": "Điều kiện để kho $K_2$ đủ gạo chuyển đi là",
+   "o": [
+    "$x+y\\ge50$",
+    "$x+y\\ge40$",
+    "$x+y\\le50$",
+    "$x+y\\le60$"
+   ],
+   "a": 1,
+   "hint": "Tính lượng gạo $K_2$ phải chuyển theo $x$ và $y$.",
+   "steps": [
+    "$K_2$ chuyển $40-x$ tấn đến cửa hàng I và $50-y$ tấn đến cửa hàng II.",
+    "$(40-x)+(50-y)\\le50\\iff x+y\\ge40$. Chọn **B**."
+   ],
+   "alt": "$x+y\\le60$ là điều kiện của kho $K_1$."
+  },
+  {
+   "id": "vact-t1-4-tn16",
+   "t": "mc",
+   "topic": "Quy hoạch tuyến tính",
+   "dang": "QH2",
+   "tenDang": "Cước vận chuyển nhỏ nhất từ hai kho đến hai cửa hàng",
+   "mang": "Quy hoạch tuyến tính",
+   "muc": 3,
+   "thucTe": true,
+   "nhom": [
+    15,
+    16
+   ],
+   "chung": "Kho $K_1$ có 60 tấn gạo, kho $K_2$ có 50 tấn gạo. Cần chuyển 40 tấn đến cửa hàng I và 50 tấn đến cửa hàng II. Cước phí chuyển từ $K_1$ đến cửa hàng I, II lần lượt là 30 và 50 nghìn đồng/tấn; từ $K_2$ đến cửa hàng I, II lần lượt là 40 và 45 nghìn đồng/tấn. Gọi $x$, $y$ (tấn) là lượng gạo chuyển từ $K_1$ đến cửa hàng I và II.",
+   "q": "Tổng cước phí nhỏ nhất là",
+   "o": [
+    "3,5 triệu đồng",
+    "3,85 triệu đồng",
+    "3,7 triệu đồng",
+    "3,45 triệu đồng"
+   ],
+   "a": 3,
+   "hint": "Viết tổng cước phí theo $x$, $y$.",
+   "steps": [
+    "$F=30x+50y+40(40-x)+45(50-y)=3850-10x+5y$ (nghìn đồng).",
+    "Điều kiện: $0\\le x\\le40$, $0\\le y\\le50$, $40\\le x+y\\le60$.",
+    "$F$ nhỏ khi $x$ lớn và $y$ nhỏ: $x=40$, $y=0$ thoả mãn mọi điều kiện.",
+    "$F=3850-400=3450$ nghìn đồng, tức là 3,45 triệu đồng. Chọn **D**."
+   ],
+   "alt": "Khi đó $K_1$ lo toàn bộ cửa hàng I, $K_2$ lo toàn bộ cửa hàng II."
+  },
+  {
+   "id": "vact-t1-4-tn17",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "OZ4",
+   "tenDang": "Số mặt phẳng chứa một đường thẳng và tiếp xúc mặt cầu",
+   "mang": "Hình học Oxyz",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    17,
+    18
+   ],
+   "chung": "Trong không gian $Oxyz$, cho mặt cầu $(S):(x-2)^2+(y+1)^2+(z-1)^2=34$ và đường thẳng $d:\\begin{cases}x=3+2t\\\\y=1-t\\\\z=3\\end{cases}$.",
+   "q": "Có bao nhiêu mặt phẳng chứa $d$ và tiếp xúc với $(S)$?",
+   "o": [
+    "0",
+    "Vô số",
+    "1",
+    "2"
+   ],
+   "a": 0,
+   "hint": "So sánh khoảng cách từ tâm đến $d$ với bán kính.",
+   "steps": [
+    "Tâm $I(2;-1;1)$, $R=\\sqrt{34}$. Lấy $H(3;1;3)\\in d$: $\\overrightarrow{IH}=(1;2;2)$.",
+    "$\\overrightarrow{IH}\\cdot(2;-1;0)=0$ nên $IH\\perp d$, $d(I,d)=IH=3\\lt R$.",
+    "Mọi mặt phẳng chứa $d$ đều cách $I$ không quá 3 nên đều cắt $(S)$. Không có mặt phẳng nào tiếp xúc. Chọn **A**."
+   ],
+   "alt": "Nếu $d$ nằm ngoài mặt cầu thì có 2 mặt phẳng, nếu $d$ tiếp xúc mặt cầu thì có 1 mặt phẳng."
+  },
+  {
+   "id": "vact-t1-4-tn18",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "OZ4",
+   "tenDang": "Mặt phẳng chứa dây cung, cắt mặt cầu theo đường tròn nhỏ nhất",
+   "mang": "Hình học Oxyz",
+   "muc": 3,
+   "thucTe": false,
+   "nhom": [
+    17,
+    18
+   ],
+   "chung": "Trong không gian $Oxyz$, cho mặt cầu $(S):(x-2)^2+(y+1)^2+(z-1)^2=34$ và đường thẳng $d:\\begin{cases}x=3+2t\\\\y=1-t\\\\z=3\\end{cases}$.",
+   "q": "Mặt phẳng $(P)$ chứa $d$ và cắt $(S)$ theo đường tròn có bán kính nhỏ nhất. Phương trình của $(P)$ là",
+   "o": [
+    "$x+2y+z-8=0$",
+    "$x+2y+2z-11=0$",
+    "$z-3=0$",
+    "$x+2y+2z-2=0$"
+   ],
+   "a": 1,
+   "hint": "Bán kính đường tròn nhỏ nhất khi khoảng cách từ $I$ đến $(P)$ lớn nhất.",
+   "steps": [
+    "$d(I,(P))\\le d(I,d)=IH$, dấu bằng khi $(P)\\perp IH$.",
+    "$(P)$ qua $H(3;1;3)$, có vectơ pháp tuyến $\\overrightarrow{IH}=(1;2;2)$: $(x-3)+2(y-1)+2(z-3)=0$.",
+    "$x+2y+2z-11=0$. Chọn **B**."
+   ],
+   "alt": "Khi đó bán kính đường tròn bằng $\\sqrt{34-9}=5$."
+  },
+  {
+   "id": "vact-t1-4-tn19",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS3",
+   "tenDang": "Đỗ cả hai phần ngay lần đầu",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 1,
+   "thucTe": true,
+   "nhom": [
+    19,
+    21
+   ],
+   "chung": "Để lấy bằng lái xe, người học phải đỗ phần lí thuyết rồi mới được thi phần thực hành. Ở mỗi lần thi, anh Nam đỗ lí thuyết với xác suất 0,8 và đỗ thực hành với xác suất 0,7, các lần thi độc lập với nhau. Mỗi phần thi chỉ được thi lại nhiều nhất một lần.",
+   "q": "Xác suất để anh Nam lấy được bằng mà không phải thi lại phần nào là",
+   "o": [
+    "0,94",
+    "0,75",
+    "0,56",
+    "0,24"
+   ],
+   "a": 2,
+   "hint": "Nhân hai xác suất.",
+   "steps": [
+    "$0{,}8\\cdot0{,}7=0{,}56$. Chọn **C**."
+   ],
+   "alt": "0,94 là xác suất đỗ ít nhất một trong hai phần ở lần đầu nếu thi cả hai."
+  },
+  {
+   "id": "vact-t1-4-tn20",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS3",
+   "tenDang": "Lấy được bằng khi có thể thi lại từng phần",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    19,
+    21
+   ],
+   "chung": "Để lấy bằng lái xe, người học phải đỗ phần lí thuyết rồi mới được thi phần thực hành. Ở mỗi lần thi, anh Nam đỗ lí thuyết với xác suất 0,8 và đỗ thực hành với xác suất 0,7, các lần thi độc lập với nhau. Mỗi phần thi chỉ được thi lại nhiều nhất một lần.",
+   "q": "Xác suất để anh Nam lấy được bằng là",
+   "o": [
+    "0,8736",
+    "0,8064",
+    "0,56",
+    "0,9516"
+   ],
+   "a": 0,
+   "hint": "Tính xác suất đỗ từng phần khi được thi tối đa hai lần.",
+   "steps": [
+    "Đỗ lí thuyết: $1-0{,}2^2=0{,}96$. Đỗ thực hành: $1-0{,}3^2=0{,}91$.",
+    "Lấy được bằng: $0{,}96\\cdot0{,}91=0{,}8736$. Chọn **A**."
+   ],
+   "alt": "\"Đỗ trong nhiều nhất hai lần\" là biến cố đối của \"trượt cả hai lần\"."
+  },
+  {
+   "id": "vact-t1-4-tn21",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS4",
+   "tenDang": "Đã lấy được bằng, khả năng chưa từng thi lại",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 3,
+   "thucTe": true,
+   "nhom": [
+    19,
+    21
+   ],
+   "chung": "Để lấy bằng lái xe, người học phải đỗ phần lí thuyết rồi mới được thi phần thực hành. Ở mỗi lần thi, anh Nam đỗ lí thuyết với xác suất 0,8 và đỗ thực hành với xác suất 0,7, các lần thi độc lập với nhau. Mỗi phần thi chỉ được thi lại nhiều nhất một lần.",
+   "q": "Biết anh Nam đã lấy được bằng. Xác suất để anh phải thi lại đúng một phần bằng",
+   "o": [
+    "$\\dfrac{14}{39}$",
+    "$\\dfrac{25}{78}$",
+    "$\\dfrac1{26}$",
+    "$\\dfrac{25}{39}$"
+   ],
+   "a": 1,
+   "hint": "Tính xác suất thi lại đúng một phần và lấy được bằng.",
+   "steps": [
+    "Thi lại lí thuyết, đỗ thực hành ngay: $0{,}2\\cdot0{,}8\\cdot0{,}7=0{,}112$.",
+    "Đỗ lí thuyết ngay, thi lại thực hành: $0{,}8\\cdot0{,}3\\cdot0{,}7=0{,}168$.",
+    "Xác suất: $\\dfrac{0{,}112+0{,}168}{0{,}8736}=\\dfrac{0{,}28}{0{,}8736}=\\dfrac{25}{78}$. Chọn **B**."
+   ],
+   "alt": "$\\dfrac{25}{39}$ là xác suất không phải thi lại, $\\dfrac1{26}$ là xác suất phải thi lại cả hai phần. Ba số này có tổng bằng 1."
+  },
+  {
+   "id": "vact-t1-4-tn22",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "OX1",
+   "tenDang": "Toạ độ tiêu điểm của parabol",
+   "mang": "Toạ độ Oxy",
+   "muc": 1,
+   "thucTe": false,
+   "nhom": [
+    22,
+    24
+   ],
+   "chung": "Trong mặt phẳng $Oxy$, cho parabol $(P):y^2=8x$ có tiêu điểm $F$.",
+   "q": "Toạ độ của $F$ là",
+   "o": [
+    "$(2;0)$",
+    "$(0;2)$",
+    "$(4;0)$",
+    "$(8;0)$"
+   ],
+   "a": 0,
+   "hint": "Phương trình chính tắc $y^2=2px$ có tiêu điểm $\\left(\\dfrac p2;0\\right)$.",
+   "steps": [
+    "$2p=8\\iff p=4$.",
+    "$F\\left(\\dfrac p2;0\\right)=(2;0)$. Chọn **A**."
+   ],
+   "alt": "Đường chuẩn của parabol là $x=-2$."
+  },
+  {
+   "id": "vact-t1-4-tn23",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "OX1",
+   "tenDang": "Điểm trên parabol có khoảng cách đến tiêu điểm cho trước",
+   "mang": "Toạ độ Oxy",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    22,
+    24
+   ],
+   "chung": "Trong mặt phẳng $Oxy$, cho parabol $(P):y^2=8x$ có tiêu điểm $F$.",
+   "q": "Điểm $M$ thuộc $(P)$, có tung độ dương và $MF=10$. Tung độ của $M$ bằng",
+   "o": [
+    "10",
+    "8",
+    "$4\\sqrt5$",
+    "6"
+   ],
+   "a": 1,
+   "hint": "$MF$ bằng khoảng cách từ $M$ đến đường chuẩn.",
+   "steps": [
+    "$MF=x_M+2=10\\iff x_M=8$.",
+    "$y_M^2=8\\cdot8=64$, $y_M\\gt0$ nên $y_M=8$. Chọn **B**."
+   ],
+   "alt": "Dùng đường chuẩn nhanh hơn nhiều so với công thức khoảng cách giữa hai điểm."
+  },
+  {
+   "id": "vact-t1-4-tn24",
+   "t": "mc",
+   "topic": "Hình học Oxy",
+   "dang": "OX2",
+   "tenDang": "Độ dài dây cung đi qua tiêu điểm của parabol",
+   "mang": "Toạ độ Oxy",
+   "muc": 3,
+   "thucTe": false,
+   "nhom": [
+    22,
+    24
+   ],
+   "chung": "Trong mặt phẳng $Oxy$, cho parabol $(P):y^2=8x$ có tiêu điểm $F$.",
+   "q": "Đường thẳng đi qua $F$ có hệ số góc bằng 1 cắt $(P)$ tại hai điểm $A$, $B$. Độ dài $AB$ bằng",
+   "o": [
+    "$8\\sqrt2$",
+    "12",
+    "8",
+    "16"
+   ],
+   "a": 3,
+   "hint": "$AB=AF+BF=x_A+x_B+4$.",
+   "steps": [
+    "Đường thẳng: $y=x-2$. Thay vào: $(x-2)^2=8x\\iff x^2-12x+4=0$.",
+    "$x_A+x_B=12$.",
+    "$AB=(x_A+2)+(x_B+2)=12+4=16$. Chọn **D**."
+   ],
+   "alt": "12 mới là tổng hai hoành độ. Mỗi khoảng cách đến tiêu điểm còn phải cộng thêm 2."
+  },
+  {
+   "id": "vact-t1-4-tn25",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "HK1",
+   "tenDang": "Vai trò của chân đường cao trong tứ diện vuông",
+   "mang": "Hình học không gian",
+   "muc": 1,
+   "thucTe": false,
+   "nhom": [
+    25,
+    27
+   ],
+   "chung": "Cho tứ diện $OABC$ có $OA$, $OB$, $OC$ đôi một vuông góc, $OA=1$, $OB=OC=2$. Gọi $H$ là hình chiếu vuông góc của $O$ trên mặt phẳng $(ABC)$.",
+   "q": "Điểm $H$ là điểm đặc biệt nào của tam giác $ABC$?",
+   "o": [
+    "Trọng tâm",
+    "Tâm đường tròn nội tiếp",
+    "Trực tâm",
+    "Tâm đường tròn ngoại tiếp"
+   ],
+   "a": 2,
+   "hint": "Chứng minh $AH\\perp BC$.",
+   "steps": [
+    "$OA\\perp(OBC)$ nên $OA\\perp BC$. $OH\\perp(ABC)$ nên $OH\\perp BC$.",
+    "Suy ra $BC\\perp(OAH)$, do đó $AH\\perp BC$. Tương tự $BH\\perp AC$.",
+    "$H$ là trực tâm của tam giác $ABC$. Chọn **C**."
+   ],
+   "alt": "$H$ là trọng tâm chỉ khi $OA=OB=OC$."
+  },
+  {
+   "id": "vact-t1-4-tn26",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "HK2",
+   "tenDang": "Diện tích mặt huyền của tứ diện vuông",
+   "mang": "Hình học không gian",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    25,
+    27
+   ],
+   "chung": "Cho tứ diện $OABC$ có $OA$, $OB$, $OC$ đôi một vuông góc, $OA=1$, $OB=OC=2$. Gọi $H$ là hình chiếu vuông góc của $O$ trên mặt phẳng $(ABC)$.",
+   "q": "Diện tích tam giác $ABC$ bằng",
+   "o": [
+    "$\\sqrt6$",
+    "$\\dfrac{3\\sqrt2}2$",
+    "4",
+    "$2\\sqrt2$"
+   ],
+   "a": 0,
+   "hint": "Tam giác $ABC$ cân tại $A$.",
+   "steps": [
+    "$AB=AC=\\sqrt{1+4}=\\sqrt5$, $BC=2\\sqrt2$.",
+    "Chiều cao kẻ từ $A$: $\\sqrt{5-2}=\\sqrt3$.",
+    "$S=\\dfrac12\\cdot2\\sqrt2\\cdot\\sqrt3=\\sqrt6$. Chọn **A**."
+   ],
+   "alt": "Bình phương diện tích mặt $ABC$ bằng tổng bình phương diện tích ba mặt vuông: $1^2+1^2+2^2=6$."
+  },
+  {
+   "id": "vact-t1-4-tn27",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "HK4",
+   "tenDang": "Tỉ số thể tích hai phần do chân đường cao tạo ra",
+   "mang": "Hình học không gian",
+   "muc": 3,
+   "thucTe": false,
+   "nhom": [
+    25,
+    27
+   ],
+   "chung": "Cho tứ diện $OABC$ có $OA$, $OB$, $OC$ đôi một vuông góc, $OA=1$, $OB=OC=2$. Gọi $H$ là hình chiếu vuông góc của $O$ trên mặt phẳng $(ABC)$.",
+   "q": "Tỉ số $\\dfrac{V_{O.HBC}}{V_{O.ABC}}$ bằng",
+   "o": [
+    "$\\dfrac13$",
+    "$\\dfrac16$",
+    "$\\dfrac23$",
+    "$\\dfrac12$"
+   ],
+   "a": 2,
+   "hint": "Hai khối chóp có chung đường cao $OH$ nên tỉ số thể tích bằng tỉ số diện tích hai đáy.",
+   "steps": [
+    "Gọi $M$ là trung điểm $BC$: $OM=\\sqrt2$, $AM=\\sqrt3$.",
+    "Tam giác $OAM$ vuông tại $O$, đường cao $OH$: $MH=\\dfrac{OM^2}{AM}=\\dfrac2{\\sqrt3}$.",
+    "$\\dfrac{S_{HBC}}{S_{ABC}}=\\dfrac{MH}{AM}=\\dfrac23$. Chọn **C**."
+   ],
+   "alt": "Tỉ số này cũng bằng $\\dfrac{S_{OBC}^2}{S_{ABC}^2}=\\dfrac46$."
+  },
+  {
+   "id": "vact-t1-4-tn28",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS1",
+   "tenDang": "Khoảng đồng biến của thương logarit và biến",
+   "mang": "Hàm số",
+   "muc": 1,
+   "thucTe": false,
+   "nhom": [
+    28,
+    30
+   ],
+   "chung": "Cho hàm số $f(x)=\\dfrac{\\ln x}x$ với $x\\gt0$.",
+   "q": "Hàm số đồng biến trên khoảng nào dưới đây?",
+   "o": [
+    "$(1;+\\infty)$",
+    "$(0;e)$",
+    "$(e;+\\infty)$",
+    "$(0;+\\infty)$"
+   ],
+   "a": 1,
+   "hint": "$f^\\prime(x)=\\dfrac{1-\\ln x}{x^2}$.",
+   "steps": [
+    "$f^\\prime(x)\\gt0\\iff\\ln x\\lt1\\iff0\\lt x\\lt e$. Chọn **B**."
+   ],
+   "alt": "Trên $(e;+\\infty)$ hàm số nghịch biến và dần về 0."
+  },
+  {
+   "id": "vact-t1-4-tn29",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS5",
+   "tenDang": "Tham số để phương trình chứa logarit có hai nghiệm",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": false,
+   "nhom": [
+    28,
+    30
+   ],
+   "chung": "Cho hàm số $f(x)=\\dfrac{\\ln x}x$ với $x\\gt0$.",
+   "q": "Phương trình $\\ln x=mx$ có hai nghiệm phân biệt khi",
+   "o": [
+    "$m\\gt\\dfrac1e$",
+    "$m\\lt\\dfrac1e$",
+    "$0\\lt m\\lt\\dfrac1e$",
+    "$0\\lt m\\lt e$"
+   ],
+   "a": 2,
+   "hint": "Đưa về $f(x)=m$ rồi dùng bảng biến thiên.",
+   "steps": [
+    "$f(x)\\to-\\infty$ khi $x\\to0^+$, $f(e)=\\dfrac1e$, $f(x)\\to0$ khi $x\\to+\\infty$ và $f(x)\\gt0$ với $x\\gt1$.",
+    "Đường thẳng $y=m$ cắt đồ thị tại 2 điểm khi $0\\lt m\\lt\\dfrac1e$. Chọn **C**."
+   ],
+   "alt": "Khi $m\\le0$ hoặc $m=\\dfrac1e$ thì chỉ có 1 nghiệm."
+  },
+  {
+   "id": "vact-t1-4-tn30",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "KS8",
+   "tenDang": "Tìm hai số nguyên từ tính đơn điệu",
+   "mang": "Hàm số",
+   "muc": 3,
+   "thucTe": false,
+   "nhom": [
+    28,
+    30
+   ],
+   "chung": "Cho hàm số $f(x)=\\dfrac{\\ln x}x$ với $x\\gt0$.",
+   "q": "Có bao nhiêu cặp số nguyên dương $(a;b)$ với $a\\lt b$ thoả mãn $a^b=b^a$?",
+   "o": [
+    "0",
+    "1",
+    "2",
+    "Vô số"
+   ],
+   "a": 1,
+   "hint": "Lấy logarit hai vế để đưa về $f(a)=f(b)$.",
+   "steps": [
+    "$a^b=b^a\\iff b\\ln a=a\\ln b\\iff f(a)=f(b)$.",
+    "$f$ tăng trên $(0;e)$, giảm trên $(e;+\\infty)$ nên $a\\lt e\\lt b$, tức là $a=1$ hoặc $a=2$.",
+    "$a=1$: $f(1)=0$ nhưng $f(b)\\gt0$, loại. $a=2$: $f(2)=f(4)$ và $f$ giảm trên $(e;+\\infty)$ nên chỉ có $b=4$.",
+    "Có đúng 1 cặp là $(2;4)$. Chọn **B**."
+   ],
+   "alt": "Kiểm tra: $2^4=4^2=16$."
+  }
+ ]
+}

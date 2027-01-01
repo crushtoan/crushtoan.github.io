@@ -1,0 +1,1212 @@
+{
+ "id": "hsa-t1-2",
+ "kind": "hsa",
+ "grade": 12,
+ "ki": 2,
+ "color": "#b45309",
+ "title": "HSA – Đề tuần 1, số 2",
+ "sub": "Toán học và xử lí số liệu, 50 câu, 75 phút",
+ "min": 75,
+ "n": 50,
+ "qs": [
+  {
+   "id": "hsa-t1-2-tn1",
+   "t": "mc",
+   "topic": "Giới hạn – đạo hàm",
+   "dang": "GH",
+   "tenDang": "Giới hạn của hiệu hai căn bậc hai ở vô cực",
+   "mang": "Mũ – logarit, giới hạn, đạo hàm",
+   "muc": 1,
+   "thucTe": false,
+   "q": "$\\lim\\limits_{x\\to+\\infty}\\left(\\sqrt{x^2+6x}-\\sqrt{x^2-2x}\\right)$ bằng",
+   "o": [
+    "2",
+    "8",
+    "4",
+    "0"
+   ],
+   "a": 2,
+   "hint": "Nhân và chia với biểu thức liên hợp.",
+   "steps": [
+    "$\\sqrt{x^2+6x}-\\sqrt{x^2-2x}=\\dfrac{8x}{\\sqrt{x^2+6x}+\\sqrt{x^2-2x}}$.",
+    "Chia tử và mẫu cho $x$: $\\dfrac8{\\sqrt{1+\\frac6x}+\\sqrt{1-\\frac2x}}\\to\\dfrac82=4$. Chọn **C**."
+   ],
+   "alt": "Khi $x$ rất lớn, $\\sqrt{x^2+6x}$ xấp xỉ $x+3$, $\\sqrt{x^2-2x}$ xấp xỉ $x-1$, hiệu xấp xỉ 4."
+  },
+  {
+   "id": "hsa-t1-2-tn2",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS",
+   "tenDang": "Số có ba chữ số chia hết cho 11",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Chọn ngẫu nhiên một số tự nhiên có ba chữ số. Xác suất để số được chọn chia hết cho 11 bằng",
+   "o": [
+    "$\\dfrac{91}{900}$",
+    "$\\dfrac{41}{450}$",
+    "$\\dfrac1{11}$",
+    "$\\dfrac9{100}$"
+   ],
+   "a": 3,
+   "hint": "Các số chia hết cho 11 lập thành cấp số cộng.",
+   "steps": [
+    "Có 900 số có ba chữ số.",
+    "Các số chia hết cho 11: $110;121;\\dots;990$, có $\\dfrac{990-110}{11}+1=81$ số.",
+    "Xác suất: $\\dfrac{81}{900}=\\dfrac9{100}$. Chọn **D**."
+   ],
+   "alt": "$\\dfrac1{11}\\approx0{,}0909$ chỉ là giá trị gần đúng, vì 900 không chia hết cho 11."
+  },
+  {
+   "id": "hsa-t1-2-tn3",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "MP",
+   "tenDang": "Mặt phẳng qua một điểm và song song với mặt phẳng cho trước",
+   "mang": "Hình học Oxyz",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, mặt phẳng đi qua điểm $A(2;-1;1)$ và song song với mặt phẳng $(P):3x-2y+z-5=0$ cắt trục $Oz$ tại điểm có cao độ bằng",
+   "o": [
+    "3",
+    "$-9$",
+    "9",
+    "5"
+   ],
+   "a": 2,
+   "hint": "Mặt phẳng cần tìm có dạng $3x-2y+z+d=0$.",
+   "steps": [
+    "Thay toạ độ $A$: $6+2+1+d=0\\iff d=-9$.",
+    "Mặt phẳng $3x-2y+z-9=0$ cắt $Oz$ khi $x=y=0$: $z=9$. Chọn **C**."
+   ],
+   "alt": "$d=-9$ là hệ số tự do, còn cao độ giao điểm là 9."
+  },
+  {
+   "id": "hsa-t1-2-tn4",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML",
+   "tenDang": "Tổng các logarit rút gọn dây chuyền",
+   "mang": "Mũ – logarit, giới hạn, đạo hàm",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Giá trị của $\\log\\dfrac12+\\log\\dfrac23+\\log\\dfrac34+\\dots+\\log\\dfrac{99}{100}$ bằng",
+   "o": [
+    "$-1$",
+    "$-2$",
+    "$\\log99$",
+    "2"
+   ],
+   "a": 1,
+   "hint": "Tổng các logarit bằng logarit của tích.",
+   "steps": [
+    "$\\dfrac12\\cdot\\dfrac23\\cdot\\dfrac34\\cdots\\dfrac{99}{100}=\\dfrac1{100}$.",
+    "$\\log\\dfrac1{100}=-2$. Chọn **B**."
+   ],
+   "alt": "Cách khác: $\\log\\dfrac n{n+1}=\\log n-\\log(n+1)$, cộng lại chỉ còn $\\log1-\\log100=-2$."
+  },
+  {
+   "id": "hsa-t1-2-tn5",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "UDTP",
+   "tenDang": "Diện tích hình phẳng giữa căn bậc hai và parabol",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Hình phẳng giới hạn bởi hai đồ thị $y=\\sqrt x$ và $y=x^2$ có diện tích bằng",
+   "o": [
+    "1",
+    "$\\dfrac23$",
+    "$\\dfrac13$",
+    "$\\dfrac16$"
+   ],
+   "a": 2,
+   "hint": "Tìm hoành độ giao điểm trước.",
+   "steps": [
+    "$\\sqrt x=x^2\\iff x=0$ hoặc $x=1$.",
+    "Trên $[0;1]$: $\\sqrt x\\ge x^2$.",
+    "$S=\\displaystyle\\int_0^1\\left(\\sqrt x-x^2\\right)dx=\\dfrac23-\\dfrac13=\\dfrac13$. Chọn **C**."
+   ],
+   "alt": "Hai đồ thị đối xứng nhau qua đường thẳng $y=x$ và chia hình vuông cạnh 1 thành ba phần bằng nhau."
+  },
+  {
+   "id": "hsa-t1-2-tn6",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "MC",
+   "tenDang": "Độ dài đoạn mà mặt cầu chắn trên trục toạ độ",
+   "mang": "Hình học Oxyz",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, mặt cầu $(S):(x-2)^2+(y-3)^2+(z-4)^2=29$ cắt trục $Ox$ theo một đoạn thẳng có độ dài bằng",
+   "o": [
+    "8",
+    "$2\\sqrt{29}$",
+    "2",
+    "4"
+   ],
+   "a": 3,
+   "hint": "Cho $y=z=0$ trong phương trình mặt cầu.",
+   "steps": [
+    "$(x-2)^2+9+16=29\\iff(x-2)^2=4\\iff x=0$ hoặc $x=4$.",
+    "Độ dài đoạn thẳng: $4-0=4$. Chọn **D**."
+   ],
+   "alt": "Mặt cầu đi qua gốc toạ độ vì $4+9+16=29$."
+  },
+  {
+   "id": "hsa-t1-2-tn7",
+   "t": "mc",
+   "topic": "Đại số tổng hợp",
+   "dang": "TAPHOP",
+   "tenDang": "Đếm tập con chứa phần tử này, không chứa phần tử kia",
+   "mang": "Đại số 10",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho tập hợp $A=\\{1;2;3;4;5;6;7;8\\}$. Có bao nhiêu tập con gồm 4 phần tử của $A$ có chứa số 1 và không chứa số 8?",
+   "o": [
+    "35",
+    "20",
+    "15",
+    "70"
+   ],
+   "a": 1,
+   "hint": "Số 1 đã có sẵn, số 8 bị loại. Chỉ cần chọn thêm các phần tử khác.",
+   "steps": [
+    "Cần chọn thêm 3 phần tử từ 6 số $2;3;4;5;6;7$.",
+    "Số tập con: $C_6^3=20$. Chọn **B**."
+   ],
+   "alt": "$C_7^3=35$ là số tập con 4 phần tử chứa số 1, chưa loại số 8."
+  },
+  {
+   "id": "hsa-t1-2-tn8",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "HKG",
+   "tenDang": "Góc giữa hai đường chéo của hai mặt kề nhau",
+   "mang": "Hình học không gian",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho hình lập phương $ABCD.A^\\prime B^\\prime C^\\prime D^\\prime$. Góc giữa hai đường thẳng $AC$ và $A^\\prime B$ bằng",
+   "o": [
+    "$45^\\circ$",
+    "$90^\\circ$",
+    "$60^\\circ$",
+    "$30^\\circ$"
+   ],
+   "a": 2,
+   "hint": "Thay $AC$ bằng đường thẳng song song với nó đi qua $A^\\prime$.",
+   "steps": [
+    "$AC\\parallel A^\\prime C^\\prime$ nên góc cần tìm bằng góc giữa $A^\\prime C^\\prime$ và $A^\\prime B$.",
+    "Tam giác $A^\\prime BC^\\prime$ có ba cạnh đều là đường chéo của các mặt nên là tam giác đều.",
+    "Góc bằng $60^\\circ$. Chọn **C**."
+   ],
+   "alt": "Kiểm tra bằng toạ độ: $(1;1;0)\\cdot(1;0;-1)=1$, $\\cos\\varphi=\\dfrac1{\\sqrt2\\cdot\\sqrt2}=\\dfrac12$."
+  },
+  {
+   "id": "hsa-t1-2-tln1",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "OXYZ",
+   "tenDang": "Độ dài tổng các vectơ đến đỉnh một lục giác đều",
+   "mang": "Hình học Oxyz",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, lục giác đều $A_1A_2A_3A_4A_5A_6$ có tâm là $I(1;0;3)$. Cho điểm $M(3;2;4)$. Độ dài của vectơ $\\overrightarrow{MA_1}+\\overrightarrow{MA_2}+\\dots+\\overrightarrow{MA_6}$ bằng bao nhiêu?",
+   "a": 18,
+   "hint": "Chèn tâm $I$ vào từng vectơ.",
+   "steps": [
+    "$\\overrightarrow{MA_k}=\\overrightarrow{MI}+\\overrightarrow{IA_k}$.",
+    "Tổng các vectơ $\\overrightarrow{IA_k}$ bằng $\\vec0$ vì các đỉnh đối xứng từng cặp qua $I$.",
+    "Tổng bằng $6\\overrightarrow{MI}$, độ dài $6\\sqrt{4+4+1}=18$. Đáp án: **18**."
+   ],
+   "alt": "Không cần biết lục giác nằm trong mặt phẳng nào hay cạnh bằng bao nhiêu."
+  },
+  {
+   "id": "hsa-t1-2-tn9",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "LG",
+   "tenDang": "Giá trị lớn nhất của biểu thức đưa về bậc hai theo sin2x",
+   "mang": "Dãy số – lượng giác",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Giá trị lớn nhất của hàm số $y=\\sin^6x+\\cos^6x+\\sin2x$ bằng",
+   "o": [
+    "$\\dfrac43$",
+    "2",
+    "1",
+    "$\\dfrac54$"
+   ],
+   "a": 0,
+   "hint": "Đưa về hàm số bậc hai của $t=\\sin2x$ với $-1\\le t\\le1$.",
+   "steps": [
+    "$\\sin^6x+\\cos^6x=1-3\\sin^2x\\cos^2x=1-\\dfrac34\\sin^22x$.",
+    "$y=-\\dfrac34t^2+t+1$, đạt giá trị lớn nhất tại $t=\\dfrac23\\in[-1;1]$.",
+    "Giá trị lớn nhất: $-\\dfrac34\\cdot\\dfrac49+\\dfrac23+1=\\dfrac43$. Chọn **A**."
+   ],
+   "alt": "$\\dfrac54$ là giá trị tại $t=1$, chưa phải lớn nhất. 2 là kết quả khi lấy tổng hai giá trị lớn nhất riêng lẻ, chúng không đạt cùng lúc."
+  },
+  {
+   "id": "hsa-t1-2-tn10",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "NTC",
+   "tenDang": "Cuốn hình quạt thành chiếc phễu hình nón",
+   "mang": "Hình học không gian",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Từ một tấm tôn hình tròn bán kính 15 cm, người ta cắt bỏ một hình quạt có góc ở tâm $144^\\circ$ rồi gò phần còn lại thành một chiếc phễu hình nón (mép nối không đáng kể). Chiều cao của phễu bằng",
+   "o": [
+    "$3\\sqrt{21}$ cm",
+    "12 cm",
+    "9 cm",
+    "15 cm"
+   ],
+   "a": 1,
+   "hint": "Độ dài cung của phần còn lại bằng chu vi miệng phễu.",
+   "steps": [
+    "Phần còn lại có góc ở tâm $360^\\circ-144^\\circ=216^\\circ$, bằng $\\dfrac35$ hình tròn.",
+    "Chu vi miệng phễu: $\\dfrac35\\cdot2\\pi\\cdot15=18\\pi$ nên $r=9$ (cm).",
+    "Đường sinh bằng 15 cm: $h=\\sqrt{15^2-9^2}=12$ (cm). Chọn **B**."
+   ],
+   "alt": "Dùng nhầm phần bị cắt bỏ thì $r=6$ và $h=3\\sqrt{21}$."
+  },
+  {
+   "id": "hsa-t1-2-tn11",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "CUCTRI",
+   "tenDang": "Cực trị của hàm bậc nhất trừ sin",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Hàm số $y=x-2\\sin x$ có bao nhiêu điểm cực trị trên khoảng $(0;5\\pi)$?",
+   "o": [
+    "5",
+    "4",
+    "6",
+    "10"
+   ],
+   "a": 0,
+   "hint": "$y^\\prime=1-2\\cos x$.",
+   "steps": [
+    "$y^\\prime=0\\iff\\cos x=\\dfrac12\\iff x=\\pm\\dfrac\\pi3+k2\\pi$.",
+    "Trên $(0;5\\pi)$: $\\dfrac\\pi3;\\dfrac{5\\pi}3;\\dfrac{7\\pi}3;\\dfrac{11\\pi}3;\\dfrac{13\\pi}3$.",
+    "$y^\\prime$ đổi dấu tại cả 5 điểm. Chọn **A**."
+   ],
+   "alt": "$\\dfrac{17\\pi}3\\gt5\\pi$ nên không tính. Mỗi vòng $2\\pi$ có 2 điểm cực trị, nửa vòng cuối chỉ có 1."
+  },
+  {
+   "id": "hsa-t1-2-tn12",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "LG",
+   "tenDang": "Xác định hệ số của hàm cos từ đồ thị",
+   "mang": "Dãy số – lượng giác",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Hình vẽ cho biết một phần đồ thị của hàm số $y=a\\cos2x+b$ với $a,b$ là các số thực. Giá trị của $a-b$ bằng",
+   "fig": "<svg viewBox=\"0 0 330 230\" width=\"330\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"22.0\" y1=\"155.3\" x2=\"308.0\" y2=\"155.3\" stroke=\"currentColor\" stroke-width=\"1.3\"/><line x1=\"123.5\" y1=\"208.0\" x2=\"123.5\" y2=\"22.0\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M301.0 151.3 L308.0 155.3 L301.0 159.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><path d=\"M119.5 29.0 L123.5 22.0 L127.5 29.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><text x=\"306.0\" y=\"172.3\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">x</text><text x=\"111.5\" y=\"32.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">y</text><text x=\"114.5\" y=\"170.3\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\" font-style=\"italic\">O</text><line x1=\"195.9\" y1=\"155.3\" x2=\"195.9\" y2=\"186.3\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"123.5\" y1=\"186.3\" x2=\"195.9\" y2=\"186.3\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"268.4\" y1=\"155.3\" x2=\"268.4\" y2=\"62.3\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><line x1=\"123.5\" y1=\"62.3\" x2=\"268.4\" y2=\"62.3\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-dasharray=\"5 4\"/><path d=\"M35.8 173.3 L38.0 176.6 L40.1 179.4 L42.2 181.8 L44.3 183.7 L46.4 185.1 L48.5 185.9 L50.6 186.3 L52.8 186.1 L54.9 185.4 L57.0 184.2 L59.1 182.5 L61.2 180.4 L63.3 177.7 L65.4 174.6 L67.6 171.1 L69.7 167.1 L71.8 162.8 L73.9 158.2 L76.0 153.3 L78.1 148.2 L80.2 142.9 L82.4 137.4 L84.5 131.8 L86.6 126.1 L88.7 120.4 L90.8 114.8 L92.9 109.2 L95.0 103.8 L97.2 98.5 L99.3 93.5 L101.4 88.7 L103.5 84.2 L105.6 80.0 L107.7 76.2 L109.8 72.8 L112.0 69.9 L114.1 67.4 L116.2 65.4 L118.3 63.9 L120.4 62.9 L122.5 62.4 L124.6 62.4 L126.8 62.9 L128.9 64.0 L131.0 65.5 L133.1 67.6 L135.2 70.1 L137.3 73.1 L139.4 76.5 L141.6 80.4 L143.7 84.6 L145.8 89.1 L147.9 93.9 L150.0 99.0 L152.1 104.3 L154.2 109.7 L156.4 115.3 L158.5 120.9 L160.6 126.6 L162.7 132.3 L164.8 137.9 L166.9 143.4 L169.0 148.7 L171.2 153.8 L173.3 158.7 L175.4 163.2 L177.5 167.5 L179.6 171.4 L181.7 174.9 L183.8 178.0 L186.0 180.6 L188.1 182.7 L190.2 184.4 L192.3 185.5 L194.4 186.2 L196.5 186.3 L198.6 185.9 L200.8 185.0 L202.9 183.5 L205.0 181.6 L207.1 179.2 L209.2 176.3 L211.3 173.0 L213.4 169.3 L215.5 165.2 L217.7 160.8 L219.8 156.0 L221.9 151.0 L224.0 145.8 L226.1 140.4 L228.2 134.8 L230.3 129.2 L232.5 123.5 L234.6 117.8 L236.7 112.2 L238.8 106.7 L240.9 101.3 L243.0 96.2 L245.1 91.2 L247.3 86.6 L249.4 82.2 L251.5 78.2 L253.6 74.6 L255.7 71.4 L257.8 68.7 L259.9 66.4 L262.1 64.6 L264.2 63.3 L266.3 62.6 L268.4 62.3 L270.5 62.6 L272.6 63.3 L274.7 64.6 L276.9 66.4 L279.0 68.7 L281.1 71.4 L283.2 74.6 L285.3 78.2 L287.4 82.2 L289.5 86.6\" fill=\"none\" stroke=\"var(--pri,#2453d8)\" stroke-width=\"2.2\"/><line x1=\"195.9\" y1=\"152.3\" x2=\"195.9\" y2=\"158.3\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"195.9\" y=\"152.3\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">π/2</text><line x1=\"268.4\" y1=\"152.3\" x2=\"268.4\" y2=\"158.3\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"268.4\" y=\"172.3\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">π</text><line x1=\"120.5\" y1=\"62.3\" x2=\"126.5\" y2=\"62.3\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"112.5\" y=\"63.3\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">3</text><line x1=\"120.5\" y1=\"186.3\" x2=\"126.5\" y2=\"186.3\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"112.5\" y=\"195.3\" text-anchor=\"end\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">−1</text></svg>",
+   "figAlt": "Đồ thị dạng cos, cao nhất bằng 3 tại x = 0 và x = π, thấp nhất bằng −1 tại x = π/2.",
+   "o": [
+    "5",
+    "1",
+    "3",
+    "$-1$"
+   ],
+   "a": 1,
+   "hint": "Đọc giá trị lớn nhất và giá trị nhỏ nhất trên hình.",
+   "steps": [
+    "Tại $x=0$: $y=a+b=3$. Tại $x=\\dfrac\\pi2$: $y=-a+b=-1$.",
+    "Cộng hai phương trình: $2b=2\\iff b=1$, $a=2$.",
+    "$a-b=1$. Chọn **B**."
+   ],
+   "alt": "$b$ là trung bình cộng của giá trị lớn nhất và nhỏ nhất, $|a|$ là một nửa hiệu của chúng."
+  },
+  {
+   "id": "hsa-t1-2-tn13",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "TC",
+   "tenDang": "Tích khoảng cách từ một điểm trên đồ thị đến hai tiệm cận",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Gọi $M$ là một điểm bất kì thuộc đồ thị hàm số $y=\\dfrac{3x+1}{x-2}$. Tích các khoảng cách từ $M$ đến hai đường tiệm cận của đồ thị bằng",
+   "o": [
+    "7",
+    "1",
+    "6",
+    "5"
+   ],
+   "a": 0,
+   "hint": "Viết hàm số dưới dạng $y=3+\\dfrac k{x-2}$.",
+   "steps": [
+    "$y=3+\\dfrac7{x-2}$. Hai tiệm cận: $x=2$ và $y=3$.",
+    "Khoảng cách từ $M(x;y)$ đến hai tiệm cận: $|x-2|$ và $|y-3|=\\dfrac7{|x-2|}$.",
+    "Tích bằng 7. Chọn **A**."
+   ],
+   "alt": "Thử với $M(3;10)$: khoảng cách là 1 và 7, tích bằng 7."
+  },
+  {
+   "id": "hsa-t1-2-tln2",
+   "t": "sa",
+   "topic": "Hình học không gian",
+   "dang": "KC",
+   "tenDang": "Khoảng cách giữa cạnh đáy và cạnh bên của chóp tứ giác đều",
+   "mang": "Hình học không gian",
+   "muc": 2,
+   "thucTe": false,
+   "ps": "24/5",
+   "q": "Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng 6, chiều cao bằng 4. Khoảng cách giữa hai đường thẳng $AB$ và $SC$ bằng bao nhiêu? (Viết dưới dạng phân số tối giản.)",
+   "a": 4.8,
+   "hint": "$AB\\parallel CD$ nên $AB$ song song với mặt phẳng $(SCD)$.",
+   "steps": [
+    "$d(AB,SC)=d(AB,(SCD))=2\\,d(O,(SCD))$ với $O$ là tâm đáy.",
+    "Gọi $N$ là trung điểm $CD$: $ON=3$, $SO=4$, $SN=5$.",
+    "$d(O,(SCD))=\\dfrac{3\\cdot4}5=\\dfrac{12}5$, khoảng cách cần tìm là $\\dfrac{24}5$. Đáp án: $\\dfrac{24}{5}$, nhập là **24/5**."
+   ],
+   "alt": "$O$ nằm giữa $AB$ và $CD$ nên khoảng cách từ $AB$ gấp đôi khoảng cách từ $O$."
+  },
+  {
+   "id": "hsa-t1-2-tn14",
+   "t": "mc",
+   "topic": "Giới hạn – đạo hàm",
+   "dang": "TT",
+   "tenDang": "Tiếp tuyến đi qua gốc toạ độ của đồ thị hàm logarit",
+   "mang": "Mũ – logarit, giới hạn, đạo hàm",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tiếp tuyến của đồ thị hàm số $y=\\ln x$ đi qua gốc toạ độ có hệ số góc bằng",
+   "o": [
+    "1",
+    "$\\dfrac1e$",
+    "$e$",
+    "$\\dfrac1{e^2}$"
+   ],
+   "a": 1,
+   "hint": "Gọi hoành độ tiếp điểm là $a$ rồi cho tiếp tuyến đi qua $O$.",
+   "steps": [
+    "Tiếp tuyến: $y=\\dfrac1a(x-a)+\\ln a$.",
+    "Qua $O(0;0)$: $0=-1+\\ln a\\iff a=e$.",
+    "Hệ số góc: $\\dfrac1e$. Chọn **B**."
+   ],
+   "alt": "Gốc toạ độ không nằm trên đồ thị nên phải đặt ẩn là hoành độ tiếp điểm."
+  },
+  {
+   "id": "hsa-t1-2-tn15",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "GTLN",
+   "tenDang": "Tìm tham số từ giá trị nhỏ nhất trên đoạn",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Tích tất cả các giá trị của $m$ để giá trị nhỏ nhất của hàm số $y=\\dfrac{x-m^2}{x+4}$ trên đoạn $[0;4]$ bằng $-4$ là",
+   "o": [
+    "$-16$",
+    "4",
+    "$-36$",
+    "16"
+   ],
+   "a": 0,
+   "hint": "Xét dấu đạo hàm để biết giá trị nhỏ nhất đạt ở đầu mút nào.",
+   "steps": [
+    "$y^\\prime=\\dfrac{4+m^2}{(x+4)^2}\\gt0$ nên hàm số đồng biến trên $[0;4]$.",
+    "Giá trị nhỏ nhất là $y(0)=-\\dfrac{m^2}4=-4\\iff m^2=16\\iff m=\\pm4$.",
+    "Tích bằng $4\\cdot(-4)=-16$. Chọn **A**."
+   ],
+   "alt": "Lấy nhầm $y(4)=\\dfrac{4-m^2}8=-4$ thì ra $m^2=36$."
+  },
+  {
+   "id": "hsa-t1-2-tn16",
+   "t": "mc",
+   "topic": "Hình học phẳng, Oxy",
+   "dang": "OXY",
+   "tenDang": "Tập hợp điểm có tổng bình phương khoảng cách không đổi",
+   "mang": "Hình học phẳng, Oxy",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong mặt phẳng $Oxy$, cho $A(-3;0)$ và $B(3;0)$. Tập hợp các điểm $M$ thoả mãn $MA^2+MB^2=50$ là một đường tròn có bán kính bằng",
+   "o": [
+    "5",
+    "16",
+    "$5\\sqrt2$",
+    "4"
+   ],
+   "a": 3,
+   "hint": "Gọi $M(x;y)$ rồi khai triển.",
+   "steps": [
+    "$(x+3)^2+y^2+(x-3)^2+y^2=50$.",
+    "$2x^2+2y^2+18=50\\iff x^2+y^2=16$.",
+    "Đường tròn tâm $O$, bán kính 4. Chọn **D**."
+   ],
+   "alt": "Nếu điều kiện là $MA+MB=10$ thì tập hợp điểm là một elip."
+  },
+  {
+   "id": "hsa-t1-2-tn17",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "DONDIEU",
+   "tenDang": "Điều kiện đồng biến khi cô lập được tham số",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Có bao nhiêu số nguyên dương $m$ để hàm số $y=x^2+\\dfrac mx$ đồng biến trên khoảng $(2;+\\infty)$?",
+   "o": [
+    "15",
+    "8",
+    "16",
+    "2"
+   ],
+   "a": 2,
+   "hint": "$y^\\prime=2x-\\dfrac m{x^2}\\ge0$ với mọi $x\\gt2$.",
+   "steps": [
+    "$y^\\prime\\ge0\\iff m\\le2x^3$ với mọi $x\\gt2$.",
+    "$2x^3\\gt16$ khi $x\\gt2$ nên điều kiện là $m\\le16$.",
+    "Có 16 số nguyên dương. Chọn **C**."
+   ],
+   "alt": "$m=16$ vẫn nhận vì $x=2$ không thuộc khoảng đang xét."
+  },
+  {
+   "id": "hsa-t1-2-tn18",
+   "t": "mc",
+   "topic": "Hình học phẳng, Oxy",
+   "dang": "HTL",
+   "tenDang": "Chiều cao toà tháp đo từ hai vị trí",
+   "mang": "Hình học phẳng, Oxy",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Từ hai điểm $A$ và $B$ trên mặt đất nằm ngang, thẳng hàng với chân tháp và ở cùng một phía, người ta nhìn đỉnh tháp dưới các góc nâng $30^\\circ$ và $60^\\circ$. Biết $AB=40$ m và bỏ qua chiều cao người đo. Chiều cao của tháp bằng",
+   "o": [
+    "$20\\sqrt3$ m",
+    "$\\dfrac{40\\sqrt3}3$ m",
+    "$40\\sqrt3$ m",
+    "20 m"
+   ],
+   "a": 0,
+   "hint": "Gọi $S$ là đỉnh tháp. Tính các góc của tam giác $SAB$.",
+   "steps": [
+    "$\\widehat{SAB}=30^\\circ$, $\\widehat{SBA}=180^\\circ-60^\\circ=120^\\circ$ nên $\\widehat{ASB}=30^\\circ$.",
+    "Tam giác $SAB$ cân tại $B$: $SB=AB=40$ (m).",
+    "Chiều cao: $h=SB\\sin60^\\circ=20\\sqrt3$ (m). Chọn **A**."
+   ],
+   "alt": "Cách khác: $h\\left(\\dfrac1{\\tan30^\\circ}-\\dfrac1{\\tan60^\\circ}\\right)=40$."
+  },
+  {
+   "id": "hsa-t1-2-tln3",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "XSDK",
+   "tenDang": "Mũ bảo hiểm đạt chuẩn và chấn thương nặng",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "ps": "3/5",
+   "q": "Ở một địa phương, 80% số người đi xe máy đội mũ bảo hiểm đạt chuẩn. Khi xảy ra tai nạn, tỉ lệ bị chấn thương đầu nặng là 5% với người đội mũ đạt chuẩn và 30% với người đội mũ không đạt chuẩn. Một người bị tai nạn và chấn thương đầu nặng. Xác suất để người đó đội mũ không đạt chuẩn bằng bao nhiêu? (Viết dưới dạng phân số tối giản.)",
+   "a": 0.6,
+   "hint": "Dùng công thức Bayes, với hai khả năng \"mũ đạt chuẩn\" và \"mũ không đạt chuẩn\".",
+   "steps": [
+    "Mũ đạt chuẩn và chấn thương nặng: $0{,}8\\cdot0{,}05=0{,}04$.",
+    "Mũ không đạt chuẩn và chấn thương nặng: $0{,}2\\cdot0{,}3=0{,}06$.",
+    "Xác suất: $\\dfrac{0{,}06}{0{,}04+0{,}06}=\\dfrac35$. Đáp án: $\\dfrac{3}{5}$, nhập là **3/5**."
+   ],
+   "alt": "Người đội mũ không đạt chuẩn chỉ chiếm 20% nhưng chiếm tới 60% số ca chấn thương nặng."
+  },
+  {
+   "id": "hsa-t1-2-tn19",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "TUONGGIAO",
+   "tenDang": "Đường thẳng quay quanh tâm đối xứng cắt đồ thị bậc ba",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Có bao nhiêu số nguyên $k$ thuộc đoạn $[-10;10]$ để đường thẳng $y=k(x-1)$ cắt đồ thị hàm số $y=x^3-3x^2+2$ tại ba điểm phân biệt?",
+   "o": [
+    "14",
+    "12",
+    "8",
+    "13"
+   ],
+   "a": 3,
+   "hint": "Phương trình hoành độ giao điểm luôn có nghiệm $x=1$.",
+   "steps": [
+    "$x^3-3x^2+2=(x-1)(x^2-2x-2)$.",
+    "Phương trình: $(x-1)(x^2-2x-2-k)=0$. Cần $x^2-2x-2-k=0$ có 2 nghiệm phân biệt khác 1.",
+    "$\\Delta^\\prime=3+k\\gt0\\iff k\\gt-3$; tại $x=1$: $-3-k\\ne0$ (thoả mãn).",
+    "$k\\in\\{-2;-1;\\dots;10\\}$: 13 số. Chọn **D**."
+   ],
+   "alt": "Hai nghiệm còn lại có tổng bằng 2 nên hai giao điểm kia luôn đối xứng với nhau qua $(1;0)$."
+  },
+  {
+   "id": "hsa-t1-2-tn20",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XS",
+   "tenDang": "Chọn bốn đỉnh đa giác đều không tạo thành hình chữ nhật",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Chọn ngẫu nhiên 4 đỉnh của một đa giác đều 12 cạnh. Xác suất để 4 đỉnh được chọn không phải là bốn đỉnh của một hình chữ nhật bằng",
+   "o": [
+    "$\\dfrac{10}{11}$",
+    "$\\dfrac{32}{33}$",
+    "$\\dfrac1{33}$",
+    "$\\dfrac{31}{33}$"
+   ],
+   "a": 1,
+   "hint": "Hình chữ nhật có hai đường chéo là hai đường kính của đường tròn ngoại tiếp đa giác.",
+   "steps": [
+    "Số cách chọn: $C_{12}^4=495$.",
+    "Đa giác có 6 đường kính nối hai đỉnh. Chọn 2 đường kính được một hình chữ nhật: $C_6^2=15$.",
+    "Xác suất: $1-\\dfrac{15}{495}=\\dfrac{32}{33}$. Chọn **B**."
+   ],
+   "alt": "$\\dfrac1{33}$ là xác suất tạo thành hình chữ nhật (kể cả 3 hình vuông)."
+  },
+  {
+   "id": "hsa-t1-2-tn21",
+   "t": "mc",
+   "topic": "Hình học không gian",
+   "dang": "TTICH",
+   "tenDang": "Lăng trụ đứng có đáy là hình thoi",
+   "mang": "Hình học không gian",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Một khối lăng trụ đứng có đáy là hình thoi với hai đường chéo dài 6 và 8. Đường chéo dài nhất của khối lăng trụ bằng 10. Thể tích khối lăng trụ bằng",
+   "o": [
+    "288",
+    "48",
+    "144",
+    "192"
+   ],
+   "a": 2,
+   "hint": "Đường chéo dài nhất của lăng trụ có hình chiếu trên đáy là đường chéo dài của hình thoi.",
+   "steps": [
+    "Chiều cao: $h=\\sqrt{10^2-8^2}=6$.",
+    "Diện tích đáy: $\\dfrac{6\\cdot8}2=24$.",
+    "$V=24\\cdot6=144$. Chọn **C**."
+   ],
+   "alt": "Diện tích hình thoi bằng nửa tích hai đường chéo, quên chia 2 thì ra 288."
+  },
+  {
+   "id": "hsa-t1-2-tln4",
+   "t": "sa",
+   "topic": "Hình học Oxyz",
+   "dang": "DTH",
+   "tenDang": "Tìm tham số để hai đường thẳng cắt nhau",
+   "mang": "Hình học Oxyz",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, tìm $m$ để hai đường thẳng $d_1:\\begin{cases}x=1+t\\\\y=2-t\\\\z=3+2t\\end{cases}$ và $d_2:\\begin{cases}x=4+s\\\\y=1+s\\\\z=m+3s\\end{cases}$ cắt nhau.",
+   "a": 10,
+   "hint": "Hai phương trình đầu cho $t$ và $s$, phương trình thứ ba cho $m$.",
+   "steps": [
+    "$1+t=4+s$ và $2-t=1+s$: cộng lại $3=5+2s\\iff s=-1$, $t=2$.",
+    "$3+2\\cdot2=m-3\\iff m=10$.",
+    "Giao điểm $(3;0;7)$. Đáp án: **10**."
+   ],
+   "alt": "Phải dùng hai tham số khác nhau $t$ và $s$ cho hai đường thẳng."
+  },
+  {
+   "id": "hsa-t1-2-tn22",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "CD",
+   "tenDang": "Thang máy tăng tốc, chạy đều rồi giảm tốc",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một thang máy đi lên từ trạng thái đứng yên: 4 giây đầu tăng tốc đều với gia tốc 1 m/s², sau đó chạy đều trong 10 giây, cuối cùng giảm tốc đều với gia tốc có độ lớn 2 m/s² cho đến khi dừng. Thang máy đã đi lên được",
+   "o": [
+    "48 m",
+    "52 m",
+    "56 m",
+    "64 m"
+   ],
+   "a": 1,
+   "hint": "Vẽ đồ thị vận tốc theo thời gian, quãng đường là diện tích dưới đồ thị.",
+   "steps": [
+    "Cuối giai đoạn tăng tốc: $v=4$ m/s, quãng đường $\\dfrac{4\\cdot4}2=8$ (m).",
+    "Chạy đều: $4\\cdot10=40$ (m).",
+    "Giảm tốc: mất $4:2=2$ giây, quãng đường $\\dfrac{2\\cdot4}2=4$ (m).",
+    "Tổng: $8+40+4=52$ (m). Chọn **B**."
+   ],
+   "alt": "Đồ thị vận tốc là hình thang có hai đáy 16 và 10, chiều cao 4: diện tích $\\dfrac{(16+10)\\cdot4}2=52$."
+  },
+  {
+   "id": "hsa-t1-2-tln5",
+   "t": "sa",
+   "topic": "Mũ – logarit",
+   "dang": "ML",
+   "tenDang": "Máy móc mất giá đều theo phần trăm",
+   "mang": "Mũ – logarit, giới hạn, đạo hàm",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một chiếc máy in mới mua giá 800 triệu đồng. Mỗi năm giá trị của máy giảm 12% so với năm liền trước. Sau ít nhất bao nhiêu năm (số nguyên) thì giá trị của máy còn dưới một nửa giá lúc mua?",
+   "a": 6,
+   "hint": "Sau $n$ năm giá trị còn $800\\cdot0{,}88^n$.",
+   "steps": [
+    "$0{,}88^n\\lt0{,}5\\iff n\\gt\\log_{0{,}88}0{,}5$.",
+    "$\\log_{0{,}88}0{,}5\\approx5{,}42$ nên $n=6$. Đáp án: **6**."
+   ],
+   "alt": "Khi cơ số nhỏ hơn 1, lấy logarit hai vế thì bất đẳng thức đổi chiều. Số 800 triệu không ảnh hưởng đến đáp số."
+  },
+  {
+   "id": "hsa-t1-2-tn23",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "XSDK",
+   "tenDang": "Hai bệnh có liên quan với nhau",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Trong một cộng đồng, 10% số người mắc bệnh A. Trong số người mắc bệnh A, 60% mắc bệnh B. Trong số người không mắc bệnh A, 15% mắc bệnh B. Chọn ngẫu nhiên một người không mắc bệnh B. Xác suất để người đó mắc bệnh A gần nhất với giá trị nào sau đây?",
+   "o": [
+    "4%",
+    "31%",
+    "40%",
+    "5%"
+   ],
+   "a": 3,
+   "hint": "Tính xác suất không mắc bệnh B theo công thức xác suất toàn phần.",
+   "steps": [
+    "Mắc A, không mắc B: $0{,}1\\cdot0{,}4=0{,}04$.",
+    "Không mắc A, không mắc B: $0{,}9\\cdot0{,}85=0{,}765$.",
+    "Xác suất: $\\dfrac{0{,}04}{0{,}04+0{,}765}=\\dfrac{0{,}04}{0{,}805}\\approx0{,}0497$, khoảng 5%. Chọn **D**."
+   ],
+   "alt": "4% là xác suất vừa mắc A vừa không mắc B, chưa chia cho xác suất không mắc B."
+  },
+  {
+   "id": "hsa-t1-2-tn24",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "TP",
+   "tenDang": "Hàm số dưới dấu tích phân tìm từ cận trên",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Hàm số $f(x)$ liên tục trên $\\mathbb R$ thoả mãn $\\displaystyle\\int_0^xf(t)\\,dt=x^2e^x$ với mọi $x$. Giá trị $f(1)$ bằng",
+   "o": [
+    "$2e$",
+    "$3e^2$",
+    "$3e$",
+    "$e$"
+   ],
+   "a": 2,
+   "hint": "Lấy đạo hàm hai vế theo $x$.",
+   "steps": [
+    "Gọi $F$ là một nguyên hàm của $f$: $F(x)-F(0)=x^2e^x$.",
+    "Đạo hàm hai vế: $f(x)=2xe^x+x^2e^x$.",
+    "$f(1)=2e+e=3e$. Chọn **C**."
+   ],
+   "alt": "Thay $x=1$ vào đề chỉ được $\\displaystyle\\int_0^1f(t)\\,dt=e$, không phải $f(1)$."
+  },
+  {
+   "id": "hsa-t1-2-tln6",
+   "t": "sa",
+   "topic": "Dãy số – cấp số",
+   "dang": "DAYSO",
+   "tenDang": "Tổng nghịch đảo của tổng hai căn liên tiếp",
+   "mang": "Dãy số – lượng giác",
+   "muc": 2,
+   "thucTe": false,
+   "ps": "10/3",
+   "q": "Cho cấp số cộng $(u_n)$ có $u_1=1$ và công sai $d=3$. Tính tổng 40 số hạng $\\dfrac1{\\sqrt{u_1}+\\sqrt{u_2}}+\\dfrac1{\\sqrt{u_2}+\\sqrt{u_3}}+\\dots+\\dfrac1{\\sqrt{u_{40}}+\\sqrt{u_{41}}}$. (Viết dưới dạng phân số tối giản.)",
+   "a": 3.3333333333333335,
+   "hint": "Trục căn thức ở mẫu của từng số hạng.",
+   "steps": [
+    "$\\dfrac1{\\sqrt{u_n}+\\sqrt{u_{n+1}}}=\\dfrac{\\sqrt{u_{n+1}}-\\sqrt{u_n}}{u_{n+1}-u_n}=\\dfrac{\\sqrt{u_{n+1}}-\\sqrt{u_n}}3$.",
+    "Cộng lại: $\\dfrac{\\sqrt{u_{41}}-\\sqrt{u_1}}3$.",
+    "$u_{41}=1+40\\cdot3=121$ nên tổng bằng $\\dfrac{11-1}3=\\dfrac{10}3$. Đáp án: $\\dfrac{10}{3}$, nhập là **10/3**."
+   ],
+   "alt": "Số hạng cuối có $u_{41}$ chứ không phải $u_{40}$."
+  },
+  {
+   "id": "hsa-t1-2-tn25",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "NH",
+   "tenDang": "Nguyên hàm của phân thức có bậc tử lớn hơn bậc mẫu",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trên khoảng $(-1;+\\infty)$, họ nguyên hàm của hàm số $f(x)=\\dfrac{x^2}{x+1}$ là",
+   "o": [
+    "$\\dfrac{x^2}2-x+\\ln(x+1)+C$",
+    "$\\dfrac{x^3}3\\ln(x+1)+C$",
+    "$\\dfrac{x^2}2-x-\\ln(x+1)+C$",
+    "$\\dfrac{x^2}2+x+\\ln(x+1)+C$"
+   ],
+   "a": 0,
+   "hint": "Chia đa thức: $x^2=(x+1)(x-1)+1$.",
+   "steps": [
+    "$\\dfrac{x^2}{x+1}=x-1+\\dfrac1{x+1}$.",
+    "Nguyên hàm: $\\dfrac{x^2}2-x+\\ln(x+1)+C$. Chọn **A**."
+   ],
+   "alt": "Nguyên hàm của một thương không bằng thương hay tích các nguyên hàm."
+  },
+  {
+   "id": "hsa-t1-2-tn26",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "DAYSO",
+   "tenDang": "Tin nhắn lan truyền qua nhiều vòng",
+   "mang": "Dãy số – lượng giác",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một bạn gửi một thông báo cho 4 người (vòng 1). Mỗi người nhận được lại gửi tiếp cho 4 người mới chưa biết tin (vòng 2), cứ tiếp tục như vậy. Sau ít nhất bao nhiêu vòng thì tổng số người nhận được thông báo vượt quá 5000?",
+   "o": [
+    "7",
+    "5",
+    "6",
+    "1250"
+   ],
+   "a": 2,
+   "hint": "Số người nhận ở vòng $n$ là $4^n$.",
+   "steps": [
+    "Tổng sau $n$ vòng: $4+4^2+\\dots+4^n=\\dfrac{4\\left(4^n-1\\right)}3$.",
+    "$n=5$: $\\dfrac{4\\cdot1023}3=1364$. $n=6$: $\\dfrac{4\\cdot4095}3=5460\\gt5000$.",
+    "Vậy cần ít nhất 6 vòng. Chọn **C**."
+   ],
+   "alt": "Riêng vòng 6 mới có $4^6=4096$ người, nhưng phải cộng cả các vòng trước."
+  },
+  {
+   "id": "hsa-t1-2-tn27",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "GTLN",
+   "tenDang": "Giá trị lớn nhất của tổng biến số với căn",
+   "mang": "Hàm số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Giá trị lớn nhất của hàm số $y=x+\\sqrt{18-x^2}$ bằng",
+   "o": [
+    "$3\\sqrt2$",
+    "$6\\sqrt2$",
+    "9",
+    "6"
+   ],
+   "a": 3,
+   "hint": "Tập xác định: $\\left[-3\\sqrt2;3\\sqrt2\\right]$.",
+   "steps": [
+    "$y^\\prime=1-\\dfrac x{\\sqrt{18-x^2}}=0\\iff\\sqrt{18-x^2}=x\\iff x=3$.",
+    "$y(3)=3+3=6$; $y\\left(3\\sqrt2\\right)=3\\sqrt2$; $y\\left(-3\\sqrt2\\right)=-3\\sqrt2$.",
+    "Giá trị lớn nhất bằng 6. Chọn **D**."
+   ],
+   "alt": "Khi giải $\\sqrt{18-x^2}=x$ phải có $x\\ge0$, nên loại $x=-3$."
+  },
+  {
+   "id": "hsa-t1-2-tn28",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "MP",
+   "tenDang": "Mặt phẳng tiếp xúc mặt cầu và song song với mặt phẳng khác",
+   "mang": "Hình học Oxyz",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, hai mặt phẳng cùng song song với $(Q):2x-y+2z+5=0$ và cùng tiếp xúc với mặt cầu $(x-1)^2+(y-2)^2+(z+1)^2=16$ cách nhau một khoảng bằng",
+   "o": [
+    "4",
+    "16",
+    "8",
+    "12"
+   ],
+   "a": 2,
+   "hint": "Hai mặt phẳng tiếp xúc song song nằm về hai phía của tâm mặt cầu.",
+   "steps": [
+    "Bán kính mặt cầu $R=4$.",
+    "Mỗi mặt phẳng tiếp xúc cách tâm một khoảng bằng 4, hai mặt phẳng nằm về hai phía của tâm.",
+    "Khoảng cách giữa chúng bằng đường kính: $2R=8$. Chọn **C**."
+   ],
+   "alt": "Không cần viết phương trình. Nếu viết thì được $2x-y+2z+14=0$ và $2x-y+2z-10=0$, cách nhau $\\dfrac{24}3=8$."
+  },
+  {
+   "id": "hsa-t1-2-tn29",
+   "t": "mc",
+   "topic": "Mũ – logarit",
+   "dang": "ML",
+   "tenDang": "Sắp thứ tự ba logarit khác cơ số",
+   "mang": "Mũ – logarit, giới hạn, đạo hàm",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho $a=\\log_23$, $b=\\log_35$, $c=\\log_57$. Khẳng định nào sau đây đúng?",
+   "o": [
+    "$c\\lt b\\lt a$",
+    "$c\\lt a\\lt b$",
+    "$a\\lt b\\lt c$",
+    "$b\\lt c\\lt a$"
+   ],
+   "a": 0,
+   "hint": "Cả ba số đều lớn hơn 1. So sánh với $1{,}5=\\dfrac32$ trước.",
+   "steps": [
+    "$a=\\log_23\\gt\\dfrac32$ vì $3\\gt2^{1{,}5}\\approx2{,}83$.",
+    "$b=\\log_35\\lt\\dfrac32$ vì $5\\lt3^{1{,}5}\\approx5{,}20$; $b\\gt1{,}4$ vì $3^{1{,}4}\\approx4{,}66$.",
+    "$c=\\log_57\\lt1{,}4$ vì $5^{1{,}4}\\approx9{,}52$. Vậy $c\\lt b\\lt a$. Chọn **A**."
+   ],
+   "alt": "Bấm máy: $a\\approx1{,}585$; $b\\approx1{,}465$; $c\\approx1{,}209$."
+  },
+  {
+   "id": "hsa-t1-2-tln7",
+   "t": "sa",
+   "topic": "Khảo sát hàm số",
+   "dang": "CUCTRI",
+   "tenDang": "Đường thẳng qua hai điểm cực trị vuông góc với đường thẳng cho trước",
+   "mang": "Hàm số",
+   "muc": 3,
+   "thucTe": false,
+   "ps": "3/4",
+   "q": "Tìm $m$ để đường thẳng đi qua hai điểm cực trị của đồ thị hàm số $y=x^3-3x^2+1$ vuông góc với đường thẳng $y=(2m-1)x+3$. (Viết dưới dạng phân số tối giản.)",
+   "a": 0.75,
+   "hint": "Tìm toạ độ hai điểm cực trị rồi tính hệ số góc.",
+   "steps": [
+    "$y^\\prime=3x^2-6x=0\\iff x=0$ hoặc $x=2$: hai điểm cực trị $(0;1)$, $(2;-3)$.",
+    "Hệ số góc của đường thẳng đi qua hai điểm này: $\\dfrac{-3-1}2=-2$.",
+    "Vuông góc: $(2m-1)\\cdot(-2)=-1\\iff m=\\dfrac34$. Đáp án: $\\dfrac{3}{4}$, nhập là **3/4**."
+   ],
+   "alt": "Nếu đề yêu cầu song song thì $2m-1=-2$."
+  },
+  {
+   "id": "hsa-t1-2-tn30",
+   "t": "mc",
+   "topic": "Nguyên hàm – tích phân",
+   "dang": "UDTP",
+   "tenDang": "Nước còn lại trong cốc trụ nghiêng",
+   "mang": "Nguyên hàm – tích phân",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một cốc hình trụ có bán kính đáy 3 cm, chiều cao 10 cm đang đầy nước. Nghiêng cốc từ từ cho nước chảy ra đến khi mặt nước đi qua một đường kính của đáy cốc và vừa chạm miệng cốc ở phía thấp. Thể tích nước còn lại trong cốc bằng",
+   "o": [
+    "$15\\pi$ cm³",
+    "$45\\pi$ cm³",
+    "90 cm³",
+    "60 cm³"
+   ],
+   "a": 3,
+   "hint": "Cắt khối nước bởi các mặt phẳng vuông góc với đường kính đáy nói trên: thiết diện là tam giác vuông.",
+   "steps": [
+    "Chọn trục $Ox$ dọc theo đường kính, gốc là tâm đáy. Tại hoành độ $x$, cạnh góc vuông nằm trên đáy dài $\\sqrt{9-x^2}$.",
+    "Cạnh góc vuông thẳng đứng bằng $\\dfrac{10}3\\sqrt{9-x^2}$, diện tích thiết diện $S(x)=\\dfrac53(9-x^2)$.",
+    "$V=\\displaystyle\\int_{-3}^3\\dfrac53(9-x^2)dx=\\dfrac53\\cdot36=60$ (cm³). Chọn **D**."
+   ],
+   "alt": "Cắt bằng mặt phẳng đi qua đường kính đáy nên phần còn lại ít hơn nửa cốc ($45\\pi\\approx141$ cm³)."
+  },
+  {
+   "id": "hsa-t1-2-tln8",
+   "t": "sa",
+   "topic": "Khảo sát hàm số",
+   "dang": "GTLN",
+   "tenDang": "Số lần đặt hàng để chi phí kho thấp nhất",
+   "mang": "Hàm số",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một cửa hàng bán đều đặn 3600 chiếc máy quạt mỗi năm. Mỗi lần đặt hàng nhập về $x$ chiếc và tốn 400 nghìn đồng phí vận chuyển cố định. Số máy lưu kho trung bình là $\\dfrac x2$ chiếc, phí lưu kho 50 nghìn đồng mỗi chiếc mỗi năm. Cửa hàng nên đặt hàng bao nhiêu lần mỗi năm để tổng chi phí vận chuyển và lưu kho nhỏ nhất?",
+   "a": 15,
+   "hint": "Số lần đặt hàng mỗi năm là $\\dfrac{3600}x$.",
+   "steps": [
+    "Tổng chi phí: $f(x)=400\\cdot\\dfrac{3600}x+50\\cdot\\dfrac x2=\\dfrac{1440000}x+25x$ (nghìn đồng).",
+    "$f^\\prime(x)=25-\\dfrac{1440000}{x^2}=0\\iff x^2=57600\\iff x=240$.",
+    "Số lần đặt hàng: $3600:240=15$ lần. Đáp án: **15**."
+   ],
+   "alt": "Tại mức tối ưu, hai loại chi phí bằng nhau: $\\dfrac{1440000}{240}=25\\cdot240=6000$. Câu hỏi là số lần đặt, không phải số máy mỗi lần."
+  },
+  {
+   "id": "hsa-t1-2-tn31",
+   "t": "mc",
+   "topic": "Hình học Oxyz",
+   "dang": "DTH",
+   "tenDang": "Đường thẳng nằm trong mặt phẳng, cắt và vuông góc với đường thẳng khác",
+   "mang": "Hình học Oxyz",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Trong không gian $Oxyz$, cho đường thẳng $d:\\dfrac{x-1}1=\\dfrac y2=\\dfrac{z+1}1$ và mặt phẳng $(P):x+y+z-4=0$. Đường thẳng $\\Delta$ nằm trong $(P)$, cắt và vuông góc với $d$. Điểm nào dưới đây thuộc $\\Delta$?",
+   "o": [
+    "$(1;1;2)$",
+    "$(1;2;1)$",
+    "$(1;0;3)$",
+    "$(3;1;0)$"
+   ],
+   "a": 1,
+   "hint": "$\\Delta$ đi qua giao điểm của $d$ với $(P)$.",
+   "steps": [
+    "Giao điểm: $(1+t)+2t+(-1+t)=4\\iff t=1$, được $I(2;2;0)$.",
+    "Vectơ chỉ phương của $\\Delta$: $\\left[(1;2;1),(1;1;1)\\right]=(1;0;-1)$.",
+    "$\\Delta:x=2+k$, $y=2$, $z=-k$. Với $k=-1$ được điểm $(1;2;1)$. Chọn **B**."
+   ],
+   "alt": "Cả bốn điểm ở các phương án đều thuộc $(P)$ vì có tổng toạ độ bằng 4, nên phải xét thêm hướng của $\\Delta$."
+  },
+  {
+   "id": "hsa-t1-2-tln9",
+   "t": "sa",
+   "topic": "Giới hạn – đạo hàm",
+   "dang": "DH",
+   "tenDang": "Tốc độ thả dây khi cánh diều bay ngang",
+   "mang": "Mũ – logarit, giới hạn, đạo hàm",
+   "muc": 3,
+   "thucTe": true,
+   "q": "Một cánh diều bay ngang ở độ cao 30 m so với tay người cầm dây, ra xa với tốc độ 2,5 m/s. Coi dây diều luôn căng thẳng. Lúc dây dài 50 m, người đó đang phải thả dây với tốc độ bao nhiêu mét trên giây?",
+   "a": 2,
+   "hint": "Gọi $x$ là khoảng cách theo phương ngang, $s$ là độ dài dây thì $s^2=x^2+30^2$. Lấy đạo hàm hai vế theo thời gian.",
+   "steps": [
+    "Lúc $s=50$: $x=\\sqrt{50^2-30^2}=40$ (m).",
+    "$2s\\cdot s^\\prime=2x\\cdot x^\\prime\\iff s^\\prime=\\dfrac{x\\cdot x^\\prime}s$.",
+    "$s^\\prime=\\dfrac{40\\cdot2{,}5}{50}=2$ (m/s). Đáp án: **2**."
+   ],
+   "alt": "Dây dài ra chậm hơn tốc độ bay vì diều không bay dọc theo hướng của dây."
+  },
+  {
+   "id": "hsa-t1-2-tln10",
+   "t": "sa",
+   "topic": "Đại số tổng hợp",
+   "dang": "PTK",
+   "tenDang": "Phương trình chứa tổng và tích hai căn",
+   "mang": "Đại số 10",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Tổng tất cả các nghiệm của phương trình $\\sqrt{x+3}+\\sqrt{6-x}=3+\\sqrt{(x+3)(6-x)}$ bằng bao nhiêu?",
+   "a": 3,
+   "hint": "Đặt $t=\\sqrt{x+3}+\\sqrt{6-x}$ rồi tính $t^2$.",
+   "steps": [
+    "$t^2=9+2\\sqrt{(x+3)(6-x)}$ nên $\\sqrt{(x+3)(6-x)}=\\dfrac{t^2-9}2$.",
+    "$t=3+\\dfrac{t^2-9}2\\iff t^2-2t-3=0\\iff t=3$ (loại $t=-1$).",
+    "Khi đó $(x+3)(6-x)=0\\iff x=-3$ hoặc $x=6$. Tổng bằng 3. Đáp án: **3**."
+   ],
+   "alt": "Cách nhanh: đặt $u=\\sqrt{x+3}$, $v=\\sqrt{6-x}$ thì $u^2+v^2=9$ và $u+v=3+uv$."
+  },
+  {
+   "id": "hsa-t1-2-tn32",
+   "t": "mc",
+   "topic": "Khảo sát hàm số",
+   "dang": "DONDIEU",
+   "tenDang": "Hàm phân thức theo tan đồng biến trên khoảng",
+   "mang": "Hàm số",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Có bao nhiêu số nguyên $m$ thuộc đoạn $[-5;5]$ để hàm số $y=\\dfrac{\\tan x-3}{\\tan x-m}$ đồng biến trên khoảng $\\left(0;\\dfrac\\pi4\\right)$?",
+   "o": [
+    "9",
+    "10",
+    "7",
+    "8"
+   ],
+   "a": 3,
+   "hint": "Đặt $t=\\tan x$, $t$ tăng từ 0 đến 1 khi $x$ tăng từ 0 đến $\\dfrac\\pi4$.",
+   "steps": [
+    "$y=\\dfrac{t-3}{t-m}$ có $y^\\prime_t=\\dfrac{3-m}{(t-m)^2}$. Cần $3-m\\gt0$ và $m\\notin(0;1)$.",
+    "$m\\lt3$, kết hợp với $m$ nguyên thì điều kiện $m\\notin(0;1)$ luôn đúng.",
+    "$m\\in\\{-5;-4;\\dots;2\\}$: 8 số. Chọn **D**."
+   ],
+   "alt": "$m=0$ và $m=1$ vẫn nhận, vì $t$ không nhận hai giá trị này trên khoảng mở $(0;1)$."
+  },
+  {
+   "id": "hsa-t1-2-tln11",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "DEM",
+   "tenDang": "Số có một chữ số lặp lại đúng ba lần",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Có bao nhiêu số tự nhiên có 6 chữ số, trong đó chữ số 1 có mặt đúng ba lần, ba chữ số còn lại khác 1 và đôi một khác nhau?",
+   "a": 9520,
+   "hint": "Đếm cả những dãy bắt đầu bằng 0 rồi trừ đi.",
+   "steps": [
+    "Chọn vị trí cho ba chữ số 1: $C_6^3=20$ cách. Ba vị trí còn lại: $A_9^3=504$ cách. Có $20\\cdot504=10080$ dãy.",
+    "Dãy bắt đầu bằng 0: chọn vị trí cho ba chữ số 1 trong 5 vị trí sau: $C_5^3=10$ cách, hai vị trí còn lại $A_8^2=56$ cách. Có 560 dãy.",
+    "Số cần tìm: $10080-560=9520$. Đáp án: **9520**."
+   ],
+   "alt": "Chữ số đầu tiên của một số tự nhiên phải khác 0."
+  },
+  {
+   "id": "hsa-t1-2-tln12",
+   "t": "sa",
+   "topic": "Mũ – logarit",
+   "dang": "ML",
+   "tenDang": "Tìm số giá trị của tham số để bất phương trình có ít nghiệm nguyên",
+   "mang": "Mũ – logarit, giới hạn, đạo hàm",
+   "muc": 3,
+   "thucTe": false,
+   "q": "Có bao nhiêu số nguyên dương $y$ để bất phương trình $\\left(3^{x+1}-1\\right)\\left(3^x-y\\right)\\lt0$ (ẩn $x$) có không quá 4 nghiệm nguyên?",
+   "a": 81,
+   "hint": "Với $y\\ge1$ thì $3^x-y\\lt0$ và $3^{x+1}-1\\gt0$.",
+   "steps": [
+    "$3^{x+1}\\gt1\\iff x\\gt-1$. $3^x\\lt y\\iff x\\lt\\log_3y$.",
+    "Các nghiệm nguyên là $0;1;2;\\dots$ nhỏ hơn $\\log_3y$.",
+    "Có không quá 4 nghiệm khi $x=4$ không phải nghiệm: $\\log_3y\\le4\\iff y\\le81$.",
+    "Có 81 số nguyên dương $y$. Đáp án: **81**."
+   ],
+   "alt": "$y=81$ vẫn nhận vì khi đó $x\\lt4$, chỉ có 4 nghiệm $0;1;2;3$."
+  },
+  {
+   "id": "hsa-t1-2-tn33",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "DOCBD",
+   "tenDang": "Tháng có mức tăng lớn nhất so với tháng trước",
+   "mang": "Thống kê, số liệu",
+   "muc": 1,
+   "thucTe": true,
+   "nhom": [
+    45,
+    47
+   ],
+   "chung": "Biểu đồ trong hình vẽ cho biết số xe máy điện một cửa hàng bán được trong 6 tháng đầu năm.",
+   "chungFig": "<svg viewBox=\"0 0 340 220\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"48.7\" y=\"125.8\" width=\"30.9\" height=\"59.2\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"64.2\" y=\"120.8\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">30</text><text x=\"64.2\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T1</text><rect x=\"97.0\" y=\"110.0\" width=\"30.9\" height=\"75.0\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"112.5\" y=\"105.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">38</text><text x=\"112.5\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T2</text><rect x=\"145.4\" y=\"82.4\" width=\"30.9\" height=\"102.6\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"160.8\" y=\"77.4\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">52</text><text x=\"160.8\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T3</text><rect x=\"193.7\" y=\"90.3\" width=\"30.9\" height=\"94.7\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"209.2\" y=\"85.3\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">48</text><text x=\"209.2\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T4</text><rect x=\"242.0\" y=\"54.7\" width=\"30.9\" height=\"130.3\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"257.5\" y=\"49.7\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">66</text><text x=\"257.5\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T5</text><rect x=\"290.4\" y=\"35.0\" width=\"30.9\" height=\"150.0\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"305.8\" y=\"30.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">76</text><text x=\"305.8\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T6</text><line x1=\"38.0\" y1=\"185.0\" x2=\"332.0\" y2=\"185.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"38.0\" y1=\"14.0\" x2=\"38.0\" y2=\"185.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"42.0\" y=\"14.0\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">(xe)</text></svg>",
+   "chungFigAlt": "Biểu đồ cột số xe bán được: tháng 1 là 30, tháng 2 là 38, tháng 3 là 52, tháng 4 là 48, tháng 5 là 66, tháng 6 là 76.",
+   "q": "So với tháng liền trước, tháng nào có số xe bán được tăng nhiều nhất?",
+   "o": [
+    "Tháng 5",
+    "Tháng 6",
+    "Tháng 2",
+    "Tháng 3"
+   ],
+   "a": 0,
+   "hint": "Tính hiệu của từng cặp tháng liên tiếp.",
+   "steps": [
+    "Tháng 2: tăng 8. Tháng 3: tăng 14. Tháng 4: giảm 4. Tháng 5: tăng 18. Tháng 6: tăng 10.",
+    "Tháng 5 tăng nhiều nhất. Chọn **A**."
+   ],
+   "alt": "Tháng bán được nhiều nhất (tháng 6) chưa chắc là tháng tăng nhiều nhất."
+  },
+  {
+   "id": "hsa-t1-2-tn34",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "TK",
+   "tenDang": "Số tháng vượt mức trung bình",
+   "mang": "Thống kê, số liệu",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    45,
+    47
+   ],
+   "chung": "Biểu đồ trong hình vẽ cho biết số xe máy điện một cửa hàng bán được trong 6 tháng đầu năm.",
+   "chungFig": "<svg viewBox=\"0 0 340 220\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"48.7\" y=\"125.8\" width=\"30.9\" height=\"59.2\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"64.2\" y=\"120.8\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">30</text><text x=\"64.2\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T1</text><rect x=\"97.0\" y=\"110.0\" width=\"30.9\" height=\"75.0\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"112.5\" y=\"105.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">38</text><text x=\"112.5\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T2</text><rect x=\"145.4\" y=\"82.4\" width=\"30.9\" height=\"102.6\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"160.8\" y=\"77.4\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">52</text><text x=\"160.8\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T3</text><rect x=\"193.7\" y=\"90.3\" width=\"30.9\" height=\"94.7\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"209.2\" y=\"85.3\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">48</text><text x=\"209.2\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T4</text><rect x=\"242.0\" y=\"54.7\" width=\"30.9\" height=\"130.3\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"257.5\" y=\"49.7\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">66</text><text x=\"257.5\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T5</text><rect x=\"290.4\" y=\"35.0\" width=\"30.9\" height=\"150.0\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"305.8\" y=\"30.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">76</text><text x=\"305.8\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T6</text><line x1=\"38.0\" y1=\"185.0\" x2=\"332.0\" y2=\"185.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"38.0\" y1=\"14.0\" x2=\"38.0\" y2=\"185.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"42.0\" y=\"14.0\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">(xe)</text></svg>",
+   "chungFigAlt": "Biểu đồ cột số xe bán được: tháng 1 là 30, tháng 2 là 38, tháng 3 là 52, tháng 4 là 48, tháng 5 là 66, tháng 6 là 76.",
+   "q": "Có bao nhiêu tháng bán được nhiều hơn số xe trung bình mỗi tháng của cả 6 tháng?",
+   "o": [
+    "2",
+    "1",
+    "4",
+    "3"
+   ],
+   "a": 3,
+   "hint": "Tính số trung bình trước.",
+   "steps": [
+    "Tổng: $30+38+52+48+66+76=310$.",
+    "Trung bình: $310:6\\approx51{,}7$ xe.",
+    "Các tháng bán nhiều hơn: tháng 3 (52), tháng 5 (66), tháng 6 (76), có 3 tháng. Chọn **D**."
+   ],
+   "alt": "Tháng 3 chỉ hơn mức trung bình một chút, nên phải tính số trung bình chính xác thay vì ước lượng bằng mắt."
+  },
+  {
+   "id": "hsa-t1-2-tln13",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "XS",
+   "tenDang": "Chọn ngẫu nhiên hai tháng trong biểu đồ",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    45,
+    47
+   ],
+   "chung": "Biểu đồ trong hình vẽ cho biết số xe máy điện một cửa hàng bán được trong 6 tháng đầu năm.",
+   "chungFig": "<svg viewBox=\"0 0 340 220\" width=\"340\" style=\"max-width:100%;height:auto\" role=\"img\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"48.7\" y=\"125.8\" width=\"30.9\" height=\"59.2\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"64.2\" y=\"120.8\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">30</text><text x=\"64.2\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T1</text><rect x=\"97.0\" y=\"110.0\" width=\"30.9\" height=\"75.0\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"112.5\" y=\"105.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">38</text><text x=\"112.5\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T2</text><rect x=\"145.4\" y=\"82.4\" width=\"30.9\" height=\"102.6\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"160.8\" y=\"77.4\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">52</text><text x=\"160.8\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T3</text><rect x=\"193.7\" y=\"90.3\" width=\"30.9\" height=\"94.7\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"209.2\" y=\"85.3\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">48</text><text x=\"209.2\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T4</text><rect x=\"242.0\" y=\"54.7\" width=\"30.9\" height=\"130.3\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"257.5\" y=\"49.7\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">66</text><text x=\"257.5\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T5</text><rect x=\"290.4\" y=\"35.0\" width=\"30.9\" height=\"150.0\" fill=\"var(--pri,#2453d8)\" fill-opacity=\".75\"/><text x=\"305.8\" y=\"30.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">76</text><text x=\"305.8\" y=\"203.0\" text-anchor=\"middle\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">T6</text><line x1=\"38.0\" y1=\"185.0\" x2=\"332.0\" y2=\"185.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"38.0\" y1=\"14.0\" x2=\"38.0\" y2=\"185.0\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"42.0\" y=\"14.0\" text-anchor=\"start\" font-size=\"14\" font-family=\"inherit\" fill=\"currentColor\">(xe)</text></svg>",
+   "chungFigAlt": "Biểu đồ cột số xe bán được: tháng 1 là 30, tháng 2 là 38, tháng 3 là 52, tháng 4 là 48, tháng 5 là 66, tháng 6 là 76.",
+   "ps": "8/15",
+   "q": "Chọn ngẫu nhiên 2 trong 6 tháng. Xác suất để tổng số xe bán được của hai tháng đó lớn hơn 100 bằng bao nhiêu? (Viết dưới dạng phân số tối giản.)",
+   "a": 0.5333333333333333,
+   "hint": "Có 15 cặp tháng. Liệt kê các cặp có tổng lớn hơn 100.",
+   "steps": [
+    "Số cách chọn 2 tháng: $C_6^2=15$.",
+    "Các cặp có tổng lớn hơn 100: $30+76$; $38+66$; $38+76$; $52+66$; $52+76$; $48+66$; $48+76$; $66+76$, có 8 cặp.",
+    "Xác suất: $\\dfrac8{15}$. Đáp án: $\\dfrac{8}{15}$, nhập là **8/15**."
+   ],
+   "alt": "Cặp $52+48=100$ không lớn hơn 100 nên không tính."
+  },
+  {
+   "id": "hsa-t1-2-tn35",
+   "t": "mc",
+   "topic": "Xác suất",
+   "dang": "DEM",
+   "tenDang": "Số quân của bộ đôminô",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 1,
+   "thucTe": true,
+   "nhom": [
+    48,
+    50
+   ],
+   "chung": "Một bộ cờ đôminô gồm các quân hình chữ nhật, mỗi quân có hai đầu, mỗi đầu ghi một số từ 0 đến 6 (hai đầu có thể ghi cùng một số). Mỗi cặp số, không kể thứ tự, xuất hiện trên đúng một quân.",
+   "q": "Bộ cờ có bao nhiêu quân?",
+   "o": [
+    "21",
+    "28",
+    "49",
+    "42"
+   ],
+   "a": 1,
+   "hint": "Đếm riêng quân có hai đầu khác nhau và quân có hai đầu giống nhau.",
+   "steps": [
+    "Hai đầu khác nhau: $C_7^2=21$ quân.",
+    "Hai đầu giống nhau: 7 quân (0–0, 1–1, …, 6–6).",
+    "Tất cả 28 quân. Chọn **B**."
+   ],
+   "alt": "$7^2=49$ đếm cặp có thứ tự nên mỗi quân có hai đầu khác nhau bị đếm hai lần."
+  },
+  {
+   "id": "hsa-t1-2-tln14",
+   "t": "sa",
+   "topic": "Logic – số học",
+   "dang": "LOGIC",
+   "tenDang": "Tổng tất cả các số ghi trên bộ đôminô",
+   "mang": "Logic – số học",
+   "muc": 2,
+   "thucTe": true,
+   "nhom": [
+    48,
+    50
+   ],
+   "chung": "Một bộ cờ đôminô gồm các quân hình chữ nhật, mỗi quân có hai đầu, mỗi đầu ghi một số từ 0 đến 6 (hai đầu có thể ghi cùng một số). Mỗi cặp số, không kể thứ tự, xuất hiện trên đúng một quân.",
+   "q": "Tổng tất cả các số ghi trên bộ cờ bằng bao nhiêu?",
+   "a": 168,
+   "hint": "Mỗi số từ 0 đến 6 xuất hiện mấy lần trên cả bộ?",
+   "steps": [
+    "Số $k$ nằm trên 6 quân cùng với số khác (mỗi quân một lần) và trên quân $k$–$k$ (hai lần): tất cả 8 lần.",
+    "Tổng: $8(0+1+2+3+4+5+6)=8\\cdot21=168$. Đáp án: **168**."
+   ],
+   "alt": "Kiểm tra: 28 quân có 56 đầu, 7 số mỗi số 8 lần, $7\\cdot8=56$."
+  },
+  {
+   "id": "hsa-t1-2-tln15",
+   "t": "sa",
+   "topic": "Xác suất",
+   "dang": "XS",
+   "tenDang": "Hai quân đôminô ghép được với nhau",
+   "mang": "Tổ hợp – xác suất",
+   "muc": 3,
+   "thucTe": true,
+   "nhom": [
+    48,
+    50
+   ],
+   "chung": "Một bộ cờ đôminô gồm các quân hình chữ nhật, mỗi quân có hai đầu, mỗi đầu ghi một số từ 0 đến 6 (hai đầu có thể ghi cùng một số). Mỗi cặp số, không kể thứ tự, xuất hiện trên đúng một quân.",
+   "ps": "7/18",
+   "q": "Rút ngẫu nhiên 2 quân. Hai quân ghép được với nhau nếu chúng có ít nhất một số chung. Xác suất để hai quân rút được ghép được với nhau bằng bao nhiêu? (Viết dưới dạng phân số tối giản.)",
+   "a": 0.3888888888888889,
+   "hint": "Đếm theo từng số: có bao nhiêu cặp quân cùng chứa số $k$?",
+   "steps": [
+    "Số cách rút 2 quân: $C_{28}^2=378$.",
+    "Mỗi số có mặt trên 7 quân, cho $C_7^2=21$ cặp quân chung số đó.",
+    "Hai quân khác nhau không thể chung cả hai số nên không cặp nào bị đếm hai lần: $7\\cdot21=147$ cặp.",
+    "Xác suất: $\\dfrac{147}{378}=\\dfrac7{18}$. Đáp án: $\\dfrac{7}{18}$, nhập là **7/18**."
+   ],
+   "alt": "Mỗi số nằm trên 7 quân chứ không phải 8 quân, vì quân có hai đầu giống nhau chỉ tính là một quân."
+  }
+ ]
+}
