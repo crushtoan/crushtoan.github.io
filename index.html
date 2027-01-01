@@ -1131,6 +1131,7 @@ let user = null;
 let authMode = 'login', authErr = '', authBusy = false;
 let prof = null;      // hồ sơ của người đang đăng nhập {name, cls, school, province, email}
 let isTeacher = false;
+let canMa = false, coMa = false;   // xác minh 2 bước: đã bật mà phiên này chưa nhập mã; đã bật và đã nhập
 const myName = () => (prof && prof.name) || (user && user.user_metadata && user.user_metadata.name) || 'bạn';
 const initials = n => n==='bạn' ? '?' : n.trim().split(/\s+/).slice(-2).map(w=>w[0]).join('').toUpperCase();
 
@@ -4134,7 +4135,7 @@ const TINH = 'Đà Nẵng,An Giang,Bắc Ninh,Cà Mau,Cao Bằng,Cần Thơ,Đ�
 const tinhSel = v => `<select name="province" required><option value="">Chọn tỉnh, thành phố</option>${TINH.map(t=>`<option ${t===v?'selected':''}>${t}</option>`).join('')}</select>`;
 function authCard(){
   if(!sb) return '';
-  if(user) return `${isTeacher?`<div class="card"><h2>Dành cho thầy cô</h2><p class="muted small" style="margin:0 0 10px">Xem em nào vào học, làm đề nào, được bao nhiêu điểm.</p><button class="btn block" data-acc="class">Danh sách học sinh</button><button class="btn ghost block" style="margin-top:8px" data-acc="bao">Học sinh báo lỗi đề${soBao?` (${soBao} mới)`:''}</button></div>`:''}
+  if(user) return `${canMa?`<div class="card auth"><h2>Xác minh 2 bước</h2><p class="small muted" style="margin:0">Mở ứng dụng xác minh trên điện thoại, nhập mã của Thi Điểm Cao để xem danh sách học sinh.</p><form id="maForm">${oMa}<p class="err" role="alert" id="maErr" hidden></p><button class="btn block" style="margin-top:14px">Xác nhận</button></form></div>`:''}${isTeacher?`<div class="card"><h2>Dành cho thầy cô</h2><p class="muted small" style="margin:0 0 10px">Xem em nào vào học, làm đề nào, được bao nhiêu điểm.</p><button class="btn block" data-acc="class">Danh sách học sinh</button><button class="btn ghost block" style="margin-top:8px" data-acc="bao">Học sinh báo lỗi đề${soBao?` (${soBao} mới)`:''}</button><button class="${coMa?'linkbtn':'btn ghost block'}" style="margin-top:8px" data-acc="${coMa?'matat':'mabat'}">${coMa?'Tắt xác minh 2 bước':'Bật xác minh 2 bước'}</button></div>`:''}
   <div class="card"><div class="row" style="gap:8px"><button class="btn ghost" style="flex:1" data-acc="edit">Sửa thông tin</button><button class="btn plain" style="flex:1" data-acc="logout">Đăng xuất</button></div></div>`;
   const up = authMode==='signup', d = authDraft, v = k => esc(d[k]||'');
   return `<div class="card auth" id="authBox"><h2>${up?'Tạo tài khoản':'Đăng nhập'}</h2>
@@ -4145,8 +4146,8 @@ function authCard(){
       <label>Trường<input name="school" value="${v('school')}" maxlength="60" placeholder="Không bắt buộc" autocomplete="off"></label></div>
       <label>Tỉnh/Thành phố sinh sống${tinhSel(d.province)}</label>`:''}
       <label>Email<input name="email" type="email" value="${v('email')}" required maxlength="120" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false">${up?'<small>Dùng để đăng nhập, không cần mở thư xác nhận</small>':''}</label>
-      <label class="pw">Mật khẩu<input name="pw" type="password" required minlength="6" maxlength="72" autocomplete="${up?'new-password':'current-password'}"><button type="button" data-acc="show">Hiện</button></label>
-      ${up?`<small>Ít nhất 6 kí tự</small><label class="ck"><input type="checkbox" name="ok" required><span>Tớ và bố mẹ (hoặc người giám hộ) đồng ý cho lưu các thông tin này. <button type="button" class="linkbtn" data-acc="info">Xem thêm</button></span></label>`:''}
+      <label class="pw">Mật khẩu<input name="pw" type="password" required minlength="${up?8:6}" maxlength="72" autocomplete="${up?'new-password':'current-password'}"><button type="button" data-acc="show">Hiện</button></label>
+      ${up?`<small>Ít nhất 8 kí tự</small><label class="ck"><input type="checkbox" name="ok" required><span>Tớ và bố mẹ (hoặc người giám hộ) đồng ý cho lưu các thông tin này. <button type="button" class="linkbtn" data-acc="info">Xem thêm</button></span></label>`:''}
       ${authErr?`<p class="err" role="alert">${esc(authErr)}</p>`:''}
       <button class="btn block" style="margin-top:14px" ${authBusy?'disabled':''}>${authBusy?'Đang xử lí…':up?'Tạo tài khoản':'Đăng nhập'}</button>
     </form>
@@ -4163,7 +4164,7 @@ function editModal(err){
     <label class="field">Họ và tên<input name="name" value="${esc(p.name||'')}" required maxlength="40"></label>
     <div class="two"><label class="field">Lớp<input name="cls" value="${esc(p.cls||'')}" maxlength="12"></label><label class="field">Trường<input name="school" value="${esc(p.school||'')}" maxlength="60"></label></div>
     <label class="field">Tỉnh/Thành phố sinh sống${tinhSel(p.province)}</label>
-    <label class="field">Mật khẩu mới<input name="pw" type="password" minlength="6" maxlength="72" autocomplete="new-password" placeholder="Để trống nếu không đổi"></label>
+    <label class="field">Mật khẩu mới<input name="pw" type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="Để trống nếu không đổi"></label>
     ${err?`<p class="err" role="alert">${esc(err)}</p>`:''}
     <div class="row"><button type="button" class="btn plain" data-close>Huỷ</button><button class="btn">Lưu</button></div></form>
     <p style="text-align:center;margin:14px 0 0"><button class="linkbtn" style="color:var(--bad)" data-acc="del">Xoá tài khoản</button></p>`);
@@ -4183,6 +4184,9 @@ function accountClick(b){
     case 'edit': editModal(); break;
     case 'logout': logout(); break;
     case 'logout!': closeModal(); sb.auth.signOut({scope:'local'}); break;
+    case 'mabat': batMa(b); break;
+    case 'matat': modal('<h2>Tắt xác minh 2 bước?</h2><p class="muted" style="margin:0">Ai biết mật khẩu của thầy cô sẽ vào được danh sách học sinh.</p><div class="row"><button class="btn plain" data-close>Giữ lại</button><button class="btn" style="background:var(--bad);color:#fff" data-acc="matat!">Tắt</button></div>'); break;
+    case 'matat!': tatMa(b); break;
     case 'class': go('class'); break;
     case 'bao': go('bao'); break;
     case 'excel': classExcel(); break;
@@ -4570,7 +4574,7 @@ document.addEventListener('dragover', ev => { const t=ev.target.closest&&ev.targ
 document.addEventListener('drop', ev => { const t=ev.target.closest&&ev.target.closest('.blank'), m=/^tok(\d+)$/.exec(ev.dataTransfer.getData('text/plain')); if(t&&m&&take){ ev.preventDefault(); ddPut(Number(m[1]), Number(t.dataset.blank)); } });
 document.addEventListener('click', ev => { if(ev.target.closest('#doQuit')){ closeModal(); clearInterval(tick); boThi(); take=null; go('exams'); } });
 document.addEventListener('input', ev => { if(take && !take.bai && ev.target.classList.contains('sa')){ take.ans[take.i]=ev.target.value; luuThi(); const nb=document.querySelector(`.qnav [data-jump="${take.i}"]`); if(nb) nb.classList.toggle('done', ev.target.value.trim()!==''); } });
-document.addEventListener('submit', ev => { if(ev.target.id==='authForm'){ ev.preventDefault(); doAuth(ev.target); return; } if(ev.target.id==='baoForm'){ ev.preventDefault(); guiBao(ev.target); return; } if(ev.target.id==='profForm'){ ev.preventDefault(); saveProfile(ev.target); return; } if(ev.target.id==='composer'){ ev.preventDefault(); const i=$('#chatIn'); const v=i.value; i.value=''; userSays(v); } });
+document.addEventListener('submit', ev => { if(ev.target.id==='authForm'){ ev.preventDefault(); doAuth(ev.target); return; } if(ev.target.id==='baoForm'){ ev.preventDefault(); guiBao(ev.target); return; } if(ev.target.id==='maForm'){ ev.preventDefault(); nhapMa(ev.target); return; } if(ev.target.id==='profForm'){ ev.preventDefault(); saveProfile(ev.target); return; } if(ev.target.id==='composer'){ ev.preventDefault(); const i=$('#chatIn'); const v=i.value; i.value=''; userSays(v); } });
 document.addEventListener('input', ev => { if(ev.target.id==='locTim'){ locTim = ev.target.value; locDe(); } if(ev.target.id==='tsTim'){ ts.tim = ev.target.value; tsVe(); } if(ev.target.id==='tvNganh'){ tv.ng = ev.target.value; tvSo = 8; tvVe(); } if(ev.target.id==='tsNganh') tsLocNganh(ev.target.value); });
 document.addEventListener('change', ev => { if(ev.target.id==='tsNhom'){ ts.nhom = ev.target.value; tsVe(); } });
 document.addEventListener('input', ev => { if(ev.target.id==='nick') store.set('nick', cleanNick(ev.target.value)); });
@@ -4715,18 +4719,62 @@ function refresh(){
   if(v==='feed') renderFeed(); else if(v==='exams') renderExams(); else if(v==='me') renderMe(); else if(v==='st') renderST();
   else if(v==='chat' && chat && !chat.busy) renderChat();
 }
+/* Xác minh 2 bước (chỉ bật được từ tài khoản giáo viên). Kho chỉ mở quyền giáo viên khi phiên đã nhập mã, xem is_teacher() trong supabase-setup.sql. */
+async function xemMa(){
+  const {data, error} = await sb.auth.mfa.getAuthenticatorAssuranceLevel(); if(error) throw error;
+  coMa = data.currentLevel==='aal2'; canMa = !coMa && data.nextLevel==='aal2';
+}
+const oMa = `<label class="field">Mã 6 số<input name="ma" required inputmode="numeric" autocomplete="one-time-code" maxlength="7" pattern="[0-9 ]{6,7}" placeholder="123456"></label>`;
+const loiMa = e => e && (e.code==='mfa_verification_failed' || e.status===422) ? 'Mã chưa đúng hoặc đã hết hạn. Thầy cô nhập mã đang hiện trong ứng dụng nhé.' : authMsg(e||{});
+async function batMa(b){
+  b.disabled = true;
+  try{
+    const cu = await sb.auth.mfa.listFactors(); if(cu.error) throw cu.error;
+    for(const f of cu.data.all) if(f.status!=='verified') await sb.auth.mfa.unenroll({factorId:f.id});   // lần trước bật dở
+    const {data, error} = await sb.auth.mfa.enroll({factorType:'totp', friendlyName:'Thi Điểm Cao', issuer:'Thi Điểm Cao'}); if(error) throw error;
+    modal(`<h2>Bật xác minh 2 bước</h2>
+      <p style="margin:0 0 8px">1. Cài ứng dụng <b>Google Authenticator</b> trên điện thoại.</p>
+      <p style="margin:0 0 8px">2. Trong ứng dụng, bấm dấu + rồi quét mã này:</p>
+      <img src="${esc(data.totp.qr_code)}" alt="Mã QR để quét bằng ứng dụng xác minh" width="200" height="200" style="display:block;margin:0 auto;background:#fff;padding:8px;border-radius:12px">
+      <p class="small" style="margin:8px 0">Đang mở web trên chính điện thoại đó thì chọn "Nhập khoá thiết lập" và dán khoá: <b style="user-select:all;word-break:break-all">${esc(data.totp.secret)}</b></p>
+      <form id="maForm" data-f="${esc(data.id)}" data-moi="1">${oMa.replace('Mã 6 số','3. Nhập mã 6 số đang hiện trong ứng dụng')}<p class="err" role="alert" id="maErr" hidden></p>
+      <div class="row"><button type="button" class="btn plain" data-close>Huỷ</button><button class="btn">Bật</button></div></form>`);
+  }catch(e){ toast(authMsg(e)); }
+  b.disabled = false;
+}
+async function nhapMa(f){
+  const nut = f.querySelector('.btn:not(.plain)'), o = f.querySelector('#maErr'), ai = user && user.id; nut.disabled = true; o.hidden = true;
+  try{
+    let id = f.dataset.f;
+    if(!id){ const {data, error} = await sb.auth.mfa.listFactors(); if(error) throw error; id = data.totp[0] && data.totp[0].id; }
+    const {error} = await sb.auth.mfa.challengeAndVerify({factorId:id, code:f.ma.value.replace(/\s/g,'')}); if(error) throw error;
+    await xemMa(); const t = await sb.rpc('is_teacher'); if(!user || user.id!==ai) return;
+    isTeacher = t.data===true; if(isTeacher) demBao();
+    if(f.dataset.moi){ closeModal(); toast('Đã bật xác minh 2 bước.'); } else toast('Đăng nhập thành công!');
+    if(choLop && isTeacher){ const v = choLop; choLop = ''; go(v); } else refresh();
+  }catch(e){ o.textContent = loiMa(e); o.hidden = false; nut.disabled = false; f.ma.select(); }
+}
+async function tatMa(b){
+  b.disabled = true;
+  try{
+    const {data, error} = await sb.auth.mfa.listFactors(); if(error) throw error;
+    for(const f of data.totp){ const r = await sb.auth.mfa.unenroll({factorId:f.id}); if(r.error) throw r.error; }
+    await sb.auth.refreshSession(); await xemMa(); closeModal(); toast('Đã tắt xác minh 2 bước.'); refresh();
+  }catch(e){ toast(authMsg(e)); b.disabled = false; }
+}
 async function setUser(s){
   const was = user && user.id, now = (s && s.user) || null;
   user = now; authReady = true; doiSoTay(now ? now.id : '');
   if(now && now.id!==was){
-    prof = null; isTeacher = false; klass = null; hoiThich = 0;
+    prof = null; isTeacher = false; canMa = coMa = false; klass = null; hoiThich = 0;
     try{
       const [p, t] = await Promise.all([sb.from('profiles').select('email,name,cls,school,province').eq('id',now.id).maybeSingle(), sb.rpc('is_teacher'), sb.rpc('ghi_lan_vao')]);
       if(!user || user.id!==now.id) return;
-      prof = p.data; isTeacher = t.data===true;
+      prof = p.data; await xemMa().catch(e=>console.warn(e.message)); if(!user || user.id!==now.id) return;
+      isTeacher = t.data===true && !canMa;
       if(isTeacher) demBao();
       if(choLop && isTeacher && $('#v-me').classList.contains('on')) go(choLop);
-      choLop = '';
+      if(!canMa) choLop = '';
       const k = prof && /^1[0-2]/.exec(prof.cls); // lớp 12A1 thì Crush tự biết là khối 12
       if(k && !store.get('lop',null)) store.set('lop',{k:Number(k[0]), n:namHoc()});
       // Bài làm lúc chưa đăng nhập được chuyển vào tài khoản, rồi xoá bản khách để thầy không thấy hai lần
@@ -4739,7 +4787,7 @@ async function setUser(s){
     }catch(e){}
   }
   if(!now && !was) guiDiem();
-  if(!now && was){ history = []; store.set('hist', []); tuCham = {}; store.set('tl', {}); baiLam = {}; store.set('bai', {}); store.set('lop', null); store.set('phay', null); ph = {lop:null, ds:{}}; store.set('thi', null); chat = null; phien.set('chat', null); prof = null; isTeacher = false; klass = null; khach = null; dsBao = null; soBao = 0; if($('#v-class').classList.contains('on') || $('#v-bao').classList.contains('on') || $('#v-phay').classList.contains('on')) go('me'); }
+  if(!now && was){ history = []; store.set('hist', []); tuCham = {}; store.set('tl', {}); baiLam = {}; store.set('bai', {}); store.set('lop', null); store.set('phay', null); ph = {lop:null, ds:{}}; store.set('thi', null); chat = null; phien.set('chat', null); prof = null; isTeacher = false; canMa = coMa = false; klass = null; khach = null; dsBao = null; soBao = 0; if($('#v-class').classList.contains('on') || $('#v-bao').classList.contains('on') || $('#v-phay').classList.contains('on')) go('me'); }
   if((now && now.id)!==was) refresh();   // chỉ vẽ lại khi đổi người, để không xoá chữ đang gõ
   guiThich();
 }

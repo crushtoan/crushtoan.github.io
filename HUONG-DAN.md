@@ -265,6 +265,17 @@ Làm một lần, xong thì mỗi lần sửa web là địa chỉ này tự c�
 - **Hạn mức:** 10 GB tải mỗi tháng, vượt thì địa chỉ này tắt tới đầu tháng sau. Máy mới tốn khoảng 0,6 MB, mỗi lần mở lại khoảng 0,1 MB. Đề, phông chữ và bộ tách nền của Photobook được tải từ `crushtoan.github.io` cho đỡ tốn, nên **đừng xoá địa chỉ cũ**.
 - **Chuyển học sinh sang địa chỉ mới:** đang bật (`CHUYEN:true` ở đầu `index.html`, đổi thành `false` là tắt). Link cũ mở bằng trình duyệt tự sang địa chỉ mới, mang theo điểm trên máy. Em đã đăng nhập thì đăng nhập lại một lần. App đã cài vẫn chạy ở địa chỉ cũ. Địa chỉ mới bị tắt thì học sinh ở lại địa chỉ cũ.
 
+## Bảo mật
+
+- **Xác minh 2 bước** cho các tài khoản quản trị: GitHub, Google (Firebase), Supabase, Vercel, Cloudflare, Groq, Resend. Ai vào được một trong các tài khoản này là vào được web.
+- **Xác minh 2 bước cho tài khoản giáo viên trên web**: chạy lại `supabase-setup.sql` trước, rồi vào Hồ sơ → Bật xác minh 2 bước, quét mã bằng Google Authenticator. Từ đó mỗi lần đăng nhập phải nhập thêm mã 6 số thì mới thấy danh sách học sinh. Mất điện thoại thì chạy dòng `delete from auth.mfa_factors …` ở cuối `supabase-setup.sql`.
+- **Supabase → Authentication**: độ dài mật khẩu tối thiểu đặt là **8**. Em đã có mật khẩu ngắn hơn vẫn đăng nhập bình thường.
+- **Vercel → dự án → Firewall → Configure → New Rule**: Request Path **Equals** `/api/chat`, hành động **Rate Limit**, 600 giây, 150 lượt, tính theo IP, rồi **Review Changes → Publish**. Gói miễn phí được một quy tắc loại này. Một lớp chung wifi bị chặn nhầm thì tăng số lượt.
+- **Sao lưu**: gói Supabase miễn phí không có bản sao lưu để tải. Mỗi tuần mở Danh sách học sinh, bấm "Tải danh sách về Excel" và cất ở nơi riêng, **không** đưa lên kho GitHub vì kho công khai.
+- **Các dòng bảo vệ trình duyệt** nằm ở `headers` trong `vercel.json`, dùng chung cho cả Vercel và crushtoan.web.app. Web gọi thêm địa chỉ ngoài nào thì thêm địa chỉ đó vào `Content-Security-Policy`, không thì trình duyệt chặn.
+- Trang web ở địa chỉ lạ không gọi được `api/`. Thêm địa chỉ mới cho web thì thêm vào `ALLOWED` trong `api/_cors.js`.
+- Khoá bí mật chỉ để trong biến môi trường của Vercel hoặc Secrets của GitHub, không ghi vào mã.
+
 ## Giới hạn của các gói miễn phí (nên biết)
 
 - **Vercel Hobby**: miễn phí cho dự án cá nhân, phi thương mại. Nếu sau này thu tiền học sinh thì cần gói trả phí.
