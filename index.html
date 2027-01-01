@@ -27,7 +27,7 @@ NHA.gz = (kieu, b) => new Response(new Blob([b]).stream().pipeThrough(kieu));
 NHA.goi = async () => {
   try{
     const o = {}, ls = localStorage, vao = Object.keys(ls).some(k=>/^sb-.*-auth-token$/.test(k));
-    for(const k of ['hist','tl','bai','may','lop','nick','liked','asked','duelBest','duelDone','duelGrade','insHide','phay','soTay','soTayAi','ngonNgu']){ const v = ls.getItem('ocb_'+k); if(v && v!=='null') o['ocb_'+k] = JSON.parse(v); }
+    for(const k of ['hist','tl','bai','may','lop','nick','thich','maThich','asked','duelBest','duelDone','duelGrade','insHide','phay','soTay','soTayAi','ngonNgu']){ const v = ls.getItem('ocb_'+k); if(v && v!=='null') o['ocb_'+k] = JSON.parse(v); }
     for(const k of ['tdc_seen','tdc_day']){ const v = ls.getItem(k); if(v) o[k] = v; }
     if(vao){ delete o.ocb_may; if(o.ocb_hist) o.ocb_hist = o.ocb_hist.filter(h=>!h.sync); }
     if(!Object.keys(o).length) return '';
@@ -529,7 +529,6 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:0;left:12px;right:12p
 .pc-side [data-ins]:empty{display:none}
 .loi{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0}
 .loi .card{padding:16px 18px;display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:14px;align-items:center}.loi .bt{margin:0;grid-row:1/3}.loi .nm{align-self:end}.loi .meta{align-self:start}.loi .rong{grid-column:span 2}
-#v-feed>.sample{grid-column:1/-1;margin:0}
 /* kỳ thi */
 .cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:28px}
 .cat{padding:26px 16px 22px}
@@ -1028,7 +1027,6 @@ function duelSet(grade, seed){
 /* ---------- Trạng thái ---------- */
 const store = { get(k,d){ try{ const v=localStorage.getItem('ocb_'+k); return v?JSON.parse(v):d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem('ocb_'+k, JSON.stringify(v)); }catch(e){} } };
 let history = store.get('hist', []);
-let liked = store.get('liked', {});
 let filter = 'all';
 let take = null;      // bài đang làm
 let lastRes = null;   // kết quả vừa nộp
@@ -1279,10 +1277,56 @@ function loiNhan(ai, luc=Date.now()){
   return ds[ngay%ds.length];
 }
 const POSTS = [
- {id:'p1', n:'Thầy Minh Hoàng', c:'#2453d8', t:'2 giờ', x:'Bất kể ngày đêm khi cần cứ ib thầy nha, thầy luôn sẵn sàng giúp đỡ em ❤️', l:128, m:14},
- {id:'p2', n:'Bố iu', a:'DAD', c:'#1f8a4c', t:'5 giờ', x:()=>loiNhan('bo'), l:86, m:21},
- {id:'p3', n:'Mẹ iu', a:'MOM', c:'#d13c78', t:'Hôm qua', x:()=>loiNhan('me'), l:203, m:47}
+ {id:'p1', n:'Thầy Minh Hoàng', c:'#2453d8', t:'2 giờ', x:'Bất kể ngày đêm khi cần cứ ib thầy nha, thầy luôn sẵn sàng giúp đỡ em ❤️', m:14},
+ {id:'p2', n:'Bố iu', a:'DAD', c:'#1f8a4c', t:'5 giờ', x:()=>loiNhan('bo'), m:21},
+ {id:'p3', n:'Mẹ iu', a:'MOM', c:'#d13c78', t:'Hôm qua', x:()=>loiNhan('me'), m:47}
 ];
+/* Nút Thích: số hiện ra = số khởi điểm của ngày (101 đến 299, mọi máy giống nhau) + lượt bấm thật trong ngày, lưu ở bảng thich trong Supabase.
+   Sang ngày mới (giờ Việt Nam) thì số khởi điểm đổi và em bấm lại được. Không có mạng thì nhớ trên máy, có mạng gửi sau.
+   thich = {ngay, co:{p1:1} em đang thích, cho:{p1:true} chưa gửi, n:{p1:5} lượt thật của người khác, tong: chỉ giáo viên có} */
+let thich = store.get('thich', null), lechGio = 0, hoiThich = 0, dangThich = false;
+const ngayVN = () => new Date(Date.now()+lechGio+7*36e5).toISOString().slice(0,10);
+function soDau(id, ngay){ let h = 2166136261; for(const c of ngay+id) h = Math.imul(h^c.charCodeAt(0), 16777619); h ^= h>>>15; h = Math.imul(h, 2246822507); h ^= h>>>13; return 101+(h>>>0)%199; }
+function thichNay(){ if(!thich || thich.ngay!==ngayVN()){ thich = {ngay:ngayVN(), co:{}, cho:{}, n:{}}; hoiThich = 0; } return thich; }
+const soThich = id => { const t = thichNay(); return soDau(id, t.ngay)+(t.n[id]||0)+(t.co[id]?1:0); };
+function veThich(){
+  const t = thichNay();
+  for(const b of document.querySelectorAll('#v-feed [data-like]')){
+    const id = b.dataset.like, the = b.closest('.post');
+    b.classList.toggle('liked', !!t.co[id]); b.setAttribute('aria-pressed', !!t.co[id]);
+    the.querySelector('.so-thich').textContent = '👍 '+soThich(id);
+    const that = the.querySelector('.that'), co = isTeacher && !!t.tong; that.hidden = !co;
+    if(co) that.textContent = `Lượt bấm thật: ${(t.n[id]||0)+(t.co[id]?1:0)} hôm nay, ${t.tong[id]} tất cả`;
+  }
+}
+function bamThich(id){
+  const t = thichNay(), on = !t.co[id];
+  if(on) t.co[id] = 1; else delete t.co[id];
+  t.cho[id] = on; store.set('thich', t); veThich();
+  clearTimeout(bamThich.h); bamThich.h = setTimeout(guiThich, 600);   // bấm dồn thì chỉ gửi lần cuối
+}
+async function guiThich(){
+  if(!sb || !authReady || dangThich) return;
+  const t = thichNay(), gui = {...t.cho}, ai = user && user.id;
+  if(!Object.keys(gui).length && Date.now()-hoiThich<60e3) return;
+  let ma = store.get('maThich', null); if(!ma){ ma = [...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join(''); store.set('maThich', ma); }
+  dangThich = true; hoiThich = Date.now();
+  try{
+    const {data, error} = await sb.rpc('bam_thich', {ma, hom:t.ngay, doi:gui});
+    if(error) throw new Error(error.message);
+    lechGio = data.luc-Date.now();
+    const m = thichNay(), tong = {};
+    if((user && user.id)!==ai){ hoiThich = 0; return; }   // vừa đổi tài khoản thì hỏi lại
+    for(const id in data.bai){
+      const b = data.bai[id]; m.n[id] = b.n-(b.em?1:0); tong[id] = b.tong;
+      if(m.cho[id]===gui[id]) delete m.cho[id];
+      if(!(id in m.cho)){ if(b.em) m.co[id] = 1; else delete m.co[id]; }
+    }
+    if(isTeacher) m.tong = tong; else delete m.tong;
+    store.set('thich', m); veThich();
+  }catch(e){ console.warn(e.message); }
+  finally{ dangThich = false; if(!hoiThich || (thich && Object.keys(thich.cho).some(k=>thich.cho[k]!==gui[k]))) setTimeout(guiThich, 600); }
+}
 /* Trang đầu chỉ có các lối vào, không bày từng đề ra đây; đề nằm trong mục Kỳ thi. */
 const navIcon = k => $(`nav.tabs [data-go="${k}"] svg`).outerHTML;
 const LOI = [
@@ -1311,9 +1355,10 @@ function renderFeed(){
     <div class="tip">Muốn đi thi không sai ngu, thì khi học phải nghe Thầy Hoàng giảng và siêng làm BTVN thật cẩn thận</div></div></div>
   <div class="pc-box pc-posts">${POSTS.map(p=>`<div class="card post"><div class="row"><div class="av sm" style="background:${p.c}${p.a?';font-size:10px':''}">${p.a||initials(p.n)}</div><div><div class="nm">${p.n}</div><div class="meta">${p.t}</div></div></div>
     <p>${typeof p.x==='function'?p.x():p.x}</p>
-    <div class="stat"><span>👍 ${p.l+(liked[p.id]?1:0)}</span><span>${p.m} bình luận</span></div>
-    <div class="acts"><button data-like="${p.id}" class="${liked[p.id]?'liked':''}">${ICON.like}Thích</button><button data-soon>${ICON.cmt}Bình luận</button><button data-sharesite>${ICON.share}Chia sẻ</button></div></div>`).join('')}</div>
-  <p class="sample">Các bài đăng trên là bài mẫu để minh hoạ; tính năng đăng bài sắp có.</p>`;
+    <div class="stat"><span class="so-thich"></span><span>${p.m} bình luận</span></div>
+    <div class="meta that" hidden></div>
+    <div class="acts"><button data-like="${p.id}">${ICON.like}Thích</button><button data-soon>${ICON.cmt}Bình luận</button><button data-sharesite>${ICON.share}Chia sẻ</button></div></div>`).join('')}</div>`;
+  veThich(); guiThich();
   math(v); paintInstall();
 }
 function renderKT(cat){
@@ -4334,7 +4379,7 @@ document.addEventListener('click', ev => {
   if(d.tslai!==undefined){ tsData = null; renderTS(); return; }
   if(d.lochet!==undefined){ locNam = ''; locDe(); $('#locTim').focus(); return; }
   if(d.filter){ filter=d.filter; renderExams(); return; }
-  if(d.like){ liked[d.like]=!liked[d.like]; store.set('liked',liked); renderFeed(); return; }
+  if(d.like){ bamThich(d.like); return; }
   if(d.soon!==undefined){ toast('Tính năng này sắp có nhé.'); return; }
   if(d.sharesite!==undefined){ shareLink('Thi thử Toán THPT miễn phí, chấm điểm ngay, có Crush giảng từng bước:', location.origin+'/'); return; }
   if(d.lop){ const i=$('#chatIn'), v=i?i.value:''; store.set('lop',{k:Number(d.lop), n:namHoc()}); renderChat(); if(v) $('#chatIn').value=v; return; }
@@ -4534,7 +4579,7 @@ async function setUser(s){
   const was = user && user.id, now = (s && s.user) || null;
   user = now; authReady = true; doiSoTay(now ? now.id : '');
   if(now && now.id!==was){
-    prof = null; isTeacher = false; klass = null;
+    prof = null; isTeacher = false; klass = null; hoiThich = 0;
     try{
       const [p, t] = await Promise.all([sb.from('profiles').select('email,name,cls,school,province').eq('id',now.id).maybeSingle(), sb.rpc('is_teacher'), sb.rpc('ghi_lan_vao')]);
       if(!user || user.id!==now.id) return;
@@ -4556,6 +4601,7 @@ async function setUser(s){
   if(!now && !was) guiDiem();
   if(!now && was){ history = []; store.set('hist', []); tuCham = {}; store.set('tl', {}); baiLam = {}; store.set('bai', {}); store.set('lop', null); store.set('phay', null); ph = {lop:null, ds:{}}; store.set('thi', null); chat = null; phien.set('chat', null); prof = null; isTeacher = false; klass = null; khach = null; dsBao = null; soBao = 0; if($('#v-class').classList.contains('on') || $('#v-bao').classList.contains('on') || $('#v-phay').classList.contains('on')) go('me'); }
   if((now && now.id)!==was) refresh();   // chỉ vẽ lại khi đổi người, để không xoá chữ đang gõ
+  guiThich();
 }
 async function callAI(hist, opt={}){
   const headers = {'Content-Type':'application/json'};
@@ -4590,7 +4636,7 @@ async function initBackend(){
 initBackend();
 // Mở app lúc mất mạng: nối lại máy chủ khi có mạng hoặc khi vào tab Crush.
 function reconnect(){ if(!connecting && !('chat' in cfg)) initBackend(); }
-window.addEventListener('online', ()=>{ reconnect(); if(sb) guiDiem(); });
+window.addEventListener('online', ()=>{ reconnect(); if(sb){ guiDiem(); guiThich(); } });
 document.addEventListener('visibilitychange', ()=>{ if(document.hidden && sb && chamTL.h){ clearTimeout(chamTL.h); chamTL.h = 0; guiDiem(); } });
 // Đếm lượt truy cập (ẩn danh): mỗi lần mở trang +1 lượt xem; máy mới / lần đầu trong ngày được đếm là 1 người.
 let counted = false;
