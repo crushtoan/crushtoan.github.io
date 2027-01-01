@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://crushtoan.web.app/">
 <meta property="og:title" content="Thi Điểm Cao: thi thử Toán THPT miễn phí">
 <meta property="og:description" content="Thi thử theo cấu trúc BGD, chấm điểm ngay, có Crush giảng từng bước.">
-<meta property="og:image" content="https://crushtoan.web.app/icons/og-trang-chu.png?v=2">
+<meta property="og:image" content="https://crushtoan.web.app/icons/og-trang-chu.png?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>
@@ -87,8 +87,8 @@ if(NGON_NGU!=='vi'){
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1f2b" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" href="/icons/icon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Thi Điểm Cao">
 <link rel="stylesheet" href="/vendor/fonts/be-vietnam-pro.css">
@@ -111,12 +111,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .app{max-width:600px;margin:0 auto;min-height:100%;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 header.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-left,0px)) 10px max(16px,env(safe-area-inset-right,0px));padding-top:max(10px,env(safe-area-inset-top,0px))}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;color:var(--pri);letter-spacing:-.02em;flex:1}
-.logo svg{width:32px;height:32px;flex:none}
+.logo img{width:34px;height:34px;flex:none}
 .ib{width:40px;height:40px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}
 .ib svg{width:20px;height:20px}
 .cho-dich body{visibility:hidden}
 .ib.nn{width:auto;min-width:40px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 10px;font-size:13px;font-weight:700}
-@media(max-width:389px){header.top{gap:6px}.logo{font-size:18px;gap:6px;white-space:nowrap}.logo svg{width:28px;height:28px}.ib.nn{padding:0 6px}.ib.nn svg{display:none}}@media(max-width:339px){.logo{font-size:16px}}
+@media(max-width:389px){header.top{gap:6px}.logo{font-size:18px;gap:6px;white-space:nowrap}.logo img{width:29px;height:29px}.ib.nn{padding:0 6px}.ib.nn svg{display:none}}@media(max-width:339px){.logo{font-size:16px}}
 .nn-ds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.nn-ds .btn[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav.tabs div{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -605,7 +605,7 @@ nav.tabs button:hover{color:var(--pri)}.rq[data-ask]:hover .q,.st:hover .nm{colo
 <body>
 <div class="app">
 <header class="top">
-  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2453d8"/><path d="M9 22a11 11 0 0 0 22 0" fill="#fff"/><circle cx="14.5" cy="16" r="2.6" fill="#fff"/><circle cx="25.5" cy="16" r="2.6" fill="#fff"/><path d="M15 25.5q5 4 10 0" stroke="#f2522e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Thi Điểm Cao</div>
+  <div class="logo"><img src="/icons/icon.svg?v=3" alt="" width="34" height="34">Thi Điểm Cao</div>
   <button class="ib nn" id="btnNgonNgu" aria-label="Chọn ngôn ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg><span translate="no" id="nnMa">VI</span></button>
   <button class="ib" id="btnBell" aria-label="Nhắc ôn bài"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
   <button class="ib" id="btnChatTop" aria-label="Crush"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
@@ -1291,7 +1291,21 @@ const ICON = {
  may:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8.5 6h7v3h-7zM9 13h.01M12 13h.01M15 13h.01M9 17h.01M12 17h3"/></svg>',
  send:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20 21 12 3 4v6l12 2-12 2z"/></svg>'
 };
-const BUDDY = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f2522e"/><path d="M9 21a11 11 0 0 0 22 0" fill="#fff"/><circle cx="14.5" cy="15.5" r="2.6" fill="#fff"/><circle cx="25.5" cy="15.5" r="2.6" fill="#fff"/><path d="M15 25q5 4 10 0" stroke="#f2522e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+/* CRUSH */
+// Mặt Crush: số 1 chảy thành nụ cười rồi cuộn lên thành số 0, liền một nét. Khung 200×200.
+// Sửa hình ở đây rồi chạy scripts/ve-bieu-tuong.mjs để biểu tượng app, ảnh gửi link đổi theo.
+const CRUSH_VE = {
+  mau:'#f2522e', mat:'M56 66C61 50 79 50 84 66M108 66C113 50 131 50 136 66', dayMat:11.5,
+  cuoi:'M38.8 100.4L37.2 101.5L36.1 102.2L34.9 102.8L33.6 103.4L33.1 103.7L32.4 104.2L31.7 104.9L31.2 105.6L30.9 106.4L30.7 107.0L30.5 107.8L30.4 108.4L30.4 109.3L30.6 110.1L30.8 110.7L31.1 111.5L31.6 112.2L32.0 112.7L32.6 113.3L33.3 113.8L34.1 114.2L34.7 114.4L35.5 114.6L36.1 114.7L37.0 114.7L37.6 114.6L38.1 114.4L38.7 114.2L40.6 113.4L43.5 112.2L43.8 112.1L44.1 112.0L44.6 112.0L44.9 112.0L45.2 112.1L45.5 112.2L45.8 112.4L46.1 112.6L46.3 112.8L46.5 113.0L46.7 113.3L46.8 113.6L46.9 113.9L47.0 114.3L47.0 117.7L47.1 120.2L47.3 123.0L47.7 125.8L48.0 128.1L48.3 129.7L48.9 132.3L49.4 133.9L50.2 136.4L51.1 138.9L52.2 141.3L52.8 142.7L54.1 144.9L54.9 146.3L56.4 148.4L57.4 149.6L59.1 151.6L60.2 152.7L61.0 153.5L62.5 154.9L63.4 155.6L64.6 156.6L66.0 157.5L66.9 158.2L68.3 159.0L69.8 159.9L70.8 160.4L72.4 161.2L74.0 161.9L75.1 162.4L76.8 163.0L78.5 163.6L79.7 163.9L81.5 164.4L84.6 165.1L86.4 165.5L89.2 165.9L92.4 166.3L95.7 166.5L98.9 166.5L102.0 166.4L105.1 166.2L107.6 166.0L109.4 165.7L112.3 165.3L115.1 164.7L116.3 164.4L118.6 163.8L121.3 163.0L122.8 162.5L125.0 161.8L127.5 160.8L129.0 160.2L131.0 159.2L133.3 158.0L135.2 157.0L136.6 156.2L139.6 154.3L141.7 152.8L143.4 151.6L144.5 150.6L147.2 148.3L149.8 145.9L151.5 144.1L153.7 141.5L155.9 138.8L157.8 136.0L159.1 134.0L160.2 132.3L160.8 131.1L161.9 129.0L162.8 127.2L163.5 125.6L164.6 123.5L165.2 122.3L165.7 121.0L166.4 118.8L166.8 117.6L167.3 115.7L167.5 114.4L167.8 113.1L168.0 110.9L168.1 109.6L168.1 107.4L168.1 106.1L167.9 104.6L167.7 102.8L167.3 101.3L166.8 99.4L166.4 98.2L166.0 97.1L165.4 95.8L165.0 95.1L164.5 94.2L163.8 93.2L163.2 92.3L162.3 91.2L161.6 90.4L161.1 89.9L160.0 89.0L159.1 88.3L158.0 87.5L157.1 87.0L156.5 86.7L155.2 86.2L153.9 85.7L152.9 85.4L151.8 85.2L150.5 85.0L149.4 84.9L148.7 84.8L147.3 84.9L146.2 84.9L145.1 85.1L143.7 85.4L142.6 85.7L141.6 86.0L140.8 86.3L139.4 86.8L137.7 87.7L136.6 88.3L135.4 89.2L134.7 89.7L133.7 90.4L132.1 91.8L130.9 92.9L130.3 93.6L129.5 94.6L128.1 96.3L127.3 97.4L126.1 99.3L125.0 101.3L124.0 103.4L123.4 104.9L122.6 107.1L122.0 109.3L121.7 110.6L121.3 112.8L121.1 114.1L121.0 116.3L120.9 117.6L120.9 118.9L121.1 121.0L121.2 122.3L121.4 123.1L121.7 124.6L122.2 126.6L122.6 127.7L123.2 129.1L123.5 129.9L124.0 130.9L124.8 132.1L125.2 132.8L125.8 133.6L126.8 134.8L128.2 136.2L128.4 136.6L128.5 136.8L128.7 137.2L128.7 137.5L128.7 137.8L128.7 138.1L128.7 138.5L128.6 138.8L128.4 139.1L128.2 139.3L128.0 139.6L127.7 139.9L126.9 140.3L124.2 141.4L121.6 142.4L118.9 143.2L117.1 143.7L115.1 144.2L113.1 144.6L111.2 145.0L108.0 145.4L105.7 145.7L103.6 145.8L101.3 145.9L98.9 145.9L96.6 145.9L94.3 145.7L91.7 145.5L89.5 145.2L87.2 144.8L85.2 144.3L83.1 143.7L81.2 143.1L79.6 142.4L78.1 141.7L76.6 140.9L75.2 140.0L73.9 139.0L72.7 138.0L71.6 136.9L70.6 135.8L69.6 134.6L69.2 134.0L68.3 132.7L67.8 131.8L67.1 130.4L66.4 128.9L65.6 127.2L65.0 125.4L64.5 123.5L63.9 121.4L63.5 119.5L63.1 117.4L62.7 114.1L62.5 111.6L62.3 108.0L62.2 104.4L62.2 101.7L62.3 98.0L62.5 95.2L62.4 94.2L62.3 93.5L62.2 92.9L61.9 92.2L61.6 91.6L61.3 91.0L60.9 90.5L60.4 90.0L59.9 89.5L59.1 88.9L58.2 88.5L57.2 88.1L56.2 88.0L55.1 87.9L54.1 88.1L53.1 88.3L52.2 88.7L51.3 89.3L50.5 90.0L48.4 92.3L47.2 93.6L45.9 94.9L44.7 96.0L43.2 97.2ZM153.2 114.7L152.6 116.1L152.4 116.9L151.7 118.2L151.0 119.5L150.6 120.2L149.8 121.4L148.9 122.5L148.5 123.0L147.5 123.9L147.1 124.4L146.1 125.1L145.6 125.5L144.7 126.0L144.2 126.3L143.4 126.7L142.9 126.8L142.1 127.1L141.8 127.1L141.0 127.2L140.4 127.2L139.8 127.1L139.3 127.0L138.8 126.8L138.3 126.6L137.8 126.2L137.4 125.8L136.9 125.2L136.5 124.6L136.3 124.2L135.9 123.4L135.7 122.9L135.3 121.9L135.2 121.4L135.0 120.2L134.9 119.6L134.8 118.3L134.8 117.0L134.9 116.3L135.0 114.9L135.3 113.4L135.5 112.7L135.9 111.2L136.4 109.8L136.7 109.1L137.3 107.7L138.0 106.4L138.4 105.8L139.3 104.6L140.1 103.5L140.6 103.0L141.5 102.0L142.0 101.6L142.9 100.8L143.4 100.5L144.3 99.9L144.8 99.7L145.7 99.3L146.1 99.1L146.9 98.9L147.3 98.8L148.0 98.7L148.6 98.7L149.2 98.8L149.7 99.0L150.2 99.1L151.0 99.6L151.4 99.9L151.9 100.4L152.4 101.0L152.6 101.4L153.0 102.1L153.2 102.6L153.5 103.5L153.7 104.0L153.9 105.1L154.0 105.7L154.2 107.0L154.2 107.6L154.2 109.0L154.2 109.7L154.0 111.1L153.7 112.5L153.6 113.3Z'};
+const crushSvg = (nen=CRUSH_VE.mau, net='#fff') => { const c = CRUSH_VE; return `<circle cx="100" cy="100" r="94" fill="${nen}"/><path d="${c.mat}" fill="none" stroke="${net}" stroke-width="${c.dayMat}" stroke-linecap="round"/><path d="${c.cuoi}" fill="${net}" fill-rule="evenodd"/>`; };
+/* HẾT CRUSH */
+const BUDDY = `<svg viewBox="5 5 190 190" aria-hidden="true">${crushSvg()}</svg>`;
+// Vẽ Crush có viền trắng lên thẻ ảnh (canvas), rộng w, góc trên trái (a,b)
+function veCrush(x,a,b,w){
+  const c = CRUSH_VE; x.save(); x.translate(a,b); x.scale(w/200,w/200); x.lineCap = 'round';
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(100,100,102,0,7); x.fill(); x.fillStyle = c.mau; x.beginPath(); x.arc(100,100,94,0,7); x.fill();
+  x.strokeStyle = x.fillStyle = '#fff'; x.lineWidth = c.dayMat; x.stroke(new Path2D(c.mat)); x.fill(new Path2D(c.cuoi),'evenodd'); x.restore();
+}
 const FLAME = '<svg class="flame" viewBox="0 0 120 120" aria-hidden="true"><circle cx="70" cy="58" r="52" fill="#fff" opacity=".1"/><path d="M62 18c6 18 26 26 26 52a28 28 0 0 1-56 0c0-13 7-21 12-27 1 9 5 14 10 15-4-14 2-29 8-40z" fill="#f2522e"/><path d="M60 52c4 10 14 14 14 27a14 14 0 0 1-28 0c0-8 5-12 7-15 1 5 3 7 6 8-2-7 0-14 1-20z" fill="#ffd166"/><path d="M41 72a19 19 0 0 0 8 16" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/></svg>';
 
 /* ---------- Bảng tin ---------- */
@@ -2103,11 +2117,7 @@ async function mmVeThe(){
   x.fillStyle = 'rgba(255,255,255,.08)'; [[990,110,300],[50,1250,270]].forEach(([a,b,r])=>{ x.beginPath(); x.arc(a,b,r,0,7); x.fill(); });
   x.fillStyle = 'rgba(255,255,255,.75)'; ['∫','π','√','Σ','∞'].forEach((k,i)=>{ x.save(); x.translate([110,900,60,960,800][i],[150,205,1315,1310,110][i]); x.rotate([-.2,.2,.15,-.15,.1][i]); x.font = F(600,72); x.fillText(k,0,0); x.restore(); });
   x.fillStyle = '#fff'; x.beginPath(); x.roundRect(70,250,940,850,56); x.fill();
-  x.save(); x.translate(400,110); x.scale(7,7);   // Crush ngồi trên mép thẻ
-  x.fillStyle = '#fff'; x.beginPath(); x.arc(20,20,20.6,0,7); x.fill();
-  x.fillStyle = '#2453d8'; x.beginPath(); x.arc(20,20,19,0,7); x.fill();
-  x.fillStyle = '#fff'; x.fill(new Path2D('M9 21a11 11 0 0 0 22 0')); [14.5,25.5].forEach(a=>{ x.beginPath(); x.arc(a,15.5,2.6,0,7); x.fill(); });
-  x.restore();
+  veCrush(x,400,110,280);   // Crush ngồi trên mép thẻ
   x.textAlign = 'center';
   const chu = (t,y,font,mau,max=860) => { let c = font[1]; x.font = font[0](c); while(x.measureText(t).width>max) x.font = font[0](--c); x.fillStyle = mau; x.fillText(t,540,y); };
   const dam = c => F(800,c), vua = c => F(600,c), [n1,n2] = MM_NOI.split(', ');
@@ -2667,11 +2677,7 @@ async function drawCard(c){
   x.fillStyle='#2453d8'; x.fillRect(0,0,1080,1350);
   x.fillStyle='rgba(255,255,255,.07)'; [[980,120,300],[60,1240,260]].forEach(([a,b,r])=>{ x.beginPath(); x.arc(a,b,r,0,7); x.fill(); });
   x.fillStyle='#fff'; x.beginPath(); x.roundRect(80,250,920,860,56); x.fill();
-  x.save(); x.translate(400,110); x.scale(7,7);   // Crush ngồi trên mép thẻ
-  x.fillStyle='#fff'; x.beginPath(); x.arc(20,20,20.6,0,7); x.fill();
-  x.fillStyle='#f2522e'; x.beginPath(); x.arc(20,20,19,0,7); x.fill();
-  x.fillStyle='#fff'; x.fill(new Path2D('M9 21a11 11 0 0 0 22 0')); [14.5,25.5].forEach(a=>{ x.beginPath(); x.arc(a,15.5,2.6,0,7); x.fill(); });
-  x.restore();
+  veCrush(x,400,110,280);   // Crush ngồi trên mép thẻ
   x.textAlign='center';
   let co = 36; x.font = semi(co); while(x.measureText(c.tag).width>840 && co>24) x.font = semi(--co);   // tên đề dài thì thu nhỏ chữ cho vừa thẻ
   text(c.tag,470,semi(co),'#5b6272');
@@ -4397,7 +4403,7 @@ function paintInstall(){
   if(moiApp){
     document.querySelectorAll('[data-ins]').forEach(el => {
       const feed = el.dataset.ins==='feed';
-      el.innerHTML = feed && Date.now()-store.get('insHide',0) < 14*864e5 ? '' : `<div class="card ins"><img src="/icons/icon-192.png" alt="" width="52" height="52">
+      el.innerHTML = feed && Date.now()-store.get('insHide',0) < 14*864e5 ? '' : `<div class="card ins"><img src="/icons/icon-192.png?v=3" alt="" width="52" height="52">
       <div class="tx"><div class="nm">Có app ở địa chỉ mới</div><div class="meta">crushtoan.web.app. App này vẫn dùng được bình thường</div></div>
       <button class="btn" data-sangnha>Mở</button>${feed?'<button class="x" data-inshide aria-label="Để sau">×</button>':''}</div>`;
     });
@@ -4407,7 +4413,7 @@ function paintInstall(){
   document.querySelectorAll('[data-ins]').forEach(el => {
     const feed = el.dataset.ins==='feed';
     const show = can && !(feed && Date.now()-store.get('insHide',0) < 14*864e5);
-    el.innerHTML = show ? `<div class="card ins"><img src="/icons/icon-192.png" alt="" width="52" height="52">
+    el.innerHTML = show ? `<div class="card ins"><img src="/icons/icon-192.png?v=3" alt="" width="52" height="52">
       <div class="tx"><div class="nm">Cài app vào ${isPC?'máy&nbsp;tính':'điện&nbsp;thoại'}</div><div class="meta">Miễn phí, mở nhanh, mất mạng vẫn làm đề được</div></div>
       <button class="btn" data-install>Cài</button>${feed?'<button class="x" data-inshide aria-label="Để sau">×</button>':''}</div>` : '';
   });
