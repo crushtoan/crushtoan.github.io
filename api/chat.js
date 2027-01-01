@@ -49,8 +49,8 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'bad_request' });
   }
   // Thêm mức kiến thức theo khối, kì (tính theo ngày hỏi) và thẻ phương pháp hợp với câu hỏi.
-  // Tư vấn tuyển sinh thì lời dặn của trang đã đủ số liệu: không thêm kiến thức Toán, không nháp lời giải.
-  const tuVan = body.viec === 'tuyen-sinh', kienThuc = tuVan ? '' : loiDanKienThuc(body.hoc, msgs);
+  // Viết lại câu tả hình 3D (dung-hinh) và tư vấn tuyển sinh thì lời dặn của trang đã đủ số liệu: không thêm kiến thức Toán, không nháp lời giải.
+  const tuVan = (body.viec === 'tuyen-sinh' || body.viec === 'dung-hinh'), kienThuc = tuVan ? '' : loiDanKienThuc(body.hoc, msgs);
   let system = [typeof body.system === 'string' ? body.system.slice(0, MAX_SYSTEM) : '', kienThuc].filter(Boolean).join('\n\n');
   // Ảnh học sinh chụp đề bài được gửi kèm dưới dạng data URL.
   const messages = ganDay(msgs).map(m => {
