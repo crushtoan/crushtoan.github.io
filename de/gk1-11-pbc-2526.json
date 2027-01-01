@@ -1,0 +1,425 @@
+{
+ "id": "gk1-11-pbc-2526",
+ "kind": "gk",
+ "grade": 11,
+ "ki": 1,
+ "color": "#be123c",
+ "title": "GK1 Toán 11 – THPT Phan Bội Châu 2025–2026",
+ "sub": "Đề chính thức, mã 0101 · THPT Phan Bội Châu, Đà Nẵng",
+ "min": 60,
+ "n": 12,
+ "bo": "ct",
+ "loai": "Đề thi chính thức",
+ "truong": "THPT Phan Bội Châu, Đà Nẵng",
+ "namHoc": "2025–2026",
+ "maDe": "0101",
+ "dapAn": {
+  "nguon": "truong",
+  "ghiChu": "Đáp án theo bản của trường, lời giải chi tiết tự soạn. Hai chỗ bản của trường ghi chưa đúng đã được sửa: ý d câu 9 (hàm số chẵn là Đúng) và nghiệm câu 13."
+ },
+ "diem": {
+  "tn": 4,
+  "ds": 2,
+  "tln": 1,
+  "tl": 3
+ },
+ "qs": [
+  {
+   "id": "gk1-11-pbc-2526-tn1",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B7",
+   "tenDang": "Nhận biết cấp số nhân",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Trong các dãy số sau, dãy số nào <b>không</b> phải là một cấp số nhân?",
+   "o": [
+    "$-2;$ $10;$ $-50;$ $250.$",
+    "$1^2;\\ 2^2;\\ 3^2;\\ 4^2;\\ ….$",
+    "$2;\\ 4;\\ 8;\\ 16;\\ ….$",
+    "$1;\\ -1;\\ 1;\\ -1;\\ ….$"
+   ],
+   "a": 1,
+   "hint": "Chia số hạng sau cho số hạng trước xem có ra cùng một số không.",
+   "steps": [
+    "Dãy ở B là $1;\\ 4;\\ 9;\\ 16;…$ có $\\dfrac41=4$ nhưng $\\dfrac94=2{,}25$ nên không phải cấp số nhân.",
+    "Ba dãy còn lại có công bội lần lượt là $-5;$ $2;$ $-1.$ Chọn **B**."
+   ],
+   "alt": "Số mũ cùng là $2$ nhưng cơ số thay đổi nên không phải cấp số nhân. Cấp số nhân có dạng cơ số cố định, số mũ thay đổi, như $2^1;\\ 2^2;\\ 2^3.$"
+  },
+  {
+   "id": "gk1-11-pbc-2526-tn2",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B5",
+   "tenDang": "Tính một số hạng của dãy số",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho dãy số $(u_n)$ cho bởi công thức tổng quát ${u_n=3+4n^2},$ ${n\\in\\mathbb{N}^*}.$ Khi đó $u_5$ bằng",
+   "o": [
+    "$503.$",
+    "$-97.$",
+    "$103.$",
+    "$23.$"
+   ],
+   "a": 2,
+   "hint": "Thay ${n=5}.$",
+   "steps": [
+    "$u_5=3+4\\cdot5^2=3+100=103.$ Chọn **C**."
+   ],
+   "alt": "Tính luỹ thừa trước rồi mới nhân với $4.$ Phương án D là ${3+4\\cdot5},$ quên bình phương."
+  },
+  {
+   "id": "gk1-11-pbc-2526-tn3",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B3",
+   "tenDang": "Tập xác định của hàm số côtang",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Tập xác định hàm số ${y=\\cot x}$ là:",
+   "o": [
+    "$D=\\mathbb{R}\\setminus\\{kπ,k\\in\\mathbb{Z}\\}.$",
+    "${D=\\mathbb{R}}.$",
+    "$D=\\mathbb{R}\\setminus\\left\\{\\dfrac{π}2+kπ,k\\in\\mathbb{Z}\\right\\}\\!.$",
+    "${D=[-1;1]}.$"
+   ],
+   "a": 0,
+   "hint": "$\\cot x=\\dfrac{\\cos x}{\\sin x}$ nên cần ${\\sin x\\ne0}.$",
+   "steps": [
+    "$\\sin x\\ne0\\Leftrightarrow x\\ne kπ$ ${(k\\in\\mathbb{Z})}.$ Vậy $D=\\mathbb{R}\\setminus\\{kπ,k\\in\\mathbb{Z}\\}.$ Chọn **A**."
+   ],
+   "alt": "Phương án C là tập xác định của ${y=\\tan x},$ phương án D là tập giá trị của sin và côsin."
+  },
+  {
+   "id": "gk1-11-pbc-2526-tn4",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B2",
+   "tenDang": "Công thức biến đổi tích thành tổng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Công thức nào sau đây <b>sai</b>?",
+   "o": [
+    "$\\sin a\\cdot\\sin b=\\dfrac12\\big[\\cos(a-b)-\\cos(a+b)\\big].$",
+    "$\\cos a\\cdot\\cos b=\\dfrac12\\big[\\cos(a-b)-\\cos(a+b)\\big].$",
+    "$\\sin a\\cdot\\cos b=\\dfrac12\\big[\\sin(a-b)+\\sin(a+b)\\big].$",
+    "$\\cos a\\cdot\\cos b=\\dfrac12\\big[\\cos(a-b)+\\cos(a+b)\\big].$"
+   ],
+   "a": 1,
+   "hint": "Hai phương án B và D có cùng vế trái nên một trong hai phải sai.",
+   "steps": [
+    "$\\cos(a-b)+\\cos(a+b)=2\\cos a\\cos b$ nên D đúng, B sai.",
+    "A và C là các công thức đúng. Chọn **B**."
+   ],
+   "alt": "Thử ${a=b=0}{:}$ ${\\cos0\\cdot\\cos0=1},$ còn vế phải của B bằng $0.$"
+  },
+  {
+   "id": "gk1-11-pbc-2526-tn5",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B4",
+   "tenDang": "Công thức nghiệm của phương trình sin",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Công thức nghiệm của phương trình ${\\sin x=\\sin2α}$ là",
+   "o": [
+    "$\\left[\\begin{array}{l}x=2α+kπ\\\\x=-2α+kπ\\end{array}\\right.\\!,$ ${(k\\in\\mathbb{Z})}.$",
+    "$\\left[\\begin{array}{l}x=α+k2π\\\\x=-α+k2π\\end{array}\\right.\\!,$ ${(k\\in\\mathbb{Z})}.$",
+    "$\\left[\\begin{array}{l}x=2α+k2π\\\\x=π-2α+k2π\\end{array}\\right.\\!,$ ${(k\\in\\mathbb{Z})}.$",
+    "$\\left[\\begin{array}{l}x=α+k2π\\\\x=π-α+k2π\\end{array}\\right.\\!,$ ${(k\\in\\mathbb{Z})}.$"
+   ],
+   "a": 2,
+   "hint": "$\\sin x=\\sin u\\Leftrightarrow x=u+k2π$ hoặc ${x=π-u+k2π}.$",
+   "steps": [
+    "Thay ${u=2α}{:}$ ${x=2α+k2π}$ hoặc ${x=π-2α+k2π}$ ${(k\\in\\mathbb{Z})}.$ Chọn **C**."
+   ],
+   "alt": "Phương án D đúng cho phương trình ${\\sin x=\\sinα}.$ Đọc kĩ góc ở vế phải là $2α.$"
+  },
+  {
+   "id": "gk1-11-pbc-2526-tn6",
+   "t": "mc",
+   "topic": "Thống kê",
+   "dang": "11B8",
+   "tenDang": "Đọc tần số của một nhóm",
+   "mang": "Thống kê",
+   "muc": 1,
+   "thucTe": true,
+   "q": "Cho bảng khảo sát dưới đây về chiều cao của 42 học sinh trong lớp 11A. Có bao nhiêu học sinh có chiều cao từ $167$ (cm) đến dưới $170$ (cm)",
+   "fig": "<table class=\"qtb\"><tr><th>Chiều cao (cm)</th><th>Số học sinh</th></tr><tr><th>[150; 160)</th><td>12</td></tr><tr><th>[160; 167)</th><td>18</td></tr><tr><th>[167; 170)</th><td>8</td></tr><tr><th>[170; 175)</th><td>3</td></tr><tr><th>[175; 180)</th><td>1</td></tr></table>",
+   "figAlt": "Bảng số liệu. Chiều cao (cm): [150; 160); [160; 167); [167; 170); [170; 175); [175; 180). Số học sinh: 12; 18; 8; 3; 1.",
+   "o": [
+    "$8.$",
+    "$12.$",
+    "$3.$",
+    "$18.$"
+   ],
+   "a": 0,
+   "hint": "Tìm cột của nhóm $[167;170).$",
+   "steps": [
+    "Nhóm $[167;170)$ có tần số là $8,$ nên có $8$ học sinh. Chọn **A**."
+   ],
+   "alt": "Kiểm tra bảng: $12+18+8+3+1=42,$ đúng bằng số học sinh của lớp."
+  },
+  {
+   "id": "gk1-11-pbc-2526-tn7",
+   "t": "mc",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B6",
+   "tenDang": "Công thức số hạng tổng quát của cấp số cộng",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1$ và công sai $d,$ ${n\\ge2}.$ Khẳng định nào sau đây là đúng?",
+   "o": [
+    "${u_n=u_1n-d}.$",
+    "$u_n=u_1+(n+1)d.$",
+    "$u_n=u_1+(n-1)d.$",
+    "$u_n=u_{n-1}+(n-1)d.$"
+   ],
+   "a": 2,
+   "hint": "Từ $u_1$ đến $u_n$ phải cộng công sai bao nhiêu lần?",
+   "steps": [
+    "Từ $u_1$ đến $u_n$ cộng $d$ đúng ${n-1}$ lần nên $u_n=u_1+(n-1)d.$ Chọn **C**."
+   ],
+   "alt": "Thử ${n=2}{:}$ ${u_2=u_1+d},$ loại được phương án B. Phương án D chỉ đúng khi ${n=2}$ hoặc ${d=0}.$"
+  },
+  {
+   "id": "gk1-11-pbc-2526-tn8",
+   "t": "mc",
+   "topic": "Lượng giác",
+   "dang": "11B1",
+   "tenDang": "Đổi độ sang radian",
+   "mang": "Đại số",
+   "muc": 1,
+   "thucTe": false,
+   "q": "Khi đổi góc lượng giác có số đo $30^\\circ$ sang đơn vị radian ta được",
+   "o": [
+    "$\\dfrac{π}6.$",
+    "$-\\dfrac{π}3.$",
+    "$\\dfrac{π}3.$",
+    "$\\dfrac{2π}3.$"
+   ],
+   "a": 0,
+   "hint": "Nhân với $\\dfrac{π}{180}.$",
+   "steps": [
+    "$30^\\circ=30\\cdot\\dfrac{π}{180}=\\dfrac{π}6.$ Chọn **A**."
+   ],
+   "alt": "$180^\\circ$ ứng với $π,$ mà $30^\\circ$ bằng một phần sáu của $180^\\circ.$"
+  },
+  {
+   "id": "gk1-11-pbc-2526-ds1",
+   "t": "tf",
+   "topic": "Lượng giác",
+   "dang": "11B3",
+   "tenDang": "Tính chất của hàm số côsin",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho hàm số lượng giác ${y=4\\cos2x+3}.$ Xét tính đúng sai của các phát biểu sau:",
+   "s": [
+    {
+     "x": "Hàm số có tập xác định là $[-1;1].$",
+     "a": false,
+     "why": "$\\cos2x$ xác định với mọi số thực $x$ nên tập xác định là $\\mathbb{R}.$"
+    },
+    {
+     "x": "Hàm số có chu kì tuần hoàn là $π.$",
+     "a": true,
+     "why": "Chu kì $T=\\dfrac{2π}2=π.$"
+    },
+    {
+     "x": "Hàm số có tập giá trị là $[-1;7].$",
+     "a": true,
+     "why": "${-1\\le\\cos2x\\le1}$ nên $-4\\le4\\cos2x\\le4,$ suy ra ${-1\\le y\\le7}.$"
+    },
+    {
+     "x": "Hàm số đã cho là hàm số chẵn.",
+     "a": true,
+     "why": "Tập xác định $\\mathbb{R}$ đối xứng và $4\\cos(-2x)+3=4\\cos2x+3$ nên hàm số chẵn. Lưu ý: bảng đáp án của trường ghi ý này là Sai, ở đây đã sửa thành Đúng."
+    }
+   ],
+   "hint": "Tập xác định là các giá trị của $x,$ tập giá trị là các giá trị của $y.$",
+   "alt": "Ý a lấy nhầm tập giá trị của $\\cos2x$ làm tập xác định."
+  },
+  {
+   "id": "gk1-11-pbc-2526-ds2",
+   "t": "tf",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B7",
+   "tenDang": "Cấp số nhân có công bội âm",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho cấp số nhân $(u_n)$ có: ${u_2=-6}$ và ${u_3=18}.$ Xét tính đúng sai của các khẳng định sau:",
+   "s": [
+    {
+     "x": "Cấp số nhân $(u_n)$ có công bội ${q=3}.$",
+     "a": false,
+     "why": "$q=\\dfrac{u_3}{u_2}=\\dfrac{18}{-6}=-3.$"
+    },
+    {
+     "x": "Cấp số nhân đã cho có số hạng tổng quát là $u_n=2\\cdot(-3)^{n-1}.$",
+     "a": true,
+     "why": "$u_1=\\dfrac{u_2}q=\\dfrac{-6}{-3}=2$ nên $u_n=2\\cdot(-3)^{n-1}.$"
+    },
+    {
+     "x": "Số hạng thứ 6 của cấp số nhân đã cho là $-486.$",
+     "a": true,
+     "why": "$u_6=2\\cdot(-3)^5=2\\cdot(-243)=-486.$"
+    },
+    {
+     "x": "Tổng năm số hạng đầu của cấp số nhân $(u_n)$ là $-121.$",
+     "a": false,
+     "why": "$S_5=2\\cdot\\dfrac{1-(-3)^5}{1-(-3)}=2\\cdot\\dfrac{244}4=122.$"
+    }
+   ],
+   "hint": "Tính $q$ trước, chú ý dấu, rồi tìm $u_1.$",
+   "alt": "Kiểm tra ý d bằng cách cộng trực tiếp: $2-6+18-54+162=122.$"
+  },
+  {
+   "id": "gk1-11-pbc-2526-tln1",
+   "t": "sa",
+   "topic": "Lượng giác",
+   "dang": "11B1",
+   "tenDang": "Độ dài cung tròn",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "q": "Cho cung tròn có số đo $135^\\circ$ nằm trong đường tròn có đường kính 20 cm. Tính độ dài cung tròn trên (kết quả làm tròn đến hàng phần chục, đơn vị cm).",
+   "a": 23.6,
+   "hint": "Đổi số đo cung ra radian rồi dùng ${l=Rα}.$",
+   "steps": [
+    "$135^\\circ=\\dfrac{3π}4,$ bán kính ${R=20:2=10}$ (cm).",
+    "$l=10\\cdot\\dfrac{3π}4=7{,}5π\\approx23{,}6$ (cm)."
+   ],
+   "alt": "Lấy $20$ làm bán kính sẽ ra $47{,}1.$ Đề cho đường kính."
+  },
+  {
+   "id": "gk1-11-pbc-2526-tln2",
+   "t": "sa",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B6",
+   "tenDang": "Giá trị tài sản giảm theo cấp số cộng",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": true,
+   "q": "Một chiếc máy tính lúc mới mua có giá $24$ triệu đồng. Cứ sau mỗi năm sử dụng, giá của nó giảm $3$ triệu đồng. Giá trị còn lại của chiếc máy tính sau $6$ năm sử dụng là bao nhiêu triệu đồng?",
+   "a": 6,
+   "hint": "Sau mỗi năm trừ đi $3$ triệu đồng.",
+   "steps": [
+    "Giá trị ban đầu và sau mỗi năm lập thành cấp số cộng có ${u_1=24},$ ${d=-3}.$",
+    "Sau $6$ năm là số hạng thứ bảy: $u_7=24+6\\cdot(-3)=6$ (triệu đồng)."
+   ],
+   "alt": "Sau $6$ năm ứng với $u_7,$ vì $u_1$ là lúc mới mua. Dùng $u_6$ sẽ ra $9.$"
+  }
+ ],
+ "tuLuan": [
+  {
+   "id": "gk1-11-pbc-2526-tl1",
+   "t": "tl",
+   "topic": "Lượng giác",
+   "dang": "11B4",
+   "tenDang": "Phương trình côsin với đơn vị độ",
+   "mang": "Đại số",
+   "muc": 2,
+   "thucTe": false,
+   "diem": 1.0,
+   "q": "Giải phương trình:",
+   "y": [
+    {
+     "nhan": null,
+     "x": "$\\cos(x+30^\\circ)=\\dfrac{-1}2$",
+     "diem": 1.0,
+     "dapAn": "${x=90^\\circ+k360^\\circ}$ hoặc $x=-150^\\circ+k360^\\circ$ ${(k\\in\\mathbb{Z})}$",
+     "steps": [
+      "$\\cos(x+30^\\circ)=-\\dfrac12\\Leftrightarrow\\cos(x+30^\\circ)=\\cos120^\\circ.$",
+      "$\\Leftrightarrow x+30^\\circ=120^\\circ+k360^\\circ$ hoặc $x+30^\\circ=-120^\\circ+k360^\\circ$ ${(k\\in\\mathbb{Z})}.$",
+      "${\\Leftrightarrow x=90^\\circ+k360^\\circ}$ hoặc $x=-150^\\circ+k360^\\circ$ ${(k\\in\\mathbb{Z})}.$ Lưu ý: hướng dẫn chấm của trường ghi nghiệm $105^\\circ$ và $-165^\\circ,$ đó là nghiệm của phương trình $\\cos(x+30^\\circ)=-\\dfrac{\\sqrt2}2.$"
+     ],
+     "cham": [
+      0.25,
+      0.5,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Góc nào có côsin bằng $-\\dfrac12?$",
+   "alt": "Thử lại: ${x=90^\\circ}$ thì $\\cos120^\\circ=-\\dfrac12,$ ${x=-150^\\circ}$ thì $\\cos(-120^\\circ)=-\\dfrac12.$"
+  },
+  {
+   "id": "gk1-11-pbc-2526-tl2",
+   "t": "tl",
+   "topic": "Thống kê",
+   "dang": "11B9",
+   "tenDang": "Trung vị của mẫu số liệu ghép nhóm",
+   "mang": "Thống kê",
+   "muc": 2,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Thời gian sử dụng Facebook của một số học sinh trong hai tuần được ghi lại trong bảng sau:",
+   "fig": "<table class=\"qtb\"><tr><th>Số giờ</th><th>Số học sinh</th></tr><tr><th>[12; 15)</th><td>5</td></tr><tr><th>[15; 18)</th><td>12</td></tr><tr><th>[18; 21)</th><td>8</td></tr><tr><th>[21; 24)</th><td>4</td></tr><tr><th>[24; 27)</th><td>1</td></tr></table>",
+   "figAlt": "Bảng số liệu. Số giờ: [12; 15); [15; 18); [18; 21); [21; 24); [24; 27). Số học sinh: 5; 12; 8; 4; 1.",
+   "y": [
+    {
+     "nhan": null,
+     "x": "Tìm trung vị của mẫu số liệu ghép nhóm trên.",
+     "diem": 1.0,
+     "dapAn": "${M_e=17{,}5}$",
+     "steps": [
+      "Cỡ mẫu $n=5+12+8+4+1=30.$ Trung vị là $\\dfrac{x_{15}+x_{16}}2,$ mà ${5\\lt15\\lt16\\le17}$ nên trung vị thuộc nhóm $[15;18).$",
+      "$M_e=15+\\dfrac{15-5}{12}\\cdot(18-15)=17{,}5.$"
+     ],
+     "cham": [
+      0.5,
+      0.5
+     ],
+     "dapSo": 17.5,
+     "donVi": "giờ"
+    }
+   ],
+   "hint": "Nhóm chứa trung vị là nhóm đầu tiên có tần số tích luỹ không nhỏ hơn $\\dfrac{n}2.$",
+   "alt": "Trong công thức, $5$ là tổng tần số các nhóm đứng trước, $12$ là tần số của chính nhóm chứa trung vị."
+  },
+  {
+   "id": "gk1-11-pbc-2526-tl3",
+   "t": "tl",
+   "topic": "Dãy số – cấp số",
+   "dang": "11B7",
+   "tenDang": "Tiền lương tăng theo cấp số nhân",
+   "mang": "Đại số",
+   "muc": 3,
+   "thucTe": true,
+   "diem": 1.0,
+   "q": "Trong năm đầu tiên đi làm, anh An nhận lương $15$ triệu đồng mỗi tháng. Cứ sau mỗi năm, mức lương hằng tháng của anh được tăng thêm $20\\%$ so với năm trước. Toàn bộ phần tiền tăng thêm so với năm liền kề trước đó, anh An đều tiết kiệm để mua ô tô.",
+   "y": [
+    {
+     "nhan": null,
+     "x": "Hỏi sau $10$ năm, số tiền tiết kiệm được của anh An có đủ để mua chiếc ô tô trị giá $800$ triệu đồng hay không?",
+     "diem": 1.0,
+     "dapAn": "Không đủ, vì chỉ tiết kiệm được khoảng $748{,}8$ triệu đồng",
+     "steps": [
+      "Lương cả năm đầu tiên là ${15\\cdot12=180}$ (triệu đồng). Lương từng năm lập thành cấp số nhân có ${u_1=180},$ ${q=1{,}2}.$",
+      "Sau $10$ năm, số tiền tiết kiệm được là $S=(u_2-u_1)+(u_3-u_2)+…+(u_{10}-u_9)=u_{10}-u_1.$",
+      "$S=180\\cdot1{,}2^9-180\\approx748{,}8$ (triệu đồng).",
+      "Vì ${748{,}8\\lt800}$ nên số tiền tiết kiệm không đủ để mua chiếc ô tô."
+     ],
+     "cham": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "hint": "Mỗi năm anh An chỉ tiết kiệm phần lương tăng thêm so với năm liền trước, tức là ${u_{k+1}-u_k}.$",
+   "alt": "Không cộng toàn bộ tiền lương. Các hiệu triệt tiêu dần nên tổng rút gọn còn ${u_{10}-u_1}.$"
+  }
+ ],
+ "luuY": "Trường chỉ ghi điểm phần tự luận (3 câu, mỗi câu 1 điểm). Điểm ba phần trắc nghiệm suy ra: 0,5 điểm mỗi câu nhiều lựa chọn và trả lời ngắn, 1 điểm mỗi câu đúng sai, tổng 10 điểm."
+}

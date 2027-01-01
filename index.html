@@ -724,6 +724,14 @@ for(const [id, grade, color, title, sub, diemTL, n=18, cua] of [
  ['ct12-ltt-2425', 12, '#15803d', 'CK1 Toán 12 – Chuyên Lê Thánh Tông 2024–2025', 'Đề chính thức, mã 135 · THPT chuyên Lê Thánh Tông, Đà Nẵng', 2, 22],
  ['ct12-cva-2425', 12, '#b45309', 'CK1 Toán 12 – THPT Chu Văn An 2024–2025', 'Đề chính thức, mã 001 · THPT Chu Văn An, Đà Nẵng', 3],
 ]) EXAMS.push({id, kind:'ck', grade, ki:1, color, title, sub, min:90, n, bo:'ct', diemTL, cua, file:`/de/${id}.json`, qs:[]});
+/* Đề giữa kì 1 chính thức. Mỗi dòng: id, loại, khối, màu, tên đề, dòng phụ, số phút, số câu máy chấm, điểm tự luận, rồi mã đề chính nếu là nút "Luyện thêm". */
+for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
+ ['gk1-11-tp-2627', 'gk', 11, '#0f766e', 'GK1 Toán 11 – THPT Trần Phú 2026–2027', 'Đề chính thức, mã 502 · THPT Trần Phú, Đà Nẵng', 90, 18, 3],
+ ['gk1-11-nt-2526', 'gk', 11, '#0e7490', 'GK1 Toán 11 – THPT Nguyễn Trãi (Hội An) 2025–2026', 'Đề chính thức, mã 101 · THPT Nguyễn Trãi, Hội An, Đà Nẵng', 90, 18, 3],
+ ['gk1-11-qs-2526', 'gk', 11, '#7c3aed', 'GK1 Toán 11 – THPT Quế Sơn 2025–2026', 'Đề chính thức, mã 101 · THPT Quế Sơn, Đà Nẵng', 90, 18, 3],
+ ['gk1-11-lttr-2526', 'gk', 11, '#b45309', 'GK1 Toán 11 – THPT Lý Tự Trọng 2025–2026', 'Đề chính thức, mã 101 · THPT Lý Tự Trọng, Đà Nẵng', 90, 18, 3],
+ ['gk1-11-pbc-2526', 'gk', 11, '#be123c', 'GK1 Toán 11 – THPT Phan Bội Châu 2025–2026', 'Đề chính thức, mã 0101 · THPT Phan Bội Châu, Đà Nẵng', 60, 12, 3],
+]) EXAMS.push({id, kind, grade, ki:1, color, title, sub, min, n, bo:'ct', diemTL, cua, file:`/de/${id}.json`, qs:[]});
 /* 18 đề giữa kì 2, 26 đề cuối kì 2 chính thức. Mỗi dòng: id, loại ('gk' giữa kì, 'ck' cuối kì), khối, màu, tên đề, dòng phụ, số phút, số câu máy chấm, điểm tự luận, rồi mã đề chính nếu là nút "Luyện thêm". */
 for(const [id, kind, grade, color, title, sub, min, n, diemTL, cua] of [
  ['gk2-10-pct-2526', 'gk', 10, '#7c3aed', 'GK2 Toán 10 – THPT Phan Châu Trinh 2025–2026', 'Đề chính thức, mã 101 · THPT Phan Châu Trinh, Đà Nẵng', 60, 13, 3],
