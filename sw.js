@@ -1,7 +1,7 @@
 // Giúp "Thi Điểm Cao" cài được như app và mở được khi mất mạng.
 // Sửa đề trong index.html thì KHÔNG cần đụng tệp này: có mạng là app luôn lấy bản mới nhất.
 // Chỉ tăng số VERSION khi thêm/bớt tệp trong danh sách ASSETS.
-const VERSION = 'v74';
+const VERSION = 'v75';
 const CACHE = 'tdc-' + VERSION;
 const PAGE = '/';
 // Ở crushtoan.web.app thì lấy đề, phông chữ… từ địa chỉ cũ, vì chỗ mới chỉ cho tải 10 GB mỗi tháng. Địa chỉ cũ hỏng thì lấy tại chỗ.
@@ -60,7 +60,7 @@ const ASSETS = [
   '/may-tinh/tinh.js',
   '/may-tinh/may.js',
   '/may-tinh/may.css',
-  '/may-tinh/thay-hoang.webp',
+  '/may-tinh/mat-thay-hoang.webp',
   '/may-tinh/ibm-plex-mono-latin-500-normal.woff2',
   '/may-tinh/ibm-plex-mono-vietnamese-500-normal.woff2',
   '/may-tinh/ibm-plex-mono-latin-500-italic.woff2',
