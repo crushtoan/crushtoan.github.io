@@ -445,7 +445,8 @@ Học sinh mở camera ngay trên web, máy đếm ngược và chụp liên t�
 - Link mở thẳng: `https://crushtoan.web.app/?photobook`.
 - Ảnh chỉ nằm trên máy của em, không gửi lên máy chủ. Đóng web là ảnh chưa lưu sẽ mất.
 - Máy không cho web mở camera (thường gặp khi mở trong Zalo, Messenger) thì em chụp từng tấm bằng camera của máy.
-- Em chụp ảnh thường trước. Chụp xong mới gắn phụ kiện bám theo khuôn mặt, đổi phông nền sau lưng (có thể lấy ảnh của em), chọn màu ảnh, kéo thanh chỉnh màu, mịn da, môi và má hồng. Cố ý không có bóp mặt, phóng to mắt.
+- Em chụp ảnh thường trước. Chụp xong mới gắn phụ kiện bám theo khuôn mặt, đổi phông nền sau lưng (có thể lấy ảnh của em), chọn màu ảnh, kéo thanh chỉnh màu, mịn da, môi và má hồng. Cố ý không có bóp mặt, phóng to mắt kiểu làm đẹp.
+- **Mặt vui:** dưới khung camera có hàng nút Phồng má, Mắt môi to, Mặt em bé, Miệng to. Chọn là thấy mặt méo ngay trên camera, đổi được giữa các tấm. Chụp xong vào thẻ Mặt vui để đổi kiểu cho cả bộ hoặc trả về mặt thật. Nhận tối đa 4 khuôn mặt lúc xem trên camera. Thêm kiểu mới thì thêm một dòng vào `HAI` trong `photobook/them.js`, thêm hình nhỏ ở `nutHai` và thêm tên vào 5 bảng trong `ngon-ngu/`.
 - Mỗi lần chụp, web lấy 5 khung hình sát nhau rồi giữ khung nét nhất để tay đỡ nhoè.
 - Sửa `photobook/them.js` thì tăng số sau dấu `?` ở chỗ nạp tệp này trong `index.html`.
 - Phụ kiện nằm ở `PHU_KIEN`, phông nền ở `PHONG` trong `photobook/them.js`.
