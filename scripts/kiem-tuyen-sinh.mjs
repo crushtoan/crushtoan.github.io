@@ -15,6 +15,12 @@ for (const t of d.truong) {
   if (!t.nguon?.length || t.nguon.some(x => !x.t || !https(x.u))) bao('thiếu nguồn hoặc link nguồn');
   if (t.n27 !== null && !(t.n27?.tt && (t.n27.pt === undefined || Array.isArray(t.n27.pt)))) bao('n27 phải là null hoặc có tt, pt là danh sách');
   if (t.n27?.cs && !(t.n27.cs.length && t.n27.cs.every(c => c.n && c.c))) bao('cs phải là danh sách cơ sở, mỗi cơ sở có n và c');
+  if (t.n27?.ng) {   // chỉ tiêu 2027 từng ngành: tổng phải bằng ct
+    const g = t.n27.ng, tong = g.reduce((a, x) => a + Number(x.ct), 0), ghi = Number((t.n27.ct || '').split(' ')[0].replace('.', ''));
+    if (!g.length || g.some(x => !x.ten || !/^[1-9]\d*$/.test(x.ct))) bao('ng phải là danh sách ngành có ten và ct là số');
+    if (new Set(g.map(x => x.ten)).size !== g.length) bao('ng có ngành trùng tên');
+    if (tong !== ghi) bao(`tổng chỉ tiêu từng ngành ${tong} khác ct ${t.n27.ct}`);
+  }
   for (const n of t.nganh) {
     if (!n.ten) bao('có ngành thiếu tên');
     for (const k of ['d', 'hb', 'd25']) if (n[k] && !diem(n[k], t.thang || 30)) bao(`${n.ten}: điểm ${k} "${n[k]}" ngoài thang ${t.thang || 30}`);

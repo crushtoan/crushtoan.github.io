@@ -433,7 +433,7 @@ html:has(body.exam-mode){overscroll-behavior-y:contain}
 .ph-seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--bg)}
 .ph-seg button{min-height:40px;border-radius:9px;font-weight:600;font-size:15px;color:var(--mut);padding:0 8px}.ph-tab:has(:nth-child(4)) button{font-size:14px;padding:0 2px;line-height:1.2}.ph-seg button[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
 .ph-tab{margin-top:16px;background:rgb(255 255 255/.16)}.ph-tab button{color:#fff}.ph-tab button[aria-pressed=true]{background:#fff;color:#1d4fd0}
-.ts-tim{display:grid;gap:10px;margin-bottom:14px}.ts-tim input,.ts-tim select,#tsNganh{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.ts-tim{display:grid;gap:10px;margin-bottom:14px}.ts-tim input,.ts-tim select,#tsNganh,#tsTim27{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
 #v-ts{max-width:860px;margin:0 auto}#v-ts>.card{margin-bottom:12px}
 .ts-tim .chips{flex-wrap:wrap;gap:6px}.ts-tim .chip{min-height:44px;padding:0 12px;font-size:14px}
 .ts-ds{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
@@ -3692,6 +3692,18 @@ const tsLink = (u,t,cls) => /^https:\/\//.test(u||'') ? `<a ${cls?`class="${cls}
 const tsDiem = s => s ? esc(s).replace(/\), /g,')<br>').replace(/\(.*?\)/g,'<small>$&</small>') : '–';   // "28,75 (A00), 27,75 (còn lại)" thành hai dòng
 const tsCt = (s,b) => { const m = /^(.*?)( \(.*\))?$/.exec(s); return `${b?`<b>${esc(m[1])}</b>`:esc(m[1])} chỉ tiêu${esc(m[2]||'')}`; };   // "560 (riêng Đà Nẵng)" thành "560 chỉ tiêu (riêng Đà Nẵng)"
 const tsCs = n => n && n.cs ? `<p class="meta" style="margin:10px 0 2px">Theo từng cơ sở</p><ul>${n.cs.map(c=>`<li><b>${esc(c.n)}:</b> ${esc(c.c)}</li>`).join('')}</ul>` : '';   // trường nhiều cơ sở thì chỉ tiêu, phương thức có thể khác nhau
+// Chỉ tiêu 2027 của từng ngành (n27.ng). Danh sách dài thì hiện 10 dòng đầu, bấm nút hoặc gõ tìm để xem các dòng còn lại.
+const tsNg = (n,quan) => !n || quan ? '' : n.ng ? `<div class="card"><div class="ts-dau"><h2>Chỉ tiêu 2027 theo ngành</h2><span class="meta">${n.ng.length} ngành, chương trình</span></div>
+    ${n.ng.length>12?'<input type="search" id="tsTim27" placeholder="Tìm ngành" aria-label="Tìm ngành" autocomplete="off">':''}
+    <table class="ts-b" id="tsB27"><thead><tr><th scope="col">Ngành, chương trình</th><th scope="col">Chỉ tiêu 2027</th></tr></thead><tbody>${n.ng.map((x,i)=>`<tr${n.ng.length>12 && i>9?' hidden':''}><td>${esc(x.ten)}</td><td class="d">${esc(x.ct)}</td></tr>`).join('')}</tbody></table>
+    <p class="meta" id="tsHet27" role="status" style="margin:10px 0 0" hidden>Không có ngành nào khớp.</p>
+    ${n.ng.length>12?`<button class="btn plain block" id="tsMo27" style="margin-top:12px">Xem đủ ${n.ng.length} ngành</button>`:''}</div>`
+  : `<div class="card"><h2>Chỉ tiêu 2027 theo ngành</h2><p style="margin:0;line-height:1.5">${n.ngCho?'Trường có bảng chỉ tiêu từng ngành nhưng web chưa đọc được. Em mở trang của trường để xem.':'Chưa thấy trường công bố chỉ tiêu từng ngành năm 2027.'}</p></div>`;
+function tsLoc27(q){
+  const w = tuTim(q), het = !w.length && $('#tsMo27') && !$('#tsMo27').hidden; let con = 0;
+  document.querySelectorAll('#tsB27 tbody tr').forEach((r,i)=>{ const co = tuTim(r.cells[0].textContent); r.hidden = het ? i>9 : !w.every(x=>co.some(y=>y.startsWith(x))); if(!r.hidden) con++; });
+  $('#tsHet27').hidden = con>0;
+}
 const tsThang = t => t.thangGhi ? t.thangGhi : t.thang ? `thang ${t.thang}` : 'thang 30';
 // Điểm thấp nhất và cao nhất của trường. Bỏ các ngành tính chung với điểm năng khiếu.
 function tsKhoang(t){
@@ -3738,16 +3750,17 @@ function tsChiTiet(t){
     ${n?`${n.ct?`<p class="ts-so">${tsCt(n.ct,1)}</p>`:''}${n.pt&&n.pt.length?`<p class="meta" style="margin:8px 0 2px">Phương thức</p><ol>${n.pt.map(x=>{ const c = tvData.nhan[x]; return `<li>${esc(x)}${c&&c.c?`<span class="ts-chu">${esc(c.c)}</span>`:''}</li>`; }).join('')}</ol>`:''}${tsCs(n)}${n.ghi?`<p style="margin:10px 0 0;line-height:1.5">${esc(n.ghi)}</p>`:''}${!n.ct&&!quan?'<p class="meta" style="margin:10px 0 0">Chưa tìm thấy tổng chỉ tiêu năm 2027.</p>':''}`
        :'<p style="margin:0;line-height:1.5">Chưa tìm thấy thông tin năm 2027 của trường. Phần dưới là của năm 2026, dùng để tham khảo.</p>'}
     <div class="ts-lk">${tsLink(t.web,'Mở trang của trường','btn')}${t.sdt?`<a class="btn plain" href="tel:${esc(t.sdt.replace(/\D/g,''))}">Gọi ${esc(t.sdt)}</a>`:''}</div></div>
+  ${tsNg(n,quan)}
   ${t.pt26||t.ct26||t.hp||t.ghi?`<div class="card"><h2>Năm 2026</h2>${t.ct26?`<p class="ts-so">${tsCt(t.ct26,1)}</p>`:''}${t.pt26?`<p class="meta" style="margin:8px 0 2px">Phương thức</p>${ds(t.pt26)}`:''}${t.hp?`<p style="margin:10px 0 0;line-height:1.5"><b>Học phí:</b> ${esc(t.hp)}</p>`:''}${t.ghi?`<p class="muted" style="margin:10px 0 0;line-height:1.5">${esc(t.ghi)}</p>`:''}</div>`:''}
   ${t.nganh.length?`<div class="card"><div class="ts-dau"><h2>Điểm chuẩn từng ngành</h2><span class="meta">${quan?'Năm 2026':'Tính theo '+tsThang(t)+(co('tsa')?', TSA thang 100':'')}</span></div>
     ${t.nganh.length>12?`<input type="search" id="tsNganh" placeholder="Tìm ngành hoặc tổ hợp, như A00" aria-label="Tìm ngành hoặc tổ hợp" autocomplete="off">`:''}
-    <table class="ts-b"><thead><tr><th scope="col">Ngành, tổ hợp xét</th>${cot.map(c=>`<th scope="col">${c[1]}</th>`).join('')}</tr></thead><tbody>${t.nganh.map(x=>`<tr><td>${esc(x.ten)}<span class="meta">${[x.ma?esc(x.ma):'', x.th?esc(x.th.replace(/,/g,', ')):''].filter(Boolean).join(' · ')}</span></td>${cot.map(c=>`<td${c[0]==='d'?' class="d"':''}>${tsDiem(x[c[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    <table class="ts-b" id="tsBd"><thead><tr><th scope="col">Ngành, tổ hợp xét</th>${cot.map(c=>`<th scope="col">${c[1]}</th>`).join('')}</tr></thead><tbody>${t.nganh.map(x=>`<tr><td>${esc(x.ten)}<span class="meta">${[x.ma?esc(x.ma):'', x.th?esc(x.th.replace(/,/g,', ')):''].filter(Boolean).join(' · ')}</span></td>${cot.map(c=>`<td${c[0]==='d'?' class="d"':''}>${tsDiem(x[c[0]])}</td>`).join('')}</tr>`).join('')}</tbody></table>
     <p class="meta" id="tsHet" role="status" style="margin:10px 0 0" hidden>Không có ngành nào khớp.</p></div>`:''}
   <div class="card"><h2>Nguồn</h2><ul>${t.nguon.map(x=>`<li>${tsLink(x.u,x.t)}</li>`).join('')}</ul><p class="meta" style="margin:10px 0 0">Xem lần cuối ngày ${esc(t.ngay)}. Trước khi đăng ký, em cần đối chiếu với thông báo trên trang của trường. Thấy chỗ nào sai, em nhắn thầy theo liên hệ bên dưới.</p></div>`;
 }
 function tsLocNganh(q){
   const w = tuTim(q); let con = 0;
-  document.querySelectorAll('.ts-b tbody tr').forEach(r=>{ const co = tuTim(r.cells[0].textContent); r.hidden = !w.every(x=>co.some(y=>y.startsWith(x))); if(!r.hidden) con++; });
+  document.querySelectorAll('#tsBd tbody tr').forEach(r=>{ const co = tuTim(r.cells[0].textContent); r.hidden = !w.every(x=>co.some(y=>y.startsWith(x))); if(!r.hidden) con++; });
   $('#tsHet').hidden = con>0;
 }
 /* ---------- Tư vấn cùng Crush (/?muc=tu-van-tuyen-sinh) ----------
@@ -4762,6 +4775,7 @@ document.addEventListener('click', ev => {
   if(d.cat!==undefined){ homeCat=d.cat||null; renderExams(); window.scrollTo(0,0); return; }
   if(d.locnam!==undefined){ locNam = d.locnam; locDe(); return; }
   if(d.tstruong!==undefined){ moTS(d.tstruong); return; }
+  if(b.id==='tsMo27'){ b.hidden = true; tsLoc27($('#tsTim27').value); return; }
   if(d.tv){ tvBam(d.tv, d.v); return; }
   if(d.tskv!==undefined){ ts.kv = d.tskv; tsVe(); return; }
   if(d.tslai!==undefined){ tsData = null; renderTS(); return; }
@@ -4819,7 +4833,7 @@ document.addEventListener('drop', ev => { const t=ev.target.closest&&ev.target.c
 document.addEventListener('click', ev => { if(ev.target.closest('#doQuit')){ closeModal(); clearInterval(tick); boThi(); take=null; go('exams'); } });
 document.addEventListener('input', ev => { if(take && !take.bai && ev.target.classList.contains('sa')){ take.ans[take.i]=ev.target.value; luuThi(); const nb=document.querySelector(`.qnav [data-jump="${take.i}"]`); if(nb) nb.classList.toggle('done', ev.target.value.trim()!==''); } });
 document.addEventListener('submit', ev => { if(ev.target.id==='authForm'){ ev.preventDefault(); doAuth(ev.target); return; } if(ev.target.id==='baoForm'){ ev.preventDefault(); guiBao(ev.target); return; } if(ev.target.id==='maForm'){ ev.preventDefault(); nhapMa(ev.target); return; } if(ev.target.id==='profForm'){ ev.preventDefault(); saveProfile(ev.target); return; } if(ev.target.id==='composer'){ ev.preventDefault(); const i=$('#chatIn'); const v=i.value; i.value=''; userSays(v); } });
-document.addEventListener('input', ev => { if(ev.target.id==='locTim'){ locTim = ev.target.value; locDe(); } if(ev.target.id==='tsTim'){ ts.tim = ev.target.value; tsVe(); } if(ev.target.id==='tvNganh'){ tv.ng = ev.target.value; tvSo = 8; tvVe(); } if(ev.target.id==='tsNganh') tsLocNganh(ev.target.value); });
+document.addEventListener('input', ev => { if(ev.target.id==='locTim'){ locTim = ev.target.value; locDe(); } if(ev.target.id==='tsTim'){ ts.tim = ev.target.value; tsVe(); } if(ev.target.id==='tvNganh'){ tv.ng = ev.target.value; tvSo = 8; tvVe(); } if(ev.target.id==='tsNganh') tsLocNganh(ev.target.value); if(ev.target.id==='tsTim27') tsLoc27(ev.target.value); });
 document.addEventListener('change', ev => { if(ev.target.id==='tsNhom'){ ts.nhom = ev.target.value; tsVe(); } });
 document.addEventListener('input', ev => { if(ev.target.id==='nick') store.set('nick', cleanNick(ev.target.value)); });
 document.addEventListener('change', ev => { if(ev.target.id==='provPick'){ provPick = ev.target.value; renderClass(); } if(ev.target.id==='cardScore') openCard('exam', ev.target.checked); });
