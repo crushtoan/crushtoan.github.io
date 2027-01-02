@@ -1145,8 +1145,9 @@ const TINH_CU = {'Tuyên Quang':'Hà Giang','Lào Cai':'Yên Bái','Thái Nguyê
 TS10_TINH.sort((a,b)=>a[1].replace('TP. ','').localeCompare(b[1].replace('TP. ',''),'vi') || b[2].localeCompare(a[2]))
  .forEach(([id,tinh,nam,min,n,tn,so,loai])=>EXAMS.push({id, kind:'ts10', grade:10, color:'#0369a1', title:`Tuyển sinh 10 ${tinh} chính thức năm học ${nam}`, loai, sub:`${loai||'Đề chính thức môn Toán'}, ${tn===2?'trắc nghiệm cả đề, máy chấm':tn?'trắc nghiệm máy chấm, tự luận nộp ảnh cho AI chấm':'tự luận, nộp ảnh cho AI chấm'} · ${tinh}`, tinh, coTN:!!tn, toanTN:tn===2, so:!!so, min, n, file:`/de/${id}.json`, qs:[]}));
 /* Loại đề. Thầy quy định: đề vào 10 của các trường phải ghi rõ là đề thi thử hay đề tham khảo, đề đề nghị, đề đề xuất, để HS không tưởng là đề chính thức của Sở.
+   Tên loại ghi đúng chữ in trên đề gốc: đề của trường mà in "ĐỀ CHÍNH THỨC" thì cũng ghi Đề chính thức, kèm tên trường và dòng "Không phải đề chính thức của Sở".
    Loại đề nằm ngay trong tên đề nên hiện ở mọi chỗ: danh sách, lúc thi, kết quả, lịch sử. Khoá là giá trị của loaiDe trong index.json của gói đề. */
-const LOAI_DE = {'thi-thu':'Đề thi thử', 'de-nghi':'Đề đề nghị', 'de-xuat':'Đề đề xuất', 'tham-khao':'Đề tham khảo'};
+const LOAI_DE = {'chinh-thuc':'Đề chính thức', 'thi-thu':'Đề thi thử', 'de-nghi':'Đề đề nghị', 'de-xuat':'Đề đề xuất', 'tham-khao':'Đề tham khảo'};
 /* Đề vào 10 của các trường, không phải đề của Sở. scripts/nhap-ts10.mjs in sẵn dòng để dán vào đây.
    [mã, trường, năm, số phút, số câu, trắc nghiệm (0 không có, 1 một phần, 2 cả đề), loại đề] */
 const TS10_TRUONG = [
@@ -1565,8 +1566,9 @@ const dgnl = (k,t,s,co) => ({k, t, s, dang:DANG_TOAN[k], tl:[
   {t:'Đề luyện', o:1, items:[...Array.from({length:co},(_,i)=>({exam:(k==='hsa'?'hsa-de':k)+(i+1)})),...deTuan(k)]},
   {t:'Đề dạng mới', s:'Nhiều kiểu câu ít gặp ở các đề khác', items:[{exam:k+'-dm-1'}]}]});
 const mucDe = (t,s,ds) => ({t, s, items:ds.map(x=>({exam:x[0]})), loc:true});
-const nhomTruong = [mucDe('Đề thi thử các trường','Các trường tự ra để học sinh thi thử, không phải đề chính thức của Sở',TS10_TRUONG.filter(x=>x[6]==='thi-thu')),
-  mucDe('Đề tham khảo, đề nghị, đề xuất','Đề các trường soạn để tham khảo hoặc đề nghị, không phải đề chính thức của Sở',TS10_TRUONG.filter(x=>x[6]!=='thi-thu'))].filter(s=>s.items.length);   // chưa có đề thì chưa hiện
+const nhomTruong = [mucDe('Đề chính thức của các trường','Đề các trường tự ra và in là đề chính thức, không phải đề của Sở',TS10_TRUONG.filter(x=>x[6]==='chinh-thuc')),
+  mucDe('Đề thi thử các trường','Các trường tự ra để học sinh thi thử, không phải đề chính thức của Sở',TS10_TRUONG.filter(x=>x[6]==='thi-thu')),
+  mucDe('Đề tham khảo, đề nghị, đề xuất','Đề các trường soạn để tham khảo hoặc đề nghị, không phải đề chính thức của Sở',TS10_TRUONG.filter(x=>!['thi-thu','chinh-thuc'].includes(x[6])))].filter(s=>s.items.length);   // chưa có đề thì chưa hiện
 // Thi HSG: chia theo lớp. Chưa có đề nào thì vẫn bày sẵn Toán 9; lớp khác có đề mới hiện
 const hsgLop = () => [9,10,11,12].map(g=>({...mucDe('Toán '+g,'Đề thi học sinh giỏi các cấp',DE_HSG.filter(x=>x[0].startsWith(`hsg${g}-`))), g})).filter(s=>s.g===9 || s.items.length).map(s=>s.items.length ? s : {...s, loc:false, items:[{t:'Chưa có đề'}]});
 const CATS = [
