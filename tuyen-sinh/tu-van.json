@@ -105,7 +105,10 @@
   "Điểm thi tốt nghiệp THPT (Y khoa, Răng - Hàm - Mặt, Dược học)": {"m": ["thpt"], "c": "Ba ngành này không tính học bạ."},
   "Kết hợp điểm thi tốt nghiệp THPT (60%) với học bạ (40%) (Điều dưỡng, Xét nghiệm, Hóa dược, Tâm lý học lâm sàng)": {"m": ["thpt+hb"], "c": "Hai điểm tính chung thành một, không xét riêng học bạ."},
   "Xét kết hợp: chỉ học bạ; hoặc học bạ 70% với đánh giá năng lực hay phỏng vấn 30%; hoặc cả ba theo tỉ lệ 60%, 20%, 20%": {"m": ["hb", "?vact+hb", "?hsa+hb"], "c": "Vẫn cần tổng 3 môn thi tốt nghiệp từ 15/30. Chưa thấy trường ghi rõ nhận bài đánh giá năng lực nào."},
-  "Chứng chỉ quốc tế SAT, ACT, IB hoặc A-Level": {"m": ["sat", "?alevel"], "c": "Cần thêm tổng 3 môn thi tốt nghiệp từ 15/30. SAT 1.100 tính 25 điểm, 1.500 tính 30 điểm."}
+  "Chứng chỉ quốc tế SAT, ACT, IB hoặc A-Level": {"m": ["sat", "?alevel"], "c": "Cần thêm tổng 3 môn thi tốt nghiệp từ 15/30. SAT 1.100 tính 25 điểm, 1.500 tính 30 điểm."},
+  "Kết hợp điểm đánh giá năng lực ĐH Sư phạm Hà Nội (SPT) hoặc ĐH Sư phạm TP.HCM (H-SCA) với điểm thi THPT và học bạ": {"m": ["spt+thpt+hb", "hsca+thpt+hb"], "c": "Điểm đánh giá năng lực thay cho một môn chính, hai môn còn lại lấy từ thi tốt nghiệp."},
+  "Điểm V-ACT, HSA, V-SAT hoặc SAT": {"m": ["vact", "hsa", "vsat", "sat"], "c": "Có một trong bốn điểm là được."},
+  "Xét tuyển tổng hợp: điểm thi THPT 45%, V-ACT 45%, học bạ 10%": {"m": ["vact+thpt+hb", "?thpt+hb", "?vact+hb"], "c": "Trường chia ba nhóm theo số phần điểm em có rồi xét lần lượt. Thiếu một phần thì chờ trường hướng dẫn thêm."}
  },
  "toHop": {
   "A00": "Toán,Lí,Hóa",
