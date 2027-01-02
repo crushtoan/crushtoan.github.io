@@ -349,7 +349,7 @@
     "Trong một câu, đúng 1 ý được 0,1 điểm, đúng 2 ý được 0,25 điểm, đúng 3 ý được 0,5 điểm, đúng cả 4 ý được 1 điểm (theo công văn về cấu trúc đề thi của Sở, đề không in điểm)."
    ],
    "ghiChuSau": [
-    "Câu 1 ý a: bảng đáp án của Sở ghi Sai, không kèm lời giải. Lí do nêu trong lời giải dựa trên định nghĩa hàm cầu ở sách giáo khoa Toán 12. Xét riêng số khán giả ${920 - 5x}$ thì đó là hàm số bậc nhất có đạo hàm âm."
+    "Câu 1 ý a, Sở ghi đáp án Sai. Em dễ chọn Đúng vì số khán giả ${920 - 5x}$ là hàm số bậc nhất có đạo hàm âm. Nhưng đề gọi đó là hàm giá (hàm cầu). Theo sách giáo khoa, hàm cầu $p(x)$ có $x$ là số vé bán được, $p$ là giá mỗi vé. Đề gán ngược lại nên mệnh đề sai. Sở không kèm lời giải, đây là cách hiểu của web. Em mở câu 1 để xem giải thích đầy đủ."
    ],
    "loai": "tn",
    "tn": [
@@ -451,8 +451,13 @@
       "nd": [
        "Đáp án: <i>S S S S</i>.",
        "Gọi $x$ (nghìn đồng) là giá mỗi vé. So với mức 120 nghìn đồng, giá giảm ${120 - x}$ (nghìn đồng) nên số vé bán thêm là $\\dfrac{120 - x}{10} \\cdot 50 = {5(120 - x)}.$",
-       "Số vé bán được là $320 + 5(120 - x) = {920 - 5x}.$",
-       "a) Sai: hàm cầu $p(x)$ cho biết giá bán mỗi vé khi bán được $x$ vé, tức là $x$ là số vé và $p$ là giá. Mệnh đề gán ngược lại ($x$ là giá, $p$ là số khán giả) nên $p(x)$ không phải là hàm giá.",
+       "Số vé bán được là ${320 + 5(120 - x)} = {920 - 5x}.$",
+       "a) Sai, vì đề gọi ngược $x$ và $p$ so với hàm cầu trong sách giáo khoa.",
+       "<b>Vì sao dễ chọn Đúng?</b> Khi $x$ là giá vé thì số khán giả là ${p = 920 - 5x.}$ Đây đúng là hàm số bậc nhất, có đạo hàm ${-5 \\lt 0.}$",
+       "<b>Vì sao đáp án là Sai?</b> Đề gọi $p(x)$ là hàm giá (hàm cầu). Theo sách giáo khoa Toán 12 tập một (Kết nối tri thức, trang 38), hàm cầu $p(x)$ là giá bán mỗi đơn vị hàng khi bán $x$ đơn vị. Vậy ở bài này $x$ phải là số vé, $p$ phải là giá mỗi vé.",
+       "Đề gán ngược lại: $x$ là giá mỗi vé, $p$ là số khán giả. Hàm số ${920 - 5x}$ cho biết số khán giả, không cho biết giá vé, nên không phải là hàm giá.",
+       "<b>Hàm cầu đúng của bài này:</b> gọi $x$ là số vé, $p$ (nghìn đồng) là giá mỗi vé. Từ ${x = 920 - 5p}$ suy ra ${p(x) = 184 - \\dfrac{x}{5}.}$ Từ ý b trở đi, $x$ vẫn là giá mỗi vé như đề.",
+       "Sở chỉ công bố đáp án Sai, không kèm lời giải, nên phần giải thích ý a là cách hiểu của web.",
        "b) Sai: 5 triệu đồng là 5000 nghìn đồng, và 20 nghìn đồng nhân với số vé, không nhân với giá vé. Hàm chi phí đúng là $C(x) = {5000 + 20(920 - 5x)} = {23400 - 100x}$ (nghìn đồng).",
        "c) Sai: $P(x) = x(920 - 5x) - (23400 - 100x) = {-5x^2 + 1020x - 23400}$ (nghìn đồng).",
        "d) Sai: $P^{\\prime}(x) = {-10x + 1020} = 0$ khi ${x = 102.}$ Lợi nhuận lớn nhất khi giá vé là 102 nghìn đồng, lúc đó bán được ${{920 - 5 \\cdot 102} = 410}$ vé, lãi 28 620 nghìn đồng. Ngoài ra, giá vé 100 nghìn đồng thì bán được 420 vé, không phải 450 vé."
