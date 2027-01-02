@@ -133,7 +133,8 @@ window.PBThem = h => {
     const e1 = giua(P(33),P(133)), e2 = giua(P(362),P(263)), o = giua(e1,e2), g = Math.atan2(e2.y-e1.y,e2.x-e1.x), c = Math.cos(g), s = Math.sin(g);
     const rong = Math.hypot(P(454).x-P(234).x,P(454).y-P(234).y), cao = Math.hypot(P(152).x-P(10).x,P(152).y-P(10).y), co = Math.max(rong,cao*.74)/200;
     const ve = q => ({x:((q.x-o.x)*c+(q.y-o.y)*s)/co, y:(-(q.x-o.x)*s+(q.y-o.y)*c)/co}), tran = ve(P(10));
-    return {o, g, co, vien:VIEN_MAT.map(P), moi:[MOI_NGOAI,MOI_TRONG].map(l=>l.map(P)), m:{tren:tran.y, lech:tran.x, mui:ve(P(4)), ma:[ve(P(50)),ve(P(280))].sort((a,b)=>a.x-b.x)}};
+    return {o, g, co, vien:VIEN_MAT.map(P), moi:[MOI_NGOAI,MOI_TRONG].map(l=>l.map(P)), m:{tren:tran.y, lech:tran.x, mui:ve(P(4)), ma:[ve(P(50)),ve(P(280))].sort((a,b)=>a.x-b.x)},
+      hai:{mat:[ve(e1),ve(e2)], ma:[ve(P(207)),ve(P(427))], mieng:ve(giua(giua(P(61),P(291)),giua(P(13),P(14)))), rong:Math.hypot(P(61).x-P(291).x,P(61).y-P(291).y)/co/2, cam:ve(P(152)), tran:tran}};
   }
   // Mỗi lúc chỉ nhận diện một ảnh
   const tim = (...a) => hang = hang.catch(()=>{}).then(()=>timMot(...a));
@@ -197,7 +198,7 @@ window.PBThem = h => {
   function locMep(I, p, W, H, r, e){ const n = W*H, nh = (a,b) => { const o = new Float32Array(n); for(let i=0;i<n;i++) o[i] = a[i]*b[i]; return o; }, mI = hop(I,W,H,r), mp = hop(p,W,H,r), cIp = hop(nh(I,p),W,H,r), vI = hop(nh(I,I),W,H,r), A = new Float32Array(n), B = new Float32Array(n);
     for(let i=0;i<n;i++){ A[i] = (cIp[i]-mI[i]*mp[i])/(vI[i]-mI[i]*mI[i]+e); B[i] = mp[i]-A[i]*mI[i]; } const a = hop(A,W,H,r), b = hop(B,W,H,r), o = new Float32Array(n); for(let i=0;i<n;i++) o[i] = a[i]*I[i]+b[i]; return o; }
 
-  /* Làm đẹp nhẹ: mịn da (chỉ vùng màu da, giữ nét mắt và tóc), môi và má hồng. Cố ý không bóp mặt hay phóng to mắt, vì học sinh còn nhỏ tuổi. */
+  /* Làm đẹp nhẹ: mịn da (chỉ vùng màu da, giữ nét mắt và tóc), môi và má hồng. Cố ý không bóp mặt hay phóng to mắt để làm đẹp, vì học sinh còn nhỏ tuổi. */
   function lamDep(nguon, kq, min, moi){
     const W = nguon.width, H = nguon.height, c = xuong(W,H), x = c.getContext('2d',{willReadFrequently:true}); x.drawImage(nguon,0,0);
     if(min>0){ const im = x.getImageData(0,0,W,H), d = im.data, n = W*H, r = Math.max(3,Math.round(W/110)), K = [0,1,2].map(()=>new Float32Array(n)), da = new Float32Array(n);
@@ -208,6 +209,68 @@ window.PBThem = h => {
       x.save(); x.beginPath(); f.vien.forEach(q=>x.lineTo(q.x,q.y)); x.clip(); dat(x,f.o.x,f.o.y,f.co,f.g,y=>f.m.ma.forEach(q=>hongMa(y,q,moi/100*.36))); x.restore(); }
     return c;
   }
+
+  /* ---------- Mặt vui: kéo méo khuôn mặt kiểu gương cười ----------
+     Mỗi kiểu trả về các vùng phồng [tâm, bán kính ngang, bán kính dọc, độ phồng] trong hệ toạ độ của phụ kiện (bề ngang mặt = 200).
+     Độ phồng từ 0 đến dưới 1 là to ra, âm (không quá -1) là thu nhỏ lại. Cố ý làm quá tay cho buồn cười, không phải để làm đẹp. */
+  const HAI = {
+    phongma:{t:'Phồng má', vung:q => [...q.ma.map((c,i)=>[{x:c.x+(i?16:-16),y:c.y-4},92,88,.72]), [q.mieng,q.rong+16,40,-.5]]},
+    matmoi:{t:'Mắt môi to', vung:q => [...q.mat.map(c=>[c,54,54,.64]), [q.mieng,q.rong+36,66,.64]]},
+    embe:{t:'Mặt em bé', vung:q => [...q.mat.map(c=>[{x:c.x,y:c.y+4},56,62,.6]), [q.mieng,q.rong+20,40,-.75], ...q.ma.map(c=>[c,66,62,.42]), [{x:q.tran.x*.6,y:q.tran.y*.72},124,80,.42]]},
+    miengto:{t:'Miệng to', vung:q => [[q.mieng,Math.max(108,q.rong*2.3),92,.74]]}
+  };
+  const SO_VUNG = 48; let gl = null;
+  function moGL(){
+    if(gl && !gl.isContextLost()) return gl;
+    const c = xuong(2,2), g = c.getContext('webgl'); if(!g) throw new Error('Máy không có WebGL');
+    const lam = (k,t) => { const o = g.createShader(k); g.shaderSource(o,t); g.compileShader(o); return o; }, p = g.createProgram();
+    g.attachShader(p,lam(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x+1.,1.-a.y)*.5;gl_Position=vec4(a,0.,1.);}'));
+    g.attachShader(p,lam(g.FRAGMENT_SHADER,`precision highp float;varying vec2 u;uniform sampler2D anh;uniform vec2 co;uniform vec4 A[${SO_VUNG}];uniform vec3 B[${SO_VUNG}];uniform int n;
+      void main(){vec2 p=u*co;for(int i=0;i<${SO_VUNG};i++){if(i>=n)break;vec2 d=p-A[i].xy,q=vec2(B[i].x*d.x+B[i].y*d.y,B[i].x*d.y-B[i].y*d.x)/A[i].zw;float w=1.-dot(q,q);if(w>0.)p=A[i].xy+d*(1.-B[i].z*w*w);}gl_FragColor=texture2D(anh,p/co);}`));
+    g.linkProgram(p); if(!g.getProgramParameter(p,g.LINK_STATUS)) throw new Error('WebGL: '+g.getProgramInfoLog(p)); g.useProgram(p);
+    g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer()); g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW); const a = g.getAttribLocation(p,'a'); g.enableVertexAttribArray(a); g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
+    g.bindTexture(g.TEXTURE_2D,g.createTexture()); for(const [k,v] of [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D,k,v);
+    g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true); g.o = {co:g.getUniformLocation(p,'co'), A:g.getUniformLocation(p,'A'), B:g.getUniformLocation(p,'B'), n:g.getUniformLocation(p,'n')};
+    return gl = g;
+  }
+  const coHai = () => { try{ return !!moGL(); }catch(e){ console.warn(e); return false; } };
+  // Vẽ nguon đã méo lên ra (canvas). W, H: cỡ ảnh mà mat (các khuôn mặt) được đo trên đó; mặt nạ người nhỏ hơn ảnh vẫn dùng chung được.
+  function meo(nguon, mat, ten, W, H, ra){
+    const g = moGL(), A = new Float32Array(SO_VUNG*4), B = new Float32Array(SO_VUNG*3); let n = 0;
+    for(const f of mat){ const c = Math.cos(f.g), s = Math.sin(f.g); for(const [t,rx,ry,k] of HAI[ten].vung(f.hai)) if(n<SO_VUNG){ A.set([f.o.x+(t.x*c-t.y*s)*f.co,f.o.y+(t.x*s+t.y*c)*f.co,rx*f.co,ry*f.co],n*4); B.set([c,s,k],n*3); n++; } }
+    const w = nguon.width, h2 = nguon.height; if(g.canvas.width!==w || g.canvas.height!==h2){ g.canvas.width = w; g.canvas.height = h2; } g.viewport(0,0,w,h2);
+    g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,nguon); g.uniform2f(g.o.co,W,H); g.uniform4fv(g.o.A,A); g.uniform3fv(g.o.B,B); g.uniform1i(g.o.n,n); g.clearColor(0,0,0,0); g.clear(g.COLOR_BUFFER_BIT); g.drawArrays(g.TRIANGLES,0,3);
+    ra = ra || xuong(w,h2); if(ra.width!==w || ra.height!==h2){ ra.width = w; ra.height = h2; } const x = ra.getContext('2d',{willReadFrequently:!nguon.song}); x.globalCompositeOperation = 'copy'; x.drawImage(g.canvas,0,0); x.globalCompositeOperation = 'source-over'; return ra;
+  }
+  // Xem thử ngay trên camera: bộ nhận diện riêng chạy theo video, tắt camera thì đóng cho đỡ tốn bộ nhớ
+  let song = null, maySong = null, diem = [];
+  function moSong(){
+    if(song) return song;
+    if(!tai) tai = import(G+'vision_bundle.mjs').catch(e=>{ tai = null; throw e; });
+    const p = song = tai.then(V=>V.FaceLandmarker.createFromOptions({wasmLoaderPath:G+'vision_wasm_internal.js', wasmBinaryPath:G+'vision_wasm_internal.wasm'},{baseOptions:{modelAssetPath:G+'face_landmarker.task', delegate:'CPU'}, runningMode:'VIDEO', numFaces:4, minFaceDetectionConfidence:.4}))
+      .then(m=>{ if(song===p) maySong = m; else m.close(); }, e=>{ if(song===p) song = null; throw e; });
+    return p;
+  }
+  function dongSong(){ song = null; diem = []; if(maySong){ maySong.close(); maySong = null; } }
+  // Vẽ một khung hình lên ra, đã cắt giữa theo tỉ lệ w:h. Trả về số khuôn mặt, hoặc -1 khi chưa sẵn sàng.
+  const khung = xuong(1,1); khung.song = 1;
+  function veSong(v, w, h2, ten, ra){
+    if(!maySong || !v.videoWidth) return -1;
+    const W = Math.min(720,w), H = Math.round(W*h2/w), t = Math.max(W/v.videoWidth,H/v.videoHeight); if(khung.width!==W || khung.height!==H){ khung.width = W; khung.height = H; }
+    khung.getContext('2d',{willReadFrequently:true}).drawImage(v,(W-v.videoWidth*t)/2,(H-v.videoHeight*t)/2,v.videoWidth*t,v.videoHeight*t);
+    // Điểm trên mặt hay rung nhẹ: đứng yên thì lấy trung bình với khung trước, cử động thì theo ngay
+    const cu = diem; diem = maySong.detectForVideo(khung,performance.now()).faceLandmarks.map(p=>{ const c = cu.find(q=>Math.hypot(q[4].x-p[4].x,q[4].y-p[4].y)<.06); if(!c) return p; const k = Math.min(1,.35+Math.hypot(c[4].x-p[4].x,c[4].y-p[4].y)*60); return p.map((q,i)=>({x:c[i].x+(q.x-c[i].x)*k, y:c[i].y+(q.y-c[i].y)*k})); });
+    meo(khung,diem.map(p=>khungMat(p,W,H)),ten,W,H,ra); return diem.length;
+  }
+  // Hình nhỏ trên nút chọn mặt vui, k rỗng là mặt thật
+  function nutHai(cv, k){ const x = cv.getContext('2d'), V = '#7a4a35'; x.clearRect(0,0,cv.width,cv.height); x.save(); x.translate(cv.width/2,cv.height/2+6); const c = cv.width/270; x.scale(c,c);
+    const mat = (r,y=-14) => { for(const d of [-1,1]){ tron(x,d*40,y,r+3,V); tron(x,d*40,y,r,'#fff'); tron(x,d*40,y+r*.1,r*.62,'#2f2430'); tron(x,d*40+r*.2,y-r*.2,r*.22,'#fff'); } };
+    const ma = (a,b,r) => { for(const d of [-1,1]) tron(x,d*a,b,r,'rgba(255,110,120,.5)'); }, cuoi = (w,h2,y) => { to(x,`M${-w} ${y}Q0 ${y+h2*.28} ${w} ${y}Q${w*.8} ${y+h2} 0 ${y+h2}Q${-w*.8} ${y+h2} ${-w} ${y}Z`,'#a32238',V,5); to(x,`M${-w*.86} ${y+h2*.09}Q0 ${y+h2*.3} ${w*.86} ${y+h2*.09}L${w*.76} ${y+h2*.38}Q0 ${y+h2*.58} ${-w*.76} ${y+h2*.38}Z`,'#fff'); };
+    to(x,k==='phongma'?'M0 -104C66 -104 84 -60 84 -18C132 8 124 92 62 96Q0 116 -62 96C-124 92 -132 8 -84 -18C-84 -60 -66 -104 0 -104Z':k==='embe'?'M0 -112C84 -112 108 -52 102 2C98 62 46 90 0 90S-98 62 -102 2C-108 -52 -84 -112 0 -112Z':'M0 -104C72 -104 92 -50 90 4C88 68 44 108 0 108S-88 68 -90 4C-92 -50 -72 -104 0 -104Z','#ffdcbc',V,6);
+    if(k==='embe') net(x,'M0 -112C-16 -136 16 -146 14 -124',V,8); else to(x,'M-92 -22C-104 -132 104 -132 92 -22C74 -40 62 -62 52 -78C20 -52 -50 -48 -70 -58C-76 -44 -84 -32 -92 -22Z','#4a3040');
+    if(k==='phongma'){ mat(13,-24); ma(74,44,30); net(x,'M-9 46Q0 38 9 46Q0 56 -9 46',V,6); } else if(k==='matmoi'){ mat(32,-16); to(x,'M-46 58C-28 30 -10 34 0 42C10 34 28 30 46 58C26 92 -26 92 -46 58Z','#e8455f',V,5); net(x,'M-42 58Q0 66 42 58',V,5); }
+    else if(k==='embe'){ mat(25,0); ma(70,38,17); net(x,'M-9 48Q0 58 9 48',V,6); } else if(k==='miengto'){ mat(11,-30); cuoi(74,80,8); } else { mat(14); ma(58,26,13); net(x,'M-24 46Q0 66 24 46',V,6); }
+    x.restore(); }
 
   const kho = new Map();   // phông đã vẽ, khỏi vẽ lại mỗi khung hình
   function vePhong(chon, W, H){
@@ -250,5 +313,5 @@ window.PBThem = h => {
   function nutPK(cv, k){ const x = cv.getContext('2d'), v = PHU_KIEN[k]; x.clearRect(0,0,cv.width,cv.height); x.save(); x.translate(cv.width/2,cv.height*(v.cao?.72:v.loai==='dau'?.66:.47)); const c = cv.width/(v.cao?400:v.loai==='dau'?345:270); x.scale(c,c);
     x.fillStyle = '#f8d9c0'; x.beginPath(); x.ellipse(0,20,100,125,0,0,7); x.fill(); if(v.loai!=='mat') for(const a of [-44,44]) tron(x,a,2,8,'#4a3a35'); net(x,'M-20 78Q0 94 20 78','#b8605a',6); v.ve(x,{tren:-98, lech:0, mui:{x:0,y:42}, ma:[{x:-60,y:46},{x:60,y:46}]}); x.restore(); }
   function nutPhong(cv, chon){ cv.getContext('2d').drawImage(vePhong(chon,cv.width,cv.height),0,0); }
-  return {PHU_KIEN, PHONG, tim, lamDep, ghep, xemSua, toNen, nutPK, nutPhong};
+  return {PHU_KIEN, PHONG, HAI, coHai, meo, moSong, dongSong, veSong, nutHai, tim, lamDep, ghep, xemSua, toNen, nutPK, nutPhong};
 };
