@@ -1,7 +1,7 @@
 // Giúp "Thi Điểm Cao" cài được như app và mở được khi mất mạng.
 // Sửa đề trong index.html thì KHÔNG cần đụng tệp này: có mạng là app luôn lấy bản mới nhất.
 // Chỉ tăng số VERSION khi thêm/bớt tệp trong danh sách ASSETS.
-const VERSION = 'v104';
+const VERSION = 'v105';
 const CACHE = 'tdc-' + VERSION;
 const PAGE = '/';
 // Ở crushtoan.web.app thì lấy đề, phông chữ… từ địa chỉ cũ, vì chỗ mới chỉ cho tải 10 GB mỗi tháng. Địa chỉ cũ hỏng thì lấy tại chỗ.
@@ -317,6 +317,10 @@ const ASSETS = [
   '/de/ts10-trandainghia-2627.json',
   '/de/ts10-tranquoctuan-2627.json',
   '/de/ts10-vns-2627.json',
+  '/de/ts10-nghonganh-2627.json',
+  '/de/ts10-ngvanlinh-2526.json',
+  '/de/ts10-ngvanlinh-2627.json',
+  '/de/ts10-ntminhkhai-2627.json',
   '/de/gk1-hoacuong-2627.json',
   '/de/ck1-dodangtuyen-2425.json',
   '/de/ck1-luongthevinh-2627.json',
@@ -351,6 +355,7 @@ const ASSETS = [
   '/de/gk1-phuongdong-2526.json',
   '/de/gk1-quethuan-2526.json',
   '/de/gk1-tranquycap-2526.json',
+  '/de/gk1-trandainghia-2526.json',
   '/de/ck1-chuvanan-2526.json',
   '/de/ck1-ddtuyen-2526.json',
   '/de/ck1-dqtrung-2627.json',
@@ -370,6 +375,8 @@ const ASSETS = [
   '/de/ck1-ntminhkhai-2526.json',
   '/de/ck1-tayson-2526.json',
   '/de/ck1-tranquycap-2526.json',
+  '/de/ck1-lehongphong-2526.json',
+  '/de/ck1-ngcongtru-2425-de2.json',
   '/de/gk2-chuvanan-2526.json',
   '/de/gk2-huynhtkhang-2526.json',
   '/de/gk2-lytutrong-2526.json',
@@ -490,6 +497,7 @@ const ASSETS = [
   '/de/t8-gk1-lythuongkiet-2526.json',
   '/de/t8-gk1-leloi-2526.json',
   '/de/t8-gk1-chuvanan-2526.json',
+  '/de/t8-gk1-kimdong-2627.json',
   '/de/t8-ck1-myhoa-2627.json',
   '/de/t8-ck1-myhoatk-2627.json',
   '/de/t8-ck1-ngdchieu-2627.json',

@@ -915,6 +915,7 @@ const DE_THCS = [
  ['gk1-nguyentraitk-2526', 'THCS Nguyễn Trãi (Thanh Khê)', '2025–2026', 'Đề A', 7, 10, 0],
  ['gk1-nguyenvietxuan-2526', 'THCS Nguyễn Viết Xuân', '2025–2026', '', 18, 7, 0],
  ['gk1-tranquangkhai-2526', 'THCS Trần Quang Khải', '2025–2026', '', 14, 7, 0],
+ ['gk1-trandainghia-2526', 'THCS Trần Đại Nghĩa', '2025–2026', '', 16, 7, 0],
  ['gk1-ngcongtru-2425', 'THCS Nguyễn Công Trứ', '2024–2025', 'Đề A', 8, 8, 1],
  ['gk1-nguyendu-2425', 'THCS Nguyễn Du (Bắc Trà My)', '2024–2025', '', 17, 7, 1],
  ['gk1-nguyentraitk-2425', 'THCS Nguyễn Trãi (Thanh Khê)', '2024–2025', 'Đề A', 18, 7, 0],
@@ -937,6 +938,7 @@ const DE_THCS = [
  ['ck1-tranquycap-2526', 'THCS Trần Quý Cáp', '2025–2026', '', 17, 7, 1],
  ['ck1-tranhungdao-2526', 'THCS Trần Hưng Đạo (Hòa Cường)', '2025–2026', '', 17, 7, 0],
  ['ck1-trungvuong-2526', 'THCS Trưng Vương', '2025–2026', '', 17, 7, 0],
+ ['ck1-lehongphong-2526', 'THCS Lê Hồng Phong', '2025–2026', '', 14, 7, 0],
  ['ck1-kimdong-2425', 'THCS Kim Đồng', '2024–2025', '', 15, 7, 0],
  ['ck1-luongthevinh-2425', 'THCS Lương Thế Vinh', '2024–2025', '', 16, 7, 1],
  ['ck1-lytutrong-2425', 'THCS Lý Tự Trọng (Tam Kỳ)', '2024–2025', 'Đề 1', 14, 7, 1],
@@ -944,6 +946,7 @@ const DE_THCS = [
  ['ck1-ngcongtru-2425', 'THCS Nguyễn Công Trứ', '2024–2025', 'Đề 1', 9, 8, 1],
  ['ck1-nguyentrai-2425', 'THCS Nguyễn Trãi (Núi Thành)', '2024–2025', 'Mã đề A', 16, 7, 1],
  ['ck1-dodangtuyen-2425', 'THCS Đỗ Đăng Tuyển', '2024–2025', '', 12, 8, 0],
+ ['ck1-ngcongtru-2425-de2', 'THCS Nguyễn Công Trứ', '2024–2025', 'Đề 2', 9, 8, 0],
  ['gk2-chuvanan-2526', 'THCS Chu Văn An (phường Thanh Khê)', '2025–2026', 'Đề 1', 5, 10, 0],
  ['gk2-huynhtkhang-2526', 'THCS Huỳnh Thúc Kháng (phường Thanh Khê)', '2025–2026', 'Đề 1', 13, 8, 0],
  ['gk2-lytutrong-2526', 'THCS Lý Tự Trọng (phường Điện Bàn)', '2025–2026', '', 16, 7, 1],
@@ -1057,6 +1060,7 @@ const DE_THCS = [
  ['t7-ck2-ngcongtru-2425', 'THCS Nguyễn Công Trứ (Cẩm Lệ)', '2024–2025', 'Đề 01', 17, 7, 1],
  ['t7-ck2-tranhungdao-2425', 'THCS Trần Hưng Đạo (Đại Lộc)', '2024–2025', 'Mã đề 001', 17, 7, 1],
  ['t8-gk1-nguyenthienthuat-2627', 'THCS Nguyễn Thiện Thuật', '2026–2027', 'Đề B, suất chiều', 14, 7, 0],
+ ['t8-gk1-kimdong-2627', 'THCS Kim Đồng', '2026–2027', 'Đề B', 14, 7, 0],
  ['t8-gk1-huynhtkhang-2526', 'THCS Huỳnh Thúc Kháng', '2025–2026', 'Đề 2', 17, 7, 0],
  ['t8-gk1-lytutrong-2526', 'THCS Lý Tự Trọng', '2025–2026', '', 17, 7, 1],
  ['t8-gk1-nguyenchon-2526', 'THCS Nguyễn Chơn', '2025–2026', '', 16, 7, 0],
@@ -1101,9 +1105,11 @@ const DE_THCS = [
  ['t8-ck2-tranhungdao-2425', 'THCS Trần Hưng Đạo', '2024–2025', 'Mã đề 001', 18, 7, 1],
 ];
 /* Tên trường trong tiêu đề bỏ phần trong ngoặc cho gọn; chỉ giữ lại khi web có hai trường trùng tên, như THCS Nguyễn Trãi và THCS Nguyễn Trãi (Thanh Khê). */
+// Một trường có hai đề cùng kì, cùng năm thì thêm mã đề vào tên, như CK1 Toán 9 – THCS Nguyễn Công Trứ 2024–2025 (đề 2)
+const kiMa = id => /^(?:t\d-)?(?:gk|ck)\d/.exec(id)[0];
 const boNgoac = t => t.replace(/ \(.*/,''), tenTruong = t => DE_THCS.some(x=>x[1]!==t && boNgoac(x[1])===boNgoac(t)) ? t : boNgoac(t);
 for(const [id,truong,nam,ma,n,diemTL,cuaTruong,phut] of DE_THCS){ const [,lop=9,kind,ki] = /^(?:t(\d)-)?(gk|ck)(\d)/.exec(id);
- EXAMS.push({id, kind, grade:Number(lop), ki:Number(ki), color:'#0e7490', title:`${kind.toUpperCase()}${ki} Toán ${lop} – ${tenTruong(truong)} ${nam}`, loai:cuaTruong?'Thang điểm của trường':'Thang điểm web đề xuất', sub:`${/^Đề tham khảo/.test(ma)?ma.replace('Đề tham khảo','Đề tham khảo của trường'):`Đề chính thức${ma?', '+ma[0].toLowerCase()+ma.slice(1):''}`} · ${truong}, Đà Nẵng`, min:phut||90, n, bo:'ct', tu:1, coTN:diemTL<10, diemTL, so:!!cuaTruong, file:`/de/${id}.json`, qs:[]}); }
+ EXAMS.push({id, kind, grade:Number(lop), ki:Number(ki), color:'#0e7490', title:`${kind.toUpperCase()}${ki} Toán ${lop} – ${tenTruong(truong)} ${nam}${ma && DE_THCS.some(x=>x[0]!==id && x[1]===truong && x[2]===nam && kiMa(x[0])===kiMa(id)) ? ` (${ma[0].toLowerCase()+ma.slice(1)})` : ''}`, loai:cuaTruong?'Thang điểm của trường':'Thang điểm web đề xuất', sub:`${/^Đề tham khảo/.test(ma)?ma.replace('Đề tham khảo','Đề tham khảo của trường'):`Đề chính thức${ma?', '+ma[0].toLowerCase()+ma.slice(1):''}`} · ${truong}, Đà Nẵng`, min:phut||90, n, bo:'ct', tu:1, coTN:diemTL<10, diemTL, so:!!cuaTruong, file:`/de/${id}.json`, qs:[]}); }
 /* Đề vào 10 chính thức: tự luận cả đề, học sinh nộp ảnh bài làm để AI chấm (xem "Đề vào 10" bên dưới). */
 [['2627','2026–2027','#0f766e'],['2526','2025–2026','#7c3aed']].forEach(([nam,ten,color])=>EXAMS.push({id:`ts10-dn-${nam}`, kind:'ts10', grade:10, color, title:`Tuyển sinh 10 Đà Nẵng chính thức năm học ${ten}`, sub:'Đề chính thức môn Toán, tự luận, nộp ảnh cho AI chấm', min:120, n:6, file:`/de/ts10-dn-${nam}.json`, qs:[]}));
 /* Đề vào 10 chính thức các tỉnh khác, đưa vào bằng scripts/nhap-ts10.mjs (in sẵn dòng để dán vào đây).
@@ -1145,8 +1151,9 @@ const TINH_CU = {'Tuyên Quang':'Hà Giang','Lào Cai':'Yên Bái','Thái Nguyê
 TS10_TINH.sort((a,b)=>a[1].replace('TP. ','').localeCompare(b[1].replace('TP. ',''),'vi') || b[2].localeCompare(a[2]))
  .forEach(([id,tinh,nam,min,n,tn,so,loai])=>EXAMS.push({id, kind:'ts10', grade:10, color:'#0369a1', title:`Tuyển sinh 10 ${tinh} chính thức năm học ${nam}`, loai, sub:`${loai||'Đề chính thức môn Toán'}, ${tn===2?'trắc nghiệm cả đề, máy chấm':tn?'trắc nghiệm máy chấm, tự luận nộp ảnh cho AI chấm':'tự luận, nộp ảnh cho AI chấm'} · ${tinh}`, tinh, coTN:!!tn, toanTN:tn===2, so:!!so, min, n, file:`/de/${id}.json`, qs:[]}));
 /* Loại đề. Thầy quy định: đề vào 10 của các trường phải ghi rõ là đề thi thử hay đề tham khảo, đề đề nghị, đề đề xuất, để HS không tưởng là đề chính thức của Sở.
+   Tên loại ghi đúng chữ in trên đề gốc: đề của trường mà in "ĐỀ CHÍNH THỨC" thì cũng ghi Đề chính thức, kèm tên trường và dòng "Không phải đề chính thức của Sở".
    Loại đề nằm ngay trong tên đề nên hiện ở mọi chỗ: danh sách, lúc thi, kết quả, lịch sử. Khoá là giá trị của loaiDe trong index.json của gói đề. */
-const LOAI_DE = {'thi-thu':'Đề thi thử', 'de-nghi':'Đề đề nghị', 'de-xuat':'Đề đề xuất', 'tham-khao':'Đề tham khảo'};
+const LOAI_DE = {'chinh-thuc':'Đề chính thức', 'thi-thu':'Đề thi thử', 'de-nghi':'Đề đề nghị', 'de-xuat':'Đề đề xuất', 'tham-khao':'Đề tham khảo'};
 /* Đề vào 10 của các trường, không phải đề của Sở. scripts/nhap-ts10.mjs in sẵn dòng để dán vào đây.
    [mã, trường, năm, số phút, số câu, trắc nghiệm (0 không có, 1 một phần, 2 cả đề), loại đề] */
 const TS10_TRUONG = [
@@ -1155,10 +1162,14 @@ const TS10_TRUONG = [
  ['ts10-leloi-2627','THCS Lê Lợi','2026–2027',120,6,0,'de-nghi'],
  ['ts10-nbkhiem-2627','THCS Nguyễn Bỉnh Khiêm','2026–2027',120,6,0,'de-nghi'],
  ['ts10-ngduyhieu-2627','THCS Nguyễn Duy Hiệu','2026–2027',120,6,0,'de-nghi'],
+ ['ts10-nghonganh-2627','THCS Nguyễn Hồng Ánh','2026–2027',120,6,0,'de-nghi'],
  ['ts10-ngkhuyen-2627','THCS và THPT Nguyễn Khuyến','2026–2027',120,6,0,'thi-thu'],
  ['ts10-ngluongbang-2627','THCS Nguyễn Lương Bằng','2026–2027',120,6,0,'thi-thu'],
  ['ts10-nguyenchon-2627','THCS Nguyễn Chơn','2026–2027',120,6,0,'de-nghi'],
  ['ts10-nguyentraitk-2627','THCS Nguyễn Trãi (Thanh Khê)','2026–2027',120,6,0,'de-nghi'],
+ ['ts10-ngvanlinh-2627','THCS Nguyễn Văn Linh','2026–2027',120,6,0,'de-nghi'],
+ ['ts10-ngvanlinh-2526','THCS Nguyễn Văn Linh','2025–2026',120,6,0,'tham-khao'],
+ ['ts10-ntminhkhai-2627','THCS Nguyễn Thị Minh Khai','2026–2027',120,6,0,'tham-khao'],
  ['ts10-ongichduong-2627','THCS Ông Ích Đường','2026–2027',120,6,0,'de-xuat'],
  ['ts10-trandainghia-2627','THCS Trần Đại Nghĩa','2026–2027',120,6,0,'de-nghi'],
  ['ts10-tranquoctuan-2627','THCS Trần Quốc Tuấn','2026–2027',120,6,0,'de-nghi'],
@@ -1201,27 +1212,28 @@ Object.entries({
   ck1-nguyentrai-2425 ck2-10-pct-2526 ck2-11-ddt-2526 ck2-tranhungdao-2425 ct10-lqd-2526 ct10-lqd-2627 ct10-pct-2526 ct10-pct-2627
   ct10-ptt-2627 ct11-lqd-2627 ct11-pct-2526 ct11-pct-2627 ct11-pct-2627-113 ct11-ppt-2425 ct11-tp-2526 ct11-tp-2627
   ct12-cle-2627 ct12-lqd-2627 ct12-nthien-2627 gk1-10-lqd-2627 gk1-11-nt-2526 gk1-12-lqd-2627 gk1-huynhtkhangtk-2526 gk1-ledo-2627
-  gk1-lethanhton-2526 gk1-lethihonggam-2526 gk1-luongthevinh-2627 gk1-ngcongtru-2425 gk2-lytutrong-2526 gk2-nbkhiem-2526 gk2-quethuan-2425 gk2-quethuan-2526
-  gk2-tranphu-2425 t6-ck2-nguyenhue-2526 t6-gk1-nguyendu-2425 t6-gk1-trungvuong-2526 t6-gk2-nguyenhue-2526 t7-ck1-dqtrung-2627 t7-ck2-lehongphong-2425 t7-gk1-chuvanan-2526
-  t7-gk1-dqtrung-2627 t7-gk1-tranquycap-2526 t7-gk2-ncthanh-2526 t8-ck1-luongthevinh-2627 t8-ck1-lytutrong-2425 t8-ck1-nguyenhue-2627 t8-ck1-tayson-2627 t8-ck2-nguyenhue-2526
-  t8-gk1-nguyenchon-2526 t8-gk1-phuongdong-2526 t8-gk1-quethuan-2526 t8-gk2-ngcongtru-2425 t8-gk2-nguyenhue-2526 t8-gk2-nguyentrai-2425 t8-gk2-quethuan-2425 t8-gk2-quethuan-2526
-  ts10-cantho-2627 ts10-quangtri-2627`,
+  gk1-lethanhton-2526 gk1-lethihonggam-2526 gk1-luongthevinh-2627 gk1-ngcongtru-2425 gk1-trandainghia-2526 gk2-lytutrong-2526 gk2-nbkhiem-2526 gk2-quethuan-2425
+  gk2-quethuan-2526 gk2-tranphu-2425 t6-ck2-nguyenhue-2526 t6-gk1-nguyendu-2425 t6-gk1-trungvuong-2526 t6-gk2-nguyenhue-2526 t7-ck1-dqtrung-2627 t7-ck2-lehongphong-2425
+  t7-gk1-chuvanan-2526 t7-gk1-dqtrung-2627 t7-gk1-tranquycap-2526 t7-gk2-ncthanh-2526 t8-ck1-luongthevinh-2627 t8-ck1-lytutrong-2425 t8-ck1-nguyenhue-2627 t8-ck1-tayson-2627
+  t8-ck2-nguyenhue-2526 t8-gk1-nguyenchon-2526 t8-gk1-phuongdong-2526 t8-gk1-quethuan-2526 t8-gk2-ngcongtru-2425 t8-gk2-nguyenhue-2526 t8-gk2-nguyentrai-2425 t8-gk2-quethuan-2425
+  t8-gk2-quethuan-2526 ts10-cantho-2627 ts10-quangtri-2627`,
  5:`
-  ck1-chuvanan-2526 ck1-dqtrung-2627 ck1-kimdong-2627 ck1-lythuongkiet-2526 ck1-myhoa-2627 ck1-ngcongtru-2425 ck1-nguyenhuehc-2627 ck1-ntminhkhai-2526
-  ck1-tayson-2526 ck1-tranhungdao-2526 ck1-tranquycap-2526 ck1-trungvuong-2526 ck2-ddtuyen-2425 ck2-nbkhiem-2526 ck2-ngcongtru-2425 ck2-nguyenhue-2526
-  ck2-nguyenhuehc-2526 ck2-oiduong-2425 ck2-pdphung-2526 gk1-chuvanan-2526 gk1-kimdong-2627 gk1-lytutrong-2526 gk1-nguyendu-2425 gk1-nguyentrai-2627
-  gk1-ngvanlinh-2526 gk1-pdphung-2425 gk1-phuongdong-2526 gk1-quethuan-2526 gk1-tranquangkhai-2526 gk1-trungvuong-2627 gk2-chuvanan-2526 gk2-ddtuyen-2526
-  gk2-huynhtkhang-2526 gk2-ledo-2425 gk2-ngchithanh-2526 gk2-ngcongtru-2425 gk2-ngthidinh-2526 gk2-nguyentrai-2425 gk2-trungvuong-2425 hsg9-danang-2526
-  t6-ck1-damqtrung-2627 t6-ck1-lehongphong-2526 t6-ck1-leloi-2526 t6-ck1-myhoa-2627 t6-ck1-myhoatk-2627 t6-ck1-ngcongtru-2425 t6-ck1-nguyentrai-2425 t6-ck1-phuongdong-2526
-  t6-ck1-tayson-2627 t6-ck1-trungvuong-2526 t6-ck2-lehongphong-2425 t6-ck2-tranhungdao-2425 t6-gk1-chuvanan-2627 t6-gk1-hoacuong-2627 t6-gk1-huynhtkhang-2627 t6-gk1-phuongdong-2526
-  t6-gk1-quethuan-2526 t6-gk2-ngtthuat-2425 t6-gk2-nguyentrai-2425 t6-gk2-quethuan-2425 t6-gk2-quethuan-2526 t6-gk2-tranphu-2425 t6-gk2-trungvuong-2526 t7-ck1-huynhtkhang-2526
-  t7-ck1-huynhtkhangtk-2526 t7-ck1-leloi-2526 t7-ck1-lytutrong-2425 t7-ck1-myhoa-2627 t7-ck1-myhoatk-2627 t7-ck1-ngcongtru-2425 t7-ck1-nguyenhue-2526 t7-ck1-nguyenhuehc-2627
-  t7-ck1-phuongdong-2526 t7-ck1-tayson-2526 t7-ck2-ngcongtru-2425 t7-ck2-tranhungdao-2425 t7-gk1-kimdong-2627 t7-gk1-lthonggam-2526 t7-gk1-lytutrong-2526 t7-gk1-ngcongtru-2425
-  t7-gk1-nguyentrai-2627 t7-gk1-phuongdong-2526 t7-gk1-trungvuong-2526 t7-gk2-lytutrong-2526 t7-gk2-ngcongtru-2425 t7-gk2-nguyenhue-2425 t7-gk2-nguyenhue-2526 t7-gk2-trungvuong-2425
-  t8-ck1-chuvanan-2425 t8-ck1-dodtuyen-2526 t8-ck1-huynhtkhangtk-2526 t8-ck1-ngcongtru-2425 t8-ck1-ngdchieu-2627 t8-ck1-ngtmkhai-2526 t8-ck1-nguyentrai-2425 t8-ck1-phuongdong-2526
-  t8-ck1-saonam-2526 t8-ck1-tayson-2526 t8-ck1-trungvuong-2526 t8-ck2-lehongphong-2425 t8-gk1-chuvanan-2526 t8-gk1-huynhtkhang-2526 t8-gk1-leloi-2526 t8-gk1-lythuongkiet-2526
-  t8-gk1-lytutrong-2526 t8-gk1-nguyenthienthuat-2627 t8-gk1-nguyentraitk-2526 t8-gk1-ntminhkhai-2526 t8-gk2-trungvuong-2526 ts10-angiang-2627 ts10-bacninh-2627 ts10-daklak-2627
-  ts10-gialai-2627 ts10-hanoi-2627 ts10-lamdong-2627 ts10-langson-2627 ts10-nghean-2627 ts10-quangngai-2627`,
+  ck1-chuvanan-2526 ck1-dqtrung-2627 ck1-kimdong-2627 ck1-lehongphong-2526 ck1-lythuongkiet-2526 ck1-myhoa-2627 ck1-ngcongtru-2425 ck1-ngcongtru-2425-de2
+  ck1-nguyenhuehc-2627 ck1-ntminhkhai-2526 ck1-tayson-2526 ck1-tranhungdao-2526 ck1-tranquycap-2526 ck1-trungvuong-2526 ck2-ddtuyen-2425 ck2-nbkhiem-2526
+  ck2-ngcongtru-2425 ck2-nguyenhue-2526 ck2-nguyenhuehc-2526 ck2-oiduong-2425 ck2-pdphung-2526 gk1-chuvanan-2526 gk1-kimdong-2627 gk1-lytutrong-2526
+  gk1-nguyendu-2425 gk1-nguyentrai-2627 gk1-ngvanlinh-2526 gk1-pdphung-2425 gk1-phuongdong-2526 gk1-quethuan-2526 gk1-tranquangkhai-2526 gk1-trungvuong-2627
+  gk2-chuvanan-2526 gk2-ddtuyen-2526 gk2-huynhtkhang-2526 gk2-ledo-2425 gk2-ngchithanh-2526 gk2-ngcongtru-2425 gk2-ngthidinh-2526 gk2-nguyentrai-2425
+  gk2-trungvuong-2425 hsg9-danang-2526 t6-ck1-damqtrung-2627 t6-ck1-lehongphong-2526 t6-ck1-leloi-2526 t6-ck1-myhoa-2627 t6-ck1-myhoatk-2627 t6-ck1-ngcongtru-2425
+  t6-ck1-nguyentrai-2425 t6-ck1-phuongdong-2526 t6-ck1-tayson-2627 t6-ck1-trungvuong-2526 t6-ck2-lehongphong-2425 t6-ck2-tranhungdao-2425 t6-gk1-chuvanan-2627 t6-gk1-hoacuong-2627
+  t6-gk1-huynhtkhang-2627 t6-gk1-phuongdong-2526 t6-gk1-quethuan-2526 t6-gk2-ngtthuat-2425 t6-gk2-nguyentrai-2425 t6-gk2-quethuan-2425 t6-gk2-quethuan-2526 t6-gk2-tranphu-2425
+  t6-gk2-trungvuong-2526 t7-ck1-huynhtkhang-2526 t7-ck1-huynhtkhangtk-2526 t7-ck1-leloi-2526 t7-ck1-lytutrong-2425 t7-ck1-myhoa-2627 t7-ck1-myhoatk-2627 t7-ck1-ngcongtru-2425
+  t7-ck1-nguyenhue-2526 t7-ck1-nguyenhuehc-2627 t7-ck1-phuongdong-2526 t7-ck1-tayson-2526 t7-ck2-ngcongtru-2425 t7-ck2-tranhungdao-2425 t7-gk1-kimdong-2627 t7-gk1-lthonggam-2526
+  t7-gk1-lytutrong-2526 t7-gk1-ngcongtru-2425 t7-gk1-nguyentrai-2627 t7-gk1-phuongdong-2526 t7-gk1-trungvuong-2526 t7-gk2-lytutrong-2526 t7-gk2-ngcongtru-2425 t7-gk2-nguyenhue-2425
+  t7-gk2-nguyenhue-2526 t7-gk2-trungvuong-2425 t8-ck1-chuvanan-2425 t8-ck1-dodtuyen-2526 t8-ck1-huynhtkhangtk-2526 t8-ck1-ngcongtru-2425 t8-ck1-ngdchieu-2627 t8-ck1-ngtmkhai-2526
+  t8-ck1-nguyentrai-2425 t8-ck1-phuongdong-2526 t8-ck1-saonam-2526 t8-ck1-tayson-2526 t8-ck1-trungvuong-2526 t8-ck2-lehongphong-2425 t8-gk1-chuvanan-2526 t8-gk1-huynhtkhang-2526
+  t8-gk1-kimdong-2627 t8-gk1-leloi-2526 t8-gk1-lythuongkiet-2526 t8-gk1-lytutrong-2526 t8-gk1-nguyenthienthuat-2627 t8-gk1-nguyentraitk-2526 t8-gk1-ntminhkhai-2526 t8-gk2-trungvuong-2526
+  ts10-angiang-2627 ts10-bacninh-2627 ts10-daklak-2627 ts10-gialai-2627 ts10-hanoi-2627 ts10-lamdong-2627 ts10-langson-2627 ts10-nghean-2627
+  ts10-quangngai-2627`,
  6:`
   ck1-honghinh-2627 ck1-kimdong-2425 ck1-ndchieu-2425 ck1-nghonganh-2627 ck1-trungvuong-2627 ck2-chuvanan-2526 ck2-ledo-2526 ck2-ndchieu-2425
   ck2-phuongdong-2526 ck2-trungvuong-2526 gk1-hoacuong-2627 gk1-nguyenkhuyen-2526 gk1-nguyentraitk-2425 gk1-nguyenvietxuan-2526 gk1-tranquycap-2526 gk2-nguyenhue-2526
@@ -1229,8 +1241,9 @@ Object.entries({
   t6-gk1-lytutrong-2526 t6-gk1-ngcongtru-2425 t6-gk2-lytutrong-2526 t6-gk2-ngcongtru-2425 t7-ck2-phuongdong-2526 t7-gk1-hoacuong-2627 t7-gk1-quethuan-2526 t7-gk2-nguyentrai-2425
   t7-gk2-nguyentraitk-2425 t8-ck1-huynhtkhang-2526 t8-ck1-myhoa-2627 t8-ck1-myhoatk-2627 t8-ck1-tranquycap-2526 t8-ck2-ngcongtru-2425 t8-ck2-tranhungdao-2425 t8-gk1-ngcongtru-2425
   t8-gk1-nguyendu-2425 ts10-dn-2526 ts10-dn-2627 ts10-dongnai-2627 ts10-hatinh-2627 ts10-hermanngmeiner-2627 ts10-kimdong-2526 ts10-laichau-2627
-  ts10-leloi-2627 ts10-nbkhiem-2627 ts10-ngduyhieu-2627 ts10-ngkhuyen-2627 ts10-ngluongbang-2627 ts10-nguyenchon-2627 ts10-nguyentraitk-2627 ts10-ninhbinh-2627
-  ts10-ongichduong-2627 ts10-phutho-2627 ts10-sonla-2627 ts10-trandainghia-2627 ts10-tranquoctuan-2627 ts10-vinhlong-2627 ts10-vns-2627`,
+  ts10-leloi-2627 ts10-nbkhiem-2627 ts10-ngduyhieu-2627 ts10-nghonganh-2627 ts10-ngkhuyen-2627 ts10-ngluongbang-2627 ts10-nguyenchon-2627 ts10-nguyentraitk-2627
+  ts10-ngvanlinh-2526 ts10-ngvanlinh-2627 ts10-ninhbinh-2627 ts10-ntminhkhai-2627 ts10-ongichduong-2627 ts10-phutho-2627 ts10-sonla-2627 ts10-trandainghia-2627
+  ts10-tranquoctuan-2627 ts10-vinhlong-2627 ts10-vns-2627`,
  7:`
   gk1-nguyentraitk-2526 t6-ck1-ngtmkhai-2526 t6-gk1-tranquycap-2526 t7-ck1-nguyentrai-2425 t7-ck1-tranquycap-2526 ts10-hcm-2627 ts10-hue-2627 ts10-quangninh-2627
   ts10-tayninh-2627 ts10-thainguyen-2627 ts10-thanhhoa-2627`
@@ -1565,8 +1578,9 @@ const dgnl = (k,t,s,co) => ({k, t, s, dang:DANG_TOAN[k], tl:[
   {t:'Đề luyện', o:1, items:[...Array.from({length:co},(_,i)=>({exam:(k==='hsa'?'hsa-de':k)+(i+1)})),...deTuan(k)]},
   {t:'Đề dạng mới', s:'Nhiều kiểu câu ít gặp ở các đề khác', items:[{exam:k+'-dm-1'}]}]});
 const mucDe = (t,s,ds) => ({t, s, items:ds.map(x=>({exam:x[0]})), loc:true});
-const nhomTruong = [mucDe('Đề thi thử các trường','Các trường tự ra để học sinh thi thử, không phải đề chính thức của Sở',TS10_TRUONG.filter(x=>x[6]==='thi-thu')),
-  mucDe('Đề tham khảo, đề nghị, đề xuất','Đề các trường soạn để tham khảo hoặc đề nghị, không phải đề chính thức của Sở',TS10_TRUONG.filter(x=>x[6]!=='thi-thu'))].filter(s=>s.items.length);   // chưa có đề thì chưa hiện
+const nhomTruong = [mucDe('Đề chính thức của các trường','Đề các trường tự ra và in là đề chính thức, không phải đề của Sở',TS10_TRUONG.filter(x=>x[6]==='chinh-thuc')),
+  mucDe('Đề thi thử các trường','Các trường tự ra để học sinh thi thử, không phải đề chính thức của Sở',TS10_TRUONG.filter(x=>x[6]==='thi-thu')),
+  mucDe('Đề tham khảo, đề nghị, đề xuất','Đề các trường soạn để tham khảo hoặc đề nghị, không phải đề chính thức của Sở',TS10_TRUONG.filter(x=>!['thi-thu','chinh-thuc'].includes(x[6])))].filter(s=>s.items.length);   // chưa có đề thì chưa hiện
 // Thi HSG: chia theo lớp. Chưa có đề nào thì vẫn bày sẵn Toán 9; lớp khác có đề mới hiện
 const hsgLop = () => [9,10,11,12].map(g=>({...mucDe('Toán '+g,'Đề thi học sinh giỏi các cấp',DE_HSG.filter(x=>x[0].startsWith(`hsg${g}-`))), g})).filter(s=>s.g===9 || s.items.length).map(s=>s.items.length ? s : {...s, loc:false, items:[{t:'Chưa có đề'}]});
 const CATS = [

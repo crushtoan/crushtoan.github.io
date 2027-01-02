@@ -81,14 +81,14 @@ for (const f of readdirSync(join(nguon, 'de')).filter(x => x.endsWith('.json') &
   if (!MA.test(ma) || de.id !== ma) loi.push('mã đề không khớp tên tệp');
   if (tt.loaiDe && !LOAI.includes(tt.loaiDe)) loi.push(`loaiDe "${tt.loaiDe}": phải là ${LOAI.join(' / ')}`);
   const cuaTr = !T9 && (!!tt.truong || (tt.loaiDe && tt.loaiDe !== 'chinh-thuc'));   // đề vào 10 của trường
-  if (cuaTr && (!tt.truong || !tt.loaiDe || tt.loaiDe === 'chinh-thuc')) loi.push('đề vào 10 của trường phải có truong và loaiDe (thi-thu, de-nghi, de-xuat hoặc tham-khao)');
+  if (cuaTr && (!tt.truong || !tt.loaiDe)) loi.push('đề vào 10 của trường phải có truong và loaiDe đúng chữ in trên đề (chinh-thuc, thi-thu, de-nghi, de-xuat hoặc tham-khao)');
   if (cuaTr && !tt.ghiChuBarem && !de.ghi) loi.push('đề của trường phải có ghiChuBarem, nếu không web sẽ nói thang điểm là của Sở');
   if (tt.ghiChuBarem) de.ghi = tt.ghiChuBarem;
   if (de.ghi !== undefined && (typeof de.ghi !== 'string' || /[<>$]/.test(de.ghi))) loi.push('ghi (ghi chú thang điểm) phải là chữ thường');
   if (!Number.isInteger(de.min) || (tt.phut && tt.phut !== de.min)) loi.push(`số phút: tệp đề ${de.min}, index.json ${tt.phut}`);
   if (de.cau.length !== ch.cau.length) loi.push(`số phần: đề ${de.cau.length}, chấm ${ch.cau.length}`);
   const tong = de.cau.reduce((t, c) => t + c.diem, 0);
-  if (!bang(tong, 10)) (!T9 && tt.loaiDe && tt.loaiDe !== 'chinh-thuc' ? nhac : loi).push(`tổng điểm cả đề là ${tong}`);   // đề vào 10 của trường có đề in tổng khác 10, web quy về thang 10 khi lưu
+  if (!bang(tong, 10)) (cuaTr ? nhac : loi).push(`tổng điểm cả đề là ${tong}`);   // đề vào 10 của trường có đề in tổng khác 10, web quy về thang 10 khi lưu
   de.cau.forEach((c, k) => {
     const o = c.nhan || `Câu ${k + 1}`, g = ch.cau[k]; if (!g) return;
     if (!c.ten) loi.push(`${o}: thiếu ten`);
