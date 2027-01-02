@@ -623,6 +623,7 @@ nav.tabs button:hover{color:var(--pri)}.rq[data-ask]:hover .q,.st:hover .nm{colo
 <section class="view" id="v-photo" aria-label="Photobook"></section>
 <section class="view" id="v-phay" aria-label="Tính điểm trung bình"></section>
 <section class="view" id="v-st" aria-label="Sổ tay của em"></section>
+<section class="view" id="v-tha" aria-label="Thầy Hoàng AI" translate="no"></section>
 <section class="view" id="v-may" aria-label="Máy tính MH-10"></section>
 <section class="view" id="v-h3" aria-label="Hình không gian 3D"></section>
 <section class="view" id="v-ts" aria-label="Tuyển sinh đại học"></section>
@@ -1397,6 +1398,7 @@ function go(v){
   if(v==='phay') renderPhay();
   if(v==='may') renderMay();
   if(v==='st') renderST();
+  if(v==='tha') renderTHA();
   if(v==='h3') renderH3(); else if(window.Hinh3D) Hinh3D.roi();
   if(v!=='take') dongMay();
   if(v==='ts') renderTS();
@@ -1447,6 +1449,16 @@ async function renderH3(){
   try{ await taiH3(); if(!v.classList.contains('on')) return; if(h3Ma && !Hinh3D.co(h3Ma)){ h3Ma = ''; diaChi(); }
     Hinh3D.mo(v, h3Ma, {math, toast, ban:H3_BAN, hoiAI:()=>ai, mo(ma){ if(ma && !h3Ma) h3Cuon = scrollY; h3Ma = ma; go('h3'); if(!ma) window.scrollTo(0, h3Cuon); }}); }
   catch(e){ console.warn(e); v.innerHTML = '<p class="muted" style="text-align:center;padding:24px 0">Chưa mở được hình 3D. Em kiểm tra mạng rồi mở lại nhé.</p>'; }
+}
+/* ---------- Thầy Hoàng AI (thay-ai/) ----------
+   BẢN XEM THỬ: chưa có lối vào ở trang đầu, chỉ mở bằng /?muc=thay-hoang-ai. Sửa tệp trong thay-ai/ thì tăng TA_BAN. */
+const TA_BAN = 1;
+const taiTA = () => taiTA.p = taiTA.p || Promise.all([nap('link',{rel:'stylesheet',href:'/thay-ai/thay-ai.css?'+TA_BAN}), nap('script',{src:'/thay-ai/thay-ai.js?'+TA_BAN})]).catch(e=>{ taiTA.p = null; throw e; });
+async function renderTHA(){
+  const v = $('#v-tha');
+  try{ await taiTA(); await ThayAI.mo(v, {ban:TA_BAN, EXAMS, esc, math, fmtText, figHtml, chungHtml, grade, num, loadExam, shrinkImg, toast, modal, closeModal, ai:()=>ai, lop:()=>lopCuaToi(), ten:()=>user?myName():'',
+    lamRoi:()=>history.map(h=>({id:h.id, a:(baiLam[keyTL(h)]||{}).a}))}); }
+  catch(e){ console.warn(e); v.innerHTML = '<p class="muted" style="text-align:center;padding:24px 0">Chưa mở được mục này. Em kiểm tra mạng rồi mở lại nhé.</p>'; }
 }
 /* ---------- Sổ tay của em (so-tay/): việc cần làm, mục tiêu, chi tiêu ----------
    Em đăng nhập thì sổ lưu lên tài khoản (bảng so_tay), khách thì chỉ nằm trên máy. Sửa tệp trong so-tay/ thì tăng ST_BAN. */
@@ -1624,7 +1636,7 @@ const MUC = [['ky-thi','exams',null], ['thpt','exams','thpt'], ['danh-gia-nang-l
   ...[['thpt','thpt'],['danh-gia-nang-luc','dgnl'],['tuyen-sinh-10','ts10']].flatMap(([m,k])=>{ const c = CATS.find(x=>x.k===k);
 return [...c.thi.flatMap(x=>{ const t = x.k?'/'+x.k:''; return [...(t?[[m+t,'exams',k+t]]:[]), ...(x.dang?[[`${m}${t}/dang-toan`,'exams',`${k}${t}/dt`]]:[]), [`${m}${t}/chinh-thuc`,'exams',`${k}${t}/${x.dang?'dt':'ct'}`], [`${m}${t}/tu-luyen`,'exams',`${k}${t}/tl`]]; }), ...(c.them||[]).map(x=>[`${m}/${x.k}`,'exams',`${k}/${x.k}`])]; }),
   ...CAP.map(c=>[`kiem-tra/${c.k}`,'exams',`kt/${c.k}`]), ...CAP.flatMap(c=>c.lop).flatMap(g=>[[`kiem-tra/toan-${g}`,'exams',`kt/${g}`], ...KY.map(p=>[`kiem-tra/toan-${g}/${p.kind==='gk'?'giua':'cuoi'}-ki-${p.ki}`,'exams',`kt/${g}/${p.k}`])]),
-  ['hoi-crush','chat'], ['ho-so','me'], ['tinh-diem','phay'], ['may-tinh','may'], ['hinh-khong-gian','h3'], ['so-tay','st','viec'], ['so-tay/muc-tieu','st','muc'], ['so-tay/chi-tieu','st','tien'], ['tuyen-sinh-dai-hoc','ts'], ['tu-van-tuyen-sinh','ts'], ['danh-sach-hoc-sinh','class'], ['bao-loi','bao']];
+  ['hoi-crush','chat'], ['ho-so','me'], ['tinh-diem','phay'], ['may-tinh','may'], ['hinh-khong-gian','h3'], ['so-tay','st','viec'], ['thay-hoang-ai','tha'], ['so-tay/muc-tieu','st','muc'], ['so-tay/chi-tieu','st','tien'], ['tuyen-sinh-dai-hoc','ts'], ['tu-van-tuyen-sinh','ts'], ['danh-sach-hoc-sinh','class'], ['bao-loi','bao']];
 /* Lời nhắn của Bố iu, Mẹ iu: mỗi tháng một nhóm câu bám theo năm học, mỗi ngày hiện một câu, hết nhóm thì quay lại câu đầu.
    Quanh Tết Âm lịch (7 ngày trước đến 6 ngày sau mùng 1) dùng nhóm 'tet'. Thêm năm mới thì thêm ngày mùng 1 vào MUNG1. */
 const MUNG1 = {2027:[2,6], 2028:[1,26], 2029:[2,13]};
