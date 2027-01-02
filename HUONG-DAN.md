@@ -320,7 +320,7 @@ Bấm vào mục nào thì địa chỉ trên trình duyệt đổi theo mục �
 - `/?muc=kiem-tra/toan-10`, `/?muc=kiem-tra/toan-10/cuoi-ki-1` (đổi lớp, đổi `giua`/`cuoi`, đổi kì)
 - `/?muc=tinh-diem`, `/?muc=may-tinh`
 - `/?muc=hinh-khong-gian`, hoặc mở thẳng một bài: `/?muc=hinh-khong-gian&bai=mai-nha`
-- `/?muc=thay-hoang-ai` (bản xem thử, chưa có lối vào ở trang đầu)
+- `/?muc=thay-hoang-ai` (chưa mở, hiện câu "sắp ra mắt")
 - `/?muc=so-tay` (việc cần làm), `/?muc=so-tay/muc-tieu`, `/?muc=so-tay/chi-tieu`
 - `/?muc=tuyen-sinh-dai-hoc`, hoặc mở thẳng một trường: `/?muc=tuyen-sinh-dai-hoc&truong=DDK` (đổi `DDK` thành mã trường khác)
 - `/?muc=tu-van-tuyen-sinh`: Tư vấn cùng Crush, chọn môn và phương thức để xem trường nào nhận
@@ -459,7 +459,7 @@ Học sinh mở camera ngay trên web, máy đếm ngược và chụp liên t�
 
 ## Thầy Hoàng AI (bản xem thử)
 
-Mở bằng `/?muc=thay-hoang-ai`, chưa có lối vào ở trang đầu. Nút trên cùng đổi giữa "Xem như học sinh" và "Xem như thầy".
+Biểu tượng ở trang đầu và `/?muc=thay-hoang-ai` chỉ hiện câu "sắp ra mắt". Bản thử mở được bằng tài khoản thầy hoặc link có `&khoa=…` (khoá không ghi ở đây vì kho này công khai; đổi khoá thì thay `THA_KHOA`). Nút trên cùng đổi giữa "Xem như học sinh" và "Xem như thầy".
 
 - Mọi thứ chỉ lưu trên máy đang mở (`ocb_thayAI`): chưa gửi về kho, chưa có mã lớp. Ảnh đề chỉ gửi tới AI khi bấm "Nhờ AI đọc đề".
 - Câu sai lấy từ bài đã làm trên web của máy đó; máy chưa làm đề nào thì hiện vài câu ví dụ.

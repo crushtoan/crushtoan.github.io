@@ -75,7 +75,7 @@ NHA.nhan = async s => {
 <script>
 /* Ngôn ngữ của web. Mặc định luôn là tiếng Việt, chỉ đổi khi em tự chọn (nút quả địa cầu), không dò theo máy. Đề thi, lời giải giữ tiếng Việt.
    Chọn tiếng khác thì mới tải ngon-ngu/dich.js và bảng dịch. Sửa tệp trong ngon-ngu/ thì tăng NGON_NGU_BAN. */
-const NGON_NGU_BAN = 11, TIENG = {vi:'Tiếng Việt', en:'English', fr:'Français', ja:'日本語', zh:'中文', ko:'한국어'};
+const NGON_NGU_BAN = 12, TIENG = {vi:'Tiếng Việt', en:'English', fr:'Français', ja:'日本語', zh:'中文', ko:'한국어'};
 const NGON_NGU = (()=>{ try{ const n = JSON.parse(localStorage.getItem('ocb_ngonNgu')); return Object.hasOwn(TIENG, n) ? n : 'vi'; }catch(e){ return 'vi'; } })();
 if(NGON_NGU!=='vi'){
   const h = document.documentElement, s = document.createElement('script');
@@ -154,6 +154,9 @@ h2{font-size:19px;margin:0 0 8px;line-height:1.25}
 .loi .bt{width:48px;height:48px;flex:none;border-radius:14px;background:var(--soft);color:var(--pri);display:grid;place-items:center}
 .loi .em .bt{background:var(--accsoft);color:var(--acc)}
 .loi .bt svg{width:24px;height:24px}
+.loi .moi{grid-column:1/-1;flex-direction:row;gap:12px;margin:0 8px;padding:10px 12px;background:var(--soft);text-align:left}.loi .moi .bt{background:var(--pri);color:var(--pri-ink)}.loi .moi .bt svg{width:28px;height:28px}.loi .moi .nm{flex:1;font-size:16px;font-weight:700}
+.sapra{text-align:center;padding:8px 4px 4px}.sapra .bt{width:72px;height:72px;border-radius:20px;background:var(--pri);color:var(--pri-ink);display:inline-grid;place-items:center;margin-bottom:12px}.sapra .bt svg{width:44px;height:44px}.sapra p{font-size:17px;line-height:1.5;margin:8px 0 0;text-wrap:balance}
+.loi .ghi{flex:none;font-size:12.5px;font-weight:700;background:var(--acc);color:#fff;border-radius:99px;padding:4px 10px}
 /* Trên điện thoại ba bài đăng nằm ngang, vuốt để xem bài sau */
 @media (max-width:999px){#v-feed .pc-posts{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -12px;padding:0 12px 4px;scroll-padding:0 12px;scrollbar-width:none}
 #v-feed .pc-posts::-webkit-scrollbar{display:none}
@@ -538,7 +541,7 @@ nav.tabs button[aria-current=page]::before{top:auto;bottom:0;left:12px;right:12p
 .pc-posts{display:grid;gap:20px;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
 .pc-posts .post{display:flex;flex-direction:column}.pc-posts .post>p{flex:1}.post .acts button{white-space:nowrap;font-size:13.5px}
 .pc-side [data-ins]:empty{display:none}
-.loi{grid-column:1/-1;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:0;padding:20px 16px}.loi button{padding:8px 4px}.loi .nm{font-size:15px}
+.loi{grid-column:1/-1;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin:0;padding:20px 16px}.loi button{padding:8px 4px}.loi .nm{font-size:15px}.loi .moi{grid-column:auto;flex-direction:column;gap:8px;margin:0;padding:8px 4px;text-align:center;background:none}.loi .moi .nm{flex:none;font-size:15px}.loi .ghi{font-size:12px;padding:2px 8px}
 /* kỳ thi */
 .cats{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:28px}
 .cats .cat:last-child:nth-child(odd){grid-column:auto}
@@ -1451,11 +1454,25 @@ async function renderH3(){
   catch(e){ console.warn(e); v.innerHTML = '<p class="muted" style="text-align:center;padding:24px 0">Chưa mở được hình 3D. Em kiểm tra mạng rồi mở lại nhé.</p>'; }
 }
 /* ---------- Thầy Hoàng AI (thay-ai/) ----------
-   BẢN XEM THỬ: chưa có lối vào ở trang đầu, chỉ mở bằng /?muc=thay-hoang-ai. Sửa tệp trong thay-ai/ thì tăng TA_BAN. */
+   CHƯA MỞ CHO HỌC SINH: bấm biểu tượng ở trang đầu hay mở /?muc=thay-hoang-ai đều chỉ hiện lời giới thiệu.
+   Xem được bản thử: tài khoản thầy, hoặc máy đã mở link có &khoa=… (ở đây chỉ giữ mã băm của khoá, đừng ghi khoá vào mã nguồn vì kho này công khai).
+   Mở chính thức thì bỏ duocTHA. Sửa tệp trong thay-ai/ thì tăng TA_BAN. */
+const THA_KHOA = 'd3c288c55a322e5f067d0d50575d0c2a8cf59303490c94e9a06315c9138aa088';
+const duocTHA = () => isTeacher || store.get('xemTHA','')===THA_KHOA;
+async function moKhoaTHA(k){
+  if(!k) return;
+  try{ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('tha:'+k)); if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===THA_KHOA) store.set('xemTHA', THA_KHOA); }catch(e){}
+}
+function sapRaTHA(){
+  modal(`<div class="sapra"><span class="bt" aria-hidden="true">${LOI[0].icon()}</span><h2>Thầy Hoàng AI</h2><p>Tính năng mới đặc biệt sắp ra mắt dành cho HS lớp MH</p></div>
+   <div class="row">${duocTHA()?'<button class="btn plain" data-xemtha>Xem bản thử</button>':''}<button class="btn" data-close>Đóng</button></div>`);
+}
+document.addEventListener('click', ev => { if(ev.target.closest('[data-sapra]')) sapRaTHA(); else if(ev.target.closest('[data-xemtha]')){ closeModal(); go('tha'); } });
 const TA_BAN = 1;
 const taiTA = () => taiTA.p = taiTA.p || Promise.all([nap('link',{rel:'stylesheet',href:'/thay-ai/thay-ai.css?'+TA_BAN}), nap('script',{src:'/thay-ai/thay-ai.js?'+TA_BAN})]).catch(e=>{ taiTA.p = null; throw e; });
 async function renderTHA(){
   const v = $('#v-tha');
+  if(!duocTHA()){ v.innerHTML = ''; go('feed'); sapRaTHA(); return; }
   try{ await taiTA(); await ThayAI.mo(v, {ban:TA_BAN, EXAMS, esc, math, fmtText, figHtml, chungHtml, grade, num, loadExam, shrinkImg, toast, modal, closeModal, ai:()=>ai, lop:()=>lopCuaToi(), ten:()=>user?myName():'',
     lamRoi:()=>history.map(h=>({id:h.id, a:(baiLam[keyTL(h)]||{}).a}))}); }
   catch(e){ console.warn(e); v.innerHTML = '<p class="muted" style="text-align:center;padding:24px 0">Chưa mở được mục này. Em kiểm tra mạng rồi mở lại nhé.</p>'; }
@@ -1728,9 +1745,11 @@ async function guiThich(){
   finally{ dangThich = false; if(!hoiThich || (thich && Object.keys(thich.cho).some(k=>thich.cho[k]!==gui[k]))) setTimeout(guiThich, 600); }
 }
 /* Trang đầu chỉ có các lối vào, không bày từng đề ra đây; đề nằm trong mục Kỳ thi.
-   Kỳ thi và Hồ sơ đã có ở thanh điều hướng nên không lặp lại. m: 'hoc' (học Toán, xanh) hoặc 'em' (việc của em, cam). Giữ 8 ô cho tròn 2 hàng. */
+   Kỳ thi và Hồ sơ đã có ở thanh điều hướng nên không lặp lại. m: 'hoc' (học Toán, xanh) hoặc 'em' (việc của em, cam). Giữ 8 ô cho tròn 2 hàng;
+   ô có `ghi` (Thầy Hoàng AI) nằm riêng hàng đầu trên điện thoại. */
 const navIcon = k => $(`nav.tabs [data-go="${k}"] svg`).outerHTML;
 const LOI = [
+ {m:'hoc moi', go:'data-sapra', icon:()=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6.4 9c0 3.9 2.4 6.8 5.6 6.8s5.6-2.9 5.6-6.8M3.6 21.5c.8-2.5 2.7-4 5.2-4.5l3.2 2.4 3.2-2.4c2.5.5 4.4 2 5.2 4.5" stroke-width="1.7"/><path d="M5.7 8.9C5 4.8 7.6 2.2 12 2.2s7 2.6 6.3 6.7c-1-.3-1.8-1.1-2.2-2.3-2.4 1-5.6.9-8-.2-.3 1.3-1.1 2.2-2.4 2.5z" fill="currentColor" stroke-width=".8"/><g stroke-width="1.3"><circle cx="9.7" cy="10" r="1.6"/><circle cx="14.3" cy="10" r="1.6"/><path d="M11.3 9.9h1.4M10.8 13.3c.7.5 1.7.5 2.4 0"/></g></svg>', t:'Thầy Hoàng AI', ghi:'Sắp ra mắt'},
  {m:'hoc', go:'data-go2="chat"', icon:()=>navIcon('chat'), t:'Hỏi Crush'},
  {m:'hoc', go:'data-go2="duel"', icon:()=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>', t:'Đấu Toán'},
  {m:'hoc', go:'data-go2="h3"', icon:()=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.8 20 7.2v9.6l-8 4.4-8-4.4V7.2z"/><path d="M4 7.2l8 4.5 8-4.5M12 11.7v9.5"/></svg>', t:'Hình không gian 3D'},
@@ -1748,7 +1767,7 @@ function renderFeed(){
     <h1 style="margin-top:10px;max-width:70%">${today?'Hôm nay cậu đã luyện đề rồi!':'Luyện 1 đề hôm nay nhé!'}</h1>
     <p style="max-width:70%">${today?'Giữ phong độ, mai làm tiếp để kéo dài chuỗi.':'Mỗi ngày một đề để giữ chuỗi ngày học.'}</p>
     <button class="btn" data-go="exams">Vào kỳ thi</button></div>
-  <div class="card loi">${LOI.map(l=>`<button class="${l.m}" ${l.go}><span class="bt" aria-hidden="true">${l.icon()}</span><span class="nm">${l.t}</span></button>`).join('')}</div>
+  <div class="card loi">${LOI.map(l=>`<button class="${l.m}" ${l.go}><span class="bt" aria-hidden="true">${l.icon()}</span><span class="nm">${l.t}</span>${l.ghi?`<span class="ghi">${l.ghi}</span>`:''}</button>`).join('')}</div>
   <div class="pc-box pc-side"><div data-ins="feed"></div>
   <div class="card pc-tip"><div class="row">${BUDDY.replace('<svg','<svg style="width:34px;height:34px;flex:none"')}<div><div class="nm">Crush nhắc cậu</div><div class="meta">Hôm nay</div></div></div>
     <div class="tip">Muốn đi thi không sai ngu, thì khi học phải nghe Thầy Hoàng giảng và siêng làm BTVN thật cẩn thận</div></div></div>
@@ -2972,6 +2991,7 @@ async function openFromLink(){
   else if(q.has('photobook')) openPhoto();
   else {
     if(muc){
+      if(muc[1]==='tha') await moKhoaTHA(q.get('khoa'));
       if(muc[1]==='class' || muc[1]==='bao'){ choLop = muc[1]; go('me'); }
       else if(muc[1]!=='chat' || !await moLaiChat()){ if(muc[1]==='exams') homeCat = muc[2]; if(muc[1]==='st') stTab = muc[2]; if(muc[1]==='phay') openPhay(); else if(muc[0]==='tu-van-tuyen-sinh') openTV(); else if(muc[1]==='ts') openTS(q.get('truong')); else if(muc[1]==='h3'){ h3Ma = q.get('bai')||''; go('h3'); } else go(muc[1]); }
     }
