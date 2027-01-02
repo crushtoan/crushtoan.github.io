@@ -320,6 +320,7 @@ Bấm vào mục nào thì địa chỉ trên trình duyệt đổi theo mục �
 - `/?muc=kiem-tra/toan-10`, `/?muc=kiem-tra/toan-10/cuoi-ki-1` (đổi lớp, đổi `giua`/`cuoi`, đổi kì)
 - `/?muc=tinh-diem`, `/?muc=may-tinh`
 - `/?muc=hinh-khong-gian`, hoặc mở thẳng một bài: `/?muc=hinh-khong-gian&bai=mai-nha`
+- `/?muc=thay-hoang-ai` (bản xem thử, chưa có lối vào ở trang đầu)
 - `/?muc=so-tay` (việc cần làm), `/?muc=so-tay/muc-tieu`, `/?muc=so-tay/chi-tieu`
 - `/?muc=tuyen-sinh-dai-hoc`, hoặc mở thẳng một trường: `/?muc=tuyen-sinh-dai-hoc&truong=DDK` (đổi `DDK` thành mã trường khác)
 - `/?muc=tu-van-tuyen-sinh`: Tư vấn cùng Crush, chọn môn và phương thức để xem trường nào nhận
@@ -455,3 +456,13 @@ Học sinh mở camera ngay trên web, máy đếm ngược và chụp liên t�
 - **Mẫu theo mùa:** khung, phụ kiện, phông, màu có `mua:'noel'` tự hiện từ 1/12 đến hết 28/12, có `mua:'tet'` tự hiện từ 29/12 đến hết 28/2, năm nào cũng vậy, theo giờ Việt Nam. Không cần xoá hay thêm lại. Muốn đổi ngày thì sửa `PB_MUA` trong `index.html`.
 - Số năm trên khung và trên kính tự đổi theo năm sắp đón. Món có thêm `nam:2027` (khung Dê con, Dê mây, phụ kiện Sừng dê) chỉ hiện cho Tết 2027, Tết sau thầy thay con giáp khác.
 - Khung có `diem:1` (Sổ điểm, Cúp vàng, Bìa tạp chí) có thêm ô để em tự gõ điểm hoặc danh hiệu. Bỏ trống thì khung hiện câu có sẵn. Chữ này cũng chỉ nằm trên máy của em.
+
+## Thầy Hoàng AI (bản xem thử)
+
+Mở bằng `/?muc=thay-hoang-ai`, chưa có lối vào ở trang đầu. Nút trên cùng đổi giữa "Xem như học sinh" và "Xem như thầy".
+
+- Mọi thứ chỉ lưu trên máy đang mở (`ocb_thayAI`): chưa gửi về kho, chưa có mã lớp. Ảnh đề chỉ gửi tới AI khi bấm "Nhờ AI đọc đề".
+- Câu sai lấy từ bài đã làm trên web của máy đó; máy chưa làm đề nào thì hiện vài câu ví dụ.
+- Khi em chưa làm xong, mã KHÔNG gửi đáp án và lời giải cho AI (đã thử: gửi kèm thì AI dễ bị dụ in ra). Sửa `hoi()` trong `thay-ai/thay-ai.js` phải giữ điều này.
+- Thêm, bớt đề lớp 10, 11, 12 thì chạy `node scripts/gom-dang.mjs` để cập nhật câu cùng dạng và dạng theo trường.
+- Sửa tệp trong `thay-ai/` thì tăng `TA_BAN` trong `index.html`.
